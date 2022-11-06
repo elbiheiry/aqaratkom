@@ -185,7 +185,8 @@ return [
         /*
          * Package Service Providers...
          */
-
+        Spatie\Permission\PermissionServiceProvider::class,
+        Modules\ModuleServiceProvider::class,
         /*
          * Application Service Providers...
          */
