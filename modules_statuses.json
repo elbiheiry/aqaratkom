@@ -1,0 +1,15 @@
+{
+    "Auth": true,
+    "Company": true,
+    "Marketer": true,
+    "Subscription": true,
+    "Role": true,
+    "Aucsion": true,
+    "Ad": true,
+    "RealState": true,
+    "City": true,
+    "Category": true,
+    "Neighborhood": true,
+    "Favorite": true,
+    "Setting": true
+}

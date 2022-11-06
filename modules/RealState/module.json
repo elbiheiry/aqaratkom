@@ -1,0 +1,11 @@
+{
+    "name": "RealState",
+    "alias": "realstate",
+    "description": "",
+    "keywords": [],
+    "priority": 0,
+    "providers": [
+        "Modules\\RealState\\Providers\\RealStateServiceProvider"
+    ],
+    "files": []
+}

@@ -1,0 +1,11 @@
+{
+    "name": "Marketer",
+    "alias": "marketer",
+    "description": "",
+    "keywords": [],
+    "priority": 0,
+    "providers": [
+        "Modules\\Marketer\\Providers\\MarketerServiceProvider"
+    ],
+    "files": []
+}

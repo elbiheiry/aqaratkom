@@ -1,0 +1,11 @@
+{
+    "name": "Aucsion",
+    "alias": "aucsion",
+    "description": "",
+    "keywords": [],
+    "priority": 0,
+    "providers": [
+        "Modules\\Aucsion\\Providers\\AucsionServiceProvider"
+    ],
+    "files": []
+}

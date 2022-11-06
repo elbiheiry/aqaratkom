@@ -17,6 +17,7 @@
         "laravel/sanctum": "^3.0",
         "laravel/telescope": "^4.9",
         "laravel/tinker": "^2.7",
+        "nwidart/laravel-modules": "^9.0",
         "spatie/laravel-permission": "^5.5"
     },
     "require-dev": {
@@ -37,7 +38,7 @@
             "App\\": "app/",
             "Database\\Factories\\": "database/factories/",
             "Database\\Seeders\\": "database/seeders/",
-            "Modules\\": "modules/"
+            "Modules\\": "Modules/"
         }
     },
     "autoload-dev": {
