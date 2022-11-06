@@ -13,6 +13,7 @@ class RouteServiceProvider extends ServiceProvider
      * @var string
      */
     protected $moduleNamespace = 'Modules\City\Http\Controllers';
+    protected $moduleApiNamespace = 'Modules\City\Http\Controllers\Api';
 
     /**
      * Called before routes are registered.
@@ -61,9 +62,9 @@ class RouteServiceProvider extends ServiceProvider
      */
     protected function mapApiRoutes()
     {
-        Route::prefix('api')
+        Route::prefix('api/v1')
             ->middleware('api')
-            ->namespace($this->moduleNamespace)
+            ->namespace($this->moduleApiNamespace)
             ->group(module_path('City', '/Routes/api.php'));
     }
 }
