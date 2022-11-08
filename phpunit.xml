@@ -13,6 +13,12 @@
         <testsuite name="City Feature">
             <directory suffix="Test.php">./Modules/City/Tests/Feature</directory>
         </testsuite>
+        <testsuite name="Neighborhood Unit">
+            <directory suffix="Test.php">./Modules/Neighborhood/Tests/Unit</directory>
+        </testsuite>
+        <testsuite name="Neighborhood Feature">
+            <directory suffix="Test.php">./Modules/Neighborhood/Tests/Feature</directory>
+        </testsuite>
     </testsuites>
     <coverage processUncoveredFiles="true">
         <include>
