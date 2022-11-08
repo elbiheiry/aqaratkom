@@ -19,6 +19,12 @@
         <testsuite name="Neighborhood Feature">
             <directory suffix="Test.php">./Modules/Neighborhood/Tests/Feature</directory>
         </testsuite>
+        <testsuite name="Category Unit">
+            <directory suffix="Test.php">./Modules/Category/Tests/Unit</directory>
+        </testsuite>
+        <testsuite name="Category Feature">
+            <directory suffix="Test.php">./Modules/Category/Tests/Feature</directory>
+        </testsuite>
     </testsuites>
     <coverage processUncoveredFiles="true">
         <include>
