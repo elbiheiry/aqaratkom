@@ -3,6 +3,7 @@
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 use Modules\Category\Http\Controllers\Api\CategoryController;
+use Modules\Category\Http\Controllers\Api\FeaturedCategoryController;
 
 /*
 |--------------------------------------------------------------------------
@@ -16,3 +17,4 @@ use Modules\Category\Http\Controllers\Api\CategoryController;
 */
 
 Route::get('category', CategoryController::class);
+Route::get('featured-category', FeaturedCategoryController::class);

@@ -5,6 +5,7 @@ namespace Database\Seeders;
 // use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
 use Modules\Category\Database\Seeders\CategoryDatabaseSeeder;
+use Modules\Category\Database\Seeders\FeaturedCategoryDatabaseSeeder;
 use Modules\City\Database\Seeders\CityDatabaseSeeder;
 use Modules\Neighborhood\Database\Seeders\NeighborhoodDatabaseSeeder;
 
@@ -20,6 +21,7 @@ class DatabaseSeeder extends Seeder
         $this->call(CityDatabaseSeeder::class);
         $this->call(NeighborhoodDatabaseSeeder::class);
         $this->call(CategoryDatabaseSeeder::class);
+        $this->call(FeaturedCategoryDatabaseSeeder::class);
         // \App\Models\User::factory(10)->create();
 
         // \App\Models\User::factory()->create([

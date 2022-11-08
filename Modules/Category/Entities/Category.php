@@ -11,7 +11,7 @@ class Category extends Model
     use HasFactory;
     protected $fillable = ['name', 'icon', 'is_building'];
     /**
-     * Get the user's first name.
+     * Get the icon url.
      *
      * @return \Illuminate\Database\Eloquent\Casts\Attribute
      */
