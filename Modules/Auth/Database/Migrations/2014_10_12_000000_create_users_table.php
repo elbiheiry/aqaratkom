@@ -18,9 +18,10 @@ return new class extends Migration
             $table->string('name');
             $table->string('email')->unique();
             $table->string('phone')->unique();
-            $table->uuid('uuid')->unique();
-            $table->timestamp('email_verified_at')->nullable();
             $table->string('password');
+            $table->uuid('uuid')->unique();
+            $table->string('type')->default('customer');
+            $table->timestamp('email_verified_at')->nullable();
             $table->rememberToken();
             $table->timestamps();
         });
