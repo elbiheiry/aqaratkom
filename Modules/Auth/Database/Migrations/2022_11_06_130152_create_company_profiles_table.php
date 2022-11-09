@@ -21,6 +21,7 @@ return new class extends Migration
             $table->double('long')->nullable();
             $table->string('whatsapp_number')->nullable();
             $table->string('commercial_register_number')->nullable();
+            $table->foreignId('user_id')->nullable()->constrained();
             $table->timestamps();
         });
     }

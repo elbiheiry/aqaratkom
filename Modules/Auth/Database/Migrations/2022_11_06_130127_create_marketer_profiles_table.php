@@ -17,6 +17,7 @@ return new class extends Migration
             $table->id();
             $table->string('whatsapp_number')->nullable();
             $table->string('advertisement_number')->nullable();
+            $table->foreignId('user_id')->nullable()->constrained();
             $table->timestamps();
         });
     }
