@@ -5,6 +5,7 @@ namespace Modules\Media\Entities;
 use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Support\Facades\Storage;
 
 class Media extends Model
 {
@@ -43,7 +44,7 @@ class Media extends Model
     protected function formattedUrl(): Attribute
     {
         return Attribute::make(
-            get: fn ($value, $attributes) => $attributes['storage_location'] == "local" ? asset($attributes['url']) : $attributes['url'],
+            get: fn ($value, $attributes) => $attributes['storage_location'] == "local" ? asset($attributes['url']) : Storage::disk("s3")->url($attributes['url']),
         );
     }
 }
