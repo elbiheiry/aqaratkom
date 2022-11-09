@@ -1,6 +1,8 @@
 <?php
 
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Route;
+use Modules\Media\Http\Controllers\MediaController;
 
 /*
 |--------------------------------------------------------------------------
@@ -13,6 +15,5 @@ use Illuminate\Http\Request;
 |
 */
 
-Route::middleware('auth:api')->get('/media', function (Request $request) {
-    return $request->user();
-});
+Route::post('media', [MediaController::class, 'store']);
+Route::delete('media/{media}', [MediaController::class, 'destroy']);

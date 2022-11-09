@@ -5,66 +5,28 @@ namespace Modules\Media\Http\Controllers;
 use Illuminate\Contracts\Support\Renderable;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
+use Modules\Media\DataTransferObject\MediaDto;
+use Modules\Media\Entities\Media;
+use Modules\Media\Http\Requests\StoreMediaRequest;
+use Modules\Media\Http\Resources\MediaResource;
+use Modules\Media\Services\MediaService;
 
 class MediaController extends Controller
 {
-    /**
-     * Display a listing of the resource.
-     * @return Renderable
-     */
-    public function index()
-    {
-        return view('media::index');
-    }
 
-    /**
-     * Show the form for creating a new resource.
-     * @return Renderable
-     */
-    public function create()
+    public function __construct(private MediaService $mediaService)
     {
-        return view('media::create');
     }
-
     /**
      * Store a newly created resource in storage.
      * @param Request $request
      * @return Renderable
      */
-    public function store(Request $request)
+    public function store(StoreMediaRequest $request)
     {
-        //
-    }
-
-    /**
-     * Show the specified resource.
-     * @param int $id
-     * @return Renderable
-     */
-    public function show($id)
-    {
-        return view('media::show');
-    }
-
-    /**
-     * Show the form for editing the specified resource.
-     * @param int $id
-     * @return Renderable
-     */
-    public function edit($id)
-    {
-        return view('media::edit');
-    }
-
-    /**
-     * Update the specified resource in storage.
-     * @param Request $request
-     * @param int $id
-     * @return Renderable
-     */
-    public function update(Request $request, $id)
-    {
-        //
+        $mediaDto = new MediaDto($request->file('media'), 'media');
+        $media = $this->mediaService->create($mediaDto);
+        return new MediaResource($media);
     }
 
     /**
@@ -72,8 +34,8 @@ class MediaController extends Controller
      * @param int $id
      * @return Renderable
      */
-    public function destroy($id)
+    public function destroy(Media $media)
     {
-        //
+        $this->mediaService->delete($media);
     }
 }

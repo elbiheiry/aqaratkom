@@ -1,0 +1,34 @@
+<?php
+
+namespace Modules\Media\Services;
+
+
+use Modules\Media\Contracts\MediaManagementInterface;
+use Modules\Media\DataTransferObject\MediaDto;
+use Modules\Media\Entities\Media;
+
+class MediaService
+{
+    public function __construct(private MediaManagementInterface $mediaManagementService)
+    {
+    }
+    public function create(MediaDto $mediaDto)
+    {
+        $link = $this->mediaManagementService->store($mediaDto->file, $mediaDto->directory);
+        $extension = $mediaDto->file->getClientOriginalExtension();
+        return Media::create([
+            'url' => $link,
+            'type' => $this->getType($extension),
+            'storage_location' => config('filesystems.location_storage'),
+        ]);
+    }
+    private function getType(string $extension)
+    {
+        return $extension == 'mp4' ? "video" : "image";
+    }
+    public function delete(Media $media)
+    {
+        $this->mediaManagementService->delete($media);
+        $media->delete();
+    }
+}

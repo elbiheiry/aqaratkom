@@ -4,6 +4,9 @@ namespace Modules\Media\Providers;
 
 use Illuminate\Support\ServiceProvider;
 use Illuminate\Database\Eloquent\Factory;
+use Modules\Media\Contracts\MediaManagementInterface;
+use Modules\Media\Services\LocalMediaService;
+use Modules\Media\Services\RemoteMediaService;
 
 class MediaServiceProvider extends ServiceProvider
 {
@@ -38,6 +41,9 @@ class MediaServiceProvider extends ServiceProvider
     public function register()
     {
         $this->app->register(RouteServiceProvider::class);
+        $this->app->bind(MediaManagementInterface::class, function ($app) {
+            return config('filesystems.location_storage') == 'local' ? new LocalMediaService() : new RemoteMediaService();
+        });
     }
 
     /**
@@ -51,7 +57,8 @@ class MediaServiceProvider extends ServiceProvider
             module_path($this->moduleName, 'Config/config.php') => config_path($this->moduleNameLower . '.php'),
         ], 'config');
         $this->mergeConfigFrom(
-            module_path($this->moduleName, 'Config/config.php'), $this->moduleNameLower
+            module_path($this->moduleName, 'Config/config.php'),
+            $this->moduleNameLower
         );
     }
 
