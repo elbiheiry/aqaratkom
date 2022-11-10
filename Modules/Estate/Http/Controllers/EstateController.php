@@ -1,12 +1,12 @@
 <?php
 
-namespace Modules\RealState\Http\Controllers;
+namespace Modules\Estate\Http\Controllers;
 
 use Illuminate\Contracts\Support\Renderable;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 
-class RealStateController extends Controller
+class EstateController extends Controller
 {
     /**
      * Display a listing of the resource.
@@ -14,7 +14,7 @@ class RealStateController extends Controller
      */
     public function index()
     {
-        return view('realstate::index');
+        return view('estate::index');
     }
 
     /**
@@ -23,7 +23,7 @@ class RealStateController extends Controller
      */
     public function create()
     {
-        return view('realstate::create');
+        return view('estate::create');
     }
 
     /**
@@ -43,7 +43,7 @@ class RealStateController extends Controller
      */
     public function show($id)
     {
-        return view('realstate::show');
+        return view('estate::show');
     }
 
     /**
@@ -53,7 +53,7 @@ class RealStateController extends Controller
      */
     public function edit($id)
     {
-        return view('realstate::edit');
+        return view('estate::edit');
     }
 
     /**

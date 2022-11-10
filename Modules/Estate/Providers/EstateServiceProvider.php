@@ -1,21 +1,21 @@
 <?php
 
-namespace Modules\RealState\Providers;
+namespace Modules\Estate\Providers;
 
 use Illuminate\Support\ServiceProvider;
 use Illuminate\Database\Eloquent\Factory;
 
-class RealStateServiceProvider extends ServiceProvider
+class EstateServiceProvider extends ServiceProvider
 {
     /**
      * @var string $moduleName
      */
-    protected $moduleName = 'RealState';
+    protected $moduleName = 'Estate';
 
     /**
      * @var string $moduleNameLower
      */
-    protected $moduleNameLower = 'realstate';
+    protected $moduleNameLower = 'estate';
 
     /**
      * Boot the application events.

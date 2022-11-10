@@ -1,11 +1,11 @@
 <?php
 
-namespace Modules\RealState\Database\Seeders;
+namespace Modules\Estate\Database\Seeders;
 
 use Illuminate\Database\Seeder;
 use Illuminate\Database\Eloquent\Model;
 
-class RealStateDatabaseSeeder extends Seeder
+class EstateDatabaseSeeder extends Seeder
 {
     /**
      * Run the database seeds.

@@ -11,6 +11,6 @@
 |
 */
 
-Route::prefix('realstate')->group(function() {
-    Route::get('/', 'RealStateController@index');
+Route::prefix('estate')->group(function() {
+    Route::get('/', 'EstateController@index');
 });
