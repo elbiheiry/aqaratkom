@@ -32,6 +32,6 @@ class RemoteMediaService implements MediaManagementInterface
     public function hashName(string $extension, string $directory)
     {
         $hash =  Str::random(40);
-        return $directory . "/" . $hash . $extension;
+        return $directory . "/" . $hash . '.' . $extension;
     }
 }

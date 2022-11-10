@@ -27,4 +27,15 @@ class StoreMediaRequest extends FormRequest
             'media' => 'required|file|mimes:jpg,png,jpeg,mp4|max:30720',
         ];
     }
+    /**
+     * Get custom messages for validator errors.
+     *
+     * @return array
+     */
+    public function messages()
+    {
+        return [
+            'mimes' => 'الملف المرفوع ليس مدعوما'
+        ];
+    }
 }

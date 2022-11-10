@@ -28,7 +28,7 @@ class MediaService
     }
     public function delete(Media $media)
     {
-        $this->mediaManagementService->delete($media);
+        $this->mediaManagementService->delete($media->url);
         $media->delete();
     }
 }
