@@ -3,6 +3,7 @@
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\App;
 use Illuminate\Support\Facades\Session;
+use Illuminate\Support\Str;
 
 if (!function_exists('current_locale')) {
     function current_locale()
@@ -18,12 +19,19 @@ if (!function_exists('upload_image')) {
     }
 }
 
+if (!function_exists('delete_file')) {
+    function delete_file(string $link)
+    {
+        if (file_exists($link) && !str_contains($link, 'default'))
+            unlink($link);
+    }
+}
+
 if (!function_exists('update_image')) {
     function update_image(array $config)
     {
-        if (file_exists($config['oldLink']))
-            unlink($config['oldLink']);
-        return upload_image($config['icon'], $config['disk']);
+        delete_file($config['oldLink']);
+        return upload_image($config['icon'], $config['disk'], isset($config['uuid']) ? $config['uuid'] : null);
     }
 }
 
@@ -96,5 +104,16 @@ if (!function_exists('arabic_date')) {
         $arabic_date = str_replace($standard, $eastern_arabic_symbols, $current_date);
 
         return $arabic_date;
+    }
+
+    if (!function_exists('generate_uuid')) {
+        function generate_uuid(string $model)
+        {
+            $uuid = "";
+            do {
+                $uuid = Str::uuid();
+            } while ($model::firstWhere("uuid", $uuid));
+            return $uuid;
+        }
     }
 }

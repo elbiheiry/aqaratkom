@@ -25,6 +25,12 @@
         <testsuite name="Category Feature">
             <directory suffix="Test.php">./Modules/Category/Tests/Feature</directory>
         </testsuite>
+        <testsuite name="Media Unit">
+            <directory suffix="Test.php">./Modules/Media/Tests/Unit</directory>
+        </testsuite>
+        <testsuite name="Media Feature">
+            <directory suffix="Test.php">./Modules/Media/Tests/Feature</directory>
+        </testsuite>
     </testsuites>
     <coverage processUncoveredFiles="true">
         <include>
