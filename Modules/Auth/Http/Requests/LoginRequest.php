@@ -15,7 +15,7 @@ class LoginRequest extends FormRequest
     {
         return [
             'phone' => ['required', 'regex:'.config('regex_validation.phone')],
-            'password' => 'required'
+            'password' => ['required', 'string']
         ];
     }
 

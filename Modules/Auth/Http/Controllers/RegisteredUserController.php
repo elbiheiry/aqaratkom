@@ -2,10 +2,11 @@
 
 namespace Modules\Auth\Http\Controllers;
 
-use Illuminate\Http\Response;
-use Illuminate\Routing\Controller;
 use Modules\Auth\Http\Requests\RegisterRequest;
 use Modules\Auth\Services\AuthService;
+use App\Http\Controllers\Controller;
+use Illuminate\Http\Response;
+use Modules\Auth\Transformers\UserResource;
 
 class RegisteredUserController extends Controller
 {
@@ -14,8 +15,8 @@ class RegisteredUserController extends Controller
      * @param Request $request
      * @return Response
      */
-    public function store(RegisterRequest $request)
+    public function __invoke(RegisterRequest $request)
     {
-        return AuthService::register($request->credentials());
+        return new UserResource(AuthService::register($request->credentials()));
     }
 }

@@ -13,6 +13,11 @@ class User extends Authenticatable
 {
     use HasApiTokens, HasFactory, Notifiable, HasRoles;
 
+    protected static function newFactory()
+    {
+        return \Modules\Auth\Database\factories\UserFactory::new();
+    }
+
     /**
      * The attributes that are mass assignable.
      *
@@ -59,12 +64,22 @@ class User extends Authenticatable
             switch($model->type){
                 case 'company':
                     $model->assignRole('company');
-                    $model->companyProfile()->create();
+                    $model->companyProfile()->create([
+                        'commercial_register_number'  => request('commercial_register_number'),
+                        'whatsapp_number' => request('whatsapp_number'),
+                        'logo'  => request()->file('logo')->store('logos'),
+                        'description'  => request('description'),
+                        'lat' => request('lat'),
+                        'long' => request('long'),
+                    ]);
                 break;
 
                 case 'marketer':
                     $model->assignRole('marketer');
-                    $model->marketerProfile()->create();
+                    $model->marketerProfile()->create([
+                        'whatsapp_number' => request('whatsapp_number'),
+                        'advertisement_number' => request('advertisement_number'),
+                    ]);
                 break;
 
                 default:

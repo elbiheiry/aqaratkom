@@ -4,9 +4,10 @@ namespace Modules\Auth\Http\Controllers;
 
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
-use Illuminate\Routing\Controller;
+use App\Http\Controllers\Controller;
 use Modules\Auth\Services\AuthService;
 use Modules\Auth\Http\Requests\LoginRequest;
+use Modules\Auth\Transformers\UserResource;
 
 class AuthenticatedTokenController extends Controller
 {
@@ -17,7 +18,7 @@ class AuthenticatedTokenController extends Controller
      */
     public function store(LoginRequest $request)
     {
-        return AuthService::login($request->validated());
+        return new UserResource(AuthService::login($request->validated()));
     }
 
     /**
@@ -27,6 +28,6 @@ class AuthenticatedTokenController extends Controller
      */
     public function destroy(Request $request)
     {
-        return AuthService::logout($request->user());
+        return AuthService::logout($request->user()) ? response()->noContent() : abort(400);
     }
 }

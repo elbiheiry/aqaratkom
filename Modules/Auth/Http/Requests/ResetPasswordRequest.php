@@ -15,9 +15,23 @@ class ResetPasswordRequest extends FormRequest
     public function rules()
     {
         return [
-            'token' => ['required'],
-            'phone' => ['required', 'regex:' . config('regex_validation.phone')],
-            'password' => ['required', 'confirmed', Password::defaults()],
+            'phone' => [
+                'required',
+                'string',
+                'regex:' . config('regex_validation.phone'),
+                'exists:users,phone'
+            ],
+            'password' =>
+            [
+                'required',
+                'string',
+                'confirmed',
+                Password::min(8)
+                    ->letters()
+                    ->mixedCase()
+                    ->numbers()
+            ],
+            'otp' => ['required', 'numeric']
         ];
     }
 

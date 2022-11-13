@@ -2,10 +2,11 @@
 
 use Illuminate\Support\Facades\Route;
 use Modules\Auth\Http\Controllers\AuthenticatedTokenController;
+use Modules\Auth\Http\Controllers\ForgotPasswordController;
+use Modules\Auth\Http\Controllers\GenerateOtpController;
 use Modules\Auth\Http\Controllers\RegisteredUserController;
 use Modules\Auth\Http\Controllers\ResetPasswordController;
-use Modules\Auth\Http\Controllers\VerifyPhoneNumberController;
-use Modules\Auth\Http\Controllers\VerifyPhoneNumberNotificationController;
+use Modules\Auth\Http\Controllers\VerifyOtpController;
 
 /*
 |--------------------------------------------------------------------------
@@ -18,13 +19,17 @@ use Modules\Auth\Http\Controllers\VerifyPhoneNumberNotificationController;
 |
 */
 
-Route::prefix('/auth')->group(function () {
-  Route::middleware('guest')->post('/register', [RegisteredUserController::class, 'store']);
-  Route::middleware('guest')->post('/login', [AuthenticatedTokenController::class, 'store']);
-  Route::middleware('guest')->post('/reset-password', [ResetPasswordController::class, 'store']);
-  
-  Route::middleware('auth:sanctum')->post('/logout', [AuthenticatedTokenController::class, 'destroy']);
-  // WIP
-  Route::middleware('auth:sanctum')->post('/phone/verification-notification', [VerifyPhoneNumberController::class, 'store']);
-  Route::middleware('auth:sanctum')->post('verify-phone/{id}/{hash}', [VerifyPhoneNumberNotificationController::class, 'store']);
+Route::group(['middleware' => 'guest'], function () {
+  Route::post('/register', RegisteredUserController::class);
+  Route::post('/login', [AuthenticatedTokenController::class, 'store']);
+  Route::post('/forgot-password', ForgotPasswordController::class);
+  Route::post('/reset-password', ResetPasswordController::class);
+});
+
+Route::group(['middleware' => 'auth:sanctum'], function () {
+  Route::post('/logout', [AuthenticatedTokenController::class, 'destroy']);
+  Route::post('/generate-otp', GenerateOtpController::class);
+  Route::post('/verify-otp', VerifyOtpController::class);
+
+  Route::post('/ping', fn() => response('ping'));
 });

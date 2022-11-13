@@ -2,6 +2,7 @@
 
 namespace Modules\Auth\Services;
 
+use App\Exceptions\InvalidOtpException;
 use Modules\Auth\Entities\User;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
@@ -9,6 +10,7 @@ use Illuminate\Support\Str;
 use Illuminate\Support\Facades\Password;
 use Illuminate\Auth\AuthenticationException;
 use Illuminate\Validation\ValidationException;
+use Modules\Auth\Entities\VerificationCode;
 
 class AuthService
 {
@@ -57,6 +59,50 @@ class AuthService
     return true;
   }
 
+
+  /**
+   * Generate new otp for user.
+   *
+   * @param  Array $resetPasswordData
+   * @return Boolean
+   */
+  public static function generateOtp(User $user)
+  {
+    $verificationCode = VerificationCode::where('user_id', $user->id)->latest()->first();
+
+    if ($verificationCode && now()->isBefore($verificationCode->expire_at)) {
+      return $verificationCode;
+    }
+
+    return VerificationCode::create([
+      'user_id' => $user->id,
+      'otp' => rand(123456, 999999),
+      'expire_at' => now()->addMinutes(VerificationCode::EXPIRY)
+    ]);
+  }
+
+  /**
+   * Verify user otp.
+   *
+   * @param  Array $resetPasswordData
+   * @return Boolean
+   */
+  public static function verifyOtp(User $user, $otp)
+  {
+    $verificationCode = VerificationCode::where('user_id', $user->id)->where('otp', $otp)->first();
+
+    if (!isset($verificationCode) || now()->isAfter($verificationCode->expire_at)) {
+      throw new InvalidOtpException();
+    }
+
+    $verificationCode->update(['expire_at' => now()]);
+    $user->phone_verified_at = now();
+    $user->save();
+
+    return true;
+  }
+
+
   /**
    * Reset current user password.
    *
@@ -65,27 +111,13 @@ class AuthService
    */
   public static function resetPassword($resetPasswordData)
   {
-    // Here we will attempt to reset the user's password. If it is successful we
-    // will update the password on an actual user model and persist it to the
-    // database. Otherwise we will parse the error and return the response.
-    $status = Password::reset(
-      $resetPasswordData,
-      function ($user) use($resetPasswordData){
-        $user->forceFill([
-          'password' => Hash::make($resetPasswordData['password']),
-          'remember_token' => Str::random(60),
-        ])->save();
-
-        // event(new PasswordReset($user));
-      }
-    );
-
-    if ($status != Password::PASSWORD_RESET) {
-      throw ValidationException::withMessages([
-        'email' => [__($status)],
-      ]);
+    $user = User::where('phone', $resetPasswordData['phone'])->first();
+    if(self::verifyOtp($user, $resetPasswordData['otp'])){
+      return $user->forceFill([
+            'password' => Hash::make($resetPasswordData['password']),
+            'remember_token' => Str::random(60),
+          ])->save();
     }
-
-    return true;
+    return false;
   }
 }

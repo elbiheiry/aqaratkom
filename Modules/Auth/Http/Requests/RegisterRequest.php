@@ -49,7 +49,33 @@ class RegisterRequest extends FormRequest
                 'required',
                 'exists:roles,name',
                 'not_in:admin'
-                ]
+            ],
+            'whatsapp_number' => [
+                'required_if:type,marketer,company',
+                'regex:' . config('regex_validation.phone')
+            ],
+            'advertisement_number' => [
+                'required_if:type,marketer',
+            ],
+            'commercial_register_number'  => [
+                'required_if:type,company',
+            ],
+            'logo'  => [
+                'image',
+                'required_if:type,company',
+            ],
+            'description'  => [
+                'string',
+                'required_if:type,company',
+            ],
+            'lat' => [
+                'numeric',
+                'required_if:type,company',
+            ],
+            'long' => [
+                'numeric',
+                'required_if:type,company',
+            ],
         ];
     }
 

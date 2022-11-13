@@ -4,9 +4,11 @@ namespace Modules\Auth\Http\Controllers;
 
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
-use Illuminate\Routing\Controller;
-use Modules\Auth\Http\Requests\ResetPasswordRequest;
+use App\Http\Controllers\Controller;
+use Modules\Auth\Entities\User;
 use Modules\Auth\Services\AuthService;
+use Modules\Auth\Http\Requests\ResetPasswordRequest;
+use Modules\Auth\Transformers\UserResource;
 
 class ResetPasswordController extends Controller
 {
@@ -15,8 +17,12 @@ class ResetPasswordController extends Controller
      * @param Request $request
      * @return Response
      */
-    public function store(ResetPasswordRequest $request)
+    public function __invoke(ResetPasswordRequest $request)
     {
-       return AuthService::resetPassword($request->only('phone', 'password', 'password_confirmation', 'token'));
+        return AuthService::resetPassword($request->validated())?
+         new UserResource(User::where('phone', $request->phone)->first())
+         :
+         abort(400)
+        ;
     }
 }
