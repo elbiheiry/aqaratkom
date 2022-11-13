@@ -16,7 +16,7 @@ class AuthenticatedTokenControllerTest extends TestCase
     public function setUp(): void
     {
         parent::setUp();
-        $this->artisan('module:migrate-refresh --seed');
+        $this->artisan('module:migrate-fresh --seed');
     }
 
     /**

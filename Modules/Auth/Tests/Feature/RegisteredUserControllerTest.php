@@ -15,7 +15,7 @@ class RegisteredUserControllerTest extends TestCase
     public function setUp(): void
     {
         parent::setUp();
-        $this->artisan('module:migrate-refresh --seed');
+        $this->artisan('module:migrate-fresh --seed');
     }
 
     public function test_phone_number_is_unique()
@@ -54,10 +54,10 @@ class RegisteredUserControllerTest extends TestCase
             'api/v1/auth/register',
             [
                 'name' => 'john doe',
-                'phone' => '+9665415151',
+                'phone' => '+966541515223',
                 'email' => 'test@mail.com',
-                'password' => 'pa$sword',
-                'password_confirmation' => 'pa$sword',
+                'password' => 'Pa$sword1',
+                'password_confirmation' => 'Pa$sword1',
                 'type' => 'customer'
             ]
         )->assertJson(
@@ -68,8 +68,9 @@ class RegisteredUserControllerTest extends TestCase
                 'name',
                 'email',
                 'phone',
+                'token',
                 'created_at',
-                'updated_at'
+                'updated_at',
             ])
         );
     }
