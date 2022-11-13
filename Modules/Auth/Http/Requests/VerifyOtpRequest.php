@@ -14,7 +14,7 @@ class VerifyOtpRequest extends FormRequest
     public function rules()
     {
         return [
-            'otp' => ['required', 'numeric']
+            'otp' => ['required', 'numeric', 'digits:6']
         ];
     }
 
