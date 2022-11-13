@@ -4,6 +4,10 @@ namespace Modules\Role\Database\Seeders;
 
 use Illuminate\Database\Seeder;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Hash;
+use Modules\Auth\Entities\User;
+use Spatie\Permission\Models\Role;
 
 class RoleDatabaseSeeder extends Seeder
 {
@@ -14,8 +18,12 @@ class RoleDatabaseSeeder extends Seeder
      */
     public function run()
     {
-        Model::unguard();
-
+        // Model::unguard();
         // $this->call("OthersTableSeeder");
+
+        Role::create(['name' => 'admin']);
+        Role::create(['name' => 'customer']);
+        Role::create(['name' => 'marketer']);
+        Role::create(['name' => 'company']);
     }
 }
