@@ -2,6 +2,7 @@
 
 return [
 
+    'location_storage' => env('STORAGE_LOCATION', 'local'),
     /*
     |--------------------------------------------------------------------------
     | Default Filesystem Disk
@@ -39,7 +40,42 @@ return [
         'public' => [
             'driver' => 'local',
             'root' => storage_path('app/public'),
-            'url' => env('APP_URL').'/storage',
+            'url' => env('APP_URL') . '/storage',
+            'visibility' => 'public',
+            'throw' => false,
+        ],
+        'banners' => [
+            'driver' => 'local',
+            'root' => storage_path('app/public/banners'),
+            'url' => env('APP_URL') . '/storage/banners',
+            'visibility' => 'public',
+            'throw' => false,
+        ],
+        'estates' => [
+            'driver' => 'local',
+            'root' => storage_path('app/public/estates'),
+            'url' => env('APP_URL') . '/storage/estates',
+            'visibility' => 'public',
+            'throw' => false,
+        ],
+        'companies' => [
+            'driver' => 'local',
+            'root' => storage_path('app/public/companies'),
+            'url' => env('APP_URL') . '/storage/companies',
+            'visibility' => 'public',
+            'throw' => false,
+        ],
+        'categories' => [
+            'driver' => 'local',
+            'root' => storage_path('app/public/categories'),
+            'url' => env('APP_URL') . '/storage/categories',
+            'visibility' => 'public',
+            'throw' => false,
+        ],
+        'media' => [
+            'driver' => 'local',
+            'root' => storage_path('app/public/media'),
+            'url' => env('APP_URL') . '/storage/media',
             'visibility' => 'public',
             'throw' => false,
         ],
