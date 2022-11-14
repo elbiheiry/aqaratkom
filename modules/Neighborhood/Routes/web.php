@@ -10,7 +10,3 @@
 | contains the "web" middleware group. Now create something great!
 |
 */
-
-Route::prefix('neighborhood')->group(function() {
-    Route::get('/', 'NeighborhoodController@index');
-});
