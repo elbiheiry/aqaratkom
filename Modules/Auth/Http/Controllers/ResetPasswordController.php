@@ -19,10 +19,11 @@ class ResetPasswordController extends Controller
      */
     public function __invoke(ResetPasswordRequest $request)
     {
-        return AuthService::resetPassword($request->validated())?
-         new UserResource(User::where('phone', $request->phone)->first())
-         :
-         abort(400)
-        ;
+        if (AuthService::resetPassword($request->validated())) {
+            $user = User::where('phone', $request->phone)->first();
+            AuthService::createToken($user);
+            return new UserResource($user);
+        }
+        abort(400);
     }
 }
