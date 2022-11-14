@@ -14,8 +14,8 @@ class LoginRequest extends FormRequest
     public function rules()
     {
         return [
-            'phone' => ['required', 'regex:'.config('regex_validation.phone')],
-            'password' => ['required', 'string']
+            'phone' => ['required', 'string', 'regex:' . config('regex_validation.phone')],
+            'password' => ['required', 'string', 'min:8', 'max:120']
         ];
     }
 

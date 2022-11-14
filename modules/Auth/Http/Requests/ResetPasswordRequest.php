@@ -26,6 +26,7 @@ class ResetPasswordRequest extends FormRequest
                 'required',
                 'string',
                 'confirmed',
+                'max:120',
                 Password::min(8)
                     ->letters()
                     ->mixedCase()
