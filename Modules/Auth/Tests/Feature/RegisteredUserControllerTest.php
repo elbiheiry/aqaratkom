@@ -5,6 +5,7 @@ namespace Modules\Auth\Tests\Feature;
 use Illuminate\Foundation\Testing\DatabaseMigrations;
 use Illuminate\Testing\Fluent\AssertableJson;
 use Modules\Auth\Entities\User;
+use Illuminate\Support\Str;
 use Tests\TestCase;
 
 
@@ -29,7 +30,8 @@ class RegisteredUserControllerTest extends TestCase
                 'phone' => '+966541515113',
                 'password' => 'password',
                 'password_confirmation' => 'password',
-                'type' => 'customer'
+                'type' => 'customer',
+                'mobile_token' => Str::random(60)
             ]
         )->assertStatus(422);
     }
@@ -43,7 +45,8 @@ class RegisteredUserControllerTest extends TestCase
                 'phone' => '+9665415113',
                 'password' => 'pa$sword',
                 'password_confirmation' => '',
-                'type' => 'customer'
+                'type' => 'customer',
+                'mobile_token' => Str::random(60)
             ]
         )->assertStatus(422);
     }
@@ -58,7 +61,9 @@ class RegisteredUserControllerTest extends TestCase
                 'email' => 'test@mail.com',
                 'password' => 'Pa$sword1',
                 'password_confirmation' => 'Pa$sword1',
-                'type' => 'customer'
+                'type' => 'customer',
+                'otp' => 12324,
+                'mobile_token' => Str::random(60)
             ]
         )->assertJson(
             fn (AssertableJson $json) =>
