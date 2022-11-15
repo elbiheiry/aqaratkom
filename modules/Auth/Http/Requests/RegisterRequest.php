@@ -55,6 +55,15 @@ class RegisterRequest extends FormRequest
                 'exists:roles,name',
                 'not_in:admin'
             ],
+            'otp' => [
+                'required',
+                'numeric',
+                'digits:6'
+            ],
+            'mobile_token' => [
+                'required',
+                'string'
+            ],
             'whatsapp_number' => [
                 'required_if:type,marketer,company',
                 'string',
@@ -93,7 +102,6 @@ class RegisterRequest extends FormRequest
                 'numeric',
             ],
             'long' => [
-
                 'required_if:type,company',
                 'numeric',
             ],

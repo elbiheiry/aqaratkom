@@ -24,12 +24,11 @@ Route::group(['middleware' => 'guest'], function () {
   Route::post('/login', [AuthenticatedTokenController::class, 'store']);
   Route::post('/forgot-password', ForgotPasswordController::class);
   Route::post('/reset-password', ResetPasswordController::class);
+  Route::post('/generate-otp', GenerateOtpController::class);
 });
 
 Route::group(['middleware' => 'auth:sanctum'], function () {
   Route::post('/logout', [AuthenticatedTokenController::class, 'destroy']);
-  Route::post('/generate-otp', GenerateOtpController::class);
-  Route::post('/verify-otp', VerifyOtpController::class);
 
   Route::post('/ping', fn() => response('ping'));
 });

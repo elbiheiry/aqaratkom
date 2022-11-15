@@ -7,9 +7,7 @@ use Modules\Auth\Entities\User;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Str;
-use Illuminate\Support\Facades\Password;
 use Illuminate\Auth\AuthenticationException;
-use Illuminate\Validation\ValidationException;
 use Modules\Auth\Entities\VerificationCode;
 
 class AuthService
@@ -22,8 +20,11 @@ class AuthService
      */
     public static function register($newUserData)
     {
+        self::verifyOtp($newUserData['phone'], $newUserData['otp']);
         $user = User::create($newUserData);
-        $user->token = $user->createToken('access token')->plainTextToken;
+        $user->phone_verified_at = now();
+        $user->save();
+
         return $user;
     }
 
@@ -33,7 +34,7 @@ class AuthService
      * @param  Array  $credentials
      * @return Auth\Entities\User|Boolean User instance or false
      */
-    public static function login($credentials)
+    public static function login($credentials, $mobileToken)
     {
         if (!Auth::attempt($credentials)) {
             throw new AuthenticationException();
@@ -41,9 +42,9 @@ class AuthService
 
         // Revoke old token
         $user = User::where('phone', $credentials['phone'])->first();
+        $user->update(['mobile_token' => $mobileToken]);
         $user->tokens()->where('name', 'access token')->delete();
 
-        static::createToken($user);
         return $user;
     }
 
@@ -60,26 +61,22 @@ class AuthService
     }
 
 
-    public static function createToken(User &$user)
-    {
-        $user->token = $user->createToken('access token')->plainTextToken;
-    }
     /**
      * Generate new otp for user.
      *
      * @param  Array $resetPasswordData
      * @return Boolean
      */
-    public static function generateOtp(User $user)
+    public static function generateOtp($phone)
     {
-        $verificationCode = VerificationCode::where('user_id', $user->id)->latest()->first();
-
+        $verificationCode = VerificationCode::where('phone', $phone)->latest()->first();
         if ($verificationCode && now()->isBefore($verificationCode->expire_at)) {
+            $verificationCode->phone = $phone;
             return $verificationCode;
         }
 
         return VerificationCode::create([
-            'user_id' => $user->id,
+            'phone' => $phone,
             'otp' => rand(123456, 999999),
             'expire_at' => now()->addMinutes(VerificationCode::EXPIRY)
         ]);
@@ -91,20 +88,19 @@ class AuthService
      * @param  Array $resetPasswordData
      * @return Boolean
      */
-    public static function verifyOtp(User $user, $otp)
+    public static function verifyOtp($phone, $otp)
     {
         $verificationCode = VerificationCode::select(['expire_at', 'id'])
-            ->where('user_id', $user->id)
-            ->where('otp', $otp)
-            ->first();
+            ->where([
+                ['phone', $phone],
+                ['otp', $otp]
+            ])->first();
 
         if (!isset($verificationCode) || now()->isAfter($verificationCode->expire_at)) {
             throw new InvalidOtpException();
         }
 
-        $verificationCode->update(['expire_at' => now()]);
-        $user->phone_verified_at = now();
-        $user->save();
+        $verificationCode->delete();
 
         return true;
     }
@@ -119,7 +115,7 @@ class AuthService
     public static function resetPassword($resetPasswordData)
     {
         $user = User::where('phone', $resetPasswordData['phone'])->first();
-        if (self::verifyOtp($user, $resetPasswordData['otp'])) {
+        if (self::verifyOtp($resetPasswordData['phone'], $resetPasswordData['otp'])) {
             return $user->forceFill([
                 'password' => Hash::make($resetPasswordData['password']),
                 'remember_token' => Str::random(60),

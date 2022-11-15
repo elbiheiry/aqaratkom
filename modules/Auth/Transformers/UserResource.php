@@ -22,7 +22,8 @@ class UserResource extends JsonResource
             'name' => $this->name,
             'email' => $this->email,
             'phone' => $this->phone,
-            'token' => $this->token,
+            'token' => $this->createToken('access token')->plainTextToken
+,
             // 'created_at' => $this->created_at,
             // 'updated_at' => $this->updated_at,
         ];

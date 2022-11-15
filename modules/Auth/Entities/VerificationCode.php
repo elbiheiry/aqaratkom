@@ -9,7 +9,12 @@ class VerificationCode extends Model
 {
     use HasFactory;
 
-    protected $fillable = ['user_id', 'otp', 'expire_at'];
+    protected $fillable = ['phone', 'otp', 'expire_at'];
+
+    protected $casts = [
+        'expire_at' => 'datetime:Y-m-d H:i:s',
+        'otp' => 'integer'
+    ];
 
     const EXPIRY = 2;
 

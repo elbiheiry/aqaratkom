@@ -28,7 +28,8 @@ class User extends Authenticatable
         'email',
         'phone',
         'password',
-        'type'
+        'type',
+        'mobile_token'
     ];
 
     /**
