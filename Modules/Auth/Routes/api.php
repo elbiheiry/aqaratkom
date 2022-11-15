@@ -6,7 +6,6 @@ use Modules\Auth\Http\Controllers\ForgotPasswordController;
 use Modules\Auth\Http\Controllers\GenerateOtpController;
 use Modules\Auth\Http\Controllers\RegisteredUserController;
 use Modules\Auth\Http\Controllers\ResetPasswordController;
-use Modules\Auth\Http\Controllers\VerifyOtpController;
 
 /*
 |--------------------------------------------------------------------------
