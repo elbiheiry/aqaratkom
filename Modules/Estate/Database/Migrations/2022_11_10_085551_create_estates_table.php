@@ -22,6 +22,7 @@ return new class extends Migration
             $table->foreignId('city_id')->references('id')->on('cities')->cascadeOnDelete();
             $table->foreignId('neighborhood_id')->references('id')->on('neighborhoods')->cascadeOnDelete();
             $table->unsignedInteger('age')->default(0);
+            $table->unsignedInteger('bed_room')->default(0);
             $table->boolean('is_building')->default(false);
             $table->boolean('is_furniture')->default(false);
             $table->decimal('lat', 10, 7)->index();

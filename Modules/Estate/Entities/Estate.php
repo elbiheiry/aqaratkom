@@ -19,6 +19,7 @@ class Estate extends Model
         'city_id',
         'neighborhood_id',
         'age',
+        'bed_room',
         'is_building',
         'is_furniture',
         'lat',

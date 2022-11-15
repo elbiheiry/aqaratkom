@@ -7,6 +7,7 @@ use Illuminate\Database\Seeder;
 use Modules\Category\Database\Seeders\CategoryDatabaseSeeder;
 use Modules\Category\Database\Seeders\FeaturedCategoryDatabaseSeeder;
 use Modules\City\Database\Seeders\CityDatabaseSeeder;
+use Modules\Estate\Database\Seeders\EstateDatabaseSeeder;
 use Modules\Neighborhood\Database\Seeders\NeighborhoodDatabaseSeeder;
 
 class DatabaseSeeder extends Seeder
@@ -22,6 +23,7 @@ class DatabaseSeeder extends Seeder
         $this->call(NeighborhoodDatabaseSeeder::class);
         $this->call(CategoryDatabaseSeeder::class);
         $this->call(FeaturedCategoryDatabaseSeeder::class);
+        $this->call(EstateDatabaseSeeder::class);
         // \App\Models\User::factory(10)->create();
 
         // \App\Models\User::factory()->create([

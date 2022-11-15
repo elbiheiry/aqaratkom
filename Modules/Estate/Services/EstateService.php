@@ -3,15 +3,22 @@
 namespace Modules\Estate\Services;
 
 use Illuminate\Support\Facades\DB;
+use Illuminate\Http\Request;
 use Modules\Estate\DataTransferObject\EstatableDto;
 
 class EstateService
 {
 
-    public function create(EstatableDto $estatableDto, array $data)
+    public function __construct()
     {
-        DB::transaction(function(){
-            
+    }
+    public function create(EstatableDto $estatableDto, Request $request)
+    {
+
+        $estateData = $request->only('estate');
+        $validatorService = new EstateValidatorService($request->get('details'), 1);
+        $validatorService->validate();
+        DB::transaction(function () {
         });
     }
     public function filter()

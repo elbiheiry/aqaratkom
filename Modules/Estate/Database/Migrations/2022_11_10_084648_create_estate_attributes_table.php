@@ -17,7 +17,7 @@ return new class extends Migration
             $table->id();
             $table->string('name');
             $table->foreignId('category_id')->references('id')->on('categories')->cascadeOnDelete();
-            $table->enum('type', ['select', 'number', 'string']);
+            $table->enum('type', ['select', 'radio', 'number', 'string']);
             $table->timestamps();
         });
     }

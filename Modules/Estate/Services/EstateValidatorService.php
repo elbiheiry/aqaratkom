@@ -14,21 +14,26 @@ class EstateValidatorService
     }
     public function validate()
     {
+        $this->validateAttributes();
     }
     public function validateAttributes()
     {
         $attributesIDs = array_column($this->data, 'attribute');
+
         $attributes = DB::table('estate_attributes')
             ->select(['id', 'type', 'name'])
             ->where('category_id', $this->categoryID)
-            ->whereIn('id', $attributesIDs)
+            // ->whereIn('id', $attributesIDs)
             ->get()
             ->keyBy('id')
             ->toArray();
         $this->validateMissingAttributes($attributesIDs, $attributes);
         $attributesIDs = array_column($this->data, 'attribute');
+        $selectAttributes = array_filter($attributes, fn ($attribute) => $attribute->type == 'select' || $attribute->type == 'radio');
         //get the attributes of select type
         //ge the attributes of type input
+        $inputAttributes = \array_diff_key($attributes, $selectAttributes);
+        dd($inputAttributes);
     }
     public function formatMessages(array $keys)
     {
