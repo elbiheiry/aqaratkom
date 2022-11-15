@@ -9,6 +9,7 @@
         </testsuite>
         <testsuite name="Auth">
             <directory suffix="Test.php">./Modules/Auth/Tests/Feature</directory>
+        </testsuite>
         <testsuite name="City Unit">
             <directory suffix="Test.php">./Modules/City/Tests/Unit</directory>
         </testsuite>
