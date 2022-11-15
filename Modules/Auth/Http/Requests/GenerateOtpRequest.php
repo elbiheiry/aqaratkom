@@ -15,7 +15,10 @@ class GenerateOtpRequest extends FormRequest
     {
         return [
             'phone' => [
-                'required', 'string', 'regex:' . config('regex_validation.phone')
+                'required',
+                'string',
+                'unique:users,phone',
+                'regex:' . config('regex_validation.phone')
             ]
         ];
     }
