@@ -27,6 +27,7 @@ class AuthDatabaseSeeder extends Seeder
             'name' => 'Admin',
             'type' => 'admin',
             'phone' => '1111111111',
+            'mobile_token' => Str::random(150),
             'uuid' => Str::uuid(),
             'remember_token' => Str::random(10),
         ]);
@@ -40,6 +41,7 @@ class AuthDatabaseSeeder extends Seeder
             'name' => 'Customer',
             'type' => 'customer',
             'phone' => '+966512345678',
+            'mobile_token' => Str::random(150),
             'uuid' => Str::uuid(),
             'remember_token' => Str::random(10),
         ]);
@@ -52,6 +54,7 @@ class AuthDatabaseSeeder extends Seeder
             'email_verified_at' => now(),
             'type' => 'marketer',
             'password' => Hash::make('12345678'), // password
+            'mobile_token' => Str::random(150),
             'uuid' => Str::uuid(),
             'remember_token' => Str::random(10),
         ]);

@@ -14,9 +14,33 @@ class LoginRequest extends FormRequest
     public function rules()
     {
         return [
-            'phone' => ['required', 'string', 'regex:' . config('regex_validation.phone')],
-            'password' => ['required', 'string', 'min:8', 'max:120']
+            'phone' => [
+                'required',
+                'string',
+                'regex:' . config('regex_validation.phone')
+            ],
+
+            'password' => [
+                'required',
+                'string',
+                'min:8',
+                'max:120'
+            ],
+
+            'mobile_token' => [
+                'required',
+                'string'
+            ],
         ];
+    }
+
+    /**
+     * .
+     * @return array
+     */
+    public function credentials()
+    {
+        return $this->only(['phone', 'password']);;
     }
 
     /**

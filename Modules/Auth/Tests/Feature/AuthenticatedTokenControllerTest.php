@@ -30,7 +30,7 @@ class AuthenticatedTokenControllerTest extends TestCase
         
         $this->postJson(
             'api/v1/auth/login',
-            ['phone' => $user->phone, 'password' => 'password']
+            ['phone' => $user->phone, 'password' => 'password', 'mobile_token'=> $user->mobile_token]
         )->assertJson(['token' => true]);
        
     }

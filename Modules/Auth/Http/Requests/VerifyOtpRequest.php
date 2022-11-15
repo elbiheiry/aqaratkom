@@ -14,7 +14,10 @@ class VerifyOtpRequest extends FormRequest
     public function rules()
     {
         return [
-            'otp' => ['required', 'numeric', 'digits:6']
+            'otp' => ['required', 'numeric', 'digits:6'],
+            'phone' => [
+                'required', 'string', 'regex:' . config('regex_validation.phone')
+            ]
         ];
     }
 
