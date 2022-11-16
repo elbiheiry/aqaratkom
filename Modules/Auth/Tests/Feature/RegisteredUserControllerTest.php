@@ -5,6 +5,7 @@ namespace Modules\Auth\Tests\Feature;
 use Illuminate\Foundation\Testing\DatabaseMigrations;
 use Illuminate\Testing\Fluent\AssertableJson;
 use Modules\Auth\Entities\User;
+use Illuminate\Support\Str;
 use Tests\TestCase;
 
 
@@ -15,7 +16,7 @@ class RegisteredUserControllerTest extends TestCase
     public function setUp(): void
     {
         parent::setUp();
-        $this->artisan('module:migrate-refresh --seed');
+        $this->artisan('module:migrate-fresh --seed');
     }
 
     public function test_phone_number_is_unique()
@@ -29,7 +30,8 @@ class RegisteredUserControllerTest extends TestCase
                 'phone' => '+966541515113',
                 'password' => 'password',
                 'password_confirmation' => 'password',
-                'type' => 'customer'
+                'type' => 'customer',
+                'mobile_token' => Str::random(60)
             ]
         )->assertStatus(422);
     }
@@ -43,7 +45,8 @@ class RegisteredUserControllerTest extends TestCase
                 'phone' => '+9665415113',
                 'password' => 'pa$sword',
                 'password_confirmation' => '',
-                'type' => 'customer'
+                'type' => 'customer',
+                'mobile_token' => Str::random(60)
             ]
         )->assertStatus(422);
     }
@@ -54,11 +57,13 @@ class RegisteredUserControllerTest extends TestCase
             'api/v1/auth/register',
             [
                 'name' => 'john doe',
-                'phone' => '+9665415151',
+                'phone' => '+966541515223',
                 'email' => 'test@mail.com',
-                'password' => 'pa$sword',
-                'password_confirmation' => 'pa$sword',
-                'type' => 'customer'
+                'password' => 'Pa$sword1',
+                'password_confirmation' => 'Pa$sword1',
+                'type' => 'customer',
+                'otp' => 12324,
+                'mobile_token' => Str::random(60)
             ]
         )->assertJson(
             fn (AssertableJson $json) =>
@@ -68,8 +73,10 @@ class RegisteredUserControllerTest extends TestCase
                 'name',
                 'email',
                 'phone',
+
+                'token',
                 'created_at',
-                'updated_at'
+                'updated_at',
             ])
         );
     }

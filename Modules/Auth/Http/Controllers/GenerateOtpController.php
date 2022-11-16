@@ -5,7 +5,10 @@ namespace Modules\Auth\Http\Controllers;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
 use App\Http\Controllers\Controller;
+
+use Modules\Auth\Http\Requests\GenerateOtpRequest;
 use Modules\Auth\Services\AuthService;
+use Modules\Auth\Transformers\OtpResource;
 
 class GenerateOtpController extends Controller
 {
@@ -14,11 +17,12 @@ class GenerateOtpController extends Controller
      * @param Request $request
      * @return Response
      */
-    public function __invoke(Request $request)
-    {
-       $otp = AuthService::generateOtp($request->user());
-    //    Send OTP via sms
 
-    return $otp;
+    public function __invoke(GenerateOtpRequest $request)
+    {
+        $otp = AuthService::generateOtp($request->phone);
+        //    Send OTP via sms
+
+        return new OtpResource($otp);
     }
 }

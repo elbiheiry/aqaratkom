@@ -6,6 +6,7 @@ use Modules\Category\Entities\FeaturedCategory;
 
 uses(Tests\TestCase::class);
 test('test_featured_categories_route_return_success', function () {
+    $this->artisan('module:migrate-fresh --seed');
     $response = $this->getJson('/api/v1/featured-category');
 
     $response->assertStatus(200)

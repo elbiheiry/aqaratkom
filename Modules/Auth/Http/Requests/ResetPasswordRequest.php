@@ -26,12 +26,14 @@ class ResetPasswordRequest extends FormRequest
                 'required',
                 'string',
                 'confirmed',
+                'max:120',
                 Password::min(8)
                     ->letters()
                     ->mixedCase()
                     ->numbers()
             ],
-            'otp' => ['required', 'numeric']
+
+            'otp' => ['required', 'numeric', 'digits:6']
         ];
     }
 
@@ -45,3 +47,4 @@ class ResetPasswordRequest extends FormRequest
         return true;
     }
 }
+

@@ -7,6 +7,7 @@ use Modules\Auth\Entities\User;
 use App\Http\Controllers\Controller;
 use Modules\Auth\Services\AuthService;
 use Modules\Auth\Http\Requests\ForgotPasswordRequest;
+use Modules\Auth\Transformers\OtpResource;
 
 class ForgotPasswordController extends Controller
 {
@@ -17,9 +18,9 @@ class ForgotPasswordController extends Controller
      */
     public function __invoke(ForgotPasswordRequest $request)
     {
-        $user = User::where('phone', $request->phone)->first();
-        $otp = AuthService::generateOtp($user);
+
+        $otp = AuthService::generateOtp($request->phone);
         // Send OTP SMS
-        return $otp;
+        return new OtpResource($otp);
     }
 }

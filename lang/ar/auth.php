@@ -34,7 +34,9 @@ return [
     'profile' => 'الملف الشخصي',
     'unauthenticated' => 'برجاء تسجيل الدخول',
     'reset_password' => 'اعادة تعيين كلمة المرور',
-    'send_reset_link' => 'ارسال لينك اعادة التعيين'
+    'send_reset_link' => 'ارسال لينك اعادة التعيين',
+    'blocked' => 'تم حظر هذا الحساب'
+
 
 
 ];

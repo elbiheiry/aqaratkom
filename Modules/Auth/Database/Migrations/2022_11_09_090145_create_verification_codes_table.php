@@ -15,7 +15,7 @@ return new class extends Migration
     {
         Schema::create('verification_codes', function (Blueprint $table) {
             $table->id();
-            $table->foreignId('user_id')->nullable()->constrained();
+            $table->string('phone');
             $table->string('otp', 6);
             $table->timestamp('expire_at')->nullable();
             $table->timestamps();
