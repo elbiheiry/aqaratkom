@@ -11,6 +11,6 @@
 |
 */
 
-Route::prefix('aucsion')->group(function() {
-    Route::get('/', 'AucsionController@index');
+Route::prefix('auction')->group(function() {
+    Route::get('/', 'AuctionController@index');
 });

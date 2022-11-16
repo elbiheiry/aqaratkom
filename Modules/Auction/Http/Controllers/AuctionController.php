@@ -1,12 +1,12 @@
 <?php
 
-namespace Modules\Aucsion\Http\Controllers;
+namespace Modules\Auction\Http\Controllers;
 
 use Illuminate\Contracts\Support\Renderable;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 
-class AucsionController extends Controller
+class AuctionController extends Controller
 {
     /**
      * Display a listing of the resource.
@@ -14,7 +14,7 @@ class AucsionController extends Controller
      */
     public function index()
     {
-        return view('aucsion::index');
+        return view('auction::index');
     }
 
     /**
@@ -23,7 +23,7 @@ class AucsionController extends Controller
      */
     public function create()
     {
-        return view('aucsion::create');
+        return view('auction::create');
     }
 
     /**
@@ -43,7 +43,7 @@ class AucsionController extends Controller
      */
     public function show($id)
     {
-        return view('aucsion::show');
+        return view('auction::show');
     }
 
     /**
@@ -53,7 +53,7 @@ class AucsionController extends Controller
      */
     public function edit($id)
     {
-        return view('aucsion::edit');
+        return view('auction::edit');
     }
 
     /**

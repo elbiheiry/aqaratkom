@@ -1,11 +1,11 @@
 <?php
 
-namespace Modules\Aucsion\Database\Seeders;
+namespace Modules\Auction\Database\Seeders;
 
 use Illuminate\Database\Seeder;
 use Illuminate\Database\Eloquent\Model;
 
-class AucsionDatabaseSeeder extends Seeder
+class AuctionDatabaseSeeder extends Seeder
 {
     /**
      * Run the database seeds.

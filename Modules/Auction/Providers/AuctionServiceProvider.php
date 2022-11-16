@@ -1,21 +1,21 @@
 <?php
 
-namespace Modules\Aucsion\Providers;
+namespace Modules\Auction\Providers;
 
 use Illuminate\Support\ServiceProvider;
 use Illuminate\Database\Eloquent\Factory;
 
-class AucsionServiceProvider extends ServiceProvider
+class AuctionServiceProvider extends ServiceProvider
 {
     /**
      * @var string $moduleName
      */
-    protected $moduleName = 'Aucsion';
+    protected $moduleName = 'Auction';
 
     /**
      * @var string $moduleNameLower
      */
-    protected $moduleNameLower = 'aucsion';
+    protected $moduleNameLower = 'auction';
 
     /**
      * Boot the application events.
