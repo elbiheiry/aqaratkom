@@ -15,6 +15,7 @@ class ForgotPasswordRequest extends FormRequest
     {
         return [
             'phone' => [
+
                 'required', 'string', 'exists:users,phone', 'regex:' . config('regex_validation.phone')
             ]
         ];
@@ -29,4 +30,5 @@ class ForgotPasswordRequest extends FormRequest
     {
         return true;
     }
+
 }

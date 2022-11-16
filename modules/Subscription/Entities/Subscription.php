@@ -1,0 +1,23 @@
+<?php
+
+namespace Modules\Subscription\Entities;
+
+use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Modules\Subscription\Enums\SubscriptionStatusEnum;
+
+class Subscription extends Model
+{
+    use HasFactory;
+
+    protected $fillable = ['status', 'start_at', 'end_at'];
+    protected $casts = ['stats' => SubscriptionStatusEnum::class];
+    
+    public function user(){
+        return $this->belongsTo(User::class);
+    }
+
+    public function package(){
+        return $this->belongsTo(Package::class);
+    }
+}

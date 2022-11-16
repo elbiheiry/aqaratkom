@@ -32,6 +32,7 @@ class ResetPasswordRequest extends FormRequest
                     ->mixedCase()
                     ->numbers()
             ],
+
             'otp' => ['required', 'numeric', 'digits:6']
         ];
     }
@@ -46,3 +47,4 @@ class ResetPasswordRequest extends FormRequest
         return true;
     }
 }
+

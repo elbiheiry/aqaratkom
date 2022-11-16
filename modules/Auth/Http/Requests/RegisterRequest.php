@@ -17,6 +17,7 @@ class RegisterRequest extends FormRequest
     public function rules()
     {
         return [
+
             'name' =>
             [
                 'required',
@@ -30,6 +31,7 @@ class RegisterRequest extends FormRequest
                 'email',
                 'unique:users,email'
             ],
+
             'phone' =>
             [
                 'required',
@@ -55,6 +57,7 @@ class RegisterRequest extends FormRequest
                 'exists:roles,name',
                 'not_in:admin'
             ],
+
             'otp' => [
                 'required',
                 'numeric',

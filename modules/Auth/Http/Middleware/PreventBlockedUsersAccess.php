@@ -18,7 +18,8 @@ class PreventBlockedUsersAccess
     public function handle(Request $request, Closure $next)
     {
         if ($request->user() && $request->user()->is_blocked) {
-            return response()->json(['message' => 'your account has been blocked'], Response::HTTP_FORBIDDEN);
+
+            return response()->json(['message' => __('auth.blocked')], Response::HTTP_FORBIDDEN);
         }
         return $next($request);
     }
