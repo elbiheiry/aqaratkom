@@ -7,6 +7,7 @@ use Modules\Auth\Database\Seeders\AuthDatabaseSeeder;
 use Modules\Category\Database\Seeders\CategoryDatabaseSeeder;
 use Modules\Category\Database\Seeders\FeaturedCategoryDatabaseSeeder;
 use Modules\City\Database\Seeders\CityDatabaseSeeder;
+use Modules\Estate\Database\Seeders\EstateDatabaseSeeder;
 use Modules\Neighborhood\Database\Seeders\NeighborhoodDatabaseSeeder;
 use Modules\Subscription\Database\Seeders\SubscriptionDatabaseSeeder;
 use Modules\Role\Database\Seeders\RoleDatabaseSeeder;
@@ -27,6 +28,7 @@ class DatabaseSeeder extends Seeder
         $this->call(NeighborhoodDatabaseSeeder::class);
         $this->call(CategoryDatabaseSeeder::class);
         $this->call(FeaturedCategoryDatabaseSeeder::class);
+        $this->call(EstateDatabaseSeeder::class);
         $this->call(SubscriptionDatabaseSeeder::class);
 
         // \App\Models\User::factory(10)->create();

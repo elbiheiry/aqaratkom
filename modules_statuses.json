@@ -12,5 +12,6 @@
     "Neighborhood": true,
     "Favorite": true,
     "Setting": true,
-    "Media": true
+    "Media": true,
+    "Estate": true
 }
