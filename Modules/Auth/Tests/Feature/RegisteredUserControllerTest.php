@@ -73,6 +73,7 @@ class RegisteredUserControllerTest extends TestCase
                 'name',
                 'email',
                 'phone',
+
                 'token',
                 'created_at',
                 'updated_at',

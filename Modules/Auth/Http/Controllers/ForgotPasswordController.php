@@ -18,6 +18,7 @@ class ForgotPasswordController extends Controller
      */
     public function __invoke(ForgotPasswordRequest $request)
     {
+
         $otp = AuthService::generateOtp($request->phone);
         // Send OTP SMS
         return new OtpResource($otp);

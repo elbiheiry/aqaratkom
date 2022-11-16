@@ -18,6 +18,7 @@ class AuthenticatedTokenController extends Controller
      */
     public function store(LoginRequest $request)
     {
+
         return new UserResource(AuthService::login($request->credentials(), $request->mobile_token));
     }
 

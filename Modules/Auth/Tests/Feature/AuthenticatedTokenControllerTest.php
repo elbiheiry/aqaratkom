@@ -16,6 +16,7 @@ class AuthenticatedTokenControllerTest extends TestCase
     public function setUp(): void
     {
         parent::setUp();
+
         $this->artisan('module:migrate-fresh --seed');
     }
 
@@ -30,6 +31,7 @@ class AuthenticatedTokenControllerTest extends TestCase
         
         $this->postJson(
             'api/v1/auth/login',
+
             ['phone' => $user->phone, 'password' => 'password', 'mobile_token'=> $user->mobile_token]
         )->assertJson(['token' => true]);
        

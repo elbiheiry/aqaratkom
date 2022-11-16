@@ -14,6 +14,7 @@ class LoginRequest extends FormRequest
     public function rules()
     {
         return [
+
             'phone' => [
                 'required',
                 'string',
@@ -35,6 +36,7 @@ class LoginRequest extends FormRequest
     }
 
     /**
+
      * .
      * @return array
      */

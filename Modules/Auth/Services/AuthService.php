@@ -12,6 +12,7 @@ use Modules\Auth\Entities\VerificationCode;
 
 class AuthService
 {
+
     /**
      * Register new users.
      *

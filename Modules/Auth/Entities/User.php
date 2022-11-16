@@ -9,6 +9,9 @@ use Illuminate\Notifications\Notifiable;
 use Laravel\Sanctum\HasApiTokens;
 use Spatie\Permission\Traits\HasRoles;
 use Illuminate\Support\Str;
+use Modules\Subscription\Entities\Subscription;
+
+
 class User extends Authenticatable
 {
     use HasApiTokens, HasFactory, Notifiable, HasRoles;
@@ -28,6 +31,7 @@ class User extends Authenticatable
         'email',
         'phone',
         'password',
+
         'type',
         'mobile_token'
     ];
@@ -106,4 +110,18 @@ class User extends Authenticatable
         return $this->hasOne(CompanyProfile::class);
     }
 
+        /**
+     * Get user subscriptions.
+     */
+    public function subscriptions()
+    {
+        return $this->hasMany(Subscription::class);
+    }
+
+    /**
+     * Get current active subscription.
+     */
+    public function activeSubscription(){
+        return $this->subscriptions()->whereStatus('approved')->latest()->first();
+    }
 }

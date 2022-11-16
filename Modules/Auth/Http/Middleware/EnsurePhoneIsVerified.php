@@ -20,6 +20,7 @@ class EnsurePhoneIsVerified
     {
         if (!$request->user() || !$request->user()->phone_verified_at)
         {
+
             return response()->json(['message' => __('auth.not_verified')], Response::HTTP_FORBIDDEN);
         }
 
