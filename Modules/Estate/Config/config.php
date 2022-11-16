@@ -6,7 +6,7 @@ return [
         'estate'                    => 'required|array',
         'estate.city'               => 'required|numeric|exists:cities,id',
         'estate.category'           => 'required|numeric|exists:categories,id',
-        'estate.neighborhood'       => 'required|numeric|exists:neighborhoods,id',
+        'estate.neighborhood'       => 'nullable|numeric|exists:neighborhoods,id',
         'estate.title'              => 'required|string|min:3|max:120',
         'estate.description'        => 'required|string|min:3|max:2000',
         'estate.area'               => 'required|numeric|min:1',

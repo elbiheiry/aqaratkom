@@ -44,4 +44,8 @@ class Estate extends Model
     {
         return $this->hasMany(EstateDetail::class);
     }
+    public function media(): \Illuminate\Database\Eloquent\Relations\HasMany
+    {
+        return $this->hasMany(EstateMedia::class);
+    }
 }

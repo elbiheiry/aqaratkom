@@ -20,7 +20,7 @@ return new class extends Migration
             $table->string('area');
             $table->foreignId('category_id')->references('id')->on('categories')->cascadeOnDelete();
             $table->foreignId('city_id')->references('id')->on('cities')->cascadeOnDelete();
-            $table->foreignId('neighborhood_id')->references('id')->on('neighborhoods')->cascadeOnDelete();
+            $table->foreignId('neighborhood_id')->nullable()->references('id')->on('neighborhoods')->cascadeOnDelete();
             $table->unsignedInteger('age')->default(0);
             $table->unsignedInteger('bed_room')->default(0);
             $table->boolean('is_building')->default(false);
