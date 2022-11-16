@@ -1,0 +1,44 @@
+<?php
+
+use Illuminate\Database\Migrations\Migration;
+use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\Schema;
+
+return new class extends Migration
+{
+    /**
+     * Run the migrations.
+     *
+     * @return void
+     */
+    public function up()
+    {
+        Schema::create('estates', function (Blueprint $table) {
+            $table->id();
+            $table->string('title');
+            $table->text('description');
+            $table->string('area');
+            $table->foreignId('category_id')->references('id')->on('categories')->cascadeOnDelete();
+            $table->foreignId('city_id')->references('id')->on('cities')->cascadeOnDelete();
+            $table->foreignId('neighborhood_id')->nullable()->references('id')->on('neighborhoods')->cascadeOnDelete();
+            $table->unsignedInteger('age')->default(0);
+            $table->unsignedInteger('bed_room')->default(0);
+            $table->boolean('is_building')->default(false);
+            $table->boolean('is_furniture')->default(false);
+            $table->decimal('lat', 10, 7)->index();
+            $table->decimal('long', 10, 7)->index();
+            $table->morphs('estatable');
+            $table->timestamps();
+        });
+    }
+
+    /**
+     * Reverse the migrations.
+     *
+     * @return void
+     */
+    public function down()
+    {
+        Schema::dropIfExists('estates');
+    }
+};

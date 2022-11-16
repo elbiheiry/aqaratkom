@@ -3,7 +3,7 @@
 use App\Helpers\FCMHelper;
 use Illuminate\Support\Facades\Route;
 use Illuminate\Support\Facades\Storage;
-
+use Illuminate\Support\Str;
 /*
 |--------------------------------------------------------------------------
 | Web Routes
@@ -16,5 +16,6 @@ use Illuminate\Support\Facades\Storage;
 */
 
 Route::get('/', function () {
+    dd(Str::uuid()->toString());
     return view('welcome');
 });
