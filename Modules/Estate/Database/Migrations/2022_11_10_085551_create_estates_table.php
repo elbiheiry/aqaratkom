@@ -27,7 +27,7 @@ return new class extends Migration
             $table->boolean('is_furniture')->default(false);
             $table->decimal('lat', 10, 7)->index();
             $table->decimal('long', 10, 7)->index();
-            $table->morphs('estatable');
+            // $table->morphs('estatable');
             $table->timestamps();
         });
     }

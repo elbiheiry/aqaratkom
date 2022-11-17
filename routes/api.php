@@ -39,7 +39,7 @@ Route::post('estate/test', function (Request $request) {
         $request->get('details'),
         $request->get('media'),
     );
-    $service->createOrUpdate($dto, $request);
+    return $service->createOrUpdate($request);
 });
 
 Route::put("estate/{estate}", function (Request $request, Estate $estate) {
@@ -50,5 +50,5 @@ Route::put("estate/{estate}", function (Request $request, Estate $estate) {
         $request->get('details'),
         $request->get('media'),
     );
-    $service->createOrUpdate($estate, $request);
+    $service->createOrUpdate($request, $estate);
 });

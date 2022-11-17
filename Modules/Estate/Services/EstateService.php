@@ -23,19 +23,13 @@ class EstateService
     {
     }
 
-    public function createOrUpdate(EstatableDto|Estate $estatableDto, EstateDto $estateDto)
+    public function createOrUpdate(EstateDto $estateDto, Estate $estate = null): Estate
     {
         $estateDetailsService   = new EstateDetailService($estateDto->estate['category'], $estateDto->details);
         $media                  = $estateDto->media;
         $this->addAdditionalData($estateDto->estate);
         $this->estateData['is_building'] = $estateDetailsService->isBuilding;
-        $estate = null;
-        if ($estatableDto instanceof EstatableDto) {
-            $this->addEstatableData($estatableDto);
-        } else {
-            $estate = $estatableDto;
-        }
-        DB::transaction(function () use ($estateDetailsService, $media, $estate) {
+        DB::transaction(function () use ($estateDetailsService, $media, &$estate) {
             if (\is_null($estate))
                 $estate = Estate::create($this->estateData);
             else
@@ -46,6 +40,7 @@ class EstateService
             );
             $this->moveMedia($estate, $media);
         });
+        return $estate;
     }
     public function addAdditionalData(array $estateData)
     {
@@ -55,14 +50,6 @@ class EstateService
             'category_id' => $estateData['category'],
             'neighborhood_id' => isset($estateData['neighborhood']) ? $estateData['neighborhood'] : null,
 
-        ];
-    }
-
-    public function addEstatableData(EstatableDto $estatableDto)
-    {
-        $this->estateData = [
-            ...$this->estateData,
-            ...$estatableDto->toArray(),
         ];
     }
     public function moveMedia(Estate $estate, array $media)
