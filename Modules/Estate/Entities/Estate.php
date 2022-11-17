@@ -24,8 +24,8 @@ class Estate extends Model
         'is_furniture',
         'lat',
         'long',
-        'estatable_id',
-        'estatable_type',
+        // 'estatable_id',
+        // 'estatable_type',
     ];
 
     public function city(): \Illuminate\Database\Eloquent\Relations\BelongsTo
