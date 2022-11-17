@@ -1,0 +1,39 @@
+<?php
+
+namespace Modules\Auction\Entities;
+
+use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Modules\Estate\Entities\Estate;
+use Illuminate\Support\Str;
+
+class Auction extends Model
+{
+    use HasFactory;
+
+    protected $fillable = ['initial_price', 'top_price', 'end_at'];
+
+    protected static function newFactory()
+    {
+        return \Modules\Auction\Database\factories\AuctionFactory::new();
+    }
+
+    public static function boot()
+    {
+        parent::boot();
+
+        static::creating(function ($model) {
+            $model->uuid = Str::uuid();
+        });
+    }
+
+    public function estate()
+    {
+        return $this->belongsTo(Estate::class);
+    }
+
+    public function bids()
+    {
+        return $this->hasMany(Bid::class);
+    }
+}

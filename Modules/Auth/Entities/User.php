@@ -9,6 +9,7 @@ use Illuminate\Notifications\Notifiable;
 use Laravel\Sanctum\HasApiTokens;
 use Spatie\Permission\Traits\HasRoles;
 use Illuminate\Support\Str;
+use Modules\Auction\Entities\Bid;
 use Modules\Subscription\Entities\Subscription;
 
 
@@ -123,5 +124,13 @@ class User extends Authenticatable
      */
     public function activeSubscription(){
         return $this->subscriptions()->whereStatus('approved')->latest()->first();
+    }
+
+    /**
+     * Get user bids.
+     */
+    public function bids()
+    {
+        return $this->hasMany(Bid::class);
     }
 }
