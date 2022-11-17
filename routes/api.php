@@ -4,6 +4,7 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 use Illuminate\Support\Facades\Storage;
 use Modules\Estate\DataTransferObject\EstatableDto;
+use Modules\Estate\DataTransferObject\EstateDto;
 use Modules\Estate\Entities\Estate;
 use Modules\Estate\Services\EstateService;
 
@@ -33,5 +34,21 @@ Route::post('estate/test', function (Request $request) {
     $request->validate(config('estate.validation_rules'));
     $service = new EstateService();
     $dto = new EstatableDto(Estate::class, 1);
-    $service->create($dto, $request);
+    $request = new EstateDto(
+        $request->get('estate'),
+        $request->get('details'),
+        $request->get('media'),
+    );
+    $service->createOrUpdate($dto, $request);
+});
+
+Route::put("estate/{estate}", function (Request $request, Estate $estate) {
+    $request->validate(config('estate.validation_rules'));
+    $service = new EstateService();
+    $request = new EstateDto(
+        $request->get('estate'),
+        $request->get('details'),
+        $request->get('media'),
+    );
+    $service->createOrUpdate($estate, $request);
 });

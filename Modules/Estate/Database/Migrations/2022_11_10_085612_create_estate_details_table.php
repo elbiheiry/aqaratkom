@@ -20,6 +20,7 @@ return new class extends Migration
             $table->enum('type', ['select', 'user_value']);
             $table->foreignId('estate_attribute_value_id')->nullable()->references('id')->on('estate_attribute_values')->cascadeOnDelete();
             $table->json('value'); //{value:"",type:""} type=>number , string
+            $table->unique(['estate_id', 'estate_attribute_id'], 'estate_unique');
             $table->timestamps();
         });
     }
