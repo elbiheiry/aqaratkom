@@ -4,9 +4,8 @@ namespace Modules\Estate\Services;
 
 use Illuminate\Support\Facades\DB;
 use Illuminate\Http\Request;
-use Modules\Category\Entities\Category;
 use Modules\Estate\DataTransferObject\EstatableDto;
-use Modules\Estate\DataTransferObject\EstateDetailsDto;
+use Modules\Estate\DataTransferObject\EstateDto;
 use Modules\Estate\Entities\Estate;
 use Modules\Media\Entities\Media;
 
@@ -19,61 +18,39 @@ class EstateService
      * 3)insert details
      * 4)move media
      */
+    private array $estateData;
     public function __construct()
     {
     }
-    public function create(EstatableDto $estatableDto, Request $request)
+
+    public function createOrUpdate(EstateDto $estateDto, Estate $estate = null): Estate
     {
-        $estateData = $request->get('estate');
-        $category = $request->get('estate')['category'];
-        $estateDetails = $request->get('details');
-        $media = $request->get('media');
-        $validatorService = new EstateValidatorService($estateDetails, $category);
-        $isBuilding = $this->isCategoryBuilding($category);
-        if ($isBuilding)
-            $validatorService->validateCategoryAttributes($request->all());
-        $validatorService->validate();
-        $estateDetailDto = new EstateDetailsDto(null, $estateDetails, $validatorService->getAttributes());
-        DB::transaction(function () use ($estateData, $isBuilding, $estatableDto, $estateDetailDto, $media) {
-            $estateData = [
-                ...$estateData,
-                'city_id' => $estateData['city'],
-                'category_id' => $estateData['category'],
-                'neighborhood_id' => isset($estateData['neighborhood']) ? $estateData['neighborhood'] : null,
-                'is_building' => $isBuilding,
-                ...$estatableDto->toArray(),
-            ];
-            $estate = Estate::create($estateData);
-            $estateDetailDto->estateID = $estate->id;
-            $formattedDetails = $this->format($estateDetailDto);
-            $estate->details()->insert($formattedDetails);
+        $estateDetailsService   = new EstateDetailService($estateDto->estate['category'], $estateDto->details);
+        $media                  = $estateDto->media;
+        $this->addAdditionalData($estateDto->estate);
+        $this->estateData['is_building'] = $estateDetailsService->isBuilding;
+        DB::transaction(function () use ($estateDetailsService, $media, &$estate) {
+            if (\is_null($estate))
+                $estate = Estate::create($this->estateData);
+            else
+                $estate->update($this->estateData);
+            $estate->details()->upsert(
+                $estateDetailsService->create($this->estateData['category'], $estate->id),
+                ['estate_id', 'estate_attribute_id']
+            );
             $this->moveMedia($estate, $media);
         });
+        return $estate;
     }
+    public function addAdditionalData(array $estateData)
+    {
+        $this->estateData = [
+            ...$estateData,
+            'city_id' => $estateData['city'],
+            'category_id' => $estateData['category'],
+            'neighborhood_id' => isset($estateData['neighborhood']) ? $estateData['neighborhood'] : null,
 
-    public function format(EstateDetailsDto $estateDetailDto)
-    {
-        $formattedDetails = [];
-        foreach ($estateDetailDto->estateDetails as $value) {
-            $type = $estateDetailDto->estateAttributes[$value['attribute']]->type;
-            $isUserDefinedAttribute = $type == 'number' || $type == 'string';
-            $attributeValue = $isUserDefinedAttribute ? [
-                'value' => $value['value'],
-                'type' => $type,
-            ] : [];
-            $formattedDetails[] = [
-                'estate_id' => $estateDetailDto->estateID,
-                'estate_attribute_id' => $value['attribute'],
-                'type' => !$isUserDefinedAttribute ? "select" : "user_value",
-                'estate_attribute_value_id' => $isUserDefinedAttribute ? null : $value['value'],
-                'value' => \json_encode($attributeValue),
-            ];
-        }
-        return $formattedDetails;
-    }
-    public function isCategoryBuilding(int $categoryID)
-    {
-        return Category::select(['is_building'])->find($categoryID)->is_building;
+        ];
     }
     public function moveMedia(Estate $estate, array $media)
     {
@@ -86,5 +63,8 @@ class EstateService
             })->toArray();
         $estate->media()->insert($formattedMedia);
         Media::whereIn('uuid', $media)->delete();
+    }
+    public function prepare()
+    {
     }
 }

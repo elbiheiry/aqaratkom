@@ -6,6 +6,7 @@ use Exception;
 use Illuminate\Support\Arr;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\ValidationException;
+use Modules\Estate\DataTransferObject\EstateDetailsDto;
 
 class EstateValidatorService
 {
@@ -25,9 +26,8 @@ class EstateValidatorService
      * 3)check the value is relate to the attribute or not
      * for the user defined attributes , validate against specific rule
      */
-    public function __construct(protected array $data, protected int $categoryID)
+    public function __construct(protected EstateDetailsDto $estateDetails, protected int $categoryID)
     {
-        $this->data = Arr::keyBy($this->data, 'attribute');
         $this->attributes = DB::table('estate_attributes')
             ->select(['id', 'type', 'name'])
             ->where('category_id', $this->categoryID)
@@ -46,8 +46,7 @@ class EstateValidatorService
 
     private function validateMissingAttributes()
     {
-        $attributesIDs = \array_keys($this->data);
-        $diffAttributes = \array_diff_key($this->attributes, \array_flip($attributesIDs));
+        $diffAttributes = \array_diff_key($this->attributes, \array_flip($this->estateDetails->getIDs()));
         $this->throwException($diffAttributes);
     }
 
@@ -57,7 +56,7 @@ class EstateValidatorService
         $invalidValues = [];
         foreach ($values as $key => $value) {
             $attribute = $this->selectAttributes[$key];
-            if (!isset($value[$this->data[$key]['value']])) {
+            if (!isset($value[$this->estateDetails->getValue($key)])) {
                 $invalidValues[] = $attribute;
             }
         }
@@ -69,7 +68,7 @@ class EstateValidatorService
         $rules = \array_fill_keys($attributeNames, $rule);
         $validatingData = [];
         foreach ($attributes as $key => $value) {
-            $validatingData[$value->name] = $this->data[$key]['value'];
+            $validatingData[$value->name] = $this->estateDetails->getValue($key);
         }
         validator()->make($validatingData, $rules)->validate();
     }

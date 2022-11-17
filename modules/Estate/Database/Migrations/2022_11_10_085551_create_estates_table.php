@@ -17,17 +17,17 @@ return new class extends Migration
             $table->id();
             $table->string('title');
             $table->text('description');
-            $table->string('area');
+            $table->unsignedBigInteger('area');
             $table->foreignId('category_id')->references('id')->on('categories')->cascadeOnDelete();
             $table->foreignId('city_id')->references('id')->on('cities')->cascadeOnDelete();
             $table->foreignId('neighborhood_id')->nullable()->references('id')->on('neighborhoods')->cascadeOnDelete();
             $table->unsignedInteger('age')->default(0);
-            $table->unsignedInteger('bed_room')->default(0);
+            $table->unsignedInteger('bedroom')->default(0);
             $table->boolean('is_building')->default(false);
             $table->boolean('is_furniture')->default(false);
             $table->decimal('lat', 10, 7)->index();
             $table->decimal('long', 10, 7)->index();
-            $table->morphs('estatable');
+            // $table->morphs('estatable');
             $table->timestamps();
         });
     }

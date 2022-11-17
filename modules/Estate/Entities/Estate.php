@@ -19,13 +19,13 @@ class Estate extends Model
         'city_id',
         'neighborhood_id',
         'age',
-        'bed_room',
+        'bedroom',
         'is_building',
         'is_furniture',
         'lat',
         'long',
-        'estatable_id',
-        'estatable_type',
+        // 'estatable_id',
+        // 'estatable_type',
     ];
 
     public function city(): \Illuminate\Database\Eloquent\Relations\BelongsTo
