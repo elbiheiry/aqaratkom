@@ -33,7 +33,6 @@ Route::post('estate/test', function (Request $request) {
 */
     $request->validate(config('estate.validation_rules'));
     $service = new EstateService();
-    $dto = new EstatableDto(Estate::class, 1);
     $request = new EstateDto(
         $request->get('estate'),
         $request->get('details'),

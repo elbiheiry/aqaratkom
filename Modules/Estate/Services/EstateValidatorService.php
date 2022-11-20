@@ -26,28 +26,20 @@ class EstateValidatorService
      * 3)check the value is relate to the attribute or not
      * for the user defined attributes , validate against specific rule
      */
-    public function __construct(protected EstateDetailsDto $estateDetails, protected int $categoryID)
+    public function __construct(protected EstateDetailsDto $estateDetailsDto)
     {
-        $this->attributes = DB::table('estate_attributes')
-            ->select(['id', 'type', 'name'])
-            ->where('category_id', $this->categoryID)
-            ->get()
-            ->keyBy('id')
-            ->toArray();
-        $this->filter();
     }
     public function validate()
     {
         $this->validateMissingAttributes();
         $this->validateSelectAttributeValues();
-        $this->validateInputAttributes('required|numeric|min:1|max:100', $this->numberAttributes);
-        $this->validateInputAttributes('required|string|min:3|max:120', $this->stringAttributes);
+        $this->validateInputAttributes('required|numeric|min:1|max:100', $this->estateDetailsDto->getNumberAttributes());
+        $this->validateInputAttributes('required|string|min:3|max:120', $this->estateDetailsDto->getStringAttributes());
     }
 
     private function validateMissingAttributes()
     {
-        $diffAttributes = \array_diff_key($this->attributes, \array_flip($this->estateDetails->getIDs()));
-        $this->throwException($diffAttributes);
+        $this->throwException($this->estateDetailsDto->getMissingAttributes());
     }
 
     private function validateSelectAttributeValues()
@@ -55,8 +47,8 @@ class EstateValidatorService
         $values = $this->getSelectValues();
         $invalidValues = [];
         foreach ($values as $key => $value) {
-            $attribute = $this->selectAttributes[$key];
-            if (!isset($value[$this->estateDetails->getValue($key)])) {
+            $attribute = $this->estateDetailsDto->getSelectAttribute($key);
+            if (!isset($value[$this->estateDetailsDto->getValue($key)])) {
                 $invalidValues[] = $attribute;
             }
         }
@@ -68,7 +60,7 @@ class EstateValidatorService
         $rules = \array_fill_keys($attributeNames, $rule);
         $validatingData = [];
         foreach ($attributes as $key => $value) {
-            $validatingData[$value->name] = $this->estateDetails->getValue($key);
+            $validatingData[$value->name] = $this->estateDetailsDto->getValue($key);
         }
         validator()->make($validatingData, $rules)->validate();
     }
@@ -92,7 +84,7 @@ class EstateValidatorService
     {
         return DB::table('estate_attribute_values')
             ->select(['id', 'estate_attribute_id'])
-            ->whereIn('estate_attribute_id', array_keys($this->selectAttributes))
+            ->whereIn('estate_attribute_id', array_keys($this->estateDetailsDto->getSelectAttributes()))
             ->get()
             ->groupBy('estate_attribute_id')
             ->map(function ($value) {
@@ -100,21 +92,6 @@ class EstateValidatorService
             })
             ->toArray();
     }
-    public function getAttributes()
-    {
-        return $this->attributes;
-    }
-    private function filter()
-    {
-        $this->selectAttributes
-            = array_filter($this->attributes, fn ($attribute) => $attribute->type == 'select' || $attribute->type == 'radio');
-        $inputAttributes = array_diff_key($this->attributes, $this->selectAttributes);
-        $this->numberAttributes
-            = array_filter($inputAttributes, fn ($attribute) => $attribute->type == 'number');
-        $this->stringAttributes =
-            array_filter($inputAttributes, fn ($attribute) => $attribute->type == 'string');
-    }
-
     public function validateCategoryAttributes(array $data)
     {
         validator()
