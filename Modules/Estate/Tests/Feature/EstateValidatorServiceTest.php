@@ -30,16 +30,16 @@ beforeEach(function () {
     $this->attributes = json_decode($json, true);
 });
 test('test_estate_service_will_not_return_error', function () {
-    $dto = new EstateDetailsDto($this->attributes);
-    $service = new  EstateValidatorService($dto, 1);
+    $dto = new EstateDetailsDto(1, $this->attributes);
+    $service = new  EstateValidatorService($dto);
     $service->validate();
     $this->assertTrue(true);
 })->group('estate');
 
 test('test_estate_service_will_return_error_of_missing_attributes_exception', function () {
     unset($this->attributes[3]);
-    $dto = new EstateDetailsDto($this->attributes);
-    $service = new  EstateValidatorService($dto, 1);
+    $dto = new EstateDetailsDto(1, $this->attributes);
+    $service = new  EstateValidatorService($dto);
     $service->validate();
     $this->expectException(ValidationException::class);
 })
@@ -47,30 +47,30 @@ test('test_estate_service_will_return_error_of_missing_attributes_exception', fu
     ->throws(ValidationException::class);
 test('test_estate_service_will_throw_exception_with_predefined_invalid_user_values', function () {
     $this->attributes[3]['value'] = 10;
-    $dto = new EstateDetailsDto($this->attributes);
-    $service = new  EstateValidatorService($dto, 1);
+    $dto = new EstateDetailsDto(1, $this->attributes);
+    $service = new  EstateValidatorService($dto);
     $service->validate();
     $this->expectException(ValidationException::class);
 })->group('estate')
     ->throws(ValidationException::class);
 test('test_estate_service_will_not_throw_exception_with_predefined_user_values', function () {
-    $dto = new EstateDetailsDto($this->attributes);
-    $service = new  EstateValidatorService($dto, 1);
+    $dto = new EstateDetailsDto(1, $this->attributes);
+    $service = new  EstateValidatorService($dto);
     $service->validate();
     $this->assertTrue(true);
 })->group('estate');
 test('test_estate_service_will_throw_exception_with_invalid_input_values', function () {
     $this->attributes[1]['value'] = 'test';
-    $dto = new EstateDetailsDto($this->attributes);
-    $service = new  EstateValidatorService($dto, 1);
+    $dto = new EstateDetailsDto(1, $this->attributes);
+    $service = new  EstateValidatorService($dto);
     $service->validate();
     $this->expectException(ValidationException::class);
 })->group('estate')
     ->throws(ValidationException::class);
 test('test_estate_service_will_not_throw_exception_with_input_values', function () {
     $this->attributes[1]['value'] = 50;
-    $dto = new EstateDetailsDto($this->attributes);
-    $service = new  EstateValidatorService($dto, 1);
+    $dto = new EstateDetailsDto(1, $this->attributes);
+    $service = new  EstateValidatorService($dto);
     $service->validate();
     $this->assertTrue(true);
 })->group('estate');
