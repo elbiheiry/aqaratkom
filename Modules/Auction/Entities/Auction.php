@@ -11,7 +11,17 @@ class Auction extends Model
 {
     use HasFactory;
 
-    protected $fillable = ['initial_price', 'top_price', 'end_at'];
+    protected $fillable = ['initial_price', 'top_price', 'estate_id', 'end_at'];
+
+    /**
+     * Get the route key for the model.
+     *
+     * @return string
+     */
+    public function getRouteKeyName()
+    {
+        return 'uuid';
+    }
 
     protected static function newFactory()
     {

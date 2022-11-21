@@ -7,7 +7,7 @@ use Illuminate\Http\Response;
 use App\Http\Controllers\Controller;
 use Modules\Auth\Services\AuthService;
 use Modules\Auth\Http\Requests\LoginRequest;
-use Modules\Auth\Transformers\UserResource;
+use Modules\Auth\Transformers\AuthUserResource;
 
 class AuthenticatedTokenController extends Controller
 {
@@ -19,7 +19,7 @@ class AuthenticatedTokenController extends Controller
     public function store(LoginRequest $request)
     {
 
-        return new UserResource(AuthService::login($request->credentials(), $request->mobile_token));
+        return new AuthUserResource(AuthService::login($request->credentials(), $request->mobile_token));
     }
 
     /**

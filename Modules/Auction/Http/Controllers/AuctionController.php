@@ -5,31 +5,25 @@ namespace Modules\Auction\Http\Controllers;
 use Illuminate\Contracts\Support\Renderable;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
+use Modules\Auction\Entities\Auction;
+use Modules\Auction\Services\AuctionService;
+use Modules\Auction\Transformers\AuctionResource;
 
 class AuctionController extends Controller
 {
     /**
      * Display a listing of the resource.
-     * @return Renderable
+     * @return Illuminate\Support\Facades\Response
      */
     public function index()
     {
-        return view('auction::index');
-    }
-
-    /**
-     * Show the form for creating a new resource.
-     * @return Renderable
-     */
-    public function create()
-    {
-        return view('auction::create');
+        return AuctionResource::collection(AuctionService::getAll())->collection;
     }
 
     /**
      * Store a newly created resource in storage.
      * @param Request $request
-     * @return Renderable
+     * @return Illuminate\Support\Facades\Response
      */
     public function store(Request $request)
     {
@@ -38,29 +32,29 @@ class AuctionController extends Controller
 
     /**
      * Show the specified resource.
-     * @param int $id
-     * @return Renderable
+     * @param string $uuid
+     * @return Illuminate\Support\Facades\Response
      */
-    public function show($id)
+    public function show(Auction $auction)
     {
-        return view('auction::show');
+        return new AuctionResource($auction);
     }
 
     /**
      * Show the form for editing the specified resource.
      * @param int $id
-     * @return Renderable
+     * @return Illuminate\Support\Facades\Response
      */
     public function edit($id)
     {
-        return view('auction::edit');
+        // 
     }
 
     /**
      * Update the specified resource in storage.
      * @param Request $request
      * @param int $id
-     * @return Renderable
+     * @return Illuminate\Support\Facades\Response
      */
     public function update(Request $request, $id)
     {
@@ -70,7 +64,7 @@ class AuctionController extends Controller
     /**
      * Remove the specified resource from storage.
      * @param int $id
-     * @return Renderable
+     * @return Illuminate\Support\Facades\Response
      */
     public function destroy($id)
     {

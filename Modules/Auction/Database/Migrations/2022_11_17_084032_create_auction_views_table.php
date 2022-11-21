@@ -15,8 +15,8 @@ return new class extends Migration
     {
         Schema::create('auction_views', function (Blueprint $table) {
             $table->id();
-            $table->foreignId('user_id')->nullable()->constrained();
-            $table->foreignId('auction_id')->nullable()->constrained();
+            $table->foreignId('user_id')->constrained()->cascadeOnDelete();
+            $table->foreignId('auction_id')->constrained()->cascadeOnDelete();
             $table->timestamps();
         });
     }

@@ -9,6 +9,16 @@ use Symfony\Component\HttpFoundation\Response;
 
 class AuctionService
 {
+  /**
+   * Get all auctions.
+   *
+   * @return Illuminate\Database\Eloquent\Collection
+   */
+  public static function getAll()
+  {
+    return Auction::orderBy('created_at', 'DESC')->get();
+  }
+
 
   /**
    * Create new auction.
@@ -19,7 +29,7 @@ class AuctionService
    */
   public static function create(Estate $estate, $auctionData)
   {
-    return $estate->auctions()->create($auctionData);
+    return $estate->auction()->create($auctionData);
   }
 
   /**
@@ -29,7 +39,7 @@ class AuctionService
    * @param  Array  $auctionData
    * @return \Modules\Auction\Entities\Auction
    */
-  public static function update(Auction $auction, $auctionData)
+  public static function update(Auction &$auction, $auctionData)
   {
     return $auction->update($auctionData);
   }
@@ -50,7 +60,7 @@ class AuctionService
    * @param \Modules\Auction\Entities\Auction $auction
    * @return \Modules\Auction\Entities\Auction $auction
    */
-  public static function terminate(Auction $auction)
+  public static function terminate(Auction &$auction)
   {
     if (self::inProcess($auction)) {
       throw new Exception(__('messages.auction_is_already_closed'), Response::HTTP_BAD_REQUEST);
@@ -67,6 +77,6 @@ class AuctionService
    */
   public static function inProcess(Auction $auction)
   {
-    return $auction->is_closed || now()->isAfter($auction->end_at);
+    return !($auction->is_closed || now()->isAfter($auction->end_at));
   }
 }
