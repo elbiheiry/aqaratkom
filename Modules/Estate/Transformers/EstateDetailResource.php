@@ -14,6 +14,9 @@ class EstateDetailResource extends JsonResource
      */
     public function toArray($request)
     {
-        return parent::toArray($request);
+        return [
+            'title' => $this->attribute->name,
+            'value' => (string)$this->attributeValue?->value ?? $this->value['value']
+        ];
     }
 }

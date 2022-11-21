@@ -2,6 +2,7 @@
 
 namespace Modules\Estate\Entities;
 
+use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
@@ -18,4 +19,13 @@ class EstateDetail extends Model
     protected $casts = [
         'value' => 'array',
     ];
+
+    public function attribute(): \Illuminate\Database\Eloquent\Relations\BelongsTo
+    {
+        return $this->belongsTo(EstateAttribute::class);
+    }
+    public function attributeValue(): \Illuminate\Database\Eloquent\Relations\BelongsTo
+    {
+        return $this->belongsTo(EstateAttributeValue::class);
+    }
 }

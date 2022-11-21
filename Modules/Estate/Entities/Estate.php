@@ -24,6 +24,7 @@ class Estate extends Model
         'is_furniture',
         'lat',
         'long',
+        'address',
         // 'estatable_id',
         // 'estatable_type',
     ];

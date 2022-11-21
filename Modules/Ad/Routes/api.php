@@ -1,6 +1,8 @@
 <?php
 
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Route;
+use Modules\Ad\Http\Controllers\Api\AdController;
 
 /*
 |--------------------------------------------------------------------------
@@ -13,6 +15,4 @@ use Illuminate\Http\Request;
 |
 */
 
-Route::middleware('auth:api')->get('/ad', function (Request $request) {
-    return $request->user();
-});
+Route::apiResource('ad', AdController::class)->middleware('auth:sanctum');
