@@ -36,6 +36,7 @@ beforeEach(function () {
             "description" => "nsddjh jasdhkjadkahjsjksadha",
             "area" => 1000,
             "age" => 1,
+            'address' => 'Riyad',
             "is_furniture" => true,
             "bedroom" => 4,
             "lat" => 32.93893,

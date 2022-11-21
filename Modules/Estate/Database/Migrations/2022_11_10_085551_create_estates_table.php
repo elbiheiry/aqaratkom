@@ -16,6 +16,7 @@ return new class extends Migration
         Schema::create('estates', function (Blueprint $table) {
             $table->id();
             $table->string('title');
+            $table->string('address');
             $table->text('description');
             $table->unsignedBigInteger('area');
             $table->foreignId('category_id')->references('id')->on('categories')->cascadeOnDelete();

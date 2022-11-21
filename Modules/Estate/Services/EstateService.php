@@ -36,15 +36,15 @@ class EstateService
         $this->addAdditionalData($estateDto->estate);
         $this->estateData['is_building'] = $isBuilding;
         DB::transaction(function () use ($estateDetailsService, $estateDto, &$estate) {
-            if (\is_null($estate))
+            if (\is_null($estate)) {
                 $estate = Estate::create($this->estateData);
-            else
+                $this->moveMedia($estate, $estateDto->media);
+            } else
                 $estate->update($this->estateData);
             $estate->details()->upsert(
                 $estateDetailsService->create($estate->id),
                 ['estate_id', 'estate_attribute_id']
             );
-            $this->moveMedia($estate, $estateDto->media);
         });
         return $estate;
     }

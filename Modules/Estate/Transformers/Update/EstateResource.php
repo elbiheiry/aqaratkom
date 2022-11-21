@@ -1,0 +1,33 @@
+<?php
+
+namespace Modules\Estate\Transformers\Update;
+
+use Illuminate\Http\Resources\Json\JsonResource;
+
+class EstateResource extends JsonResource
+{
+    /**
+     * Transform the resource into an array.
+     *
+     * @param  \Illuminate\Http\Request
+     * @return array
+     */
+    public function toArray($request)
+    {
+        return [
+            'area'          => $this->area,
+            'title'         => $this->title,
+            'address'       => $this->address,
+            'category'      => $this->category,
+            'city'          => $this->city,
+            'description'   => $this->description,
+            'age'           => $this->age,
+            'lat'           => $this->lat,
+            'long'          => $this->long,
+            'bedroom'       => $this->bedroom,
+            'is_furniture'  => $this->is_furniture,
+            'media'         => EstateMediaResource::collection($this->media),
+            'details'       => EstateDetailResource::collection($this->details),
+        ];
+    }
+}
