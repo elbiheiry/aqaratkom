@@ -30,21 +30,23 @@ class SubscriptionServiceTest extends TestCase
         $this->assertEquals('pending', $subscription->status->value);
     }
 
-    public function test_subscription_lasts_for_expected_period(){
+    public function test_subscription_lasts_for_expected_period()
+    {
         $user = User::factory()->create();
         $yearlyPackage = Package::whereType('yearly')->first();
         $yearlySubscription = SubscriptionService::subscribe($user, $yearlyPackage);
         $monthsCount = $yearlySubscription->end_at->diffInMonths(now());
         $this->assertEquals(11, $monthsCount);
 
-        
+
         $anotherUser = User::factory()->create();
         $monthlyPackage = Package::whereType('monthly')->first();
         $monthlySubscription = SubscriptionService::subscribe($anotherUser, $monthlyPackage);
         $this->assertEquals(now()->addMonth(1)->format('Y-m-d'), $monthlySubscription->end_at->format('Y-m-d'));
     }
 
-    public function test_subscribing_in_new_package_change_the_old_package_status_to_suspended(){
+    public function test_subscribing_in_new_package_change_the_old_package_status_to_suspended()
+    {
         $user = User::factory()->create();
         $package = Package::first();
         $subscription = SubscriptionService::subscribe($user, $package);
@@ -53,6 +55,6 @@ class SubscriptionServiceTest extends TestCase
         $anotherPackage = Package::whereNot('id', $package->id)->first();
         SubscriptionService::subscribe($user, $anotherPackage);
         $subscription->refresh();
-        $this->assertEquals('suspended',$subscription->status);
+        $this->assertEquals('suspended', $subscription->status);
     }
 }

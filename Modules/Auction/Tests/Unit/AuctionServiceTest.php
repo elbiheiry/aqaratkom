@@ -23,44 +23,8 @@ class AuctionServiceTest extends TestCase
         $this->artisan('module:migrate-fresh --seed');
     }
 
-    public function test_new_auction_is_created_with_valid_data()
-    {
-        $category = Category::create([
-            'name' => 'CATEGORY NAME',
-            'icon' => 'ICON',
-            'is_building' => true
-        ]);
-
-        $city = City::create(['name' => 'CITY']);
-
-        $neighborhood = Neighborhood::create([
-            'city_id' => $city->id,
-            'name' => 'Neighborhood'
-        ]);
-
-        $estate = Estate::create([
-            'title' => 'NEW ESTATE',
-            'description' => 'NEW ESTATE DESCRIPTION',
-            'area' => '1231',
-            'category_id' => $category->id,
-            'city_id' => $city->id,
-            'neighborhood_id' => $neighborhood->id,
-            'address' => 'test address',
-            'age' => '3',
-            'bedroom' => '5',
-            'is_building' => true,
-            'is_furniture' => false,
-            'lat' => 1.3231,
-            'long' => 1.4414,
-        ]);
-
-        AuctionService::create($estate, [
-            'initial_price' => 30000,
-        ]);
-
-        $this->assertCount(1, Auction::all());
-    }
-
+    
+    
     public function test_auction_is_updated_with_valid_data()
     {
         $category = Category::create([

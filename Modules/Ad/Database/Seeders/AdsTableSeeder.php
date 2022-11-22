@@ -26,7 +26,7 @@ class AdsTableSeeder extends Seeder
             ])
             ->get();
         $cities = City::select(['id'])->get();
-        for ($i = 0; $i < 500; $i++) {
+        for ($i = 0; $i < 100; $i++) {
             $category = $categories->random();
             $estate = Estate::create([
                 "city_id" => $cities->random()->id,
