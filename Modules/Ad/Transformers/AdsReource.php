@@ -1,10 +1,10 @@
 <?php
 
-namespace Modules\Estate\Transformers\Update;
+namespace Modules\Ad\Transformers;
 
 use Illuminate\Http\Resources\Json\JsonResource;
 
-class EstateMediaResource extends JsonResource
+class AdsReource extends JsonResource
 {
     /**
      * Transform the resource into an array.
@@ -14,10 +14,6 @@ class EstateMediaResource extends JsonResource
      */
     public function toArray($request)
     {
-        return [
-            'type' => $this->type,
-            'url' => $this->formattedUrl,
-            'id' => $this->uuid,
-        ];
+        return parent::toArray($request);
     }
 }

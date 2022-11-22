@@ -16,7 +16,7 @@ class EstateDetailResource extends JsonResource
     {
         return [
             'title' => $this->attribute->name,
-            'value' => (string)$this->attributeValue?->value ?? $this->value['value']
+            'value' => $this->attributeValue?->value ?? $this->value['value'] . ""
         ];
     }
 }
