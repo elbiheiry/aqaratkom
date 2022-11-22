@@ -5,31 +5,48 @@ namespace Modules\Auction\Entities;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Modules\Auction\Enums\BidStatusEnum;
+use Modules\Auth\Entities\User;
 
 class Bid extends Model
 {
     use HasFactory;
 
-    protected $fillable = ['phone','name','amount', 'national_number', 'total'];
+    protected $fillable = ['phone', 'name', 'amount', 'national_number', 'total', 'user_id', 'auction_id'];
 
     protected $casts = ['status' => BidStatusEnum::class];
-    
+
     protected static function newFactory()
     {
         return \Modules\Auction\Database\factories\BidFactory::new();
     }
 
+
+    public static function boot()
+    {
+        parent::boot();
+
+        static::created(
+            function ($model) {
+                if($area = $model->auction->estate->area){
+                    $model->total = (double)$model->amount * $area;
+                    $model->save();
+                }
+            }
+        );
+    }
     /**
      * Get the user associated with the bid.
      */
-    public function user(){
+    public function user()
+    {
         return $this->belongsTo(User::class);
     }
 
     /**
      * Get the auction associated with the bid.
      */
-    public function auction(){
+    public function auction()
+    {
         return $this->belongsTo(Auction::class);
     }
 }

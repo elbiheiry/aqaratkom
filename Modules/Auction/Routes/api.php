@@ -1,6 +1,9 @@
 <?php
 
-use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Route;
+use Modules\Auction\Http\Controllers\AuctionController;
+use Modules\Auction\Http\Controllers\AuctionViewController;
+use Modules\Auction\Http\Controllers\BidController;
 
 /*
 |--------------------------------------------------------------------------
@@ -13,6 +16,10 @@ use Illuminate\Http\Request;
 |
 */
 
-Route::middleware('auth:api')->get('/auction', function (Request $request) {
-    return $request->user();
+
+Route::group(['middleware' => 'auth:sanctum'], function () {
+    Route::resource('auction', AuctionController::class)->only(['index', 'show']);
+    Route::get('auction/{auction}/bid', [BidController::class, 'show']);
+    Route::post('auction/{auction}/bid', [BidController::class, 'store']);
+    Route::post('auction-view', AuctionViewController::class);
 });

@@ -4,11 +4,24 @@ namespace Modules\Auction\Services;
 
 use Exception;
 use Modules\Auction\Entities\Auction;
+use Modules\Auction\Enums\BidStatusEnum;
 use Modules\Estate\Entities\Estate;
 use Symfony\Component\HttpFoundation\Response;
 
 class AuctionService
 {
+  /**
+   * Get all auctions.
+   *
+   * @return Illuminate\Database\Eloquent\Collection
+   */
+  public static function getAll($closed = null)
+  {
+    return $closed ?
+      Auction::closed()->orderBy('created_at', 'DESC')->paginate()
+      : Auction::orderBy('created_at', 'DESC')->paginate();
+  }
+
 
   /**
    * Create new auction.
@@ -19,7 +32,7 @@ class AuctionService
    */
   public static function create(Estate $estate, $auctionData)
   {
-    return $estate->auctions()->create($auctionData);
+    return $estate->auction()->create($auctionData);
   }
 
   /**
@@ -29,7 +42,7 @@ class AuctionService
    * @param  Array  $auctionData
    * @return \Modules\Auction\Entities\Auction
    */
-  public static function update(Auction $auction, $auctionData)
+  public static function update(Auction &$auction, $auctionData)
   {
     return $auction->update($auctionData);
   }
@@ -50,13 +63,12 @@ class AuctionService
    * @param \Modules\Auction\Entities\Auction $auction
    * @return \Modules\Auction\Entities\Auction $auction
    */
-  public static function terminate(Auction $auction)
+  public static function terminate(Auction &$auction)
   {
-    if (self::inProcess($auction)) {
-      throw new Exception(__('messages.auction_is_already_closed'), Response::HTTP_BAD_REQUEST);
-    }
-
-    return self::update($auction, ['is_closed' => 1, 'end_at' => now()]);
+    self::checkIfClosed($auction);
+    self::update($auction, ['is_closed' => 1, 'end_at' => now()]);
+    $auction->bids()->update(['status' => BidStatusEnum::CLOSED]);
+    return true;
   }
 
   /**
@@ -67,6 +79,12 @@ class AuctionService
    */
   public static function inProcess(Auction $auction)
   {
-    return $auction->is_closed || now()->isAfter($auction->end_at);
+    return !($auction->is_closed || now()->isAfter($auction->end_at));
+  }
+
+  public static function checkIfClosed(Auction $auction)
+  {
+    if (!self::inProcess($auction))
+      throw new Exception(__('messages.auction_is_already_closed'), Response::HTTP_BAD_REQUEST);
   }
 }

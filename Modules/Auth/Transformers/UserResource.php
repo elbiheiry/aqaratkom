@@ -17,16 +17,10 @@ class UserResource extends JsonResource
     public function toArray($request)
     {
         return [
-
-            // 'id' => $this->id,
             'id' => $this->uuid,
             'name' => $this->name,
             'email' => $this->email,
             'phone' => $this->phone,
-            'token' => $this->createToken('access token')->plainTextToken
-,
-            // 'created_at' => $this->created_at,
-            // 'updated_at' => $this->updated_at,
         ];
     }
 }

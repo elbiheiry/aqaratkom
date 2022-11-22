@@ -4,6 +4,7 @@ namespace Modules\Auction\Database\factories;
 
 use Illuminate\Database\Eloquent\Factories\Factory;
 use Illuminate\Support\Str;
+use Modules\Estate\Entities\Estate;
 
 class AuctionFactory extends Factory
 {
@@ -25,6 +26,7 @@ class AuctionFactory extends Factory
             'uuid' => Str::uuid(),
             'initial_price' => fake()->numberBetween(30000,100000),
             'top_price' => fake()->numberBetween(40000, 1000000),
+            'estate_id' => Estate::all()->random()->id,
         ];
     }
 }

@@ -1,6 +1,6 @@
 <?php
 
-namespace Modules\Bid\Services;
+namespace Modules\Auction\Services;
 
 use Exception;
 use Modules\Auction\Entities\Auction;
@@ -11,6 +11,28 @@ use Symfony\Component\HttpFoundation\Response;
 class BidService
 {
   /**
+   * Get all bids on auction.
+   *
+   * @param  \Modules\Auction\Entities\Auction  $auction
+   */
+  public static function getAll(Auction $auction)
+  {
+    return $auction->bids()->latest()->get();
+  }
+
+  /**
+   * Get all user bids on auction.
+   *
+   * @param  \Modules\Auction\Entities\Auction  $auction
+   * @param  \Modules\Auth\Entities\User  $user
+   * @return \Modules\Auction\Entities\Auction
+   */
+  public static function getUserBids(User $user, $status = null)
+  {
+    return $user->bids()->where('status', $status)->latest()->paginate();
+  }
+
+  /**
    * Create new bid.
    *
    * @param  \Modules\Auction\Entities\Auction  $auction
@@ -18,18 +40,19 @@ class BidService
    * @param  array  $bidData
    * @return \Modules\Auction\Entities\Auction
    */
-  public static function create(Auction $auction, User $user, $bidData)
+  public static function create(Auction &$auction, User $user, $bidData)
   {
-    if (!AuctionService::inProcess($auction)) {
-      throw new Exception(__('messages.auction_is_already_closed'), Response::HTTP_BAD_REQUEST);
-    }
+    AuctionService::checkIfClosed($auction);
 
     if (!self::isValidBid($auction, $bidData)) {
       throw new Exception(__('messages.bid_amount_is_not_valid'), Response::HTTP_BAD_REQUEST);
     }
 
     $bid = $user->bids()->create($bidData);
-    return $auction->bids()->save($bid);
+    $auction->bids()->save($bid);
+    AuctionService::update($auction, ['top_price' => $bidData['amount']]);
+
+    return $bid;
   }
 
   /**
@@ -57,7 +80,7 @@ class BidService
       throw new Exception(__('messages.auction_is_already_closed'), Response::HTTP_BAD_REQUEST);
     }
 
-    return self::bidCount($auction) ? $auction->bids()->max('amount') : null;
+    return $auction->bids()->max('amount');
   }
 
   /**
