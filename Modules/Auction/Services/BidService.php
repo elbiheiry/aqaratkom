@@ -27,11 +27,9 @@ class BidService
    * @param  \Modules\Auth\Entities\User  $user
    * @return \Modules\Auction\Entities\Auction
    */
-  public static function getUserBids(Auction $auction, User $user, $status = null)
+  public static function getUserBids(User $user, $status = null)
   {
-    $query = $user->bids()->where('auction_id', $auction->id);
-    $status ? $query->where('status', $status) : null;
-    return $query->latest()->get();
+    return $user->bids()->where('status', $status)->latest()->paginate();
   }
 
   /**
@@ -44,9 +42,7 @@ class BidService
    */
   public static function create(Auction &$auction, User $user, $bidData)
   {
-    if (!AuctionService::inProcess($auction)) {
-      throw new Exception(__('messages.auction_is_already_closed'), Response::HTTP_BAD_REQUEST);
-    }
+    AuctionService::checkIfClosed($auction);
 
     if (!self::isValidBid($auction, $bidData)) {
       throw new Exception(__('messages.bid_amount_is_not_valid'), Response::HTTP_BAD_REQUEST);

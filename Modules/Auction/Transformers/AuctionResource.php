@@ -19,6 +19,7 @@ class AuctionResource extends JsonResource
     {
         return [
             'uuid' => $this->uuid,
+            'code' => "AUC" . str_pad($this->id, 2, 0, STR_PAD_LEFT),
             'initial_price' => $this->initial_price,
             'top_price' => $this->top_price,
             'is_closed' => $this->is_closed,

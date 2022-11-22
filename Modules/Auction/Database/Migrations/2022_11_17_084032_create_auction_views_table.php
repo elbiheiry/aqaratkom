@@ -17,6 +17,8 @@ return new class extends Migration
             $table->id();
             $table->foreignId('user_id')->constrained()->cascadeOnDelete();
             $table->foreignId('auction_id')->constrained()->cascadeOnDelete();
+            $table->unique(['user_id', 'auction_id'], 'auction_views_unique');
+
             $table->timestamps();
         });
     }

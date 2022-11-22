@@ -15,9 +15,10 @@ class BidController extends Controller
      * Display a listing of the resource.
      * @return Illuminate\Support\Facades\Response
      */
-    public function index()
+    public function index(Request $request)
     {
-        // 
+        $status = $request->validate(['status' => 'required|string|in:approved,canceled,pending,closed']);
+        return BidResource::collection(BidService::getUserBids(auth()->user(), $status));
     }
 
     /**
@@ -44,10 +45,9 @@ class BidController extends Controller
      * Show the specified resource.
      * @return Illuminate\Support\Facades\Response
      */
-    public function show(Request $request, Auction $auction)
+    public function show(Request $request)
     {
-        $status = $request->validate(['status' => 'string|in:approved,canceled,pending']);
-        return BidResource::collection(BidService::getUserBids($auction, auth()->user(), $status))->collection;
+        // 
     }
 
     /**

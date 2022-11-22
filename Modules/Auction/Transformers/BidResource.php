@@ -19,13 +19,9 @@ class BidResource extends JsonResource
     {
         return [
             'id' => $this->id,
-            'name' => $this->name,
-            'phone' => $this->phone,
             'amount' => $this->amount,
-            'national_number' => $this->national_number,
             'status' => $this->status,
             'total' => $this->total,
-            'user' => new UserResource($this->user),
             'auction' => new AuctionResource($this->auction),
         ];
     }

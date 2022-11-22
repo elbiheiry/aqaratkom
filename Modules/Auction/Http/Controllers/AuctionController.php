@@ -2,7 +2,6 @@
 
 namespace Modules\Auction\Http\Controllers;
 
-use Illuminate\Contracts\Support\Renderable;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 use Modules\Auction\Entities\Auction;
@@ -17,8 +16,8 @@ class AuctionController extends Controller
      */
     public function index(Request $request)
     {
-        $closed = $request->validate(['closed' => 'string']);
-        return AuctionResource::collection(AuctionService::getAll($closed))->collection;
+        $closed = $request->validate(['closed' => 'boolean']);
+        return AuctionResource::collection(AuctionService::getAll($closed));
     }
 
     /**
