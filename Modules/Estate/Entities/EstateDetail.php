@@ -22,10 +22,10 @@ class EstateDetail extends Model
 
     public function attribute(): \Illuminate\Database\Eloquent\Relations\BelongsTo
     {
-        return $this->belongsTo(EstateAttribute::class);
+        return $this->belongsTo(EstateAttribute::class, 'estate_attribute_id');
     }
     public function attributeValue(): \Illuminate\Database\Eloquent\Relations\BelongsTo
     {
-        return $this->belongsTo(EstateAttributeValue::class);
+        return $this->belongsTo(EstateAttributeValue::class, 'estate_attribute_value_id');
     }
 }

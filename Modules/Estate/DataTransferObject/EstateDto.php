@@ -8,7 +8,8 @@ class EstateDto
     public function __construct(
         public array $estate,
         public array $details,
-        public array $media
+        public array $media,
+        public array $deletedMedia = [],
     ) {
         $this->estateDetailsDto = new EstateDetailsDto($this->getCategory(), $this->details);
     }

@@ -105,15 +105,24 @@ if (!function_exists('arabic_date')) {
 
         return $arabic_date;
     }
+}
+if (!function_exists('generate_coordination')) {
+    function generate_coordination(float $min, float $max, int $places = 6)
+    {
+        $places = pow(10, $places);
+        $min *= $places;
+        $max *= $places;
+        return rand($min, $max) / $places;
+    }
+}
 
-    if (!function_exists('generate_uuid')) {
-        function generate_uuid(string $model)
-        {
-            $uuid = "";
-            do {
-                $uuid = Str::uuid();
-            } while ($model::firstWhere("uuid", $uuid));
-            return $uuid;
-        }
+if (!function_exists('generate_uuid')) {
+    function generate_uuid(string $model)
+    {
+        $uuid = "";
+        do {
+            $uuid = Str::uuid();
+        } while ($model::firstWhere("uuid", $uuid));
+        return $uuid;
     }
 }
