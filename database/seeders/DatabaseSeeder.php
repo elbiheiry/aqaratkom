@@ -3,6 +3,7 @@
 namespace Database\Seeders;
 
 use Illuminate\Database\Seeder;
+use Modules\Auction\Database\Seeders\AuctionDatabaseSeeder;
 use Modules\Ad\Database\Seeders\AdsTableSeeder;
 use Modules\Auth\Database\Seeders\AuthDatabaseSeeder;
 use Modules\Category\Database\Seeders\CategoryDatabaseSeeder;
@@ -32,6 +33,7 @@ class DatabaseSeeder extends Seeder
         $this->call(FeaturedCategoryDatabaseSeeder::class);
         $this->call(EstateAttributesSeederTableSeeder::class);
         $this->call(SubscriptionDatabaseSeeder::class);
+        $this->call(AuctionDatabaseSeeder::class);
         $this->call(AdsTableSeeder::class);
 
         // \App\Models\User::factory(10)->create();
