@@ -16,5 +16,10 @@ use Modules\Category\Http\Controllers\Api\FeaturedCategoryController;
 |
 */
 
-Route::get('category', CategoryController::class);
+Route::prefix('category')->controller(CategoryController::class)->group(function () {
+    Route::get('', 'index');
+    Route::get('/{category}/attributes', 'attributes');
+});
+
+
 Route::get('featured-category', FeaturedCategoryController::class);
