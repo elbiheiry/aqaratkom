@@ -44,9 +44,10 @@ class BidController extends Controller
      * Show the specified resource.
      * @return Illuminate\Support\Facades\Response
      */
-    public function show(Auction $auction)
+    public function show(Request $request, Auction $auction)
     {
-        return BidResource::collection(BidService::getUserBids($auction, auth()->user()))->collection;
+        $status = $request->validate(['status' => 'string|in:approved,canceled,pending']);
+        return BidResource::collection(BidService::getUserBids($auction, auth()->user(), $status))->collection;
     }
 
     /**

@@ -15,9 +15,10 @@ class AuctionController extends Controller
      * Display a listing of the resource.
      * @return Illuminate\Support\Facades\Response
      */
-    public function index()
+    public function index(Request $request)
     {
-        return AuctionResource::collection(AuctionService::getAll())->collection;
+        $closed = $request->validate(['closed' => 'string']);
+        return AuctionResource::collection(AuctionService::getAll($closed))->collection;
     }
 
     /**

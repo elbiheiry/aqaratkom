@@ -14,9 +14,9 @@ class AuctionService
    *
    * @return Illuminate\Database\Eloquent\Collection
    */
-  public static function getAll()
+  public static function getAll($closed = null)
   {
-    return Auction::orderBy('created_at', 'DESC')->get();
+    return $closed ? Auction::closed()->orderBy('created_at', 'DESC')->get() : Auction::orderBy('created_at', 'DESC')->get();
   }
 
 

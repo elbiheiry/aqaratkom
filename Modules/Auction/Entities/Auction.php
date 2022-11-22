@@ -23,6 +23,17 @@ class Auction extends Model
         return 'uuid';
     }
 
+    /**
+     * Scope a query to only include closed auctions.
+     *
+     * @param  \Illuminate\Database\Eloquent\Builder  $query
+     * @return void
+     */
+    public function scopeClosed($query)
+    {
+        $query->where('is_closed', 1);
+    }
+
     protected static function newFactory()
     {
         return \Modules\Auction\Database\factories\AuctionFactory::new();

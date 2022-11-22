@@ -27,9 +27,11 @@ class BidService
    * @param  \Modules\Auth\Entities\User  $user
    * @return \Modules\Auction\Entities\Auction
    */
-  public static function getUserBids(Auction $auction, User $user)
+  public static function getUserBids(Auction $auction, User $user, $status = null)
   {
-    return $user->bids()->where('auction_id', $auction->id)->latest()->get();
+    $query = $user->bids()->where('auction_id', $auction->id);
+    $status ? $query->where('status', $status) : null;
+    return $query->latest()->get();
   }
 
   /**
@@ -53,7 +55,7 @@ class BidService
     $bid = $user->bids()->create($bidData);
     $auction->bids()->save($bid);
     AuctionService::update($auction, ['top_price' => $bidData['amount']]);
-    
+
     return $bid;
   }
 
