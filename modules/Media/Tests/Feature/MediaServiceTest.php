@@ -14,11 +14,11 @@ test('test_files_is_stored_in_local', function () {
     $service->store($file, 'media');
     Storage::disk("media")->assertExists($file->hashName());
 });
-test('test_files_is_stored_in_remote', function () {
-    $service = new RemoteMediaService();
-    $file = UploadedFile::fake()->image('avatar.jpg');
-    Storage::disk("s3")->assertExists($service->store($file, 'media'));
-});
+// test('test_files_is_stored_in_remote', function () {
+//     $service = new RemoteMediaService();
+//     $file = UploadedFile::fake()->image('avatar.jpg');
+//     Storage::disk("s3")->assertExists($service->store($file, 'media'));
+// });
 
 test('test_files_is_deleted_from_local', function () {
     $service = new LocalMediaService();

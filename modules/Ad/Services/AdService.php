@@ -1,0 +1,114 @@
+<?php
+
+namespace Modules\Ad\Services;
+
+use App\Exceptions\AdIsNotApprovedException;
+use App\Exceptions\AdIsNotClosedException;
+use Illuminate\Support\Facades\DB;
+use Modules\Ad\DataTransferObject\AdDto;
+use Modules\Ad\Entities\Ad;
+use Modules\Ad\Entities\AdView;
+use Modules\Ad\Enums\AdStatusEnum;
+use Modules\Estate\DataTransferObject\EstateDto;
+use Modules\Estate\Services\EstateService;
+
+class AdService
+{
+    private $baseQuery;
+    public function __construct()
+    {
+        $this->baseQuery = Ad::select([
+            'uuid', 'price', 'views', 'estate_id',
+            'accepted_at', 'type', 'title', 'description',
+            'area', 'address', 'category_id', 'user_id'
+        ])
+            ->join('estates', 'estates.id', '=', 'ads.estate_id');
+    }
+    public function createOrUpdate(AdDto $adDto, EstateDto $estateDto, ?Ad $ad = null): ?Ad
+    {
+        DB::transaction(function () use (&$ad, $estateDto, $adDto) {
+            $estateService = new EstateService();
+            if (is_null($ad)) {
+                $estate = $estateService->createOrUpdate($estateDto);
+                $adDto->setEstateID($estate->id);
+                $ad = Ad::create(
+                    $adDto->toArray()
+                );
+                $ad->status = 'pending';
+                $ad->views = 0;
+                $ad->accepted_at = null;
+            } else {
+                $estate = $estateService->createOrUpdate($estateDto, $ad->estate);
+                $adDto->setEstateID($estate->id);
+                $ad->update([
+                    ...$adDto->toArray(),
+                    'status' => 'pending',
+                    'accepted_at' => null,
+                ]);
+            }
+        });
+        $this->loadRelations($ad);
+        return $ad;
+    }
+    public function filter()
+    {
+    }
+    public function updateStatus(Ad $ad, string $status)
+    {
+        $ad->update(['status' => $status]);
+    }
+    public function getUserAds(int $userID, string $status)
+    {
+        return Ad::select(['estate_id', 'uuid', 'type', 'views', 'accepted_at', 'price'])
+            ->with([
+                'estate' => fn ($query) => $query->select(['id', 'city_id', 'category_id', 'area', 'title', 'address']),
+                'estate.media' => fn ($query) => $query->select(['estate_id', 'url', 'storage_location', 'type']),
+                'estate.category' => fn ($query) => $query->select(['id', 'name']),
+                'estate.city' => fn ($query) => $query->select(['id', 'name']),
+            ])
+            ->where('user_id', $userID)
+            ->status($status)
+            ->paginate();
+    }
+    public function createView(int $adID): AdView
+    {
+        return AdView::updateOrCreate(['ad_id' => $adID, 'user_id' => auth()->id()]);
+    }
+    public function loadRelations(Ad &$ad)
+    {
+        $ad->load([
+            'estate',
+            'estate.media' => fn ($query) => $query->select(['uuid', 'estate_id', 'url', 'type', 'storage_location']),
+            'estate.details' => fn ($query) => $query->select(['estate_id', 'estate_attribute_id', 'estate_attribute_value_id', 'value']),
+            'estate.details.attribute' => fn ($query) => $query->select(['id', 'name', 'type']),
+            'estate.details.attributeValue' => fn ($query) => $query->select(['id', 'value']),
+            'estate.city' => fn ($query) => $query->select(['id', 'name']),
+            'estate.category' => fn ($query) => $query->select(['id', 'name']),
+        ]);
+    }
+    public function isViewed(int $adID): bool
+    {
+        return DB::table('ad_views')
+            ->where('user_id', auth()->id())
+            ->where('ad_id', $adID)
+            ->exists();
+    }
+    public function unactive(Ad $ad)
+    {
+        if ($ad->status != AdStatusEnum::APPROVED) {
+            throw new AdIsNotApprovedException();
+        }
+        $ad->update(['status' => 'closed']);
+    }
+    public function active(Ad $ad)
+    {
+        if ($ad->status != AdStatusEnum::CLOSED) {
+            throw new AdIsNotClosedException();
+        }
+        $ad->update(['status' => 'approved']);
+    }
+    public function isAdOwner(Ad $ad)
+    {
+        \abort_if($ad->user_id != auth()->id(), 404);
+    }
+}

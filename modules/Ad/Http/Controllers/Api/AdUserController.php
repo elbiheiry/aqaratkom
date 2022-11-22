@@ -1,0 +1,118 @@
+<?php
+
+namespace Modules\Ad\Http\Controllers\Api;
+
+use App\Helpers\JsonResponseMessages;
+use Illuminate\Http\Request;
+use Illuminate\Http\Response;
+use Illuminate\Routing\Controller;
+use Modules\Ad\DataTransferObject\AdDto;
+use Modules\Ad\Entities\Ad;
+use Modules\Ad\Enums\AdStatusEnum;
+use Modules\Ad\Http\Requests\AdFilterRequest;
+use Modules\Ad\Http\Requests\AdRequest;
+use Modules\Ad\Http\Requests\AdUpdateRequest;
+use Modules\Ad\Services\AdService;
+use Modules\Ad\Transformers\AdShowResource;
+use Modules\Ad\Transformers\User\AdShowResource as UserAdShowResource;
+use Modules\Ad\Transformers\User\AdsResource;
+use Modules\Estate\DataTransferObject\EstateDto;
+
+class AdUserController extends Controller
+{
+    public function __construct(private AdService $adService)
+    {
+    }
+    /**
+     * Display a listing of the resource.
+     * @return Response
+     */
+    public function index(AdFilterRequest $request)
+    {
+
+        return AdsResource::collection(
+            $this->adService
+                ->getUserAds(auth()->id(), $request->get('status'))
+        );
+    }
+
+    /**
+     * Store a newly created resource in storage.
+     * @param Request $request
+     * @return Renderable
+     */
+    public function store(AdRequest $request)
+    {
+        $adDto = new AdDto(
+            $request->get('type'),
+            $request->get('price'),
+            auth()->id(),
+        );
+        $estateDto = new EstateDto(
+            $request->get('estate'),
+            $request->get('details'),
+            $request->get('media'),
+        );
+        $ad = $this->adService->createOrUpdate($adDto, $estateDto);
+        return new AdShowResource($ad);
+    }
+
+    /**
+     * Show the specified resource.
+     * @param int $id
+     * @return Renderable
+     */
+    public function show(Ad $ad)
+    {
+        $this->adService->isAdOwner($ad);
+        $this->adService->loadRelations($ad);
+        return new UserAdShowResource($ad);
+    }
+
+    /**
+     * Update the specified resource in storage.
+     * @param Request $request
+     * @param int $id
+     * @return Renderable
+     */
+    public function update(AdUpdateRequest $request, Ad $ad)
+    {
+        \abort_if($ad->user_id != auth()->id(), 404);
+        $adDto = new AdDto(
+            $request->get('type'),
+            $request->get('price'),
+            auth()->id(),
+        );
+        $estateDto = new EstateDto(
+            $request->get('estate'),
+            $request->get('details'),
+            $request->get('new_media'),
+        );
+        $ad = $this->adService->createOrUpdate($adDto, $estateDto, $ad);
+        return new AdShowResource($ad);
+    }
+
+    /**
+     * Remove the specified resource from storage.
+     * @param int $id
+     * @return Renderable
+     */
+    public function destroy(Ad $ad)
+    {
+        $this->adService->isAdOwner($ad);
+        $ad->delete();
+        return JsonResponseMessages::deleted();
+    }
+    public function active(Ad $ad)
+    {
+        $this->adService->isAdOwner($ad);
+        $this->adService->active($ad);
+        return JsonResponseMessages::updated();
+    }
+    public function unactive(Ad $ad)
+    {
+        $this->adService->isAdOwner($ad);
+        $this->adService->unactive($ad);
+        return JsonResponseMessages::updated();
+    }
+}

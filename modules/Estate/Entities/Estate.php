@@ -4,6 +4,7 @@ namespace Modules\Estate\Entities;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Modules\Auction\Entities\Auction;
 use Modules\Category\Entities\Category;
 use Modules\City\Entities\City;
 use Modules\Neighborhood\Entities\Neighborhood;
@@ -24,6 +25,7 @@ class Estate extends Model
         'is_furniture',
         'lat',
         'long',
+        'address',
         // 'estatable_id',
         // 'estatable_type',
     ];
@@ -47,5 +49,9 @@ class Estate extends Model
     public function media(): \Illuminate\Database\Eloquent\Relations\HasMany
     {
         return $this->hasMany(EstateMedia::class);
+    }
+    public function auction()
+    {
+        return $this->hasOne(Auction::class);
     }
 }

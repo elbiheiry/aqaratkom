@@ -68,7 +68,6 @@ class RegisteredUserControllerTest extends TestCase
         )->assertJson(
             fn (AssertableJson $json) =>
             $json->hasAll([
-                'id',
                 'uuid',
                 'name',
                 'email',

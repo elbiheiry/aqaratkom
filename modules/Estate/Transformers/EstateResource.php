@@ -14,6 +14,13 @@ class EstateResource extends JsonResource
      */
     public function toArray($request)
     {
-        return parent::toArray($request);
+        return [
+            'area'      => $this->area,
+            'title'     => $this->title,
+            'address'   => $this->address,
+            'category'  => $this->category->name,
+            'city'      => $this->city->name,
+            'media'     => EstateMediaResource::collection($this->media),
+        ];
     }
 }

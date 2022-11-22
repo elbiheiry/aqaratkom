@@ -5,6 +5,7 @@ namespace Modules\Category\Entities;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Casts\Attribute;
+use Modules\Estate\Entities\EstateAttribute;
 
 class Category extends Model
 {
@@ -20,5 +21,10 @@ class Category extends Model
         return Attribute::make(
             get: fn ($value, $attributes) => asset($attributes['icon']),
         );
+    }
+
+    public function attributes()
+    {
+        return $this->hasMany(EstateAttribute::class);
     }
 }

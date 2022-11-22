@@ -4,10 +4,15 @@ namespace Modules\Estate\Services;
 
 use Illuminate\Support\Facades\DB;
 use Illuminate\Http\Request;
+use Modules\Category\Entities\Category;
 use Modules\Estate\DataTransferObject\EstatableDto;
+use Modules\Estate\DataTransferObject\EstateDetailsDto;
 use Modules\Estate\DataTransferObject\EstateDto;
 use Modules\Estate\Entities\Estate;
+use Modules\Estate\Entities\EstateMedia;
 use Modules\Media\Entities\Media;
+use Modules\Media\Services\LocalMediaService;
+use Modules\Media\Services\RemoteMediaService;
 
 class EstateService
 {
@@ -25,20 +30,27 @@ class EstateService
 
     public function createOrUpdate(EstateDto $estateDto, Estate $estate = null): Estate
     {
-        $estateDetailsService   = new EstateDetailService($estateDto->estate['category'], $estateDto->details);
-        $media                  = $estateDto->media;
+        $estateDetailsService   = new EstateDetailService($estateDto->getEstateDetails());
+        $validatorService = new EstateValidatorService($estateDto->getEstateDetails());
+        $validatorService->validate();
+        $isBuilding = $this->isCategoryBuilding($estateDto->getCategory());
+        if ($isBuilding)
+            $validatorService->validateCategoryAttributes($estateDto->toArray());
         $this->addAdditionalData($estateDto->estate);
-        $this->estateData['is_building'] = $estateDetailsService->isBuilding;
-        DB::transaction(function () use ($estateDetailsService, $media, &$estate) {
-            if (\is_null($estate))
+        $this->estateData['is_building'] = $isBuilding;
+        DB::transaction(function () use ($estateDetailsService, $estateDto, &$estate) {
+            if (\is_null($estate)) {
                 $estate = Estate::create($this->estateData);
-            else
+            } else
                 $estate->update($this->estateData);
+            if (count($estateDto->media))
+                $this->moveMedia($estate, $estateDto->media);
+            if (count($estateDto->deletedMedia))
+                $this->deleteMedia($estateDto->deletedMedia);
             $estate->details()->upsert(
-                $estateDetailsService->create($this->estateData['category'], $estate->id),
+                $estateDetailsService->create($estate->id),
                 ['estate_id', 'estate_attribute_id']
             );
-            $this->moveMedia($estate, $media);
         });
         return $estate;
     }
@@ -49,7 +61,6 @@ class EstateService
             'city_id' => $estateData['city'],
             'category_id' => $estateData['category'],
             'neighborhood_id' => isset($estateData['neighborhood']) ? $estateData['neighborhood'] : null,
-
         ];
     }
     public function moveMedia(Estate $estate, array $media)
@@ -64,7 +75,23 @@ class EstateService
         $estate->media()->insert($formattedMedia);
         Media::whereIn('uuid', $media)->delete();
     }
-    public function prepare()
+    public function deleteMedia(array $media)
     {
+        $localMediaService = new LocalMediaService();
+        $remoteMediaService = new RemoteMediaService();
+        $estateMedia = EstateMedia::select(['id', 'url', 'storage_location'])
+            ->whereIn('uuid', $media)
+            ->get()
+            ->each(function (EstateMedia $media) use ($localMediaService, $remoteMediaService) {
+                if ($media->storage_location == 'local')
+                    $localMediaService->delete($media->url);
+                else
+                    $remoteMediaService->delete($media->url);
+            });
+        EstateMedia::whereIn('uuid', $media)->delete();
+    }
+    public function isCategoryBuilding(int $categoryID)
+    {
+        return Category::select(['is_building'])->find($categoryID)->is_building;
     }
 }

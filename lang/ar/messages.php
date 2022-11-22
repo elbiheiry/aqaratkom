@@ -48,5 +48,9 @@ return [
     "ad_must_have_images" => 'يجب ان يحتوي الاعلان على صور',
     'ad_has_max_images' => 'الاعلان يحتوي على اقصى عدد من الصور',
     "payment_success" => 'تم بنجاح عملية الدفع',
-    'payment_failed' => 'حدث خطا ما . لم تتم عملية الدفع بنجاح'
+    'payment_failed' => 'حدث خطا ما . لم تتم عملية الدفع بنجاح',
+    'auction_is_already_closed' => 'هذا المزاد قد انتهي بالفعل',
+    'bid_amount_is_not_valid' => 'المبلغ غير كافي للمزايدة',
+    'ad_is_not_closed' => 'نعتذر الاعلان غير مغلق',
+    'ad_is_not_approved' => 'نعتذر الاعلان ليس نشطا',
 ];

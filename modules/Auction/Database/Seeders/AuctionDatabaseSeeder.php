@@ -1,0 +1,92 @@
+<?php
+
+namespace Modules\Auction\Database\Seeders;
+
+use Illuminate\Database\Seeder;
+use Illuminate\Database\Eloquent\Model;
+use Illuminate\Support\Facades\DB;
+use Modules\Auction\Entities\Auction;
+use Modules\Auction\Entities\Bid;
+use Modules\Category\Entities\Category;
+use Modules\City\Entities\City;
+use Modules\Estate\Entities\Estate;
+use Modules\Neighborhood\Entities\Neighborhood;
+
+class AuctionDatabaseSeeder extends Seeder
+{
+    /**
+     * Run the database seeds.
+     *
+     * @return void
+     */
+    public function run()
+    {
+        DB::table('estates')->insert(
+            [
+                [
+                    'title' => 'NEW ESTATE',
+                    'description' => 'NEW ESTATE DESCRIPTION',
+                    'area' => '1231',
+                    'category_id' => Category::all()->random()->id,
+                    'city_id' => City::all()->random()->id,
+                    'neighborhood_id' => Neighborhood::all()->random()->id,
+                    'address' => 'test address',
+                    'age' => '3',
+                    'bedroom' => '5',
+                    'is_building' => true,
+                    'is_furniture' => false,
+                    'lat' => 1.3231,
+                    'long' => 1.4414,
+                ],
+                [
+                    'title' => 'NEW ESTATE',
+                    'description' => 'NEW ESTATE DESCRIPTION',
+                    'area' => '1231',
+                    'category_id' => Category::all()->random()->id,
+                    'city_id' => City::all()->random()->id,
+                    'neighborhood_id' => Neighborhood::all()->random()->id,
+                    'address' => 'test address',
+                    'age' => '3',
+                    'bedroom' => '5',
+                    'is_building' => true,
+                    'is_furniture' => false,
+                    'lat' => 1.3231,
+                    'long' => 1.4414,
+                ],
+                [
+                    'title' => 'NEW ESTATE',
+                    'description' => 'NEW ESTATE DESCRIPTION',
+                    'area' => '1231',
+                    'category_id' => Category::all()->random()->id,
+                    'city_id' => City::all()->random()->id,
+                    'neighborhood_id' => Neighborhood::all()->random()->id,
+                    'address' => 'test address',
+                    'age' => '3',
+                    'bedroom' => '5',
+                    'is_building' => true,
+                    'is_furniture' => false,
+                    'lat' => 1.3231,
+                    'long' => 1.4414,
+                ],
+                [
+                    'title' => 'NEW ESTATE',
+                    'description' => 'NEW ESTATE DESCRIPTION',
+                    'area' => '1231',
+                    'category_id' => Category::all()->random()->id,
+                    'city_id' => City::all()->random()->id,
+                    'neighborhood_id' => Neighborhood::all()->random()->id,
+                    'address' => 'test address',
+                    'age' => '3',
+                    'bedroom' => '5',
+                    'is_building' => true,
+                    'is_furniture' => false,
+                    'lat' => 1.3231,
+                    'long' => 1.4414,
+                ]
+            ]
+        );
+
+        Auction::factory(10)->create();
+        Bid::factory(10)->create();
+    }
+}

@@ -4,7 +4,6 @@
     "Marketer": true,
     "Subscription": true,
     "Role": true,
-    "Aucsion": true,
     "Ad": true,
     "RealState": true,
     "City": true,
@@ -13,5 +12,6 @@
     "Favorite": true,
     "Setting": true,
     "Media": true,
-    "Estate": true
+    "Estate": true,
+    "Auction": true
 }

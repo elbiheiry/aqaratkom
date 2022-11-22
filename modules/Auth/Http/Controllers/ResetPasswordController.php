@@ -8,7 +8,7 @@ use App\Http\Controllers\Controller;
 use Modules\Auth\Entities\User;
 use Modules\Auth\Services\AuthService;
 use Modules\Auth\Http\Requests\ResetPasswordRequest;
-use Modules\Auth\Transformers\UserResource;
+use Modules\Auth\Transformers\AuthUserResource;
 
 class ResetPasswordController extends Controller
 {
@@ -22,7 +22,7 @@ class ResetPasswordController extends Controller
 
         if ($reset = AuthService::resetPassword($request->validated())) {
             $user = User::where('phone', $request->phone)->first();
-            return new UserResource($user);
+            return new AuthUserResource($user);
         }
         abort_unless($reset, 400);
     }

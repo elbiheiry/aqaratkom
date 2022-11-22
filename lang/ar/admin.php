@@ -52,6 +52,7 @@ return [
         'accepted'  => 'تمت الموافقة',
         'approved'  => 'تمت الموافقة',
         'cancelled' => 'تم الالغاء',
+        'closed'    => 'مغلق',
         'pending'   => 'جاري المعالجة'
     ],
     'rating'        => 'تقييم',
