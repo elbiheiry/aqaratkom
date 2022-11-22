@@ -16,12 +16,19 @@ class AuctionServiceTest extends TestCase
         $this->artisan('module:migrate-fresh --seed');
     }
 
-    public function test_new_auction_is_created_with_valid_data(){}
+    public function test_new_auction_is_created_with_valid_data()
+    {
+    }
 
-    public function test_auction_is_updated_with_valid_data(){}
-   
-    public function test_auction_is_deleted_successfully(){}
+    public function test_auction_is_updated_with_valid_data()
+    {
+    }
 
-    public function test_auction_cannot_terminated_if_its_closed(){}
+    public function test_auction_is_deleted_successfully()
+    {
+    }
 
+    public function test_auction_cannot_terminated_if_its_closed()
+    {
+    }
 }

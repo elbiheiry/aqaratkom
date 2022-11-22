@@ -16,6 +16,5 @@ use Illuminate\Support\Str;
 */
 
 Route::get('/', function () {
-    dd(rand(0, 4));
     return view('welcome');
 });

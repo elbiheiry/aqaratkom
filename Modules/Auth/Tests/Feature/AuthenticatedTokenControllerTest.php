@@ -11,7 +11,7 @@ use Tests\TestCase;
 class AuthenticatedTokenControllerTest extends TestCase
 {
     use DatabaseMigrations;
-    
+
 
     public function setUp(): void
     {
@@ -28,13 +28,12 @@ class AuthenticatedTokenControllerTest extends TestCase
     public function test_authenticate_user_with_correct_credentials()
     {
         $user = User::factory()->create();
-        
+
         $this->postJson(
             'api/v1/auth/login',
 
-            ['phone' => $user->phone, 'password' => 'password', 'mobile_token'=> $user->mobile_token]
+            ['phone' => $user->phone, 'password' => 'password', 'mobile_token' => $user->mobile_token]
         )->assertJson(['token' => true]);
-       
     }
 
     public function test_user_cannot_login_if_blocked()

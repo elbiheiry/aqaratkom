@@ -11,9 +11,10 @@ use Modules\Media\DataTransferObject\MediaDto;
 use Modules\Media\Entities\Media;
 use Modules\Media\Services\LocalMediaService;
 use Modules\Media\Services\MediaService;
+use Illuminate\Foundation\Testing\DatabaseMigrations;
 
 uses(Tests\TestCase::class);
-
+// uses(DatabaseMigrations::class);
 beforeEach(function () {
     Storage::fake('media');
     $images = [
@@ -59,10 +60,23 @@ beforeEach(function () {
             [
                 "attribute" => 4,
                 "value" => 4
+            ],
+            [
+                "attribute" => 5,
+                "value" => 5
+            ],
+            [
+                "attribute" => 6,
+                "value" => 7
+            ],
+            [
+                "attribute" => 7,
+                "value" => 9
             ]
 
         ]
     ];
+    // $this->artisan('migrate:fresh --seed');
 });
 
 test('test_estate_is_created', function () {
@@ -94,7 +108,7 @@ test('test_estate_is_updated', function () {
     $estate = $service->createOrUpdate($estateDto, $estate);
     $this->assertEquals('Test Title', $estate->title);
     $this->assertEquals(20, $estate->details->first()->value['value']);
-    $this->assertEquals(3, $estate->details->last()->estate_attribute_value_id);
+    $this->assertEquals(9, $estate->details->last()->estate_attribute_value_id);
 })->group('estate');
 test('test_estate_media_is_moved', function () {
     $service = new EstateService();

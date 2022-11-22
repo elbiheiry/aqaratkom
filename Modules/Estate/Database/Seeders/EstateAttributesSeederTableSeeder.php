@@ -71,31 +71,28 @@ class EstateAttributesSeederTableSeeder extends Seeder
 
             ];
             foreach ($categories as $category)
-                foreach ($data as &$value) {
-                    $value['category_id'] = $category->id;
-                }
-            foreach ($data as  $value) {
-                $attribute = EstateAttribute::create(
-                    Arr::only($value, [
-                        'name',
-                        'category_id',
-                        'type',
-                    ])
-                );
-                $type = $value['type'];
-                if ($type == 'select' || $type == 'radio') {
-                    $formattedValues = [];
-                    foreach ($value['values'] as $val) {
-                        $formattedValues[] = [
-                            'value' => $val,
-                            'estate_attribute_id' => $attribute->id,
-                            'created_at' => now()->toDateTimeString(),
-                            'updated_at' => now()->toDateTimeString(),
-                        ];
+                foreach ($data as  $value) {
+                    $attribute = EstateAttribute::create([
+                        ...Arr::only($value, [
+                            'name',
+                            'type',
+                        ]),
+                        'category_id' => $category->id,
+                    ]);
+                    $type = $value['type'];
+                    if ($type == 'select' || $type == 'radio') {
+                        $formattedValues = [];
+                        foreach ($value['values'] as $val) {
+                            $formattedValues[] = [
+                                'value' => $val,
+                                'estate_attribute_id' => $attribute->id,
+                                'created_at' => now()->toDateTimeString(),
+                                'updated_at' => now()->toDateTimeString(),
+                            ];
+                        }
+                        $attribute->values()->insert($formattedValues);
                     }
-                    $attribute->values()->insert($formattedValues);
                 }
-            }
             // $this->call("OthersTableSeeder");
         }
     }
