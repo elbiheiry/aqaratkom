@@ -11,6 +11,7 @@
 |
 */
 
-Route::prefix('ad')->group(function() {
-    Route::get('/', 'AdController@index');
-});
+use Illuminate\Support\Facades\Route;
+
+Route::get('share-ad/{ad}', function () {
+})->name('share-ad');

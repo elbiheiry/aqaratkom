@@ -16,6 +16,6 @@ use Illuminate\Support\Str;
 */
 
 Route::get('/', function () {
-    dd(Str::uuid()->toString());
+    dd(rand(0, 4));
     return view('welcome');
 });

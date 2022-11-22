@@ -3,8 +3,7 @@
 namespace Modules\Ad\Transformers;
 
 use Illuminate\Http\Resources\Json\JsonResource;
-use Modules\Estate\Transformers\EstateDetailResource;
-use Modules\Estate\Transformers\EstateResource;
+use Modules\Estate\Transformers\EstateShowResource;
 
 class AdShowResource extends JsonResource
 {
@@ -17,14 +16,14 @@ class AdShowResource extends JsonResource
     public function toArray($request)
     {
         return [
-            'estate'        => new EstateResource($this->estate),
-            'uuid'          => $this->uuid,
+            'estate'        => new EstateShowResource($this->estate),
+            'id'          => $this->uuid,
             'type'          => $this->type,
             'status'        => $this->formattedStatus,
             'views'         => $this->views,
             'price'         => $this->price,
             'is_dependable' => (bool)$this->is_dependable,
-            'accepted_at'   => $this->accepted_at?->diffForHumans(),
+            'accepted_at'   => $this->formattedAcceptedDate,
         ];
     }
 }

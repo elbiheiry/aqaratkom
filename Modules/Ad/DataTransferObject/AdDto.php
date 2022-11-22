@@ -25,4 +25,11 @@ class AdDto
             'price' => $this->price,
         ];
     }
+    public function uniqueKeys(): array
+    {
+        return [
+            'user_id' => $this->ownerID,
+            'estate_id' => $this->estateID,
+        ];
+    }
 }

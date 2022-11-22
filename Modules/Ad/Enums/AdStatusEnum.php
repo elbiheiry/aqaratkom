@@ -7,6 +7,6 @@ enum AdStatusEnum: string
 {
     case PENDING    = 'pending';
     case APPROVED   = 'approved';
-    case CANCELED   = 'canceled';
+    case CANCELLED   = 'cancelled';
     case CLOSED     = 'closed';
 }

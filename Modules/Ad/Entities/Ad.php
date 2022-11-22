@@ -2,6 +2,7 @@
 
 namespace Modules\Ad\Entities;
 
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
@@ -65,6 +66,28 @@ class Ad extends Model
             get: fn ($value, $attributes) => __('admin.approved_statuses')[$attributes['status']],
         );
     }
+    /**
+     * Get the icon url.
+     *
+     * @return \Illuminate\Database\Eloquent\Casts\Attribute
+     */
+    protected function formattedAcceptedDate(): Attribute
+    {
+        return Attribute::make(
+            get: fn ($value, $attributes) => $attributes['accepted_at']?->diffForHumans(),
+        );
+    }
+    /**
+     * Get the icon url.
+     *
+     * @return \Illuminate\Database\Eloquent\Casts\Attribute
+     */
+    protected function shareLink(): Attribute
+    {
+        return Attribute::make(
+            get: fn ($value, $attributes) => route('share-ad', ['ad' => $attributes['uuid']]),
+        );
+    }
 
     /**
      * Get the route key for the model.
@@ -74,6 +97,10 @@ class Ad extends Model
     public function getRouteKeyName()
     {
         return 'uuid';
+    }
+    public function scopeStatus(Builder $query, string $status): Builder
+    {
+        return $query->where('status', $status);
     }
     // protected static function newFactory()
     // {

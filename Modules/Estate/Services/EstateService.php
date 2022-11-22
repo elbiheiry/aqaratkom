@@ -9,7 +9,10 @@ use Modules\Estate\DataTransferObject\EstatableDto;
 use Modules\Estate\DataTransferObject\EstateDetailsDto;
 use Modules\Estate\DataTransferObject\EstateDto;
 use Modules\Estate\Entities\Estate;
+use Modules\Estate\Entities\EstateMedia;
 use Modules\Media\Entities\Media;
+use Modules\Media\Services\LocalMediaService;
+use Modules\Media\Services\RemoteMediaService;
 
 class EstateService
 {
@@ -38,9 +41,12 @@ class EstateService
         DB::transaction(function () use ($estateDetailsService, $estateDto, &$estate) {
             if (\is_null($estate)) {
                 $estate = Estate::create($this->estateData);
-                $this->moveMedia($estate, $estateDto->media);
             } else
                 $estate->update($this->estateData);
+            if (count($estateDto->media))
+                $this->moveMedia($estate, $estateDto->media);
+            if (count($estateDto->deletedMedia))
+                $this->deleteMedia($estateDto->deletedMedia);
             $estate->details()->upsert(
                 $estateDetailsService->create($estate->id),
                 ['estate_id', 'estate_attribute_id']
@@ -68,6 +74,21 @@ class EstateService
             })->toArray();
         $estate->media()->insert($formattedMedia);
         Media::whereIn('uuid', $media)->delete();
+    }
+    public function deleteMedia(array $media)
+    {
+        $localMediaService = new LocalMediaService();
+        $remoteMediaService = new RemoteMediaService();
+        $estateMedia = EstateMedia::select(['id', 'url', 'storage_location'])
+            ->whereIn('uuid', $media)
+            ->get()
+            ->each(function (EstateMedia $media) use ($localMediaService, $remoteMediaService) {
+                if ($media->storage_location == 'local')
+                    $localMediaService->delete($media->url);
+                else
+                    $remoteMediaService->delete($media->url);
+            });
+        EstateMedia::whereIn('uuid', $media)->delete();
     }
     public function isCategoryBuilding(int $categoryID)
     {
