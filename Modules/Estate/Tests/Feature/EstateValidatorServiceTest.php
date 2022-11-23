@@ -4,13 +4,14 @@ use Illuminate\Support\Facades\Artisan;
 use Illuminate\Validation\ValidationException;
 use Modules\Category\Database\Seeders\CategoryDatabaseSeeder;
 use Modules\City\Database\Seeders\CityDatabaseSeeder;
-use Modules\Estate\Database\Seeders\EstateAttributesSeederTableSeeder;
+use Modules\Estate\Database\Seeders\EstateAttributesTableSeeder;
 use Modules\Estate\DataTransferObject\EstateDetailsDto;
 use Modules\Estate\Services\EstateValidatorService;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Foundation\Testing\DatabaseMigrations;
 
 uses(Tests\TestCase::class);
+uses(DatabaseMigrations::class);
 beforeEach(function () {
     $json = '[
         {
@@ -43,7 +44,7 @@ beforeEach(function () {
 
     ]';
     $this->attributes = json_decode($json, true);
-    // $this->artisan(" module:migrate-fresh  --seed");
+    $this->artisan('migrate:fresh --seed');
 });
 test('test_estate_service_will_not_return_error', function () {
     $dto = new EstateDetailsDto(1, $this->attributes);
