@@ -2,6 +2,7 @@
 
 namespace Modules\Ad\Http\Controllers\Api;
 
+use App\Exceptions\AdMediaMustBeAddedException;
 use App\Helpers\JsonResponseMessages;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
@@ -17,6 +18,7 @@ use Modules\Ad\Transformers\AdShowResource;
 use Modules\Ad\Transformers\User\AdShowResource as UserAdShowResource;
 use Modules\Ad\Transformers\User\AdsResource;
 use Modules\Estate\DataTransferObject\EstateDto;
+use Modules\Estate\Entities\EstateMedia;
 
 class AdUserController extends Controller
 {
@@ -78,6 +80,13 @@ class AdUserController extends Controller
     public function update(AdUpdateRequest $request, Ad $ad)
     {
         \abort_if($ad->user_id != auth()->id(), 404);
+        // estate media =>10 | deleted_media = 10 | new media =2
+        $estateMediaCount = EstateMedia::where('estate_id', $ad->estate_id)->count();
+        $deletedMediaCount = count($request->get('deleted_media') ?? []);
+        $newMediaCount = count($request->get('new_media') ?? []);
+        if (($estateMediaCount - $deletedMediaCount) + $newMediaCount < 2) {
+            throw new AdMediaMustBeAddedException();
+        }
         $adDto = new AdDto(
             $request->get('type'),
             $request->get('price'),
@@ -86,7 +95,8 @@ class AdUserController extends Controller
         $estateDto = new EstateDto(
             $request->get('estate'),
             $request->get('details'),
-            $request->get('new_media'),
+            $request->get('new_media') ?? [],
+            $request->get('deleted_media') ?? [],
         );
         $ad = $this->adService->createOrUpdate($adDto, $estateDto, $ad);
         return new AdShowResource($ad);
