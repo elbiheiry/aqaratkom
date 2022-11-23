@@ -87,6 +87,6 @@ class AuctionDatabaseSeeder extends Seeder
         );
 
         Auction::factory(10)->create();
-        Bid::factory(10)->create();
+        // Bid::factory(10)->create();
     }
 }
