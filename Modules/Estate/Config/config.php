@@ -23,10 +23,10 @@ return [
         'media.*'                   => 'required|string|uuid|exists:media,uuid',
     ],
     'update_media_validation_rule' => [
-        'new_media'                 => 'sometimes|array|min:2|max:10',
-        'new_media.*'               => 'sometimes|string|uuid|exists:media,uuid',
+        'new_media'                 => 'sometimes|array',
+        'new_media.*'               => 'required|string|uuid|exists:media,uuid',
         'deleted_media'             => 'sometimes|array',
-        'deleted_media.*'           => 'sometimes|string|uuid|exists:estate_media,uuid',
+        'deleted_media.*'           => 'required|string|uuid|exists:estate_media,uuid',
     ],
     'category_is_building_validation_rules' => [
         'estate.age'                => 'required|numeric|min:0|max:100',
