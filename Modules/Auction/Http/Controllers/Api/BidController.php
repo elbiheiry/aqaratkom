@@ -37,7 +37,7 @@ class BidController extends Controller
      */
     public function store(BidRequest $request, Auction $auction)
     {
-        $bid = BidService::create($auction, $request->user(), $request->all());
+        $bid = BidService::newBid($auction, $request->user(), $request->all());
         return new BidResource($bid);
     }
 

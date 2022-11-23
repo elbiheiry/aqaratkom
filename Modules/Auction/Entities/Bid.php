@@ -13,8 +13,6 @@ class Bid extends Model
 
     protected $fillable = ['phone', 'name', 'amount', 'national_number', 'total', 'user_id', 'auction_id'];
 
-    protected $casts = ['status' => BidStatusEnum::class];
-
     protected static function newFactory()
     {
         return \Modules\Auction\Database\factories\BidFactory::new();

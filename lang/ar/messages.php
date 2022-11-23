@@ -54,4 +54,6 @@ return [
     'ad_is_not_closed' => 'نعتذر الاعلان غير مغلق',
     'ad_is_not_approved' => 'نعتذر الاعلان ليس نشطا',
     'ad_must_have_media' => 'يجب الاعلان ان يحتوي على صور ',
+    'request_is_already_submitted' => 'تم تقديم الطلب بالفعل',
+    'request_is_not_approved_yet' => 'لم يتم الموافقة علي طلب المزايدة بعد',
 ];

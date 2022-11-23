@@ -29,7 +29,6 @@ class BidFactory extends Factory
             'national_number' => fake()->numerify('##############'),
             'auction_id' => Auction::all()->random()->id,
             'user_id' => User::all()->random()->id,
-
         ];
     }
 }
