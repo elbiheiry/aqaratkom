@@ -1,15 +1,15 @@
 <?php
 
-namespace Modules\Auction\Http\Controllers;
+namespace Modules\Auction\Http\Controllers\Api;
 
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 use Modules\Auction\Entities\Auction;
-use Modules\Auction\Http\Requests\BidRequest;
-use Modules\Auction\Services\BidService;
-use Modules\Auction\Transformers\BidResource;
+use Modules\Auction\Entities\AuctionView;
+use Modules\Auction\Services\AuctionService;
+use Modules\Auction\Transformers\AuctionResource;
 
-class BidController extends Controller
+class AuctionController extends Controller
 {
     /**
      * Display a listing of the resource.
@@ -17,17 +17,8 @@ class BidController extends Controller
      */
     public function index(Request $request)
     {
-        $status = $request->validate(['status' => 'required|string|in:approved,canceled,pending,closed']);
-        return BidResource::collection(BidService::getUserBids(auth()->user(), $status));
-    }
-
-    /**
-     * Show the form for creating a new resource.
-     * @return Illuminate\Support\Facades\Response
-     */
-    public function create()
-    {
-        // 
+        $closed = $request->validate(['closed' => 'boolean']);
+        return AuctionResource::collection(AuctionService::getAll($closed));
     }
 
     /**
@@ -35,19 +26,23 @@ class BidController extends Controller
      * @param Request $request
      * @return Illuminate\Support\Facades\Response
      */
-    public function store(BidRequest $request, Auction $auction)
+    public function store(Request $request)
     {
-        $bid = BidService::create($auction, $request->user(), $request->all());
-        return new BidResource($bid);
+        //
     }
 
     /**
      * Show the specified resource.
+     * @param string $uuid
      * @return Illuminate\Support\Facades\Response
      */
-    public function show(Request $request)
+    public function show(Auction $auction)
     {
-        // 
+        AuctionView::updateOrCreate(
+            ['user_id' => auth()->id(), 'auction_id' => $auction->id]
+        );
+        
+        return new AuctionResource($auction);
     }
 
     /**
