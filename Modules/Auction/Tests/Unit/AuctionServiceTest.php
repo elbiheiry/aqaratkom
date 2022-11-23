@@ -172,7 +172,8 @@ class AuctionServiceTest extends TestCase
             $auction = AuctionService::create($estate, [
                 'initial_price' => 30000,
             ]);
-    
+            
+            AuctionService::update($auction, ['is_closed' => 1, 'end_at' => now()]);
             AuctionService::terminate($auction);
         }catch(Exception $e){
             $this->assertSame($e->getCode(), 400);
