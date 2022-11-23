@@ -14,9 +14,9 @@ class BidRequest extends FormRequest
     public function rules()
     {
         return [
-            'name' => ['required', 'string'],
+            'name' => ['required', 'string', 'min:3', 'max:120'],
             'phone' => ['required', 'string', 'regex:' . config('regex_validation.phone')],
-            'amount' => ['required', 'numeric'],
+            'amount' => ['required', 'numeric', 'min:1'],
             'national_number' => ['required', 'string'],
         ];
     }
