@@ -19,10 +19,10 @@ return new class extends Migration
             $table->string('phone');
             $table->unsignedBigInteger('amount');
             $table->string('national_number');
-            $table->enum('status', ['pending', 'approved', 'canceled'])->default('pending');
             $table->unsignedBigInteger('total')->nullable();
             $table->foreignId('user_id')->constrained()->cascadeOnDelete();
             $table->foreignId('auction_id')->constrained()->cascadeOnDelete();
+            $table->unique(['user_id', 'auction_id'], 'bids_unique');
             $table->timestamps();
         });
     }

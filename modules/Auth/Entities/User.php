@@ -10,6 +10,7 @@ use Laravel\Sanctum\HasApiTokens;
 use Spatie\Permission\Traits\HasRoles;
 use Illuminate\Support\Str;
 use Modules\Auction\Entities\Bid;
+use Modules\Auction\Entities\BidRequest;
 use Modules\Subscription\Entities\Subscription;
 
 
@@ -132,5 +133,13 @@ class User extends Authenticatable
     public function bids()
     {
         return $this->hasMany(Bid::class);
+    }
+
+    /**
+     * Get user bid requests.
+     */
+    public function bidRequests()
+    {
+        return $this->hasMany(BidRequest::class);
     }
 }
