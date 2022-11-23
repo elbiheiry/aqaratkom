@@ -19,11 +19,11 @@ return [
         'details.*.value'           => 'required',
     ],
     'media_validation_rule' => [
-        'media'                     => 'required|array|min:2',
+        'media'                     => 'required|array|min:2|max:10',
         'media.*'                   => 'required|string|uuid|exists:media,uuid',
     ],
     'update_media_validation_rule' => [
-        'new_media'                 => 'sometimes|array',
+        'new_media'                 => 'sometimes|array|min:2|max:10',
         'new_media.*'               => 'sometimes|string|uuid|exists:media,uuid',
         'deleted_media'             => 'sometimes|array',
         'deleted_media.*'           => 'sometimes|string|uuid|exists:estate_media,uuid',
