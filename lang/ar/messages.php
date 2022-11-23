@@ -53,4 +53,5 @@ return [
     'bid_amount_is_not_valid' => 'المبلغ غير كافي للمزايدة',
     'ad_is_not_closed' => 'نعتذر الاعلان غير مغلق',
     'ad_is_not_approved' => 'نعتذر الاعلان ليس نشطا',
+    'ad_must_have_media' => 'يجب الاعلان ان يحتوي على صور ',
 ];

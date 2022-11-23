@@ -50,7 +50,7 @@ class AdsTableSeeder extends Seeder
             $status = $statuses[rand(0, 3)];
             Ad::create([
                 'uuid' => Str::uuid(),
-                'user_id' => 1,
+                'user_id' => 2,
                 'estate_id' => $estate->id,
                 'type' => $types[rand(0, 1)],
                 'status' => $status,
