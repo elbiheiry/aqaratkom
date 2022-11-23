@@ -1,6 +1,6 @@
 <?php
 
-namespace Modules\Estate\Transformers\Update;
+namespace Modules\Estate\Transformers\User;
 
 use Illuminate\Http\Resources\Json\JsonResource;
 

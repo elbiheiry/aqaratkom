@@ -3,6 +3,7 @@
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 use Modules\Ad\Http\Controllers\Api\AdController;
+use Modules\Ad\Http\Controllers\Api\AdUserController;
 
 /*
 |--------------------------------------------------------------------------
@@ -15,4 +16,8 @@ use Modules\Ad\Http\Controllers\Api\AdController;
 |
 */
 
-Route::apiResource('ad', AdController::class)->middleware('auth:sanctum');
+Route::middleware('auth:sanctum')->prefix('user')->group(function () {
+    Route::apiResource('ad', AdUserController::class);
+    Route::post('ad/{ad}/active', [AdUserController::class, 'active']);
+    Route::post('ad/{ad}/unactive', [AdUserController::class, 'unactive']);
+});

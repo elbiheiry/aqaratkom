@@ -58,11 +58,11 @@
         <testsuite name="Favorite Feature">
             <directory suffix="Test.php">./Modules/Favorite/Tests/Unit</directory>
         </testsuite>
-        <testsuite name="Aucsion Feature">
-            <directory suffix="Test.php">./Modules/Aucsion/Tests/Feature</directory>
+        <testsuite name="Auction Feature">
+            <directory suffix="Test.php">./Modules/Auction/Tests/Feature</directory>
         </testsuite>
-        <testsuite name="Aucsion Feature">
-            <directory suffix="Test.php">./Modules/Aucsion/Tests/Unit</directory>
+        <testsuite name="Auction Feature">
+            <directory suffix="Test.php">./Modules/Auction/Tests/Unit</directory>
         </testsuite>
     </testsuites>
     <coverage processUncoveredFiles="true">
