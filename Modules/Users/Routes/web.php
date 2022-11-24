@@ -11,6 +11,8 @@
 |
 */
 
-Route::prefix('users')->group(function() {
-    Route::get('/', 'UsersController@index');
-});
+use Illuminate\Support\Facades\Route;
+use Modules\Auth\Entities\CompanyProfile;
+
+Route::get('share-company/{company}', function (CompanyProfile $company) {
+})->name('share-company');

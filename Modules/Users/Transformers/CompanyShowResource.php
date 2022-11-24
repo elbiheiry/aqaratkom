@@ -1,0 +1,29 @@
+<?php
+
+namespace Modules\Users\Transformers;
+
+use Illuminate\Http\Resources\Json\JsonResource;
+
+class CompanyShowResource extends JsonResource
+{
+    /**
+     * Transform the resource into an array.
+     *
+     * @param  \Illuminate\Http\Request
+     * @return array
+     */
+    public function toArray($request)
+    {
+        return [
+            'id' => $this->uuid,
+            'name' => $this->user->name,
+            'logo' => asset($this->logo),
+            'description' => $this->description,
+            'lat' => $this->lat,
+            'long' => $this->long,
+            'whatsapp' => $this->whatsapp_number,
+            'phone' => $this->user->phone,
+            'link' => $this->shareLink,
+        ];
+    }
+}

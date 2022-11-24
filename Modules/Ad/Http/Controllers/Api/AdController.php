@@ -34,8 +34,9 @@ class AdController extends Controller
      */
     public function show(Ad $ad)
     {
-        //createOrUpdate view
-        $this->adService->createView($ad);
+
+        $ad->views++;
+        $ad->save();
         $this->adService->loadRelations($ad);
         return new AdShowResource($ad);
     }

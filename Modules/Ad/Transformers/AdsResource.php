@@ -25,6 +25,7 @@ class AdsResource extends JsonResource
             'link' => $this->shareLink,
             'estate' => new EstateResource($this->estate),
             'phone' => get_contact_number($this->owner),
+            'owner_name' => get_owner_name($this->owner),
         ];
     }
 }

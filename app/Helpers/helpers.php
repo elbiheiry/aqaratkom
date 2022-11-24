@@ -130,9 +130,30 @@ if (!function_exists('generate_uuid')) {
 if (!function_exists('get_contact_number')) {
     function get_contact_number(User $user)
     {
-        if ($user->type == 'customer' || $user->type == 'customer') {
+        if ($user->type == 'customer' || $user->type == 'admin') {
             return "+9655111111111";
         }
         return $user->phone;
+    }
+}
+if (!function_exists('get_owner_name')) {
+    function get_owner_name(User $user)
+    {
+        if ($user->type == 'customer' || $user->type == 'admin') {
+            return "ادارة عقاراتكم";
+        }
+        return $user->name;
+    }
+}
+if (!function_exists('get_whatsapp_number')) {
+    function get_whatsapp_number(User $user)
+    {
+        if ($user->type == 'customer' || $user->type == 'admin') {
+            return "+9655111111111";
+        }
+        if ($user->type == 'company')
+            return $user->companyProfile()->select(['user_id', 'whatsapp_number'])->first()->whatsapp_number;
+
+        return $user->marketerProfile()->select(['user_id', 'whatsapp_number'])->first()->whatsapp_number;
     }
 }

@@ -67,18 +67,20 @@ class User extends Authenticatable
 
         static::created(function ($model) {
             // Assign role & profile
-            switch($model->type){
+            switch ($model->type) {
                 case 'company':
                     $model->assignRole('company');
                     $model->companyProfile()->create([
                         'commercial_register_number'  => request('commercial_register_number'),
                         'whatsapp_number' => request('whatsapp_number'),
-                        'logo'  => request()->file('logo')->store('logos'),
+                        'logo'  => request()->file('logo')?->store('logos') ?? '####',
                         'description'  => request('description'),
                         'lat' => request('lat'),
                         'long' => request('long'),
+                        'uuid' => Str::uuid(),
+                        'city_id' => request('city'),
                     ]);
-                break;
+                    break;
 
                 case 'marketer':
                     $model->assignRole('marketer');
@@ -86,11 +88,11 @@ class User extends Authenticatable
                         'whatsapp_number' => request('whatsapp_number'),
                         'advertisement_number' => request('advertisement_number'),
                     ]);
-                break;
+                    break;
 
                 default:
-                $model->assignRole('customer');
-                break;
+                    $model->assignRole('customer');
+                    break;
             }
         });
     }
@@ -100,7 +102,7 @@ class User extends Authenticatable
      */
     public function marketerProfile()
     {
-        return $this->hasOne(MarketerProfile::class);
+        return $this->hasOne(MarketerProfile::class, 'user_id');
     }
 
     /**
@@ -108,10 +110,10 @@ class User extends Authenticatable
      */
     public function companyProfile()
     {
-        return $this->hasOne(CompanyProfile::class);
+        return $this->hasOne(CompanyProfile::class, 'user_id');
     }
 
-        /**
+    /**
      * Get user subscriptions.
      */
     public function subscriptions()
@@ -122,7 +124,8 @@ class User extends Authenticatable
     /**
      * Get current active subscription.
      */
-    public function activeSubscription(){
+    public function activeSubscription()
+    {
         return $this->subscriptions()->whereStatus('approved')->latest()->first();
     }
 
