@@ -15,5 +15,7 @@ use Modules\Media\Http\Controllers\MediaController;
 |
 */
 
-Route::post('media', [MediaController::class, 'store']);
-Route::delete('media/{media}', [MediaController::class, 'destroy']);
+Route::middleware('auth:sanctum')->group(function () {
+    Route::post('media', [MediaController::class, 'store']);
+    Route::delete('media/{media}', [MediaController::class, 'destroy']);
+});
