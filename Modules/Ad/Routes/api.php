@@ -16,6 +16,8 @@ use Modules\Ad\Http\Controllers\Api\AdUserController;
 |
 */
 
+// Route::apiResource('ad', AdContr);
+
 Route::middleware('auth:sanctum')->prefix('user')->group(function () {
     Route::apiResource('ad', AdUserController::class);
     Route::post('ad/{ad}/active', [AdUserController::class, 'active']);
