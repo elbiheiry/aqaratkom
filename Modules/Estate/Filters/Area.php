@@ -7,10 +7,10 @@ use Illuminate\Http\Request;
 
 class Area
 {
-    public function handle(Request $request, Closure $next)
+    public function handle($request, Closure $next)
     {
-        if ($request->has('area')) {
-            return $next($request)->whereBetween('area', $request->get('area'));
+        if (request()->has('area')) {
+            return $next($request)->whereBetween('area', request()->get('area'));
         }
         return $next($request);
     }

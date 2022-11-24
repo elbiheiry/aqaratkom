@@ -7,10 +7,10 @@ use Illuminate\Http\Request;
 
 class Neighborhood
 {
-    public function handle(Request $request, Closure $next)
+    public function handle($request, Closure $next)
     {
-        if ($request->has('neighborhood')) {
-            return $next($request)->where('neighborhood_id', $request->get('neighborhood'));
+        if (request()->has('neighborhood')) {
+            return $next($request)->where('neighborhood_id', request()->get('neighborhood'));
         }
         return $next($request);
     }

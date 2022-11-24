@@ -13,5 +13,6 @@
     "Setting": true,
     "Media": true,
     "Estate": true,
-    "Auction": true
+    "Auction": true,
+    "Users": true
 }

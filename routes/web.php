@@ -4,6 +4,8 @@ use App\Helpers\FCMHelper;
 use Illuminate\Support\Facades\Route;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
+use Modules\Ad\Services\AdService;
+
 /*
 |--------------------------------------------------------------------------
 | Web Routes
@@ -16,5 +18,7 @@ use Illuminate\Support\Str;
 */
 
 Route::get('/', function () {
+    $service = new AdService();
+    return $service->getAll();
     return view('welcome');
 });

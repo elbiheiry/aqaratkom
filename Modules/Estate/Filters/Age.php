@@ -7,10 +7,10 @@ use Illuminate\Http\Request;
 
 class Age
 {
-    public function handle(Request $request, Closure $next)
+    public function handle($request, Closure $next)
     {
-        if ($request->has('age')) {
-            return $next($request)->whereBetween('age', $request->get('age'));
+        if (request()->has('age')) {
+            return $next($request)->whereBetween('age', request()->get('age'));
         }
         return $next($request);
     }

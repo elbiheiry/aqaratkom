@@ -7,10 +7,10 @@ use Illuminate\Http\Request;
 
 class Bedroom
 {
-    public function handle(Request $request, Closure $next)
+    public function handle($request, Closure $next)
     {
-        if ($request->has('bedroom')) {
-            return $next($request)->whereBetween('bedroom', $request->get('bedroom'));
+        if (request()->has('bedroom')) {
+            return $next($request)->whereBetween('bedroom', request()->get('bedroom'));
         }
         return $next($request);
     }
