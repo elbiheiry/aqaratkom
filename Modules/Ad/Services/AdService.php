@@ -10,6 +10,10 @@ use Modules\Ad\DataTransferObject\AdDto;
 use Modules\Ad\Entities\Ad;
 use Modules\Ad\Entities\AdView;
 use Modules\Ad\Enums\AdStatusEnum;
+use Modules\Estate\Sort\Age as SortAge;
+use Modules\Estate\Sort\Area as SortArea;
+use Modules\Estate\Sort\Price;
+use Modules\Estate\Sort\Recent;
 use Modules\Estate\DataTransferObject\EstateDto;
 use Modules\Estate\Filters\Age;
 use Modules\Estate\Filters\Area;
@@ -77,6 +81,10 @@ class AdService
                 Neighborhood::class,
                 Prices::class,
                 Type::class,
+                SortAge::class,
+                SortArea::class,
+                Price::class,
+                Recent::class,
             ])
             ->thenReturn()
             ->paginate();

@@ -17,8 +17,4 @@ class AdFilter extends Model
     protected $casts = [
         'values' => 'array',
     ];
-    protected static function newFactory()
-    {
-        return \Modules\Ad\Database\factories\AdFilterFactory::new();
-    }
 }
