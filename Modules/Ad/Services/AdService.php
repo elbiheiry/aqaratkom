@@ -56,13 +56,14 @@ class AdService
     }
     public function getAll()
     {
-        return app(Pipeline::class)->send(Ad::select(['estate_id', 'uuid', 'type', 'views', 'accepted_at', 'price'])
+        return app(Pipeline::class)->send(Ad::select(['estate_id', 'uuid', 'type', 'views', 'accepted_at', 'price', 'user_id'])
             ->join('estates', 'estates.id', '=', 'ads.estate_id')
             ->with([
                 'estate' => fn ($query) => $query->select(['id', 'city_id', 'category_id', 'area', 'title', 'address']),
                 'estate.media' => fn ($query) => $query->select(['estate_id', 'url', 'storage_location', 'type']),
                 'estate.category' => fn ($query) => $query->select(['id', 'name']),
                 'estate.city' => fn ($query) => $query->select(['id', 'name']),
+                'owner' => fn ($query) => $query->select(['id', 'phone', 'name', 'phone', 'type']),
             ])
             ->where('status', AdStatusEnum::APPROVED))
             ->through([
@@ -96,9 +97,21 @@ class AdService
             ->status($status)
             ->paginate();
     }
-    public function createView(int $adID): AdView
+    public function createView(Ad &$ad): AdView|null
     {
-        return AdView::updateOrCreate(['ad_id' => $adID, 'user_id' => auth()->id()]);
+        if (auth('sanctum')->check()) {
+            $view = AdView::updateOrCreate([
+                'user_id' => auth('sanctum')->id(),
+                'ad_id' => $ad->id
+            ], ['updated_at' => now()]);
+            if ($view->wasRecentlyCreated) {
+                DB::transaction(function () use (&$ad) {
+                    $ad->update(['views' => AdView::where('ad_id', $ad->id)->count()]);
+                });
+            }
+            return $view;
+        }
+        return null;
     }
     public function loadRelations(Ad &$ad)
     {

@@ -23,6 +23,7 @@ class AdShowResource extends JsonResource
             'views'         => $this->views,
             'price'         => $this->price,
             'is_dependable' => (bool)$this->is_dependable,
+            'is_viewed'     => auth('sanctum')->check(),
             'accepted_at'   => $this->formattedAcceptedDate,
         ];
     }

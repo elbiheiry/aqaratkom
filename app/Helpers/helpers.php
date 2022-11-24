@@ -4,6 +4,7 @@ use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\App;
 use Illuminate\Support\Facades\Session;
 use Illuminate\Support\Str;
+use Modules\Auth\Entities\User;
 
 if (!function_exists('current_locale')) {
     function current_locale()
@@ -124,5 +125,14 @@ if (!function_exists('generate_uuid')) {
             $uuid = Str::uuid();
         } while ($model::firstWhere("uuid", $uuid));
         return $uuid;
+    }
+}
+if (!function_exists('get_contact_number')) {
+    function get_contact_number(User $user)
+    {
+        if ($user->type == 'customer' || $user->type == 'customer') {
+            return "+9655111111111";
+        }
+        return $user->phone;
     }
 }

@@ -6,6 +6,7 @@ use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Support\Carbon;
 use Modules\Ad\Enums\AdStatusEnum;
 use Modules\Ad\Enums\AdTypeEnum;
 use Modules\Auth\Entities\User;
@@ -30,6 +31,7 @@ class Ad extends Model
     protected $casts = [
         'status' => AdStatusEnum::class,
         'type'  => AdTypeEnum::class,
+        'accepted_at' => 'immutable_datetime'
     ];
     public static function boot()
     {
@@ -47,7 +49,7 @@ class Ad extends Model
 
     public function owner(): \Illuminate\Database\Eloquent\Relations\BelongsTo
     {
-        return $this->belongsTo(User::class);
+        return $this->belongsTo(User::class, 'user_id');
     }
 
     public function views(): \Illuminate\Database\Eloquent\Relations\HasMany
@@ -74,7 +76,7 @@ class Ad extends Model
     protected function formattedAcceptedDate(): Attribute
     {
         return Attribute::make(
-            get: fn ($value, $attributes) => $attributes['accepted_at']?->diffForHumans(),
+            get: fn ($value, $attributes) => !\is_null($attributes['accepted_at']) ? Carbon::parse($attributes['accepted_at'])->diffForHumans() : null,
         );
     }
     /**

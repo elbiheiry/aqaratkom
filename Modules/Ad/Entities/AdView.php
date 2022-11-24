@@ -9,8 +9,8 @@ class AdView extends Model
 {
     use HasFactory;
 
-    protected $fillable = [];
-    
+    protected $fillable = ['user_id', 'ad_id'];
+
     protected static function newFactory()
     {
         return \Modules\Ad\Database\factories\AdViewFactory::new();
