@@ -68,21 +68,40 @@ class AdsTableSeeder extends Seeder
         return [
             [
                 'uuid' => Str::uuid(),
-                'url' => '###',
+                'url' => 'default/estates/1.png',
                 'type' => 'image',
                 'storage_location' => 'local',
                 'estate_id' => $estateID,
             ],
             [
                 'uuid' => Str::uuid(),
-                'url' => '###',
+                'url' => 'default/estates/2.png',
                 'type' => 'image',
                 'storage_location' => 'local',
                 'estate_id' => $estateID,
             ],
             [
                 'uuid' => Str::uuid(),
-                'url' => '###',
+                'url' => 'default/estates/3.png',
+                'type' => 'image',
+                'storage_location' => 'local',
+                'estate_id' => $estateID,
+            ], [
+                'uuid' => Str::uuid(),
+                'url' => 'default/estates/4.png',
+                'type' => 'image',
+                'storage_location' => 'local',
+                'estate_id' => $estateID,
+            ], [
+                'uuid' => Str::uuid(),
+                'url' => 'default/estates/5.png',
+                'type' => 'image',
+                'storage_location' => 'local',
+                'estate_id' => $estateID,
+            ],
+            [
+                'uuid' => Str::uuid(),
+                'url' => 'default/estates/6.png',
                 'type' => 'image',
                 'storage_location' => 'local',
                 'estate_id' => $estateID,
