@@ -9,6 +9,7 @@ use Modules\City\Entities\City;
 use Modules\Estate\Entities\Estate;
 use Illuminate\Support\Str;
 use Modules\Ad\Entities\Ad;
+use Modules\Estate\Services\EstateService;
 
 class AdsTableSeeder extends Seeder
 {
@@ -25,6 +26,7 @@ class AdsTableSeeder extends Seeder
                 'attributes.values',
             ])
             ->get();
+        $estateService = new EstateService();
         $cities = City::select(['id'])->get();
         for ($i = 0; $i < 100; $i++) {
             $category = $categories->random();
@@ -42,7 +44,7 @@ class AdsTableSeeder extends Seeder
                 "lat" => generate_coordination(18.329384, 30.983334),
                 "long" => generate_coordination(38.026428, 46.738586)
             ]);
-            $media = $this->generateMedia($estate->id);
+            $media = $estateService->generateMedia($estate->id);
             $estate->media()->insert($media);
             $estate->details()->insert($this->generateDetails($estate->id, $category));
             $types = ['rent', 'sell'];
@@ -62,51 +64,6 @@ class AdsTableSeeder extends Seeder
         }
         //each category will have 10 ads  with different statuses
         // $this->call("OthersTableSeeder");
-    }
-    public function generateMedia(int $estateID)
-    {
-        return [
-            [
-                'uuid' => Str::uuid(),
-                'url' => 'default/estates/1.png',
-                'type' => 'image',
-                'storage_location' => 'local',
-                'estate_id' => $estateID,
-            ],
-            [
-                'uuid' => Str::uuid(),
-                'url' => 'default/estates/2.png',
-                'type' => 'image',
-                'storage_location' => 'local',
-                'estate_id' => $estateID,
-            ],
-            [
-                'uuid' => Str::uuid(),
-                'url' => 'default/estates/3.png',
-                'type' => 'image',
-                'storage_location' => 'local',
-                'estate_id' => $estateID,
-            ], [
-                'uuid' => Str::uuid(),
-                'url' => 'default/estates/4.png',
-                'type' => 'image',
-                'storage_location' => 'local',
-                'estate_id' => $estateID,
-            ], [
-                'uuid' => Str::uuid(),
-                'url' => 'default/estates/5.png',
-                'type' => 'image',
-                'storage_location' => 'local',
-                'estate_id' => $estateID,
-            ],
-            [
-                'uuid' => Str::uuid(),
-                'url' => 'default/estates/6.png',
-                'type' => 'image',
-                'storage_location' => 'local',
-                'estate_id' => $estateID,
-            ],
-        ];
     }
     public function generateDetails(int $estateID, Category $category)
     {
