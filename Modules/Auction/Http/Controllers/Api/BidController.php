@@ -17,8 +17,7 @@ class BidController extends Controller
      */
     public function index(Request $request)
     {
-        $status = $request->validate(['status' => 'required|string|in:approved,canceled,pending,closed']);
-        return BidResource::collection(BidService::getUserBids(auth()->user(), $status));
+        //
     }
 
     /**
@@ -35,11 +34,11 @@ class BidController extends Controller
      * @param Request $request
      * @return Illuminate\Support\Facades\Response
      */
-    public function store(BidRequest $request, Auction $auction)
+    public function store(Request $request, Auction $auction)
     {
+        $request->validate(['amount' => 'required|numeric|min:1'], $request->all());
         $bid = BidService::newBid($auction, $request->user(), $request->all());
-        return new BidResource($bid);
-    }
+        return new BidResource($bid);    }
 
     /**
      * Show the specified resource.
@@ -66,9 +65,9 @@ class BidController extends Controller
      * @param int $id
      * @return Illuminate\Support\Facades\Response
      */
-    public function update(Request $request, $id)
+    public function update(Request $request, Auction $auction)
     {
-        //
+        // 
     }
 
     /**
