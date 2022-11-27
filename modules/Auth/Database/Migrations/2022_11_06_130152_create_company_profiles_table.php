@@ -15,6 +15,8 @@ return new class extends Migration
     {
         Schema::create('company_profiles', function (Blueprint $table) {
             $table->id();
+            $table->uuid()->unique();
+            $table->foreignId('city_id')->nullable()->cascadeOnDelete()->constrained();
             $table->string('logo')->nullable();
             $table->text('description')->nullable();
             $table->double('lat')->nullable();

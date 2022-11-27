@@ -5,6 +5,7 @@ namespace Modules\Auth\Entities;
 use Modules\Auth\Entities\User;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
+use \Illuminate\Database\Eloquent\Casts\Attribute;
 
 class CompanyProfile extends Model
 {
@@ -25,5 +26,26 @@ class CompanyProfile extends Model
     public function user()
     {
         return $this->belongsTo(User::class);
+    }
+
+    /**
+     * Get the icon url.
+     *
+     * @return \Illuminate\Database\Eloquent\Casts\Attribute
+     */
+    protected function shareLink(): Attribute
+    {
+        return Attribute::make(
+            get: fn ($value, $attributes) => route('share-company', ['company' => $attributes['uuid']]),
+        );
+    }
+    /**
+     * Get the route key for the model.
+     *
+     * @return string
+     */
+    public function getRouteKeyName()
+    {
+        return 'uuid';
     }
 }

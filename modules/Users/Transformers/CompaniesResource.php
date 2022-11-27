@@ -1,10 +1,10 @@
 <?php
 
-namespace Modules\Ad\Transformers;
+namespace Modules\Users\Transformers;
 
 use Illuminate\Http\Resources\Json\JsonResource;
 
-class AdsReource extends JsonResource
+class CompaniesResource extends JsonResource
 {
     /**
      * Transform the resource into an array.
@@ -14,6 +14,10 @@ class AdsReource extends JsonResource
      */
     public function toArray($request)
     {
-        return parent::toArray($request);
+        return [
+            'id' => $this->uuid,
+            'name' => $this->user->name,
+            'logo' => asset($this->logo),
+        ];
     }
 }

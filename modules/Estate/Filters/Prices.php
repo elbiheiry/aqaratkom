@@ -7,10 +7,11 @@ use Illuminate\Http\Request;
 
 class Prices
 {
-    public function handle(Request $request, Closure $next)
+    public function handle($request, Closure $next)
     {
-        if ($request->has('prices')) {
-            return $next($request)->whereBetween('price', $request->get('prices'));
+        if (request()->has('prices')) {
+            $prices = request()->get('prices');
+            return $next($request)->whereBetween('price', [intval($prices[0]), intval($prices[1])]);
         }
         return $next($request);
     }

@@ -13,6 +13,7 @@ use Modules\Estate\Entities\EstateMedia;
 use Modules\Media\Entities\Media;
 use Modules\Media\Services\LocalMediaService;
 use Modules\Media\Services\RemoteMediaService;
+use Illuminate\Support\Str;
 
 class EstateService
 {
@@ -93,5 +94,50 @@ class EstateService
     public function isCategoryBuilding(int $categoryID)
     {
         return Category::select(['is_building'])->find($categoryID)->is_building;
+    }
+    public function generateMedia(int $estateID)
+    {
+        return [
+            [
+                'uuid' => Str::uuid(),
+                'url' => 'default/estates/1.png',
+                'type' => 'image',
+                'storage_location' => 'local',
+                'estate_id' => $estateID,
+            ],
+            [
+                'uuid' => Str::uuid(),
+                'url' => 'default/estates/2.png',
+                'type' => 'image',
+                'storage_location' => 'local',
+                'estate_id' => $estateID,
+            ],
+            [
+                'uuid' => Str::uuid(),
+                'url' => 'default/estates/3.png',
+                'type' => 'image',
+                'storage_location' => 'local',
+                'estate_id' => $estateID,
+            ], [
+                'uuid' => Str::uuid(),
+                'url' => 'default/estates/4.png',
+                'type' => 'image',
+                'storage_location' => 'local',
+                'estate_id' => $estateID,
+            ], [
+                'uuid' => Str::uuid(),
+                'url' => 'default/estates/5.png',
+                'type' => 'image',
+                'storage_location' => 'local',
+                'estate_id' => $estateID,
+            ],
+            [
+                'uuid' => Str::uuid(),
+                'url' => 'default/estates/6.png',
+                'type' => 'image',
+                'storage_location' => 'local',
+                'estate_id' => $estateID,
+            ],
+        ];
     }
 }

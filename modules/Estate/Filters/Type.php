@@ -7,10 +7,10 @@ use Illuminate\Http\Request;
 
 class Type
 {
-    public function handle(Request $request, Closure $next)
+    public function handle($request, Closure $next)
     {
-        if ($request->has('type')) {
-            return $next($request)->where('type', $request->get('type'));
+        if (request()->has('type')) {
+            return $next($request)->where('type', request()->get('type'));
         }
         return $next($request);
     }

@@ -4,26 +4,31 @@ namespace Modules\Ad\Services;
 
 use App\Exceptions\AdIsNotApprovedException;
 use App\Exceptions\AdIsNotClosedException;
+use Illuminate\Pipeline\Pipeline;
 use Illuminate\Support\Facades\DB;
 use Modules\Ad\DataTransferObject\AdDto;
 use Modules\Ad\Entities\Ad;
 use Modules\Ad\Entities\AdView;
 use Modules\Ad\Enums\AdStatusEnum;
+use Modules\Estate\Sort\Age as SortAge;
+use Modules\Estate\Sort\Area as SortArea;
+use Modules\Estate\Sort\Price;
+use Modules\Estate\Sort\Recent;
 use Modules\Estate\DataTransferObject\EstateDto;
+use Modules\Estate\Filters\Age;
+use Modules\Estate\Filters\Area;
+use Modules\Estate\Filters\Bedroom;
+use Modules\Estate\Filters\Category;
+use Modules\Estate\Filters\City;
+use Modules\Estate\Filters\Furniture;
+use Modules\Estate\Filters\Neighborhood;
+use Modules\Estate\Filters\Prices;
+use Modules\Estate\Filters\Type;
 use Modules\Estate\Services\EstateService;
 
 class AdService
 {
-    private $baseQuery;
-    public function __construct()
-    {
-        $this->baseQuery = Ad::select([
-            'uuid', 'price', 'views', 'estate_id',
-            'accepted_at', 'type', 'title', 'description',
-            'area', 'address', 'category_id', 'user_id'
-        ])
-            ->join('estates', 'estates.id', '=', 'ads.estate_id');
-    }
+
     public function createOrUpdate(AdDto $adDto, EstateDto $estateDto, ?Ad $ad = null): ?Ad
     {
         DB::transaction(function () use (&$ad, $estateDto, $adDto) {
@@ -53,6 +58,37 @@ class AdService
     public function filter()
     {
     }
+    public function getAll()
+    {
+        return app(Pipeline::class)
+            ->send(Ad::select(['estate_id', 'uuid', 'type', 'views', 'accepted_at', 'price', 'user_id'])
+                ->join('estates', 'estates.id', '=', 'ads.estate_id')
+                ->with([
+                    'estate' => fn ($query) => $query->select(['id', 'city_id', 'category_id', 'area', 'title', 'address']),
+                    'estate.media' => fn ($query) => $query->select(['estate_id', 'url', 'storage_location', 'type']),
+                    'estate.category' => fn ($query) => $query->select(['id', 'name']),
+                    'estate.city' => fn ($query) => $query->select(['id', 'name']),
+                    'owner' => fn ($query) => $query->select(['id', 'phone', 'name', 'phone', 'type']),
+                ])
+                ->where('status', AdStatusEnum::APPROVED))
+            ->through([
+                Age::class,
+                Area::class,
+                Bedroom::class,
+                Category::class,
+                City::class,
+                Furniture::class,
+                Neighborhood::class,
+                Prices::class,
+                Type::class,
+                SortAge::class,
+                SortArea::class,
+                Price::class,
+                Recent::class,
+            ])
+            ->thenReturn()
+            ->paginate();
+    }
     public function updateStatus(Ad $ad, string $status)
     {
         $ad->update(['status' => $status]);
@@ -70,10 +106,6 @@ class AdService
             ->status($status)
             ->paginate();
     }
-    public function createView(int $adID): AdView
-    {
-        return AdView::updateOrCreate(['ad_id' => $adID, 'user_id' => auth()->id()]);
-    }
     public function loadRelations(Ad &$ad)
     {
         $ad->load([
@@ -84,6 +116,7 @@ class AdService
             'estate.details.attributeValue' => fn ($query) => $query->select(['id', 'value']),
             'estate.city' => fn ($query) => $query->select(['id', 'name']),
             'estate.category' => fn ($query) => $query->select(['id', 'name']),
+            'owner' => fn ($query) => $query->select(['id', 'phone', 'name', 'type']),
         ]);
     }
     public function isViewed(int $adID): bool

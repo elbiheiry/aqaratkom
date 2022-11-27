@@ -1,11 +1,11 @@
 <?php
 
-namespace Modules\Ad\Database\Seeders;
+namespace Modules\Users\Database\Seeders;
 
 use Illuminate\Database\Seeder;
 use Illuminate\Database\Eloquent\Model;
 
-class AdSeederTableSeeder extends Seeder
+class UsersDatabaseSeeder extends Seeder
 {
     /**
      * Run the database seeds.
