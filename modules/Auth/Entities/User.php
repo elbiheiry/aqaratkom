@@ -9,6 +9,8 @@ use Illuminate\Notifications\Notifiable;
 use Laravel\Sanctum\HasApiTokens;
 use Spatie\Permission\Traits\HasRoles;
 use Illuminate\Support\Str;
+use Modules\Ad\Entities\Ad;
+use Modules\Auction\Entities\Auction;
 use Modules\Auction\Entities\Bid;
 use Modules\Auction\Entities\BidRequest;
 use Modules\Subscription\Entities\Subscription;
@@ -144,5 +146,18 @@ class User extends Authenticatable
     public function bidRequests()
     {
         return $this->hasMany(BidRequest::class);
+    }
+
+    public function favoriteAds()
+    {
+        return $this->morphedByMany(Ad::class, 'favoritable', 'favorites');
+    }
+    public function favoriteCompanies()
+    {
+        return $this->morphedByMany(CompanyProfile::class, 'favoritable', 'favorites');
+    }
+    public function favoriteAuctions()
+    {
+        return $this->morphedByMany(Auction::class, 'favoritable', 'favorites');
     }
 }

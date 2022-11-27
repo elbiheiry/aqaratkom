@@ -1,6 +1,8 @@
 <?php
 
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Route;
+use Modules\Favorite\Http\Controllers\FavoriteController;
 
 /*
 |--------------------------------------------------------------------------
@@ -13,6 +15,5 @@ use Illuminate\Http\Request;
 |
 */
 
-Route::middleware('auth:api')->get('/favorite', function (Request $request) {
-    return $request->user();
-});
+Route::get('favorite', [FavoriteController::class, 'index']);
+Route::post('favorite', [FavoriteController::class, 'toggle']);
