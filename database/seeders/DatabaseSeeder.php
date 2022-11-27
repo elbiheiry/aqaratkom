@@ -31,6 +31,7 @@ class DatabaseSeeder extends Seeder
 
         $this->call(CityDatabaseSeeder::class);
         $this->call(NeighborhoodDatabaseSeeder::class);
+        $this->call(CompaniesTableSeeder::class);
         $this->call(CategoryDatabaseSeeder::class);
         $this->call(FeaturedCategoryDatabaseSeeder::class);
         $this->call(EstateAttributesSeederTableSeeder::class);
@@ -38,7 +39,7 @@ class DatabaseSeeder extends Seeder
         $this->call(AuctionDatabaseSeeder::class);
         $this->call(AdsTableSeeder::class);
         $this->call(AdFilterSeederTableSeeder::class);
-        $this->call(CompaniesTableSeeder::class);
+
         // \App\Models\User::factory(10)->create();
 
         // \App\Models\User::factory()->create([
