@@ -20,7 +20,7 @@ return new class extends Migration
             $table->string('email')->nullable();
             $table->text('description');
             $table->foreignId('ad_id')->cascadeOnDelete()->constrained();
-            $table->foreignId('user_id')->cascadeOnDelete()->constrained();
+            // $table->foreignId('user_id')->cascadeOnDelete()->constrained();
             $table->timestamps();
         });
     }

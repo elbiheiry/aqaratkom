@@ -1,10 +1,10 @@
 <?php
 
-namespace Modules\Ad\Http\Requests;
+namespace Modules\Ad\Http\Requests\Api;
 
 use Illuminate\Foundation\Http\FormRequest;
 
-class AdFilterRequest extends FormRequest
+class AdVisitRequest extends FormRequest
 {
     /**
      * Get the validation rules that apply to the request.
@@ -14,7 +14,9 @@ class AdFilterRequest extends FormRequest
     public function rules()
     {
         return [
-            'status' => 'required|string|in:pending,approved,cancelled,closed'
+            'name' => 'required|string|min:3|max:120',
+            'phone' => ['required', 'string', 'regex:' . config('regex_validation.phone')],
+            'email' => 'sometimes|email',
         ];
     }
 

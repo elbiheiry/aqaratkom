@@ -9,8 +9,8 @@ class AdReport extends Model
 {
     use HasFactory;
 
-    protected $fillable = [];
-    
+    protected $fillable = ['name', 'phone', 'email', 'description'];
+
     protected static function newFactory()
     {
         return \Modules\Ad\Database\factories\AdReportFactory::new();
