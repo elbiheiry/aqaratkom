@@ -24,7 +24,8 @@ class AuctionResource extends JsonResource
             'top_price' => $this->top_price,
             'is_closed' => $this->is_closed,
             'end_at' => $this->end_at,
-            'estate' => new EstateResource($this->estate)
+            'estate' => new EstateResource($this->estate),
+            'is_participant' => $this->bids()->where('user_id', auth()->id())->exists()
         ];
     }
 }
