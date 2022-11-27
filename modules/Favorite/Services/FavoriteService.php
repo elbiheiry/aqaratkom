@@ -9,13 +9,10 @@ class FavoriteService
     public function __construct(private FavoriteInterface $favoriteService)
     {
     }
-    public function validate(string $modelUUID)
+    public function toggle(string $modelUUID)
     {
-        return $this->favoriteService->validate($modelUUID);
-    }
-    public function toggle(int $modelUUID)
-    {
-        return $this->favoriteService->toggle($modelUUID);
+        $id = $this->favoriteService->validate($modelUUID);
+        return $this->favoriteService->toggle($id);
     }
     public function getAll()
     {

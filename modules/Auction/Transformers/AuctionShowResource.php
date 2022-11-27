@@ -15,6 +15,7 @@ class AuctionShowResource extends JsonResource
      */
     public function toArray($request)
     {
+
         return [
             'uuid' => $this->uuid,
             'code' => "AUC" . str_pad($this->id, 2, 0, STR_PAD_LEFT),

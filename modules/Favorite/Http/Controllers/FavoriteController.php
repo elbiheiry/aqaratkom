@@ -37,6 +37,6 @@ class FavoriteController extends Controller
     public function toggle(FavoriteToggleRequest $request)
     {
         $service = new FavoriteService(new ($this->services[$request->get('type')]));
-        $service->toggle($service->validate($request->get('id')));
+        $service->toggle($request->get('id'));
     }
 }

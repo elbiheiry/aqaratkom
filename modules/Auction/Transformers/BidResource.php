@@ -3,6 +3,7 @@
 namespace Modules\Auction\Transformers;
 
 use Illuminate\Http\Resources\Json\JsonResource;
+use Modules\Auction\Entities\BidRequest;
 
 class BidResource extends JsonResource
 {
@@ -16,11 +17,18 @@ class BidResource extends JsonResource
      */
     public function toArray($request)
     {
+        $userData = BidRequest::select(['phone', 'name', 'national_number'])
+            ->where('user_id', auth()->id())
+            ->where('auction_id', $this->auction->id)
+            ->first();
         return [
             'id' => $this->id,
             'amount' => $this->amount,
             'total' => $this->total,
             'auction' => new AuctionResource($this->auction),
+            'name' => $userData->name,
+            'phone' => $userData->phone,
+            'national_number' => $userData->national_number,
         ];
     }
 }
