@@ -17,8 +17,8 @@ class AuctionController extends Controller
      */
     public function index(Request $request)
     {
-        $closed = $request->validate(['closed' => 'boolean']);
-        return AuctionResource::collection(AuctionService::getAll($closed));
+        $request->validate(['closed' => 'boolean']);
+        return AuctionResource::collection(AuctionService::getAll($request->closed));
     }
 
     /**
