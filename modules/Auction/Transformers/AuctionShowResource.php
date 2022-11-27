@@ -1,0 +1,29 @@
+<?php
+
+namespace Modules\Auction\Transformers;
+
+use Illuminate\Http\Resources\Json\JsonResource;
+use Modules\Estate\Transformers\EstateShowResource;
+
+class AuctionShowResource extends JsonResource
+{
+    /**
+     * Transform the resource into an array.
+     *
+     * @param  \Illuminate\Http\Request
+     * @return array
+     */
+    public function toArray($request)
+    {
+        return [
+            'uuid' => $this->uuid,
+            'code' => "AUC" . str_pad($this->id, 2, 0, STR_PAD_LEFT),
+            'initial_price' => $this->initial_price,
+            'top_price' => $this->top_price,
+            'is_closed' => $this->is_closed,
+            'end_at' => $this->end_at,
+            'estate' => new EstateShowResource($this->estate),
+            'is_participant' => $this->bids()->where('user_id', auth()->id())->exists()
+        ];
+    }
+}
