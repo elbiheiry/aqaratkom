@@ -4,7 +4,7 @@ namespace Modules\Ad\Http\Requests;
 
 use Illuminate\Foundation\Http\FormRequest;
 
-class AdUpdateRequest extends FormRequest
+class AdReportRequest extends FormRequest
 {
     /**
      * Get the validation rules that apply to the request.
@@ -14,9 +14,10 @@ class AdUpdateRequest extends FormRequest
     public function rules()
     {
         return [
-            ...config('estate.update_media_validation_rule'),
-            ...config('estate.validation_rules'),
-            'price' => 'required|numeric|min:1',
+            'name' => 'required|string|min:3|max:120',
+            'phone' => ['required', 'string', 'regex:' . config('regex_validation.phone')],
+            'email' => 'sometimes|email',
+            'description' => 'required|string|min:3|max:2000',
         ];
     }
 

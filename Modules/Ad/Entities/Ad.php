@@ -52,11 +52,15 @@ class Ad extends Model
         return $this->belongsTo(User::class, 'user_id');
     }
 
-    public function views(): \Illuminate\Database\Eloquent\Relations\HasMany
+    public function visits(): \Illuminate\Database\Eloquent\Relations\HasMany
     {
-        return $this->hasMany(AdView::class);
+        return $this->hasMany(AdVisit::class);
     }
 
+    public function reports(): \Illuminate\Database\Eloquent\Relations\HasMany
+    {
+        return $this->hasMany(AdReport::class);
+    }
     /**
      * Get the icon url.
      *

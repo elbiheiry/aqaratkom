@@ -9,8 +9,8 @@ class AdVisit extends Model
 {
     use HasFactory;
 
-    protected $fillable = [];
-    
+    protected $fillable = ['name', 'phone', 'email'];
+
     protected static function newFactory()
     {
         return \Modules\Ad\Database\factories\AdVisitFactory::new();
