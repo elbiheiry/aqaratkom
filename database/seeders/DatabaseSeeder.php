@@ -3,6 +3,7 @@
 namespace Database\Seeders;
 
 use Illuminate\Database\Seeder;
+use Modules\Ad\Database\Seeders\AdFilterSeederTableSeeder;
 use Modules\Auction\Database\Seeders\AuctionDatabaseSeeder;
 use Modules\Ad\Database\Seeders\AdsTableSeeder;
 use Modules\Auth\Database\Seeders\AuthDatabaseSeeder;
@@ -14,6 +15,7 @@ use Modules\Estate\Database\Seeders\EstateDatabaseSeeder;
 use Modules\Neighborhood\Database\Seeders\NeighborhoodDatabaseSeeder;
 use Modules\Subscription\Database\Seeders\SubscriptionDatabaseSeeder;
 use Modules\Role\Database\Seeders\RoleDatabaseSeeder;
+use Modules\Users\Database\Seeders\CompaniesTableSeeder;
 
 class DatabaseSeeder extends Seeder
 {
@@ -35,7 +37,8 @@ class DatabaseSeeder extends Seeder
         $this->call(SubscriptionDatabaseSeeder::class);
         $this->call(AuctionDatabaseSeeder::class);
         $this->call(AdsTableSeeder::class);
-
+        $this->call(AdFilterSeederTableSeeder::class);
+        $this->call(CompaniesTableSeeder::class);
         // \App\Models\User::factory(10)->create();
 
         // \App\Models\User::factory()->create([

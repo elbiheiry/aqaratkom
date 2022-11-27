@@ -10,6 +10,10 @@ use Modules\Ad\DataTransferObject\AdDto;
 use Modules\Ad\Entities\Ad;
 use Modules\Ad\Entities\AdView;
 use Modules\Ad\Enums\AdStatusEnum;
+use Modules\Estate\Sort\Age as SortAge;
+use Modules\Estate\Sort\Area as SortArea;
+use Modules\Estate\Sort\Price;
+use Modules\Estate\Sort\Recent;
 use Modules\Estate\DataTransferObject\EstateDto;
 use Modules\Estate\Filters\Age;
 use Modules\Estate\Filters\Area;
@@ -56,15 +60,17 @@ class AdService
     }
     public function getAll()
     {
-        return app(Pipeline::class)->send(Ad::select(['estate_id', 'uuid', 'type', 'views', 'accepted_at', 'price'])
-            ->join('estates', 'estates.id', '=', 'ads.estate_id')
-            ->with([
-                'estate' => fn ($query) => $query->select(['id', 'city_id', 'category_id', 'area', 'title', 'address']),
-                'estate.media' => fn ($query) => $query->select(['estate_id', 'url', 'storage_location', 'type']),
-                'estate.category' => fn ($query) => $query->select(['id', 'name']),
-                'estate.city' => fn ($query) => $query->select(['id', 'name']),
-            ])
-            ->where('status', AdStatusEnum::APPROVED))
+        return app(Pipeline::class)
+            ->send(Ad::select(['estate_id', 'uuid', 'type', 'views', 'accepted_at', 'price', 'user_id'])
+                ->join('estates', 'estates.id', '=', 'ads.estate_id')
+                ->with([
+                    'estate' => fn ($query) => $query->select(['id', 'city_id', 'category_id', 'area', 'title', 'address']),
+                    'estate.media' => fn ($query) => $query->select(['estate_id', 'url', 'storage_location', 'type']),
+                    'estate.category' => fn ($query) => $query->select(['id', 'name']),
+                    'estate.city' => fn ($query) => $query->select(['id', 'name']),
+                    'owner' => fn ($query) => $query->select(['id', 'phone', 'name', 'phone', 'type']),
+                ])
+                ->where('status', AdStatusEnum::APPROVED))
             ->through([
                 Age::class,
                 Area::class,
@@ -75,6 +81,10 @@ class AdService
                 Neighborhood::class,
                 Prices::class,
                 Type::class,
+                SortAge::class,
+                SortArea::class,
+                Price::class,
+                Recent::class,
             ])
             ->thenReturn()
             ->paginate();
@@ -96,10 +106,6 @@ class AdService
             ->status($status)
             ->paginate();
     }
-    public function createView(int $adID): AdView
-    {
-        return AdView::updateOrCreate(['ad_id' => $adID, 'user_id' => auth()->id()]);
-    }
     public function loadRelations(Ad &$ad)
     {
         $ad->load([
@@ -110,6 +116,7 @@ class AdService
             'estate.details.attributeValue' => fn ($query) => $query->select(['id', 'value']),
             'estate.city' => fn ($query) => $query->select(['id', 'name']),
             'estate.category' => fn ($query) => $query->select(['id', 'name']),
+            'owner' => fn ($query) => $query->select(['id', 'phone', 'name', 'type']),
         ]);
     }
     public function isViewed(int $adID): bool

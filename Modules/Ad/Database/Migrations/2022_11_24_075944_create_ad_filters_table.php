@@ -13,11 +13,11 @@ return new class extends Migration
      */
     public function up()
     {
-        Schema::create('ad_views', function (Blueprint $table) {
+        Schema::create('ad_filters', function (Blueprint $table) {
             $table->id();
-            $table->foreignId('user_id')->cascadeOnDelete()->constrained();
-            $table->foreignId('ad_id')->cascadeOnDelete()->constrained();
-            $table->unique(['user_id', 'ad_id'], 'ad_view_unique');
+            $table->string("name");
+            $table->json("values");
+            $table->string('group')->index();
             $table->timestamps();
         });
     }
@@ -29,6 +29,6 @@ return new class extends Migration
      */
     public function down()
     {
-        Schema::dropIfExists('ad_views');
+        Schema::dropIfExists('ad_filters');
     }
 };

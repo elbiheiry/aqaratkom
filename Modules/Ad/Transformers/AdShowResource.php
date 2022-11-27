@@ -23,7 +23,11 @@ class AdShowResource extends JsonResource
             'views'         => $this->views,
             'price'         => $this->price,
             'is_dependable' => (bool)$this->is_dependable,
+            'is_viewed'     => true,
             'accepted_at'   => $this->formattedAcceptedDate,
+            'owner_name'    => \get_owner_name($this->owner),
+            'phone'         => get_contact_number($this->owner),
+            'whatsapp'      => \get_whatsapp_number($this->owner),
         ];
     }
 }

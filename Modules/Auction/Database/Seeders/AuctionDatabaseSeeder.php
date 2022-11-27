@@ -10,6 +10,8 @@ use Modules\Auction\Entities\Bid;
 use Modules\Category\Entities\Category;
 use Modules\City\Entities\City;
 use Modules\Estate\Entities\Estate;
+use Modules\Estate\Entities\EstateMedia;
+use Modules\Estate\Services\EstateService;
 use Modules\Neighborhood\Entities\Neighborhood;
 
 class AuctionDatabaseSeeder extends Seeder
@@ -87,6 +89,18 @@ class AuctionDatabaseSeeder extends Seeder
         );
 
         Auction::factory(10)->create();
+
+        //Bid::factory(10)->create();
+        $estateIDs = Auction::select(['estate_id'])->get()->pluck('estate_id')->toArray();
+        $estateService = new EstateService();
+        $media = [];
+        foreach ($estateIDs as $estateID) {
+            $media = [
+                ...$media,
+                ...$estateService->generateMedia($estateID),
+            ];
+        }
+        EstateMedia::insert($media);
         // Bid::factory(10)->create();
     }
 }
