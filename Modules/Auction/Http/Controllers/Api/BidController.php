@@ -5,6 +5,7 @@ namespace Modules\Auction\Http\Controllers\Api;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 use Modules\Auction\Entities\Auction;
+use Modules\Auction\Entities\Bid;
 use Modules\Auction\Http\Requests\BidRequest;
 use Modules\Auction\Services\BidService;
 use Modules\Auction\Transformers\BidResource;
@@ -26,7 +27,7 @@ class BidController extends Controller
      */
     public function create()
     {
-        // 
+        //
     }
 
     /**
@@ -38,15 +39,22 @@ class BidController extends Controller
     {
         $request->validate(['amount' => 'required|numeric|min:1'], $request->all());
         $bid = BidService::newBid($auction, $request->user(), $request->all());
-        return new BidResource($bid);    }
+        return new BidResource($bid);
+    }
 
     /**
      * Show the specified resource.
      * @return Illuminate\Support\Facades\Response
      */
-    public function show(Request $request)
+    public function show(Auction $auction)
     {
-        // 
+        $bid = Bid::with([
+            'auction',
+        ])->where('user_id', auth()->id())
+            ->where('auction_id', $auction->id)
+            ->latest()
+            ->first();
+        return new BidResource($bid);
     }
 
     /**
@@ -56,7 +64,7 @@ class BidController extends Controller
      */
     public function edit($id)
     {
-        // 
+        //
     }
 
     /**
@@ -67,7 +75,7 @@ class BidController extends Controller
      */
     public function update(Request $request, Auction $auction)
     {
-        // 
+        //
     }
 
     /**
