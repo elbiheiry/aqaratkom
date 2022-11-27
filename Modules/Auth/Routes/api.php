@@ -1,12 +1,11 @@
 <?php
 
 use Illuminate\Support\Facades\Route;
-use Modules\Auth\Http\Controllers\AuthenticatedTokenController;
-use Modules\Auth\Http\Controllers\ForgotPasswordController;
-use Modules\Auth\Http\Controllers\GenerateOtpController;
-use Modules\Auth\Http\Controllers\RegisteredUserController;
-use Modules\Auth\Http\Controllers\ResetPasswordController;
-use Modules\Auth\Http\Controllers\VerifyOtpController;
+use Modules\Auth\Http\Controllers\Api\AuthenticatedTokenController;
+use Modules\Auth\Http\Controllers\Api\ForgotPasswordController;
+use Modules\Auth\Http\Controllers\Api\GenerateOtpController;
+use Modules\Auth\Http\Controllers\Api\RegisteredUserController;
+use Modules\Auth\Http\Controllers\Api\ResetPasswordController;
 
 
 /*

@@ -89,7 +89,8 @@ class AuctionDatabaseSeeder extends Seeder
         );
 
         Auction::factory(10)->create();
-        Bid::factory(10)->create();
+
+        //Bid::factory(10)->create();
         $estateIDs = Auction::select(['estate_id'])->get()->pluck('estate_id')->toArray();
         $estateService = new EstateService();
         $media = [];
@@ -100,5 +101,6 @@ class AuctionDatabaseSeeder extends Seeder
             ];
         }
         EstateMedia::insert($media);
+        // Bid::factory(10)->create();
     }
 }

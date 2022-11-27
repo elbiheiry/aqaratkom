@@ -62,7 +62,7 @@ class BidServiceTest extends TestCase
 
             $user = User::factory()->create();
 
-            BidService::create($auction, $user, [
+            BidService::newBid($auction, $user, [
                 'phone' => '+966541515113',
                 'name' => 'TEST USER',
                 'amount' => 60000,
@@ -114,7 +114,7 @@ class BidServiceTest extends TestCase
 
             $user = User::factory()->create();
 
-            BidService::create($auction, $user, [
+            BidService::newBid($auction, $user, [
                 'phone' => '+966541515113',
                 'name' => 'TEST USER',
                 'amount' => 60000,
@@ -123,7 +123,7 @@ class BidServiceTest extends TestCase
                 'auction_id' => $auction->id
             ]);
 
-            BidService::create($auction, $user, [
+            BidService::newBid($auction, $user, [
                 'phone' => '+966541512113',
                 'name' => 'TEST USER',
                 'amount' => 50000,

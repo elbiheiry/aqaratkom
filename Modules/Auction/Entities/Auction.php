@@ -57,4 +57,9 @@ class Auction extends Model
     {
         return $this->hasMany(Bid::class);
     }
+
+    public function bidRequests()
+    {
+        return $this->hasMany(BidRequest::class);
+    }
 }

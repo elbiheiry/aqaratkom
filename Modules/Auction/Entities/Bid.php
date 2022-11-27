@@ -11,9 +11,7 @@ class Bid extends Model
 {
     use HasFactory;
 
-    protected $fillable = ['phone', 'name', 'amount', 'national_number', 'total', 'user_id', 'auction_id'];
-
-    protected $casts = ['status' => BidStatusEnum::class];
+    protected $fillable = ['amount', 'total', 'user_id', 'auction_id'];
 
     protected static function newFactory()
     {

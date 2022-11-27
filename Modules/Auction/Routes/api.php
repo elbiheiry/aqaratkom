@@ -1,9 +1,9 @@
 <?php
 
 use Illuminate\Support\Facades\Route;
-use Modules\Auction\Http\Controllers\AuctionController;
-use Modules\Auction\Http\Controllers\AuctionViewController;
-use Modules\Auction\Http\Controllers\BidController;
+use Modules\Auction\Http\Controllers\Api\AuctionController;
+use Modules\Auction\Http\Controllers\Api\BidController;
+use Modules\Auction\Http\Controllers\Api\BidRequestController;
 
 /*
 |--------------------------------------------------------------------------
@@ -18,8 +18,8 @@ use Modules\Auction\Http\Controllers\BidController;
 
 
 Route::group(['middleware' => 'auth:sanctum'], function () {
-    Route::resource('auction', AuctionController::class)->only(['index', 'show']);
-    Route::get('auction/{auction}/bid', [BidController::class, 'show']);
+    Route::get('auction/bid-request', [BidRequestController::class, 'index']);
+    Route::post('auction/{auction}/bid-request', [BidRequestController::class, 'store']);
     Route::post('auction/{auction}/bid', [BidController::class, 'store']);
-    Route::post('auction-view', AuctionViewController::class);
+    Route::resource('auction', AuctionController::class)->only(['index', 'show']);
 });

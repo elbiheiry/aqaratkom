@@ -1,14 +1,15 @@
 <?php
 
-namespace Modules\Auction\Http\Controllers;
+namespace Modules\Auction\Http\Controllers\Api;
 
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 use Modules\Auction\Entities\Auction;
-use Modules\Auction\Services\AuctionService;
-use Modules\Auction\Transformers\AuctionResource;
+use Modules\Auction\Http\Requests\BidRequest;
+use Modules\Auction\Services\BidService;
+use Modules\Auction\Transformers\BidResource;
 
-class AuctionController extends Controller
+class BidController extends Controller
 {
     /**
      * Display a listing of the resource.
@@ -16,8 +17,16 @@ class AuctionController extends Controller
      */
     public function index(Request $request)
     {
-        $closed = $request->validate(['closed' => 'boolean']);
-        return AuctionResource::collection(AuctionService::getAll($closed));
+        //
+    }
+
+    /**
+     * Show the form for creating a new resource.
+     * @return Illuminate\Support\Facades\Response
+     */
+    public function create()
+    {
+        // 
     }
 
     /**
@@ -25,19 +34,19 @@ class AuctionController extends Controller
      * @param Request $request
      * @return Illuminate\Support\Facades\Response
      */
-    public function store(Request $request)
+    public function store(Request $request, Auction $auction)
     {
-        //
-    }
+        $request->validate(['amount' => 'required|numeric|min:1'], $request->all());
+        $bid = BidService::newBid($auction, $request->user(), $request->all());
+        return new BidResource($bid);    }
 
     /**
      * Show the specified resource.
-     * @param string $uuid
      * @return Illuminate\Support\Facades\Response
      */
-    public function show(Auction $auction)
+    public function show(Request $request)
     {
-        return new AuctionResource($auction);
+        // 
     }
 
     /**
@@ -56,9 +65,9 @@ class AuctionController extends Controller
      * @param int $id
      * @return Illuminate\Support\Facades\Response
      */
-    public function update(Request $request, $id)
+    public function update(Request $request, Auction $auction)
     {
-        //
+        // 
     }
 
     /**

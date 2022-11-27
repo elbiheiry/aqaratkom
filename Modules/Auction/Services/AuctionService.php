@@ -4,7 +4,7 @@ namespace Modules\Auction\Services;
 
 use Exception;
 use Modules\Auction\Entities\Auction;
-use Modules\Auction\Enums\BidStatusEnum;
+use Modules\Auction\Enums\BidRequestStatusEnum;
 use Modules\Estate\Entities\Estate;
 use Symfony\Component\HttpFoundation\Response;
 
@@ -67,7 +67,7 @@ class AuctionService
   {
     self::checkIfClosed($auction);
     self::update($auction, ['is_closed' => 1, 'end_at' => now()]);
-    $auction->bids()->update(['status' => BidStatusEnum::CLOSED]);
+    $auction->bidRequests()->update(['status' => BidRequestStatusEnum::CLOSED]);
     return true;
   }
 
