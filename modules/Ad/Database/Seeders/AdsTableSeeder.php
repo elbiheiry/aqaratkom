@@ -9,6 +9,7 @@ use Modules\City\Entities\City;
 use Modules\Estate\Entities\Estate;
 use Illuminate\Support\Str;
 use Modules\Ad\Entities\Ad;
+use Modules\Auth\Entities\User;
 use Modules\Estate\Services\EstateService;
 
 class AdsTableSeeder extends Seeder
@@ -26,9 +27,10 @@ class AdsTableSeeder extends Seeder
                 'attributes.values',
             ])
             ->get();
+        $users = User::select(['id'])->get();
         $estateService = new EstateService();
         $cities = City::select(['id'])->get();
-        for ($i = 0; $i < 100; $i++) {
+        for ($i = 0; $i < 400; $i++) {
             $category = $categories->random();
             $estate = Estate::create([
                 "city_id" => $cities->random()->id,
@@ -52,7 +54,7 @@ class AdsTableSeeder extends Seeder
             $status = $statuses[rand(0, 3)];
             Ad::create([
                 'uuid' => Str::uuid(),
-                'user_id' => 2,
+                'user_id' => $users->random()->id,
                 'estate_id' => $estate->id,
                 'type' => $types[rand(0, 1)],
                 'status' => $status,

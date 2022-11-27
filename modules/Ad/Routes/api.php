@@ -19,7 +19,7 @@ use Modules\Ad\Http\Controllers\Api\AdUserController;
 
 Route::apiResource('ad', AdController::class)->only(['index', 'show']);
 Route::get('ad-filters', AdFilterController::class);
-Route::middleware('auth:sanctum')->prefix('user')->group(function () {
+Route::middleware('auth:sanctum')->prefix('user')->name('user.')->group(function () {
     Route::apiResource('ad', AdUserController::class);
     Route::post('ad/{ad}/active', [AdUserController::class, 'active']);
     Route::post('ad/{ad}/unactive', [AdUserController::class, 'unactive']);
