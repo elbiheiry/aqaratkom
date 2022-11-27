@@ -16,7 +16,7 @@ class CompaniesResource extends JsonResource
     {
         return [
             'id' => $this->uuid,
-            'name' => $this->user->name,
+            'name' => $this->user?->name ?? $this->name,
             'logo' => asset($this->logo),
         ];
     }

@@ -32,7 +32,7 @@ class CompaniesTableSeeder extends Seeder
                 'remember_token' => Str::random(10),
             ]);
             $company->assignRole('company');
-            $company->companyProfile()->create([
+            $company->companyProfile()->update([
                 'commercial_register_number'  => '######',
                 'whatsapp_number' => fake()->regexify('^(\+9665)(5|0|3|6|4|9|1|8|7)([0-9]{7})$'),
                 'logo'  => "default/companies/" . rand(1, 6) . ".png",
