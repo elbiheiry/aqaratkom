@@ -62,6 +62,10 @@ class EstateService
             'city_id' => $estateData['city'],
             'category_id' => $estateData['category'],
             'neighborhood_id' => isset($estateData['neighborhood']) ? $estateData['neighborhood'] : null,
+            'age' => $estateData['age'] ?? 0,
+            'bedroom' => $estateData['bedroom'] ?? 0,
+            'is_building' => $estateData['is_building'] ?? false,
+            'is_furniture' => $estateData['is_furniture'] ?? false,
         ];
     }
     public function moveMedia(Estate $estate, array $media)
