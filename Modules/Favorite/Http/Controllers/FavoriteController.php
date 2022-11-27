@@ -5,25 +5,28 @@ namespace Modules\Favorite\Http\Controllers;
 use Illuminate\Contracts\Support\Renderable;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
+use Modules\Favorite\Http\Requests\FavoriteRequest;
+use Modules\Favorite\Http\Requests\FavoriteToggleRequest;
+use Modules\Favorite\Services\FavoriteAdService;
+use Modules\Favorite\Services\FavoriteAuctionService;
+use Modules\Favorite\Services\FavoriteCompanyService;
+use Modules\Favorite\Services\FavoriteService;
 
 class FavoriteController extends Controller
 {
+    private array $services = [
+        'ad' => FavoriteAdService::class,
+        'auction' => FavoriteAuctionService::class,
+        'company' => FavoriteCompanyService::class,
+    ];
     /**
      * Display a listing of the resource.
      * @return Renderable
      */
-    public function index()
+    public function index(FavoriteRequest $request)
     {
-        return view('favorite::index');
-    }
-
-    /**
-     * Show the form for creating a new resource.
-     * @return Renderable
-     */
-    public function create()
-    {
-        return view('favorite::create');
+        $service = new FavoriteService(new ($this->services[$request->get('type')]));
+        return $service->getAll();
     }
 
     /**
@@ -31,49 +34,9 @@ class FavoriteController extends Controller
      * @param Request $request
      * @return Renderable
      */
-    public function store(Request $request)
+    public function toggle(FavoriteToggleRequest $request)
     {
-        //
-    }
-
-    /**
-     * Show the specified resource.
-     * @param int $id
-     * @return Renderable
-     */
-    public function show($id)
-    {
-        return view('favorite::show');
-    }
-
-    /**
-     * Show the form for editing the specified resource.
-     * @param int $id
-     * @return Renderable
-     */
-    public function edit($id)
-    {
-        return view('favorite::edit');
-    }
-
-    /**
-     * Update the specified resource in storage.
-     * @param Request $request
-     * @param int $id
-     * @return Renderable
-     */
-    public function update(Request $request, $id)
-    {
-        //
-    }
-
-    /**
-     * Remove the specified resource from storage.
-     * @param int $id
-     * @return Renderable
-     */
-    public function destroy($id)
-    {
-        //
+        $service = new FavoriteService(new ($this->services[$request->get('type')]));
+        $service->toggle($service->validate($request->get('id')));
     }
 }
