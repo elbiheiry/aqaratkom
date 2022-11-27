@@ -8,7 +8,9 @@ use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\DB;
 use Modules\Ad\Entities\Ad;
 use Modules\Ad\Entities\AdView;
-use Modules\Ad\Http\Requests\AdUserFilterRequest;
+use Modules\Ad\Http\Requests\AdReportRequest;
+use Modules\Ad\Http\Requests\Api\AdUserFilterRequest;
+use Modules\Ad\Http\Requests\Api\AdVisitRequest;
 use Modules\Ad\Services\AdService;
 use Modules\Ad\Transformers\AdShowResource;
 use Modules\Ad\Transformers\AdsResource;
@@ -39,5 +41,13 @@ class AdController extends Controller
         $ad->save();
         $this->adService->loadRelations($ad);
         return new AdShowResource($ad);
+    }
+    public function visit(AdVisitRequest $request, Ad $ad)
+    {
+        $ad->visits()->create($request->validated());
+    }
+    public function report(AdReportRequest $request, Ad $ad)
+    {
+        $ad->reports()->create($request->validated());
     }
 }

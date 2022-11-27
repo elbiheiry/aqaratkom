@@ -1,10 +1,10 @@
 <?php
 
-namespace Modules\Ad\Http\Requests;
+namespace Modules\Ad\Http\Requests\Api;
 
 use Illuminate\Foundation\Http\FormRequest;
 
-class AdRequest extends FormRequest
+class AdUpdateRequest extends FormRequest
 {
     /**
      * Get the validation rules that apply to the request.
@@ -14,10 +14,9 @@ class AdRequest extends FormRequest
     public function rules()
     {
         return [
+            ...config('estate.update_media_validation_rule'),
             ...config('estate.validation_rules'),
-            ...config('estate.media_validation_rule'),
             'price' => 'required|numeric|min:1',
-            'type'  => 'required|string|in:rent,sell',
         ];
     }
 
