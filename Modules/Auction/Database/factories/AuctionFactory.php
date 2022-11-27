@@ -27,6 +27,7 @@ class AuctionFactory extends Factory
             'initial_price' => fake()->numberBetween(30000,100000),
             'top_price' => fake()->numberBetween(40000, 1000000),
             'estate_id' => Estate::all()->random()->id,
+            'end_at' => now()->addMonth(1)
         ];
     }
 }
