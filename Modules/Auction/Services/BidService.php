@@ -29,9 +29,9 @@ class BidService
    * @param  \Modules\Auth\Entities\User  $user
    * @return \Modules\Auction\Entities\Auction
    */
-  public static function getUserBids(User $user, $status = null)
+  public static function getUserBidRequests(User $user, $status)
   {
-    return $user->bids()->where('status', $status)->latest()->paginate();
+    return BidRequest::where([['user_id', $user->id], ['status' => $status]])->paginate();
   }
 
   /**
@@ -110,13 +110,26 @@ class BidService
    * @param  \Modules\Auth\Entities\User  $user
    * @return \Modules\Auction\Entities\BidRequest
    */
-  public static function createBidRequest(Auction $auction, User $user)
+  public static function createBidRequest(Auction $auction, User $user, $bidRequestData)
   {
     AuctionService::checkIfClosed($auction);
     if (BidRequest::where([['user_id', $user->id], ['auction_id', $auction->id]])->exists())
       throw new Exception(__('messages.request_is_already_submitted'), Response::HTTP_BAD_REQUEST);
 
-    return BidRequest::create(['user_id' => $user->id, 'auction_id' => $auction->id]);
+    BidRequest::create([
+      'user_id' =>
+      $user->id, 'auction_id' =>
+      $auction->id,
+      ...$bidRequestData
+    ]);
+
+    $bid = Bid::create([
+      'amount' => $bidRequestData['amount'],
+      'user_id' => $user->id,
+      'auction_id' => $auction->id
+    ]);
+
+    return $bid;
   }
 
   public static function canBid(Auction $auction, User $user)

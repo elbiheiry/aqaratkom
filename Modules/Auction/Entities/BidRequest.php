@@ -11,7 +11,7 @@ class BidRequest extends Model
 {
     use HasFactory;
 
-    protected $fillable = ['user_id', 'auction_id'];
+    protected $fillable = ['phone', 'name', 'amount', 'national_number', 'user_id', 'auction_id'];
 
     protected $casts = ['status' => BidRequestStatusEnum::class];
 
