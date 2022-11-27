@@ -8,6 +8,7 @@ use Modules\Auction\Entities\Auction;
 use Modules\Auction\Entities\AuctionView;
 use Modules\Auction\Services\AuctionService;
 use Modules\Auction\Transformers\AuctionResource;
+use Modules\Auction\Transformers\AuctionShowResource;
 
 class AuctionController extends Controller
 {
@@ -17,8 +18,8 @@ class AuctionController extends Controller
      */
     public function index(Request $request)
     {
-        $closed = $request->validate(['closed' => 'boolean']);
-        return AuctionResource::collection(AuctionService::getAll($closed));
+        $request->validate(['closed' => 'boolean']);
+        return AuctionResource::collection(AuctionService::getAll($request->closed));
     }
 
     /**
@@ -41,8 +42,8 @@ class AuctionController extends Controller
         AuctionView::updateOrCreate(
             ['user_id' => auth()->id(), 'auction_id' => $auction->id]
         );
-        
-        return new AuctionResource($auction);
+
+        return new AuctionShowResource($auction);
     }
 
     /**
@@ -52,7 +53,7 @@ class AuctionController extends Controller
      */
     public function edit($id)
     {
-        // 
+        //
     }
 
     /**
