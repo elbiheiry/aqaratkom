@@ -64,6 +64,12 @@
         <testsuite name="Auction Feature">
             <directory suffix="Test.php">./Modules/Auction/Tests/Unit</directory>
         </testsuite>
+        <testsuite name="Ad Feature">
+            <directory suffix="Test.php">./Modules/Ad/Tests/Feature</directory>
+        </testsuite>
+        <testsuite name="Ad Feature">
+            <directory suffix="Test.php">./Modules/Ad/Tests/Unit</directory>
+        </testsuite>
     </testsuites>
     <coverage processUncoveredFiles="true">
         <include>
