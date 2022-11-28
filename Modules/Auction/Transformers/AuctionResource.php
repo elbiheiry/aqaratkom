@@ -3,7 +3,7 @@
 namespace Modules\Auction\Transformers;
 
 use Illuminate\Http\Resources\Json\JsonResource;
-use Modules\Estate\Transformers\User\EstateResource;
+use Modules\Estate\Transformers\EstateResource;
 
 class AuctionResource extends JsonResource
 {

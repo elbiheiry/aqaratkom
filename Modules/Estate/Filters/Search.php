@@ -10,7 +10,7 @@ class Search
     public function handle($request, Closure $next)
     {
         if (request()->has('search')) {
-            return $next($request)->where('title', request()->get('search'));
+            return $next($request)->where('title', 'like', '%' . request()->get('search') . '%');
         }
         return $next($request);
     }
