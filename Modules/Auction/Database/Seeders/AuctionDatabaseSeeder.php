@@ -2,6 +2,7 @@
 
 namespace Modules\Auction\Database\Seeders;
 
+use App\Helpers\EstateDetailsGenerator;
 use Illuminate\Database\Seeder;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Facades\DB;
@@ -16,6 +17,7 @@ use Modules\Neighborhood\Entities\Neighborhood;
 
 class AuctionDatabaseSeeder extends Seeder
 {
+    use EstateDetailsGenerator;
     /**
      * Run the database seeds.
      *
@@ -94,10 +96,16 @@ class AuctionDatabaseSeeder extends Seeder
         $estateIDs = Auction::select(['estate_id'])->get()->pluck('estate_id')->toArray();
         $estateService = new EstateService();
         $media = [];
+        $details = [];
+        $category = Category::first();
         foreach ($estateIDs as $estateID) {
             $media = [
                 ...$media,
                 ...$estateService->generateMedia($estateID),
+            ];
+            $details = [
+                ...$details,
+                $this->generateDetails($estateID, $category),
             ];
         }
         EstateMedia::insert($media);
