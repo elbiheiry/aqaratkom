@@ -78,7 +78,8 @@ class AuthService
 
         return VerificationCode::create([
             'phone' => $phone,
-            'otp' => rand(123456, 999999),
+            // 'otp' => rand(123456, 999999),
+            'otp' => 111111,
             'expire_at' => now()->addMinutes(VerificationCode::EXPIRY)
         ]);
     }

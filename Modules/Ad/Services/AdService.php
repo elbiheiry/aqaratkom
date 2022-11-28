@@ -55,9 +55,7 @@ class AdService
         $this->loadRelations($ad);
         return $ad;
     }
-    public function filter()
-    {
-    }
+
     public function getAll()
     {
         return app(Pipeline::class)
@@ -118,13 +116,6 @@ class AdService
             'estate.category' => fn ($query) => $query->select(['id', 'name']),
             'owner' => fn ($query) => $query->select(['id', 'phone', 'name', 'type']),
         ]);
-    }
-    public function isViewed(int $adID): bool
-    {
-        return DB::table('ad_views')
-            ->where('user_id', auth()->id())
-            ->where('ad_id', $adID)
-            ->exists();
     }
     public function unactive(Ad $ad)
     {
