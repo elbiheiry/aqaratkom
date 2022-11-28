@@ -25,6 +25,7 @@ use Modules\Estate\Filters\Neighborhood;
 use Modules\Estate\Filters\Prices;
 use Modules\Estate\Filters\Type;
 use Modules\Estate\Services\EstateService;
+use Modules\Estate\Filters\Search;
 
 class AdService
 {
@@ -79,6 +80,7 @@ class AdService
                 Neighborhood::class,
                 Prices::class,
                 Type::class,
+                Search::class,
                 SortAge::class,
                 SortArea::class,
                 Price::class,

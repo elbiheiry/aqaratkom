@@ -2,6 +2,8 @@
 
 namespace Modules\Auction\Entities;
 
+use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Modules\Estate\Entities\Estate;
@@ -29,9 +31,9 @@ class Auction extends Model
      * @param  \Illuminate\Database\Eloquent\Builder  $query
      * @return void
      */
-    public function scopeClosed($query)
+    public function scopeClosed(Builder $query, ?int $status = null)
     {
-        $query->where('is_closed', 1);
+        $query->when($status, fn ($q) => $q->where('is_closed', $status));
     }
 
     protected static function newFactory()
@@ -61,5 +63,16 @@ class Auction extends Model
     public function bidRequests()
     {
         return $this->hasMany(BidRequest::class);
+    }
+    /**
+     * Get the icon url.
+     *
+     * @return \Illuminate\Database\Eloquent\Casts\Attribute
+     */
+    protected function shareLink(): Attribute
+    {
+        return Attribute::make(
+            get: fn ($value, $attributes) => route('share-auction', ['auction' => $attributes['uuid']]),
+        );
     }
 }
