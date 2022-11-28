@@ -6,6 +6,7 @@ use Modules\Ad\DataTransferObject\AdDto;
 use Modules\Ad\Entities\Ad;
 use Modules\Ad\Enums\AdTypeEnum;
 use Modules\Ad\Services\AdService;
+use Modules\Auth\Entities\User;
 use Modules\Estate\DataTransferObject\EstateDto;
 use Modules\Media\DataTransferObject\MediaDto;
 use Modules\Media\Services\LocalMediaService;
@@ -95,4 +96,48 @@ test('test_ad_can_be_created', function () {
 
 test('test_can_be_updated', function () {
     $ad = Ad::first();
+    $adDto = new AdDto(
+        'rent',
+        '435345363634',
+        1,
+    );
+    $this->data['estate']['title'] = 'Aqar1234';
+    $estateDto = new EstateDto(
+        $this->data['estate'],
+        $this->data['details'],
+        $this->data['media'],
+    );
+    $adService = new AdService();
+    $ad = $adService->createOrUpdate($adDto, $estateDto, $ad);
+    $this->assertCount(1, Ad::where('id', $ad->id)->where('user_id', 1)->get());
+    $this->assertEquals('435345363634', $ad->price);
+    $this->assertEquals(AdTypeEnum::RENT, $ad->type);
+    $this->assertEquals('Aqar1234', $ad->estate->title);
+})->group('ad');
+
+test('test_pending_ads_is_returned', function () {
+    $response = $this->actingAs(User::first())
+        ->get('/api/v1/user/ad?status=pending');
+    $pendingAds = Ad::where('status', 'pending')
+        ->where('user_id', 1)
+        ->count();
+    $this->assertEquals($pendingAds, $response->getData()->meta->total);
+})->group('ad');
+
+test('test_approved_ads_is_returned', function () {
+    $response = $this->actingAs(User::first())
+        ->get('/api/v1/user/ad?status=approved');
+    $approvedAds = Ad::where('status', 'approved')
+        ->where('user_id', 1)
+        ->count();
+    $this->assertEquals($approvedAds, $response->getData()->meta->total);
+})->group('ad');
+
+test('test_closed_ads_is_returned', function () {
+    $response = $this->actingAs(User::first())
+        ->get('/api/v1/user/ad?status=closed');
+    $closedAds = Ad::where('status', 'closed')
+        ->where('user_id', 1)
+        ->count();
+    $this->assertEquals($closedAds, $response->getData()->meta->total);
 })->group('ad');
