@@ -11,6 +11,7 @@
 |
 */
 
-Route::prefix('auction')->group(function() {
-    Route::get('/', 'AuctionController@index');
-});
+use Illuminate\Support\Facades\Route;
+
+Route::get('share-auction/{auction}', function () {
+})->name('share-auction');
