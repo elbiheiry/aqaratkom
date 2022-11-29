@@ -20,7 +20,7 @@ class AuctionController extends Controller
     {
         $request->validate([
             'closed' => 'boolean',
-            'search' => 'sometimes|string|min:3|max:120'
+            'search' => 'sometimes|string|min:3|max:120|nullable'
         ]);
         return AuctionResource::collection(AuctionService::getAll($request->closed));
     }
