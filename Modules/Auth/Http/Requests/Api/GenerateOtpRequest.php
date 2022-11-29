@@ -1,10 +1,10 @@
 <?php
 
-namespace Modules\Auth\Http\Requests;
+namespace Modules\Auth\Http\Requests\Api;
 
 use Illuminate\Foundation\Http\FormRequest;
 
-class VerifyOtpRequest extends FormRequest
+class GenerateOtpRequest extends FormRequest
 {
     /**
      * Get the validation rules that apply to the request.
@@ -14,7 +14,12 @@ class VerifyOtpRequest extends FormRequest
     public function rules()
     {
         return [
-            'otp' => ['required', 'numeric']
+            'phone' => [
+                'required',
+                'string',
+                'unique:users,phone',
+                'regex:' . config('regex_validation.phone')
+            ]
         ];
     }
 

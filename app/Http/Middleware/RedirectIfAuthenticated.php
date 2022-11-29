@@ -23,7 +23,20 @@ class RedirectIfAuthenticated
 
         foreach ($guards as $guard) {
             if (Auth::guard($guard)->check()) {
-                return redirect(RouteServiceProvider::HOME);
+                switch (true) {
+                    case auth()->user()->hasRole('admin'):
+                        return redirect()->intended(RouteServiceProvider::ADMIN_HOME);
+
+                    case auth()->user()->hasRole('company'):
+                        return redirect()->intended(RouteServiceProvider::COMPANY_HOME);
+
+                    case auth()->user()->hasRole('marketer'):
+                        return redirect()->intended(RouteServiceProvider::MARKETER_HOME);
+
+                    default:
+                        auth()->logout();
+                        abort(403, 'unauthorized');
+                }
             }
         }
 

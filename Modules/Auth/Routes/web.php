@@ -10,3 +10,33 @@
 | contains the "web" middleware group. Now create something great!
 |
 */
+
+use Illuminate\Support\Facades\Route;
+use Modules\Auth\Http\Controllers\Admin\AdminAuthenticationController;
+use Modules\Auth\Http\Controllers\Admin\AdminForgotPasswordController;
+use Modules\Auth\Http\Controllers\AuthenticatedSessionController;
+use Modules\Auth\Http\Controllers\NewPasswordController;
+use Modules\Auth\Http\Controllers\PasswordResetLinkController;
+
+// Admin routes
+Route::group(['prefix' => 'admin'], function () {
+  Route::group(['middleware' => 'guest'], function () {
+    Route::get('login',AdminAuthenticationController::class)->name('admin.login');
+    Route::get('forgot-password', AdminForgotPasswordController::class)->name('admin.password.request');
+  });
+});
+
+// Shared routes
+Route::group(['middleware' => 'auth'], function () {
+  Route::any('/logout', [AuthenticatedSessionController::class, 'destroy'])->name('logout');
+});
+
+Route::group(['middleware' => 'guest'], function () {
+  Route::post('login', [AuthenticatedSessionController::class, 'store'])->name('login.store');
+  Route::post('forgot-password', PasswordResetLinkController::class)->name('password.email');
+  Route::post('reset-password', [NewPasswordController::class, 'store'])->name('password.store');
+  Route::get('reset-password/{token}', [NewPasswordController::class, 'create'])->name('password.reset');
+});
+
+Route::post('/ping', fn () => response('ping'));
+

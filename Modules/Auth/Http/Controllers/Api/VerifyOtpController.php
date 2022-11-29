@@ -4,7 +4,7 @@ namespace Modules\Auth\Http\Controllers\Api;
 
 use App\Http\Controllers\Controller;
 use Modules\Auth\Services\AuthService;
-use Modules\Auth\Http\Requests\VerifyOtpRequest;
+use Modules\Auth\Http\Requests\Api\VerifyOtpRequest;
 
 class VerifyOtpController extends Controller
 {

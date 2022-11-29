@@ -35,18 +35,21 @@ class AuthService
      * @param  Array  $credentials
      * @return Auth\Entities\User|Boolean User instance or false
      */
-    public static function login($credentials, $mobileToken)
+    public static function login($credentials, $mobileToken = null)
     {
         if (!Auth::attempt($credentials)) {
             throw new AuthenticationException();
         }
 
-        // Revoke old token
-        $user = User::where('phone', $credentials['phone'])->first();
-        $user->update(['mobile_token' => $mobileToken]);
-        $user->tokens()->where('name', 'access token')->delete();
+        if ($mobileToken) {
+            // Revoke old token
+            $user = User::where('phone', $credentials['phone'])->first();
+            $user->update(['mobile_token' => $mobileToken]);
+            $user->tokens()->where('name', 'access token')->delete();
+            return $user;
+        }
 
-        return $user;
+        return true;
     }
 
     /**

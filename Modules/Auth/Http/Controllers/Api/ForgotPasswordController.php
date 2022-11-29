@@ -5,8 +5,8 @@ namespace Modules\Auth\Http\Controllers\Api;
 use Illuminate\Http\Request;
 use App\Http\Controllers\Controller;
 use Modules\Auth\Services\AuthService;
-use Modules\Auth\Http\Requests\ForgotPasswordRequest;
 use Modules\Auth\Transformers\OtpResource;
+use Modules\Auth\Http\Requests\Api\ForgotPasswordRequest;
 
 class ForgotPasswordController extends Controller
 {
