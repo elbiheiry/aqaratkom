@@ -25,7 +25,11 @@ class AuctionShowResource extends JsonResource
             'end_at' => $this->end_at,
             'estate' => new EstateShowResource($this->estate),
             'link' => $this->shareLink,
-            'is_participant' => $this->bids()->where('user_id', auth()->id())->exists()
+            'is_participant' => $this->bids()->where('user_id', auth()->id())->exists(),
+            'is_accepted' => $this->bidRequests()->where([
+                ['user_id', auth()->id()],
+                ['status', 'approved']
+            ])->exists()
         ];
     }
 }
