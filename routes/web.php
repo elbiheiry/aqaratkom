@@ -1,10 +1,7 @@
 <?php
 
-use App\Helpers\FCMHelper;
+use App\Http\Controllers\DarkModeController;
 use Illuminate\Support\Facades\Route;
-use Illuminate\Support\Facades\Storage;
-use Illuminate\Support\Str;
-use Modules\Ad\Services\AdService;
 
 /*
 |--------------------------------------------------------------------------
@@ -17,8 +14,7 @@ use Modules\Ad\Services\AdService;
 |
 */
 
-Route::get('/', function () {
-    $service = new AdService();
-    return $service->getAll();
-    return view('welcome');
-});
+
+
+Route::get('dark-mode-switcher', [DarkModeController::class, 'switch'])->name('dark-mode-switcher');
+// Route::get('color-scheme-switcher/{color_scheme}', [ColorSchemeController::class, 'switch'])->name('color-scheme-switcher');
