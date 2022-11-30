@@ -9,6 +9,7 @@ use Modules\Auction\Entities\Bid;
 use Modules\Auction\Http\Requests\BidRequest;
 use Modules\Auction\Services\BidService;
 use Modules\Auction\Transformers\BidResource;
+use Symfony\Component\HttpFoundation\Response;
 
 class BidController extends Controller
 {
@@ -39,7 +40,13 @@ class BidController extends Controller
     {
         $request->validate(['amount' => 'required|numeric|min:1'], $request->all());
         $bid = BidService::newBid($auction, $request->user(), $request->all());
-        return new BidResource($bid);
+        return response(
+            [
+                "message" => __('messages.bid_created_successfully'),
+                "bid" => new BidResource($bid)
+            ],
+            Response::HTTP_CREATED
+        );
     }
 
     /**
