@@ -17,7 +17,7 @@ class BidResource extends JsonResource
      */
     public function toArray($request)
     {
-        $userData = BidRequest::select(['phone', 'name', 'national_number'])
+        $userData = BidRequest::select(['phone', 'name', 'national_number', 'status'])
             ->where('user_id', auth()->id())
             ->where('auction_id', $this->auction->id)
             ->first();
@@ -29,6 +29,7 @@ class BidResource extends JsonResource
             'name' => $userData->name,
             'phone' => $userData->phone,
             'national_number' => $userData->national_number,
+            'status' => $userData->status,
         ];
     }
 }

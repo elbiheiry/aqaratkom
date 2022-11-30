@@ -56,4 +56,6 @@ return [
     'ad_must_have_media' => 'يجب الاعلان ان يحتوي على صور ',
     'request_is_already_submitted' => 'تم تقديم الطلب بالفعل',
     'request_is_not_approved_yet' => 'لم يتم الموافقة علي طلب المزايدة بعد',
+    'bid_request_created_successfully' => 'تم إرسال طلب المزايدة بنجاح',
+    'bid_created_successfully' => 'تمت المزايدة بنجاح'
 ];

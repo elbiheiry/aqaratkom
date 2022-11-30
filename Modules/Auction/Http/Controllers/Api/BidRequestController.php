@@ -9,6 +9,7 @@ use Modules\Auction\Http\Requests\BidRequest;
 use Modules\Auction\Services\BidService;
 use Modules\Auction\Transformers\BidRequestResource;
 use Modules\Auction\Transformers\BidResource;
+use Symfony\Component\HttpFoundation\Response;
 
 class BidRequestController extends Controller
 {
@@ -36,7 +37,14 @@ class BidRequestController extends Controller
      */
     public function store(BidRequest $request, Auction $auction)
     {
-        return new BidResource(BidService::createBidRequest($auction, auth()->user(), $request->all()));
+        $bidRequest =  new BidResource(BidService::createBidRequest($auction, auth()->user(), $request->all()));
+        return response(
+            [
+                "message" => __('messages.bid_request_request_created_successfully'),
+                "bid" => $bidRequest
+            ],
+            Response::HTTP_CREATED
+        );
     }
 
     /**

@@ -15,7 +15,7 @@ class CompanyFilterRequest extends FormRequest
     {
         return [
             'city'      => 'sometimes|numeric|exists:cities,id',
-            'search'    => 'sometimes|string|min:3|max:120',
+            'search'    => 'sometimes|string|min:3|max:120|nullable',
         ];
     }
 
