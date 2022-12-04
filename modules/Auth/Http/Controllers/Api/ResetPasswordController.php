@@ -7,8 +7,8 @@ use Illuminate\Http\Response;
 use App\Http\Controllers\Controller;
 use Modules\Auth\Entities\User;
 use Modules\Auth\Services\AuthService;
-use Modules\Auth\Http\Requests\ResetPasswordRequest;
 use Modules\Auth\Transformers\AuthUserResource;
+use Modules\Auth\Http\Requests\Api\ResetPasswordRequest;
 
 class ResetPasswordController extends Controller
 {

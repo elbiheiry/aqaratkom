@@ -5,10 +5,9 @@ namespace Modules\Auth\Http\Controllers\Api;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
 use App\Http\Controllers\Controller;
-
-use Modules\Auth\Http\Requests\GenerateOtpRequest;
 use Modules\Auth\Services\AuthService;
 use Modules\Auth\Transformers\OtpResource;
+use Modules\Auth\Http\Requests\Api\GenerateOtpRequest;
 
 class GenerateOtpController extends Controller
 {
