@@ -6,7 +6,7 @@ use Illuminate\Http\Request;
 use Illuminate\Http\Response;
 use App\Http\Controllers\Controller;
 use Modules\Auth\Services\AuthService;
-use Modules\Auth\Http\Requests\LoginRequest;
+use Modules\Auth\Http\Requests\Api\LoginRequest;
 use Modules\Auth\Transformers\AuthUserResource;
 
 class AuthenticatedTokenController extends Controller

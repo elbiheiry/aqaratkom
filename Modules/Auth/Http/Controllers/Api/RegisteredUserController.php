@@ -2,11 +2,11 @@
 
 namespace Modules\Auth\Http\Controllers\Api;
 
-use Modules\Auth\Http\Requests\RegisterRequest;
 use Modules\Auth\Services\AuthService;
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Response;
 use Modules\Auth\Transformers\AuthUserResource;
+use Modules\Auth\Http\Requests\Api\RegisterRequest;
 
 class RegisteredUserController extends Controller
 {
