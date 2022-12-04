@@ -27,7 +27,7 @@
         </script>
         <script src="{{ mix('dist/js/app.js') }}"></script>
         <script>
-            axios.defaults.headers.common['X-CSRF-TOKEN'] = document.head.querySelector('meta[name="csrf-token"]');
+            axios.defaults.headers.common['X-CSRF-TOKEN'] = document.head.querySelector('meta[name="csrf-token"]').content;
         </script>
         <!-- END: JS Assets-->
 
