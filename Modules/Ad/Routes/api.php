@@ -17,7 +17,8 @@ use Modules\Ad\Http\Controllers\Api\AdUserController;
 |
 */
 
-Route::apiResource('ad', AdController::class)->only(['index', 'show']);
+Route::get('ad/{ad}', [AdController::class, 'show']);
+Route::post('ad', [AdController::class, 'index']);
 Route::get('ad-filters', AdFilterController::class);
 Route::post('ad/{ad}/report', [AdController::class, 'report']);
 Route::post('ad/{ad}/visit', [AdController::class, 'visit']);

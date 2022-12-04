@@ -3,6 +3,7 @@
 namespace Modules\Estate\Transformers\User;
 
 use Illuminate\Http\Resources\Json\JsonResource;
+use Modules\Estate\Transformers\EstateAttributeValueResource;
 
 class EstateDetailResource extends JsonResource
 {
@@ -21,6 +22,7 @@ class EstateDetailResource extends JsonResource
             'value_id' => $this->attributeValue?->id,
             'attribute_type'  => $this->attribute->type,
             'value_type' => isset($this->value['value']) ? $this->value['value'] : 'number',
+            'values' => EstateAttributeValueResource::collection($this->attribute->values),
         ];
     }
 }
