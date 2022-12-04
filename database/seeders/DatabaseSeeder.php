@@ -16,6 +16,7 @@ use Modules\Neighborhood\Database\Seeders\NeighborhoodDatabaseSeeder;
 use Modules\Subscription\Database\Seeders\SubscriptionDatabaseSeeder;
 use Modules\Role\Database\Seeders\RoleDatabaseSeeder;
 use Modules\Users\Database\Seeders\CompaniesTableSeeder;
+use Modules\Users\Database\Seeders\PermissionTableSeeder;
 
 class DatabaseSeeder extends Seeder
 {
@@ -28,6 +29,7 @@ class DatabaseSeeder extends Seeder
     {
         $this->call(RoleDatabaseSeeder::class);
         $this->call(AuthDatabaseSeeder::class);
+        $this->call(PermissionTableSeeder::class);
 
         $this->call(CityDatabaseSeeder::class);
         $this->call(NeighborhoodDatabaseSeeder::class);

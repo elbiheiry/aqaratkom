@@ -17,6 +17,7 @@ class UpdateAdminRequest extends FormRequest
 
     public function rules()
     {
+
         return [
 
             'name' =>
@@ -40,16 +41,16 @@ class UpdateAdminRequest extends FormRequest
                 'unique:users,phone,' . $this->user->id,
                 'regex:' . config('regex_validation.phone'),
             ],
-            'password' =>
-            [
-                'nullable',
-                'string',
-                'max:120',
-                Password::min(8)
-                    ->letters()
-                    ->mixedCase()
-                    ->numbers()
-            ]
+            // 'password' =>
+            // [
+            //     'nullable',
+            //     'string',
+            //     'max:120',
+            //     Password::min(8)
+            //         ->letters()
+            //         ->mixedCase()
+            //         ->numbers()
+            // ]
         ];
     }
 
@@ -61,5 +62,19 @@ class UpdateAdminRequest extends FormRequest
     public function authorize()
     {
         return true;
+    }
+    public function getValidatorInstance()
+    {
+
+        $this->addCountryCode();
+        return parent::getValidatorInstance();
+    }
+
+    protected function addCountryCode()
+    {
+
+        $this->merge([
+            'phone' => "+9665" . $this->request->get('phone'),
+        ]);
     }
 }

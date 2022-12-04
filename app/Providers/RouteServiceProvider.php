@@ -17,7 +17,7 @@ class RouteServiceProvider extends ServiceProvider
      *
      * @var string
      */
-    public const ADMIN_HOME = '/admin/dashboard';
+    public const ADMIN_HOME = '/dashboard';
     public const MARKETER_HOME = '/test';
     public const COMPANY_HOME = '/test';
 

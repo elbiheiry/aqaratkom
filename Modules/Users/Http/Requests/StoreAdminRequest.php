@@ -38,16 +38,18 @@ class StoreAdminRequest extends FormRequest
                 'unique:users,phone',
                 'regex:' . config('regex_validation.phone'),
             ],
-            'password' =>
-            [
-                'required',
-                'string',
-                'max:120',
-                Password::min(8)
-                    ->letters()
-                    ->mixedCase()
-                    ->numbers()
-            ]
+            'roles' => 'required|array',
+            'roles.*' => 'required|numeric'
+            // 'password' =>
+            // [
+            //     'required',
+            //     'string',
+            //     'max:120',
+            //     Password::min(8)
+            //         ->letters()
+            //         ->mixedCase()
+            //         ->numbers()
+            // ]
         ];
     }
 
@@ -59,5 +61,20 @@ class StoreAdminRequest extends FormRequest
     public function authorize()
     {
         return true;
+    }
+
+    public function getValidatorInstance()
+    {
+
+        $this->addCountryCode();
+        return parent::getValidatorInstance();
+    }
+
+    protected function addCountryCode()
+    {
+
+        $this->merge([
+            'phone' => "+9665" . $this->request->get('phone'),
+        ]);
     }
 }

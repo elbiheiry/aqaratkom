@@ -57,5 +57,8 @@ return [
     'request_is_already_submitted' => 'تم تقديم الطلب بالفعل',
     'request_is_not_approved_yet' => 'لم يتم الموافقة علي طلب المزايدة بعد',
     'bid_request_created_successfully' => 'تم إرسال طلب المزايدة بنجاح',
-    'bid_created_successfully' => 'تمت المزايدة بنجاح'
+    'bid_created_successfully' => 'تمت المزايدة بنجاح',
+    'delete_records_modal' => 'هل تريد حقًا حذف هذه السجلات؟',
+    'are_you_sure' => 'هل أنت واثق؟',
+    'unable_to_redo' => 'لا يمكن التراجع عن هذه العملية.'
 ];

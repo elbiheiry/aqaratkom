@@ -1,24 +1,24 @@
-@extends('../admin/layout/base')
+@extends('admin.layout.base')
 
 @section('body')
 
     <body class="py-5">
-        @include('../admin/layout/components/success-notification')
-        @include('../admin/layout/components/mobile-menu')
+        @include('admin.layout.components.success-notification')
+        @include('admin.layout.components.mobile-menu')
         <div class="flex">
             <!-- BEGIN: Side Menu -->
-            @include('../admin/layout/components/side-bar')
+            @include('admin.layout.components.side-bar')
             <!-- END: Side Menu -->
             <!-- BEGIN: Content -->
             <div class="content">
-                @include('../admin/layout/components/top-bar')
+                @include('admin.layout.components.top-bar')
                 @yield('content')
             </div>
             <!-- END: Content -->
         </div>
 
-        @include('../admin/layout/components/dark-mode-switcher')
-        {{-- @include('../layout/components/main-color-switcher') --}}
+        @include('admin.layout.components.dark-mode-switcher')
+        {{-- @include('layout.components.main-color-switcher') --}}
 
         <!-- BEGIN: JS Assets-->
         <script src="https://developers.google.com/maps/documentation/javascript/examples/markerclusterer/markerclusterer.js">

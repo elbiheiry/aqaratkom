@@ -1,10 +1,23 @@
 <!-- BEGIN: Top Bar -->
 <div class="top-bar">
     <!-- BEGIN: Breadcrumb -->
-    <nav aria-label="breadcrumb" class="-intro-x mr-auto hidden sm:flex">
+    <nav aria-label="breadcrumb" class="-intro-x ml-auto hidden sm:flex">
         <ol class="breadcrumb">
-            <li class="breadcrumb-item"><a href="#">Application</a></li>
-            <li class="breadcrumb-item active" aria-current="page">Dashboard</li>
+            @php
+                $breadCrumbs = App\Services\BreadCrumbGenerator::generate();
+            @endphp
+            @foreach ($breadCrumbs as $breadCrumb)
+                @if ($breadCrumb->route)
+                    <li class="breadcrumb-item " aria-current="page"><a
+                            href="{{ route($breadCrumb->route) }}">{{ $breadCrumb->name }}</a> </li>
+                @else
+                    <li class="breadcrumb-item
+                @if ($loop->last) active @endif
+                "
+                        aria-current="page">{{ $breadCrumb->name }} </li>
+                @endif
+            @endforeach
+
         </ol>
     </nav>
     <!-- END: Breadcrumb -->
@@ -22,7 +35,8 @@
                 <div class="search-result__content__title">Pages</div>
                 <div class="mb-5">
                     <a href="" class="flex items-center">
-                        <div class="w-8 h-8 bg-success/20 dark:bg-success/10 text-success flex items-center justify-center rounded-full">
+                        <div
+                            class="w-8 h-8 bg-success/20 dark:bg-success/10 text-success flex items-center justify-center rounded-full">
                             <i class="w-4 h-4" data-feather="inbox"></i>
                         </div>
                         <div class="ml-3">Mail Settings</div>
@@ -34,7 +48,8 @@
                         <div class="ml-3">Users & Permissions</div>
                     </a>
                     <a href="" class="flex items-center mt-2">
-                        <div class="w-8 h-8 bg-primary/10 dark:bg-primary/20 text-primary/80 flex items-center justify-center rounded-full">
+                        <div
+                            class="w-8 h-8 bg-primary/10 dark:bg-primary/20 text-primary/80 flex items-center justify-center rounded-full">
                             <i class="w-4 h-4" data-feather="credit-card"></i>
                         </div>
                         <div class="ml-3">Transactions Report</div>
@@ -42,54 +57,58 @@
                 </div>
                 <div class="search-result__content__title">Users</div>
                 <div class="mb-5">
-                        <a href="" class="flex items-center mt-2">
-                            <div class="w-8 h-8 image-fit">
-                                <img alt="Rubick Tailwind HTML Admin Template" class="rounded-full" src="#">
-                            </div>
-                            <div class="ml-3">Name</div>
-                            <div class="ml-auto w-48 truncate text-slate-500 text-xs text-right">Email</div>
-                        </a>
-                </div>
-                <div class="search-result__content__title">Products</div>
                     <a href="" class="flex items-center mt-2">
                         <div class="w-8 h-8 image-fit">
                             <img alt="Rubick Tailwind HTML Admin Template" class="rounded-full" src="#">
                         </div>
                         <div class="ml-3">Name</div>
-                        <div class="ml-auto w-48 truncate text-slate-500 text-xs text-right">Category</div>
+                        <div class="ml-auto w-48 truncate text-slate-500 text-xs text-right">Email</div>
                     </a>
+                </div>
+                <div class="search-result__content__title">Products</div>
+                <a href="" class="flex items-center mt-2">
+                    <div class="w-8 h-8 image-fit">
+                        <img alt="Rubick Tailwind HTML Admin Template" class="rounded-full" src="#">
+                    </div>
+                    <div class="ml-3">Name</div>
+                    <div class="ml-auto w-48 truncate text-slate-500 text-xs text-right">Category</div>
+                </a>
             </div>
         </div>
     </div>
     <!-- END: Search -->
     <!-- BEGIN: Notifications -->
     <div class="intro-x dropdown mr-auto sm:mr-6">
-        <div class="dropdown-toggle notification notification--bullet cursor-pointer" role="button" aria-expanded="false" data-tw-toggle="dropdown">
+        <div class="dropdown-toggle notification notification--bullet cursor-pointer" role="button"
+            aria-expanded="false" data-tw-toggle="dropdown">
             <i data-feather="bell" class="notification__icon dark:text-slate-500"></i>
         </div>
         <div class="notification-content pt-2 dropdown-menu">
             <div class="notification-content__box dropdown-content">
                 <div class="notification-content__title">Notifications</div>
-                    <div class="cursor-pointer relative flex items-center">
-                        <div class="w-12 h-12 flex-none image-fit mr-1">
-                            <img alt="Rubick Tailwind HTML Admin Template" class="rounded-full" src="#">
-                            <div class="w-3 h-3 bg-success absolute right-0 bottom-0 rounded-full border-2 border-white dark:border-darkmode-600"></div>
-                        </div>
-                        <div class="ml-2 overflow-hidden">
-                            <div class="flex items-center">
-                                <a href="javascript:;" class="font-medium truncate mr-5">Name</a>
-                                <div class="text-xs text-slate-400 ml-auto whitespace-nowrap">Time</div>
-                            </div>
-                            <div class="w-full truncate text-slate-500 mt-0.5">Content</div>
+                <div class="cursor-pointer relative flex items-center">
+                    <div class="w-12 h-12 flex-none image-fit mr-1">
+                        <img alt="Rubick Tailwind HTML Admin Template" class="rounded-full" src="#">
+                        <div
+                            class="w-3 h-3 bg-success absolute right-0 bottom-0 rounded-full border-2 border-white dark:border-darkmode-600">
                         </div>
                     </div>
+                    <div class="ml-2 overflow-hidden">
+                        <div class="flex items-center">
+                            <a href="javascript:;" class="font-medium truncate mr-5">Name</a>
+                            <div class="text-xs text-slate-400 ml-auto whitespace-nowrap">Time</div>
+                        </div>
+                        <div class="w-full truncate text-slate-500 mt-0.5">Content</div>
+                    </div>
+                </div>
             </div>
         </div>
     </div>
     <!-- END: Notifications -->
     <!-- BEGIN: Account Menu -->
     <div class="intro-x dropdown w-8 h-8">
-        <div class="dropdown-toggle w-8 h-8 rounded-full overflow-hidden shadow-lg image-fit zoom-in" role="button" aria-expanded="false" data-tw-toggle="dropdown">
+        <div class="dropdown-toggle w-8 h-8 rounded-full overflow-hidden shadow-lg image-fit zoom-in" role="button"
+            aria-expanded="false" data-tw-toggle="dropdown">
             <img alt="Rubick Tailwind HTML Admin Template" src="#">
         </div>
         <div class="dropdown-menu w-56">
@@ -98,7 +117,9 @@
                     <div class="font-medium">#</div>
                     <div class="text-xs text-white/70 mt-0.5 dark:text-slate-500">#</div>
                 </li>
-                <li><hr class="dropdown-divider border-white/[0.08]"></li>
+                <li>
+                    <hr class="dropdown-divider border-white/[0.08]">
+                </li>
                 <li>
                     <a href="" class="dropdown-item hover:bg-white/5">
                         <i data-feather="user" class="w-4 h-4 mr-2"></i> Profile
@@ -119,9 +140,11 @@
                         <i data-feather="help-circle" class="w-4 h-4 mr-2"></i> Help
                     </a>
                 </li>
-                <li><hr class="dropdown-divider border-white/[0.08]"></li>
                 <li>
-                    <a href="{{route('logout')}}" class="dropdown-item hover:bg-white/5">
+                    <hr class="dropdown-divider border-white/[0.08]">
+                </li>
+                <li>
+                    <a href="{{ route('logout') }}" class="dropdown-item hover:bg-white/5">
                         <i data-feather="toggle-right" class="w-4 h-4 mr-2"></i> Logout
                     </a>
                 </li>

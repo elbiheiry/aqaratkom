@@ -39,19 +39,22 @@ if (!function_exists('update_image')) {
 if (!function_exists('success_add')) {
     function success_add(string $route)
     {
-        return redirect_response('success', __('messages.added_successfully'), $route);
+        session()->flash('success', __('messages.added_successfully'));
+        return redirect_response('success', __('messages.added_successfully'), "dashboard.$route");
     }
 }
 if (!function_exists('success_update')) {
     function success_update(string $route)
     {
-        return redirect_response('success', __('messages.success_update'), $route);
+        session()->flash('success', __('messages.success_update'));
+        return redirect_response('success', __('messages.success_update'), "dashboard.$route");
     }
 }
 if (!function_exists('success_delete')) {
     function success_delete(string $route)
     {
-        return redirect_response('success', __('messages.success_delete'), $route);
+        session()->flash('success', __('messages.success_delete'));
+        return redirect_response('success', __('messages.success_delete'), "dashboard.$route");
     }
 }
 

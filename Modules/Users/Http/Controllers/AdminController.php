@@ -2,13 +2,20 @@
 
 namespace Modules\Users\Http\Controllers;
 
+use App\Services\BreadCrumbGenerator;
 use Illuminate\Contracts\Support\Renderable;
 use Illuminate\Http\Request;
+use Illuminate\Pipeline\Pipeline;
 use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\Hash;
 use Modules\Auth\Entities\User;
+use Modules\Users\Filters\Search;
+use Modules\Users\Filters\EmailSearch;
+use Modules\Users\Filters\PhoneSearch;
+use Modules\Users\Http\Requests\AdminFilterRequest;
 use Modules\Users\Http\Requests\StoreAdminRequest;
 use Modules\Users\Http\Requests\UpdateAdminRequest;
+use Spatie\Permission\Models\Role;
 
 class AdminController extends Controller
 {
@@ -16,15 +23,22 @@ class AdminController extends Controller
      * Display a listing of the resource.
      * @return Renderable
      */
-    public function index(Request $request)
+    public function index(AdminFilterRequest $request)
     {
-        $admins = User::role('admin');
-        if ($request->search) {
-            $admins->where('name', 'like', "%{$request->search}%")
-                ->where('email', 'like', "%{$request->search}%");
-        }
+        $admins = app(Pipeline::class)
+            ->send(User::join('model_has_roles', 'model_has_roles.model_id', '=', 'users.id')
+                ->where('role_id', 1)
+                ->where('users.id', '>', 1))
+            ->through([
 
-        return view('users::admins.index', ['admins' => $admins->latest()->paginate()]);
+                EmailSearch::class,
+                PhoneSearch::class,
+                Search::class,
+            ])
+            ->thenReturn()
+            ->latest()
+            ->paginate(15);
+        return view('users::admins.index', compact('admins'));
     }
 
     /**
@@ -33,7 +47,8 @@ class AdminController extends Controller
      */
     public function create()
     {
-        return view('users::admins.create');
+        $roles = Role::select(['id', 'name'])->where('id', '>', 5)->get();
+        return view('users::admins.create', compact('roles'));
     }
 
     /**
@@ -45,28 +60,13 @@ class AdminController extends Controller
     {
         $user = User::create($request->merge([
             'type' => 'admin',
-            'password' => Hash::make($request->password)
+            'password' => Hash::make('password')
         ])->all());
 
-        $user->assignRole('admin');
+        $user->assignRole(['admin', ...$request->get('roles')]);
 
-        if ($user) {
-            session()->flash('success', __('admin_created_successfully'));
-            return redirect()->route('admin.index');
-        }
-        abort(500);
+        return \success_add('admin.index');
     }
-
-    /**
-     * Show the specified resource.
-     * @param int $id
-     * @return Renderable
-     */
-    public function show($id)
-    {
-        return view('users::show');
-    }
-
     /**
      * Show the form for editing the specified resource.
      * @param int $id
@@ -74,7 +74,9 @@ class AdminController extends Controller
      */
     public function edit(User $user)
     {
-        return view('users::admins.edit', compact('user'));
+        $roles = Role::select(['id', 'name'])->where('id', '>', 5)->get();
+        $user->load('roles');
+        return view('users::admins.edit', compact('user', 'roles'));
     }
 
     /**
@@ -91,8 +93,8 @@ class AdminController extends Controller
         ])->all());
 
         if ($user) {
-            session()->flash('success', __('admin_updated_successfully'));
-            return redirect()->route('admin.index');
+
+            return \success_update('admin.index');
         }
         abort(500);
     }
@@ -104,6 +106,7 @@ class AdminController extends Controller
      */
     public function destroy(User $user)
     {
-        //
+        $user->delete();
+        return \success_delete('admin.index');
     }
 }
