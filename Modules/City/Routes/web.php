@@ -11,6 +11,11 @@
 |
 */
 
-Route::prefix('city')->group(function() {
-    Route::get('/', 'CityController@index');
-});
+use Illuminate\Support\Facades\Route;
+use Modules\City\Http\Controllers\Admin\CitiesController;
+
+Route::prefix('dashboard')->name('dashboard.')
+    ->middleware(['auth', 'role:admin', 'permission:manage-cities'])
+    ->group(function () {
+        Route::resource('city', CitiesController::class)->except('show');
+    });

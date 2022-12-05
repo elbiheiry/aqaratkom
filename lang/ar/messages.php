@@ -40,7 +40,7 @@ return [
     'slot_is_exists' => 'هذا المعاد موجود بالفعل',
     'user_is_not_customer' => 'هذا المستخدم ليس عميل',
     'user_is_deleted' => 'تم حذف المستخدم',
-    'category_cannot_be_deleted' => 'لا يمكن حذف هذه الفئة لان بها اعلانات عيادات',
+    'cannot_be_deleted' => 'لا يمكن الحذف لان بها اعلانات ',
     'user_logout' => 'تم تسجيل الخروج بنجاح',
     'intervals_must_be_added_first' => 'اضف مواعيد العيادة اولا قبل اضافة الاعلان',
     'ad_discrimination_cannot_be_changed_after_acception' => 'لا يمكن تعديل طلب التمييز بعد الموافقة',
@@ -57,5 +57,8 @@ return [
     'request_is_already_submitted' => 'تم تقديم الطلب بالفعل',
     'request_is_not_approved_yet' => 'لم يتم الموافقة علي طلب المزايدة بعد',
     'bid_request_created_successfully' => 'تم إرسال طلب المزايدة بنجاح',
-    'bid_created_successfully' => 'تمت المزايدة بنجاح'
+    'bid_created_successfully' => 'تمت المزايدة بنجاح',
+    'delete_records_modal' => 'هل تريد حقًا حذف هذه السجلات؟',
+    'are_you_sure' => 'هل أنت واثق؟',
+    'unable_to_redo' => 'لا يمكن التراجع عن هذه العملية.'
 ];

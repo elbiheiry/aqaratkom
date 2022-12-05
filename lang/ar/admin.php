@@ -120,5 +120,16 @@ return [
         'abused' => 'حدث خطا'
     ],
     'transaction_no' => 'رقم العملية',
-    'not_available_value' => 'لا يوجد'
+    'not_available_value' => 'لا يوجد',
+    'search' => 'بحث',
+    'users' => [
+        'admin' => 'مشرف',
+        'customer' => 'عميل',
+        'marketer' => 'مسوق',
+        'company' => 'شركة',
+        'admins' => 'مشرفين',
+        'customers' => 'عملاء',
+        'marketers' => 'مسوقين',
+        'companies' => 'شركات'
+    ], 'neighborhood' => 'حي'
 ];

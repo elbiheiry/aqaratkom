@@ -3,11 +3,12 @@
 @section('content')
     <div class="grid grid-cols-12 gap-6 mt-5">
         <div class="intro-y col-span-12 flex flex-wrap sm:flex-nowrap items-center mt-2">
-            <a href="{{ route('admin.create') }}" class="btn btn-primary shadow-md mr-2">Add New Admin</a>
+            <a href="{{ route('dashboard.admin.create') }}"
+                class="btn btn-primary shadow-md mr-2">{{ __('admin.add', ['attribute' => '']) }}</a>
             <div class="w-full sm:w-auto mt-3 sm:mt-0 sm:ml-auto md:ml-0">
                 <div class="w-56 relative text-slate-500">
                     <input id="search" type="text" class="form-control w-56 box pr-10" value="{{ request()->search }}"
-                        placeholder="Search...">
+                        placeholder="{{ __('admin.search') }}">
                     <i class="w-4 h-4 absolute my-auto inset-y-0 mr-3 right-0" data-feather="search"></i>
                 </div>
             </div>
@@ -17,25 +18,26 @@
             <table class="table table-report -mt-2">
                 <thead>
                     <tr>
-                        <th class="whitespace-nowrap">IMAGE</th>
-                        <th class="whitespace-nowrap">Name</th>
-                        <th class="text-center whitespace-nowrap">Email</th>
-                        <th class="text-center whitespace-nowrap">Phone</th>
-                        <th class="text-center whitespace-nowrap">Actions</th>
+                        <th class="text-center whitespace-nowrap">{{ __('validation.attributes.image') }}</th>
+                        <th class="text-center whitespace-nowrap">{{ __('validation.attributes.name') }}</th>
+                        <th class="text-center whitespace-nowrap">{{ __('validation.attributes.email') }}</th>
+                        <th class="text-center whitespace-nowrap">{{ __('validation.attributes.phone') }}</th>
+                        <th class="text-center whitespace-nowrap">{{ __('admin.actions') }}</th>
                     </tr>
                 </thead>
-                <tbody>
+                <tbody class="text-center">
                     @foreach ($admins as $admin)
                         <tr class="intro-x">
-                            <td class="w-40">
+                            <td class="w-20">
                                 <div class="flex">
                                     <div class="w-10 h-10 image-fit zoom-in">
-                                        <img alt="logo" class="tooltip rounded-full" src="dist/images/preview-7.jpg"
+                                        <img alt="logo" class="tooltip rounded-full"
+                                            src="{{ asset('dist/images/preview-7.jpg') }}"
                                             title="Uploaded at 13 August 2021">
                                     </div>
                                 </div>
                             </td>
-                            <td>
+                            <td class="w-40">
                                 <a href="" class="font-medium whitespace-nowrap">{{ $admin->name }}</a>
                                 <div class="text-slate-500 text-xs whitespace-nowrap mt-0.5">Admin</div>
                             </td>
@@ -51,13 +53,16 @@
                             </td>
                             <td class="table-report__action w-56">
                                 <div class="flex justify-center items-center">
-                                    <a class="flex items-center mr-3" href="{{ route('admin.edit', $admin->uuid) }}"> <i
-                                            data-feather="check-square" class="w-4 h-4 mr-1"></i> Edit </a>
+                                    <a class="flex items-center mr-3"
+                                        href="{{ route('dashboard.admin.edit', $admin->uuid) }}"> <i
+                                            data-feather="check-square" class="w-4 h-4 mr-1"></i>
+                                        {{ __('admin.update', ['attribute' => '']) }}
+                                    </a>
                                     <a class="deleteBtn flex items-center text-danger" href="javascript:;"
                                         data-tw-toggle="modal" data-tw-target="#delete-confirmation-modal"
                                         data-id="{{ $admin->uuid }}">
                                         <i data-feather="trash-2" class="w-4 h-4 mr-1"></i>
-                                        Delete
+                                        {{ __('admin.delete', ['attribute' => '']) }}
                                     </a>
                                 </div>
                             </td>
@@ -78,22 +83,23 @@
                                     <line x1="15" y1="9" x2="9" y2="15"></line>
                                     <line x1="9" y1="9" x2="15" y2="15"></line>
                                 </svg>
-                                <div class="text-3xl mt-5">Are you sure?</div>
+                                <div class="text-3xl mt-5">{{ __('messages.are_you_sure') }}</div>
                                 <div class="text-slate-500 mt-2">
-                                    Do you really want to delete these records?
+                                    {{ __('messages.delete_records_modal') }}
                                     <br>
-                                    This process cannot be undone.
+                                    {{ __('messages.unable_to_redo') }}
                                 </div>
                             </div>
                             <div class="px-5 pb-8 text-center">
                                 <form id="deleteForm" action="" method="POST">
                                     @csrf
                                     @method('DELETE')
-                                    <button type="button" data-tw-dismiss="modal" class="btn btn-outline-secondary w-24 mr-1">
-                                        Cancel
+                                    <button type="button" data-tw-dismiss="modal"
+                                        class="btn btn-outline-secondary w-24 mr-1">
+                                        {{ __('admin.cancel') }}
                                     </button>
                                     <button type="submit" class="btn btn-danger w-24" data-id="">
-                                        Delete
+                                        {{ __('admin.delete', ['attribute' => '']) }}
                                     </button>
                                 </form>
                             </div>
