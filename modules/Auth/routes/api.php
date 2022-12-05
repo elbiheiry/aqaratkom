@@ -6,7 +6,7 @@ use Modules\Auth\Http\Controllers\Api\ForgotPasswordController;
 use Modules\Auth\Http\Controllers\Api\GenerateOtpController;
 use Modules\Auth\Http\Controllers\Api\RegisteredUserController;
 use Modules\Auth\Http\Controllers\Api\ResetPasswordController;
-
+use Modules\Auth\Transformers\AuthUserResource;
 
 /*
 |--------------------------------------------------------------------------
@@ -20,16 +20,18 @@ use Modules\Auth\Http\Controllers\Api\ResetPasswordController;
 */
 
 Route::group(['middleware' => 'guest'], function () {
-  Route::post('/register', RegisteredUserController::class);
-  Route::post('/login', [AuthenticatedTokenController::class, 'store']);
-  Route::post('/forgot-password', ForgotPasswordController::class);
-  Route::post('/reset-password', ResetPasswordController::class);
-  Route::post('/generate-otp', GenerateOtpController::class);
+    Route::post('/register', RegisteredUserController::class);
+    Route::post('/login', [AuthenticatedTokenController::class, 'store']);
+    Route::post('/forgot-password', ForgotPasswordController::class);
+    Route::post('/reset-password', ResetPasswordController::class);
+    Route::post('/generate-otp', GenerateOtpController::class);
 });
 
 Route::group(['middleware' => 'auth:sanctum'], function () {
-  Route::post('/logout', [AuthenticatedTokenController::class, 'destroy']);
+    Route::post('/logout', [AuthenticatedTokenController::class, 'destroy']);
+    Route::get('user-data', function () {
+        return new AuthUserResource(request()->user());
+    });
 
-
-  Route::post('/ping', fn() => response('ping'));
+    Route::post('/ping', fn () => response('ping'));
 });

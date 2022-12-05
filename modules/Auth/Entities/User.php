@@ -35,7 +35,7 @@ class User extends Authenticatable
         'email',
         'phone',
         'password',
-
+        'uuid',
         'type',
         'mobile_token'
     ];
@@ -59,6 +59,9 @@ class User extends Authenticatable
     protected $casts = [
         'email_verified_at' => 'datetime',
     ];
+
+
+
 
     public static function boot()
     {
@@ -93,13 +96,21 @@ class User extends Authenticatable
                     ]);
                     break;
 
-                default:
+                case 'customer':
                     $model->assignRole('customer');
                     break;
             }
         });
     }
-
+    /**
+     * Get the route key for the model.
+     *
+     * @return string
+     */
+    public function getRouteKeyName()
+    {
+        return 'uuid';
+    }
     /**
      * Get the marketer profile associated with the user.
      */

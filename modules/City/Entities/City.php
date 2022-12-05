@@ -4,6 +4,7 @@ namespace Modules\City\Entities;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Modules\Estate\Entities\Estate;
 use Modules\Neighborhood\Entities\Neighborhood;
 
 class City extends Model
@@ -20,7 +21,7 @@ class City extends Model
      */
     public function resolveRouteBinding($value, $field = null)
     {
-        return $this->select(['id'])->where('id', $value)->firstOrFail();
+        return $this->select(['id', 'name'])->where('id', $value)->firstOrFail();
     }
     /**
      * Undocumented function
@@ -30,5 +31,9 @@ class City extends Model
     public function neighborhoods(): \Illuminate\Database\Eloquent\Relations\HasMany
     {
         return $this->hasMany(Neighborhood::class);
+    }
+    public function estates(): \Illuminate\Database\Eloquent\Relations\HasMany
+    {
+        return $this->hasMany(Estate::class);
     }
 }

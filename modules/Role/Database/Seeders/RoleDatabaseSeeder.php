@@ -22,6 +22,7 @@ class RoleDatabaseSeeder extends Seeder
         // $this->call("OthersTableSeeder");
 
         Role::create(['name' => 'admin']);
+        Role::create(['name' => 'super-admin']);
         Role::create(['name' => 'customer']);
         Role::create(['name' => 'marketer']);
         Role::create(['name' => 'company']);

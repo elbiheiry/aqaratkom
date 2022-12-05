@@ -6,6 +6,7 @@ use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Modules\City\Entities\City;
+use Modules\Estate\Entities\Estate;
 
 class Neighborhood extends Model
 {
@@ -20,5 +21,9 @@ class Neighborhood extends Model
     public function scopeFilterCity(Builder $query, int $cityId): \Illuminate\Database\Eloquent\Builder
     {
         return $query->where('city_id', $cityId);
+    }
+    public function estates(): \Illuminate\Database\Eloquent\Relations\HasMany
+    {
+        return $this->hasMany(Estate::class);
     }
 }
