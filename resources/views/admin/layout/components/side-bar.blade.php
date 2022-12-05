@@ -73,5 +73,16 @@
                 </li>
             </ul>
         </li>
+        <li>
+            <a href="{{ route('dashboard.city.index') }}" @class([
+                'side-menu',
+                'side-menu--active' => request()->routeIs('dashboard.city.*'),
+            ])>
+                <div class="side-menu__icon"> <i data-feather="map-pin"></i> </div>
+                <div class="side-menu__title">
+                    {{ __('sidebar.cities') }}
+                </div>
+            </a>
+        </li>
     </ul>
 </nav>

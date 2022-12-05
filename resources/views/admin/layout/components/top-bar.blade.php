@@ -9,7 +9,8 @@
             @foreach ($breadCrumbs as $breadCrumb)
                 @if ($breadCrumb->route)
                     <li class="breadcrumb-item " aria-current="page"><a
-                            href="{{ route($breadCrumb->route) }}">{{ $breadCrumb->name }}</a> </li>
+                            href="{{ $breadCrumb->route != '#' ? route($breadCrumb->route) : '#' }}">{{ $breadCrumb->name }}</a>
+                    </li>
                 @else
                     <li class="breadcrumb-item
                 @if ($loop->last) active @endif

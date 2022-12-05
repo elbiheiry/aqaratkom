@@ -11,11 +11,14 @@ class BreadCrumbGenerator
     {
         $routeName = request()->route()->getName();
         $routeNameArray = explode('.', $routeName);
+        \array_shift($routeNameArray);
         $action = array_pop($routeNameArray);
-        $breadCrumbs = [];
-        foreach ($routeNameArray as $breadcrumb) {
-            $breadCrumbs[] = new BreadCrumb(name: __('sidebar')[$breadcrumb], route: static::$routes[$breadcrumb]);
-        }
+        $breadcrumb = $routeNameArray[0];
+        $breadCrumbs = [
+            new BreadCrumb(name: __('breadcrumbs.dashboard'), route: 'dashboard'),
+            new BreadCrumb(name: __('breadcrumbs')[$breadcrumb], route: "#"),
+        ];
+
         if ($action == 'create')
             $breadCrumbs[] = new BreadCrumb(name: __('admin.add', ['attribute' => '']));
 
@@ -23,9 +26,4 @@ class BreadCrumbGenerator
             $breadCrumbs[] = new BreadCrumb(name: __('admin.update', ['attribute' => '']));
         return $breadCrumbs;
     }
-    private static array $routes = [
-        'dashboard' => 'dashboard',
-        'admin' => 'dashboard.admin.index',
-        'role' => 'dashboard.role.index',
-    ];
 }

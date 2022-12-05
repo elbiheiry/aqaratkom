@@ -32,3 +32,7 @@ padding-left: 0px;
         margin-right: 14px;
         margin-left: 0px;
              }
+.side-nav .side-menu .side-menu__title{
+    margin-right: 0.75rem;
+    margin-left: 0px;
+}

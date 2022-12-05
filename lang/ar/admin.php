@@ -131,5 +131,5 @@ return [
         'customers' => 'عملاء',
         'marketers' => 'مسوقين',
         'companies' => 'شركات'
-    ],
+    ], 'neighborhood' => 'حي'
 ];

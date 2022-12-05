@@ -37,24 +37,24 @@ if (!function_exists('update_image')) {
 }
 
 if (!function_exists('success_add')) {
-    function success_add(string $route)
+    function success_add(string $route, array $params = [])
     {
         session()->flash('success', __('messages.added_successfully'));
-        return redirect_response('success', __('messages.added_successfully'), "dashboard.$route");
+        return redirect_response('success', __('messages.added_successfully'), "dashboard.$route", $params);
     }
 }
 if (!function_exists('success_update')) {
-    function success_update(string $route)
+    function success_update(string $route, array $params = [])
     {
         session()->flash('success', __('messages.success_update'));
-        return redirect_response('success', __('messages.success_update'), "dashboard.$route");
+        return redirect_response('success', __('messages.success_update'), "dashboard.$route", $params);
     }
 }
 if (!function_exists('success_delete')) {
-    function success_delete(string $route)
+    function success_delete(string $route, array $params = [])
     {
         session()->flash('success', __('messages.success_delete'));
-        return redirect_response('success', __('messages.success_delete'), "dashboard.$route");
+        return redirect_response('success', __('messages.success_delete'), "dashboard.$route", $params);
     }
 }
 
@@ -66,9 +66,9 @@ if (!function_exists('error_response')) {
 }
 
 if (!function_exists('redirect_response')) {
-    function redirect_response($type, $message, $route)
+    function redirect_response($type, $message, $route, array $params = [])
     {
-        return redirect()->route($route)
+        return redirect()->route($route, $params)
             ->with('type', $type)->with('message', $message);
     }
 }

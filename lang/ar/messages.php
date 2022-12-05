@@ -40,7 +40,7 @@ return [
     'slot_is_exists' => 'هذا المعاد موجود بالفعل',
     'user_is_not_customer' => 'هذا المستخدم ليس عميل',
     'user_is_deleted' => 'تم حذف المستخدم',
-    'category_cannot_be_deleted' => 'لا يمكن حذف هذه الفئة لان بها اعلانات عيادات',
+    'cannot_be_deleted' => 'لا يمكن الحذف لان بها اعلانات ',
     'user_logout' => 'تم تسجيل الخروج بنجاح',
     'intervals_must_be_added_first' => 'اضف مواعيد العيادة اولا قبل اضافة الاعلان',
     'ad_discrimination_cannot_be_changed_after_acception' => 'لا يمكن تعديل طلب التمييز بعد الموافقة',
