@@ -30,7 +30,8 @@ class LoginRequest extends FormRequest
 
             'mobile_token' => [
                 'required',
-                'string'
+                'string',
+                'max:150'
             ],
         ];
     }
