@@ -4,5 +4,7 @@ return [
     'role' => 'الادوار',
     'admin' => 'المشرفين',
     'city' => 'المدن',
-    'neighborhood' => 'الاحياء'
+    'neighborhood' => 'الاحياء',
+    'category' => 'الاقسام',
+    'featured-category' => 'الاقسام المميزة'
 ];

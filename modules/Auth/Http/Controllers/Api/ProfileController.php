@@ -1,0 +1,48 @@
+<?php
+
+namespace Modules\Auth\Http\Controllers\Api;
+
+use Illuminate\Contracts\Support\Renderable;
+use Illuminate\Http\Request;
+use Illuminate\Routing\Controller;
+use Illuminate\Support\Facades\Hash;
+use Modules\Auth\DataTransferObjects\ChangePasswordDTO;
+use Modules\Auth\DataTransferObjects\ChangeProfileDTO;
+use Modules\Auth\DataTransferObjects\ChangeProfileImageDTO;
+use Modules\Auth\Http\Requests\Api\UpdatePasswordRequest;
+use Modules\Auth\Http\Requests\Api\UpdateProfileImageRequest;
+use Modules\Auth\Http\Requests\Api\UpdateProfileRequest;
+use Modules\Auth\Services\AuthService;
+
+class ProfileController extends Controller
+{
+    public function updatePassword(UpdatePasswordRequest $request)
+    {
+        $changePasswordDto = new ChangePasswordDTO(
+            $request->get('old'),
+            $request->get('password'),
+            auth()->user()->password,
+        );
+        AuthService::changePassword($changePasswordDto);
+        return update_api_response();
+    }
+
+    public function updateProfile(UpdateProfileRequest $request)
+    {
+        $changeProfileDto = new ChangeProfileDTO(
+            $request->get('name'),
+            $request->get('email')
+        );
+        AuthService::changeProfile($changeProfileDto);
+        return update_api_response();
+    }
+    public function updateProfileImage(UpdateProfileImageRequest $request)
+    {
+        $changeProfileImage = new ChangeProfileImageDTO(
+            $request->file('image'),
+            auth()->user()->profile
+        );
+        AuthService::changeProfileImage($changeProfileImage);
+        return update_api_response();
+    }
+}

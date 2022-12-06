@@ -9,9 +9,10 @@ class FeaturedCategoriesService
 {
     public static function getAll()
     {
-        return FeaturedCategory::select(['id', 'city_id', 'background', 'title'])
+        return FeaturedCategory::select(['id', 'city_id', 'category_id', 'background', 'title'])
             ->with([
                 'city' => fn ($query) => $query->select(['id', 'name']),
+                'category' => fn ($query) => $query->select(['id', 'name']),
             ])
             ->get();
     }

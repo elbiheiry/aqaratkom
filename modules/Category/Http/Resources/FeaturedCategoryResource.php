@@ -3,6 +3,7 @@
 namespace Modules\Category\Http\Resources;
 
 use Illuminate\Http\Resources\Json\JsonResource;
+use Modules\City\Http\Resources\CityResource;
 
 class FeaturedCategoryResource extends JsonResource
 {
@@ -17,7 +18,8 @@ class FeaturedCategoryResource extends JsonResource
         return [
             'id' => $this->id,
             'title' => $this->title,
-            'city' => $this->city->name,
+            'city' => $this->city,
+            'category' => $this->category,
             'background' => asset($this->formattedUrl),
         ];
     }

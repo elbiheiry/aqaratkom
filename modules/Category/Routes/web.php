@@ -10,3 +10,16 @@
 | contains the "web" middleware group. Now create something great!
 |
 */
+
+use Illuminate\Support\Facades\Route;
+use Modules\Category\Http\Controllers\Admin\CategoriesController;
+use Modules\Category\Http\Controllers\Admin\FeaturedCategoriesController;
+
+Route::prefix('dashboard')->name('dashboard.')
+    ->middleware(['auth', 'role:admin', 'permission:manage-categories'])
+    ->group(function () {
+        Route::resource('category', CategoriesController::class)->except('show');
+        Route::resource('featured-category', FeaturedCategoriesController::class)
+            ->parameter('featured-category', 'category')
+            ->except('show');
+    });

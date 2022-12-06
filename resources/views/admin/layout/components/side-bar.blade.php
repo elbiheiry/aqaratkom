@@ -76,13 +76,54 @@
         <li>
             <a href="{{ route('dashboard.city.index') }}" @class([
                 'side-menu',
-                'side-menu--active' => request()->routeIs('dashboard.city.*'),
+                'side-menu--active' =>
+                    request()->routeIs('dashboard.city.*') ||
+                    request()->routeIs('dashboard.neighborhood.*'),
             ])>
                 <div class="side-menu__icon"> <i data-feather="map-pin"></i> </div>
                 <div class="side-menu__title">
                     {{ __('sidebar.cities') }}
                 </div>
             </a>
+        </li>
+        <li>
+            <a href="javascript:;" @class([
+                'side-menu',
+                'side-menu--active' => request()->routeIs('dashboard.category.*'),
+                ' side-menu--open' => request()->routeIs('dashboard.category.*'),
+            ])>
+                <div class="side-menu__icon">
+                    <i data-feather="bookmark"></i>
+                </div>
+                <div class="side-menu__title">
+                    {{ __('sidebar.categories') }}
+                    <div class="side-menu__sub-icon ">
+                        <i data-feather="chevron-down"></i>
+                    </div>
+                </div>
+            </a>
+            <ul @class([
+                'side-menu__sub-open' => request()->routeIs('dashboard.category.*'),
+            ])>
+                <li>
+                    <a href="{{ route('dashboard.category.index') }}" @class([
+                        'side-menu',
+                        'side-menu--active' => request()->routeIs('dashboard.category.*'),
+                    ])>
+                        <div class="side-menu__icon"> <i data-feather="bookmark"></i> </div>
+                        <div class="side-menu__title"> {{ __('sidebar.categories') }} </div>
+                    </a>
+                </li>
+                <li>
+                    <a href="{{ route('dashboard.featured-category.index') }}" @class([
+                        'side-menu',
+                        'side-menu--active' => request()->routeIs('dashboard.user.index'),
+                    ])>
+                        <div class="side-menu__icon"> <i data-feather="user"></i> </div>
+                        <div class="side-menu__title"> {{ __('sidebar.featured_categories') }} </div>
+                    </a>
+                </li>
+            </ul>
         </li>
     </ul>
 </nav>
