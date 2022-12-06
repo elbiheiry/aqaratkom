@@ -25,13 +25,13 @@ class LoginRequest extends FormRequest
                 'required',
                 'string',
                 'min:8',
-                'max:200'
+                'max:120'
             ],
 
             'mobile_token' => [
                 'required',
                 'string',
-                'max:150'
+                'max:200'
             ],
         ];
     }
