@@ -11,7 +11,8 @@
 
         <div class="intro-y col-span-12 lg:col-span-6">
             <!-- BEGIN: Validation Form -->
-            <form id="admin-form" action="{{ route('dashboard.featured-categories.store') }}" method="POST">
+            <form id="admin-form" action="{{ route('dashboard.featured-category.store') }}" method="POST"
+                enctype="multipart/form-data">
                 @csrf
                 @include('category::featured_categories.form')
                 <div class="input-form">

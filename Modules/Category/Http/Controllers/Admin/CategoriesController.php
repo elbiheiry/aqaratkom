@@ -48,9 +48,13 @@ class CategoriesController extends Controller
      */
     public function store(CategoryRequest $request)
     {
-
-        $request->merge(['icon' => upload_image($request->file('image'), 'categories')]);
-        Category::create($request->all());
+        $data = $request->only(['name', 'is_building']);
+        $data = [
+            ...$data,
+            'icon' => upload_image($request->file('icon'), 'categories'),
+            'background' => upload_image($request->file('background'), 'categories'),
+        ];
+        Category::create($data);
         return \success_add('category.index');
     }
     /**
@@ -71,13 +75,21 @@ class CategoriesController extends Controller
      */
     public function update(CategoryUpdateRequest $request, Category $category)
     {
-        if ($request->has('image'))
-            $request->merge(['icon' => \update_image([
+        $data = $request->only(['name', 'is_building']);
+        if ($request->has('icon'))
+            $data['icon'] = \update_image([
                 'oldLink'   => $category->icon,
-                'icon'      => $request->file('image'),
+                'icon'      => $request->file('icon'),
                 'disk'      => 'categories'
-            ])]);
-        $category->update($request->all());
+            ]);
+        if ($request->has('background'))
+            $data['background'] = \update_image([
+                'oldLink'   => $category->background,
+                'icon'      => $request->file('background'),
+                'disk'      => 'categories'
+            ]);
+
+        $category->update($data);
         if ($category) {
             return \success_update('category.index');
         }

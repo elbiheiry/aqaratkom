@@ -14,7 +14,11 @@ class FeaturedCategoryRequest extends FormRequest
     public function rules()
     {
         return [
-            //
+            'type'          => 'required|string|in:sell,rent',
+            'title'          => 'required|string|min:3|max:120',
+            'background'    => 'required|image|max:20480',
+            'city_id'       => 'required|numeric|exists:cities,id',
+            'category_id'   => 'required|numeric|exists:categories,id',
         ];
     }
 
