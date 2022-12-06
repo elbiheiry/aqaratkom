@@ -3,6 +3,8 @@
 namespace Modules\Auth\Entities;
 
 // use Illuminate\Contracts\Auth\MustVerifyEmail;
+
+use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
@@ -37,7 +39,8 @@ class User extends Authenticatable
         'password',
         'uuid',
         'type',
-        'mobile_token'
+        'mobile_token',
+        'profile'
     ];
 
     /**
@@ -170,5 +173,16 @@ class User extends Authenticatable
     public function favoriteAuctions()
     {
         return $this->morphedByMany(Auction::class, 'favoritable', 'favorites');
+    }
+    /**
+     * Get the background url.
+     *
+     * @return \Illuminate\Database\Eloquent\Casts\Attribute
+     */
+    protected function formattedProfile(): Attribute
+    {
+        return Attribute::make(
+            get: fn ($value, $attributes) => asset($attributes['profile']),
+        );
     }
 }

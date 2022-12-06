@@ -17,6 +17,7 @@ return [
     'sales' => 'عروض',
     'cities' => 'المدن',
     'categories' => 'الاقسام',
+    'featured_categories' => ' الاقسام المميزة',
     'main_categories' => 'الاقسام الرئيسية',
     'subcategories' => 'الاقسام الفرعية',
     'customer_messages' => 'رسائل العملاء',

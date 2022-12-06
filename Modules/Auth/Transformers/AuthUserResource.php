@@ -20,6 +20,7 @@ class AuthUserResource extends JsonResource
             'id' => $this->uuid,
             'name' => $this->name,
             'email' => $this->email,
+            'profile' => $this->formattedProfile,
             'phone' => $this->phone,
             'token' => $this->createToken('access token')->plainTextToken,
         ];

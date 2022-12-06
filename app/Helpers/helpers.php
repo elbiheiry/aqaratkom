@@ -160,3 +160,12 @@ if (!function_exists('get_whatsapp_number')) {
         return $user->marketerProfile()->select(['user_id', 'whatsapp_number'])->first()->whatsapp_number;
     }
 }
+
+if (!function_exists('update_api_response')) {
+    function update_api_response()
+    {
+        return response()->json([
+            'message' => __('messages.success_update'),
+        ]);
+    }
+}
