@@ -3,6 +3,7 @@
 namespace Modules\Auth\Transformers;
 
 use Illuminate\Http\Resources\Json\JsonResource;
+use Illuminate\Support\Carbon;
 
 class AuthUserResource extends JsonResource
 {
@@ -22,6 +23,7 @@ class AuthUserResource extends JsonResource
             'email' => $this->email,
             'profile' => $this->formattedProfile,
             'phone' => $this->phone,
+            'created_at' => Carbon::parse($this->created_at)->diffForHumans(),
             'token' => $this->createToken('access token')->plainTextToken,
         ];
     }
