@@ -5,6 +5,7 @@ namespace Modules\Category\Entities;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Casts\Attribute;
+use Modules\Estate\Entities\Estate;
 use Modules\Estate\Entities\EstateAttribute;
 
 class Category extends Model
@@ -26,5 +27,9 @@ class Category extends Model
     public function attributes()
     {
         return $this->hasMany(EstateAttribute::class);
+    }
+    public function estates(): \Illuminate\Database\Eloquent\Relations\HasMany
+    {
+        return $this->hasMany(Estate::class);
     }
 }

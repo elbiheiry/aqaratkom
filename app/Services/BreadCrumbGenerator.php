@@ -13,11 +13,14 @@ class BreadCrumbGenerator
         $routeNameArray = explode('.', $routeName);
         \array_shift($routeNameArray);
         $action = array_pop($routeNameArray);
-        $breadcrumb = $routeNameArray[0];
         $breadCrumbs = [
             new BreadCrumb(name: __('breadcrumbs.dashboard'), route: 'dashboard'),
-            new BreadCrumb(name: __('breadcrumbs')[$breadcrumb], route: "#"),
+
         ];
+        if (isset($routeNameArray[0])) {
+            $breadCrumbs[] = new BreadCrumb(name: __('breadcrumbs')[$routeNameArray[0]], route: "#");
+        }
+
 
         if ($action == 'create')
             $breadCrumbs[] = new BreadCrumb(name: __('admin.add', ['attribute' => '']));
