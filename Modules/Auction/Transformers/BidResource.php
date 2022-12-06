@@ -27,7 +27,7 @@ class BidResource extends JsonResource
             'total' => $this->total,
             'auction' => new AuctionResource($this->auction),
             'name' => $userData->name,
-            'phone' => $userData->phone,
+            'phone' => \str_replace("+966", "", $userData->phone),
             'national_number' => $userData->national_number,
             'status' => $userData->status,
         ];
