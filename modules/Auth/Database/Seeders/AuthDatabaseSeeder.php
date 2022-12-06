@@ -31,7 +31,7 @@ class AuthDatabaseSeeder extends Seeder
             'uuid' => Str::uuid(),
             'remember_token' => Str::random(10),
         ]);
-        $admin->syncRoles(['admin']);
+        $admin->syncRoles(['admin', 'super-admin']);
 
         $customer = User::create([
             'email' => 'customer@email.com',

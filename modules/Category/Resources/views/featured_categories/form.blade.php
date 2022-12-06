@@ -33,33 +33,62 @@
                         @endforeach
                     </select>
                 </div>
-                        <div class="intro-y box">
-                            <div class="flex flex-col sm:flex-row items-center p-5 border-b border-slate-200/60 dark:border-darkmode-400">
-                                <h2 class="font-medium text-base mr-auto">
-                                    Single File Upload
-                                </h2>
-                                <div class="form-check form-switch w-full sm:w-auto sm:ml-auto mt-3 sm:mt-0">
-                                    <label class="form-check-label ml-0" for="show-example-1">Show example code</label>
-                                    <input id="show-example-1" data-target="#single-file-upload" class="show-code form-check-input mr-0 ml-3" type="checkbox">
-                                </div>
+                <div class="mt-3">
+                    <label for="crud-form-2" class="form-label">{{ __('admin.ad_type.main') }}</label>
+                    <select data-placeholder="" name="type" class="tom-select w-full" id="crud-form-2">
+                        <option value="sell"
+                            @isset($category)
+                                    {{ $category->type == 'sell' ? 'selected' : '' }}
+                                @endisset>
+                            {{ __('admin.ad_type.sell') }}
+                        </option>
+                        <option value="rent"
+                            @isset($category)
+                                    {{ $category->type == 'rent' ? 'selected' : '' }}
+                                @endisset>
+                            {{ __('admin.ad_type.rent') }}
+                        </option>
+                    </select>
+                </div>
+                <div class="grid grid-cols-2 gap-2 permissions mt-4">
+                    <div class="w-50">
+                        @if (isset($category))
+                            <div class="row">
+                                <img src="{{ asset($category->background) }}" class="mb-3"
+                                    style="width:200px;height:200px;" id="back_preview" />
                             </div>
-                            <div id="single-file-upload" class="p-5">
-                                <div class="preview">
-                                    <form data-single="true" action="/file-upload" class="dropzone">
-                                        <div class="fallback">
-                                            <input name="file" type="file" />
-                                        </div>
-                                        <div class="dz-message" data-dz-message>
-                                            <div class="text-lg font-medium">Drop files here or click to upload.</div>
-                                            <div class="text-slate-500"> This is just a demo dropzone. Selected files are <span class="font-medium">not</span> actually uploaded. </div>
-                                        </div>
-                                    </form>
-                                </div>
-                                <div class="source-code hidden">
-                                    <button data-target="#copy-single-file-upload" class="copy-code btn py-1 px-2 btn-outline-secondary"> <i data-feather="file" class="w-4 h-4 mr-2"></i> Copy example code </button>
-                                    <div class="overflow-y-auto mt-3 rounded-md">
-                                        <pre id="copy-single-file-upload" class="source-preview"> <code class="text-xs p-0 rounded-md html pl-5 pt-8 pb-4 -mb-10 -mt-10"> HTMLOpenTagform data-single=&quot;true&quot; action=&quot;/file-upload&quot; class=&quot;dropzone&quot;HTMLCloseTag HTMLOpenTagdiv class=&quot;fallback&quot;HTMLCloseTag HTMLOpenTaginput name=&quot;file&quot; type=&quot;file&quot; /HTMLCloseTag HTMLOpenTag/divHTMLCloseTag HTMLOpenTagdiv class=&quot;dz-message&quot; data-dz-messageHTMLCloseTag HTMLOpenTagdiv class=&quot;text-lg font-medium&quot;HTMLCloseTagDrop files here or click to upload.HTMLOpenTag/divHTMLCloseTag HTMLOpenTagdiv class=&quot;text-slate-500&quot;HTMLCloseTag This is just a demo dropzone. Selected files are HTMLOpenTagspan class=&quot;font-medium&quot;HTMLCloseTagnotHTMLOpenTag/spanHTMLCloseTag actually uploaded. HTMLOpenTag/divHTMLCloseTag HTMLOpenTag/divHTMLCloseTag HTMLOpenTag/formHTMLCloseTag </code> </pre>
-                                    </div>
-                                </div>
+                        @else
+                            <div class="row">
+                                <img src="#" class="mb-3" style="width:200px;height:200px;"
+                                    id="back_preview" />
+                            </div>
+                        @endif
+
+                        <div class="form-group row">
+                            <label for="background"
+                                class="col-md-2 col-form-label">{{ __('validation.attributes.background') }}</label>
+                            <div class="col-md-10">
+                                <input class="form-control @error('background') is-invalid @enderror" type="file"
+                                    accept="image/*" id="back_input" name="background">
+                                @error('image')
+                                    <span class="invalid-feedback" role="alert">
+                                        {{ $message }}
+                                    </span>
+                                @enderror
                             </div>
                         </div>
+                    </div>
+                </div>
+                @push('scriptsStack')
+                    <script>
+                        let backImg = document.getElementById('back_preview');
+                        let backInp = document.getElementById('back_input');
+                        backInp.onchange = evt => {
+                            console.log(evt);
+                            const [file] = backInp.files
+                            if (file) {
+                                backImg.src = URL.createObjectURL(file)
+                            }
+                        }
+                    </script>
+                @endpush

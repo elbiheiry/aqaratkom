@@ -21,39 +21,80 @@
         </div>
     </div>
 </div>
-@if (isset($category))
-    <div class="row">
-        <img src="{{ asset($category->icon) }}" class="mb-3" style="width:200px" id="logo_preview" />
+<div class="grid grid-cols-2 gap-2 permissions mt-4">
+    <div class="w-50">
+        @if (isset($category))
+            <div class="row">
+                <img src="{{ asset($category->icon) }}" class="mb-3" style="width:200px;height:200px;"
+                    id="icon_preview" />
+            </div>
+        @else
+            <div class="row">
+                <img src="" class="mb-3" style="width:200px;height:200px;" id="icon_preview" />
+            </div>
+        @endif
+        <div class="form-group row">
+            <label for="icon" class="col-md-2 col-form-label">{{ __('validation.attributes.icon') }}</label>
+            <div class="col-md-10">
+                <input class="form-control @error('icon') is-invalid @enderror" type="file" accept="image/*"
+                    id="icon_input" name="icon">
+                @error('image')
+                    <span class="invalid-feedback" role="alert">
+                        {{ $message }}
+                    </span>
+                @enderror
+            </div>
+        </div>
     </div>
-@else
-    <div class="row">
-        <img src="" class="mb-3" style="width:200px" id="logo_preview" />
-    </div>
-@endif
-<div class="form-group row">
-    <label for="icon" class="col-md-2 col-form-label">{{ __('validation.attributes.image') }}</label>
-    <div class="col-md-10">
-        <input class="form-control @error('icon') is-invalid @enderror" type="file" accept="image/*" id="logo_input"
-            name="image" id="icon">
-        @error('image')
-            <span class="invalid-feedback" role="alert">
-                {{ $message }}
-            </span>
-        @enderror
+    <div class="w-50">
+        @if (isset($category))
+            <div class="row">
+                <img src="{{ asset($category->background) }}" class="mb-3" style="width:200px;height:200px"
+                    id="back_preview" />
+            </div>
+        @else
+            <div class="row">
+                <img src="" class="mb-3" style="width:200px;height:200px" id="back_preview" />
+            </div>
+        @endif
+        <div class="form-group row">
+            <label for="background" class="col-md-2 col-form-label">{{ __('validation.attributes.background') }}</label>
+            <div class="col-md-10">
+                <input class="form-control @error('background') is-invalid @enderror" type="file" accept="image/*"
+                    id="back_input" name="background">
+                @error('image')
+                    <span class="invalid-feedback" role="alert">
+                        {{ $message }}
+                    </span>
+                @enderror
+            </div>
+        </div>
     </div>
 </div>
 
 
+
+
 @push('scriptsStack')
     <script>
-        let logoImg = document.getElementById('logo_preview');
-        let logoInp = document.getElementById('logo_input');
+        let iconImg = document.getElementById('icon_preview');
+        let iconInp = document.getElementById('icon_input');
+        let backImg = document.getElementById('back_preview');
+        let backInp = document.getElementById('back_input');
 
-        logoInp.onchange = evt => {
+        iconInp.onchange = evt => {
             console.log(evt);
-            const [file] = logoInp.files
+            const [file] = iconInp.files
             if (file) {
-                logoImg.src = URL.createObjectURL(file)
+                iconImg.src = URL.createObjectURL(file)
+            }
+        }
+
+        backInp.onchange = evt => {
+            console.log(evt);
+            const [file] = backInp.files
+            if (file) {
+                backImg.src = URL.createObjectURL(file)
             }
         }
     </script>

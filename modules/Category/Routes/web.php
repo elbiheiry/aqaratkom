@@ -22,4 +22,5 @@ Route::prefix('dashboard')->name('dashboard.')
         Route::resource('featured-category', FeaturedCategoriesController::class)
             ->parameter('featured-category', 'category')
             ->except('show');
+        // Route::resource("category/{category}/attribute")->except(['index', 'store']);
     });
