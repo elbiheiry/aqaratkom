@@ -65,7 +65,9 @@ class RegisterRequest extends FormRequest
             ],
             'mobile_token' => [
                 'required',
-                'string'
+                'string',
+                'min:8',
+                'max:200',
             ],
             'whatsapp_number' => [
                 'required_if:type,marketer,company',
