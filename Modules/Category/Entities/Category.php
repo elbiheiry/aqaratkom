@@ -11,7 +11,7 @@ use Modules\Estate\Entities\EstateAttribute;
 class Category extends Model
 {
     use HasFactory;
-    protected $fillable = ['name', 'icon', 'is_building'];
+    protected $fillable = ['name', 'icon', 'is_building', 'background'];
     /**
      * Get the icon url.
      *
@@ -21,6 +21,18 @@ class Category extends Model
     {
         return Attribute::make(
             get: fn ($value, $attributes) => asset($attributes['icon']),
+        );
+    }
+
+    /**
+     * Get the background url.
+     *
+     * @return \Illuminate\Database\Eloquent\Casts\Attribute
+     */
+    protected function formattedBackground(): Attribute
+    {
+        return Attribute::make(
+            get: fn ($value, $attributes) => asset($attributes['background']),
         );
     }
 

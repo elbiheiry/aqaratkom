@@ -17,14 +17,14 @@ class CategoryDatabaseSeeder extends Seeder
     {
         Model::unguard();
         $categories = [
-            ['name' => 'فيلا', 'icon' => 'icon', 'is_building' => true],
-            ['name' => 'شقة', 'icon' => 'icon', 'is_building' => true],
-            ['name' => 'عمارة', 'icon' => 'icon', 'is_building' => true],
-            ['name' => 'دوبلكس', 'icon' => 'icon', 'is_building' => true],
-            ['name' => 'مزرعة', 'icon' => 'icon', 'is_building' => true],
-            ['name' => 'استراحة', 'icon' => 'icon', 'is_building' => true],
-            ['name' => 'شاليه', 'icon' => 'icon', 'is_building' => true],
-            ['name' => 'أرض', 'icon' => 'icon', 'is_building' => false],
+            ['name' => 'فيلا', 'icon' => 'icon', 'background' => 'background', 'is_building' => true],
+            ['name' => 'شقة', 'icon' => 'icon', 'background' => 'background', 'is_building' => true],
+            ['name' => 'عمارة', 'icon' => 'icon', 'background' => 'background', 'is_building' => true],
+            ['name' => 'دوبلكس', 'icon' => 'icon', 'background' => 'background', 'is_building' => true],
+            ['name' => 'مزرعة', 'icon' => 'icon', 'background' => 'background', 'is_building' => true],
+            ['name' => 'استراحة', 'icon' => 'icon', 'background' => 'background', 'is_building' => true],
+            ['name' => 'شاليه', 'icon' => 'icon', 'background' => 'background', 'is_building' => true],
+            ['name' => 'أرض', 'icon' => 'icon', 'background' => 'background', 'is_building' => false],
         ];
 
         Category::insert($categories);

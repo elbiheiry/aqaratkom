@@ -3,11 +3,15 @@
 namespace Modules\Auth\Services;
 
 use App\Exceptions\InvalidOtpException;
+use App\Exceptions\OldPasswordIsInvalidException;
 use Modules\Auth\Entities\User;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Str;
 use Illuminate\Auth\AuthenticationException;
+use Modules\Auth\DataTransferObjects\ChangePasswordDTO;
+use Modules\Auth\DataTransferObjects\ChangeProfileDTO;
+use Modules\Auth\DataTransferObjects\ChangeProfileImageDTO;
 use Modules\Auth\Entities\VerificationCode;
 
 class AuthService
@@ -127,5 +131,31 @@ class AuthService
             ])->save();
         }
         return false;
+    }
+    public static function changePassword(ChangePasswordDTO $changePasswordDto)
+    {
+        if (Hash::check(
+            $changePasswordDto->oldPassword,
+            $changePasswordDto->currentPassword
+        )) {
+            return auth()->user()->update([
+                'password' => Hash::make($changePasswordDto->newPassword),
+            ]);
+        }
+        throw new OldPasswordIsInvalidException();
+    }
+    public static function changeProfile(ChangeProfileDTO $changeProfileDTO)
+    {
+        auth()->user()->update($changeProfileDTO->toArray());
+    }
+    public static function changeProfileImage(ChangeProfileImageDTO $changeProfileImageDTO)
+    {
+        auth()->user()->update([
+            'profile' => \update_image([
+                'oldLink'   => $changeProfileImageDTO->oldImage,
+                'icon'      => $changeProfileImageDTO->image,
+                'disk'      => 'profile',
+            ]),
+        ]);
     }
 }

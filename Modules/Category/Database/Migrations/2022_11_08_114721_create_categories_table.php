@@ -17,6 +17,7 @@ return new class extends Migration
             $table->id();
             $table->string('name');
             $table->string('icon');
+            $table->string('background');
             $table->boolean('is_building')->default(false);
             $table->timestamps();
         });

@@ -4,6 +4,7 @@ use Illuminate\Support\Facades\Route;
 use Modules\Auth\Http\Controllers\Api\AuthenticatedTokenController;
 use Modules\Auth\Http\Controllers\Api\ForgotPasswordController;
 use Modules\Auth\Http\Controllers\Api\GenerateOtpController;
+use Modules\Auth\Http\Controllers\Api\ProfileController;
 use Modules\Auth\Http\Controllers\Api\RegisteredUserController;
 use Modules\Auth\Http\Controllers\Api\ResetPasswordController;
 use Modules\Auth\Transformers\AuthUserResource;
@@ -31,6 +32,11 @@ Route::group(['middleware' => 'auth:sanctum'], function () {
     Route::post('/logout', [AuthenticatedTokenController::class, 'destroy']);
     Route::get('user-data', function () {
         return new AuthUserResource(request()->user());
+    });
+    Route::prefix('change/')->controller(ProfileController::class)->group(function () {
+        Route::post('password', 'updatePassword');
+        Route::post('profile-image', 'updateProfileImage');
+        Route::post('profile', 'updateProfile');
     });
 
     Route::post('/ping', fn () => response('ping'));
