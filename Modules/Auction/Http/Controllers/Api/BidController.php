@@ -60,7 +60,7 @@ class BidController extends Controller
         ])->where('user_id', auth()->id())
             ->where('auction_id', $auction->id)
             ->latest()
-            ->first();
+            ->firstOrFail();
         return new BidResource($bid);
     }
 

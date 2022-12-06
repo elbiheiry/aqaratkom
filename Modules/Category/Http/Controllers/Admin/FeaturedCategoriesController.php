@@ -9,6 +9,8 @@ use Illuminate\Routing\Controller;
 use Modules\Category\Entities\Category;
 use Modules\Category\Entities\FeaturedCategory;
 use Modules\Category\Http\Requests\FeaturedCategoryRequest;
+use Modules\Category\Http\Requests\UpdateFeaturedCategoryRequest;
+use Modules\City\Entities\City;
 use Modules\City\Http\Requests\CityFilterRequest;
 use Modules\Users\Filters\Search;
 
@@ -37,7 +39,9 @@ class FeaturedCategoriesController extends Controller
      */
     public function create()
     {
-        return view('category::featured_categories.create');
+        $categories = Category::select(['id', 'name'])->get();
+        $cities = City::select(['id', 'name'])->get();
+        return view('category::featured_categories.create', compact('categories', 'cities'));
     }
 
     /**
@@ -47,7 +51,12 @@ class FeaturedCategoriesController extends Controller
      */
     public function store(FeaturedCategoryRequest $request)
     {
-        FeaturedCategory::create($request->all());
+        $data = $request->only(['title', 'city_id', 'category_id', 'type']);
+        $data = [
+            ...$data,
+            'background' => upload_image($request->file('background'), 'categories'),
+        ];
+        FeaturedCategory::create($data);
         return \success_add('featured-category.index');
     }
     /**
@@ -57,8 +66,9 @@ class FeaturedCategoriesController extends Controller
      */
     public function edit(FeaturedCategory $category)
     {
-        $categories = Category::select(['id', 'name']);
-        return view('category::featured_categories.edit', compact('category'));
+        $categories = Category::select(['id', 'name'])->get();
+        $cities = City::select(['id', 'name'])->get();
+        return view('category::featured_categories.edit', compact('category', 'categories', 'cities'));
     }
 
     /**
@@ -67,9 +77,16 @@ class FeaturedCategoriesController extends Controller
      * @param int $id
      * @return Renderable
      */
-    public function update(FeaturedCategoryRequest $request, FeaturedCategory $category)
+    public function update(UpdateFeaturedCategoryRequest $request, FeaturedCategory $category)
     {
-        $category->update($request->all());
+        $data = $request->only(['title', 'city_id', 'category_id', 'type']);
+        if ($request->has('background'))
+            $data['background'] = \update_image([
+                'oldLink'   => $category->background,
+                'icon'      => $request->file('background'),
+                'disk'      => 'categories'
+            ]);
+        $category->update($data);
         if ($category) {
             return \success_update('featured-category.index');
         }

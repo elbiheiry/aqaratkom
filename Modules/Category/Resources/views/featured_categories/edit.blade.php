@@ -12,7 +12,7 @@
         <div class="intro-y col-span-12 lg:col-span-6">
             <!-- BEGIN: Validation Form -->
             <form id="admin-form" action="{{ route('dashboard.featured-category.update', ['category' => $category->id]) }}"
-                method="POST">
+                method="POST" enctype="multipart/form-data">
                 @method('PUT')
                 @csrf
                 @include('category::featured_categories.form')

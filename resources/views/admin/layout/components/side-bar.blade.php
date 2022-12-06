@@ -89,8 +89,12 @@
         <li>
             <a href="javascript:;" @class([
                 'side-menu',
-                'side-menu--active' => request()->routeIs('dashboard.category.*'),
-                ' side-menu--open' => request()->routeIs('dashboard.category.*'),
+                'side-menu--active' =>
+                    request()->routeIs('dashboard.category.*') ||
+                    request()->routeIs('dashboard.featured-category.*'),
+                ' side-menu--open' =>
+                    request()->routeIs('dashboard.category.*') ||
+                    request()->routeIs('dashboard.featured-category.*'),
             ])>
                 <div class="side-menu__icon">
                     <i data-feather="bookmark"></i>
@@ -103,7 +107,9 @@
                 </div>
             </a>
             <ul @class([
-                'side-menu__sub-open' => request()->routeIs('dashboard.category.*'),
+                'side-menu__sub-open' =>
+                    request()->routeIs('dashboard.category.*') ||
+                    request()->routeIs('dashboard.featured-category.*'),
             ])>
                 <li>
                     <a href="{{ route('dashboard.category.index') }}" @class([
@@ -117,9 +123,9 @@
                 <li>
                     <a href="{{ route('dashboard.featured-category.index') }}" @class([
                         'side-menu',
-                        'side-menu--active' => request()->routeIs('dashboard.user.index'),
+                        'side-menu--active' => request()->routeIs('dashboard.featured-category.*'),
                     ])>
-                        <div class="side-menu__icon"> <i data-feather="user"></i> </div>
+                        <div class="side-menu__icon"> <i data-feather="bookmark"></i> </div>
                         <div class="side-menu__title"> {{ __('sidebar.featured_categories') }} </div>
                     </a>
                 </li>

@@ -16,7 +16,8 @@ class CategoryRequest extends FormRequest
         return [
             'name' => 'required|string|min:3|max:120',
             'is_building' => 'sometimes|boolean',
-            'image' => 'required|image|max:20480',
+            'icon' => 'required|image|max:20480',
+            'background' => 'required|image|max:20480',
         ];
     }
 
