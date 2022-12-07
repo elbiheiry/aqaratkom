@@ -33,6 +33,11 @@
                                 <div class="flex justify-center items-center">
 
                                     <a class="flex items-center mr-3"
+                                        href="{{ route('dashboard.attribute.index', $category->id) }}">
+                                        <i data-feather="file-text" class="w-4 h-4 mr-1"></i>
+                                        {{ __('admin.attributes') }}
+                                    </a>
+                                    <a class="flex items-center mr-3"
                                         href="{{ route('dashboard.category.edit', $category->id) }}">
                                         <i data-feather="check-square" class="w-4 h-4 mr-1"></i>
                                         {{ __('admin.update', ['attribute' => '']) }}

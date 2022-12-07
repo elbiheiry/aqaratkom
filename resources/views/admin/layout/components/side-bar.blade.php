@@ -131,5 +131,38 @@
                 </li>
             </ul>
         </li>
+
+        <li>
+            <a href="javascript:;" @class([
+                'side-menu',
+                'side-menu--active' => request()->routeIs('dashboard.page.*'),
+                ' side-menu--open' => request()->routeIs('dashboard.page.*'),
+            ])>
+                <div class="side-menu__icon">
+                    <i data-feather="layout"></i>
+                </div>
+                <div class="side-menu__title">
+                    {{ __('sidebar.pages') }}
+                    <div class="side-menu__sub-icon ">
+                        <i data-feather="chevron-down"></i>
+                    </div>
+                </div>
+            </a>
+            <ul @class([
+                'side-menu__sub-open' => request()->routeIs('dashboard.page.*'),
+            ])>
+                @foreach (__('pages') as $page => $value)
+                    <li>
+                        <a href="{{ route('dashboard.page.edit', ['page' => $page]) }}" @class([
+                            'side-menu',
+                            'side-menu--active' => request()->routeIs('dashboard.page.*'),
+                        ])>
+                            <div class="side-menu__icon"> <i data-feather="layout"></i> </div>
+                            <div class="side-menu__title"> {{ $value }} </div>
+                        </a>
+                    </li>
+                @endforeach
+            </ul>
+        </li>
     </ul>
 </nav>

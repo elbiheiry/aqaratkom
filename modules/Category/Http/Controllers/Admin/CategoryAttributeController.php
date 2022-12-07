@@ -6,6 +6,7 @@ use Illuminate\Contracts\Support\Renderable;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 use Modules\Category\Entities\Category;
+use Modules\Estate\Entities\EstateAttribute;
 
 class CategoryAttributeController extends Controller
 {
@@ -19,7 +20,8 @@ class CategoryAttributeController extends Controller
             'attributes' => fn ($query) => $query->select(['id', 'category_id', 'name', 'type']),
             'attributes.values' => fn ($query) => $query->select(['id', 'estate_attribute_id', 'value'])
         ]);
-        return view('category::index');
+        $attributes = $category->attributes;
+        return view('category::attributes', compact('attributes', 'category'));
     }
 
 
@@ -29,7 +31,7 @@ class CategoryAttributeController extends Controller
      * @param Request $request
      * @return Renderable
      */
-    public function store(Request $request)
+    public function store(Request $request, Category $category)
     {
         //
     }
@@ -38,8 +40,7 @@ class CategoryAttributeController extends Controller
      * @param int $id
      * @return Renderable
      */
-    public function destroy($id)
+    public function destroy(Category $category, EstateAttribute $attribute)
     {
-        //
     }
 }
