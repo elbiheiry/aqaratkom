@@ -14,5 +14,7 @@
     "Media": true,
     "Estate": true,
     "Auction": true,
-    "Users": true
+    "Users": true,
+    "Page": true,
+    "Notification": true
 }

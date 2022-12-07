@@ -26,6 +26,8 @@ License: You must have a valid license purchased only from themeforest(the above
     <link rel="stylesheet" href="{{ asset('assets/rtl-style.css') }}" />
 
     <!-- END: CSS Assets-->
+    @stack('stylesStack')
+
 </head>
 <!-- END: Head -->
 

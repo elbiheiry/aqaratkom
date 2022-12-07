@@ -218,6 +218,7 @@ return [
         "visas"                 => 'عدد الفيز',
         'paying_type'           => 'شروط الدفع',
         'background'            => 'صورة الخلفية',
+        'attribute_type'        => 'النوع',
 
     ],
 
