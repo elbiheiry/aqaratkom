@@ -134,5 +134,12 @@ return [
         'marketers' => 'مسوقين',
         'companies' => 'شركات'
     ], 'neighborhood' => 'حي',
-    'is_building' => 'هل هو بناء'
+    'is_building' => 'هل هو بناء',
+    'attributes' => 'تفاصيل',
+    'attribute_type' => [
+        'number' => 'رقم',
+        'string' => 'نص',
+        'radio' => 'radio',
+        'select' => 'اختيار',
+    ]
 ];

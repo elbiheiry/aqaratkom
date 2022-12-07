@@ -6,5 +6,8 @@ return [
     'city' => 'المدن',
     'neighborhood' => 'الاحياء',
     'category' => 'الاقسام',
-    'featured-category' => 'الاقسام المميزة'
+    'featured-category' => 'الاقسام المميزة',
+    'attribute' => 'تفاصيل',
+    'page' => 'صفحات النظام',
+    'settings-apis' => 'اعدادات API'
 ];
