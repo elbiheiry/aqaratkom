@@ -35,5 +35,7 @@ return [
     'vendors_owners' => 'ملاك العيادات',
     'pages' => 'صفحات النظام',
     "ad_fees" => 'رسوم الاعلانات',
-    'transactions' => 'المعاملات المالية'
+    'transactions' => 'المعاملات المالية',
+    'auctions' => 'المزادات',
+    'auction_requests' => 'طلبات المزاد'
 ];
