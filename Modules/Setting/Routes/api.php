@@ -14,3 +14,5 @@ use Modules\Setting\Http\Controllers\Api\SettingController;
 | is assigned the "api" middleware group. Enjoy building your API!
 |
 */
+
+Route::get('v1/settings', SettingController::class);

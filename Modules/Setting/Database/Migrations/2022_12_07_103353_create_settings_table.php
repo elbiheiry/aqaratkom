@@ -17,7 +17,7 @@ return new class extends Migration
             $table->id();
             $table->string('key')->unique();
             $table->string('group')->index();
-            $table->string('value');
+            $table->text('value');
             $table->timestamps();
         });
     }
