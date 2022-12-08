@@ -131,7 +131,59 @@
                 </li>
             </ul>
         </li>
+        <li>
+            <a href="javascript:;" @class([
+                'side-menu',
+                'side-menu--active' =>
+                    request()->routeIs('dashboard.settings-apis.*') ||
+                    request()->routeIs('dashboard.settings-contact-us.*') ||
+                    request()->routeIs('dashboard.auction.*'),
+                ' side-menu--open' =>
+                    request()->routeIs('dashboard.settings-apis.*') ||
+                    request()->routeIs('dashboard.settings-contact-us.*') ||
+                    request()->routeIs('dashboard.settings-auction.*'),
+            ])>
+                <div class="side-menu__icon">
+                    <i data-feather="archive"></i>
+                </div>
+                <div class="side-menu__title">
+                    {{ __('sidebar.auctions') }}
+                    <div class="side-menu__sub-icon ">
+                        <i data-feather="chevron-down"></i>
+                    </div>
+                </div>
+            </a>
+            <ul @class([
+                'side-menu__sub-open' =>
+                    request()->routeIs('dashboard.settings-apis.*') ||
+                    request()->routeIs('dashboard.settings-contact-us.*') ||
+                    request()->routeIs('dashboard.settings-auction.*'),
+            ])>
 
+                <li>
+                    <a href="{{ route('dashboard.settings-apis.index') }}" @class([
+                        'side-menu',
+                        'side-menu--active' => request()->routeIs('dashboard.settings-apis.*'),
+                    ])>
+                        <div class="side-menu__icon"> <i data-feather="archive"></i> </div>
+                        <div class="side-menu__title"> {{ __('sidebar.auctions') }} </div>
+                    </a>
+                </li>
+                <li>
+                    <a href="{{ route('dashboard.settings-contact-us.index') }}" @class([
+                        'side-menu',
+                        'side-menu--active' => request()->routeIs(
+                            'dashboard.settings-contact-us.*'
+                        ),
+                    ])>
+                        <div class="side-menu__icon"> <i data-feather="file-text"></i> </div>
+                        <div class="side-menu__title"> {{ __('sidebar.auction_requests') }} </div>
+                    </a>
+                </li>
+                <li>
+
+            </ul>
+        </li>
         <li>
             <a href="javascript:;" @class([
                 'side-menu',
@@ -162,6 +214,67 @@
                         </a>
                     </li>
                 @endforeach
+            </ul>
+        </li>
+
+        <li>
+            <a href="javascript:;" @class([
+                'side-menu',
+                'side-menu--active' =>
+                    request()->routeIs('dashboard.settings-apis.*') ||
+                    request()->routeIs('dashboard.settings-contact-us.*') ||
+                    request()->routeIs('dashboard.auction.*'),
+                ' side-menu--open' =>
+                    request()->routeIs('dashboard.settings-apis.*') ||
+                    request()->routeIs('dashboard.settings-contact-us.*') ||
+                    request()->routeIs('dashboard.settings-auction.*'),
+            ])>
+                <div class="side-menu__icon">
+                    <i data-feather="layout"></i>
+                </div>
+                <div class="side-menu__title">
+                    {{ __('sidebar.settings') }}
+                    <div class="side-menu__sub-icon ">
+                        <i data-feather="chevron-down"></i>
+                    </div>
+                </div>
+            </a>
+            <ul @class([
+                'side-menu__sub-open' =>
+                    request()->routeIs('dashboard.settings-apis.*') ||
+                    request()->routeIs('dashboard.settings-contact-us.*') ||
+                    request()->routeIs('dashboard.settings-auction.*'),
+            ])>
+
+                <li>
+                    <a href="{{ route('dashboard.settings-apis.index') }}" @class([
+                        'side-menu',
+                        'side-menu--active' => request()->routeIs('dashboard.settings-apis.*'),
+                    ])>
+                        <div class="side-menu__icon"> <i data-feather="settings"></i> </div>
+                        <div class="side-menu__title"> {{ __('breadcrumbs.settings-apis') }} </div>
+                    </a>
+                </li>
+                <li>
+                    <a href="{{ route('dashboard.settings-contact-us.index') }}" @class([
+                        'side-menu',
+                        'side-menu--active' => request()->routeIs(
+                            'dashboard.settings-contact-us.*'
+                        ),
+                    ])>
+                        <div class="side-menu__icon"> <i data-feather="settings"></i> </div>
+                        <div class="side-menu__title"> {{ __('breadcrumbs.settings-contact-us') }} </div>
+                    </a>
+                </li>
+                <li>
+                    <a href="{{ route('dashboard.settings-auction.index') }}" @class([
+                        'side-menu',
+                        'side-menu--active' => request()->routeIs('dashboard.settings-auction.*'),
+                    ])>
+                        <div class="side-menu__icon"> <i data-feather="settings"></i> </div>
+                        <div class="side-menu__title"> {{ __('breadcrumbs.settings-auction') }} </div>
+                    </a>
+                </li>
             </ul>
         </li>
     </ul>

@@ -219,6 +219,7 @@ return [
         'paying_type'           => 'شروط الدفع',
         'background'            => 'صورة الخلفية',
         'attribute_type'        => 'النوع',
+        'national_number'       => 'رقم الهوية'
 
     ],
 

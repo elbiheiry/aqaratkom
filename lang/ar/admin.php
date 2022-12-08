@@ -141,5 +141,6 @@ return [
         'string' => 'نص',
         'radio' => 'radio',
         'select' => 'اختيار',
-    ]
+    ],
+    'auction' => 'مزاد',
 ];

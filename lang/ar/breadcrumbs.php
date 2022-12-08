@@ -9,5 +9,7 @@ return [
     'featured-category' => 'الاقسام المميزة',
     'attribute' => 'تفاصيل',
     'page' => 'صفحات النظام',
-    'settings-apis' => 'اعدادات API'
+    'settings-apis' => 'اعدادات API',
+    'settings-auction' => 'اعدادات المزادات',
+    'settings-contact-us' => 'اعدادات التواصل'
 ];

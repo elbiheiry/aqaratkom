@@ -5,37 +5,63 @@ namespace Modules\Setting\Http\Controllers\Admin;
 use Illuminate\Contracts\Support\Renderable;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
+use Illuminate\Support\Facades\Cache;
 use Modules\Setting\Entities\Settings;
 use Modules\Setting\Http\Requests\UpdateApiRequest;
+use Modules\Setting\DataTransferObjects\SettingsCollectionDTO;
+use Modules\Setting\Http\Requests\UpdateAuctionRequest;
+use Modules\Setting\Http\Requests\UpdateContactUsRequest;
+use Modules\Setting\Services\SettingsService;
 
 class SettingController extends Controller
 {
+    public function __construct(private SettingsService $settingsService)
+    {
+    }
     /**
      * Display a listing of the resource.
      * @return Renderable
      */
     public function apis()
     {
-        $settings = Settings::group('apis')->get()->keyBy('key')->toArray();
-        return view('setting::apis', compact('settings'));
+        $settings = $this->settingsService->get('apis');
+        $type = "apis";
+        return view('setting::update', compact('settings', 'type'));
     }
 
     public function updateApis(UpdateApiRequest $request)
     {
-        dd($request->all());
+        $settingsCollection = SettingsCollectionDTO::fromArray($request->validated());
+        $this->settingsService->update('apis', $settingsCollection);
+        return \success_update('settings-apis.index');
     }
 
     public function contactUs()
     {
+        $settings = $this->settingsService->get('contact-us');
+        $type = "contact-us";
+        return view('setting::update', compact('settings', 'type'));
     }
-    public function updateContactUs()
+    public function updateContactUs(UpdateContactUsRequest $request)
     {
+        $settingsCollection = SettingsCollectionDTO::fromArray($request->validated());
+        $this->settingsService->update('contact-us', $settingsCollection);
+        return \success_update('settings-contact-us.index');
     }
 
     public function auction()
     {
+        $settings = $this->settingsService->get('auction');
+        $type = "auction";
+        return view('setting::update', compact('settings', 'type'));
     }
-    public function updateAuction()
+    public function updateAuction(UpdateAuctionRequest $request)
     {
+        $data = $request->only(['auction_price']);
+        if ($request->has('auction_document'))
+            $data['auction_document'] = \upload_image($request->file('auction_document'), 'documents');
+        $settingsCollection = SettingsCollectionDTO::fromArray($data);
+        $this->settingsService->update('auction', $settingsCollection);
+        return \success_update('settings-auction.index');
     }
 }

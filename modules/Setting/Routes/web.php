@@ -19,10 +19,10 @@ Route::prefix('dashboard/settings/')
     ->middleware(['auth', 'role:admin', 'permission:manage-settings'])
     ->controller(SettingController::class)
     ->group(function () {
-        Route::get('apis', 'apis')->name('apis.show');
+        Route::get('apis', 'apis')->name('apis.index');
         Route::put('apis', 'updateApis')->name('apis.update');
-        Route::get('contact-us', 'contactUs')->name('contact-us.show');
+        Route::get('contact-us', 'contactUs')->name('contact-us.index');
         Route::put('contact-us', 'updateContactUs')->name('contact-us.update');
-        Route::get('auction', 'auction')->name('auction.update');
+        Route::get('auction', 'auction')->name('auction.index');
         Route::put('auction', 'updateAuction')->name('auction.update');
     });
