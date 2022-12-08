@@ -12,20 +12,32 @@
                     </tr>
                 </thead>
                 <tbody class="text-center">
-                    <form action="{{ route('dashboard.settings-apis.update') }}" class="w-100" method="POST">
+                    <form action="{{ route("dashboard.settings-$type.update") }}" class="w-100" method="POST"
+                        enctype="multipart/form-data">
                         @csrf
                         @method('PUT')
+                        {{--  --}}
                         @foreach ($settings as $key => $setting)
                             <tr class="intro-x">
                                 <td class="w-40">
                                     {{ __('settings')[$key] }}
                                 </td>
                                 <td class="w-40">
-                                    <input type="hidden" name="settings[{{ $loop->iteration }}][key]"
-                                        value="{{ $key }}" />
-                                    <input id="validation-form-1" type="text"
-                                        name="settings[{{ $loop->iteration }}][value]" class="form-control" placeholder=""
-                                        minlength="3" maxlength="120" required value="{{ $setting['value'] }}">
+                                    @if ($key == 'auction_document')
+                                        <input id="validation-form-1" type="file" name="{{ $key }}"
+                                            class="form-control" placeholder="" minlength="3" maxlength="120" required
+                                            accept="application/pdf">
+                                        <a href="{{ asset($setting['value']) }}"class="btn btn-primary">الملف</a>
+                                    @else
+                                        <input id="validation-form-1" type="text" name="{{ $key }}"
+                                            class="form-control" placeholder="" minlength="3" maxlength="120" required
+                                            value="{{ $setting['value'] }}">
+                                    @endif
+                                    @error($key)
+                                        <span class="invalid-feedback" role="alert">
+                                            {{ $message }}
+                                        </span>
+                                    @enderror
                                 </td>
                             </tr>
                         @endforeach

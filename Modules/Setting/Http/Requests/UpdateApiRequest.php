@@ -14,7 +14,10 @@ class UpdateApiRequest extends FormRequest
     public function rules()
     {
         return [
-            //
+            'google_map' => 'required|string|max:200',
+            'payment_gateway' => 'required|string|max:200',
+            'statistics' => 'required|string|max:200',
+            'sms_gateway' => 'required|string|max:200',
         ];
     }
 

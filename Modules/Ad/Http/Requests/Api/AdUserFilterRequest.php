@@ -3,6 +3,7 @@
 namespace Modules\Ad\Http\Requests\Api;
 
 use Illuminate\Foundation\Http\FormRequest;
+use Illuminate\Validation\Rule;
 
 class AdUserFilterRequest extends FormRequest
 {
@@ -30,6 +31,13 @@ class AdUserFilterRequest extends FormRequest
             'category'      => 'sometimes|numeric|exists:categories,id',
             'city'          => 'sometimes|numeric|exists:cities,id',
             'neighborhood'  => 'sometimes|numeric|exists:neighborhoods,id',
+            "center"        => 'sometimes|array|size:2',
+            'center.lat'    => [Rule::requiredIf($this->has('center')), 'numeric'],
+            'center.long'    => [Rule::requiredIf($this->has('center')), 'numeric'],
+            "second_point"        => 'sometimes|array|size:2',
+            'second_point.lat'    => [Rule::requiredIf($this->has('second_point')), 'numeric'],
+            'second_point.long'    => [Rule::requiredIf($this->has('second_point')), 'numeric'],
+
         ];
     }
 
