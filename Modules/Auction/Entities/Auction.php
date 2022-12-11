@@ -75,4 +75,8 @@ class Auction extends Model
             get: fn ($value, $attributes) => route('share-auction', ['auction' => $attributes['uuid']]),
         );
     }
+    public function isClosed(): bool
+    {
+        return ($this->is_closed || now()->isAfter($this->end_at));
+    }
 }

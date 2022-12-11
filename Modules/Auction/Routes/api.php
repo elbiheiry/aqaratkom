@@ -19,7 +19,6 @@ use Modules\Auction\Http\Controllers\Api\BidRequestController;
 
 Route::group(['middleware' => 'auth:sanctum'], function () {
     Route::get('auction/bid-request', [BidRequestController::class, 'index']);
-    Route::post('auction/{auction}/bid-request', [BidRequestController::class, 'store']);
     Route::post('auction/{auction}/bid', [BidController::class, 'store']);
     Route::get('auction/{auction}/bid', [BidController::class, 'show']);
     Route::resource('auction', AuctionController::class)->only(['index', 'show']);

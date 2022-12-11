@@ -2,6 +2,7 @@
 
 namespace Modules\Ad\Http\Controllers\Api;
 
+use App\Helpers\FavoriteTrait;
 use Illuminate\Contracts\Support\Renderable;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
@@ -17,7 +18,7 @@ use Modules\Ad\Transformers\AdsResource;
 
 class AdController extends Controller
 {
-
+    use FavoriteTrait;
     public function __construct(private AdService $adService)
     {
     }
@@ -40,6 +41,7 @@ class AdController extends Controller
         $ad->views++;
         $ad->save();
         $this->adService->loadRelations($ad);
+        $ad->is_favorite = $this->addIsFavorite($ad->id, Ad::class);
         return new AdShowResource($ad);
     }
     public function visit(AdVisitRequest $request, Ad $ad)

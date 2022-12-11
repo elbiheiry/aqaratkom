@@ -15,8 +15,12 @@ return new class extends Migration
     {
         Schema::create('bids', function (Blueprint $table) {
             $table->id();
-            $table->unsignedBigInteger('amount');
-            $table->unsignedBigInteger('total')->nullable();
+            $table->string('name');
+            $table->string('phone');
+            $table->string('national_number');
+            $table->enum('status', ['pending', 'approved', 'declined', 'closed'])->default('pending');
+            $table->string('amount');
+            $table->string('total')->nullable();
             $table->foreignId('user_id')->constrained()->cascadeOnDelete();
             $table->foreignId('auction_id')->constrained()->cascadeOnDelete();
             $table->unique(['user_id', 'auction_id'], 'bids_unique');

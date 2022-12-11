@@ -2,6 +2,7 @@
 
 namespace Modules\Auction\Http\Controllers\Api;
 
+use App\Helpers\FavoriteTrait;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 use Modules\Auction\Entities\Auction;
@@ -12,6 +13,7 @@ use Modules\Auction\Transformers\AuctionShowResource;
 
 class AuctionController extends Controller
 {
+    use FavoriteTrait;
     /**
      * Display a listing of the resource.
      * @return Illuminate\Support\Facades\Response
@@ -45,7 +47,7 @@ class AuctionController extends Controller
         AuctionView::updateOrCreate(
             ['user_id' => auth()->id(), 'auction_id' => $auction->id]
         );
-
+        $auction->is_favorite = $this->addIsFavorite($auction->id, Auction::class);
         return new AuctionShowResource($auction);
     }
 

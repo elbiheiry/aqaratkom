@@ -2,6 +2,7 @@
 
 namespace Modules\Auction\Entities;
 
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Modules\Auction\Enums\BidStatusEnum;
@@ -11,7 +12,7 @@ class Bid extends Model
 {
     use HasFactory;
 
-    protected $fillable = ['amount', 'total', 'user_id', 'auction_id'];
+    protected $fillable = ['phone', 'name', 'national_number', 'amount', 'total', 'user_id', 'auction_id'];
 
     protected static function newFactory()
     {
@@ -25,8 +26,8 @@ class Bid extends Model
 
         static::created(
             function ($model) {
-                if($area = $model->auction->estate->area){
-                    $model->total = (double)$model->amount * $area;
+                if ($area = $model->auction->estate->area) {
+                    $model->total = (float)$model->amount * $area;
                     $model->save();
                 }
             }
@@ -46,5 +47,13 @@ class Bid extends Model
     public function auction()
     {
         return $this->belongsTo(Auction::class);
+    }
+    public function scopeStatus(Builder $query, string $status)
+    {
+        return $query->where('status', $status);
+    }
+    public function scopeUserFilter(Builder $query, int $userID)
+    {
+        return $query->where('user_id', $userID);
     }
 }

@@ -17,19 +17,15 @@ class BidResource extends JsonResource
      */
     public function toArray($request)
     {
-        $userData = BidRequest::select(['phone', 'name', 'national_number', 'status'])
-            ->where('user_id', auth()->id())
-            ->where('auction_id', $this->auction->id)
-            ->first();
+
         return [
             'id' => $this->id,
-            'amount' => $this->amount,
-            'total' => $this->total,
-            'auction' => new AuctionResource($this->auction),
-            'name' => $userData->name,
-            'phone' => \str_replace("+966", "", $userData->phone),
-            'national_number' => $userData->national_number,
-            'status' => $userData->status,
+            'amount' => (int)$this->amount,
+            'total' => (int)$this->total,
+            'name' => $this->name,
+            'phone' => \str_replace("+966", "", $this->phone),
+            'national_number' => $this->national_number,
+            'status' => $this->status,
         ];
     }
 }
