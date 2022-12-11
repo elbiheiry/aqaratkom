@@ -2,6 +2,8 @@
 
 namespace Modules\Auction\Services;
 
+use App\Notifications\BidRequestIsAcceptedNotification;
+use App\Notifications\BidRequestIsCancelledNotification;
 use Exception;
 use Illuminate\Support\Facades\DB;
 use Modules\Auction\DataTransferObjects\BidDto;
@@ -100,8 +102,15 @@ class BidService
             if ($this->isHigh($bid->auction, $bid->amount))
                 $this->updateAuctionTopPrice($bid->auction, $bid->amount);
             $this->updateStatus($bid, "approved");
-            //push notification
+            $bid->user->notify(new BidRequestIsAcceptedNotification($bid->user->mobile_token));
         });
+    }
+    public function cancel(Bid $bid)
+    {
+        if ($bid->status == 'pending') {
+            $this->updateStatus($bid, 'declined');
+            $bid->user->notify(new BidRequestIsCancelledNotification($bid->user->mobile_token));
+        }
     }
     public function loadArea(Auction &$auction)
     {

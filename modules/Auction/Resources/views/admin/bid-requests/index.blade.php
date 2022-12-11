@@ -20,33 +20,40 @@
                         <th class="text-center whitespace-nowrap">{{ __('validation.attributes.name') }}</th>
                         <th class="text-center whitespace-nowrap">{{ __('validation.attributes.phone') }}</th>
                         <th class="text-center whitespace-nowrap">{{ __('validation.attributes.national_number') }}</th>
-                        <th class="text-center whitespace-nowrap">{{ __('admin.status') }}</th>
                         <th class="text-center whitespace-nowrap">{{ __('admin.actions') }}</th>
                     </tr>
                 </thead>
                 <tbody class="text-center">
-                    @foreach ($requests as $category)
+                    @foreach ($requests as $request)
                         <tr class="intro-x">
-
                             <td class="w-40">
-                                <a href="" class="font-medium whitespace-nowrap">{{ $category->name }}</a>
+                                {{ $request->auction->estate->title }}
+                            </td>
+                            <td class="w-40">
+                                {{ $request->name }}
+                            </td>
+                            <td class="w-40">
+                                {{ $request->phone }}
+                            </td>
+                            <td class="w-40">
+                                {{ $request->national_number }}
                             </td>
                             <td class="table-report__action w-56">
                                 <div class="flex justify-center items-center">
 
-                                    <a class="flex items-center mr-3"
-                                        href="{{ route('dashboard.attribute.index', $category->id) }}">
+                                    {{-- <a class="flex items-center mr-3"
+                                        href="{{ route('dashboard.attribute.index', $request->id) }}">
                                         <i data-feather="file-text" class="w-4 h-4 mr-1"></i>
                                         {{ __('admin.attributes') }}
-                                    </a>
-                                    <a class="flex items-center mr-3"
-                                        href="{{ route('dashboard.category.edit', $category->id) }}">
+                                    </a> --}}
+                                    {{-- <a class="flex items-center mr-3"
+                                        href="{{ route('dashboard.request.edit', $request->id) }}">
                                         <i data-feather="check-square" class="w-4 h-4 mr-1"></i>
                                         {{ __('admin.update', ['attribute' => '']) }}
-                                    </a>
+                                    </a> --}}
                                     <a class="deleteBtn flex items-center text-danger" href="javascript:;"
                                         data-tw-toggle="modal" data-tw-target="#delete-confirmation-modal"
-                                        data-id="{{ $category->id }}">
+                                        data-id="{{ $request->id }}">
                                         <i data-feather="trash-2" class="w-4 h-4 mr-1"></i>
                                         {{ __('admin.delete', ['attribute' => '']) }}
                                     </a>
@@ -94,7 +101,7 @@
                 </div>
             </div>
         </div>
-        {{ $categories->links('vendor.pagination.tailwind') }}
+        {{ $requests->links('vendor.pagination.tailwind') }}
     </div>
 @endsection
 

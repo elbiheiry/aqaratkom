@@ -17,7 +17,7 @@ class AdIsAcceptedNotification extends Notification
      *
      * @return void
      */
-    public function __construct()
+    public function __construct(public string $token)
     {
         //
     }
@@ -34,20 +34,6 @@ class AdIsAcceptedNotification extends Notification
     }
 
     /**
-     * Get the mail representation of the notification.
-     *
-     * @param  mixed  $notifiable
-     * @return \Illuminate\Notifications\Messages\MailMessage
-     */
-    public function toMail($notifiable)
-    {
-        return (new MailMessage)
-            ->line('The introduction to the notification.')
-            ->action('Notification Action', url('/'))
-            ->line('Thank you for using our application!');
-    }
-
-    /**
      * Get the array representation of the notification.
      *
      * @param  mixed  $notifiable
@@ -56,12 +42,12 @@ class AdIsAcceptedNotification extends Notification
     public function toArray($notifiable)
     {
         $notification = [
-            "body" => __('messages.booking_is_accepted_body', ['date' => $this->bookingDetails['date'], 'vendor' => $this->bookingDetails['vendor']]),
-            "title" => __('messages.booking_is_accepted'),
+            "body" => __('messages.ad_is_accepted'),
+            "title" => __('messages.ad_is_accepted'),
 
         ];
-        FCMHelper::sendMessage($this->token, $this->bookingDetails, $notification);
-        $notification["booking"] = $this->bookingDetails;
+        FCMHelper::sendMessage($this->token, $notification);
+        $notification['is_accepted'] = true;
         return $notification;
     }
 }
