@@ -15,7 +15,7 @@ return new class extends Migration
     {
         Schema::create('auctions', function (Blueprint $table) {
             $table->id();
-            $table->uuid('uuid')->unique();
+            $table->uuid()->unique();
             $table->unsignedBigInteger('initial_price');
             $table->unsignedBigInteger('top_price')->nullable();
             $table->foreignId('estate_id')->constrained()->cascadeOnDelete();

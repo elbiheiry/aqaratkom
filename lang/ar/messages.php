@@ -60,5 +60,6 @@ return [
     'bid_created_successfully' => 'تمت المزايدة بنجاح',
     'delete_records_modal' => 'هل تريد حقًا حذف هذه السجلات؟',
     'are_you_sure' => 'هل أنت واثق؟',
-    'unable_to_redo' => 'لا يمكن التراجع عن هذه العملية.'
+    'unable_to_redo' => 'لا يمكن التراجع عن هذه العملية.',
+    'bid_request_request_created_successfully' => 'تم اضافة طلبكم بنجاح'
 ];
