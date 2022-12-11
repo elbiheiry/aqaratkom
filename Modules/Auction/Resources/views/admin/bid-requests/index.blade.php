@@ -51,11 +51,17 @@
                                         <i data-feather="check-square" class="w-4 h-4 mr-1"></i>
                                         {{ __('admin.update', ['attribute' => '']) }}
                                     </a> --}}
-                                    <a class="deleteBtn flex items-center text-danger" href="javascript:;"
+                                    <a class="deleteBtn flex items-center text-success" href="javascript:;"
                                         data-tw-toggle="modal" data-tw-target="#delete-confirmation-modal"
                                         data-id="{{ $request->id }}">
-                                        <i data-feather="trash-2" class="w-4 h-4 mr-1"></i>
-                                        {{ __('admin.delete', ['attribute' => '']) }}
+                                        <i data-feather="thumbs-up" class="w-4 h-4 ml-1"></i>
+                                        {{ __('admin.approve') }}
+                                    </a>
+                                    <a class="deleteBtn flex items-center text-success" href="javascript:;"
+                                        data-tw-toggle="modal" data-tw-target="#delete-confirmation-modal"
+                                        data-id="{{ $request->id }}">
+                                        <i data-feather="thumbs-cown" class="w-4 h-4 ml-1"></i>
+                                        {{ __('admin.cancel') }}
                                     </a>
                                 </div>
                             </td>
