@@ -20,6 +20,8 @@ class EstateResource extends JsonResource
             'address'   => $this->address,
             'category'  => $this->category->name,
             'city'      => $this->city->name,
+            'lat'       => $this->lat,
+            'long'      => $this->long,
             'media'     => EstateMediaResource::collection($this->media),
         ];
     }

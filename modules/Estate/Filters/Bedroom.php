@@ -10,7 +10,7 @@ class Bedroom
     public function handle($request, Closure $next)
     {
         if (request()->has('bedroom')) {
-            return $next($request)->whereBetween('bedroom', request()->get('bedroom'));
+            return $next($request)->whereIn('bedroom', request()->get('bedroom'));
         }
         return $next($request);
     }
