@@ -30,6 +30,7 @@ class AuthService
         $user->phone_verified_at = now();
         $user->save();
 
+        $user->refresh();
         return $user;
     }
 

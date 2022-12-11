@@ -8,6 +8,7 @@ use Illuminate\Support\Facades\DB;
 use Modules\Auction\DataTransferObjects\AuctionDto;
 use Modules\Auction\Entities\Auction;
 use Modules\Auction\Enums\BidRequestStatusEnum;
+use Modules\Auction\Exceptions\AuctionIsClosedException;
 use Modules\Estate\DataTransferObject\EstateDto;
 use Modules\Estate\Entities\Estate;
 use Modules\Estate\Filters\Search;
@@ -92,26 +93,17 @@ class AuctionService
      */
     public static function terminate(Auction &$auction)
     {
-        self::checkIfClosed($auction);
         self::update($auction, ['is_closed' => 1, 'end_at' => now()]);
-        $auction->bidRequests()->update(['status' => BidRequestStatusEnum::CLOSED]);
+        $auction->bids()->update(['status' => BidRequestStatusEnum::CLOSED]);
         return true;
     }
 
-    /**
-     * Determines if auction is in process.
-     *
-     * @param \Modules\Auction\Entities\Auction $auction
-     * @return Boolean
-     */
-    public static function inProcess(Auction $auction)
-    {
-        return !($auction->is_closed || now()->isAfter($auction->end_at));
-    }
 
     public static function checkIfClosed(Auction $auction)
     {
-        if (!self::inProcess($auction))
-            throw new Exception(__('messages.auction_is_already_closed'), Response::HTTP_BAD_REQUEST);
+        if ($auction->isClosed()) {
+            self::terminate($auction);
+            throw new AuctionIsClosedException();
+        }
     }
 }

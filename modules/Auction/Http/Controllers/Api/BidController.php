@@ -2,51 +2,45 @@
 
 namespace Modules\Auction\Http\Controllers\Api;
 
+use App\Helpers\JsonResponseMessages;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
+use Modules\Auction\DataTransferObjects\BidDto;
 use Modules\Auction\Entities\Auction;
 use Modules\Auction\Entities\Bid;
+use Modules\Auction\Http\Requests\BidFilterRequest;
 use Modules\Auction\Http\Requests\BidRequest;
+use Modules\Auction\Http\Requests\BidStoreRequest;
 use Modules\Auction\Services\BidService;
+use Modules\Auction\Transformers\BidRequestResource;
 use Modules\Auction\Transformers\BidResource;
 use Symfony\Component\HttpFoundation\Response;
 
 class BidController extends Controller
 {
+
+    public function __construct(private BidService $bidService)
+    {
+    }
     /**
      * Display a listing of the resource.
      * @return Illuminate\Support\Facades\Response
      */
-    public function index(Request $request)
+    public function index(BidFilterRequest $request)
     {
-        //
+        $bids = $this->bidService->getUserBidRequests(auth()->id(), $request->get('status'));
+        return BidRequestResource::collection($bids);
     }
-
-    /**
-     * Show the form for creating a new resource.
-     * @return Illuminate\Support\Facades\Response
-     */
-    public function create()
-    {
-        //
-    }
-
     /**
      * Store a newly created resource in storage.
      * @param Request $request
      * @return Illuminate\Support\Facades\Response
      */
-    public function store(Request $request, Auction $auction)
+    public function store(BidStoreRequest $request, Auction $auction)
     {
-        $request->validate(['amount' => 'required|numeric|min:1'], $request->all());
-        $bid = BidService::newBid($auction, $request->user(), $request->all());
-        return response(
-            [
-                "message" => __('messages.bid_created_successfully'),
-                "bid" => new BidResource($bid)
-            ],
-            Response::HTTP_CREATED
-        );
+        $bidDto = new BidDto($request);
+        $bid = $this->bidService->createOrUpdate($auction, $bidDto);
+        return $bid->wasRecentlyCreated ? JsonResponseMessages::created() : JsonResponseMessages::updated();
     }
 
     /**
@@ -55,11 +49,8 @@ class BidController extends Controller
      */
     public function show(Auction $auction)
     {
-        $bid = Bid::with([
-            'auction',
-        ])->where('user_id', auth()->id())
+        $bid = Bid::where('user_id', auth()->id())
             ->where('auction_id', $auction->id)
-            ->latest()
             ->firstOrFail();
         return new BidResource($bid);
     }

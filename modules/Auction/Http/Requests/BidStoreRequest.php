@@ -14,7 +14,10 @@ class BidStoreRequest extends FormRequest
     public function rules()
     {
         return [
-            'amount' => 'required|numeric|min:1'
+            'amount'            => 'required|numeric|min:1',
+            'name'              => 'required|string|min:3|max:120',
+            'phone'             => ['required', 'string', 'regex:' . config('regex_validation.phone'), 'max:120'],
+            'national_number'   => 'required|string|min:3|max:120'
         ];
     }
 

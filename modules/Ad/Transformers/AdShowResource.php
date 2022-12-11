@@ -24,6 +24,7 @@ class AdShowResource extends JsonResource
             'price'         => $this->price,
             'is_dependable' => (bool)$this->is_dependable,
             'is_viewed'     => true,
+            'is_favorite' => $this->is_favorite ?? false,
             'accepted_at'   => $this->formattedAcceptedDate,
             'owner_name'    => \get_owner_name($this->owner),
             'phone'         => get_contact_number($this->owner),
