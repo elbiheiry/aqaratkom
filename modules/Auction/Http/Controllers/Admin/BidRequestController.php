@@ -20,7 +20,8 @@ class BidRequestController extends Controller
             'id', 'phone',
             'national_number',
             'status',
-            'auction_id'
+            'auction_id',
+            'name'
         ])
             ->with([
                 'auction' => fn ($query) => $query->select(['id', 'estate_id']),
