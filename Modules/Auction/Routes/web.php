@@ -20,6 +20,8 @@ Route::get('share-auction/{auction}', function () {
 Route::prefix('dashboard')->name('dashboard.')
     ->middleware(['auth', 'role:admin', 'permission:manage-auctions'])
     ->group(function () {
-        Route::resource('bid-request', BidRequestController::class)->only(['index', 'update', 'destroy']);
+        Route::get('bid-request', [BidRequestController::class, 'index'])->name('bid-request.index');
+        Route::put('bid-request/{bid}/accept', [BidRequestController::class, 'accept'])->name('bid-request.accept');
+        Route::put('bid-request/{bid}/cancel', [BidRequestController::class, 'cancel'])->name('bid-request.cancel');
         // Route::resource("category/{category}/attribute")->except(['index', 'store']);
     });
