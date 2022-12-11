@@ -219,8 +219,10 @@ return [
         'paying_type'           => 'شروط الدفع',
         'background'            => 'صورة الخلفية',
         'attribute_type'        => 'النوع',
-        'national_number'       => 'رقم الهوية'
-
+        'national_number'       => 'رقم الهوية',
+        'initial_price'         => 'السعر الابتدائي',
+        'top_price'             => 'اعلى سعر',
+        'end_at'                => 'تاريخ الانتهاء'
     ],
 
 ];

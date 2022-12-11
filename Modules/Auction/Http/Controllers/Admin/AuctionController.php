@@ -6,6 +6,8 @@ use Illuminate\Contracts\Support\Renderable;
 use Illuminate\Http\Request;
 use Illuminate\Pipeline\Pipeline;
 use Illuminate\Routing\Controller;
+use Modules\Auction\Http\Requests\AuctionFilterRequest;
+use Modules\Auction\Services\AuctionService;
 use Modules\Estate\Filters\City;
 use Modules\Estate\Filters\Search;
 
@@ -15,18 +17,11 @@ class AuctionController extends Controller
      * Display a listing of the resource.
      * @return Renderable
      */
-    public function index(CityFilterRequest $request)
+    public function index(AuctionFilterRequest $request)
     {
-        $categories = app(Pipeline::class)
-            ->send(Category::select(['id', 'name']))
-            ->through([
-                Search::class,
-                City::class,
-            ])
-            ->thenReturn()
-            ->orderBy('name')
-            ->paginate(15);
-        return view('category::admin.index', compact('categories'));
+
+        $auctions = AuctionService::getAll();
+        return view('auction::admin.auctions.index', compact('auctions'));
     }
 
     /**

@@ -135,13 +135,11 @@
             <a href="javascript:;" @class([
                 'side-menu',
                 'side-menu--active' =>
-                    request()->routeIs('dashboard.settings-apis.*') ||
                     request()->routeIs('dashboard.bid-request.*') ||
                     request()->routeIs('dashboard.auction.*'),
                 ' side-menu--open' =>
-                    request()->routeIs('dashboard.settings-apis.*') ||
                     request()->routeIs('dashboard.bid-request.*') ||
-                    request()->routeIs('dashboard.settings-auction.*'),
+                    request()->routeIs('dashboard.auction.*'),
             ])>
                 <div class="side-menu__icon">
                     <i data-feather="archive"></i>
@@ -155,15 +153,14 @@
             </a>
             <ul @class([
                 'side-menu__sub-open' =>
-                    request()->routeIs('dashboard.settings-apis.*') ||
                     request()->routeIs('dashboard.bid-request.*') ||
-                    request()->routeIs('dashboard.settings-auction.*'),
+                    request()->routeIs('dashboard.auction.*'),
             ])>
 
                 <li>
-                    <a href="{{ route('dashboard.settings-apis.index') }}" @class([
+                    <a href="{{ route('dashboard.auction.index') }}" @class([
                         'side-menu',
-                        'side-menu--active' => request()->routeIs('dashboard.settings-apis.*'),
+                        'side-menu--active' => request()->routeIs('dashboard.auction.*'),
                     ])>
                         <div class="side-menu__icon"> <i data-feather="archive"></i> </div>
                         <div class="side-menu__title"> {{ __('sidebar.auctions') }} </div>
@@ -221,7 +218,7 @@
                 'side-menu--active' =>
                     request()->routeIs('dashboard.settings-apis.*') ||
                     request()->routeIs('dashboard.settings-contact-us.*') ||
-                    request()->routeIs('dashboard.auction.*'),
+                    request()->routeIs('dashboard.settings-auction.*'),
                 ' side-menu--open' =>
                     request()->routeIs('dashboard.settings-apis.*') ||
                     request()->routeIs('dashboard.settings-contact-us.*') ||

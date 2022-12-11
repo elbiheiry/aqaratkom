@@ -75,6 +75,17 @@ class Auction extends Model
             get: fn ($value, $attributes) => route('share-auction', ['auction' => $attributes['uuid']]),
         );
     }
+    /**
+     * Get the icon url.
+     *
+     * @return \Illuminate\Database\Eloquent\Casts\Attribute
+     */
+    protected function status(): Attribute
+    {
+        return Attribute::make(
+            get: fn ($value, $attributes) => __('admin.active_status')[$attributes['is_closed']],
+        );
+    }
     public function isClosed(): bool
     {
         return ($this->is_closed || now()->isAfter($this->end_at));
