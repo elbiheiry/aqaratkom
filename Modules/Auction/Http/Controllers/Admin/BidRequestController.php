@@ -5,6 +5,7 @@ namespace Modules\Auction\Http\Controllers\Admin;
 use Illuminate\Contracts\Support\Renderable;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
+use Modules\Auction\Entities\Bid;
 use Modules\Auction\Entities\BidRequest;
 
 class BidRequestController extends Controller
@@ -15,7 +16,7 @@ class BidRequestController extends Controller
      */
     public function index()
     {
-        $requests = BidRequest::select([
+        $requests = Bid::select([
             'id', 'phone',
             'national_number',
             'status',

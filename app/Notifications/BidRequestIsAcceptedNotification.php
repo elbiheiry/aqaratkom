@@ -2,6 +2,7 @@
 
 namespace App\Notifications;
 
+use App\Helpers\FCMHelper;
 use Illuminate\Bus\Queueable;
 use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Notifications\Messages\MailMessage;
@@ -16,7 +17,7 @@ class BidRequestIsAcceptedNotification extends Notification
      *
      * @return void
      */
-    public function __construct()
+    public function __construct(public string $token)
     {
         //
     }
@@ -29,21 +30,7 @@ class BidRequestIsAcceptedNotification extends Notification
      */
     public function via($notifiable)
     {
-        return ['mail'];
-    }
-
-    /**
-     * Get the mail representation of the notification.
-     *
-     * @param  mixed  $notifiable
-     * @return \Illuminate\Notifications\Messages\MailMessage
-     */
-    public function toMail($notifiable)
-    {
-        return (new MailMessage)
-                    ->line('The introduction to the notification.')
-                    ->action('Notification Action', url('/'))
-                    ->line('Thank you for using our application!');
+        return ['database'];
     }
 
     /**
@@ -54,8 +41,13 @@ class BidRequestIsAcceptedNotification extends Notification
      */
     public function toArray($notifiable)
     {
-        return [
-            //
+        $notification = [
+            "body" => __('messages.bid_is_accepted'),
+            "title" => __('messages.bid_is_accepted'),
+
         ];
+        FCMHelper::sendMessage($this->token, $notification);
+        $notification['is_accepted'] = true;
+        return $notification;
     }
 }

@@ -1,6 +1,8 @@
 <?php
 
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Route;
+use Modules\Notification\Http\Controllers\NotificationsController;
 
 /*
 |--------------------------------------------------------------------------
@@ -13,6 +15,11 @@ use Illuminate\Http\Request;
 |
 */
 
-Route::middleware('auth:api')->get('/notification', function (Request $request) {
-    return $request->user();
+
+Route::controller(NotificationsController::class)->middleware('auth:sanctum')->prefix('notification')->group(function () {
+    Route::get('', 'index');
+    Route::delete('', 'destroy');
+    Route::delete('{notification}', 'destroyOne');
+    Route::put('{notification}', 'read');
+    Route::post('read-all', 'readAll');
 });
