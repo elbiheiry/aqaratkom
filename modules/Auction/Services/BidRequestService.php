@@ -18,10 +18,12 @@ class BidRequestsService
             $bidRequest->load([
                 'auction' => fn ($query) => $query->select(['id', 'estate_id', 'end_at', 'is_closed', 'top_price']),
                 'auction.estate' => fn ($query) => $query->select(['id', 'area']),
+                'user' => fn ($query) => $query->select(['id', 'mobile_token']),
             ]);
             //check is closed or not
             if (!AuctionService::inProcess($bidRequest->auction)) {
                 $this->updateStatus($bidRequest->id, 'closed');
+                //push notification
             }
             AuctionService::checkIfClosed($bidRequest->auction);
 

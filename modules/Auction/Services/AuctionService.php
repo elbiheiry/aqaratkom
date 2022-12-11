@@ -4,10 +4,14 @@ namespace Modules\Auction\Services;
 
 use Exception;
 use Illuminate\Pipeline\Pipeline;
+use Illuminate\Support\Facades\DB;
+use Modules\Auction\DataTransferObjects\AuctionDto;
 use Modules\Auction\Entities\Auction;
 use Modules\Auction\Enums\BidRequestStatusEnum;
+use Modules\Estate\DataTransferObject\EstateDto;
 use Modules\Estate\Entities\Estate;
 use Modules\Estate\Filters\Search;
+use Modules\Estate\Services\EstateService;
 use Symfony\Component\HttpFoundation\Response;
 
 class AuctionService
@@ -37,18 +41,27 @@ class AuctionService
     }
 
 
-    /**
-     * Create new auction.
-     *
-     * @param  \Modules\Estate\Entities\Estate  $estate
-     * @param  Array  $auctionData
-     * @return \Modules\Auction\Entities\Auction
-     */
-    public static function create(Estate $estate, $auctionData)
+    public function createOrUpdate(AuctionDto $auctionDto, EstateDto $estateDto, ?Auction $auction = null): ?Auction
     {
-        return $estate->auction()->create($auctionData);
+        DB::transaction(function () use (&$auction, $estateDto, $auctionDto) {
+            $estateService = new EstateService();
+            if (is_null($auction)) {
+                $estate = $estateService->createOrUpdate($estateDto);
+                $auctionDto->setEstateID($estate->id);
+                $auction = Auction::create(
+                    $auctionDto->toArray()
+                );
+            } else {
+                $estate = $estateService->createOrUpdate($estateDto, $auction->estate);
+                $auctionDto->setEstateID($estate->id);
+                $auction->update([
+                    ...$auctionDto->toArray(),
+                ]);
+            }
+        });
+        // $this->loadRelations($ad);
+        return $auction;
     }
-
     /**
      * Update auction.
      *
