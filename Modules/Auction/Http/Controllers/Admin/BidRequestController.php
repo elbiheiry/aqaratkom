@@ -26,9 +26,9 @@ class BidRequestController extends Controller
                 'auction' => fn ($query) => $query->select(['id', 'estate_id']),
                 'auction.estate' => fn ($query) => $query->select(['id', 'title']),
             ])
+            ->status('pending')
             ->paginate();
-        dd($requests);
-        return view('auction::index');
+        return view('auction::admin.bid-requests.index', \compact('requests'));
     }
     /**
      * Update the specified resource in storage.

@@ -11,5 +11,6 @@ return [
     'page' => 'صفحات النظام',
     'settings-apis' => 'اعدادات API',
     'settings-auction' => 'اعدادات المزادات',
-    'settings-contact-us' => 'اعدادات التواصل'
+    'settings-contact-us' => 'اعدادات التواصل',
+    'bid-request' => 'طلبات المزادات'
 ];

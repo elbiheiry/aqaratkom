@@ -42,6 +42,7 @@ class AdController extends Controller
         $ad->save();
         $this->adService->loadRelations($ad);
         $ad->is_favorite = $this->addIsFavorite($ad->id, Ad::class);
+        dd($ad->is_favorite);
         return new AdShowResource($ad);
     }
     public function visit(AdVisitRequest $request, Ad $ad)
