@@ -12,5 +12,6 @@ return [
     'settings-apis' => 'اعدادات API',
     'settings-auction' => 'اعدادات المزادات',
     'settings-contact-us' => 'اعدادات التواصل',
-    'bid-request' => 'طلبات المزادات'
+    'bid-request' => 'طلبات المزادات',
+    'auction' => 'المزادات'
 ];

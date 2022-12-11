@@ -7,39 +7,31 @@ use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 use Modules\Auction\Entities\Bid;
 use Modules\Auction\Entities\BidRequest;
+use Modules\Auction\Services\BidService;
 
 class BidRequestController extends Controller
 {
+    public function __construct(private BidService $service)
+    {
+    }
     /**
      * Display a listing of the resource.
      * @return Renderable
      */
     public function index()
     {
-        $requests = Bid::select([
-            'id', 'phone',
-            'national_number',
-            'status',
-            'auction_id',
-            'name'
-        ])
-            ->with([
-                'auction' => fn ($query) => $query->select(['id', 'estate_id']),
-                'auction.estate' => fn ($query) => $query->select(['id', 'title']),
-            ])
-            ->status('pending')
-            ->paginate();
+        $requests = $this->service->getAll();
         return view('auction::admin.bid-requests.index', \compact('requests'));
     }
-    /**
-     * Update the specified resource in storage.
-     * @param Request $request
-     * @param int $id
-     * @return Renderable
-     */
-    public function update(Request $request, $id)
+    public function accept(Bid $bid)
     {
-        //
+        $this->service->accept($bid);
+        return \success_update('bid-request.index');
+    }
+    public function cancel(Bid $bid)
+    {
+        $this->service->cancel($bid);
+        return \success_update('bid-request.index');
     }
 
     /**

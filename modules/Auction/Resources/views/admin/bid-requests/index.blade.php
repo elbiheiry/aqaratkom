@@ -4,11 +4,11 @@
     <div class="grid grid-cols-12 gap-6 mt-5">
         <div class="intro-y col-span-12 flex flex-wrap sm:flex-nowrap items-center mt-2">
             <div class="w-full sm:w-auto mt-3 sm:mt-0 sm:ml-auto md:ml-0">
-                <div class="w-56 relative text-slate-500">
+                {{-- <div class="w-56 relative text-slate-500">
                     <input id="search" type="text" class="form-control w-56 box pr-10" value="{{ request()->search }}"
                         placeholder="{{ __('admin.search') }}">
                     <i class="w-4 h-4 absolute my-auto inset-y-0 mr-3 right-0" data-feather="search"></i>
-                </div>
+                </div> --}}
             </div>
         </div>
         <!-- BEGIN: Data List -->
@@ -51,16 +51,16 @@
                                         <i data-feather="check-square" class="w-4 h-4 mr-1"></i>
                                         {{ __('admin.update', ['attribute' => '']) }}
                                     </a> --}}
-                                    <a class="deleteBtn flex items-center text-success" href="javascript:;"
-                                        data-tw-toggle="modal" data-tw-target="#delete-confirmation-modal"
+                                    <a class="acceptBtn flex items-center text-success" href="javascript:;"
+                                        data-tw-toggle="modal" data-tw-target="#accept-confirmation-modal"
                                         data-id="{{ $request->id }}">
                                         <i data-feather="thumbs-up" class="w-4 h-4 ml-1"></i>
                                         {{ __('admin.approve') }}
                                     </a>
-                                    <a class="deleteBtn flex items-center text-success" href="javascript:;"
-                                        data-tw-toggle="modal" data-tw-target="#delete-confirmation-modal"
+                                    <a class="cancelBtn flex items-center text-danger mr-2" href="javascript:;"
+                                        data-tw-toggle="modal" data-tw-target="#cancel-confirmation-modal"
                                         data-id="{{ $request->id }}">
-                                        <i data-feather="thumbs-cown" class="w-4 h-4 ml-1"></i>
+                                        <i data-feather="thumbs-down" class="w-4 h-4 ml-1"></i>
                                         {{ __('admin.cancel') }}
                                     </a>
                                 </div>
@@ -69,7 +69,7 @@
                     @endforeach
                 </tbody>
             </table>
-            <div id="delete-confirmation-modal" class="modal" tabindex="-1" aria-hidden="true" style="padding-left: 0px;">
+            <div id="cancel-confirmation-modal" class="modal" tabindex="-1" aria-hidden="true" style="padding-left: 0px;">
                 <div class="modal-dialog">
                     <div class="modal-content">
                         <div class="modal-body p-0">
@@ -84,21 +84,56 @@
                                 </svg>
                                 <div class="text-3xl mt-5">{{ __('messages.are_you_sure') }}</div>
                                 <div class="text-slate-500 mt-2">
-                                    {{ __('messages.delete_records_modal') }}
                                     <br>
                                     {{ __('messages.unable_to_redo') }}
                                 </div>
                             </div>
                             <div class="px-5 pb-8 text-center">
-                                <form id="deleteForm" action="" method="POST">
+                                <form id="cancelForm" action="" method="POST">
                                     @csrf
-                                    @method('DELETE')
+                                    @method('put')
                                     <button type="button" data-tw-dismiss="modal"
                                         class="btn btn-outline-secondary w-24 mr-1">
                                         {{ __('admin.cancel') }}
                                     </button>
                                     <button type="submit" class="btn btn-danger w-24" data-id="">
-                                        {{ __('admin.delete', ['attribute' => '']) }}
+                                        {{ __('admin.yes') }}
+                                    </button>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div id="accept-confirmation-modal" class="modal" tabindex="-1" aria-hidden="true" style="padding-left: 0px;">
+                <div class="modal-dialog">
+                    <div class="modal-content">
+                        <div class="modal-body p-0">
+                            <div class="p-5 text-center">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+                                    fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
+                                    stroke-linejoin="round"
+                                    class="feather feather-x-circle w-16 h-16 text-danger mx-auto mt-3">
+                                    <circle cx="12" cy="12" r="10"></circle>
+                                    <line x1="15" y1="9" x2="9" y2="15"></line>
+                                    <line x1="9" y1="9" x2="15" y2="15"></line>
+                                </svg>
+                                <div class="text-3xl mt-5">{{ __('messages.are_you_sure') }}</div>
+                                <div class="text-slate-500 mt-2">
+                                    <br>
+                                    {{ __('messages.unable_to_redo') }}
+                                </div>
+                            </div>
+                            <div class="px-5 pb-8 text-center">
+                                <form id="acceptForm" action="" method="POST">
+                                    @csrf
+                                    @method('put')
+                                    <button type="button" data-tw-dismiss="modal"
+                                        class="btn btn-outline-secondary w-24 mr-1">
+                                        {{ __('admin.cancel') }}
+                                    </button>
+                                    <button type="submit" class="btn btn-danger w-24" data-id="">
+                                        {{ __('admin.yes', ['attribute' => '']) }}
                                     </button>
                                 </form>
                             </div>
@@ -119,9 +154,13 @@
             }
         });
 
-        $(".deleteBtn").on("click", function() {
+        $(".cancelBtn").on("click", function() {
             var id = $(this).data('id');
-            $('#deleteForm').attr('action', `/dashboard/category/${id}`);
+            $('#cancelForm').attr('action', `/dashboard/bid-request/${id}/cancel`);
+        });
+        $(".acceptBtn").on("click", function() {
+            var id = $(this).data('id');
+            $('#acceptForm').attr('action', `/dashboard/bid-request/${id}/accept`);
         });
     </script>
 @endsection

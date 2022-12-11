@@ -23,11 +23,23 @@ class BidService
     /**
      * Get all bids on auction.
      *
-     * @param  \Modules\Auction\Entities\Auction  $auction
+
      */
-    public static function getAll(Auction $auction)
+    public static function getAll()
     {
-        return $auction->bids()->latest()->get();
+        return Bid::select([
+            'id', 'phone',
+            'national_number',
+            'status',
+            'auction_id',
+            'name'
+        ])
+            ->with([
+                'auction' => fn ($query) => $query->select(['id', 'estate_id']),
+                'auction.estate' => fn ($query) => $query->select(['id', 'title']),
+            ])
+            ->status('pending')
+            ->paginate();
     }
 
     /**
@@ -97,7 +109,6 @@ class BidService
     {
         DB::transaction(function () use ($bid) {
             $bid->load(['auction' => fn ($query) => $query->select(['id', 'top_price', 'estate_id', 'end_at', 'is_closed'])]);
-            AuctionService::checkIfClosed($bid->auction);
             $this->loadArea($bid->auction);
             if ($this->isHigh($bid->auction, $bid->amount))
                 $this->updateAuctionTopPrice($bid->auction, $bid->amount);

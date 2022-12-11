@@ -11,6 +11,7 @@ use Modules\Auction\Enums\BidRequestStatusEnum;
 use Modules\Auction\Exceptions\AuctionIsClosedException;
 use Modules\Estate\DataTransferObject\EstateDto;
 use Modules\Estate\Entities\Estate;
+use Modules\Estate\Filters\City;
 use Modules\Estate\Filters\Search;
 use Modules\Estate\Services\EstateService;
 use Symfony\Component\HttpFoundation\Response;
@@ -33,12 +34,13 @@ class AuctionService
                 'estate.city' => fn ($query) => $query->select(['id', 'name']),
             ]))
             ->through([
+                City::class,
                 Search::class,
             ])
             ->thenReturn()
             ->closed($closed)
             ->orderBy('auctions.created_at', 'DESC')
-            ->paginate();
+            ->paginate(15);
     }
 
 

@@ -12,7 +12,7 @@ class Bid extends Model
 {
     use HasFactory;
 
-    protected $fillable = ['phone', 'name', 'national_number', 'amount', 'total', 'user_id', 'auction_id'];
+    protected $fillable = ['phone', 'name', 'national_number', 'amount', 'total', 'user_id', 'auction_id', 'status'];
 
     protected static function newFactory()
     {
