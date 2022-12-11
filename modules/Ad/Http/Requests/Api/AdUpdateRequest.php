@@ -14,7 +14,7 @@ class AdUpdateRequest extends FormRequest
     public function rules()
     {
         return [
-            ...config('estate.update_media_validation_rule'),
+            ...config('estate.media_validation_rule'),
             ...config('estate.validation_rules'),
             'price' => 'required|numeric|min:1',
         ];

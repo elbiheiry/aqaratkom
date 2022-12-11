@@ -85,9 +85,8 @@ class AdUserController extends Controller
         \abort_if($ad->user_id != auth()->id(), 404);
         // estate media =>10 | deleted_media = 10 | new media =2
         $estateMediaCount = EstateMedia::where('estate_id', $ad->estate_id)->count();
-        $deletedMediaCount = count($request->get('deleted_media') ?? []);
-        $newMediaCount = count($request->get('new_media') ?? []);
-        if (($estateMediaCount - $deletedMediaCount) + $newMediaCount < 2) {
+        $newMediaCount = count($request->get('media') ?? []);
+        if ($estateMediaCount + $newMediaCount < 2) {
             throw new AdMediaMustBeAddedException();
         }
         $adDto = new AdDto(
@@ -98,8 +97,7 @@ class AdUserController extends Controller
         $estateDto = new EstateDto(
             $request->get('estate'),
             $request->get('details'),
-            $request->get('new_media') ?? [],
-            $request->get('deleted_media') ?? [],
+            $request->get('media') ?? []
         );
         $ad = $this->adService->createOrUpdate($adDto, $estateDto, $ad);
         return new AdShowResource($ad);
@@ -127,5 +125,12 @@ class AdUserController extends Controller
         $this->adService->isAdOwner($ad);
         $this->adService->unactive($ad);
         return JsonResponseMessages::updated();
+    }
+    public function deleteMedia(Ad $ad, EstateMedia $media)
+    {
+        \abort_if($ad->user_id != auth()->id(), 404);
+        \abort_if($media->estate_id != $ad->estate_id, 404);
+        $media->delete();
+        return JsonResponseMessages::deleted();
     }
 }
