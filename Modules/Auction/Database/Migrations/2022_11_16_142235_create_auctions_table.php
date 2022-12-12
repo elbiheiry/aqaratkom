@@ -20,7 +20,7 @@ return new class extends Migration
             $table->unsignedBigInteger('top_price')->nullable();
             $table->foreignId('estate_id')->constrained()->cascadeOnDelete();
             $table->boolean('is_closed')->default(false);
-            $table->timestamp('end_at')->nullable();
+            $table->date('end_at')->nullable();
             $table->timestamps();
         });
     }

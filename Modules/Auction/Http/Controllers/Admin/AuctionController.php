@@ -10,6 +10,7 @@ use Modules\Auction\DataTransferObjects\AuctionDto;
 use Modules\Auction\Entities\Auction;
 use Modules\Auction\Http\Requests\AuctionFilterRequest;
 use Modules\Auction\Http\Requests\StoreAuctionRequest;
+use Modules\Auction\Http\Requests\UpdateAuctionRequest;
 use Modules\Auction\Services\AuctionService;
 use Modules\Category\Entities\Category;
 use Modules\City\Entities\City as EntitiesCity;
@@ -77,9 +78,19 @@ class AuctionController extends Controller
      * @param int $id
      * @return Renderable
      */
-    public function edit(Category $category)
+    public function edit(Auction $auction)
     {
-        return view('auction::admin.auctions.edit', compact('category'));
+        $auction->load([
+            'estate',
+            'estate.category',
+            'estate.details' => fn ($query) => $query->select(['estate_id', 'estate_attribute_id', 'estate_attribute_value_id', 'value']),
+            'estate.details.attribute' => fn ($query) => $query->select(['id', 'name', 'type']),
+            'estate.details.attributeValue' => fn ($query) => $query->select(['id', 'value']),
+            'estate.details.attribute.values' => fn ($query) => $query->select(['id', 'estate_attribute_id', 'value'])
+        ]);
+        $categories = Category::select(['id', 'name', 'is_building'])->get();
+        $cities = EntitiesCity::select(['id', 'name'])->get();
+        return view('auction::admin.auctions.edit', compact('cities', 'categories', 'auction'));
     }
 
     /**
@@ -88,27 +99,18 @@ class AuctionController extends Controller
      * @param int $id
      * @return Renderable
      */
-    public function update(CategoryUpdateRequest $request, Category $category)
+    public function update(UpdateAuctionRequest $request, Auction $auction)
     {
-        $data = $request->only(['name', 'is_building']);
-        if ($request->has('icon'))
-            $data['icon'] = \update_image([
-                'oldLink'   => $category->icon,
-                'icon'      => $request->file('icon'),
-                'disk'      => 'categories'
-            ]);
-        if ($request->has('background'))
-            $data['background'] = \update_image([
-                'oldLink'   => $category->background,
-                'icon'      => $request->file('background'),
-                'disk'      => 'categories'
-            ]);
 
-        $category->update($data);
-        if ($category) {
-            return \success_update('category.index');
-        }
-        abort(500);
+        $auctionDto = new AuctionDto($auction->end_at, $auction->initial_price);
+        $estateDto = new EstateDto(
+            $request->get('estate'),
+            $request->get('details'),
+            $request->get('media') ?? []
+        );
+        $auctionService = new AuctionService();
+        $auctionService->createOrUpdate($auctionDto, $estateDto, $auction);
+        return success_update('auction.index');
     }
 
     /**
