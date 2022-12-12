@@ -22,6 +22,7 @@ Route::prefix('dashboard')->name('dashboard.')
     ->middleware(['auth', 'role:admin', 'permission:manage-auctions'])
     ->group(function () {
         Route::resource('auction', AuctionController::class);
+        Route::post('auction/{auction}/terminate', [AuctionController::class, 'terminate'])->name('auction.terminate');
         Route::get('bid-request', [BidRequestController::class, 'index'])->name('bid-request.index');
         Route::put('bid-request/{bid}/accept', [BidRequestController::class, 'accept'])->name('bid-request.accept');
         Route::put('bid-request/{bid}/cancel', [BidRequestController::class, 'cancel'])->name('bid-request.cancel');

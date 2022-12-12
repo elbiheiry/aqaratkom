@@ -1,27 +1,159 @@
+{{ dump($errors) }}
 <div class="input-form">
     <label for="validation-form-1" class="form-label w-full flex flex-col sm:flex-row">
         {{ __('validation.attributes.name') }}
         {{-- <span class="sm:ml-auto mt-1 sm:mt-0 text-xs text-slate-500">Required, at least 3 characters</span> --}}
     </label>
-    <input id="validation-form-1" type="text" name="name" class="form-control" placeholder="رياض" minlength="3"
-        maxlength="120" value="{{ $category->name ?? old('name') }}" required>
-    @error('name')
-        <div class="pristine-error text-danger mt-2">{{ $errors->first('name') }}</div>
+    <input id="validation-form-1" type="text" name="estate[title]" class="form-control" placeholder="" minlength="3"
+        maxlength="120" value="{{ isset($auction) ? $auction->estate->title : old('estate.title') }}" required>
+    @error('estate.title')
+        <div class="pristine-error text-danger mt-2">{{ $errors->first('estate.title') }}</div>
     @enderror
 </div>
-<div class="grid grid-cols-3 gap-2 permissions mt-4">
+<div class="input-form">
+    <label for="validation-form-1" class="form-label w-full flex flex-col sm:flex-row">
+        {{ __('validation.attributes.address') }}
+        {{-- <span class="sm:ml-auto mt-1 sm:mt-0 text-xs text-slate-500">Required, at least 3 characters</span> --}}
+    </label>
+    <input id="validation-form-1" type="text" name="estate[address]" class="form-control" placeholder=""
+        minlength="3" maxlength="120" value="{{ isset($auction) ? $auction->estate->address : old('estate.address') }}"
+        required>
+    @error('estate.address')
+        <div class="pristine-error text-danger mt-2">{{ $errors->first('estate.address') }}</div>
+    @enderror
+</div>
+<div class="input-form">
+    <label for="validation-form-1" class="form-label w-full flex flex-col sm:flex-row">
+        {{ __('validation.attributes.area') }}
+        {{-- <span class="sm:ml-auto mt-1 sm:mt-0 text-xs text-slate-500">Required, at least 3 characters</span> --}}
+    </label>
+    <input id="validation-form-1" type="number" name="estate[area]" class="form-control" placeholder="" min="1"
+        value="{{ isset($auction) ? $auction->estate->area : old('estate.area') }}" required>
+    @error('estate.area')
+        <div class="pristine-error text-danger mt-2">{{ $errors->first('estate.area') }}</div>
+    @enderror
+</div>
+<div class="input-form">
+    <label for="validation-form-1" class="form-label w-full flex flex-col sm:flex-row">
+        {{ __('validation.attributes.initial_price') }}
+        {{-- <span class="sm:ml-auto mt-1 sm:mt-0 text-xs text-slate-500">Required, at least 3 characters</span> --}}
+    </label>
+    <input id="validation-form-1" type="number" name="initial_price" class="form-control" placeholder="" min="1"
+        value="{{ isset($auction) ? $auction->initial_price : old('initial_price') }}" required>
+    @error('initial_price')
+        <div class="pristine-error text-danger mt-2">{{ $errors->first('initial_price') }}</div>
+    @enderror
+</div>
+<div class="input-form">
+    <label for="validation-form-1" class="form-label w-full flex flex-col sm:flex-row">
+        {{ __('validation.attributes.end_at') }}
+        {{-- <span class="sm:ml-auto mt-1 sm:mt-0 text-xs text-slate-500">Required, at least 3 characters</span> --}}
+    </label>
+    <input id="validation-form-1" type="date" name="end_at" class="form-control" placeholder="" min="1"
+        value="{{ isset($auction) ? $auction->end_at : old('end_at') }}" required>
+    @error('end_at')
+        <div class="pristine-error text-danger mt-2">{{ $errors->first('end_at') }}</div>
+    @enderror
+</div>
+<div class="input-form">
+    <label for="validation-form-1" class="form-label w-full flex flex-col sm:flex-row">
+        {{ __('validation.attributes.description') }}
+        {{-- <span class="sm:ml-auto mt-1 sm:mt-0 text-xs text-slate-500">Required, at least 3 characters</span> --}}
+    </label>
+    <textarea id="update-profile-form-5" name="estate[description]" class="form-control" placeholder="" required>{{ isset($auction) ? $auction->estate->description : old('estate.description') }}</textarea>
+    @error('estate.description')
+        <div class="pristine-error text-danger mt-2">{{ $errors->first('estate.description') }}</div>
+    @enderror
+</div>
+<div class="input-form">
+    <label for="validation-form-1" class="form-label w-full flex flex-col sm:flex-row">
+        {{ __('validation.attributes.media') }}
+        {{-- <span class="sm:ml-auto mt-1 sm:mt-0 text-xs text-slate-500">Required, at least 3 characters</span> --}}
+    </label>
+    <input id="validation-form-1" type="file" name="media[]" class="form-control"
+        accept="image/jpg,image/png,image/jpeg,video/mp4,video/ogg,video/mpeg" multiple required>
+    @error('media')
+        <div class="pristine-error text-danger mt-2">{{ $errors->first('media') }}</div>
+    @enderror
+    @error('media.*')
+        <div class="pristine-error text-danger mt-2">{{ $errors->first('media.*') }}</div>
+    @enderror
+</div>
+<div class="mt-3">
+    <label for="category-select" class="form-label">{{ __('validation.attributes.category') }}</label>
+    <select data-placeholder="Select your favorite actors" name="estate[category]" class="tom-select w-full"
+        id="category-select">
+        <option value=""></option>
+        @foreach ($categories as $category)
+            <option value="{{ $category->id }}" data-check="{{ $category->is_building }}"
+                @isset($auction){{ $auction->estate->category_id = $category->id ? 'selected' : '' }}@endisset>
+                {{ $category->name }}</option>
+        @endforeach
+    </select>
+    @error('estate.category')
+        <div class="pristine-error text-danger mt-2">{{ $errors->first('estate.city') }}</div>
+    @enderror
+</div>
+<div class="mt-3">
+    <label for="city-select" class="form-label">{{ __('validation.attributes.city') }}</label>
+    <select data-placeholder="Select your favorite actors" name="estate[city]" class="tom-select w-full"
+        id="city-select">
+        <option value=""></option>
+        @foreach ($cities as $city)
+            <option value="{{ $city->id }}"
+                @isset($auction){{ $auction->estate->city_id = $city->id ? 'selected' : '' }}@endisset>
+                {{ $city->name }}</option>
+        @endforeach
+    </select>
+    @error('estate.city')
+        <div class="pristine-error text-danger mt-2">{{ $errors->first('estate.city') }}</div>
+    @enderror
+</div>
+<div class="input-form hidden" id="age-input">
+    <label for="validation-form-1" class="form-label w-full flex flex-col sm:flex-row">
+        {{ __('validation.attributes.age') }}
+        {{-- <span class="sm:ml-auto mt-1 sm:mt-0 text-xs text-slate-500">Required, at least 3 characters</span> --}}
+    </label>
+    <input id="validation-form-1" type="number" name="estate[age]" class="form-control" placeholder=""
+        min="1" value="{{ isset($auction) ? $auction->estate->age : old('estate.age') }}" required>
+    @error('estate.age')
+        <div class="pristine-error text-danger mt-2">{{ $errors->first('estate.age') }}</div>
+    @enderror
+</div>
+<div class="input-form hidden" id="bedroom-input">
+    <label for="validation-form-1" class="form-label w-full flex flex-col sm:flex-row">
+        {{ __('validation.attributes.bedroom') }}
+        {{-- <span class="sm:ml-auto mt-1 sm:mt-0 text-xs text-slate-500">Required, at least 3 characters</span> --}}
+    </label>
+    <input id="validation-form-1" type="number" name="estate[bedroom]" class="form-control" placeholder=""
+        min="1" value="{{ isset($auction) ? $auction->estate->bedroom : old('estate.bedroom') }}" required>
+    @error('estate.bedroom')
+        <div class="pristine-error text-danger mt-2">{{ $errors->first('estate.bedroom') }}</div>
+    @enderror
+</div>
+<div class="grid grid-cols-3 gap-2 permissions mt-4 hidden" id="furniture-input">
     <div class="w-40">
-        <label>{{ __('admin.is_building') }}</label>
+        <label>{{ __('validation.attributes.is_furniture') }}</label>
         <div class="form-switch mt-2">
-            <input type="hidden" name="is_building" value="0" />
-            <input type="checkbox" name="is_building" class="form-check-input" value="1"
-                @isset($category)
-                                     {{ $category->is_building ? 'checked' : '' }}
-                                @endisset>
+            <input type="checkbox" name="estate[is_furniture]" class="form-check-input" value="1"
+                @isset($auction)
+                                        {{ $auction->estate->is_furniture ? 'checked' : '' }}
+                                    @endisset>
         </div>
     </div>
 </div>
-<div class="grid grid-cols-2 gap-2 permissions mt-4">
+<div id="details">
+
+</div>
+@isset($auction)
+    <input type="hidden" id="lat" name="estate[lat]" value="{{ $auction->estate->lat }}"/>
+<input type="hidden" id="long" name="estate[long]" value="{{ $auction->estate->long }}"/>
+@else
+<input type="hidden" id="lat" name="estate[lat]" value=""/>
+<input type="hidden" id="long" name="estate[long]" value=""/>
+@endisset
+
+{{-- <div class="grid grid-cols-2 gap-2 permissions mt-4">
     <div class="w-50">
         @if (isset($category))
             <div class="row">
@@ -58,7 +190,8 @@
             </div>
         @endif
         <div class="form-group row">
-            <label for="background" class="col-md-2 col-form-label">{{ __('validation.attributes.background') }}</label>
+            <label for="background"
+                class="col-md-2 col-form-label">{{ __('validation.attributes.background') }}</label>
             <div class="col-md-10">
                 <input class="form-control @error('background') is-invalid @enderror" type="file" accept="image/*"
                     id="back_input" name="background">
@@ -70,32 +203,124 @@
             </div>
         </div>
     </div>
-</div>
+</div> --}}
 
 
 
 
 @push('scriptsStack')
     <script>
-        let iconImg = document.getElementById('icon_preview');
-        let iconInp = document.getElementById('icon_input');
-        let backImg = document.getElementById('back_preview');
-        let backInp = document.getElementById('back_input');
+        // let iconImg = document.getElementById('icon_preview');
+        // let iconInp = document.getElementById('icon_input');
+        // let backImg = document.getElementById('back_preview');
+        // let backInp = document.getElementById('back_input');
 
-        iconInp.onchange = evt => {
-            console.log(evt);
-            const [file] = iconInp.files
-            if (file) {
-                iconImg.src = URL.createObjectURL(file)
+        // iconInp.onchange = evt => {
+        //     console.log(evt);
+        //     const [file] = iconInp.files
+        //     if (file) {
+        //         iconImg.src = URL.createObjectURL(file)
+        //     }
+        // }
+
+        // backInp.onchange = evt => {
+        //     console.log(evt);
+        //     const [file] = backInp.files
+        //     if (file) {
+        //         backImg.src = URL.createObjectURL(file)
+        //     }
+        // }
+        let categorySelect = document.getElementById('category-select');
+        let ageInput = document.getElementById('age-input');
+        let bedroomInput = document.getElementById('bedroom-input');
+        let furnitureInput = document.getElementById('furniture-input');
+
+        categorySelect.onchange = event => {
+            let selectedOption = categorySelect.selectedOptions[0];
+            let isBuilding = parseInt(selectedOption.dataset.check);
+            let categoryID = parseInt(selectedOption.value);
+            getCategoryAttributes(categoryID);
+            if (isBuilding) {
+                ageInput.classList.remove('hidden');
+                bedroomInput.classList.remove('hidden');
+                furnitureInput.classList.remove('hidden');
+            } else {
+                ageInput.classList.add('hidden');
+                bedroomInput.classList.add('hidden');
+                furnitureInput.classList.add('hidden');
             }
+
         }
 
-        backInp.onchange = evt => {
-            console.log(evt);
-            const [file] = backInp.files
-            if (file) {
-                backImg.src = URL.createObjectURL(file)
-            }
+        function getCategoryAttributes(categoryID) {
+            let attributesContainer = document.getElementById('details');
+            fetch(`/api/v1/category/${categoryID}/attributes`)
+                .then((response) => response.json())
+                .then((data) => {
+                    let attributes = data.data;
+                    let attributeContent = '';
+                    attributesContainer.innerHTML = '';
+                    attributes.forEach((attribute, index) => {
+                        attributeContent = '';
+                        if (attribute.type == 'number')
+                            attributeContent = generateNumberInput(attribute, index);
+                        if (attribute.type == "string")
+                            attributeContent = generateStringInput(attribute, index);
+                        if (attribute.type == 'radio')
+                            attributeContent = generateRadioInput(attribute, index);
+                        if (attribute.type == "select")
+                            attributeContent = generateSelectInput(attribute, index);
+                        attributesContainer.innerHTML += attributeContent;
+                    });
+                })
+
+        }
+
+        function generateRadioInput(attribute, index) {
+            let options = '';
+            attribute.values.forEach((value) => {
+                options += `<option value="${value.id}">${value.name}</option>`;
+            })
+            return `<div class="mt-3">
+    <label for="city-select" class="form-label">${attribute.name}</label>
+    <input type="hidden" name="details[${index}][attribute]" value="${attribute.id}"/>
+    <select data-placeholder="Select your favorite actors" name="details[${index}][value]" class="tom-select w-full"
+        >   ${options} </select>
+</div>`;
+        }
+
+        function generateStringInput(attribute, index) {
+            return `<div class="input-form " >
+    <label for="validation-form-1" class="form-label w-full flex flex-col sm:flex-row">
+        ${attribute.name}
+        </label>
+        <input type="hidden" name="details[${index}][attribute]" value="${attribute.id}"/>
+        <input id="validation-form-1" type="text" name="details[${index}][value]" class="form-control" placeholder="" min="1" required></div>
+`
+        }
+
+        function generateSelectInput(attribute, index) {
+
+            let options = '';
+            attribute.values.forEach((value) => {
+                options += `<option value="${value.id}">${value.name}</option>`;
+            })
+            return `<div class="mt-3">
+    <label for="city-select" class="form-label">${attribute.name}</label>
+    <input type="hidden" name="details[${index}][attribute]" value="${attribute.id}"/>
+    <select data-placeholder="Select your favorite actors" name="details[${index}][value]" class="tom-select w-full"
+        >   ${options} </select>
+</div>`;
+        }
+
+        function generateNumberInput(attribute, index) {
+            return `<div class="input-form " >
+    <label for="validation-form-1" class="form-label w-full flex flex-col sm:flex-row">
+        ${attribute.name}
+        </label>
+        <input type="hidden" name="details[${index}][attribute]" value="${attribute.id}"/>
+        <input id="validation-form-1" type="number" name="details[${index}][value]" class="form-control" placeholder="" min="1" required></div>
+`
         }
     </script>
 @endpush

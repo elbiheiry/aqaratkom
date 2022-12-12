@@ -3,7 +3,7 @@
 @section('content')
     <div class="intro-y flex items-center mt-8">
         <h2 class="text-lg font-medium mr-auto">
-            {{ __('admin.update', ['attribute' => __('admin.category')]) }}
+            {{ __('admin.update', ['attribute' => __('admin.auction')]) }}
         </h2>
     </div>
 
@@ -11,11 +11,11 @@
 
         <div class="intro-y col-span-12 lg:col-span-6">
             <!-- BEGIN: Validation Form -->
-            <form id="admin-form" action="{{ route('dashboard.category.update', ['category' => $category->id]) }}"
+            <form id="admin-form" action="{{ route('dashboard.auction.update', ['auction' => $auction->uuid]) }}"
                 method="POST" enctype="multipart/form-data">
                 @method('PUT')
                 @csrf
-                @include('category::admin.form')
+                @include('auction::admin.auctions.form')
                 <div class="input-form">
                     <button class="btn btn-primary mt-5">
                         {{ __('admin.update', ['attribute' => '']) }}

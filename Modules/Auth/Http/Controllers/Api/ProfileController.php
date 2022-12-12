@@ -2,6 +2,7 @@
 
 namespace Modules\Auth\Http\Controllers\Api;
 
+use App\Helpers\JsonResponseMessages;
 use Illuminate\Contracts\Support\Renderable;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
@@ -24,7 +25,7 @@ class ProfileController extends Controller
             auth()->user()->password,
         );
         AuthService::changePassword($changePasswordDto);
-        return update_api_response();
+        return JsonResponseMessages::updated();
     }
 
     public function updateProfile(UpdateProfileRequest $request)
@@ -34,7 +35,7 @@ class ProfileController extends Controller
             $request->get('email')
         );
         AuthService::changeProfile($changeProfileDto);
-        return update_api_response();
+        return JsonResponseMessages::updated();
     }
     public function updateProfileImage(UpdateProfileImageRequest $request)
     {
@@ -43,6 +44,6 @@ class ProfileController extends Controller
             auth()->user()->profile
         );
         AuthService::changeProfileImage($changeProfileImage);
-        return update_api_response();
+        return JsonResponseMessages::updated();
     }
 }

@@ -18,6 +18,23 @@ use Symfony\Component\HttpFoundation\Response;
 
 class AuctionService
 {
+    public static function getAdminAll($closed = null)
+    {
+        return app(Pipeline::class)
+            ->send(Auction::select(['auctions.id', 'uuid', 'initial_price', 'top_price', 'is_closed', 'end_at', 'estate_id'])
+                ->join('estates', 'estates.id', '=', 'auctions.estate_id')
+                ->with([
+                    'estate' => fn ($query) => $query->select(['id',  'title',]),
+                ]))
+            ->through([
+                City::class,
+                Search::class,
+            ])
+            ->thenReturn()
+            ->closed($closed)
+            ->orderBy('auctions.created_at', 'DESC')
+            ->paginate(15);
+    }
     /**
      * Get all auctions.
      *
