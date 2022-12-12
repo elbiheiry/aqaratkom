@@ -24,4 +24,4 @@ Route::middleware('auth:sanctum')->get('/user', function (Request $request) {
     return $request->user();
 });
 
-Route::get('home', HomeController::class);
+Route::get('/v1/home', HomeController::class);
