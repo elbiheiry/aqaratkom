@@ -57,8 +57,10 @@ class EstateGalleryController extends Controller
      * @param int $id
      * @return Renderable
      */
-    public function destroy(Estate $estate, EstateMedia $media)
+    public function destroy(Estate $estate,  $media)
     {
+        $media = EstateMedia::firstWhere('id', $media);
+        abort_if(is_null($media), 404);
         $this->estateService->deleteMedia([$media->uuid]);
         return \success_delete('media.index', ['estate' => $estate->id]);
     }
