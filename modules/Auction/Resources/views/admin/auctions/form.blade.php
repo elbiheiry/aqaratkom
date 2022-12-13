@@ -90,7 +90,7 @@
         <option value=""></option>
         @foreach ($categories as $category)
             <option value="{{ $category->id }}" data-check="{{ $category->is_building }}"
-                @isset($auction){{ $auction->estate->category_id = $category->id ? 'selected' : '' }}@endisset>
+                @isset($auction){{ $auction->estate->category_id == $category->id ? 'selected' : '' }}@endisset>
                 {{ $category->name }}</option>
         @endforeach
     </select>
@@ -105,7 +105,7 @@
         <option value=""></option>
         @foreach ($cities as $city)
             <option value="{{ $city->id }}"
-                @isset($auction){{ $auction->estate->city_id = $city->id ? 'selected' : '' }}@endisset>
+                @isset($auction){{ $auction->estate->city_id == $city->id ? 'selected' : '' }}@endisset>
                 {{ $city->name }}</option>
         @endforeach
     </select>
