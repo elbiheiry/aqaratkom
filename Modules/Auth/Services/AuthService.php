@@ -4,6 +4,7 @@ namespace Modules\Auth\Services;
 
 use App\Exceptions\InvalidOtpException;
 use App\Exceptions\OldPasswordIsInvalidException;
+use App\Services\MsegatService;
 use Modules\Auth\Entities\User;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
@@ -12,6 +13,7 @@ use Illuminate\Auth\AuthenticationException;
 use Modules\Auth\DataTransferObjects\ChangePasswordDTO;
 use Modules\Auth\DataTransferObjects\ChangeProfileDTO;
 use Modules\Auth\DataTransferObjects\ChangeProfileImageDTO;
+use Modules\Auth\Entities\ChangePhoneOTP;
 use Modules\Auth\Entities\VerificationCode;
 
 class AuthService
@@ -83,11 +85,13 @@ class AuthService
             $verificationCode->phone = $phone;
             return $verificationCode;
         }
-
+        // $code =rand(123456,999999);
+        $code = 111111;
+        MsegatService::sendOTP($phone, $code);
         return VerificationCode::create([
             'phone' => $phone,
             // 'otp' => rand(123456, 999999),
-            'otp' => 111111,
+            'otp' => $code,
             'expire_at' => now()->addMinutes(VerificationCode::EXPIRY)
         ]);
     }
@@ -158,5 +162,37 @@ class AuthService
                 'disk'      => 'profile',
             ]),
         ]);
+    }
+    public static function changePhoneNumber(string $phone)
+    {
+        $verificationCode = ChangePhoneOTP::where('phone', $phone)->latest()->first();
+        if ($verificationCode && now()->isBefore($verificationCode->expire_at)) {
+            return $verificationCode;
+        }
+        // $code =rand(123456,999999);
+        $code = 111111;
+
+        $verificationCode = ChangePhoneOTP::create([
+            'phone'         => $phone,
+            'code'          => $code,
+            'expire_at'     => now()->addMinutes(VerificationCode::EXPIRY),
+            'user_id'       => auth()->id(),
+        ]);
+        // MsegatService::sendOTP($phone, $code);
+        return $verificationCode;
+    }
+    public static function verifyNewNumber(string $phone, string $code)
+    {
+        $verificationCode = ChangePhoneOTP::select(['expire_at', 'id', 'user_id'])
+            ->where([
+                ['phone', $phone],
+                ['code', $code]
+            ])->latest()->first();
+
+        if (!isset($verificationCode) || now()->isAfter($verificationCode->expire_at)) {
+            throw new InvalidOtpException();
+        }
+        $verificationCode->user()->update(['phone' => $phone]);
+        $verificationCode->delete();
     }
 }

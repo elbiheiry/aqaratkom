@@ -26,6 +26,7 @@ Route::group(['middleware' => 'guest'], function () {
     Route::post('/forgot-password', ForgotPasswordController::class);
     Route::post('/reset-password', ResetPasswordController::class);
     Route::post('/generate-otp', GenerateOtpController::class);
+    Route::post('/verify-phone', [ProfileController::class, 'verifyNewNumber']);
 });
 
 Route::group(['middleware' => 'auth:sanctum'], function () {
@@ -37,6 +38,7 @@ Route::group(['middleware' => 'auth:sanctum'], function () {
         Route::post('password', 'updatePassword');
         Route::post('profile-image', 'updateProfileImage');
         Route::post('profile', 'updateProfile');
+        Route::post('phone', 'updatePhone');
     });
 
     Route::post('/ping', fn () => response('ping'));
