@@ -3,7 +3,7 @@
 @section('content')
     <div class="grid grid-cols-12 gap-6 mt-5">
         <div class="intro-y col-span-12 flex flex-wrap sm:flex-nowrap items-center mt-2">
-            <a href="{{ route('dashboard.category.create') }}"
+            <a href="{{ route('dashboard.auction.create') }}"
                 class="btn btn-primary shadow-md mr-2">{{ __('admin.add', ['attribute' => '']) }}</a>
             <div class="w-full sm:w-auto mt-3 sm:mt-0 sm:ml-auto md:ml-0">
                 <div class="w-56 relative text-slate-500">
@@ -21,6 +21,7 @@
                         <th class="text-center whitespace-nowrap">{{ __('validation.attributes.title') }}</th>
                         <th class="text-center whitespace-nowrap">{{ __('validation.attributes.initial_price') }}</th>
                         <th class="text-center whitespace-nowrap">{{ __('validation.attributes.top_price') }}</th>
+                        <th class="text-center whitespace-nowrap">{{ __('validation.attributes.end_at') }}</th>
                         <th class="text-center whitespace-nowrap">{{ __('admin.status') }}</th>
                         <th class="text-center whitespace-nowrap">{{ __('admin.actions') }}</th>
                     </tr>
@@ -39,27 +40,32 @@
                                 <a href="" class="font-medium whitespace-nowrap">{{ $auction->top_price }}</a>
                             </td>
                             <td class="w-40">
+                                <a href="" class="font-medium whitespace-nowrap">{{ $auction->end_at }}</a>
+                            </td>
+                            <td class="w-40">
                                 <a href="" class="font-medium whitespace-nowrap">{{ $auction->status }}</a>
                             </td>
                             <td class="table-report__action w-56">
                                 <div class="flex justify-center items-center">
                                     <a class="flex items-center mr-3"
-                                        href="{{ route('dashboard.auction.edit', $auction->id) }}">
+                                        href="{{ route('dashboard.auction.edit', $auction->uuid) }}">
                                         <i data-feather="check-square" class="w-4 h-4 mr-1"></i>
                                         {{ __('admin.update', ['attribute' => '']) }}
                                     </a>
                                     <a class="deleteBtn flex items-center text-danger" href="javascript:;"
                                         data-tw-toggle="modal" data-tw-target="#delete-confirmation-modal"
-                                        data-id="{{ $auction->id }}">
+                                        data-id="{{ $auction->uuid }}">
                                         <i data-feather="trash-2" class="w-4 h-4 mr-1"></i>
                                         {{ __('admin.delete', ['attribute' => '']) }}
                                     </a>
-                                    <a class="terminateBtn flex items-center text-danger" href="javascript:;"
-                                        data-tw-toggle="modal" data-tw-target="#terminate-confirmation-modal"
-                                        data-id="{{ $auction->id }}">
-                                        <i data-feather="x-circle" class="w-4 h-4 mr-1"></i>
-                                        {{ __('admin.terminate', ['attribute' => '']) }}
-                                    </a>
+                                    @if (!$auction->is_closed)
+                                        <a class="terminateBtn flex items-center text-danger" href="javascript:;"
+                                            data-tw-toggle="modal" data-tw-target="#terminate-confirmation-modal"
+                                            data-id="{{ $auction->uuid }}">
+                                            <i data-feather="x-circle" class="w-4 h-4 mr-1"></i>
+                                            {{ __('admin.terminate', ['attribute' => '']) }}
+                                        </a>
+                                    @endif
                                 </div>
                             </td>
                         </tr>
@@ -119,7 +125,6 @@
                                 </svg>
                                 <div class="text-3xl mt-5">{{ __('messages.are_you_sure') }}</div>
                                 <div class="text-slate-500 mt-2">
-                                    {{ __('messages.delete_records_modal') }}
                                     <br>
                                     {{ __('messages.unable_to_redo') }}
                                 </div>

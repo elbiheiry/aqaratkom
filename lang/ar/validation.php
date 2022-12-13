@@ -222,7 +222,10 @@ return [
         'national_number'       => 'رقم الهوية',
         'initial_price'         => 'السعر الابتدائي',
         'top_price'             => 'اعلى سعر',
-        'end_at'                => 'تاريخ الانتهاء'
+        'end_at'                => 'تاريخ الانتهاء',
+        "bedroom"               => 'غرف النوم',
+        'is_furniture'          => 'تأثيث',
+        'media'                 => 'البوم'
     ],
 
 ];

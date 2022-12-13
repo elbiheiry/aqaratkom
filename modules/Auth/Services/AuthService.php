@@ -43,7 +43,7 @@ class AuthService
     public static function login($credentials, $mobileToken = null)
     {
         if (!Auth::attempt($credentials)) {
-            throw new AuthenticationException();
+            throw new AuthenticationException(__('auth.failed'));
         }
 
         if ($mobileToken) {

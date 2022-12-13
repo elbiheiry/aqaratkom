@@ -17,9 +17,9 @@ class PageDatabaseSeeder extends Seeder
     {
         Model::unguard();
         Page::insert([
-            ['slug' => 'privacy-policy', 'content' => 'سياسة الخصوصية'],
-            ['slug' => 'terms-conditions', 'content' => 'سياسة والاحكام'],
-            ['slug' => 'auction-policy', 'content' => 'سياسة المزاد']
+            ['slug' => 'privacy-policy', 'content' => 'سياسة الخصوصية', 'title' => 'سياسة الخصوصية'],
+            ['slug' => 'terms-conditions', 'content' => 'سياسة والاحكام', 'title' => 'سياسة والاحكام'],
+            ['slug' => 'auction-policy', 'content' => 'سياسة المزاد', 'title' => 'سياسة المزاد']
         ]);
         // $this->call("OthersTableSeeder");
     }

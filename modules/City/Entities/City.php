@@ -10,7 +10,7 @@ use Modules\Neighborhood\Entities\Neighborhood;
 class City extends Model
 {
     use HasFactory;
-    protected $fillable = ['name'];
+    protected $fillable = ['name', 'lat', 'long'];
 
     /**
      * Retrieve the model for a bound value.

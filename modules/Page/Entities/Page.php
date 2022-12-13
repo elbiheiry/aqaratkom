@@ -9,7 +9,7 @@ class Page extends Model
 {
     use HasFactory;
 
-    protected $fillable = ['slug', 'content'];
+    protected $fillable = ['slug', 'content', 'title'];
 
 
     /**

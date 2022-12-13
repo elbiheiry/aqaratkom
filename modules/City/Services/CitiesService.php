@@ -8,6 +8,6 @@ class CitiesService
 {
     public static function getAll()
     {
-        return City::select(['id', 'name'])->get();
+        return City::select(['id', 'name', 'lat', 'long'])->get();
     }
 }

@@ -6,13 +6,28 @@ use Illuminate\Contracts\Support\Renderable;
 use Illuminate\Http\Request;
 use Illuminate\Pipeline\Pipeline;
 use Illuminate\Routing\Controller;
+use Modules\Auction\DataTransferObjects\AuctionDto;
+use Modules\Auction\Entities\Auction;
 use Modules\Auction\Http\Requests\AuctionFilterRequest;
+use Modules\Auction\Http\Requests\StoreAuctionRequest;
+use Modules\Auction\Http\Requests\UpdateAuctionRequest;
 use Modules\Auction\Services\AuctionService;
+use Modules\Category\Entities\Category;
+use Modules\City\Entities\City as EntitiesCity;
+use Modules\Estate\DataTransferObject\EstateDto;
 use Modules\Estate\Filters\City;
 use Modules\Estate\Filters\Search;
+use Modules\Media\DataTransferObject\MediaDto;
+use Modules\Media\Services\LocalMediaService;
+use Modules\Media\Services\MediaService;
+use Modules\Media\Services\RemoteMediaService;
 
 class AuctionController extends Controller
 {
+
+    public function __construct(private MediaService $mediaService)
+    {
+    }
     /**
      * Display a listing of the resource.
      * @return Renderable
@@ -20,7 +35,7 @@ class AuctionController extends Controller
     public function index(AuctionFilterRequest $request)
     {
 
-        $auctions = AuctionService::getAll();
+        $auctions = AuctionService::getAdminAll();
         return view('auction::admin.auctions.index', compact('auctions'));
     }
 
@@ -30,7 +45,9 @@ class AuctionController extends Controller
      */
     public function create()
     {
-        return view('category::admin.create');
+        $categories = Category::select(['id', 'name', 'is_building'])->get();
+        $cities = EntitiesCity::select(['id', 'name'])->get();
+        return view('auction::admin.auctions.create', compact('cities', 'categories'));
     }
 
     /**
@@ -38,25 +55,42 @@ class AuctionController extends Controller
      * @param Request $request
      * @return Renderable
      */
-    public function store(CategoryRequest $request)
+    public function store(StoreAuctionRequest $request)
     {
-        $data = $request->only(['name', 'is_building']);
-        $data = [
-            ...$data,
-            'icon' => upload_image($request->file('icon'), 'categories'),
-            'background' => upload_image($request->file('background'), 'categories'),
-        ];
-        Category::create($data);
-        return \success_add('category.index');
+        $media = [];
+        foreach ($request->file('media') as $file) {
+            $mediaDto = new MediaDto($file, 'media');
+            $media[] = $this->mediaService->create($mediaDto)->uuid;
+        }
+        $estateDto = new EstateDto(
+            $request->get('estate'),
+            $request->get('details'),
+            $media,
+        );
+        $auctionDto = new AuctionDto($request->get('end_at'), $request->get('initial_price'));
+        $auctionService = new AuctionService();
+        $auctionService->createOrUpdate($auctionDto, $estateDto);
+
+        return \success_add('auction.index');
     }
     /**
      * Show the form for editing the specified resource.
      * @param int $id
      * @return Renderable
      */
-    public function edit(Category $category)
+    public function edit(Auction $auction)
     {
-        return view('category::admin.edit', compact('category'));
+        $auction->load([
+            'estate',
+            'estate.category',
+            'estate.details' => fn ($query) => $query->select(['estate_id', 'estate_attribute_id', 'estate_attribute_value_id', 'value']),
+            'estate.details.attribute' => fn ($query) => $query->select(['id', 'name', 'type']),
+            'estate.details.attributeValue' => fn ($query) => $query->select(['id', 'value']),
+            'estate.details.attribute.values' => fn ($query) => $query->select(['id', 'estate_attribute_id', 'value'])
+        ]);
+        $categories = Category::select(['id', 'name', 'is_building'])->get();
+        $cities = EntitiesCity::select(['id', 'name'])->get();
+        return view('auction::admin.auctions.edit', compact('cities', 'categories', 'auction'));
     }
 
     /**
@@ -65,27 +99,18 @@ class AuctionController extends Controller
      * @param int $id
      * @return Renderable
      */
-    public function update(CategoryUpdateRequest $request, Category $category)
+    public function update(UpdateAuctionRequest $request, Auction $auction)
     {
-        $data = $request->only(['name', 'is_building']);
-        if ($request->has('icon'))
-            $data['icon'] = \update_image([
-                'oldLink'   => $category->icon,
-                'icon'      => $request->file('icon'),
-                'disk'      => 'categories'
-            ]);
-        if ($request->has('background'))
-            $data['background'] = \update_image([
-                'oldLink'   => $category->background,
-                'icon'      => $request->file('background'),
-                'disk'      => 'categories'
-            ]);
 
-        $category->update($data);
-        if ($category) {
-            return \success_update('category.index');
-        }
-        abort(500);
+        $auctionDto = new AuctionDto($auction->end_at, $auction->initial_price);
+        $estateDto = new EstateDto(
+            $request->get('estate'),
+            $request->get('details'),
+            $request->get('media') ?? []
+        );
+        $auctionService = new AuctionService();
+        $auctionService->createOrUpdate($auctionDto, $estateDto, $auction);
+        return success_update('auction.index');
     }
 
     /**
@@ -93,13 +118,15 @@ class AuctionController extends Controller
      * @param int $id
      * @return Renderable
      */
-    public function destroy(Category $category)
+    public function destroy(Auction $auction)
     {
-        if ($category->estates()->count()) {
-            session()->flash('danger', __('messages.cannot_be_deleted'));
-            return redirect()->back();
-        }
-        $category->delete();
-        return \success_delete('category.index');
+
+        $auction->delete();
+        return \success_delete('auction.index');
+    }
+    public function terminate(Auction $auction)
+    {
+        AuctionService::terminate($auction);
+        return \success_update('auction.index');
     }
 }
