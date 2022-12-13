@@ -13,6 +13,8 @@ use Modules\Auth\DataTransferObjects\ChangeProfileImageDTO;
 use Modules\Auth\Http\Requests\Api\UpdatePasswordRequest;
 use Modules\Auth\Http\Requests\Api\UpdateProfileImageRequest;
 use Modules\Auth\Http\Requests\Api\UpdateProfileRequest;
+use Modules\Auth\Http\Requests\ChangePhoneRequest;
+use Modules\Auth\Http\Requests\VerifyNewPhoneRequest;
 use Modules\Auth\Services\AuthService;
 
 class ProfileController extends Controller
@@ -44,6 +46,17 @@ class ProfileController extends Controller
             auth()->user()->profile
         );
         AuthService::changeProfileImage($changeProfileImage);
+        return JsonResponseMessages::updated();
+    }
+    public function updatePhone(ChangePhoneRequest $request)
+    {
+        return response()->json([
+            'code' => AuthService::changePhoneNumber($request->phone)->code,
+        ]);
+    }
+    public function verifyNewNumber(VerifyNewPhoneRequest $request)
+    {
+        AuthService::verifyNewNumber($request->phone, $request->code);
         return JsonResponseMessages::updated();
     }
 }
