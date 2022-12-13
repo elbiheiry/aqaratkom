@@ -15,9 +15,11 @@ class CityResource extends JsonResource
     public function toArray($request)
     {
         return [
-            'id' => $this->id,
-            'name' => $this->name,
+            'id'        => $this->id,
+            'name'      => $this->name,
             'ads_count' => 1000,
+            'lat'       => $this->lat,
+            'long'      => $this->long,
         ];
     }
 }

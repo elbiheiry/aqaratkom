@@ -16,6 +16,8 @@ return new class extends Migration
         Schema::create('cities', function (Blueprint $table) {
             $table->id();
             $table->string('name');
+            $table->decimal('lat', 10, 7)->index();
+            $table->decimal('long', 10, 7)->index();
             $table->timestamps();
         });
     }
