@@ -9,3 +9,8 @@
                         <div class="pristine-error text-danger mt-2">{{ $errors->first('name') }}</div>
                     @enderror
                 </div>
+                @include('partials.map-component')
+
+                @push('scriptsStack')
+                    @include('partials.map-scripts')
+                @endpush

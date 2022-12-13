@@ -2,6 +2,7 @@
 
 namespace Modules\City\Http\Controllers\Admin;
 
+use App\DataTransferObjects\CoordinateDto;
 use Illuminate\Contracts\Support\Renderable;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
@@ -37,7 +38,8 @@ class CitiesController extends Controller
      */
     public function create()
     {
-        return view('city::admin.create');
+        $coordinate = new CoordinateDto();
+        return view('city::admin.create', compact('coordinate'));
     }
 
     /**
@@ -57,8 +59,11 @@ class CitiesController extends Controller
      */
     public function edit(City $city)
     {
-
-        return view('city::admin.edit', compact('city'));
+        $coordinate = new CoordinateDto(
+            lat: $city->lat,
+            long: $city->long,
+        );
+        return view('city::admin.edit', compact('city', 'coordinate'));
     }
 
     /**

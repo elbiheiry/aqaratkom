@@ -225,7 +225,8 @@ return [
         'end_at'                => 'تاريخ الانتهاء',
         "bedroom"               => 'غرف النوم',
         'is_furniture'          => 'تأثيث',
-        'media'                 => 'البوم'
+        'media'                 => 'البوم',
+        'neighborhood'          => 'الواجهة'
     ],
 
 ];

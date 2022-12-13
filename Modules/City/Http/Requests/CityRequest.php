@@ -14,7 +14,9 @@ class CityRequest extends FormRequest
     public function rules()
     {
         return [
-            'name' => 'required|string|min:3|max:120',
+            'name'  => 'required|string|min:3|max:120',
+            'lat'   => 'required|numeric|min:-180|max:180',
+            'long'  => 'required|numeric|min:-180|max:180',
         ];
     }
 
