@@ -93,6 +93,7 @@ class EstateService
                 else
                     $remoteMediaService->delete($media->url);
             });
+
         EstateMedia::whereIn('uuid', $media)->delete();
     }
     public function isCategoryBuilding(int $categoryID)
