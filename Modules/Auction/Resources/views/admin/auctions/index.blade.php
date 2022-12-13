@@ -52,11 +52,11 @@
                                         href="{{ route('dashboard.media.index', $auction->estate->id) }}">
                                         <i data-feather="check-square" class="w-4 h-4 mr-1"></i>
                                         {{ __('validation.attributes.media') }}
-                                    </a>§
+                                    </a>
                                     <a class="flex items-center mr-3"
                                         href="{{ route('dashboard.auction.edit', $auction->uuid) }}">
                                         <i data-feather="check-square" class="w-4 h-4 mr-1"></i>
-                                        {{ __('validation.attributes.media') }}
+                                        {{ __('admin.update', ['attribute' => '']) }}
                                     </a>
                                     <a class="deleteBtn flex items-center text-danger" href="javascript:;"
                                         data-tw-toggle="modal" data-tw-target="#delete-confirmation-modal"
