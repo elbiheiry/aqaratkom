@@ -13,5 +13,6 @@ return [
     'settings-auction' => 'اعدادات المزادات',
     'settings-contact-us' => 'اعدادات التواصل',
     'bid-request' => 'طلبات المزادات',
-    'auction' => 'المزادات'
+    'auction' => 'المزادات',
+    'media' => 'البوم'
 ];

@@ -1,4 +1,3 @@
-
 <div class="input-form">
     <label for="validation-form-1" class="form-label w-full flex flex-col sm:flex-row">
         {{ __('validation.attributes.name') }}
@@ -115,6 +114,10 @@
     @enderror
 </div>
 
+<div class="mt-3 hidden" id="neighborhood">
+
+</div>
+
 
 <input type="hidden" name="is_building" id="is_building" />
 @if (isset($auction) && $auction->estate->is_building)
@@ -226,7 +229,8 @@
                         class="tom-select w-full">
 
                         @foreach ($detail->attribute->values as $value)
-                            <option value="{{ $value->id }}" {{ $value->id == $detail->estate_attribute_value_id?"selected":"" }}>
+                            <option value="{{ $value->id }}"
+                                {{ $value->id == $detail->estate_attribute_value_id ? 'selected' : '' }}>
                                 {{ $value->value }}</option>
                         @endforeach
                     </select>
@@ -235,17 +239,7 @@
         @endforeach
     @endisset
 </div>
-@isset($auction)
-    <input type="hidden" id="lat" name="estate[lat]" value="{{ $auction->estate->lat }}" />
-    <input type="hidden" id="long" name="estate[long]" value="{{ $auction->estate->long }}" />
-@else
-    <input type="hidden" id="lat" name="estate[lat]" value="21.492500" />
-    <input type="hidden" id="long" name="estate[long]" value="39.177570" />
-@endisset
-<div class="row" style="height:400px">
-    <input id="pac-input" class="controls" type="text" placeholder="Search Box" />
-    <div id="map" style="height:100%"></div>
-</div>
+@include('partials.map-component')
 
 {{-- <div class="grid grid-cols-2 gap-2 permissions mt-4">
     <div class="w-50">
@@ -303,138 +297,22 @@
 
 
 @push('scriptsStack')
-    <script async
-        src="https://maps.googleapis.com/maps/api/js?key=AIzaSyBSji4f8rxgtuD-JnkBgm4jrIUaXkFDyCw&callback=initAutocomplete&v=weekly&libraries=places">
-    </script>
+    @include('partials.map-scripts')
     <script>
         let oldCategory = "{{ old('estate.category') }}";
+        let oldCity = "{{ old('estate.city') }}";
         let oldIsBuilding = "{{ old('is_building') }}"
         if (oldCategory.length)
             getCategoryAttributes(oldCategory);
 
+        if (oldCity.length)
+            getCityNeighborhoods(oldCity)
+
         if (oldIsBuilding.length)
             checkIsBuilding(oldIsBuilding);
 
-        function initAutocomplete() {
-            let long = document.getElementById('long');
-            let lat = document.getElementById('lat');
-            let center = {
-                lat: 24.774265,
-                lng: 46.738586,
-            }
-
-            if (long != null && lat != null) {
-                lat = lat.value;
-                long = long.value;
-                center = {};
-
-                lat = parseFloat(lat);
-                long = parseFloat(long);
-                center = {
-                    lat: lat,
-                    lng: long,
-                }
-            }
-            const map = new google.maps.Map(document.getElementById("map"), {
-                center,
-                zoom: 13,
-                mapTypeId: "roadmap",
-            });
-            // Create the search box and link it to the UI element.
-            const input = document.getElementById("pac-input");
-            const searchBox = new google.maps.places.SearchBox(input);
-            let marker = null;
-            placeMarker(center);
-            map.controls[google.maps.ControlPosition.TOP_LEFT].push(input);
-            // Bias the SearchBox results towards current map's viewport.
-            map.addListener("bounds_changed", () => {
-                searchBox.setBounds(map.getBounds());
-            });
-            google.maps.event.addListener(map, 'click', function(event) {
-                placeMarker(event.latLng);
-            });
-            let markers = [];
-
-            // Listen for the event fired when the user selects a prediction and retrieve
-            // more details for that place.
-            searchBox.addListener("places_changed", () => {
-                const places = searchBox.getPlaces();
-
-                if (places.length == 0) {
-                    return;
-                }
-
-                // Clear out the old markers.
-                markers.forEach((marker) => {
-                    marker.setMap(null);
-                });
-                markers = [];
-
-                // For each place, get the icon, name and location.
-                const bounds = new google.maps.LatLngBounds();
-
-                places.forEach((place) => {
-                    if (!place.geometry || !place.geometry.location) {
-                        console.log("Returned place contains no geometry");
-                        return;
-                    }
-
-                    // const icon = {
-                    //     url: place.icon,
-                    //     size: new google.maps.Size(71, 71),
-                    //     origin: new google.maps.Point(0, 0),
-                    //     anchor: new google.maps.Point(17, 34),
-                    //     scaledSize: new google.maps.Size(25, 25),
-                    // };
-
-                    // Create a marker for each place.
-                    // markers.push(
-                    //     new google.maps.Marker({
-                    //         map,
-                    //         icon,
-                    //         title: place.name,
-                    //         position: place.geometry.location,
-                    //     })
-                    // );
-                    placeMarker(place.geometry.location);
-                    if (place.geometry.viewport) {
-                        // Only geocodes have viewport.
-                        bounds.union(place.geometry.viewport);
-                    } else {
-                        bounds.extend(place.geometry.location);
-                    }
-                });
-                map.fitBounds(bounds);
-            });
-
-            function placeMarker(location) {
-
-                if (marker != null)
-                    marker.setMap(null);
-
-                // console.log(location.lat());
-                marker = new google.maps.Marker({
-                    position: location,
-                    map: map,
-                });
-                long = document.getElementById('long');
-                lat = document.getElementById('lat');
-
-                if (typeof location.lat == "function") {
-                    long.value = location.lng();
-                    lat.value = location.lat();
-                } else {
-                    long.value = location.lng;
-                    lat.value = location.lat;
-                }
-
-                map.setCenter(location);
-            }
-        }
-
-        window.initAutocomplete = initAutocomplete;
-
         let categorySelect = document.getElementById('category-select');
+        let citySelect = document.getElementById('city-select');
         let ageInput = document.getElementById('age-input');
         let bedroomInput = document.getElementById('bedroom-input');
         let furnitureInput = document.getElementById('furniture-input');
@@ -446,6 +324,11 @@
             isBuildingInput.value = isBuilding;
             getCategoryAttributes(categoryID);
             checkIsBuilding(isBuilding);
+        }
+        citySelect.onchange = event => {
+            let selectedOption = citySelect.selectedOptions[0];
+            let cityID = parseInt(selectedOption.value);
+            getCityNeighborhoods(cityID);
 
         }
 
@@ -534,6 +417,25 @@
                             placeholder="" min="1" required>
                     </div>
                     `
+        }
+
+        function getCityNeighborhoods(cityID) {
+            let neighborhoodContainer = document.getElementById('neighborhood');
+            neighborhoodContainer.classList.remove('hidden');
+            fetch(`/api/v1/city/${cityID}/neighborhood`)
+                .then((response) => response.json())
+                .then((data) => {
+                    let attributes = data.data;
+                    let options = '<option></option>';
+                    attributes.forEach((attribute, index) => {
+                        options += `<option value="${attribute.id}">${attribute.name}</option>`;
+                    });
+                    neighborhoodContainer.innerHTML = ` <label for="neighborhood-select" class="form-label">الواجهة</label>
+                        <select data-placeholder="Select your favorite actors" name="estate[neighborhood]"
+                            class="tom-select w-full"> ${options} </select>
+`;
+                })
+
         }
     </script>
 @endpush

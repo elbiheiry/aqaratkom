@@ -2,6 +2,7 @@
 
 namespace Modules\Auction\Http\Controllers\Admin;
 
+use App\DataTransferObjects\CoordinateDto;
 use Illuminate\Contracts\Support\Renderable;
 use Illuminate\Http\Request;
 use Illuminate\Pipeline\Pipeline;
@@ -45,9 +46,10 @@ class AuctionController extends Controller
      */
     public function create()
     {
+        $coordinate = new CoordinateDto(latName: "estate[lat]", longName: "estate[long]");
         $categories = Category::select(['id', 'name', 'is_building'])->get();
         $cities = EntitiesCity::select(['id', 'name'])->get();
-        return view('auction::admin.auctions.create', compact('cities', 'categories'));
+        return view('auction::admin.auctions.create', compact('cities', 'categories', 'coordinate'));
     }
 
     /**
@@ -88,9 +90,15 @@ class AuctionController extends Controller
             'estate.details.attributeValue' => fn ($query) => $query->select(['id', 'value']),
             'estate.details.attribute.values' => fn ($query) => $query->select(['id', 'estate_attribute_id', 'value'])
         ]);
+        $coordinate = new CoordinateDto(
+            latName: "estate[lat]",
+            longName: "estate[long]",
+            lat: $auction->estate->lat,
+            long: $auction->estate->long,
+        );
         $categories = Category::select(['id', 'name', 'is_building'])->get();
         $cities = EntitiesCity::select(['id', 'name'])->get();
-        return view('auction::admin.auctions.edit', compact('cities', 'categories', 'auction'));
+        return view('auction::admin.auctions.edit', compact('cities', 'categories', 'auction','coordinate'));
     }
 
     /**

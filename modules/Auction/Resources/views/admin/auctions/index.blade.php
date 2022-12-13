@@ -47,10 +47,16 @@
                             </td>
                             <td class="table-report__action w-56">
                                 <div class="flex justify-center items-center">
+
+                                    <a class="flex items-center mr-3"
+                                        href="{{ route('dashboard.media.index', $auction->estate->id) }}">
+                                        <i data-feather="check-square" class="w-4 h-4 mr-1"></i>
+                                        {{ __('validation.attributes.media') }}
+                                    </a>§
                                     <a class="flex items-center mr-3"
                                         href="{{ route('dashboard.auction.edit', $auction->uuid) }}">
                                         <i data-feather="check-square" class="w-4 h-4 mr-1"></i>
-                                        {{ __('admin.update', ['attribute' => '']) }}
+                                        {{ __('validation.attributes.media') }}
                                     </a>
                                     <a class="deleteBtn flex items-center text-danger" href="javascript:;"
                                         data-tw-toggle="modal" data-tw-target="#delete-confirmation-modal"

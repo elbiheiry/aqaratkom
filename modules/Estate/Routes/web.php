@@ -11,6 +11,13 @@
 |
 */
 
-Route::prefix('estate')->group(function() {
-    Route::get('/', 'EstateController@index');
-});
+use Illuminate\Support\Facades\Route;
+use Modules\Estate\Http\Controllers\EstateGalleryController;
+
+Route::prefix('dashboard')->name('dashboard.')
+    ->middleware(['auth', 'role:admin'])
+    ->group(function () {
+        Route::resource('estate/{estate}/media', EstateGalleryController::class)->except(['show', 'update', 'edit']);
+
+        // Route::resource("category/{category}/attribute")->except(['index', 'store']);
+    });
