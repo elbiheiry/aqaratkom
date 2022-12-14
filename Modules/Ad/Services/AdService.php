@@ -101,6 +101,22 @@ class AdService
             ->thenReturn()
             ->paginate(50);
     }
+    public  function getAdminAll()
+    {
+        return app(Pipeline::class)
+            ->send(Ad::select(['estate_id', 'uuid', 'type', 'views', 'accepted_at', 'price', 'status', 'owner_name', 'owner_phone'])
+                ->join('estates', 'estates.id', '=', 'auctions.estate_id')
+                ->with([
+                    'estate' => fn ($query) => $query->select(['id',  'title',]),
+                ]))
+            ->through([
+                City::class,
+                Search::class,
+            ])
+            ->thenReturn()
+            ->orderBy('ads.created_at', 'DESC')
+            ->paginate(15);
+    }
     public function updateStatus(Ad $ad, string $status)
     {
         $ad->update(['status' => $status]);

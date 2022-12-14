@@ -27,6 +27,8 @@ class Ad extends Model
         'price',
         'is_dependable',
         'accepted_at',
+        'owner_name',
+        'owner_phone'
     ];
     protected $casts = [
         'status' => AdStatusEnum::class,

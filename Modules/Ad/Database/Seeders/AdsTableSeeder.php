@@ -29,7 +29,7 @@ class AdsTableSeeder extends Seeder
                 'attributes.values',
             ])
             ->get();
-        $users = User::select(['id'])->get();
+        $users = User::select(['id', 'name', 'phone'])->get();
         $estateService = new EstateService();
         $cities = City::select(['id'])->get();
         for ($i = 0; $i < 400; $i++) {
@@ -54,9 +54,12 @@ class AdsTableSeeder extends Seeder
             $types = ['rent', 'sell'];
             $statuses = ['pending', 'approved', 'cancelled', 'closed'];
             $status = $statuses[rand(0, 3)];
+            $user = $users->random();
             Ad::create([
                 'uuid' => Str::uuid(),
-                'user_id' => $users->random()->id,
+                'user_id' => $user->id,
+                'owner_name' => $user->name,
+                'owner_phone' => $user->phone,
                 'estate_id' => $estate->id,
                 'type' => $types[rand(0, 1)],
                 'status' => $status,
@@ -69,5 +72,4 @@ class AdsTableSeeder extends Seeder
         //each category will have 10 ads  with different statuses
         // $this->call("OthersTableSeeder");
     }
-
 }

@@ -16,7 +16,7 @@ return new class extends Migration
         Schema::create('ads', function (Blueprint $table) {
             $table->id();
             $table->uuid()->unique();
-            $table->foreignId('user_id')->cascadeOnDelete()->constrained();
+            $table->foreignId('user_id')->nullable()->cascadeOnDelete()->constrained();
             $table->foreignId('estate_id')->cascadeOnDelete()->constrained();
             $table->enum('type', ['sell', 'rent']);
             $table->enum('status', ['pending', 'approved', 'cancelled', 'closed'])->default('pending');
@@ -25,6 +25,8 @@ return new class extends Migration
             $table->boolean('is_dependable')->default(false);
             $table->dateTime('accepted_at')->nullable();
             $table->unique(['user_id', 'estate_id']);
+            $table->string('owner_name');
+            $table->string('owner_phone');
             $table->timestamps();
         });
     }
