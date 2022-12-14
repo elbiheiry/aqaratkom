@@ -182,6 +182,66 @@
         <li>
             <a href="javascript:;" @class([
                 'side-menu',
+                'side-menu--active' =>
+                    request()->routeIs('dashboard.ad-visit.*') ||
+                    request()->routeIs('dashboard.ad-report.*') ||
+                    request()->routeIs('dashboard.ad.*'),
+                ' side-menu--open' =>
+                    request()->routeIs('dashboard.ad-visit.*') ||
+                    request()->routeIs('dashboard.ad-report.*') ||
+                    request()->routeIs('dashboard.ad.*'),
+            ])>
+                <div class="side-menu__icon">
+                    <i data-feather="map-pin"></i>
+                </div>
+                <div class="side-menu__title">
+                    {{ __('sidebar.estates') }}
+                    <div class="side-menu__sub-icon ">
+                        <i data-feather="chevron-down"></i>
+                    </div>
+                </div>
+            </a>
+            <ul @class([
+                'side-menu__sub-open' =>
+                    request()->routeIs('dashboard.ad-visit.*') ||
+                    request()->routeIs('dashboard.ad-report.*') ||
+                    request()->routeIs('dashboard.ad.*'),
+            ])>
+
+                <li>
+                    <a href="{{ route('dashboard.ad.index') }}" @class([
+                        'side-menu',
+                        'side-menu--active' => request()->routeIs('dashboard.ad.*'),
+                    ])>
+                        <div class="side-menu__icon"> <i data-feather="map-pin"></i> </div>
+                        <div class="side-menu__title"> {{ __('sidebar.estates') }} </div>
+                    </a>
+                </li>
+                <li>
+                    <a href="{{ route('dashboard.ad-report.index') }}" @class([
+                        'side-menu',
+                        'side-menu--active' => request()->routeIs('dashboard.ad-report.*'),
+                    ])>
+                        <div class="side-menu__icon"> <i data-feather="x-circle"></i> </div>
+                        <div class="side-menu__title"> {{ __('sidebar.reports') }} </div>
+                    </a>
+                </li>
+                <li>
+                    <a href="{{ route('dashboard.ad-visit.index') }}" @class([
+                        'side-menu',
+                        'side-menu--active' => request()->routeIs('dashboard.ad-visit.*'),
+                    ])>
+                        <div class="side-menu__icon"> <i data-feather="file-text"></i> </div>
+                        <div class="side-menu__title"> {{ __('sidebar.visits') }} </div>
+                    </a>
+                </li>
+                <li>
+
+            </ul>
+        </li>
+        <li>
+            <a href="javascript:;" @class([
+                'side-menu',
                 'side-menu--active' => request()->routeIs('dashboard.page.*'),
                 ' side-menu--open' => request()->routeIs('dashboard.page.*'),
             ])>

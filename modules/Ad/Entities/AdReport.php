@@ -9,10 +9,10 @@ class AdReport extends Model
 {
     use HasFactory;
 
-    protected $fillable = ['name', 'phone', 'email', 'description'];
+    protected $fillable = ['name', 'phone', 'email', 'description', 'ad_id'];
 
-    protected static function newFactory()
+    public function ad()
     {
-        return \Modules\Ad\Database\factories\AdReportFactory::new();
+        return $this->belongsTo(Ad::class);
     }
 }

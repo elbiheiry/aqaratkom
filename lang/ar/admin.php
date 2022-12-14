@@ -144,5 +144,6 @@ return [
     ],
     'auction' => 'مزاد',
     'yes' => 'نعم ، موافق',
-    'terminate' => 'اغلاق'
+    'terminate' => 'اغلاق',
+    'estate' => 'عقار'
 ];
