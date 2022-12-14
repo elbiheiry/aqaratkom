@@ -51,7 +51,7 @@ class ProfileController extends Controller
     public function updatePhone(ChangePhoneRequest $request)
     {
         return response()->json([
-            'code' => AuthService::changePhoneNumber($request->phone)->code,
+            'code' => (string)AuthService::changePhoneNumber($request->phone)->code,
         ]);
     }
     public function verifyNewNumber(VerifyNewPhoneRequest $request)

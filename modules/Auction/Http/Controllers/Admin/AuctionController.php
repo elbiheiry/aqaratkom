@@ -98,7 +98,8 @@ class AuctionController extends Controller
         );
         $categories = Category::select(['id', 'name', 'is_building'])->get();
         $cities = EntitiesCity::select(['id', 'name'])->get();
-        return view('auction::admin.auctions.edit', compact('cities', 'categories', 'auction','coordinate'));
+        $model = $auction;
+        return view('auction::admin.auctions.edit', compact('cities', 'categories', 'model', 'coordinate'));
     }
 
     /**

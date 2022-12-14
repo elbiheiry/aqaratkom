@@ -11,8 +11,8 @@
 
         <div class="intro-y col-span-12 lg:col-span-6">
             <!-- BEGIN: Validation Form -->
-            <form id="admin-form" action="{{ route('dashboard.auction.update', ['auction' => $auction->uuid]) }}"
-                method="POST" enctype="multipart/form-data">
+            <form id="admin-form" action="{{ route('dashboard.auction.update', ['auction' => $model->uuid]) }}" method="POST"
+                enctype="multipart/form-data">
                 @method('PUT')
                 @csrf
                 @include('auction::admin.auctions.form')

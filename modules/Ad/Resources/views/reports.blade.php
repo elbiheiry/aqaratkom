@@ -53,7 +53,7 @@
                                     <a class="flex items-center mr-3"
                                         href="{{ route('dashboard.ad.show', $request->ad->uuid) }}">
                                         <i data-feather="check-square" class="w-4 h-4 mr-1"></i>
-                                        {{ __('admin.estate') }}
+                                        {{ __('admin.estate_details') }}
                                     </a>
                                 </div>
                             </td>

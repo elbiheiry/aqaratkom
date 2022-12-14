@@ -145,5 +145,6 @@ return [
     'auction' => 'مزاد',
     'yes' => 'نعم ، موافق',
     'terminate' => 'اغلاق',
-    'estate' => 'عقار'
+    'estate' => 'عقار',
+    'estate_details' => 'تفاصيل عقار ',
 ];
