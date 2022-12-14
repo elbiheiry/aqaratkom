@@ -13,6 +13,19 @@
 
 
 use Illuminate\Support\Facades\Route;
+use Modules\Ad\Http\Controllers\Admin\AdController;
+use Modules\Ad\Http\Controllers\Admin\AdReportController;
+use Modules\Ad\Http\Controllers\Admin\AdVisitController;
 
 Route::get('share-ad/{ad}', function () {
 })->name('share-ad');
+
+Route::prefix('dashboard')->name('dashboard.')
+    ->middleware(['auth', 'role:admin', 'permission:manage-ads'])
+    ->group(function () {
+        Route::resource('ad', AdController::class);
+        Route::resource('ad-visit', AdVisitController::class)->only(['index', 'destroy'])
+            ->parameter('ad-visit', 'visit');
+        Route::resource('ad-report', AdReportController::class)->only(['index', 'destroy'])
+            ->parameter('ad-report', 'report');
+    });

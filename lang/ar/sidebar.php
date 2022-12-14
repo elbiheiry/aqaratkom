@@ -37,5 +37,8 @@ return [
     "ad_fees" => 'رسوم الاعلانات',
     'transactions' => 'المعاملات المالية',
     'auctions' => 'المزادات',
-    'auction_requests' => 'طلبات المزاد'
+    'auction_requests' => 'طلبات المزاد',
+    'estates' => 'عقارات',
+    'reports' => 'ابلاغ عن العقارات',
+    'visits' => 'زيارات العقار'
 ];

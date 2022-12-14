@@ -3,6 +3,7 @@
 namespace Modules\Ad\Http\Controllers\Api;
 
 use App\Helpers\FavoriteTrait;
+use App\Helpers\JsonResponseMessages;
 use Illuminate\Contracts\Support\Renderable;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
@@ -47,9 +48,11 @@ class AdController extends Controller
     public function visit(AdVisitRequest $request, Ad $ad)
     {
         $ad->visits()->create($request->validated());
+        return JsonResponseMessages::created();
     }
     public function report(AdReportRequest $request, Ad $ad)
     {
         $ad->reports()->create($request->validated());
+        return JsonResponseMessages::created();
     }
 }

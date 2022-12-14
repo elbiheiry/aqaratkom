@@ -9,10 +9,10 @@ class AdVisit extends Model
 {
     use HasFactory;
 
-    protected $fillable = ['name', 'phone', 'email'];
+    protected $fillable = ['name', 'phone', 'email', 'ad_id'];
 
-    protected static function newFactory()
+    public function ad()
     {
-        return \Modules\Ad\Database\factories\AdVisitFactory::new();
+        return $this->belongsTo(Ad::class, 'ad_id');
     }
 }

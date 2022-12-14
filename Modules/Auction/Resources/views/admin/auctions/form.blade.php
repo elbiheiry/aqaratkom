@@ -127,8 +127,7 @@
             {{-- <span class="sm:ml-auto mt-1 sm:mt-0 text-xs text-slate-500">Required, at least 3 characters</span> --}}
         </label>
         <input id="validation-form-1" type="number" name="estate[bedroom]" class="form-control" placeholder=""
-            min="1" value="{{ isset($auction) ? $auction->estate->bedroom : old('estate.bedroom') }}"
-            required>
+            min="1" value="{{ isset($auction) ? $auction->estate->bedroom : old('estate.bedroom') }}">
         @error('estate.bedroom')
             <div class="pristine-error text-danger mt-2">{{ $errors->first('estate.bedroom') }}</div>
         @enderror
@@ -151,7 +150,7 @@
             {{-- <span class="sm:ml-auto mt-1 sm:mt-0 text-xs text-slate-500">Required, at least 3 characters</span> --}}
         </label>
         <input id="validation-form-1" type="number" name="estate[age]" class="form-control" placeholder=""
-            min="1" value="{{ isset($auction) ? $auction->estate->age : old('estate.age') }}" required>
+            min="1" value="{{ isset($auction) ? $auction->estate->age : old('estate.age') }}">
         @error('estate.age')
             <div class="pristine-error text-danger mt-2">{{ $errors->first('estate.age') }}</div>
         @enderror
@@ -163,8 +162,7 @@
             {{-- <span class="sm:ml-auto mt-1 sm:mt-0 text-xs text-slate-500">Required, at least 3 characters</span> --}}
         </label>
         <input id="validation-form-1" type="number" name="estate[bedroom]" class="form-control" placeholder=""
-            min="1" value="{{ isset($auction) ? $auction->estate->bedroom : old('estate.bedroom') }}"
-            required>
+            min="1" value="{{ isset($auction) ? $auction->estate->bedroom : old('estate.bedroom') }}">
         @error('estate.bedroom')
             <div class="pristine-error text-danger mt-2">{{ $errors->first('estate.bedroom') }}</div>
         @enderror
@@ -187,7 +185,7 @@
             {{-- <span class="sm:ml-auto mt-1 sm:mt-0 text-xs text-slate-500">Required, at least 3 characters</span> --}}
         </label>
         <input id="validation-form-1" type="number" name="estate[age]" class="form-control" placeholder=""
-            min="1" value="{{ isset($auction) ? $auction->estate->age : old('estate.age') }}" required>
+            min="1" value="{{ isset($auction) ? $auction->estate->age : old('estate.age') }}">
         @error('estate.age')
             <div class="pristine-error text-danger mt-2">{{ $errors->first('estate.age') }}</div>
         @enderror
