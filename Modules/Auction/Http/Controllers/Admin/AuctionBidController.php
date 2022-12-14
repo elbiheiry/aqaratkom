@@ -17,7 +17,8 @@ class AuctionBidController extends Controller
      */
     public function index(Auction $auction)
     {
-        return view('auction::index', compact('auction'));
+        $bids = $auction->bids;
+        return view('auction::index', compact('auction', 'bids'));
     }
 
     /**
