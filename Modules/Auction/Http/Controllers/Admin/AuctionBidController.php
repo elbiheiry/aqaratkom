@@ -7,6 +7,7 @@ use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 use Modules\Auction\Entities\Auction;
 use Modules\Auction\Entities\Bid;
+use Modules\Auction\Http\Requests\BidStoreRequest;
 
 class AuctionBidController extends Controller
 {
@@ -35,9 +36,10 @@ class AuctionBidController extends Controller
      * @param int $id
      * @return Renderable
      */
-    public function update(Request $request, Auction $auction, Bid $bid)
+    public function update(BidStoreRequest $request, Auction $auction, Bid $bid)
     {
-        $bid->update();
+        //check bid is high
+        $bid->update($request->validated());
     }
 
     /**
