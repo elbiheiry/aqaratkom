@@ -21,7 +21,7 @@ class City extends Model
      */
     public function resolveRouteBinding($value, $field = null)
     {
-        return $this->select(['id', 'name'])->where('id', $value)->firstOrFail();
+        return $this->select(['id', 'name', 'lat', 'long'])->where('id', $value)->firstOrFail();
     }
     /**
      * Undocumented function
