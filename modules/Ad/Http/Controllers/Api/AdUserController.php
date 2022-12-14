@@ -48,7 +48,7 @@ class AdUserController extends Controller
         $adDto = new AdDto(
             $request->get('type'),
             $request->get('price'),
-            auth()->id(),
+            auth()->user(),
         );
         $estateDto = new EstateDto(
             $request->get('estate'),
@@ -92,7 +92,7 @@ class AdUserController extends Controller
         $adDto = new AdDto(
             $request->get('type'),
             $request->get('price'),
-            auth()->id(),
+            auth()->user(),
         );
         $estateDto = new EstateDto(
             $request->get('estate'),
@@ -132,5 +132,10 @@ class AdUserController extends Controller
         \abort_if($media->estate_id != $ad->estate_id, 404);
         $media->delete();
         return JsonResponseMessages::deleted();
+    }
+    public function refresh(Ad $ad)
+    {
+        $ad->update(['accepted_at' => now()->toDateTimeString()]);
+        return JsonResponseMessages::updated();
     }
 }

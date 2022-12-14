@@ -46,7 +46,7 @@
                                 <a href="" class="font-medium whitespace-nowrap">{{ $auction->status }}</a>
                             </td>
                             <td class="table-report__action w-56">
-                                <div class="flex justify-center items-center">
+                                <div class="flex justify-start items-center">
 
                                     <a class="flex items-center mr-3"
                                         href="{{ route('dashboard.media.index', $auction->estate->id) }}">

@@ -12,9 +12,9 @@ class InvalidOtpException extends Exception
      *
      * @return \Illuminate\Http\Response
      */
-    
+
     public function render()
     {
-        return response(["message" => "Invalid otp"], Response::HTTP_BAD_REQUEST);
+        return response(["message" => __('auth.verification_code_is_not_found')], Response::HTTP_BAD_REQUEST);
     }
 }

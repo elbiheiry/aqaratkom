@@ -27,4 +27,5 @@ Route::middleware('auth:sanctum')->prefix('user')->name('user.')->group(function
     Route::post('ad/{ad}/active', [AdUserController::class, 'active']);
     Route::post('ad/{ad}/unactive', [AdUserController::class, 'unactive']);
     Route::post('ad/{ad}/media/{media}', [AdUserController::class, 'deleteMedia']);
+    Route::post('ad/{ad}/refresh', [AdUSerController::class, 'refresh']);
 });
