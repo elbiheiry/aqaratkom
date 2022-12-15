@@ -1,3 +1,4 @@
+                {{ dump($errors) }}
                 <div class="input-form">
                     <label for="validation-form-1" class="form-label w-full flex flex-col sm:flex-row">
                         {{ __('validation.attributes.name') }}

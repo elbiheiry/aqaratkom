@@ -37,8 +37,8 @@
             <label for="icon" class="col-md-2 col-form-label">{{ __('validation.attributes.icon') }}</label>
             <div class="col-md-10">
                 <input class="form-control @error('icon') is-invalid @enderror" type="file" accept="image/*"
-                    id="icon_input" name="icon">
-                @error('image')
+                    id="icon_input" name="icon" required>
+                @error('icon')
                     <span class="invalid-feedback" role="alert">
                         {{ $message }}
                     </span>
@@ -61,8 +61,8 @@
             <label for="background" class="col-md-2 col-form-label">{{ __('validation.attributes.background') }}</label>
             <div class="col-md-10">
                 <input class="form-control @error('background') is-invalid @enderror" type="file" accept="image/*"
-                    id="back_input" name="background">
-                @error('image')
+                    id="back_input" name="background" required>
+                @error('background')
                     <span class="invalid-feedback" role="alert">
                         {{ $message }}
                     </span>

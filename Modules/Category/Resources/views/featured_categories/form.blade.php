@@ -69,8 +69,8 @@
                                 class="col-md-2 col-form-label">{{ __('validation.attributes.background') }}</label>
                             <div class="col-md-10">
                                 <input class="form-control @error('background') is-invalid @enderror" type="file"
-                                    accept="image/*" id="back_input" name="background">
-                                @error('image')
+                                    accept="image/*" id="back_input" name="background" required>
+                                @error('background')
                                     <span class="invalid-feedback" role="alert">
                                         {{ $message }}
                                     </span>

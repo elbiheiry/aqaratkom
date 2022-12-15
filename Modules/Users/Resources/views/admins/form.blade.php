@@ -52,4 +52,7 @@
                                 {{ $role->name }}</option>
                         @endforeach
                     </select>
+                    @error('roles')
+                        <div class="pristine-error text-danger mt-2">{{ $errors->first('roles') }}</div>
+                    @enderror
                 </div>
