@@ -3,7 +3,8 @@
 @section('content')
     <div class="grid grid-cols-12 gap-6 mt-5">
         <div class="intro-y col-span-12 flex flex-wrap sm:flex-nowrap items-center mt-2">
-            <a href="#" class="btn btn-primary shadow-md mr-2">{{ __('admin.add', ['attribute' => '']) }}</a>
+            <a href="{{ route('dashboard.attribute.create', ['category' => $category->id]) }}"
+                class="btn btn-primary shadow-md mr-2">{{ __('admin.add', ['attribute' => '']) }}</a>
         </div>
         <!-- BEGIN: Data List -->
 
@@ -24,78 +25,21 @@
                             <tr class="intro-x">
 
                                 <td class="w-40">
-                                    <input id="validation-form-1" type="text" name="title" class="form-control"
-                                        placeholder="رياض" minlength="3" maxlength="120" value="{{ $attribute->name }}"
-                                        required>
+                                    {{ $attribute->name }}
                                 </td>
-                                <td class="w-40" id="attr-{{ $loop->index }}">
+                                <td class="w-40">
+                                    {{ __('admin.attribute_type')[$attribute->type] }}
                                     <input type="hidden" name="attribute[{{ $loop->index }}][id]"
                                         value="{{ $attribute->id }}" />
-                                    <div class="flex flex-col sm:flex-row mt-2">
-                                        <div class="form-check mr-2">
-                                            <input id="radio-switch-4" class="form-check-input attribute-type"
-                                                type="radio" {{ $attribute->type == 'number' ? 'checked' : '' }}
-                                                data-id="{{ $loop->index }}" data-attribute-id="{{ $attribute->id }}"
-                                                name="attribute[{{ $loop->index }}][type]" value="number">
-                                            <label class="form-check-label"
-                                                for="radio-switch-4">{{ __('admin.attribute_type.number') }}</label>
-                                        </div>
-                                        <div class="form-check mr-2 mt-2 sm:mt-0">
-                                            <input id="radio-switch-5" class="form-check-input attribute-type"
-                                                type="radio" name="attribute[{{ $loop->index }}][type]"
-                                                data-id="{{ $loop->index }}" data-attribute-id="{{ $attribute->id }}"
-                                                {{ $attribute->type == 'string' ? 'checked' : '' }} value="string">
-                                            <label class="form-check-label"
-                                                for="radio-switch-5">{{ __('admin.attribute_type.string') }}</label>
-                                        </div>
-                                        <div class="form-check mr-2 mt-2 sm:mt-0">
-                                            <input id="radio-switch-6" class="form-check-input attribute-type"
-                                                type="radio" name="attribute[{{ $loop->index }}][type]"
-                                                data-id="{{ $loop->index }}" data-attribute-id="{{ $attribute->id }}"
-                                                {{ $attribute->type == 'radio' ? 'checked' : '' }} value="radio">
-                                            <label class="form-check-label"
-                                                for="radio-switch-6">{{ __('admin.attribute_type.radio') }}</label>
-                                        </div>
-                                        <div class="form-check mr-2 mt-2 sm:mt-0">
-                                            <input id="radio-switch-6" class="form-check-input attribute-type"
-                                                type="radio" name="attribute[{{ $loop->index }}][type]"
-                                                data-id="{{ $loop->index }}" data-attribute-id="{{ $attribute->id }}"
-                                                {{ $attribute->type == 'select' ? 'checked' : '' }} value="select">
-                                            <label class="form-check-label"
-                                                for="radio-switch-6">{{ __('admin.attribute_type.select') }}</label>
-                                        </div>
-                                    </div>
-                                    @if (count($attribute->values) && $attribute->type == 'select')
-                                        <div class="attributes-container w-40 mt-5" id="values-{{ $loop->index }}">
-                                            <div class="flex justify-center items-center mb-2">
-                                                <h1 class="">الخيارات</h1><a href="#"
-                                                    class="btn btn-primary shadow-md mr-2 add-value"
-                                                    data-id="{{ $loop->index }}">{{ __('admin.add', ['attribute' => '']) }}</a>
-                                            </div>
-                                            @foreach ($attribute->values as $key => $value)
-                                                <div class="attributes mb-2 flex justify-center items-center">
-                                                    <input type="hidden"
-                                                        name="attribute[{{ $loop->parent->index }}][values][{{ $key }}][id]"
-                                                        value="{{ $attribute->id }}" />
-                                                    <input id="validation-form-1" type="text"
-                                                        name="attribute[{{ $loop->parent->index }}][values][{{ $key }}][value]"
-                                                        class="form-control" placeholder="" minlength="1" maxlength="120"
-                                                        value="{{ $value->value }}" required>
-                                                    <a class="deleteBtn flex items-center text-danger" href="javascript:;"
-                                                        data-tw-toggle="modal" data-tw-target="#delete-confirmation-modal"
-                                                        data-id="{{ $attribute->id }}">
-                                                        <i data-feather="trash-2" class="w-4 h-4 mr-1"></i>
-                                                        {{ __('admin.delete', ['attribute' => '']) }}
-                                                    </a>
-                                                </div>
-                                            @endforeach
-
-                                        </div>
-                                    @endif
                                 </td>
 
                                 <td class="table-report__action w-20">
                                     <div class="flex justify-center items-center">
+                                        <a class="flex items-center mr-3"
+                                            href="{{ route('dashboard.attribute.edit', ['category' => $category->id, 'attribute' => $attribute->id]) }}">
+                                            <i data-feather="check-square" class="w-4 h-4 mr-1"></i>
+                                            {{ __('admin.update', ['attribute' => '']) }}
+                                        </a>
                                         <a class="deleteBtn flex items-center text-danger" href="javascript:;"
                                             data-tw-toggle="modal" data-tw-target="#delete-confirmation-modal"
                                             data-id="{{ $attribute->id }}">
@@ -109,15 +53,14 @@
                     </form>
                 </tbody>
             </table>
-            <div id="delete-confirmation-modal" class="modal" tabindex="-1" aria-hidden="true"
-                style="padding-left: 0px;">
+            <div id="delete-confirmation-modal" class="modal" tabindex="-1" aria-hidden="true" style="padding-left: 0px;">
                 <div class="modal-dialog">
                     <div class="modal-content">
                         <div class="modal-body p-0">
                             <div class="p-5 text-center">
-                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24"
-                                    viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
-                                    stroke-linecap="round" stroke-linejoin="round"
+                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+                                    fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
+                                    stroke-linejoin="round"
                                     class="feather feather-x-circle w-16 h-16 text-danger mx-auto mt-3">
                                     <circle cx="12" cy="12" r="10"></circle>
                                     <line x1="15" y1="9" x2="9" y2="15"></line>
