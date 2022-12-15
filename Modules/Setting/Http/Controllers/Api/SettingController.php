@@ -19,10 +19,15 @@ class SettingController extends Controller
             ...$contactUsSettings, ...$auctionSettings
         ];
         $formattedSettings = [];
-        foreach ($settings as $setting) {
-            $formattedSettings[$setting['key']] = $setting['value'];
-        }
 
+        foreach ($settings as $setting) {
+            if ($setting['key'] == 'auction_document')
+                $formattedSettings[$setting['key']] = asset($setting['value']);
+            else
+                $formattedSettings[$setting['key']] = $setting['value'];
+        }
+        // $formattedSettings['indicators']='https://www.aqarsas.com/indicators';
+        $formattedSettings['indicators'] = '';
         return response()->json($formattedSettings);
     }
 }
