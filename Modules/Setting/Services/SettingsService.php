@@ -8,6 +8,10 @@ use Modules\Setting\Entities\Settings;
 
 class SettingsService
 {
+    public static function __callStatic($name, $arguments)
+    {
+        return (new self())->$name($arguments);
+    }
     public function update(string $group, SettingsCollectionDTO $settingsCollectionDTO)
     {
         Settings::upsert($settingsCollectionDTO->format($group), ['key']);
@@ -29,5 +33,9 @@ class SettingsService
     public function get(string $group): array
     {
         return $this->cache()[$group];
+    }
+    protected function getContactPhone()
+    {
+        return $this->get('contact-us')['phone']['value'];
     }
 }

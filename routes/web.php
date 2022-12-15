@@ -5,6 +5,7 @@ use App\Notifications\AdIsAcceptedNotification;
 use App\Services\MsegatService;
 use Illuminate\Support\Facades\Route;
 use Modules\Auth\Entities\User;
+use Modules\Setting\Services\SettingsService;
 
 /*
 |--------------------------------------------------------------------------
