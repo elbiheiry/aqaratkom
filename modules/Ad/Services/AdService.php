@@ -173,6 +173,7 @@ class AdService
     {
         $this->updateStatus($ad, 'approved');
         $ad->accepted_at = now();
+        $ad->is_dependable = true;
         if ($ad->owner->type != 'admin')
             $ad->owner->notify(new AdIsAcceptedNotification($ad->owner->mobile_token));
         $ad->save();
