@@ -3,15 +3,56 @@
 @section('content')
     <div class="grid grid-cols-12 gap-6 mt-5">
         <div class="intro-y col-span-12 flex flex-wrap sm:flex-nowrap items-center mt-2">
-            <a href="{{ route('dashboard.auction.create') }}"
+            <a href="{{ route('dashboard.ad.create') }}"
                 class="btn btn-primary shadow-md mr-2">{{ __('admin.add', ['attribute' => '']) }}</a>
             <div class="w-full sm:w-auto mt-3 sm:mt-0 sm:ml-auto md:ml-0">
                 <div class="w-56 relative text-slate-500">
                     <input id="search" type="text" class="form-control w-56 box pr-10" value="{{ request()->search }}"
                         placeholder="{{ __('admin.search') }}">
                     <i class="w-4 h-4 absolute my-auto inset-y-0 mr-3 right-0" data-feather="search"></i>
+
                 </div>
+
             </div>
+            <div class=" mr-2 ml-2 w-56 pb-6">
+                <label for="category-select" class="form-label">{{ __('validation.attributes.category') }}</label>
+                <select data-placeholder="Select your favorite actors" name="category" class="tom-select w-full"
+                    id="category">
+                    <option value=""></option>
+                    @foreach ($categories as $category)
+                        <option value="{{ $category->id }}" data-check="{{ $category->is_building }}"
+                            {{ request('category') == $category->id ? 'selected' : '' }}>
+                            {{ $category->name }}</option>
+                    @endforeach
+                </select>
+            </div>
+            <div class=" mr-2 ml-2 w-56 pb-6">
+                <label for="category-select" class="form-label">{{ __('validation.attributes.city') }}</label>
+                <select data-placeholder="Select your favorite actors" name="city" class="tom-select w-full"
+                    id="city">
+                    <option value=""></option>
+                    @foreach ($cities as $city)
+                        <option value="{{ $city->id }}" data-check="{{ $city->is_building }}"
+                            {{ request('city') == $city->id ? 'selected' : '' }}>
+                            {{ $city->name }}</option>
+                    @endforeach
+                </select>
+            </div>
+            <div class="w-56 pb-6">
+                <label for="type" class="form-label">{{ __('admin.ad_type.main') }}</label>
+                <select data-placeholder="Select your favorite actors" name="type" class="tom-select w-full"
+                    id="type">
+                    <option></option>
+                    <option value="sell"{{ request('type') == 'sell' ? 'selected' : '' }}>{{ __('admin.ad_type.sell') }}
+                    </option>
+                    <option value="rent"{{ request('type') == 'rent' ? 'selected' : '' }}>{{ __('admin.ad_type.rent') }}
+                    </option>
+
+                </select>
+            </div>
+            <button onclick="search()" class="btn btn-primary shadow-md mr-2">{{ __('admin.search') }}</button>
+            <button onclick="reset()" class="btn btn-danger shadow-md mr-2">{{ __('admin.clear') }}</button>
+
         </div>
         <!-- BEGIN: Data List -->
         <div class="intro-y col-span-12 overflow-auto lg:overflow-visible">
@@ -19,59 +60,56 @@
                 <thead>
                     <tr>
                         <th class="text-center whitespace-nowrap">{{ __('validation.attributes.title') }}</th>
-                        <th class="text-center whitespace-nowrap">{{ __('validation.attributes.initial_price') }}</th>
-                        <th class="text-center whitespace-nowrap">{{ __('validation.attributes.top_price') }}</th>
-                        <th class="text-center whitespace-nowrap">{{ __('validation.attributes.end_at') }}</th>
+                        <th class="text-center whitespace-nowrap">{{ __('admin.ad_type.main') }}</th>
+                        <th class="text-center whitespace-nowrap">{{ __('validation.attributes.price') }}</th>
+                        <th class="text-center whitespace-nowrap">{{ __('validation.attributes.category') }}</th>
+                        <th class="text-center whitespace-nowrap">{{ __('validation.attributes.city') }}</th>
                         <th class="text-center whitespace-nowrap">{{ __('admin.status') }}</th>
                         <th class="text-center whitespace-nowrap">{{ __('admin.actions') }}</th>
                     </tr>
                 </thead>
                 <tbody class="text-center">
-                    @foreach ($auctions as $auction)
+                    @foreach ($ads as $ad)
                         <tr class="intro-x">
 
                             <td class="w-40">
-                                <a href="" class="font-medium whitespace-nowrap">{{ $auction->estate->title }}</a>
+                                {{ $ad->estate->title }}
                             </td>
                             <td class="w-40">
-                                <a href="" class="font-medium whitespace-nowrap">{{ $auction->initial_price }}</a>
+                                {{ __('admin.ad_type')[$ad->type->value] }}
                             </td>
                             <td class="w-40">
-                                <a href="" class="font-medium whitespace-nowrap">{{ $auction->top_price }}</a>
+                                {{ $ad->price }}
                             </td>
                             <td class="w-40">
-                                <a href="" class="font-medium whitespace-nowrap">{{ $auction->end_at }}</a>
+                                {{ $ad->estate->category->name }}
                             </td>
                             <td class="w-40">
-                                <a href="" class="font-medium whitespace-nowrap">{{ $auction->status }}</a>
+                                {{ $ad->estate->city->name }}
+                            </td>
+                            <td class="w-40">
+                                {{ __('admin.approved_statuses')[$ad->status->value] }}
                             </td>
                             <td class="table-report__action w-56">
                                 <div class="flex justify-start items-center">
 
                                     <a class="flex items-center mr-3"
-                                        href="{{ route('dashboard.media.index', $auction->estate->id) }}">
-                                        <i data-feather="check-square" class="w-4 h-4 mr-1"></i>
-                                        {{ __('validation.attributes.media') }}
+                                        href="{{ route('dashboard.media.index', $ad->estate->id) }}"
+                                        title="{{ __('validation.attributes.media') }}">
+                                        <i data-feather="film" class="w-4 h-4 mr-1"></i>
+
                                     </a>
-                                    <a class="flex items-center mr-3"
-                                        href="{{ route('dashboard.auction.edit', $auction->uuid) }}">
+                                    <a class="flex items-center mr-3" href="{{ route('dashboard.ad.edit', $ad->uuid) }}"
+                                        title="{{ __('admin.update', ['attribute' => '']) }}">
                                         <i data-feather="check-square" class="w-4 h-4 mr-1"></i>
-                                        {{ __('admin.update', ['attribute' => '']) }}
                                     </a>
-                                    <a class="deleteBtn flex items-center text-danger" href="javascript:;"
+                                    <a class="deleteBtn flex items-center text-danger mr-3" href="javascript:;"
                                         data-tw-toggle="modal" data-tw-target="#delete-confirmation-modal"
-                                        data-id="{{ $auction->uuid }}">
+                                        data-id="{{ $ad->uuid }}"
+                                        title="{{ __('admin.delete', ['attribute' => '']) }}">
                                         <i data-feather="trash-2" class="w-4 h-4 mr-1"></i>
-                                        {{ __('admin.delete', ['attribute' => '']) }}
                                     </a>
-                                    @if (!$auction->is_closed)
-                                        <a class="terminateBtn flex items-center text-danger" href="javascript:;"
-                                            data-tw-toggle="modal" data-tw-target="#terminate-confirmation-modal"
-                                            data-id="{{ $auction->uuid }}">
-                                            <i data-feather="x-circle" class="w-4 h-4 mr-1"></i>
-                                            {{ __('admin.terminate', ['attribute' => '']) }}
-                                        </a>
-                                    @endif
+                                    {{-- accept and decline --}}
                                 </div>
                             </td>
                         </tr>
@@ -152,12 +190,44 @@
                 </div>
             </div>
         </div>
-        {{ $auctions->links('vendor.pagination.tailwind') }}
+        {{ $ads->links('vendor.pagination.tailwind') }}
     </div>
 @endsection
 
 @section('script')
     <script>
+        function reset() {
+            $('#search').val(' ');
+            $('#city').val(' ');
+            $('#category').val(' ');
+            $('#type').val(' ');
+            location.href = '{{ route('dashboard.ad.index') }}';
+        }
+
+        function search() {
+            let searchValue = $('#search').val();
+            let cityValue = $('#city').val();
+            let categoryValue = $('#category').val();
+            let typeValue = $('#type').val();
+            let queryBuilder = [];
+            if (searchValue.length)
+                queryBuilder.push(`search=${searchValue}`);
+            if (cityValue)
+                queryBuilder.push(`city=${cityValue}`);
+            if (categoryValue)
+                queryBuilder.push(`category=${categoryValue}`);
+            if (typeValue)
+                queryBuilder.push(`type=${typeValue}`);
+            let queryParams = '?';
+            for (let index = 0; index < queryBuilder.length; index++) {
+                if (index == queryBuilder.length - 1)
+                    queryParams += `${queryBuilder[index]}`;
+                else
+                    queryParams += `${queryBuilder[index]}&`;
+            }
+            console.log(queryParams);
+            location.href = queryParams;
+        }
         $('#search').on('keyup', function(e) {
             if (e.keyCode === 13) {
                 location.href = '?search=' + $('#search').val();
@@ -166,11 +236,11 @@
 
         $(".deleteBtn").on("click", function() {
             var id = $(this).data('id');
-            $('#deleteForm').attr('action', `/dashboard/auction/${id}`);
+            $('#deleteForm').attr('action', `/dashboard/ad/${id}`);
         });
         $(".terminateBtn").on("click", function() {
             var id = $(this).data('id');
-            $('#terminateForm').attr('action', `/dashboard/auction/${id}/terminate`);
+            $('#terminateForm').attr('action', `/dashboard/ad/${id}/terminate`);
         });
     </script>
 @endsection

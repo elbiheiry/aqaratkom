@@ -226,7 +226,10 @@ return [
         "bedroom"               => 'غرف النوم',
         'is_furniture'          => 'تأثيث',
         'media'                 => 'البوم',
-        'neighborhood'          => 'الواجهة'
+        'neighborhood'          => 'الواجهة',
+        'total'                 => 'الاجمالي',
+        'type'                  => 'نوع',
+        'owner_name'            => 'اسم المالك'
     ],
 
 ];

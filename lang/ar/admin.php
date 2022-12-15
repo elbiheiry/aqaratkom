@@ -52,6 +52,7 @@ return [
         'accepted'  => 'تمت الموافقة',
         'approved'  => 'تمت الموافقة',
         'cancelled' => 'تم الالغاء',
+        'declined' => 'تم الالغاء',
         'closed'    => 'مغلق',
         'pending'   => 'جاري المعالجة'
     ],
@@ -147,4 +148,7 @@ return [
     'terminate' => 'اغلاق',
     'estate' => 'عقار',
     'estate_details' => 'تفاصيل عقار ',
+    'bid' => 'مزايدة',
+    'bids' => 'مزادات',
+    'clear' => 'اعادة تعيين'
 ];

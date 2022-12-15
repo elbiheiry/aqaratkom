@@ -17,7 +17,7 @@
             <!-- END: Content -->
         </div>
 
-        @include('admin.layout.components.dark-mode-switcher')
+        {{-- @include('admin.layout.components.dark-mode-switcher') --}}
         {{-- @include('layout.components.main-color-switcher') --}}
 
         <!-- BEGIN: JS Assets-->

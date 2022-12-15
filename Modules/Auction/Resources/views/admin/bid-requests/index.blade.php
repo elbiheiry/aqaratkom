@@ -40,107 +40,14 @@
                             </td>
                             <td class="table-report__action w-56">
                                 <div class="flex justify-center items-center">
-
-                                    {{-- <a class="flex items-center mr-3"
-                                        href="{{ route('dashboard.attribute.index', $request->id) }}">
-                                        <i data-feather="file-text" class="w-4 h-4 mr-1"></i>
-                                        {{ __('admin.attributes') }}
-                                    </a> --}}
-                                    {{-- <a class="flex items-center mr-3"
-                                        href="{{ route('dashboard.request.edit', $request->id) }}">
-                                        <i data-feather="check-square" class="w-4 h-4 mr-1"></i>
-                                        {{ __('admin.update', ['attribute' => '']) }}
-                                    </a> --}}
-                                    <a class="acceptBtn flex items-center text-success" href="javascript:;"
-                                        data-tw-toggle="modal" data-tw-target="#accept-confirmation-modal"
-                                        data-id="{{ $request->id }}">
-                                        <i data-feather="thumbs-up" class="w-4 h-4 ml-1"></i>
-                                        {{ __('admin.approve') }}
-                                    </a>
-                                    <a class="cancelBtn flex items-center text-danger mr-2" href="javascript:;"
-                                        data-tw-toggle="modal" data-tw-target="#cancel-confirmation-modal"
-                                        data-id="{{ $request->id }}">
-                                        <i data-feather="thumbs-down" class="w-4 h-4 ml-1"></i>
-                                        {{ __('admin.cancel') }}
-                                    </a>
+                                    @include('auction::partials.accept-cancel-buttons')
                                 </div>
                             </td>
                         </tr>
                     @endforeach
                 </tbody>
             </table>
-            <div id="cancel-confirmation-modal" class="modal" tabindex="-1" aria-hidden="true" style="padding-left: 0px;">
-                <div class="modal-dialog">
-                    <div class="modal-content">
-                        <div class="modal-body p-0">
-                            <div class="p-5 text-center">
-                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
-                                    fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
-                                    stroke-linejoin="round"
-                                    class="feather feather-x-circle w-16 h-16 text-danger mx-auto mt-3">
-                                    <circle cx="12" cy="12" r="10"></circle>
-                                    <line x1="15" y1="9" x2="9" y2="15"></line>
-                                    <line x1="9" y1="9" x2="15" y2="15"></line>
-                                </svg>
-                                <div class="text-3xl mt-5">{{ __('messages.are_you_sure') }}</div>
-                                <div class="text-slate-500 mt-2">
-                                    <br>
-                                    {{ __('messages.unable_to_redo') }}
-                                </div>
-                            </div>
-                            <div class="px-5 pb-8 text-center">
-                                <form id="cancelForm" action="" method="POST">
-                                    @csrf
-                                    @method('put')
-                                    <button type="button" data-tw-dismiss="modal"
-                                        class="btn btn-outline-secondary w-24 mr-1">
-                                        {{ __('admin.cancel') }}
-                                    </button>
-                                    <button type="submit" class="btn btn-danger w-24" data-id="">
-                                        {{ __('admin.yes') }}
-                                    </button>
-                                </form>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-            <div id="accept-confirmation-modal" class="modal" tabindex="-1" aria-hidden="true" style="padding-left: 0px;">
-                <div class="modal-dialog">
-                    <div class="modal-content">
-                        <div class="modal-body p-0">
-                            <div class="p-5 text-center">
-                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
-                                    fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
-                                    stroke-linejoin="round"
-                                    class="feather feather-x-circle w-16 h-16 text-danger mx-auto mt-3">
-                                    <circle cx="12" cy="12" r="10"></circle>
-                                    <line x1="15" y1="9" x2="9" y2="15"></line>
-                                    <line x1="9" y1="9" x2="15" y2="15"></line>
-                                </svg>
-                                <div class="text-3xl mt-5">{{ __('messages.are_you_sure') }}</div>
-                                <div class="text-slate-500 mt-2">
-                                    <br>
-                                    {{ __('messages.unable_to_redo') }}
-                                </div>
-                            </div>
-                            <div class="px-5 pb-8 text-center">
-                                <form id="acceptForm" action="" method="POST">
-                                    @csrf
-                                    @method('put')
-                                    <button type="button" data-tw-dismiss="modal"
-                                        class="btn btn-outline-secondary w-24 mr-1">
-                                        {{ __('admin.cancel') }}
-                                    </button>
-                                    <button type="submit" class="btn btn-danger w-24" data-id="">
-                                        {{ __('admin.yes', ['attribute' => '']) }}
-                                    </button>
-                                </form>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
+            @include('auction::partials.accept-cancel-modals')
         </div>
         {{ $requests->links('vendor.pagination.tailwind') }}
     </div>
@@ -153,14 +60,6 @@
                 location.href = '?search=' + $('#search').val();
             }
         });
-
-        $(".cancelBtn").on("click", function() {
-            var id = $(this).data('id');
-            $('#cancelForm').attr('action', `/dashboard/bid-request/${id}/cancel`);
-        });
-        $(".acceptBtn").on("click", function() {
-            var id = $(this).data('id');
-            $('#acceptForm').attr('action', `/dashboard/bid-request/${id}/accept`);
-        });
     </script>
+    @include('auction::partials.accept-cancel-scripts')
 @endsection

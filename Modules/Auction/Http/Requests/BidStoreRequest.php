@@ -30,4 +30,16 @@ class BidStoreRequest extends FormRequest
     {
         return true;
     }
+    /**
+     * Prepare the data for validation.
+     *
+     * @return void
+     */
+    protected function prepareForValidation()
+    {
+
+        $this->phone = \str_replace('+9665', '', $this->phone);
+        $this->phone = '+9665' . $this->phone;
+        $this->merge(['phone' => $this->phone]);
+    }
 }
