@@ -108,7 +108,7 @@ class BidService
     public function accept(Bid $bid)
     {
         DB::transaction(function () use ($bid) {
-            $bid->load(['auction' => fn ($query) => $query->select(['id', 'top_price', 'estate_id', 'end_at', 'is_closed'])]);
+            $bid->load(['auction' => fn ($query) => $query->select(['id', 'top_price', 'estate_id', 'end_at', 'is_closed', 'uuid'])]);
             $this->loadArea($bid->auction);
             if ($this->isHigh($bid->auction, $bid->amount))
                 $this->updateAuctionTopPrice($bid->auction, $bid->amount);

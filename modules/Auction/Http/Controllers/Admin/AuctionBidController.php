@@ -8,6 +8,7 @@ use Illuminate\Routing\Controller;
 use Modules\Auction\Entities\Auction;
 use Modules\Auction\Entities\Bid;
 use Modules\Auction\Http\Requests\BidStoreRequest;
+use Modules\Auction\Services\BidService;
 
 class AuctionBidController extends Controller
 {
@@ -17,8 +18,14 @@ class AuctionBidController extends Controller
      */
     public function index(Auction $auction)
     {
-        $bids = $auction->bids;
-        return view('auction::index', compact('auction', 'bids'));
+        $bids = $auction->bids()
+            ->when(request()->get('search'), function ($query, $search) {
+                $query->where('name', 'like', "%$search%")
+                    ->orWhere('phone', 'like', "%$search%")
+                    ->orWhere('national_number', 'like', "%$search%");
+            })
+            ->paginate(15);
+        return view('auction::admin.bids.index', compact('auction', 'bids'));
     }
 
     /**
@@ -28,7 +35,7 @@ class AuctionBidController extends Controller
      */
     public function edit(Auction $auction, Bid $bid)
     {
-        return view('auction::edit', compact('auction', 'bid'));
+        return view('auction::admin.bids.edit', compact('auction', 'bid'));
     }
 
     /**
@@ -39,8 +46,13 @@ class AuctionBidController extends Controller
      */
     public function update(BidStoreRequest $request, Auction $auction, Bid $bid)
     {
+        $bidService = new BidService();
         //check bid is high
         $bid->update($request->validated());
+        if ($bidService->isHigh($auction, (int)$request->amount))
+            $bidService->updateAuctionTopPrice($bid->auction, $request->amount);
+
+        return success_update('bid.index', ['auction' => $auction->uuid]);
     }
 
     /**

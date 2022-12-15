@@ -26,12 +26,12 @@ class BidRequestController extends Controller
     public function accept(Bid $bid)
     {
         $this->service->accept($bid);
-        return \success_update('bid-request.index');
+        return \success_update('bid.index', ['auction' => $bid->auction->uuid]);
     }
     public function cancel(Bid $bid)
     {
         $this->service->cancel($bid);
-        return \success_update('bid-request.index');
+        return \success_update('bid.index', ['auction' => $bid->auction->uuid]);
     }
 
     /**

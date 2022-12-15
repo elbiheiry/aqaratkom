@@ -12,6 +12,7 @@
 */
 
 use Illuminate\Support\Facades\Route;
+use Modules\Auction\Http\Controllers\Admin\AuctionBidController;
 use Modules\Auction\Http\Controllers\Admin\AuctionController;
 use Modules\Auction\Http\Controllers\Admin\BidRequestController;
 
@@ -26,5 +27,6 @@ Route::prefix('dashboard')->name('dashboard.')
         Route::get('bid-request', [BidRequestController::class, 'index'])->name('bid-request.index');
         Route::put('bid-request/{bid}/accept', [BidRequestController::class, 'accept'])->name('bid-request.accept');
         Route::put('bid-request/{bid}/cancel', [BidRequestController::class, 'cancel'])->name('bid-request.cancel');
+        Route::resource('auction/{auction}/bid', AuctionBidController::class);
         // Route::resource("category/{category}/attribute")->except(['index', 'store']);
     });

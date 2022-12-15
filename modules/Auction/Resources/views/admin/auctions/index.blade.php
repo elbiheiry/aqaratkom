@@ -49,8 +49,13 @@
                                 <div class="flex justify-start items-center">
 
                                     <a class="flex items-center mr-3"
-                                        href="{{ route('dashboard.media.index', $auction->estate->id) }}">
+                                        href="{{ route('dashboard.bid.index', ['auction' => $auction->uuid]) }}">
                                         <i data-feather="check-square" class="w-4 h-4 mr-1"></i>
+                                        {{ __('admin.bids') }}
+                                    </a>
+                                    <a class="flex items-center mr-3"
+                                        href="{{ route('dashboard.media.index', $auction->estate->id) }}">
+                                        <i data-feather="film" class="w-4 h-4 mr-1"></i>
                                         {{ __('validation.attributes.media') }}
                                     </a>
                                     <a class="flex items-center mr-3"

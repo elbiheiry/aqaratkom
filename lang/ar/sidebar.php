@@ -40,5 +40,6 @@ return [
     'auction_requests' => 'طلبات المزاد',
     'estates' => 'عقارات',
     'reports' => 'ابلاغ عن العقارات',
-    'visits' => 'زيارات العقار'
+    'visits' => 'زيارات العقار',
+    'ad-requests' => 'طلبات العقارات'
 ];

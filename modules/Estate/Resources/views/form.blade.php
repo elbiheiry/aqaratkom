@@ -21,6 +21,37 @@
         <div class="pristine-error text-danger mt-2">{{ $errors->first('estate.address') }}</div>
     @enderror
 </div>
+@if (request()->routeIs('dashboard.ad.*'))
+    <div class="input-form">
+        <label for="validation-form-1" class="form-label w-full flex flex-col sm:flex-row">
+            {{ __('validation.attributes.price') }}
+            {{-- <span class="sm:ml-auto mt-1 sm:mt-0 text-xs text-slate-500">Required, at least 3 characters</span> --}}
+        </label>
+        <input id="validation-form-1" type="number" name="price" class="form-control" placeholder="" min="1"
+            value="{{ isset($model) ? $model->price : old('price') }}" required>
+        @error('price')
+            <div class="pristine-error text-danger mt-2">{{ $errors->first('price') }}</div>
+        @enderror
+    </div>
+
+    <div class="input-form mt-3">
+        <label for="type" class="form-label">{{ __('admin.ad_type.main') }}</label>
+        <select data-placeholder="Select your favorite actors" name="type" class="tom-select w-full" id="type"
+            required>
+            <option></option>
+            <option value="sell"{{ isset($model) ? ($model->type->value == 'sell' ? 'selected' : '') : '' }}>
+                {{ __('admin.ad_type.sell') }}
+            </option>
+            <option value="rent"{{ isset($model) ? ($model->type->value == 'rent' ? 'selected' : '') : '' }}>
+                {{ __('admin.ad_type.rent') }}
+            </option>
+
+        </select>
+        @error('type')
+            <div class="pristine-error text-danger mt-2">{{ $errors->first('type') }}</div>
+        @enderror
+    </div>
+@endif
 <div class="input-form">
     <label for="validation-form-1" class="form-label w-full flex flex-col sm:flex-row">
         {{ __('validation.attributes.area') }}
@@ -32,7 +63,31 @@
         <div class="pristine-error text-danger mt-2">{{ $errors->first('estate.area') }}</div>
     @enderror
 </div>
-@yield('special-data')
+@if (request()->routeIs('dashboard.auction.create'))
+    <div class="input-form">
+        <label for="validation-form-1" class="form-label w-full flex flex-col sm:flex-row">
+            {{ __('validation.attributes.initial_price') }}
+            {{-- <span class="sm:ml-auto mt-1 sm:mt-0 text-xs text-slate-500">Required, at least 3 characters</span> --}}
+        </label>
+        <input id="validation-form-1" type="number" name="initial_price" class="form-control" placeholder=""
+            min="1" value="{{ isset($model) ? $model->initial_price : old('initial_price') }}" required>
+        @error('initial_price')
+            <div class="pristine-error text-danger mt-2">{{ $errors->first('initial_price') }}</div>
+        @enderror
+    </div>
+
+    <div class="input-form">
+        <label for="validation-form-1" class="form-label w-full flex flex-col sm:flex-row">
+            {{ __('validation.attributes.end_at') }}
+            {{-- <span class="sm:ml-auto mt-1 sm:mt-0 text-xs text-slate-500">Required, at least 3 characters</span> --}}
+        </label>
+        <input id="validation-form-1" type="date" name="end_at" class="form-control" placeholder="" min="1"
+            value="{{ isset($model) ? $model->end_at : old('end_at') }}" required>
+        @error('end_at')
+            <div class="pristine-error text-danger mt-2">{{ $errors->first('end_at') }}</div>
+        @enderror
+    </div>
+@endif
 <div class="input-form">
     <label for="validation-form-1" class="form-label w-full flex flex-col sm:flex-row">
         {{ __('validation.attributes.description') }}

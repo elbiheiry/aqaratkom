@@ -4,6 +4,8 @@ namespace Modules\Ad\Services;
 
 use App\Exceptions\AdIsNotApprovedException;
 use App\Exceptions\AdIsNotClosedException;
+use App\Notifications\AdIsAcceptedNotification;
+use App\Notifications\AdIsCancelledNotification;
 use Illuminate\Pipeline\Pipeline;
 use Illuminate\Support\Facades\DB;
 use Modules\Ad\DataTransferObject\AdDto;
@@ -105,17 +107,19 @@ class AdService
     {
         return app(Pipeline::class)
             ->send(Ad::select(['estate_id', 'uuid', 'type', 'views', 'accepted_at', 'price', 'status', 'owner_name', 'owner_phone'])
-                ->join('estates', 'estates.id', '=', 'auctions.estate_id')
+                ->join('estates', 'estates.id', '=', 'ads.estate_id')
                 ->with([
-                    'estate' => fn ($query) => $query->select(['id',  'title',]),
+                    'estate' => fn ($query) => $query->select(['id',  'title', 'city_id', 'category_id']),
+                    'estate.city' => fn ($query) => $query->select(['id', 'name']),
+                    'estate.category' => fn ($query) => $query->select(['id', 'name'])
                 ]))
             ->through([
                 City::class,
                 Search::class,
+                Type::class,
             ])
             ->thenReturn()
-            ->orderBy('ads.created_at', 'DESC')
-            ->paginate(15);
+            ->orderBy('ads.created_at', 'DESC');
     }
     public function updateStatus(Ad $ad, string $status)
     {
@@ -152,17 +156,31 @@ class AdService
         if ($ad->status != AdStatusEnum::APPROVED) {
             throw new AdIsNotApprovedException();
         }
-        $ad->update(['status' => 'closed']);
+        $this->updateStatus($ad, 'closed');
     }
     public function active(Ad $ad)
     {
         if ($ad->status != AdStatusEnum::CLOSED) {
             throw new AdIsNotClosedException();
         }
-        $ad->update(['status' => 'approved']);
+        $this->updateStatus($ad, 'approved');
     }
     public function isAdOwner(Ad $ad)
     {
         \abort_if($ad->user_id != auth()->id(), 404);
+    }
+    public function accept(Ad $ad)
+    {
+        $this->updateStatus($ad, 'approved');
+        $ad->accepted_at = now();
+        if ($ad->owner->type != 'admin')
+            $ad->owner->notify(new AdIsAcceptedNotification($ad->owner->mobile_token));
+        $ad->save();
+    }
+    public function cancel(Ad $ad)
+    {
+        $this->updateStatus($ad, 'cancelled');
+        $ad->owner->notify(new AdIsCancelledNotification($ad->owner->mobile_token));
+        $ad->save();
     }
 }

@@ -8,6 +8,9 @@ use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 use Modules\Ad\DataTransferObject\AdDto;
 use Modules\Ad\Entities\Ad;
+use Modules\Ad\Http\Requests\AdFilterRequest;
+use Modules\Ad\Http\Requests\AdStoreRequest;
+use Modules\Ad\Http\Requests\AdUpdateRequest;
 use Modules\Ad\Services\AdService;
 use Modules\Category\Entities\Category;
 use Modules\City\Entities\City;
@@ -34,9 +37,22 @@ class AdController extends Controller
      */
     public function index(AdFilterRequest $request)
     {
+        $categories = Category::select(['id', 'name'])->get();
+        $cities = City::select(['id', 'name'])->get();
+        $ads = $this->adService->getAdminAll()->paginate(15)->withQueryString();
+        return view('ad::ads.index', compact('ads', 'categories', 'cities'));
+    }
 
-        $ads = AdService::getAdminAll();
-        return view('ad::admin.ads.index', compact('ads'));
+    /**
+     * Display a listing of the resource.
+     * @return Renderable
+     */
+    public function requests(AdFilterRequest $request)
+    {
+        $categories = Category::select(['id', 'name'])->get();
+        $cities = City::select(['id', 'name'])->get();
+        $ads = $this->adService->getAdminAll()->status('pending')->paginate(15)->withQueryString();
+        return view('ad::ads-request', compact('ads', 'categories', 'cities'));
     }
 
     /**
@@ -48,7 +64,7 @@ class AdController extends Controller
         $coordinate = new CoordinateDto(latName: "estate[lat]", longName: "estate[long]");
         $categories = Category::select(['id', 'name', 'is_building'])->get();
         $cities = City::select(['id', 'name'])->get();
-        return view('ad::admin.ads.create', compact('cities', 'categories', 'coordinate'));
+        return view('ad::ads.create', compact('cities', 'categories', 'coordinate'));
     }
 
     /**
@@ -56,7 +72,7 @@ class AdController extends Controller
      * @param Request $request
      * @return Renderable
      */
-    public function store(StoreAdRequest $request)
+    public function store(AdStoreRequest $request)
     {
         $media = [];
         foreach ($request->file('media') as $file) {
@@ -68,10 +84,9 @@ class AdController extends Controller
             $request->get('details'),
             $media,
         );
-        $adDto = new AdDto($request->get('end_at'), $request->get('initial_price'));
-        $adService = new AdService();
-        $adService->createOrUpdate($adDto, $estateDto);
-
+        $adDto = new AdDto($request->get('type'), $request->get('price'), auth()->user());
+        $ad = $this->adService->createOrUpdate($adDto, $estateDto);
+        $this->adService->accept($ad);
         return \success_add('ad.index');
     }
     /**
@@ -98,7 +113,7 @@ class AdController extends Controller
         $categories = Category::select(['id', 'name', 'is_building'])->get();
         $cities = City::select(['id', 'name'])->get();
         $model = $ad;
-        return view('ad::admin.ads.edit', compact('cities', 'categories', 'model', 'coordinate'));
+        return view('ad::ads.edit', compact('cities', 'categories', 'model', 'coordinate'));
     }
 
     /**
@@ -107,17 +122,17 @@ class AdController extends Controller
      * @param int $id
      * @return Renderable
      */
-    public function update(UpdateAdRequest $request, Ad $ad)
+    public function update(AdUpdateRequest $request, Ad $ad)
     {
 
-        $adDto = new AdDto($ad->end_at, $ad->initial_price);
+        $adDto = new AdDto($request->get('type'), $request->get('price'), auth()->user());
         $estateDto = new EstateDto(
             $request->get('estate'),
             $request->get('details'),
             $request->get('media') ?? []
         );
-        $adService = new AdService();
-        $adService->createOrUpdate($adDto, $estateDto, $ad);
+        $this->adService->createOrUpdate($adDto, $estateDto, $ad);
+        $this->adService->accept($ad);
         return success_update('ad.index');
     }
 
@@ -131,5 +146,15 @@ class AdController extends Controller
 
         $ad->delete();
         return \success_delete('ad.index');
+    }
+    public function accept(Ad $ad)
+    {
+        $this->adService->accept($ad);
+        return success_update('ad.index');
+    }
+    public function cancel(Ad $ad)
+    {
+        $this->adService->cancel($ad);
+        return success_update('ad.index');
     }
 }
