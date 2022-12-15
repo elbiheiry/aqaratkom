@@ -25,10 +25,10 @@ Route::middleware('auth:sanctum')->get('/user', function (Request $request) {
 });
 
 Route::get('/v1/home', HomeController::class);
-Route::get('/v1/indicators', function () {
+// Route::get('/v1/indicators', function () {
 
-    return response()->json([
-        // 'url'=> "https://www.aqarsas.com/indicators",
-        'url' => "",
-    ]);
-});
+//     return response()->json([
+//         // 'url'=> "https://www.aqarsas.com/indicators",
+//         'url' => "",
+//     ]);
+// });
