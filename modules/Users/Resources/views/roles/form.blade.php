@@ -22,6 +22,9 @@
                             </div>
                         </div>
                     @endforeach
+                    @error('permissions')
+                        <div class="pristine-error text-danger mt-2">{{ $errors->first('permissions') }}</div>
+                    @enderror
                 </div>
                 {{-- <div class="input-form mt-3">
                     <label for="validation-form-1" class="form-label w-full flex flex-col sm:flex-row">

@@ -231,6 +231,8 @@ return [
         'type'                  => 'نوع',
         'owner_name'            => 'اسم المالك',
         'values'                => 'خيارات',
+        'permissions'            => 'صلاحيات',
+        'roles'                 => 'الدور'
     ],
 
 ];

@@ -42,8 +42,7 @@
                 </div>
                 <div class="mt-3">
                     <label for="crud-form-2" class="form-label">{{ __('admin.role') }}</label>
-                    <select data-placeholder="Select your favorite actors" name="roles[]" class="tom-select w-full"
-                        id="crud-form-2" multiple>
+                    <select data-placeholder="اختر" name="roles[]" class="tom-select w-full" id="crud-form-2" multiple>
                         @foreach ($roles as $role)
                             <option value="{{ $role->id }}"
                                 @isset($user)
@@ -52,4 +51,7 @@
                                 {{ $role->name }}</option>
                         @endforeach
                     </select>
+                    @error('roles')
+                        <div class="pristine-error text-danger mt-2">{{ $errors->first('roles') }}</div>
+                    @enderror
                 </div>
