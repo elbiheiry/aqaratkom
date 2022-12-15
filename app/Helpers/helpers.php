@@ -5,6 +5,7 @@ use Illuminate\Support\Facades\App;
 use Illuminate\Support\Facades\Session;
 use Illuminate\Support\Str;
 use Modules\Auth\Entities\User;
+use Modules\Setting\Services\SettingsService;
 
 if (!function_exists('current_locale')) {
     function current_locale()
@@ -153,7 +154,7 @@ if (!function_exists('get_whatsapp_number')) {
     function get_whatsapp_number(User $user)
     {
         if ($user->type == 'customer' || $user->type == 'admin') {
-            return "+9655111111111";
+            return SettingsService::getContactPhone();
         }
         if ($user->type == 'company')
             return $user->companyProfile()->select(['user_id', 'whatsapp_number'])->first()->whatsapp_number;
