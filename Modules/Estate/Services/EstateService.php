@@ -145,4 +145,33 @@ class EstateService
             ],
         ];
     }
+    public static function formatDetails($estate): array
+    {
+        $formattedDetails = [
+            [
+                'title' => __('validation.attributes.area'),
+                'value' => (string) $estate->area,
+            ]
+        ];
+        if ($estate->is_building) {
+            $formattedDetails = [
+                ...$formattedDetails,
+                [
+                    'title' => __('validation.attributes.bedroom'),
+                    'value' => (string) $estate->bedroom,
+                ],
+                [
+                    'title' => __('validation.attributes.age'),
+                    'value' => (string) $estate->age,
+                ],
+            ];
+        }
+        foreach ($estate->details as $detail) {
+            $formattedDetails[] = [
+                'title' => $detail->attribute->name,
+                'value' => $detail->attributeValue?->value ?? $detail->value['value'] . ""
+            ];
+        }
+        return $formattedDetails;
+    }
 }

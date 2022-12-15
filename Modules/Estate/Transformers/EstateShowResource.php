@@ -3,6 +3,7 @@
 namespace Modules\Estate\Transformers;
 
 use Illuminate\Http\Resources\Json\JsonResource;
+use Modules\Estate\Services\EstateService;
 
 class EstateShowResource extends JsonResource
 {
@@ -27,7 +28,8 @@ class EstateShowResource extends JsonResource
             'bedroom'       => $this->bedroom,
             'is_furniture'  => $this->is_furniture,
             'media'         => EstateMediaResource::collection($this->media),
-            'details'       => EstateDetailResource::collection($this->details),
+            // 'details'       => EstateDetailResource::collection($this->details),
+            'details'       => EstateService::formatDetails($this),
         ];
     }
 }
