@@ -136,6 +136,7 @@ class AdService
             ])
             ->where('user_id', $userID)
             ->status($status)
+            ->latest()
             ->paginate();
     }
     public function loadRelations(Ad &$ad)
