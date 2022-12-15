@@ -109,6 +109,25 @@
                                         title="{{ __('admin.delete', ['attribute' => '']) }}">
                                         <i data-feather="trash-2" class="w-4 h-4 mr-1"></i>
                                     </a>
+                                    @if ($ad->status->value == 'pending' || $ad->status->value == 'cancelled')
+                                        <a class="acceptBtn flex items-center text-success mr-3" href="javascript:;"
+                                            data-tw-toggle="modal" data-tw-target="#accept-confirmation-modal"
+                                            data-id="{{ $ad->uuid }}" title="{{ __('admin.approve') }}">
+                                            <i data-feather="thumbs-up" class="w-4 h-4 ml-1"></i>
+
+                                        </a>
+                                    @endif
+                                    @if ($ad->status->value == 'approved')
+                                        <a href="#" class="mr-4 ml-4" />
+                                    @endif
+                                    @if ($ad->status->value == 'pending' || $ad->status->value == 'approved')
+                                        <a class="cancelBtn flex items-center text-danger mr-3" href="javascript:;"
+                                            title="{{ __('admin.cancel') }}" data-tw-toggle="modal"
+                                            data-tw-target="#cancel-confirmation-modal" data-id="{{ $ad->uuid }}">
+                                            <i data-feather="thumbs-down" class="w-4 h-4 ml-1"></i>
+
+                                        </a>
+                                    @endif
                                     {{-- accept and decline --}}
                                 </div>
                             </td>
@@ -116,14 +135,15 @@
                     @endforeach
                 </tbody>
             </table>
-            <div id="delete-confirmation-modal" class="modal" tabindex="-1" aria-hidden="true" style="padding-left: 0px;">
+            <div id="delete-confirmation-modal" class="modal" tabindex="-1" aria-hidden="true"
+                style="padding-left: 0px;">
                 <div class="modal-dialog">
                     <div class="modal-content">
                         <div class="modal-body p-0">
                             <div class="p-5 text-center">
-                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
-                                    fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
-                                    stroke-linejoin="round"
+                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24"
+                                    viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
+                                    stroke-linecap="round" stroke-linejoin="round"
                                     class="feather feather-x-circle w-16 h-16 text-danger mx-auto mt-3">
                                     <circle cx="12" cy="12" r="10"></circle>
                                     <line x1="15" y1="9" x2="9" y2="15"></line>
@@ -153,42 +173,7 @@
                     </div>
                 </div>
             </div>
-            <div id="terminate-confirmation-modal" class="modal" tabindex="-1" aria-hidden="true"
-                style="padding-left: 0px;">
-                <div class="modal-dialog">
-                    <div class="modal-content">
-                        <div class="modal-body p-0">
-                            <div class="p-5 text-center">
-                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24"
-                                    viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
-                                    stroke-linecap="round" stroke-linejoin="round"
-                                    class="feather feather-x-circle w-16 h-16 text-danger mx-auto mt-3">
-                                    <circle cx="12" cy="12" r="10"></circle>
-                                    <line x1="15" y1="9" x2="9" y2="15"></line>
-                                    <line x1="9" y1="9" x2="15" y2="15"></line>
-                                </svg>
-                                <div class="text-3xl mt-5">{{ __('messages.are_you_sure') }}</div>
-                                <div class="text-slate-500 mt-2">
-                                    <br>
-                                    {{ __('messages.unable_to_redo') }}
-                                </div>
-                            </div>
-                            <div class="px-5 pb-8 text-center">
-                                <form id="terminateForm" action="" method="POST">
-                                    @csrf
-                                    <button type="button" data-tw-dismiss="modal"
-                                        class="btn btn-outline-secondary w-24 mr-1">
-                                        {{ __('admin.cancel') }}
-                                    </button>
-                                    <button type="submit" class="btn btn-danger w-24" data-id="">
-                                        {{ __('admin.terminate', ['attribute' => '']) }}
-                                    </button>
-                                </form>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
+            @include('auction::partials.accept-cancel-modals')
         </div>
         {{ $ads->links('vendor.pagination.tailwind') }}
     </div>
@@ -241,6 +226,14 @@
         $(".terminateBtn").on("click", function() {
             var id = $(this).data('id');
             $('#terminateForm').attr('action', `/dashboard/ad/${id}/terminate`);
+        });
+        $(".cancelBtn").on("click", function() {
+            var id = $(this).data('id');
+            $('#cancelForm').attr('action', `/dashboard/ad/${id}/cancel`);
+        });
+        $(".acceptBtn").on("click", function() {
+            var id = $(this).data('id');
+            $('#acceptForm').attr('action', `/dashboard/ad/${id}/accept`);
         });
     </script>
 @endsection

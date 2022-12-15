@@ -39,8 +39,20 @@ class AdController extends Controller
     {
         $categories = Category::select(['id', 'name'])->get();
         $cities = City::select(['id', 'name'])->get();
-        $ads = $this->adService->getAdminAll();
+        $ads = $this->adService->getAdminAll()->paginate(15)->withQueryString();
         return view('ad::ads.index', compact('ads', 'categories', 'cities'));
+    }
+
+    /**
+     * Display a listing of the resource.
+     * @return Renderable
+     */
+    public function requests(AdFilterRequest $request)
+    {
+        $categories = Category::select(['id', 'name'])->get();
+        $cities = City::select(['id', 'name'])->get();
+        $ads = $this->adService->getAdminAll()->status('pending')->paginate(15)->withQueryString();
+        return view('ad::ads-request', compact('ads', 'categories', 'cities'));
     }
 
     /**
@@ -73,9 +85,8 @@ class AdController extends Controller
             $media,
         );
         $adDto = new AdDto($request->get('type'), $request->get('price'), auth()->user());
-        $adService = new AdService();
-        $ad = $adService->createOrUpdate($adDto, $estateDto);
-        $adService->accept($ad);
+        $ad = $this->adService->createOrUpdate($adDto, $estateDto);
+        $this->adService->accept($ad);
         return \success_add('ad.index');
     }
     /**
@@ -120,9 +131,8 @@ class AdController extends Controller
             $request->get('details'),
             $request->get('media') ?? []
         );
-        $adService = new AdService();
-        $adService->createOrUpdate($adDto, $estateDto, $ad);
-        $adService->accept($ad);
+        $this->adService->createOrUpdate($adDto, $estateDto, $ad);
+        $this->adService->accept($ad);
         return success_update('ad.index');
     }
 
@@ -136,5 +146,15 @@ class AdController extends Controller
 
         $ad->delete();
         return \success_delete('ad.index');
+    }
+    public function accept(Ad $ad)
+    {
+        $this->adService->accept($ad);
+        return success_update('ad.index');
+    }
+    public function cancel(Ad $ad)
+    {
+        $this->adService->cancel($ad);
+        return success_update('ad.index');
     }
 }

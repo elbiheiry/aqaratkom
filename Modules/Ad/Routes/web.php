@@ -24,8 +24,11 @@ Route::prefix('dashboard')->name('dashboard.')
     ->middleware(['auth', 'role:admin', 'permission:manage-ads'])
     ->group(function () {
         Route::resource('ad', AdController::class);
+        Route::get('ad-requests', [AdController::class, 'requests'])->name('ad-requests.index');
         Route::resource('ad-visit', AdVisitController::class)->only(['index', 'destroy'])
             ->parameter('ad-visit', 'visit');
         Route::resource('ad-report', AdReportController::class)->only(['index', 'destroy'])
             ->parameter('ad-report', 'report');
+        Route::put('ad/{ad}/accept', [AdController::class, 'accept'])->name('ad.accept');
+        Route::put('ad/{ad}/cancel', [AdController::class, 'cancel'])->name('ad.cancel');
     });

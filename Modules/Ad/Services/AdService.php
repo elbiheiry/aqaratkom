@@ -119,8 +119,7 @@ class AdService
                 Type::class,
             ])
             ->thenReturn()
-            ->orderBy('ads.created_at', 'DESC')
-            ->paginate(15)->withQueryString();
+            ->orderBy('ads.created_at', 'DESC');
     }
     public function updateStatus(Ad $ad, string $status)
     {

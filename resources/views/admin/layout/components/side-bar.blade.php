@@ -185,11 +185,13 @@
                 'side-menu--active' =>
                     request()->routeIs('dashboard.ad-visit.*') ||
                     request()->routeIs('dashboard.ad-report.*') ||
-                    request()->routeIs('dashboard.ad.*'),
+                    request()->routeIs('dashboard.ad.*') ||
+                    request()->routeIs('dashboard.ad-requests.*'),
                 ' side-menu--open' =>
                     request()->routeIs('dashboard.ad-visit.*') ||
                     request()->routeIs('dashboard.ad-report.*') ||
-                    request()->routeIs('dashboard.ad.*'),
+                    request()->routeIs('dashboard.ad.*') ||
+                    request()->routeIs('dashboard.ad-requests.*'),
             ])>
                 <div class="side-menu__icon">
                     <i data-feather="map-pin"></i>
@@ -205,7 +207,8 @@
                 'side-menu__sub-open' =>
                     request()->routeIs('dashboard.ad-visit.*') ||
                     request()->routeIs('dashboard.ad-report.*') ||
-                    request()->routeIs('dashboard.ad.*'),
+                    request()->routeIs('dashboard.ad.*') ||
+                    request()->routeIs('dashboard.ad-requests.*'),
             ])>
 
                 <li>
@@ -215,6 +218,15 @@
                     ])>
                         <div class="side-menu__icon"> <i data-feather="map-pin"></i> </div>
                         <div class="side-menu__title"> {{ __('sidebar.estates') }} </div>
+                    </a>
+                </li>
+                <li>
+                    <a href="{{ route('dashboard.ad-requests.index') }}" @class([
+                        'side-menu',
+                        'side-menu--active' => request()->routeIs('dashboard.ad-requests.*'),
+                    ])>
+                        <div class="side-menu__icon"> <i data-feather="map-pin"></i> </div>
+                        <div class="side-menu__title"> {{ __('sidebar.ad-requests') }} </div>
                     </a>
                 </li>
                 <li>
@@ -235,7 +247,7 @@
                         <div class="side-menu__title"> {{ __('sidebar.visits') }} </div>
                     </a>
                 </li>
-                <li>
+
 
             </ul>
         </li>
