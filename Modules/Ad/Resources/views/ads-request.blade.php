@@ -16,8 +16,7 @@
             </div>
             <div class=" mr-2 ml-2 w-56 pb-6">
                 <label for="category-select" class="form-label">{{ __('validation.attributes.category') }}</label>
-                <select data-placeholder="Select your favorite actors" name="category" class="tom-select w-full"
-                    id="category">
+                <select data-placeholder="اختر" name="category" class="tom-select w-full" id="category">
                     <option value=""></option>
                     @foreach ($categories as $category)
                         <option value="{{ $category->id }}" data-check="{{ $category->is_building }}"
@@ -28,8 +27,7 @@
             </div>
             <div class=" mr-2 ml-2 w-56 pb-6">
                 <label for="category-select" class="form-label">{{ __('validation.attributes.city') }}</label>
-                <select data-placeholder="Select your favorite actors" name="city" class="tom-select w-full"
-                    id="city">
+                <select data-placeholder="اختر" name="city" class="tom-select w-full" id="city">
                     <option value=""></option>
                     @foreach ($cities as $city)
                         <option value="{{ $city->id }}" data-check="{{ $city->is_building }}"
@@ -40,8 +38,7 @@
             </div>
             <div class="w-56 pb-6">
                 <label for="type" class="form-label">{{ __('admin.ad_type.main') }}</label>
-                <select data-placeholder="Select your favorite actors" name="type" class="tom-select w-full"
-                    id="type">
+                <select data-placeholder="اختر" name="type" class="tom-select w-full" id="type">
                     <option></option>
                     <option value="sell"{{ request('type') == 'sell' ? 'selected' : '' }}>{{ __('admin.ad_type.sell') }}
                     </option>

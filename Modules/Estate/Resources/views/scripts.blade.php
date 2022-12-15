@@ -77,7 +77,7 @@
             return `<div class="mt-3">
                         <label for="city-select" class="form-label">${attribute.name}</label>
                         <input type="hidden" name="details[${index}][attribute]" value="${attribute.id}" />
-                        <select data-placeholder="Select your favorite actors" name="details[${index}][value]"
+                        <select data-placeholder="اختر" name="details[${index}][value]"
                             class="tom-select w-full"> ${options} </select>
                     </div>`;
         }
@@ -103,7 +103,7 @@
             return `<div class="mt-3">
                         <label for="city-select" class="form-label">${attribute.name}</label>
                         <input type="hidden" name="details[${index}][attribute]" value="${attribute.id}" />
-                        <select data-placeholder="Select your favorite actors" name="details[${index}][value]"
+                        <select data-placeholder="اختر" name="details[${index}][value]"
                             class="tom-select w-full"> ${options} </select>
                     </div>`;
         }
@@ -132,7 +132,7 @@
                         options += `<option value="${attribute.id}">${attribute.name}</option>`;
                     });
                     neighborhoodContainer.innerHTML = ` <label for="neighborhood-select" class="form-label">الواجهة</label>
-                        <select data-placeholder="Select your favorite actors" name="estate[neighborhood]"
+                        <select data-placeholder="اختر" name="estate[neighborhood]"
                             class="tom-select w-full"> ${options} </select>
 `;
                 })
