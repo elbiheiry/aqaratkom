@@ -229,7 +229,8 @@ return [
         'neighborhood'          => 'الواجهة',
         'total'                 => 'الاجمالي',
         'type'                  => 'نوع',
-        'owner_name'            => 'اسم المالك'
+        'owner_name'            => 'اسم المالك',
+        'values'                => 'خيارات',
     ],
 
 ];

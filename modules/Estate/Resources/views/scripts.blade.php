@@ -1,7 +1,14 @@
     <script>
         let oldCategory = "{{ old('estate.category') }}";
         let oldCity = "{{ old('estate.city') }}";
-        let oldIsBuilding = "{{ old('is_building') }}"
+        let oldIsBuilding = "{{ old('is_building') }}";
+
+        let categorySelect = document.getElementById('category-select');
+        let citySelect = document.getElementById('city-select');
+        let ageInput = document.getElementById('age-input');
+        let bedroomInput = document.getElementById('bedroom-input');
+        let furnitureInput = document.getElementById('furniture-input');
+        let isBuildingInput = document.getElementById('is_building');
         if (oldCategory.length)
             getCategoryAttributes(oldCategory);
 
@@ -11,12 +18,6 @@
         if (oldIsBuilding.length)
             checkIsBuilding(oldIsBuilding);
 
-        let categorySelect = document.getElementById('category-select');
-        let citySelect = document.getElementById('city-select');
-        let ageInput = document.getElementById('age-input');
-        let bedroomInput = document.getElementById('bedroom-input');
-        let furnitureInput = document.getElementById('furniture-input');
-        let isBuildingInput = document.getElementById('is_building');
         categorySelect.onchange = event => {
             let selectedOption = categorySelect.selectedOptions[0];
             let isBuilding = parseInt(selectedOption.dataset.check);
