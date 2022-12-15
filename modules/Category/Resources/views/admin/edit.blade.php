@@ -2,7 +2,7 @@
 
 @section('content')
     <div class="intro-y flex items-center mt-8">
-        <h2 class="text-lg font-medium ml-auto">
+        <h2 class="text-lg font-medium mr-auto">
             {{ __('admin.update', ['attribute' => __('admin.category')]) }}
         </h2>
     </div>
