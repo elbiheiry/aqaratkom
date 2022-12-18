@@ -6,8 +6,10 @@ use Illuminate\Contracts\Support\Renderable;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 use Modules\Auth\Entities\User;
+use Modules\Users\Http\Requests\UpdateCustomerRequest;
+use Modules\Users\Services\UsersService;
 
-class UserController extends Controller
+class CustomersController extends Controller
 {
     /**
      * Display a listing of the resource.
@@ -15,11 +17,10 @@ class UserController extends Controller
      */
     public function index()
     {
-        //filter base on role
-        //allow only update and delete
-        return view('users::index');
+        $usersService = new UsersService();
+        $customers = $usersService->getCustomers();
+        return view('users::customers.index', compact('customers'));
     }
-
     /**
      * Show the form for editing the specified resource.
      * @param int $id
@@ -27,7 +28,7 @@ class UserController extends Controller
      */
     public function edit(User $user)
     {
-        return view('users::edit');
+        return view('users::customers.edit', compact('user'));
     }
 
     /**
@@ -36,9 +37,10 @@ class UserController extends Controller
      * @param int $id
      * @return Renderable
      */
-    public function update(Request $request, User $user)
+    public function update(UpdateCustomerRequest $request, User $user)
     {
-        //
+        $user->update($request->validated());
+        return success_update('customer.index');
     }
 
     /**
@@ -48,6 +50,7 @@ class UserController extends Controller
      */
     public function destroy(User $user)
     {
-        //
+        $user->delete();
+        return \success_delete('customer.index');
     }
 }

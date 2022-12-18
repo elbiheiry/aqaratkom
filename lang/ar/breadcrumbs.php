@@ -20,5 +20,8 @@ return [
     'ad-report'             => 'ابلاغ عن عقار',
     'bid'                   => 'مزايدة',
     'ad-requests'           => 'طلبات العقار',
-    'package'               => 'باقات'
+    'package'               => 'باقات',
+    'customer'              => 'عملاء',
+    'marketer'              => 'مسوق عقاري',
+    'company'               => 'شركة عقارية'
 ];

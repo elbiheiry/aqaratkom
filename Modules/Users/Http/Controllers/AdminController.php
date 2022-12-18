@@ -15,6 +15,7 @@ use Modules\Users\Filters\PhoneSearch;
 use Modules\Users\Http\Requests\AdminFilterRequest;
 use Modules\Users\Http\Requests\StoreAdminRequest;
 use Modules\Users\Http\Requests\UpdateAdminRequest;
+use Modules\Users\Services\UsersService;
 use Spatie\Permission\Models\Role;
 
 class AdminController extends Controller
@@ -25,19 +26,8 @@ class AdminController extends Controller
      */
     public function index(AdminFilterRequest $request)
     {
-        $admins = app(Pipeline::class)
-            ->send(User::join('model_has_roles', 'model_has_roles.model_id', '=', 'users.id')
-                ->where('role_id', 1)
-                ->where('users.id', '>', 1))
-            ->through([
-
-                EmailSearch::class,
-                PhoneSearch::class,
-                Search::class,
-            ])
-            ->thenReturn()
-            ->latest()
-            ->paginate(15);
+        $usersService = new UsersService();
+        $admins = $usersService->getAdmins();
         return view('users::admins.index', compact('admins'));
     }
 
