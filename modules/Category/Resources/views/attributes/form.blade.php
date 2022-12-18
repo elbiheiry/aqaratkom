@@ -12,7 +12,7 @@
                 </div>
                 <div class="input-form mt-3">
                     <label for="type" class="form-label">{{ __('validation.attributes.type') }}</label>
-                    <select data-placeholder="Select your favorite actors" name="type" class="tom-select w-full"
+                    <select data-placeholder="اختر" name="type" class="tom-select w-full"
                         id="type" required>
                         <option></option>
                         <option value="number"

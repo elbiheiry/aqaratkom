@@ -2,11 +2,13 @@
 
 namespace Modules\Users\Http\Requests;
 
+use App\Helpers\AddCountryCode;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rules\Password;
 
 class StoreAdminRequest extends FormRequest
 {
+    use AddCountryCode;
     /**
      * Get the validation rules that apply to the request.
      *
@@ -61,20 +63,5 @@ class StoreAdminRequest extends FormRequest
     public function authorize()
     {
         return true;
-    }
-
-    public function getValidatorInstance()
-    {
-
-        $this->addCountryCode();
-        return parent::getValidatorInstance();
-    }
-
-    protected function addCountryCode()
-    {
-
-        $this->merge([
-            'phone' => "+9665" . $this->request->get('phone'),
-        ]);
     }
 }

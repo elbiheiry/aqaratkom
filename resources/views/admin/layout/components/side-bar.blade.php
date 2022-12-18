@@ -21,11 +21,15 @@
                 'side-menu',
                 'side-menu--active' =>
                     request()->routeIs('dashboard.admin.*') ||
-                    request()->routeIs('dashboard.user.*') ||
+                    request()->routeIs('dashboard.customer.*') ||
+                    request()->routeIs('dashboard.marketer.*') ||
+                    request()->routeIs('dashboard.company.*') ||
                     request()->routeIs('dashboard.role.*'),
                 ' side-menu--open' =>
                     request()->routeIs('dashboard.admin.*') ||
-                    request()->routeIs('dashboard.user.*') ||
+                    request()->routeIs('dashboard.customer.*') ||
+                    request()->routeIs('dashboard.marketer.*') ||
+                    request()->routeIs('dashboard.company.*') ||
                     request()->routeIs('dashboard.role.*'),
             ])>
                 <div class="side-menu__icon">
@@ -41,9 +45,39 @@
             <ul @class([
                 'side-menu__sub-open' =>
                     request()->routeIs('dashboard.admin.*') ||
-                    request()->routeIs('dashboard.user.*') ||
+                    request()->routeIs('dashboard.customer.*') ||
+                    request()->routeIs('dashboard.marketer.*') ||
+                    request()->routeIs('dashboard.company.*') ||
                     request()->routeIs('dashboard.role.*'),
             ])>
+
+                <li>
+                    <a href="{{ route('dashboard.customer.index') }}" @class([
+                        'side-menu',
+                        'side-menu--active' => request()->routeIs('dashboard.customer.index'),
+                    ])>
+                        <div class="side-menu__icon"> <i data-feather="user"></i> </div>
+                        <div class="side-menu__title"> {{ __('sidebar.customers') }} </div>
+                    </a>
+                </li>
+                <li>
+                    <a href="{{ route('dashboard.marketer.index') }}" @class([
+                        'side-menu',
+                        'side-menu--active' => request()->routeIs('dashboard.marketer.index'),
+                    ])>
+                        <div class="side-menu__icon"> <i data-feather="user"></i> </div>
+                        <div class="side-menu__title"> {{ __('sidebar.marketers') }} </div>
+                    </a>
+                </li>
+                <li>
+                    <a href="{{ route('dashboard.company.index') }}" @class([
+                        'side-menu',
+                        'side-menu--active' => request()->routeIs('dashboard.company.index'),
+                    ])>
+                        <div class="side-menu__icon"> <i data-feather="user"></i> </div>
+                        <div class="side-menu__title"> {{ __('sidebar.companies') }} </div>
+                    </a>
+                </li>
                 <li>
                     <a href="{{ route('dashboard.admin.index') }}" @class([
                         'side-menu',
@@ -51,15 +85,6 @@
                     ])>
                         <div class="side-menu__icon"> <i data-feather="user"></i> </div>
                         <div class="side-menu__title"> {{ __('sidebar.admins') }} </div>
-                    </a>
-                </li>
-                <li>
-                    <a href="side-menu-light-dashboard-overview-2.html" @class([
-                        'side-menu',
-                        'side-menu--active' => request()->routeIs('dashboard.user.index'),
-                    ])>
-                        <div class="side-menu__icon"> <i data-feather="user"></i> </div>
-                        <div class="side-menu__title"> {{ __('sidebar.customers') }} </div>
                     </a>
                 </li>
                 <li>
@@ -250,6 +275,17 @@
 
 
             </ul>
+        </li>
+        <li>
+            <a href="{{ route('dashboard.package.index') }}" @class([
+                'side-menu',
+                'side-menu--active' => request()->routeIs('dashboard.package.*'),
+            ])>
+                <div class="side-menu__icon"> <i data-feather="box"></i> </div>
+                <div class="side-menu__title">
+                    {{ __('sidebar.packages') }}
+                </div>
+            </a>
         </li>
         <li>
             <a href="javascript:;" @class([

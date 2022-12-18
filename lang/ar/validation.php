@@ -167,6 +167,7 @@ return [
         'password'              => 'كلمة المرور',
         'password_confirmation' => 'تأكيد كلمة المرور',
         'city'                  => 'المدينة',
+        'city_id'                  => 'المدينة',
         'country'               => 'الدولة',
         'address'               => 'العنوان',
         'phone'                 => 'الهاتف',
@@ -201,6 +202,7 @@ return [
         'icon'                  => 'صورة',
         'verify_code'           => 'كود التحقق',
         'whatsapp'              => 'واتساب',
+        'whatsapp_number'       => 'واتساب',
         'logo'                  => 'شعار العيادة',
         'vendor.phone'          => 'جوال العيادة',
         'vendor.name'           => 'اسم العيادة',
@@ -232,7 +234,10 @@ return [
         'owner_name'            => 'اسم المالك',
         'values'                => 'خيارات',
         'permissions'            => 'صلاحيات',
-        'roles'                 => 'الدور'
+        'roles'                 => 'الدور',
+        'package_months'        => 'عدد اشهر الاشتراك',
+        'advertisement_number' => 'رقم المعلن',
+        'commercial_register_number' => 'رقم السجل التجاري',
     ],
 
 ];

@@ -2,12 +2,14 @@
 
 namespace Modules\Users\Http\Requests;
 
+use App\Helpers\AddCountryCode;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rules\Password;
 use Modules\Auth\Entities\User;
 
 class UpdateAdminRequest extends FormRequest
 {
+    use AddCountryCode;
     /**
      * Get the validation rules that apply to the request.
      *
@@ -41,6 +43,8 @@ class UpdateAdminRequest extends FormRequest
                 'unique:users,phone,' . $this->user->id,
                 'regex:' . config('regex_validation.phone'),
             ],
+            'roles' => 'required|array',
+            'roles.*' => 'required|numeric'
             // 'password' =>
             // [
             //     'nullable',
@@ -62,19 +66,5 @@ class UpdateAdminRequest extends FormRequest
     public function authorize()
     {
         return true;
-    }
-    public function getValidatorInstance()
-    {
-
-        $this->addCountryCode();
-        return parent::getValidatorInstance();
-    }
-
-    protected function addCountryCode()
-    {
-
-        $this->merge([
-            'phone' => "+9665" . $this->request->get('phone'),
-        ]);
     }
 }

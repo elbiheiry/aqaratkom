@@ -6,6 +6,7 @@ use Modules\Auth\Entities\User;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use \Illuminate\Database\Eloquent\Casts\Attribute;
+use Modules\City\Entities\City;
 
 class CompanyProfile extends Model
 {
@@ -47,5 +48,9 @@ class CompanyProfile extends Model
     public function getRouteKeyName()
     {
         return 'uuid';
+    }
+    public function city()
+    {
+        return $this->belongsTo(City::class);
     }
 }

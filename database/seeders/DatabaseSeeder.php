@@ -13,6 +13,7 @@ use Modules\City\Database\Seeders\CityDatabaseSeeder;
 use Modules\Estate\Database\Seeders\EstateAttributesSeederTableSeeder;
 use Modules\Estate\Database\Seeders\EstateDatabaseSeeder;
 use Modules\Neighborhood\Database\Seeders\NeighborhoodDatabaseSeeder;
+use Modules\Package\Database\Seeders\PackageDatabaseSeeder;
 use Modules\Page\Database\Seeders\PageDatabaseSeeder;
 use Modules\Subscription\Database\Seeders\SubscriptionDatabaseSeeder;
 use Modules\Role\Database\Seeders\RoleDatabaseSeeder;
@@ -45,6 +46,7 @@ class DatabaseSeeder extends Seeder
         $this->call(AdFilterSeederTableSeeder::class);
         $this->call(SettingDatabaseSeeder::class);
         $this->call(PageDatabaseSeeder::class);
+        $this->call(PackageDatabaseSeeder::class);
 
         // \App\Models\User::factory(10)->create();
 
