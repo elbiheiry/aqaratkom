@@ -238,6 +238,9 @@ return [
         'package_months'        => 'عدد اشهر الاشتراك',
         'advertisement_number' => 'رقم المعلن',
         'commercial_register_number' => 'رقم السجل التجاري',
+        'old_password'          => 'كلمة المرور الحالية',
+        'new_password'          => 'كلمة المرور الجديدة',
+        'new_password_confirmation'          => 'تاكيد كلمة المرور الجديدة',
     ],
 
 ];

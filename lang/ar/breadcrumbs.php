@@ -23,5 +23,7 @@ return [
     'package'               => 'باقات',
     'customer'              => 'عملاء',
     'marketer'              => 'مسوق عقاري',
-    'company'               => 'شركة عقارية'
+    'company'               => 'شركة عقارية',
+    'change-password'       => 'تغيير كلمة المرور',
+    'change-profile'               => 'تغيير الحساب'
 ];
