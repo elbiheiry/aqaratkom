@@ -14,8 +14,12 @@ class OldPasswordIsInvalidException extends Exception
      */
     public function render($request)
     {
-        return response()->json([
+        return $request->expectsJson() ? response()->json([
             'message' => trans('messages.old_password_cannot_be_changed'),
-        ], 422);
+        ], 422) : redirect()->back()
+            ->withInput($request->input())
+            ->withErrors([
+                'old_password' => trans('messages.old_password_cannot_be_changed')
+            ]);
     }
 }

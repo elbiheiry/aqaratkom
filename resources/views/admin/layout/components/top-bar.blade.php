@@ -110,44 +110,54 @@
     <div class="intro-x dropdown w-8 h-8">
         <div class="dropdown-toggle w-8 h-8 rounded-full overflow-hidden shadow-lg image-fit zoom-in" role="button"
             aria-expanded="false" data-tw-toggle="dropdown">
-            <img alt="Rubick Tailwind HTML Admin Template" src="#">
+            <img alt="Rubick Tailwind HTML Admin Template" src="{{ auth()->user()->formattedProfile }}">
         </div>
         <div class="dropdown-menu w-56">
             <ul class="dropdown-content bg-primary text-white">
                 <li class="p-2">
-                    <div class="font-medium">#</div>
-                    <div class="text-xs text-white/70 mt-0.5 dark:text-slate-500">#</div>
+                    <div class="font-medium">{{ auth()->user()->name }}</div>
                 </li>
                 <li>
                     <hr class="dropdown-divider border-white/[0.08]">
                 </li>
                 <li>
-                    <a href="" class="dropdown-item hover:bg-white/5">
-                        <i data-feather="user" class="w-4 h-4 mr-2"></i> Profile
-                    </a>
+                    <a href="{{ route('dashboard.change-profile.index') }}" class="dropdown-item hover:bg-white/5"> <svg
+                            xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+                            fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                            stroke-linejoin="round" icon-name="user" data-lucide="user"
+                            class="lucide lucide-user w-4 h-4 mr-2">
+                            <path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"></path>
+                            <circle cx="12" cy="7" r="4"></circle>
+                        </svg> {{ __('admin.profile') }} </a>
                 </li>
+
                 <li>
-                    <a href="" class="dropdown-item hover:bg-white/5">
-                        <i data-feather="edit" class="w-4 h-4 mr-2"></i> Add Account
-                    </a>
+                    <a href="{{ route('dashboard.change-password.index') }}" class="dropdown-item hover:bg-white/5">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+                            fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                            stroke-linejoin="round" icon-name="lock" data-lucide="lock"
+                            class="lucide lucide-lock w-4 h-4 ml-2">
+                            <rect x="3" y="11" width="18" height="11" rx="2"
+                                ry="2"></rect>
+                            <path d="M7 11V7a5 5 0 0110 0v4"></path>
+                        </svg> {{ __('admin.change_password') }} </a>
                 </li>
-                <li>
-                    <a href="" class="dropdown-item hover:bg-white/5">
-                        <i data-feather="lock" class="w-4 h-4 mr-2"></i> Reset Password
-                    </a>
-                </li>
-                <li>
-                    <a href="" class="dropdown-item hover:bg-white/5">
-                        <i data-feather="help-circle" class="w-4 h-4 mr-2"></i> Help
-                    </a>
-                </li>
+
                 <li>
                     <hr class="dropdown-divider border-white/[0.08]">
                 </li>
                 <li>
-                    <a href="{{ route('logout') }}" class="dropdown-item hover:bg-white/5">
-                        <i data-feather="toggle-right" class="w-4 h-4 mr-2"></i> Logout
-                    </a>
+                    <form action="{{ route('logout') }}" method="POST">
+                        @csrf
+                        <button class="dropdown-item hover:bg-white/5 w-full"> <svg xmlns="http://www.w3.org/2000/svg"
+                                width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2" stroke-linecap="round" stroke-linejoin="round" icon-name="toggle-right"
+                                data-lucide="toggle-right" class="lucide lucide-toggle-right w-4 h-4 ml-2">
+                                <rect x="1" y="5" width="22" height="14" rx="7"
+                                    ry="7"></rect>
+                                <circle cx="16" cy="12" r="3"></circle>
+                            </svg>{{ __('admin.logout') }}</button>
+                    </form>
                 </li>
             </ul>
         </div>
