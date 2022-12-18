@@ -252,6 +252,17 @@
             </ul>
         </li>
         <li>
+            <a href="{{ route('dashboard.package.index') }}" @class([
+                'side-menu',
+                'side-menu--active' => request()->routeIs('dashboard.package.*'),
+            ])>
+                <div class="side-menu__icon"> <i data-feather="box"></i> </div>
+                <div class="side-menu__title">
+                    {{ __('sidebar.packages') }}
+                </div>
+            </a>
+        </li>
+        <li>
             <a href="javascript:;" @class([
                 'side-menu',
                 'side-menu--active' => request()->routeIs('dashboard.page.*'),

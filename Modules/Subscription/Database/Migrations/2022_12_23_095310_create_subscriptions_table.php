@@ -18,7 +18,10 @@ return new class extends Migration
         Schema::create('subscriptions', function (Blueprint $table) {
             $table->id();
             $table->foreignId('user_id')->nullable()->constrained();
-            $table->foreignId('package_id')->nullable()->constrained();
+            $table->foreignId('package_id')->nullable()->constrained()->nullOnDelete();
+            $table->string('package_name');
+            $table->string('user_name');
+            $table->string('user_phone');
             $table->enum('status', ['pending', 'approved', 'suspended', 'canceled'])->default('pending');
             $table->timestamp('start_at');
             $table->timestamp('end_at');

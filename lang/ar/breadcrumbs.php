@@ -19,5 +19,6 @@ return [
     'ad-visit'              => 'زيارة عقار',
     'ad-report'             => 'ابلاغ عن عقار',
     'bid'                   => 'مزايدة',
-    'ad-requests'           => 'طلبات العقار'
+    'ad-requests'           => 'طلبات العقار',
+    'package'               => 'باقات'
 ];

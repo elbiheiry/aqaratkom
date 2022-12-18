@@ -15,10 +15,9 @@ return new class extends Migration
     {
         Schema::create('packages', function (Blueprint $table) {
             $table->id();
-            $table->string('name');
-            $table->double('price');
-            $table->enum('type', ['yearly', 'monthly']);
-            $table->text('description');
+            $table->string('title');
+            $table->unsignedInteger('price');
+            $table->unsignedInteger('months');
             $table->timestamps();
         });
     }

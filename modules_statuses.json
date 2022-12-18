@@ -16,5 +16,7 @@
     "Auction": true,
     "Users": true,
     "Page": true,
-    "Notification": true
+    "Notification": true,
+    "Package": true,
+    "Transaction": true
 }

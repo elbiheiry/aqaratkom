@@ -10,14 +10,19 @@ class Subscription extends Model
 {
     use HasFactory;
 
-    protected $fillable = ['status', 'start_at', 'end_at'];
+    protected $fillable = [
+        'status', 'start_at', 'end_at', 'package_id',
+        'package_name', 'user_name', 'user_phone'
+    ];
     protected $casts = ['stats' => SubscriptionStatusEnum::class];
-    
-    public function user(){
+
+    public function user()
+    {
         return $this->belongsTo(User::class);
     }
 
-    public function package(){
+    public function package()
+    {
         return $this->belongsTo(Package::class);
     }
 }

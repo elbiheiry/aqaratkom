@@ -16,28 +16,5 @@ class SubscriptionDatabaseSeeder extends Seeder
      */
     public function run()
     {
-        DB::table('packages')->insert([
-            [
-                'name' => 'primary',
-                'price' => 300,
-                'type' => 'yearly',
-                'description' => 'lorem lorem lorem lorem lorem lorem ',
-                'created_at' => now()
-            ],
-            [
-                'name' => 'secondary',
-                'price' => 200,
-                'type' => 'yearly',
-                'description' => 'lorem lorem lorem lorem lorem lorem ',
-                'created_at' => now()
-            ],
-            [
-                'name' => 'savings',
-                'price' => 20,
-                'type' => 'monthly',
-                'description' => 'lorem lorem lorem lorem lorem lorem ',
-                'created_at' => now()
-            ],
-        ]);
     }
 }

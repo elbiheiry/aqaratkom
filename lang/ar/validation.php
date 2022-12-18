@@ -232,7 +232,8 @@ return [
         'owner_name'            => 'اسم المالك',
         'values'                => 'خيارات',
         'permissions'            => 'صلاحيات',
-        'roles'                 => 'الدور'
+        'roles'                 => 'الدور',
+        'package_months'        => 'عدد اشهر الاشتراك'
     ],
 
 ];
