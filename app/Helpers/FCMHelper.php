@@ -2,6 +2,7 @@
 
 namespace App\Helpers;
 
+use App\DataTransferObjects\FCMDTO;
 use Google\Client as GClient;
 use Google\Service\FirebaseCloudMessaging;
 use Google_Exception;
@@ -45,7 +46,7 @@ class FCMHelper
      * @param array $bookingDetails =['id'=>'','date' => '','vendor' => '']
      * @return void
      */
-    public static function sendMessage(string $userToken,  array $notification)
+    public static function sendMessage(FCMDTO $dto)
     {
 
         $oauthToken = static::configureClient();
@@ -53,23 +54,22 @@ class FCMHelper
             'Authorization' => 'Bearer ' . $oauthToken
         ])->post(\BASE_URL, [
             "message" => [
-                'token' => $userToken,
-                "notification" => $notification,
+                'token' => $dto->getToken(),
+                "notification" => $dto->getNotification(),
+                "data" => $dto->getData(),
             ],
         ])->json();
     }
-    public static function sendTopic(string $title, string $body)
+    public static function sendTopic(FCMDTO $dto)
     {
         $oauthToken = static::configureClient();
         return Http::acceptJson()->withHeaders([
             'Authorization' => 'Bearer ' . $oauthToken
         ])->post(BASE_URL, [
             "message" => [
-                'topic' => 'topic',
-                "notification" => [
-                    "body" => $body,
-                    "title" => $title
-                ],
+                'topic'         => $dto->getTopic(),
+                "notification"  => $dto->getNotification(),
+                "data"          => $dto->getData(),
             ],
         ])->json();
     }

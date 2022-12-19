@@ -2,6 +2,7 @@
 
 namespace Modules\Auth\Http\Controllers\Api;
 
+use App\Helpers\JsonResponseMessages;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
 use App\Http\Controllers\Controller;
@@ -27,8 +28,13 @@ class AuthenticatedTokenController extends Controller
      * @param int $id
      * @return Response
      */
-    public function destroy(Request $request)
+    public function logout(Request $request)
     {
         return AuthService::logout($request->user()) ? response()->noContent() : abort(400);
+    }
+    public function destroy()
+    {
+        auth()->user()->delete();
+        return JsonResponseMessages::deleted();
     }
 }

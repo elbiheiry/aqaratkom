@@ -2,6 +2,7 @@
 
 namespace App\Notifications;
 
+use App\DataTransferObjects\FCMDTO;
 use App\Helpers\FCMHelper;
 use Illuminate\Bus\Queueable;
 use Illuminate\Contracts\Queue\ShouldQueue;
@@ -46,7 +47,12 @@ class AdIsAcceptedNotification extends Notification
             "title" => __('messages.ad_is_accepted'),
 
         ];
-        FCMHelper::sendMessage($this->token, $notification);
+        $dto = new FCMDTO(
+            __('messages.ad_is_accepted'),
+            _('messages.ad_is_accepted'),
+            $this->token
+        );
+        dd(FCMHelper::sendMessage($dto));
         $notification['is_accepted'] = true;
         return $notification;
     }
