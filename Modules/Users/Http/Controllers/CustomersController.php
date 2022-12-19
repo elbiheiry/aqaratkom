@@ -2,10 +2,13 @@
 
 namespace Modules\Users\Http\Controllers;
 
+use App\DataTransferObjects\FCMDTO;
+use App\Helpers\FCMHelper;
 use Illuminate\Contracts\Support\Renderable;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 use Modules\Auth\Entities\User;
+use Modules\Users\Http\Requests\SendTopicRequest;
 use Modules\Users\Http\Requests\UpdateCustomerRequest;
 use Modules\Users\Services\UsersService;
 
@@ -52,5 +55,15 @@ class CustomersController extends Controller
     {
         $user->delete();
         return \success_delete('customer.index');
+    }
+    public function sendTopic(SendTopicRequest $request)
+    {
+        $dto = new FCMDTO(
+            title: $request->get('title'),
+            body: $request->get('description'),
+            topic: "topic",
+        );
+        FCMHelper::sendTopic($dto);
+        return redirect()->back();
     }
 }
