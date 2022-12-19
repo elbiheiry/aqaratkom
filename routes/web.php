@@ -28,17 +28,22 @@ use Modules\Setting\Services\SettingsService;
 Route::get('dark-mode-switcher', [DarkModeController::class, 'switch'])->name('dark-mode-switcher');
 
 Route::get('test', function () {
+
+
     $auction = Auction::first();
     $dto = new FCMDTO(
         title: __('messages.auction_price_is_updated_title'),
         body: __('messages.auction_price_is_updated_body', ['title' => $auction->estate->title, 'price' => 1000000]),
         topic: 'auction'
     );
-    $dto->isHidden();
-    $dto->addData('auction', $auction->uuid);
-    $dto->addData('price', 10000000);
+    $dto->isHidden()
+        ->setType('auction')
+        ->addData('auction', "1e49db4d-3ef3-4f36-ba8a-1b479f73de09")
+        ->addData('price', 1000000);
     $ss = FCMHelper::sendTopic($dto);
     dd($ss);
+    // $user = User::first();
+    // $user->notify(new AdIsAcceptedNotification("eIB_4rCGQxWgPz3N-y7qlC:APA91bGixv0gNb2Ds3AE0G74jRGmjQLctypNaFBV8Hx0aRAXmi0eD30QkOdPTgvncxTfbyUofK033QgAo-X3UzVtP_tVK0rvnXCqyuuJhdLxIur-HHkQInUGbbkyzU1tdVfJ6ONw4rvv"));
     // dd(FCMHelper::configureClient());
     // DB::table('estate_attribute_values')->upsert(
     //     [

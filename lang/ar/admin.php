@@ -154,5 +154,7 @@ return [
     'clear' => 'اعادة تعيين',
     'logout' => 'خروج',
     'change_password' => 'تغيير كلمة المرور',
-    'profile' => 'الحساب'
+    'profile' => 'الحساب',
+    'send_message_to_all_customers' => 'ارسال رسالة لكل العملاء',
+    'send' => 'ارسال'
 ];

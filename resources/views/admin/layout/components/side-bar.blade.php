@@ -1,7 +1,6 @@
 <nav class="side-nav">
     <a href="" class="intro-x flex items-center pl-5 pt-4">
-        <img alt="Logo" class="w-6" src="dist/images/logo.svg">
-        <span class="hidden xl:block text-white text-lg ml-3"> Rubick </span>
+        <img alt="Logo" class="w-100" src="{{ asset('default/logo.png') }}">
     </a>
     <div class="side-nav__devider my-6"></div>
     <ul>

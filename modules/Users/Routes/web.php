@@ -42,6 +42,7 @@ Route::prefix('dashboard')->name('dashboard.')
             Route::resource('company', CompaniesController::class)
                 ->parameter('company', 'user')
                 ->except(['create', 'store', 'show']);
+            Route::post('send-topic', [CustomersController::class, 'sendTopic'])->name('send-topic');
         });
         Route::post('user/{user}/toggle-block', function (User $user) {
             $user->is_blocked = !$user->is_blocked;
