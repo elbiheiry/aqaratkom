@@ -64,11 +64,16 @@
                                         <i data-feather="trash-2" class="w-4 h-4 mr-1"></i>
                                         {{ __('admin.delete', ['attribute' => '']) }}
                                     </a>
-                                    <a class="blockBtn flex items-center text-danger" href="javascript:;"
-                                        data-tw-toggle="modal" data-tw-target="#block-confirmation-modal"
-                                        data-id="{{ $customer->uuid }}">
-                                        <i data-feather="slash" class="w-4 h-4 mr-1"></i>
-                                        {{ __('admin.block', ['attribute' => '']) }}
+                                    <a class="blockBtn flex items-center @if (!$admin->is_blocked) text-danger @else text-success @endif"
+                                        href="javascript:;" data-tw-toggle="modal"
+                                        data-tw-target="#block-confirmation-modal" data-id="{{ $admin->uuid }}">
+                                        @if (!$admin->is_blocked)
+                                            <i data-feather="slash" class="w-4 h-4 mr-1"></i>
+                                            {{ __('admin.block', ['attribute' => '']) }}
+                                        @else
+                                            <i data-feather="check" class="w-4 h-4 mr-1"></i>
+                                            {{ __('admin.unblock', ['attribute' => '']) }}
+                                        @endif
                                     </a>
                                 </div>
                             </td>

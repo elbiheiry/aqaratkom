@@ -18,9 +18,9 @@
                     <tr>
                         <th class="text-center whitespace-nowrap">{{ __('validation.attributes.image') }}</th>
                         <th class="text-center whitespace-nowrap">{{ __('validation.attributes.name') }}</th>
-                        <th class="text-center whitespace-nowrap">{{ __('validation.attributes.email') }}</th>
+                        {{-- <th class="text-center whitespace-nowrap">{{ __('validation.attributes.email') }}</th> --}}
                         <th class="text-center whitespace-nowrap">{{ __('validation.attributes.phone') }}</th>
-                        <th class="text-center whitespace-nowrap">{{ __('validation.attributes.whatsapp') }}</th>
+                        {{-- <th class="text-center whitespace-nowrap">{{ __('validation.attributes.whatsapp') }}</th> --}}
                         <th class="text-center whitespace-nowrap">{{ __('validation.attributes.city') }}</th>
                         <th class="text-center whitespace-nowrap">
                             {{ __('validation.attributes.commercial_register_number') }}</th>
@@ -35,29 +35,28 @@
                                 <div class="flex">
                                     <div class="w-10 h-10 image-fit zoom-in">
                                         <img alt="logo" class="tooltip rounded-full"
-                                            src="{{ asset($company->companyProfile->logo) }}"
-                                            title="{{ $company->name }}">
+                                            src="{{ asset($company->companyProfile->logo) }}" title="{{ $company->name }}">
                                     </div>
                                 </div>
                             </td>
                             <td class="w-40">
                                 <a href="" class="font-medium whitespace-nowrap">{{ $company->name }}</a>
                             </td>
-                            <td class="w-40">
+                            {{-- <td class="w-40">
                                 <div class="flex items-center justify-center">
                                     {{ $company->email }}
                                 </div>
-                            </td>
+                            </td> --}}
                             <td class="w-40">
                                 <div class="flex items-center justify-center">
                                     {{ $company->phone }}
                                 </div>
                             </td>
-                            <td class="w-40">
+                            {{-- <td class="w-40">
                                 <div class="flex items-center justify-center">
                                     {{ $company->companyProfile->whatsapp_number }}
                                 </div>
-                            </td>
+                            </td> --}}
                             <td class="w-40">
                                 <div class="flex items-center justify-center">
                                     {{ $company->companyProfile->city->name }}
@@ -76,21 +75,31 @@
                             <td class="table-report__action w-56">
                                 <div class="flex justify-center items-center">
                                     <a class="flex items-center mr-3"
+                                        title=" {{ __('admin.update', ['attribute' => '']) }}"
                                         href="{{ route('dashboard.company.edit', $company->uuid) }}"> <i
                                             data-feather="check-square" class="w-4 h-4 mr-1"></i>
-                                        {{ __('admin.update', ['attribute' => '']) }}
+                                        {{-- {{ __('admin.update', ['attribute' => '']) }} --}}
                                     </a>
                                     <a class="deleteBtn flex items-center text-danger" href="javascript:;"
                                         data-tw-toggle="modal" data-tw-target="#delete-confirmation-modal"
+                                        title=" {{ __('admin.delete', ['attribute' => '']) }}"
                                         data-id="{{ $company->uuid }}">
                                         <i data-feather="trash-2" class="w-4 h-4 mr-1"></i>
-                                        {{ __('admin.delete', ['attribute' => '']) }}
+                                        {{-- {{ __('admin.delete', ['attribute' => '']) }} --}}
                                     </a>
-                                    <a class="blockBtn flex items-center text-danger" href="javascript:;"
-                                        data-tw-toggle="modal" data-tw-target="#block-confirmation-modal"
-                                        data-id="{{ $company->uuid }}">
-                                        <i data-feather="slash" class="w-4 h-4 mr-1"></i>
-                                        {{ __('admin.block', ['attribute' => '']) }}
+                                    <a class="blockBtn flex items-center @if (!$company->is_blocked) text-danger @else text-success @endif"
+                                        href="javascript:;" data-tw-toggle="modal"
+                                        data-tw-target="#block-confirmation-modal" data-id="{{ $company->uuid }}"
+                                        @if (!$company->is_blocked) title="{{ __('admin.block', ['attribute' => '']) }}"
+                                        @else
+                                        title="{{ __('admin.unblock', ['attribute' => '']) }}" @endif>
+                                        @if (!$company->is_blocked)
+                                            <i data-feather="slash" class="w-4 h-4 mr-1"></i>
+                                            {{-- {{ __('admin.block', ['attribute' => '']) }} --}}
+                                        @else
+                                            <i data-feather="check" class="w-4 h-4 mr-1"></i>
+                                            {{-- {{ __('admin.unblock', ['attribute' => '']) }} --}}
+                                        @endif
                                     </a>
                                 </div>
                             </td>

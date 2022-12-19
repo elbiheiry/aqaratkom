@@ -61,5 +61,7 @@ return [
     'delete_records_modal' => 'هل تريد حقًا حذف هذه السجلات؟',
     'are_you_sure' => 'هل أنت واثق؟',
     'unable_to_redo' => 'لا يمكن التراجع عن هذه العملية.',
-    'bid_request_request_created_successfully' => 'تم اضافة طلبكم بنجاح'
+    'bid_request_request_created_successfully' => 'تم اضافة طلبكم بنجاح',
+    'auction_price_is_updated_title' => 'تم تحديث اعلى مزايدة',
+    'auction_price_is_updated_body' => 'تم تحديث سعر مزاد :title ليصبح :price'
 ];

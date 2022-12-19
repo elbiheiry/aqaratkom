@@ -88,6 +88,7 @@ return [
     'vendors_requests' => 'طلبات انضمام',
     'message' => 'رسالة',
     'block' => 'منع',
+    'unblock' => 'سماح',
     'block_status' => [
         'main' => 'حالة المنع',
         1 => 'ممنوع',

@@ -6,6 +6,7 @@ class FCMDTO
 {
     private array $data = [
         'is_hidden' => '0',
+        'notify_type' => 'general'
     ];
     public function __construct(
         private string $title,
@@ -32,10 +33,17 @@ class FCMDTO
     public function isHidden()
     {
         $this->data['is_hidden'] = '1';
+        return $this;
     }
     public function addData(string $key, string $value)
     {
         $this->data[$key] = $value;
+        return $this;
+    }
+    public function setType(string $type)
+    {
+        $this->data['notify_type'] = $type;
+        return $this;
     }
     public function getData()
     {

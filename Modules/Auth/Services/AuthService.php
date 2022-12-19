@@ -4,6 +4,7 @@ namespace Modules\Auth\Services;
 
 use App\Exceptions\InvalidOtpException;
 use App\Exceptions\OldPasswordIsInvalidException;
+use App\Exceptions\UserIsBlocked;
 use App\Services\MsegatService;
 use Modules\Auth\Entities\User;
 use Illuminate\Support\Facades\Auth;
@@ -47,10 +48,12 @@ class AuthService
         if (!Auth::attempt($credentials)) {
             throw new AuthenticationException(__('auth.failed'));
         }
-
+        $user = Auth::user();
+        if ($user->is_blocked)
+            throw new UserIsBlocked();
         if ($mobileToken) {
             // Revoke old token
-            $user = User::where('phone', $credentials['phone'])->first();
+            // $user = User::where('phone', $credentials['phone'])->first();
             $user->update(['mobile_token' => $mobileToken]);
             $user->tokens()->where('name', 'access token')->delete();
             return $user;
