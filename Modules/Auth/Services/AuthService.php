@@ -167,6 +167,8 @@ class AuthService
     {
         $verificationCode = ChangePhoneOTP::where('phone', $phone)->latest()->first();
         if ($verificationCode && now()->isBefore($verificationCode->expire_at)) {
+            $verificationCode->expire_at = now()->addMinutes(VerificationCode::EXPIRY);
+            $verificationCode->save();
             return $verificationCode;
         }
         // $code =rand(123456,999999);

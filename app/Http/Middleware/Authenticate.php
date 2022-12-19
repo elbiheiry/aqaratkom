@@ -32,7 +32,7 @@ class Authenticate extends Middleware
     protected function unauthenticated($request, array $guards)
     {
         throw new AuthenticationException(
-            __('auth.failed'),
+            __('auth.unauthenticated'),
             $guards,
             $this->redirectTo($request)
         );

@@ -1,5 +1,6 @@
 <?php
 
+use App\Helpers\FCMHelper;
 use App\Http\Controllers\DarkModeController;
 use App\Notifications\AdIsAcceptedNotification;
 use App\Services\MsegatService;
@@ -25,6 +26,7 @@ use Modules\Setting\Services\SettingsService;
 Route::get('dark-mode-switcher', [DarkModeController::class, 'switch'])->name('dark-mode-switcher');
 
 Route::get('test', function () {
+    // dd(FCMHelper::configureClient());
     // DB::table('estate_attribute_values')->upsert(
     //     [
     //         ['value' => 'San Diego12', 'id' => 86, 'estate_attribute_id' => 62],
