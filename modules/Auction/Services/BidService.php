@@ -2,6 +2,8 @@
 
 namespace Modules\Auction\Services;
 
+use App\DataTransferObjects\FCMDTO;
+use App\Helpers\FCMHelper;
 use App\Notifications\BidRequestIsAcceptedNotification;
 use App\Notifications\BidRequestIsCancelledNotification;
 use Exception;
@@ -129,6 +131,17 @@ class BidService
     }
     public function updateAuctionTopPrice(Auction $auction, int $amount)
     {
+        $dto = new FCMDTO(
+            title: __('messages.auction_price_is_updated_title'),
+            body: __('messages.auction_price_is_updated_body', ['title' => $auction->estate->title, 'price' => $amount]),
+            topic: 'auction'
+        );
+        $dto->isHidden()
+            ->setType('auction')
+            ->addData('auction', $auction->uuid)
+            ->addData('price', $amount);
+
+        FCMHelper::sendTopic($dto);
         $auction->update(['top_price' => $amount]);
     }
 

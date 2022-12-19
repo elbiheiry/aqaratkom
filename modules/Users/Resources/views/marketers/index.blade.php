@@ -20,7 +20,7 @@
                         <th class="text-center whitespace-nowrap">{{ __('validation.attributes.name') }}</th>
                         <th class="text-center whitespace-nowrap">{{ __('validation.attributes.email') }}</th>
                         <th class="text-center whitespace-nowrap">{{ __('validation.attributes.phone') }}</th>
-                        <th class="text-center whitespace-nowrap">{{ __('validation.attributes.whatsapp') }}</th>
+                        {{-- <th class="text-center whitespace-nowrap">{{ __('validation.attributes.whatsapp') }}</th> --}}
                         <th class="text-center whitespace-nowrap">{{ __('validation.attributes.advertisement_number') }}
                         </th>
                         <th class="text-center whitespace-nowrap">{{ __('admin.block_status.main') }}</th>
@@ -51,11 +51,11 @@
                                     {{ $marketer->phone }}
                                 </div>
                             </td>
-                            <td class="w-40">
+                            {{-- <td class="w-40">
                                 <div class="flex items-center justify-center">
                                     {{ $marketer->marketerProfile->whatsapp_number }}
                                 </div>
-                            </td>
+                            </td> --}}
                             <td class="w-40">
                                 <div class="flex items-center justify-center">
                                     {{ $marketer->marketerProfile->advertisement_number }}
@@ -79,11 +79,16 @@
                                         <i data-feather="trash-2" class="w-4 h-4 mr-1"></i>
                                         {{ __('admin.delete', ['attribute' => '']) }}
                                     </a>
-                                    <a class="blockBtn flex items-center text-danger" href="javascript:;"
+                                    <a class="blockBtn flex items-center @if(!$marketer->is_blocked) text-danger @else text-success @endif" href="javascript:;"
                                         data-tw-toggle="modal" data-tw-target="#block-confirmation-modal"
                                         data-id="{{ $marketer->uuid }}">
+                                        @if(!$marketer->is_blocked)
                                         <i data-feather="slash" class="w-4 h-4 mr-1"></i>
                                         {{ __('admin.block', ['attribute' => '']) }}
+                                        @else
+                                        <i data-feather="check" class="w-4 h-4 mr-1"></i>
+                                        {{ __('admin.unblock', ['attribute' => '']) }}
+                                        @endif
                                     </a>
                                 </div>
                             </td>
