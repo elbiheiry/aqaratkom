@@ -10,6 +10,7 @@ use Modules\Ad\Entities\Ad;
 use Modules\Ad\Entities\AdReport;
 use Modules\Ad\Entities\AdVisit;
 use Modules\Auction\Entities\Auction;
+use Modules\Auction\Entities\Bid;
 use Modules\Auth\Entities\CompanyProfile;
 use Modules\Auth\Entities\MarketerProfile;
 
@@ -17,15 +18,54 @@ class DashboardController extends Controller
 {
     public function __invoke()
     {
-        $adsCount = Ad::select(['users.type', DB::raw('Count(ads.id) as ads_count')])
+        $adsCount = Ad::status('approved')->count(['id']);
+        $adsCountType = Ad::select(['users.type as user_type', DB::raw('Count(ads.id) as ads_count')])
             ->join('users', 'users.id', '=', 'ads.user_id')
             ->status('approved')
             ->groupBy('users.type')
-            ->get();
-        dd($adsCount);
+            ->get()
+            ->keyBy('user_type')
+            ->toArray();
+        $adTypeCount = Ad::select(['type as ad_type', DB::raw('Count(id) as ads_count')])
+            ->status('approved')
+            ->groupBy('type')
+            ->get()
+            ->keyBy('ad_type')
+            ->toArray();
+        if (!isset($adTypeCount['rent']))
+            $adTypeCount['rent'] = ['ads_count' => 0];
+
+        if (!isset($adTypeCount['sell']))
+            $adTypeCount['sell'] = ['ads_count' => 0];
+        if (!isset($adsCountType['customer']))
+            $adsCountType['customer'] = [
+                'ads_count' => 0
+            ];
+        if (!isset($adsCountType['admin']))
+            $adsCountType['admin'] = [
+                'ads_count' => 0
+            ];
+        if (!isset($adsCountType['company']))
+            $adsCountType['company'] = [
+                'ads_count' => 0
+            ];
+        if (!isset($adsCountType['marketer']))
+            $adsCountType['marketer'] = [
+                'ads_count' => 0
+            ];
+        $totalAds = $adsCountType['company']['ads_count'] + $adsCountType['marketer']['ads_count'] + $adsCountType['customer']['ads_count'] + $adsCountType['admin']['ads_count'];
         $auctionsCount = Auction::closed(0)->count(['id']);
         $marketers = MarketerProfile::count();
         $companies = CompanyProfile::count();
-        return view('auth::admin.dashboard', compact('adsCount', 'auctionsCount', 'companies', 'marketers'));
+        $latestAds = Ad::select(['estate_id', 'user_id', 'owner_name'])
+            ->with([
+                'estate' => fn ($query) => $query->select(['id', 'title']),
+                'owner' => fn ($query) => $query->select(['id', 'name', 'profile'])
+            ])
+            ->status('approved')
+            ->latest()
+            ->limit(6)
+            ->get();
+        return view('auth::admin.dashboard', compact('adsCount', 'auctionsCount', 'companies', 'marketers', 'adsCountType', 'totalAds', 'adTypeCount', 'latestAds'));
     }
 }

@@ -48,11 +48,11 @@ class AdIsAcceptedNotification extends Notification
 
         ];
         $dto = new FCMDTO(
-            __('messages.ad_is_accepted'),
-            _('messages.ad_is_accepted'),
+            $notification['title'],
+            $notification['body'],
             $this->token
         );
-        dd(FCMHelper::sendMessage($dto));
+        FCMHelper::sendMessage($dto);
         $notification['is_accepted'] = true;
         return $notification;
     }

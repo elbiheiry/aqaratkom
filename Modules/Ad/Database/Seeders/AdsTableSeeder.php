@@ -23,7 +23,7 @@ class AdsTableSeeder extends Seeder
      */
     public function run()
     {
-        $categories = Category::select(['id'])
+        $categories = Category::select(['id', 'is_building'])
             ->with([
                 'attributes',
                 'attributes.values',
@@ -43,6 +43,7 @@ class AdsTableSeeder extends Seeder
                 "area" => \rand(100, 100000),
                 "age" => rand(1, 20),
                 'address' => 'Suadi Arabia',
+                'is_building' => $category->is_building,
                 "is_furniture" => \rand(0, 1),
                 "bedroom" => \rand(1, 10),
                 "lat" => generate_coordination(18.329384, 30.983334),

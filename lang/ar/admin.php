@@ -161,5 +161,7 @@ return [
     'auctions_count' => 'عدد المزادات',
     'companies_count' => 'عدد الشركات',
     'marketers_count' => 'عدد المسوقين',
-    'ads_owners' => 'اصحاب الاعلانات'
+    'ads_owners' => 'اصحاب الاعلانات',
+    'ads_latest' => 'اخر الاعلانات',
+    'view_more' => 'اظهر المزيد'
 ];
