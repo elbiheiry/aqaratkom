@@ -125,14 +125,14 @@ class AdController extends Controller
     public function update(AdUpdateRequest $request, Ad $ad)
     {
 
-        $adDto = new AdDto($request->get('type'), $request->get('price'), auth()->user());
+        $adDto = new AdDto($request->get('type'), $request->get('price'), $ad->owner);
         $estateDto = new EstateDto(
             $request->get('estate'),
             $request->get('details'),
             $request->get('media') ?? []
         );
         $this->adService->createOrUpdate($adDto, $estateDto, $ad);
-        $this->adService->accept($ad);
+        // $this->adService->accept($ad);
         return success_update('ad.index');
     }
 

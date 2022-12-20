@@ -33,7 +33,7 @@ class ResetPasswordRequest extends FormRequest
                     ->numbers()
             ],
 
-            'otp' => ['required', 'numeric', 'digits:6']
+            'code' => ['required', 'numeric', 'digits:6']
         ];
     }
 
@@ -47,4 +47,3 @@ class ResetPasswordRequest extends FormRequest
         return true;
     }
 }
-

@@ -156,5 +156,10 @@ return [
     'change_password' => 'تغيير كلمة المرور',
     'profile' => 'الحساب',
     'send_message_to_all_customers' => 'ارسال رسالة لكل العملاء',
-    'send' => 'ارسال'
+    'send' => 'ارسال',
+    'ads_count' => 'عدد العقارات',
+    'auctions_count' => 'عدد المزادات',
+    'companies_count' => 'عدد الشركات',
+    'marketers_count' => 'عدد المسوقين',
+    'ads_owners' => 'اصحاب الاعلانات'
 ];

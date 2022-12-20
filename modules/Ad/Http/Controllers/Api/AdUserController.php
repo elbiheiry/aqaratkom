@@ -135,7 +135,8 @@ class AdUserController extends Controller
     }
     public function refresh(Ad $ad)
     {
-        $ad->update(['accepted_at' => now()->toDateTimeString()]);
+        if ($ad->status == 'approved')
+            $ad->update(['accepted_at' => now()->toDateTimeString()]);
         return JsonResponseMessages::updated();
     }
 }
