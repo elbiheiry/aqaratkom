@@ -18,7 +18,7 @@ class AdShowResource extends JsonResource
         return
             [
                 'estate'        => new EstateResource($this->estate),
-                'id'          => $this->uuid,
+                'id'            => $this->uuid,
                 'type'          => $this->type,
                 'status'        => $this->formattedStatus,
                 'views'         => $this->views,
