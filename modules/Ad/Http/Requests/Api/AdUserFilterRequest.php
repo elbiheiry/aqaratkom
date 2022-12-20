@@ -15,7 +15,7 @@ class AdUserFilterRequest extends FormRequest
     public function rules()
     {
         return [
-            'type'          => 'required|string|in:rent,sell',
+            'type'          => 'sometimes|string|in:rent,sell',
             'prices'        => 'sometimes|array|size:2',
             'prices.0'      => 'numeric|lt:prices.1',
             'prices.1'      => 'numeric|gt:prices.0',

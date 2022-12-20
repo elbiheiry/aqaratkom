@@ -48,8 +48,8 @@ class BidRequestIsCancelledNotification extends Notification
 
         ];
         $dto = new FCMDTO(
-            __('messages.ad_is_cancelled'),
-            _('messages.ad_is_cancelled'),
+            $notification['title'],
+            $notification['body'],
             $this->token
         );
         FCMHelper::sendMessage($dto);
