@@ -3,6 +3,7 @@
 namespace Modules\Estate\Transformers\User;
 
 use Illuminate\Http\Resources\Json\JsonResource;
+use Modules\City\Http\Resources\CityResource;
 
 class EstateResource extends JsonResource
 {
@@ -19,7 +20,7 @@ class EstateResource extends JsonResource
             'title'         => $this->title,
             'address'       => $this->address,
             'category'      => $this->category,
-            'city'          => $this->city,
+            'city'          => new CityResource($this->city),
             'description'   => $this->description,
             'age'           => $this->age,
             'lat'           => (float)$this->lat,
