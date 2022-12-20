@@ -132,7 +132,7 @@ class AuthService
     public static function resetPassword($resetPasswordData)
     {
         $user = User::where('phone', $resetPasswordData['phone'])->first();
-        if (self::verifyOtp($resetPasswordData['phone'], $resetPasswordData['otp'])) {
+        if (self::verifyOtp($resetPasswordData['phone'], $resetPasswordData['code'])) {
             return $user->forceFill([
                 'password' => Hash::make($resetPasswordData['password']),
                 'remember_token' => Str::random(60),
