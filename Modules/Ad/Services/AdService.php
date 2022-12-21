@@ -106,7 +106,7 @@ class AdService
     public  function getAdminAll()
     {
         return app(Pipeline::class)
-            ->send(Ad::select(['estate_id', 'uuid', 'type', 'views', 'accepted_at', 'price', 'status', 'owner_name', 'owner_phone'])
+            ->send(Ad::select(['estate_id', 'uuid', 'ads.type', 'views', 'accepted_at', 'price', 'status', 'owner_name', 'owner_phone'])
                 ->join('estates', 'estates.id', '=', 'ads.estate_id')
                 ->with([
                     'estate' => fn ($query) => $query->select(['id',  'title', 'city_id', 'category_id']),
