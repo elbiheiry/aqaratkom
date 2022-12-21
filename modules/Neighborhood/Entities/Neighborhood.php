@@ -20,10 +20,10 @@ class Neighborhood extends Model
     }
     public function scopeFilterCity(Builder $query, int $cityId): \Illuminate\Database\Eloquent\Builder
     {
-        return $query->where('city_id', $cityId);
+        return $query->where('neighborhoods.city_id', $cityId);
     }
     public function estates(): \Illuminate\Database\Eloquent\Relations\HasMany
     {
-        return $this->hasMany(Estate::class);
+        return $this->hasMany(Estate::class)->where('type', 'ad');
     }
 }

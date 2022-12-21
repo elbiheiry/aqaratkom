@@ -26,6 +26,7 @@ class Estate extends Model
         'lat',
         'long',
         'address',
+        'type',
         // 'estatable_id',
         // 'estatable_type',
     ];

@@ -65,7 +65,7 @@ class AuctionController extends Controller
             $media[] = $this->mediaService->create($mediaDto)->uuid;
         }
         $estateDto = new EstateDto(
-            $request->get('estate'),
+            [...$request->get('estate'), 'type' => 'auction'],
             $request->get('details'),
             $media,
         );
@@ -113,7 +113,7 @@ class AuctionController extends Controller
 
         $auctionDto = new AuctionDto($auction->end_at, $auction->initial_price);
         $estateDto = new EstateDto(
-            $request->get('estate'),
+            [...$request->get('estate'), 'type' => 'auction'],
             $request->get('details'),
             $request->get('media') ?? []
         );

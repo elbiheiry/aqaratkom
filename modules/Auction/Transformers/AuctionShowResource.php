@@ -15,8 +15,7 @@ class AuctionShowResource extends JsonResource
      */
     public function toArray($request)
     {
-
-        return [
+        $data = [
             'uuid' => $this->uuid,
             'code' => "AUC" . str_pad($this->id, 2, 0, STR_PAD_LEFT),
             'initial_price' => $this->initial_price,
@@ -26,11 +25,17 @@ class AuctionShowResource extends JsonResource
             'estate' => new EstateShowResource($this->estate),
             'link' => $this->shareLink,
             'is_favorite' => $this->is_favorite ?? false,
-            'is_participant' => $this->bids()->where('user_id', auth()->id())->exists(),
-            'is_accepted' => $this->bids()->where([
-                ['user_id', auth()->id()],
-                ['status', 'approved']
-            ])->exists()
         ];
+        if (auth('sanctum')->check()) {
+            $data = [
+                ...$data,
+                'is_participant' => $this->bids()->where('user_id', auth('sanctum')->id())->exists(),
+                'is_accepted' => $this->bids()->where([
+                    ['user_id', auth('sanctum')->id()],
+                    ['status', 'approved']
+                ])->exists()
+            ];
+        }
+        return $data;
     }
 }

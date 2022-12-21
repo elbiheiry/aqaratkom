@@ -44,9 +44,10 @@ class AuctionController extends Controller
      */
     public function show(Auction $auction)
     {
-        AuctionView::updateOrCreate(
-            ['user_id' => auth()->id(), 'auction_id' => $auction->id]
-        );
+        if (auth('sanctum')->check())
+            AuctionView::updateOrCreate(
+                ['user_id' => auth('sanctum')->id(), 'auction_id' => $auction->id]
+            );
         $auction->is_favorite = $this->addIsFavorite($auction->id, Auction::class);
         return new AuctionShowResource($auction);
     }

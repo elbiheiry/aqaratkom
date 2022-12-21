@@ -51,7 +51,7 @@ class AdUserController extends Controller
             auth()->user(),
         );
         $estateDto = new EstateDto(
-            $request->get('estate'),
+            [...$request->get('estate'), 'type' => 'ad'],
             $request->get('details'),
             $request->get('media'),
         );
@@ -95,7 +95,7 @@ class AdUserController extends Controller
             auth()->user(),
         );
         $estateDto = new EstateDto(
-            $request->get('estate'),
+            [...$request->get('estate'), 'type' => 'ad'],
             $request->get('details'),
             $request->get('media') ?? []
         );

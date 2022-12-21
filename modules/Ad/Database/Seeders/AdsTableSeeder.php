@@ -47,7 +47,8 @@ class AdsTableSeeder extends Seeder
                 "is_furniture" => \rand(0, 1),
                 "bedroom" => \rand(1, 10),
                 "lat" => generate_coordination(18.329384, 30.983334),
-                "long" => generate_coordination(38.026428, 46.738586)
+                "long" => generate_coordination(38.026428, 46.738586),
+                'type' => 'ad'
             ]);
             $media = $estateService->generateMedia($estate->id);
             $estate->media()->insert($media);
