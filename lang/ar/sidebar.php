@@ -43,5 +43,6 @@ return [
     'visits' => 'زيارات العقار',
     'ad-requests' => 'طلبات العقارات',
     'marketers' => 'مسوقين عقاريين',
-    'companies' => 'شركات عقارية'
+    'companies' => 'شركات عقارية',
+    'ad-filters' => 'فلاتر العقار'
 ];

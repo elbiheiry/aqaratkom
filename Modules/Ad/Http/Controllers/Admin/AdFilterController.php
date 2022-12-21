@@ -76,15 +76,13 @@ class AdFilterController extends Controller
     {
         $filter  = AdFilter::where('group', 'age')->first();
         $filter->update([
-            'values' => json_encode($request->validated(), \JSON_OBJECT_AS_ARRAY),
+            'values' => $request->validated()['values'],
         ]);
         return \success_add('ad-filter.index');
     }
     public function editAge()
     {
         $filter  = AdFilter::where('group', 'age')->first();
-        $filter->values = json_decode($filter->values, true)['values'];
-
         return view('ad::filters.edit-age-filter', compact('filter'));
     }
 }

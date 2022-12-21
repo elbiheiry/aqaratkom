@@ -15,6 +15,7 @@ use Modules\Ad\Services\AdService;
 use Modules\Category\Entities\Category;
 use Modules\City\Entities\City;
 use Modules\Estate\DataTransferObject\EstateDto;
+use Modules\Estate\Services\EstateService;
 use Modules\Media\DataTransferObject\MediaDto;
 use Modules\Media\Services\MediaService;
 
@@ -43,6 +44,12 @@ class AdController extends Controller
         return view('ad::ads.index', compact('ads', 'categories', 'cities'));
     }
 
+    public function show(Ad $ad)
+    {
+        $this->adService->loadRelations($ad);
+        $ad->details = EstateService::formatDetails($ad->estate);
+        return view('ad::ads.show', compact('ad'));
+    }
     /**
      * Display a listing of the resource.
      * @return Renderable
