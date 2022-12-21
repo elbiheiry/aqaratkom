@@ -17,7 +17,7 @@ class NeighborhoodResource extends JsonResource
         return [
             'id' => $this->id,
             'name' => $this->name,
-            'ads_count' => 1000,
+            'ads_count' => $this->ads_count,
         ];
     }
 }

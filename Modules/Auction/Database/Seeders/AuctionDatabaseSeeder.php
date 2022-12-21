@@ -43,6 +43,7 @@ class AuctionDatabaseSeeder extends Seeder
                     'is_furniture' => false,
                     'lat' => 1.3231,
                     'long' => 1.4414,
+                    'type' => 'auction'
                 ],
                 [
                     'title' => 'NEW ESTATE',
@@ -58,6 +59,7 @@ class AuctionDatabaseSeeder extends Seeder
                     'is_furniture' => false,
                     'lat' => 1.3231,
                     'long' => 1.4414,
+                    'type' => 'auction'
                 ],
                 [
                     'title' => 'NEW ESTATE',
@@ -73,6 +75,7 @@ class AuctionDatabaseSeeder extends Seeder
                     'is_furniture' => false,
                     'lat' => 1.3231,
                     'long' => 1.4414,
+                    'type' => 'auction'
                 ],
                 [
                     'title' => 'NEW ESTATE',
@@ -88,6 +91,7 @@ class AuctionDatabaseSeeder extends Seeder
                     'is_furniture' => false,
                     'lat' => 1.3231,
                     'long' => 1.4414,
+                    'type' => 'auction'
                 ]
             ]
         );

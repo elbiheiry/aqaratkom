@@ -17,6 +17,3 @@ use Modules\Users\Http\Controllers\Api\CompaniesController;
 
 Route::apiResource('company', CompaniesController::class)->only(['index', 'show']);
 Route::get('company/{company}/ads', [CompaniesController::class, 'ads']);
-Route::middleware('auth:api')->get('/users', function (Request $request) {
-    return $request->user();
-});

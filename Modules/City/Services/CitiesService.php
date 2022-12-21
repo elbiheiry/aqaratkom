@@ -2,12 +2,17 @@
 
 namespace Modules\City\Services;
 
+use Illuminate\Support\Facades\DB;
+use Modules\Ad\Entities\Ad;
 use Modules\City\Entities\City;
 
 class CitiesService
 {
     public static function getAll()
     {
-        return City::select(['id', 'name', 'lat', 'long'])->get();
+
+        return City::select(['cities.id', 'name', 'cities.lat', 'cities.long'])
+            ->withCount('estates as ads_count')
+            ->get();
     }
 }

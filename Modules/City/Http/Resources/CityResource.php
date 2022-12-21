@@ -17,7 +17,7 @@ class CityResource extends JsonResource
         return [
             'id'        => $this->id,
             'name'      => $this->name,
-            'ads_count' => 1000,
+            'ads_count' => (int)$this->ads_count,
             'lat'       => (float)$this->lat,
             'long'      => (float)$this->long,
         ];
