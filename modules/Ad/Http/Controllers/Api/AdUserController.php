@@ -67,8 +67,8 @@ class AdUserController extends Controller
     public function show(Ad $ad)
     {
         $this->adService->isAdOwner($ad);
-        $this->adService->loadRelations($ad);
         $ad->load([
+            ...$this->adService->getRelations(),
             'estate.details.attribute.values' => fn ($query) => $query->select(['id', 'estate_attribute_id', 'value'])
         ]);
         return new UserAdShowResource($ad);

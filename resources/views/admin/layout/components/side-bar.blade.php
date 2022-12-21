@@ -210,11 +210,13 @@
                     request()->routeIs('dashboard.ad-visit.*') ||
                     request()->routeIs('dashboard.ad-report.*') ||
                     request()->routeIs('dashboard.ad.*') ||
+                    request()->routeIs('dashboard.ad-filter.*') ||
                     request()->routeIs('dashboard.ad-requests.*'),
                 ' side-menu--open' =>
                     request()->routeIs('dashboard.ad-visit.*') ||
                     request()->routeIs('dashboard.ad-report.*') ||
                     request()->routeIs('dashboard.ad.*') ||
+                    request()->routeIs('dashboard.ad-filter.*') ||
                     request()->routeIs('dashboard.ad-requests.*'),
             ])>
                 <div class="side-menu__icon">
@@ -232,6 +234,7 @@
                     request()->routeIs('dashboard.ad-visit.*') ||
                     request()->routeIs('dashboard.ad-report.*') ||
                     request()->routeIs('dashboard.ad.*') ||
+                    request()->routeIs('dashboard.ad-filter.*') ||
                     request()->routeIs('dashboard.ad-requests.*'),
             ])>
 
@@ -269,6 +272,14 @@
                     ])>
                         <div class="side-menu__icon"> <i data-feather="file-text"></i> </div>
                         <div class="side-menu__title"> {{ __('sidebar.visits') }} </div>
+                    </a>
+                <li>
+                    <a href="{{ route('dashboard.ad-filter.index') }}" @class([
+                        'side-menu',
+                        'side-menu--active' => request()->routeIs('dashboard.ad-filter.*'),
+                    ])>
+                        <div class="side-menu__icon"> <i data-feather="file-text"></i> </div>
+                        <div class="side-menu__title"> {{ __('sidebar.ad-filters') }} </div>
                     </a>
                 </li>
 

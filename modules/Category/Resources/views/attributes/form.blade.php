@@ -12,8 +12,7 @@
                 </div>
                 <div class="input-form mt-3">
                     <label for="type" class="form-label">{{ __('validation.attributes.type') }}</label>
-                    <select data-placeholder="اختر" name="type" class="tom-select w-full"
-                        id="type" required>
+                    <select data-placeholder="اختر" name="type" class="tom-select w-full" id="type" required>
                         <option></option>
                         <option value="number"
                             {{ isset($attribute) ? ($attribute->type == 'number' ? 'selected' : '') : old('type') == 'number' }}>
@@ -147,8 +146,9 @@
                         $(".confirmDelete").on("click", function() {
                             var id = $(this).data('id');
                             document.getElementById(`values-${id}`).remove();
-                            modal.classList.remove('show');
-                            modal.classList.add('hide');
+                            const el = document.getElementById('delete-confirmation-modal');
+                            const modal = tailwind.Modal.getOrCreateInstance(el);
+                            modal.hide();
                             // $('#deleteForm').attr('action', `/dashboard/category/{{ $category->id }}/attribute/${id}`);
                         });
 
@@ -171,8 +171,9 @@
                         function deleteValue() {
                             var id = $(this).data('id');
                             document.getElementById('confirmDelete').dataset.id = id;
-                            modal.classList.remove('hide');
-                            modal.classList.add('show');
+                            const el = document.getElementById('delete-confirmation-modal');
+                            const modal = tailwind.Modal.getOrCreateInstance(el);
+                            modal.show();
                         }
                     </script>
                 @endpush

@@ -54,8 +54,8 @@ class AdFilterSeederTableSeeder extends Seeder
                 'name' => 'عمر العقار', 'group' => 'age', 'values' => \json_encode([
                     ['name' => 'بناء جديد', 'values' => [0, 1]],
                     ['name' => '1-3', 'values' => [1, 3]],
-                    ['name' => '3-5', 'values' => [1, 3]],
-                    ['name' => '5-10', 'values' => [1, 3]],
+                    ['name' => '3-5', 'values' => [3, 5]],
+                    ['name' => '5-10', 'values' => [5, 10]],
                 ]),
             ]
         ];

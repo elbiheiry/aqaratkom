@@ -163,5 +163,13 @@ return [
     'marketers_count' => 'عدد المسوقين',
     'ads_owners' => 'اصحاب الاعلانات',
     'ads_latest' => 'اخر الاعلانات',
-    'view_more' => 'اظهر المزيد'
+    'view_more' => 'اظهر المزيد',
+    'filters' => [
+        'prices'    => 'السعر',
+        'area'      => 'المساحة',
+        'bedroom'   => 'غرف النوم',
+        'age'       => 'العمر',
+    ],
+    'values_count_is_not_equal' => 'عدد القيم غير متساوي',
+    'min_values_should_be_min' => 'يجب ان تكون قيم الاقل اقل فعلا من قيم الاعلى'
 ];

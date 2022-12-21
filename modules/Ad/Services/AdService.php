@@ -139,9 +139,9 @@ class AdService
             ->latest()
             ->paginate();
     }
-    public function loadRelations(Ad &$ad)
+    public function getRelations()
     {
-        $ad->load([
+        return [
             'estate',
             'estate.media' => fn ($query) => $query->select(['uuid', 'estate_id', 'url', 'type', 'storage_location']),
             'estate.details' => fn ($query) => $query->select(['estate_id', 'estate_attribute_id', 'estate_attribute_value_id', 'value']),
@@ -150,7 +150,11 @@ class AdService
             'estate.city' => fn ($query) => $query->select(['id', 'name']),
             'estate.category' => fn ($query) => $query->select(['id', 'name']),
             'owner' => fn ($query) => $query->select(['id', 'phone', 'name', 'type']),
-        ]);
+        ];
+    }
+    public function loadRelations(Ad &$ad)
+    {
+        $ad->load($this->getRelations());
     }
     public function unactive(Ad $ad)
     {

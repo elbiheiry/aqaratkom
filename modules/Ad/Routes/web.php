@@ -14,6 +14,7 @@
 
 use Illuminate\Support\Facades\Route;
 use Modules\Ad\Http\Controllers\Admin\AdController;
+use Modules\Ad\Http\Controllers\Admin\AdFilterController;
 use Modules\Ad\Http\Controllers\Admin\AdReportController;
 use Modules\Ad\Http\Controllers\Admin\AdVisitController;
 
@@ -29,6 +30,10 @@ Route::prefix('dashboard')->name('dashboard.')
             ->parameter('ad-visit', 'visit');
         Route::resource('ad-report', AdReportController::class)->only(['index', 'destroy'])
             ->parameter('ad-report', 'report');
+        Route::get('ad-filter-age', [AdFilterController::class, 'editAge'])->name('ad-filter-age.index');
+        Route::put('ad-filter-age', [AdFilterController::class, 'updateAge'])->name('ad-filter-age.update');
+        Route::resource('ad-filter', AdFilterController::class)->only(['index', 'edit', 'update'])
+            ->parameter('ad-filter', 'filter');
         Route::put('ad/{ad}/accept', [AdController::class, 'accept'])->name('ad.accept');
         Route::put('ad/{ad}/cancel', [AdController::class, 'cancel'])->name('ad.cancel');
     });

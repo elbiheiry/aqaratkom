@@ -63,5 +63,6 @@ return [
     'unable_to_redo' => 'لا يمكن التراجع عن هذه العملية.',
     'bid_request_request_created_successfully' => 'تم اضافة طلبكم بنجاح',
     'auction_price_is_updated_title' => 'تم تحديث اعلى مزايدة',
-    'auction_price_is_updated_body' => 'تم تحديث سعر مزاد :title ليصبح :price'
+    'auction_price_is_updated_body' => 'تم تحديث سعر مزاد :title ليصبح :price',
+    'values_count_is_not_equal' => 'عدد القيم غير متساوي'
 ];

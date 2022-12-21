@@ -25,5 +25,7 @@ return [
     'marketer'              => 'مسوق عقاري',
     'company'               => 'شركة عقارية',
     'change-password'       => 'تغيير كلمة المرور',
-    'change-profile'               => 'تغيير الحساب'
+    'change-profile'               => 'تغيير الحساب',
+    'ad-filter'             => 'فلتر الاعلان',
+    'ad-filter-age' => 'فلتر عمر العقار'
 ];
