@@ -10,7 +10,7 @@ class Type
     public function handle($request, Closure $next)
     {
         if (request()->has('type')) {
-            return $next($request)->where('type', request()->get('type'));
+            return $next($request)->where('ads.type', request()->get('type'));
         }
         return $next($request);
     }
