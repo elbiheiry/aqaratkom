@@ -49,7 +49,7 @@ License: You must have a valid license purchased only from themeforest(the above
             --color-primary: 38 47 106 !important;
         }
     </style>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
+    {{-- <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700&display=swap" rel="stylesheet">
     <style>
@@ -58,8 +58,30 @@ License: You must have a valid license purchased only from themeforest(the above
         * {
             font-family: 'Tajawal', sans-serif !important;
         }
-    </style>
+    </style> --}}
+    <style>
+        @font-face {
+            font-family: Shamel;
+            src: url('/assets/fonts/FFShamelFamily-SemiRoundBold.ttf');
+            font-weight: bold;
+        }
 
+        @font-face {
+            font-family: Shamel;
+            src: url('/assets/fonts/FFShamelFamily-SemiRoundMedium.ttf');
+            font-weight: 500;
+        }
+
+        @font-face {
+            font-family: Shamel;
+            src: url('/assets/fonts/FFShamelFamily-SemiRoundLight.ttf');
+            font-weight: 300;
+        }
+
+        * {
+            font-family: 'Shamel', sans-serif !important;
+        }
+    </style>
 </head>
 <!-- END: Head -->
 
