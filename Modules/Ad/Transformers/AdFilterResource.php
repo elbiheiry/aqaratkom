@@ -14,11 +14,25 @@ class AdFilterResource extends JsonResource
      */
     public function toArray($request)
     {
+        $values = [];
+        if ($this->group == 'age') {
+            foreach ($this->values as $value) {
+                $values[] = [
+                    'name' => $value['name'],
+                    'values' => \array_map(fn ($value) => (int)$value, $value['values'])
+                ];
+            }
+        } else {
+            foreach ($this->values as $value) {
+                $values[] = (int)$value;
+            }
+        }
+
         return [
             'name' => $this->name,
             'group' => $this->group,
             'type' => $this->group == 'age' ? 'radio' : 'select',
-            'values' => $this->values,
+            'values' => $values,
         ];
     }
 }
