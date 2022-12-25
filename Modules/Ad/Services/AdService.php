@@ -148,6 +148,7 @@ class AdService
             'estate.details.attribute' => fn ($query) => $query->select(['id', 'name', 'type']),
             'estate.details.attributeValue' => fn ($query) => $query->select(['id', 'value']),
             'estate.city' => fn ($query) => $query->select(['id', 'name']),
+            'estate.neigborhood' => fn ($query) => $query->select(['id', 'name']),
             'estate.category' => fn ($query) => $query->select(['id', 'name']),
             'owner' => fn ($query) => $query->select(['id', 'phone', 'name', 'type']),
         ];
