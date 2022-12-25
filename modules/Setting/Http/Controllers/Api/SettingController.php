@@ -27,6 +27,7 @@ class SettingController extends Controller
                 $formattedSettings[$setting['key']] = $setting['value'];
         }
         $formattedSettings['indicators'] = 'https://www.aqarsas.com/indicators';
+        $formattedSettings['show_companies'] = true;
         // $formattedSettings['indicators'] = '';
         return response()->json($formattedSettings);
     }
