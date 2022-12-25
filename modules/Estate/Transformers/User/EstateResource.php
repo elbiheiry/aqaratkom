@@ -21,6 +21,10 @@ class EstateResource extends JsonResource
             'address'       => $this->address,
             'category'      => $this->category,
             'city'          => new CityResource($this->city),
+            'neighborhood'  => !is_null($this->neighborhood) ? [
+                'id' => $this->neighborhood->id,
+                'name' => $this->neighborhood->name
+            ] : null,
             'description'   => $this->description,
             'age'           => $this->age,
             'lat'           => (float)$this->lat,
