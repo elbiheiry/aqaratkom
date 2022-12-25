@@ -13,10 +13,12 @@ class CompanyProfile extends Model
     use HasFactory;
 
     protected $fillable = [
+        'uuid',
         'logo',
         'description',
         'lat',
         'long',
+        'city_id',
         'whatsapp_number',
         'commercial_register_number'
     ];
