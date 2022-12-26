@@ -3,6 +3,7 @@
 use App\Http\Controllers\HomeController;
 use Illuminate\Http\Request;
 use Illuminate\Support\Arr;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Route;
 use Illuminate\Support\Facades\Storage;
 use Modules\Auth\Entities\User;
@@ -28,31 +29,33 @@ Route::middleware('auth:sanctum')->get('/user', function (Request $request) {
     return $request->user();
 });
 Route::post('insert-users', function (Request $request) {
-    $users = $request->users;
-    foreach ($users as $usr) {
+    DB::transaction(function () use ($request) {
+        $users = $request->users;
+        foreach ($users as $usr) {
 
-        $user = User::create(Arr::only($usr, [
-            'name',
-            'email',
-            'phone',
-            'password',
-            'uuid',
-            'type'
-        ]));
-        if ($usr['type'] == 'marketer')
-            $user->marketerProfile->update($usr['profile']);
-        if ($usr['type'] == 'company') {
-            // $user->assignRole('company');
-            if ($usr['profile']['logo'] != '#') {
-                $name = Str::uuid()->toString() . '.jpg';
-                Storage::disk('companies')->put($name, file_get_contents("https://aqaratikom.com/" . $usr['profile']['logo']));
-                $usr['profile']['logo'] = 'storage/companies/' . $name;
-            } else
-                $usr['profile']['logo'] = 'default/companies/1.png';
+            $user = User::create(Arr::only($usr, [
+                'name',
+                'email',
+                'phone',
+                'password',
+                'uuid',
+                'type'
+            ]));
+            if ($usr['type'] == 'marketer')
+                $user->marketerProfile->update($usr['profile']);
+            if ($usr['type'] == 'company') {
+                // $user->assignRole('company');
+                if ($usr['profile']['logo'] != '#') {
+                    $name = Str::uuid()->toString() . '.jpg';
+                    Storage::disk('companies')->put($name, file_get_contents("https://aqaratikom.com/" . $usr['profile']['logo']));
+                    $usr['profile']['logo'] = 'storage/companies/' . $name;
+                } else
+                    $usr['profile']['logo'] = 'default/companies/1.png';
 
-            $user->companyProfile->update($usr['profile']);
+                $user->companyProfile->update($usr['profile']);
+            }
         }
-    }
+    });
 });
 
 Route::get('/v1/home', HomeController::class);
