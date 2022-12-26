@@ -136,7 +136,7 @@ if (!function_exists('get_contact_number')) {
     function get_contact_number(User $user)
     {
         if ($user->type == 'customer' || $user->type == 'admin') {
-            return "+9655111111111";
+            return SettingsService::getContactPhone();
         }
         return $user->phone;
     }
