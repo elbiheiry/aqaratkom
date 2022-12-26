@@ -28,6 +28,7 @@ return [
     'role' => 'الادوار',
     'packages' => 'الباقات',
     'general_settings' => 'اعدادات النظام',
+    'app_settings' => 'اعدادات التطبيق',
     'sms_settings' => 'اعدادات بوابة الرسائل ',
     'google_settings' => 'اعدادات خدمات جوجل',
     'admins' => 'المشرفين',

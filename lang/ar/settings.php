@@ -13,5 +13,8 @@ return [
     'payment_gateway' => 'بوابة الدفع',
     'statistics' => 'المؤشرات العقارية',
     'sms_gateway' => 'بوابة الرسائل',
-
+    'app_version' => 'اصدار التطبيق',
+    'app_store' => 'لينك ابل ستور',
+    'google_play' => 'لينك جوجل بلاي',
+    'image' => 'صورة تسجيل الدخول',
 ];

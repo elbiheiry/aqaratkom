@@ -9,6 +9,7 @@ use Illuminate\Support\Facades\Cache;
 use Modules\Setting\Entities\Settings;
 use Modules\Setting\Http\Requests\UpdateApiRequest;
 use Modules\Setting\DataTransferObjects\SettingsCollectionDTO;
+use Modules\Setting\Http\Requests\UpdateAppSettingRequest;
 use Modules\Setting\Http\Requests\UpdateAuctionRequest;
 use Modules\Setting\Http\Requests\UpdateContactUsRequest;
 use Modules\Setting\Services\SettingsService;
@@ -63,5 +64,20 @@ class SettingController extends Controller
         $settingsCollection = SettingsCollectionDTO::fromArray($data);
         $this->settingsService->update('auction', $settingsCollection);
         return \success_update('settings-auction.index');
+    }
+    public function appSettings()
+    {
+        $settings = $this->settingsService->get('app');
+        $type = "app";
+        return view('setting::update', compact('settings', 'type'));
+    }
+    public function updateApp(UpdateAppSettingRequest $request)
+    {
+        $data = $request->only(['app_store','google_play','app_version']);
+        if ($request->has('image'))
+            $data['image'] = \upload_image($request->file('image'), 'banners');
+        $settingsCollection = SettingsCollectionDTO::fromArray($data);
+        $this->settingsService->update('app', $settingsCollection);
+        return \success_update('settings-app.index');
     }
 }

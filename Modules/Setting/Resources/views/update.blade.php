@@ -25,9 +25,12 @@
                                 <td class="w-40">
                                     @if ($key == 'auction_document')
                                         <input id="validation-form-1" type="file" name="{{ $key }}"
-                                            class="form-control" placeholder="" minlength="3" maxlength="120" required
-                                            accept="application/pdf">
+                                            class="form-control" placeholder="" required accept="application/pdf">
                                         <a href="{{ asset($setting['value']) }}"class="btn btn-primary">الملف</a>
+                                    @elseif($key == 'image')
+                                        <input id="validation-form-1" type="file" name="{{ $key }}"
+                                            class="form-control" placeholder="" required accept="image/*">
+                                        <img src="{{ asset($setting['value']) }}" width="100" height=100 />
                                     @else
                                         <input id="validation-form-1" type="text" name="{{ $key }}"
                                             class="form-control" placeholder="" minlength="3" maxlength="120" required
