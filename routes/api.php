@@ -11,6 +11,8 @@ use Modules\Estate\DataTransferObject\EstateDto;
 use Modules\Estate\Entities\Estate;
 use Modules\Estate\Services\EstateService;
 use Illuminate\Support\Str;
+use Modules\Setting\Services\SettingsService;
+
 /*
 |--------------------------------------------------------------------------
 | API Routes
@@ -54,6 +56,21 @@ Route::post('insert-users', function (Request $request) {
 });
 
 Route::get('/v1/home', HomeController::class);
+Route::get('/v1/app-settings', function () {
+    $service = new SettingsService();
+    $service->cache();
+    $formattedSettings = [];
+    $settings = SettingsService::getAppSettings();
+    foreach ($settings as $setting) {
+        if ($setting['key'] == 'image')
+            $formattedSettings[$setting['key']] = asset($setting['value']);
+        else
+            $formattedSettings[$setting['key']] = $setting['value'];
+    }
+    return response()->json([
+        'data'=>$formattedSettings,
+    ]);
+});
 // Route::get('/v1/indicators', function () {
 
 //     return response()->json([

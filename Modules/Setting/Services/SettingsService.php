@@ -34,6 +34,10 @@ class SettingsService
     {
         return $this->cache()[$group];
     }
+    protected function getAppSettings()
+    {
+        return $this->get('app');
+    }
     protected function getContactPhone()
     {
         return $this->get('contact-us')['phone']['value'];
