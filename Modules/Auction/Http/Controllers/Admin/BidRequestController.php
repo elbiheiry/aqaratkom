@@ -26,21 +26,11 @@ class BidRequestController extends Controller
     public function accept(Bid $bid)
     {
         $this->service->accept($bid);
-        return \success_update('bid.index', ['auction' => $bid->auction->uuid]);
+        return \success_update('bid-request.index');
     }
     public function cancel(Bid $bid)
     {
         $this->service->cancel($bid);
-        return \success_update('bid.index', ['auction' => $bid->auction->uuid]);
-    }
-
-    /**
-     * Remove the specified resource from storage.
-     * @param int $id
-     * @return Renderable
-     */
-    public function destroy($id)
-    {
-        //
+        return \success_update('bid-request.index');
     }
 }

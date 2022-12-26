@@ -45,7 +45,6 @@ class AdUserController extends Controller
      */
     public function store(AdRequest $request)
     {
-        dd('test');
         $adDto = new AdDto(
             $request->get('type'),
             $request->get('price'),
