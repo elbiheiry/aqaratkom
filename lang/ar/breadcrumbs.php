@@ -12,6 +12,7 @@ return [
     'settings-apis'         => 'اعدادات API',
     'settings-auction'      => 'اعدادات المزادات',
     'settings-contact-us'   => 'اعدادات التواصل',
+    'settings-app'          => 'اعدادات التطبيق',
     'bid-request'           => 'طلبات المزادات',
     'auction'               => 'المزادات',
     'media'                 => 'البوم',

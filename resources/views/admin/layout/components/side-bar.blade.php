@@ -335,10 +335,12 @@
                 'side-menu',
                 'side-menu--active' =>
                     request()->routeIs('dashboard.settings-apis.*') ||
+                    request()->routeIs('dashboard.settings-app.*') ||
                     request()->routeIs('dashboard.settings-contact-us.*') ||
                     request()->routeIs('dashboard.settings-auction.*'),
                 ' side-menu--open' =>
                     request()->routeIs('dashboard.settings-apis.*') ||
+                    request()->routeIs('dashboard.settings-app.*') ||
                     request()->routeIs('dashboard.settings-contact-us.*') ||
                     request()->routeIs('dashboard.settings-auction.*'),
             ])>
@@ -355,6 +357,7 @@
             <ul @class([
                 'side-menu__sub-open' =>
                     request()->routeIs('dashboard.settings-apis.*') ||
+                    request()->routeIs('dashboard.settings-app.*') ||
                     request()->routeIs('dashboard.settings-contact-us.*') ||
                     request()->routeIs('dashboard.settings-auction.*'),
             ])>
@@ -386,6 +389,15 @@
                     ])>
                         <div class="side-menu__icon"> <i data-feather="settings"></i> </div>
                         <div class="side-menu__title"> {{ __('breadcrumbs.settings-auction') }} </div>
+                    </a>
+                </li>
+                <li>
+                    <a href="{{ route('dashboard.settings-app.index') }}" @class([
+                        'side-menu',
+                        'side-menu--active' => request()->routeIs('dashboard.settings-app.*'),
+                    ])>
+                        <div class="side-menu__icon"> <i data-feather="settings"></i> </div>
+                        <div class="side-menu__title"> {{ __('breadcrumbs.settings-app') }} </div>
                     </a>
                 </li>
             </ul>

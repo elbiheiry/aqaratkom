@@ -25,4 +25,6 @@ Route::prefix('dashboard/settings/')
         Route::put('contact-us', 'updateContactUs')->name('contact-us.update');
         Route::get('auction', 'auction')->name('auction.index');
         Route::put('auction', 'updateAuction')->name('auction.update');
+        Route::get('app', 'appSettings')->name('app.index');
+        Route::put('app', 'updateApp')->name('app.update');
     });
