@@ -3,6 +3,8 @@
 namespace Modules\Ad\Http\Requests\Api;
 
 use Illuminate\Foundation\Http\FormRequest;
+use Illuminate\Validation\Rule;
+use Modules\Estate\Entities\EstateAttribute;
 
 class AdUpdateRequest extends FormRequest
 {
@@ -18,6 +20,12 @@ class AdUpdateRequest extends FormRequest
             'media'                     => 'sometimes|array|min:1|max:10',
             'media.*'                   => 'required|string|uuid|exists:media,uuid',
             ...config('estate.validation_rules'),
+            'details'                   => [
+                Rule::requiredIf(function () {
+                    $status = EstateAttribute::where('category_id', request()->get('estate')['category'])->count() != 0;
+                    return $status;
+                }), 'array',
+            ],
             'price' => 'required|numeric|min:1',
         ];
     }

@@ -2,6 +2,8 @@
 
 namespace Modules\Auction\Http\Requests;
 
+use Illuminate\Validation\Rule;
+use Modules\Estate\Entities\EstateAttribute;
 use Illuminate\Foundation\Http\FormRequest;
 
 class UpdateAuctionRequest extends FormRequest
@@ -15,6 +17,12 @@ class UpdateAuctionRequest extends FormRequest
     {
         return [
             ...config('estate.validation_rules'),
+            'details'                   => [
+                Rule::requiredIf(function () {
+                    $status = EstateAttribute::where('category_id', request()->get('estate')['category'])->count() != 0;
+                    return $status;
+                }), 'array',
+            ],
         ];
     }
 

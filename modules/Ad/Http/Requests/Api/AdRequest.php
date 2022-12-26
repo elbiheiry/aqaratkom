@@ -2,6 +2,8 @@
 
 namespace Modules\Ad\Http\Requests\Api;
 
+use Illuminate\Validation\Rule;
+use Modules\Estate\Entities\EstateAttribute;
 use Illuminate\Foundation\Http\FormRequest;
 
 class AdRequest extends FormRequest
@@ -15,6 +17,12 @@ class AdRequest extends FormRequest
     {
         return [
             ...config('estate.validation_rules'),
+            'details'                   => [
+                Rule::requiredIf(function () {
+                    $status = EstateAttribute::where('category_id', request()->get('estate')['category'])->count() != 0;
+                    return $status;
+                }), 'array',
+            ],
             ...config('estate.media_validation_rule'),
             'price' => 'required|numeric|min:1',
             'type'  => 'required|string|in:rent,sell',
