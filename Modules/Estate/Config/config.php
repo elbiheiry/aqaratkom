@@ -17,13 +17,7 @@ return [
         'estate.lat'                => 'required|numeric|min:-180|max:180',
         'estate.long'               => 'required|numeric|min:-180|max:180',
 
-        'details'                   => [
 
-            Rule::requiredIf(function () {
-                $status = EstateAttribute::where('category_id', request()->get('estate')['category'])->count() != 0;
-                return $status;
-            }), 'array',
-        ],
         'details.*.attribute'       => 'required|numeric|min:1',
         'details.*.value'           => 'required',
     ],
