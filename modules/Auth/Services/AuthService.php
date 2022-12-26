@@ -88,8 +88,8 @@ class AuthService
             $verificationCode->phone = $phone;
             return $verificationCode;
         }
-        // $code =rand(123456,999999);
-        $code = 111111;
+        $code = rand(123456, 999999);
+        // $code = 111111;
         MsegatService::sendOTP($phone, $code);
         return VerificationCode::create([
             'phone' => $phone,
@@ -174,8 +174,8 @@ class AuthService
             $verificationCode->save();
             return $verificationCode;
         }
-        // $code =rand(123456,999999);
-        $code = 111111;
+        $code = rand(123456, 999999);
+        // $code = 111111;
 
         $verificationCode = ChangePhoneOTP::create([
             'phone'         => $phone,
@@ -183,7 +183,7 @@ class AuthService
             'expire_at'     => now()->addMinutes(VerificationCode::EXPIRY),
             'user_id'       => auth()->id(),
         ]);
-        // MsegatService::sendOTP($phone, $code);
+        MsegatService::sendOTP($phone, $code);
         return $verificationCode;
     }
     public static function verifyNewNumber(string $phone, string $code)

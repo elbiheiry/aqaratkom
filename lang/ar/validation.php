@@ -46,7 +46,7 @@ return [
     'email' => 'يجب أن يكون :attribute عنوان بريد إلكتروني صحيح البُنية',
     'ends_with' => 'الـ :attribute يجب ان ينتهي بأحد القيم التالية :value.',
     'enum' => 'الحقل :attribute غير صحيح',
-    'exists' => 'الحقل :attribute لاغٍ',
+    'exists' => 'الحقل :attribute غير موجود',
     'file' => 'الـ :attribute يجب أن يكون من ملفا.',
     'filled' => 'الحقل :attribute إجباري',
     'gt' => [
@@ -97,7 +97,7 @@ return [
         'string' => 'يجب أن يكون طول نص :attribute على الأقل :min حروفٍ/حرفًا',
     ],
     'multiple_of' => 'The :attribute must be a multiple of :value.',
-    'not_in' => 'الحقل :attribute لاغٍ',
+    'not_in' => 'الحقل :attribute غير صحيح',
     'not_regex' => 'الحقل :attribute نوعه لاغٍ',
     'numeric' => 'يجب على الحقل :attribute أن يكون رقمًا',
     'password' => 'كلمة المرور غير صحيحة.',
