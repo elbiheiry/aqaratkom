@@ -243,6 +243,9 @@ return [
         'new_password_confirmation'          => 'تاكيد كلمة المرور الجديدة',
         'min' => 'اقل قيمة',
         'max' => 'اعلى قيمة',
+        'old_password'  => 'كلمة المرور القديمة',
+        'new_password'  => 'كلمة المرور الجديدة',
+        'new_password_confirmation' => 'تاكيد كلمة المرور الجديدة'
     ],
 
 ];

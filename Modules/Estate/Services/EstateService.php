@@ -33,7 +33,8 @@ class EstateService
     {
         $estateDetailsService   = new EstateDetailService($estateDto->getEstateDetails());
         $validatorService = new EstateValidatorService($estateDto->getEstateDetails());
-        $validatorService->validate();
+        if (count($estateDto->details))
+            $validatorService->validate();
         $isBuilding = $this->isCategoryBuilding($estateDto->getCategory());
         if ($isBuilding)
             $validatorService->validateCategoryAttributes($estateDto->toArray());
@@ -48,10 +49,14 @@ class EstateService
                 $this->moveMedia($estate, $estateDto->media);
             if (count($estateDto->deletedMedia))
                 $this->deleteMedia($estateDto->deletedMedia);
-            $estate->details()->upsert(
-                $estateDetailsService->create($estate->id),
-                ['estate_id', 'estate_attribute_id']
-            );
+            if (count($estateDto->details))
+                $estate->details()->upsert(
+                    $estateDetailsService->create($estate->id),
+                    ['estate_id', 'estate_attribute_id']
+                );
+            if (count($estateDto->details) == 0) {
+                $estate->details()->delete();
+            }
         });
         return $estate;
     }

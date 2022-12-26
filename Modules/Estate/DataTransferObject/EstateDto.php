@@ -7,7 +7,7 @@ class EstateDto
     private EstateDetailsDto $estateDetailsDto;
     public function __construct(
         public array $estate,
-        public array $details,
+        public array $details = [],
         public array $media,
         public array $deletedMedia = [],
     ) {

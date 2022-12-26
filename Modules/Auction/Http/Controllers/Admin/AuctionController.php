@@ -66,7 +66,7 @@ class AuctionController extends Controller
         }
         $estateDto = new EstateDto(
             [...$request->get('estate'), 'type' => 'auction'],
-            $request->get('details'),
+            $request->get('details') ?? [],
             $media,
         );
         $auctionDto = new AuctionDto($request->get('end_at'), $request->get('initial_price'));
@@ -114,7 +114,7 @@ class AuctionController extends Controller
         $auctionDto = new AuctionDto($auction->end_at, $auction->initial_price);
         $estateDto = new EstateDto(
             [...$request->get('estate'), 'type' => 'auction'],
-            $request->get('details'),
+            $request->get('details') ?? [],
             $request->get('media') ?? []
         );
         $auctionService = new AuctionService();
