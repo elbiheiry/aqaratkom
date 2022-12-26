@@ -88,7 +88,7 @@ class AdController extends Controller
         }
         $estateDto = new EstateDto(
             $request->get('estate'),
-            $request->get('details'),
+            $request->get('details') ?? [],
             $media,
         );
         $adDto = new AdDto($request->get('type'), $request->get('price'), auth()->user());
@@ -135,7 +135,7 @@ class AdController extends Controller
         $adDto = new AdDto($request->get('type'), $request->get('price'), $ad->owner);
         $estateDto = new EstateDto(
             $request->get('estate'),
-            $request->get('details'),
+            $request->get('details') ?? [],
             $request->get('media') ?? []
         );
         $this->adService->createOrUpdate($adDto, $estateDto, $ad);
