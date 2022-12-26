@@ -57,8 +57,7 @@ Route::post('insert-users', function (Request $request) {
 
 Route::get('/v1/home', HomeController::class);
 Route::get('/v1/app-settings', function () {
-    $service = new SettingsService();
-    $service->cache();
+
     $formattedSettings = [];
     $settings = SettingsService::getAppSettings();
     foreach ($settings as $setting) {
@@ -68,7 +67,7 @@ Route::get('/v1/app-settings', function () {
             $formattedSettings[$setting['key']] = $setting['value'];
     }
     return response()->json([
-        'data'=>$formattedSettings,
+        'data' => $formattedSettings,
     ]);
 });
 // Route::get('/v1/indicators', function () {
