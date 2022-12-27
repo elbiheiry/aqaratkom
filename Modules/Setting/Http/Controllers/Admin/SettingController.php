@@ -61,6 +61,8 @@ class SettingController extends Controller
         $data = $request->only(['auction_price']);
         if ($request->has('auction_document'))
             $data['auction_document'] = \upload_image($request->file('auction_document'), 'documents');
+        else
+            $data['auction_document'] = SettingsService::getSingle('auction', 'auction_document')['value'];
         $settingsCollection = SettingsCollectionDTO::fromArray($data);
         $this->settingsService->update('auction', $settingsCollection);
         return \success_update('settings-auction.index');
@@ -73,9 +75,12 @@ class SettingController extends Controller
     }
     public function updateApp(UpdateAppSettingRequest $request)
     {
-        $data = $request->only(['app_store','google_play','app_version']);
+
+        $data = $request->only(['app_store', 'google_play', 'app_version']);
         if ($request->has('image'))
             $data['image'] = \upload_image($request->file('image'), 'banners');
+        else
+            $data['image'] = SettingsService::getSingle('app', 'image')['value'];
         $settingsCollection = SettingsCollectionDTO::fromArray($data);
         $this->settingsService->update('app', $settingsCollection);
         return \success_update('settings-app.index');

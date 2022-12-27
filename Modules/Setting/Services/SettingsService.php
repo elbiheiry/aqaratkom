@@ -34,6 +34,10 @@ class SettingsService
     {
         return $this->cache()[$group];
     }
+    protected function getSingle(string $group, string $key)
+    {
+        return $this->get($group)[$key];
+    }
     protected function getAppSettings()
     {
         return $this->get('app');
