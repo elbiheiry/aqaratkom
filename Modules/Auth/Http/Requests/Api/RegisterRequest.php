@@ -44,11 +44,12 @@ class RegisterRequest extends FormRequest
                 'required',
                 'string',
                 'confirmed',
+                'min:8',
                 'max:120',
-                Password::min(8)
-                    ->letters()
-                    ->mixedCase()
-                    ->numbers()
+                // Password::min(8)
+                //     ->letters()
+                //     ->mixedCase()
+                //     ->numbers()
                 // ->symbols()
                 // ->uncompromised()
             ],
