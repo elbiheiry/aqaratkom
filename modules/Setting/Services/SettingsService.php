@@ -10,7 +10,7 @@ class SettingsService
 {
     public static function __callStatic($name, $arguments)
     {
-        return (new self())->$name($arguments);
+        return (new self())->$name(...$arguments);
     }
     public function update(string $group, SettingsCollectionDTO $settingsCollectionDTO)
     {
@@ -33,6 +33,10 @@ class SettingsService
     public function get(string $group): array
     {
         return $this->cache()[$group];
+    }
+    protected function getSingle(string $group, string $key)
+    {
+        return $this->get($group)[$key];
     }
     protected function getAppSettings()
     {
