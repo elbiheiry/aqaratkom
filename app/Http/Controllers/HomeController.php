@@ -19,12 +19,17 @@ class HomeController extends Controller
     public function __invoke()
     {
         $city = City::select(['id', 'lat', 'long'])->where('name', "الرياض")->first();
+
         return response()->json([
             'neighborhoods' => Neighborhood::select(['id', 'name'])
                 ->filterCity($city->id)
                 ->get(),
             'featured_categories' => FeaturedCategoryResource::collection(FeaturedCategoriesService::getAll()),
-            'city' => $city,
+            'city' => [
+                'id' => $city->id,
+                'lat' => (float)$city->lat,
+                'long' => (float)$city->long,
+            ],
         ]);
     }
 }
