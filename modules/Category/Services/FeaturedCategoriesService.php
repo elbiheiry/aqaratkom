@@ -11,7 +11,7 @@ class FeaturedCategoriesService
     {
         return FeaturedCategory::select(['id', 'city_id', 'category_id', 'background', 'title'])
             ->with([
-                'city' => fn ($query) => $query->select(['id', 'name']),
+                'city' => fn ($query) => $query->select(['id', 'name', 'lat', 'long']),
                 'category' => fn ($query) => $query->select(['id', 'name']),
             ])
             ->get();
