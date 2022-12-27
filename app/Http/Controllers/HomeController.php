@@ -18,12 +18,13 @@ class HomeController extends Controller
      */
     public function __invoke()
     {
-        $cityID = City::select(['id'])->where('name', "الرياض")->first()->id;
+        $city = City::select(['id', 'lat', 'long'])->where('name', "الرياض")->first();
         return response()->json([
             'neighborhoods' => Neighborhood::select(['id', 'name'])
-                ->filterCity($cityID)
+                ->filterCity($city->id)
                 ->get(),
-            'featured_categories' => FeaturedCategoryResource::collection(FeaturedCategoriesService::getAll())
+            'featured_categories' => FeaturedCategoryResource::collection(FeaturedCategoriesService::getAll()),
+            'city' => $city,
         ]);
     }
 }
