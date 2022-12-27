@@ -6,6 +6,7 @@ use Illuminate\Http\Request;
 use Modules\Category\Http\Resources\FeaturedCategoryResource;
 use Modules\Category\Services\FeaturedCategoriesService;
 use Modules\City\Entities\City;
+use Modules\City\Transformers\CityShowResource;
 use Modules\Neighborhood\Entities\Neighborhood;
 
 class HomeController extends Controller
@@ -25,12 +26,7 @@ class HomeController extends Controller
                 ->filterCity($city->id)
                 ->get(),
             'featured_categories' => FeaturedCategoryResource::collection(FeaturedCategoriesService::getAll()),
-            'city' => [
-                'id' => $city->id,
-                'name' => $city->name,
-                'lat' => (float)$city->lat,
-                'long' => (float)$city->long,
-            ],
+            'city' => new CityShowResource($city),
         ]);
     }
 }
