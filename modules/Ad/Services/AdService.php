@@ -41,18 +41,23 @@ class AdService
                 $estate = $estateService->createOrUpdate($estateDto);
                 $adDto->setEstateID($estate->id);
                 $ad = Ad::create(
-                    $adDto->toArray()
+                    [
+                        'is_dependable' => true,
+                        'accepted_at' => now(),
+                        'status' => 'approved',
+                        ...$adDto->toArray()
+                    ]
                 );
-                $ad->status = 'pending';
+                // $ad->status = 'pending';
                 $ad->views = 0;
-                $ad->accepted_at = null;
+                // $ad->accepted_at = null;
             } else {
                 $estate = $estateService->createOrUpdate($estateDto, $ad->estate);
                 $adDto->setEstateID($estate->id);
                 $ad->update([
                     ...$adDto->toArray(),
-                    'status' => 'pending',
-                    'accepted_at' => null,
+                    // 'status' => 'pending',
+                    // 'accepted_at' => null,
                 ]);
             }
         });
