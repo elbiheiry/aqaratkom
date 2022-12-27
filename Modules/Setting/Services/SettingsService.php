@@ -10,7 +10,7 @@ class SettingsService
 {
     public static function __callStatic($name, $arguments)
     {
-        return (new self())->$name($arguments);
+        return (new self())->$name(...$arguments);
     }
     public function update(string $group, SettingsCollectionDTO $settingsCollectionDTO)
     {
