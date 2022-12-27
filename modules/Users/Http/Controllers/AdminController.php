@@ -79,7 +79,7 @@ class AdminController extends Controller
     {
         $user->update($request->merge([
             'type' => 'admin',
-            'password' => Hash::make($request->password)
+            // 'password' => Hash::make($request->password)
         ])->all());
 
         if ($user) {
