@@ -26,11 +26,12 @@ class ResetPasswordRequest extends FormRequest
                 'required',
                 'string',
                 'confirmed',
+                'min:8',
                 'max:120',
-                Password::min(8)
-                    ->letters()
-                    ->mixedCase()
-                    ->numbers()
+                // Password::min(8)
+                //     ->letters()
+                //     ->mixedCase()
+                //     ->numbers()
             ],
 
             'code' => ['required', 'numeric', 'digits:6']
