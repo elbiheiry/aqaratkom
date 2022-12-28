@@ -4,6 +4,7 @@ namespace Modules\Auth\Services;
 
 use App\Exceptions\InvalidOtpException;
 use App\Exceptions\OldPasswordIsInvalidException;
+use App\Exceptions\UserCredentialsAreWrong;
 use App\Exceptions\UserIsBlocked;
 use App\Services\MsegatService;
 use Modules\Auth\Entities\User;
@@ -46,7 +47,7 @@ class AuthService
     public static function login($credentials, $mobileToken = null)
     {
         if (!Auth::attempt($credentials)) {
-            throw new AuthenticationException(__('auth.failed'));
+            throw new UserCredentialsAreWrong();
         }
         $user = Auth::user();
         if ($user->is_blocked)
