@@ -29,4 +29,8 @@ class EstateMedia extends Model
             get: fn ($value, $attributes) => $attributes['storage_location'] == "local" ? asset($attributes['url']) : Storage::disk("s3")->url($attributes['url']),
         );
     }
+    public function getRouteKeyName()
+    {
+        return 'uuid';
+    }
 }
