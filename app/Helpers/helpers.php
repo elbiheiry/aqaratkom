@@ -135,7 +135,8 @@ if (!function_exists('generate_uuid')) {
 if (!function_exists('get_contact_number')) {
     function get_contact_number(User $user)
     {
-        if ($user->type == 'customer' || $user->type == 'admin') {
+        // if ($user->type == 'customer' || $user->type == 'admin') {
+        if ($user->type == 'admin') {
             return SettingsService::getContactPhone();
         }
         return $user->phone;
@@ -153,7 +154,10 @@ if (!function_exists('get_owner_name')) {
 if (!function_exists('get_whatsapp_number')) {
     function get_whatsapp_number(User $user)
     {
-        if ($user->type == 'customer' || $user->type == 'admin') {
+        if ($user->type == 'customer')
+            return $user->phone;
+        // if ($user->type == 'customer' || $user->type == 'admin') {
+        if ($user->type == 'admin') {
             return SettingsService::getContactPhone();
         }
         if ($user->type == 'company')
