@@ -145,7 +145,8 @@ if (!function_exists('get_contact_number')) {
 if (!function_exists('get_owner_name')) {
     function get_owner_name(User $user)
     {
-        if ($user->type == 'customer' || $user->type == 'admin') {
+        // if ($user->type == 'customer' || $user->type == 'admin') {
+        if ($user->type == 'admin') {
             return "ادارة عقاراتكم";
         }
         return $user->name;
