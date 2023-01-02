@@ -6,10 +6,14 @@ use App\Http\Controllers\DarkModeController;
 use App\Notifications\AdIsAcceptedNotification;
 use App\Services\MsegatService;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Route;
 use Modules\Auction\Entities\Auction;
 use Modules\Auth\Entities\User;
+use Modules\Category\Entities\FeaturedCategory;
+use Modules\City\Entities\City;
 use Modules\Estate\Entities\EstateAttribute;
+use Modules\Neighborhood\Entities\Neighborhood;
 use Modules\Setting\Services\SettingsService;
 
 /*
@@ -28,30 +32,19 @@ use Modules\Setting\Services\SettingsService;
 Route::get('dark-mode-switcher', [DarkModeController::class, 'switch'])->name('dark-mode-switcher');
 
 Route::get('test', function () {
+    $cities = City::where('name', '!=', 'الرياض')->get();
+    $categories = [];
+    foreach ($cities as $city) {
+        $categories = [
+            ...$categories,
+            ['category_id' => 1, 'city_id' => $city->id, 'background' => 'default/categories/1.png', 'type' => 'sell', 'title' => 'فلل للبيع'],
+            ['category_id' => 2, 'city_id' => $city->id, 'background' => 'default/categories/2.png', 'type' => 'sell', 'title' => 'شقق للبيع'],
+            ['category_id' => 6, 'city_id' => $city->id, 'background' => 'default/categories/3.png', 'type' => 'sell', 'title' => 'استراحات للبيع'],
+            ['category_id' => 8, 'city_id' => $city->id, 'background' => 'default/categories/4.png', 'type' => 'sell', 'title' => 'أراضي للبيع'],
+        ];
+    }
 
-    // $auction = Auction::first();
-    // $dto = new FCMDTO(
-    //     title: __('messages.auction_price_is_updated_title'),
-    //     body: __('messages.auction_price_is_updated_body', ['title' => $auction->estate->title, 'price' => 1000000]),
-    //     topic: 'auction'
-    // );
-    // $dto->isHidden()
-    //     ->setType('auction')
-    //     ->addData('auction', "1e49db4d-3ef3-4f36-ba8a-1b479f73de09")
-    //     ->addData('price', 1000000);
-    // $ss = FCMHelper::sendTopic($dto);
-    // dd($ss);
-    // $user = User::first();
-    // $user->notify(new AdIsAcceptedNotification("eIB_4rCGQxWgPz3N-y7qlC:APA91bGixv0gNb2Ds3AE0G74jRGmjQLctypNaFBV8Hx0aRAXmi0eD30QkOdPTgvncxTfbyUofK033QgAo-X3UzVtP_tVK0rvnXCqyuuJhdLxIur-HHkQInUGbbkyzU1tdVfJ6ONw4rvv"));
-    // dd(FCMHelper::configureClient());
-    // DB::table('estate_attribute_values')->upsert(
-    //     [
-    //         ['value' => 'San Diego12', 'id' => 86, 'estate_attribute_id' => 62],
-    //         ['value' => 'New York12', 'id' => 85, 'estate_attribute_id' => 62],
-    //         ['value' => 'sam sam', 'estate_attribute_id' => 62, 'id' => 0],
-    //         ['value' => 'sam sam', 'estate_attribute_id' => 62, 'id' => 0],
-    //         ['value' => 'sam sam', 'estate_attribute_id' => 62, 'id' => 0],
-    //     ],
-    //     ['id'],
-    // );
+    // 'latlng' => $city->lat . ',' . $city->long
+
+    FeaturedCategory::insert($categories);
 });

@@ -2,6 +2,8 @@
 
 namespace App\Http\Controllers;
 
+use App\Http\Requests\HomeRequest;
+use App\Services\GetCityService;
 use Illuminate\Http\Request;
 use Modules\Category\Http\Resources\FeaturedCategoryResource;
 use Modules\Category\Services\FeaturedCategoriesService;
@@ -17,15 +19,15 @@ class HomeController extends Controller
      * @param  \Illuminate\Http\Request  $request
      * @return \Illuminate\Http\Response
      */
-    public function __invoke()
+    public function __invoke(HomeRequest $request)
     {
-        $city = City::select(['id', 'lat', 'long', 'name'])->where('name', "الرياض")->first();
+        $city = GetCityService::handle($request->get('lat'), $request->get('lng'), $request->get('city'));
 
         return response()->json([
             'neighborhoods' => Neighborhood::select(['id', 'name'])
                 ->filterCity($city->id)
                 ->get(),
-            'featured_categories' => FeaturedCategoryResource::collection(FeaturedCategoriesService::getAll()),
+            'featured_categories' => FeaturedCategoryResource::collection(FeaturedCategoriesService::getAll($city->id)),
             'city' => new CityShowResource($city),
         ]);
     }
