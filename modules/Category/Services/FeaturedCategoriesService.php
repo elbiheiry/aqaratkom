@@ -7,13 +7,14 @@ use Modules\Category\Entities\FeaturedCategory;
 
 class FeaturedCategoriesService
 {
-    public static function getAll()
+    public static function getAll(int $cityId)
     {
         return FeaturedCategory::select(['id', 'city_id', 'category_id', 'background', 'title'])
             ->with([
                 'city' => fn ($query) => $query->select(['id', 'name', 'lat', 'long']),
                 'category' => fn ($query) => $query->select(['id', 'name']),
             ])
+            ->where('city_id', $cityId)
             ->get();
     }
 }

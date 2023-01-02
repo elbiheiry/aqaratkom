@@ -46,4 +46,8 @@ class SettingsService
     {
         return $this->get('contact-us')['phone']['value'];
     }
+    public static function getMapApi()
+    {
+        return (new self)->getSingle('apis', 'google_map')['value'];
+    }
 }
