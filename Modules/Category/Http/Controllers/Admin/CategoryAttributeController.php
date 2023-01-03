@@ -42,6 +42,7 @@ class CategoryAttributeController extends Controller
         $categoryAttributeDto = new CategoryAttributeDTO(
             $request->get('type'),
             $request->get('name'),
+            $request->get('unit'),
             $category->id,
             $request->get('values') ?? [],
         );
@@ -62,6 +63,7 @@ class CategoryAttributeController extends Controller
         $categoryAttributeDto = new CategoryAttributeDTO(
             $request->get('type'),
             $request->get('name'),
+            $request->get('unit'),
             $category->id,
             $request->get('values') ?? [],
         );

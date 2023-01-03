@@ -8,6 +8,7 @@ class CategoryAttributeDTO
     public function __construct(
         public string $type,
         public string $name,
+        public string $unit,
         public int $categoryID,
         array $values = []
     ) {
@@ -19,6 +20,7 @@ class CategoryAttributeDTO
     {
         return [
             'name' => $this->name,
+            'unit' => $this->unit,
             'category_id' => $this->categoryID,
             'type' => $this->type,
         ];

@@ -18,6 +18,7 @@ class EstateAttributeResource extends JsonResource
             'id' => $this->id,
             'name' => $this->name,
             'type' => $this->type,
+            'unit' => $this->unit,
             'values' => EstateAttributeValueResource::collection($this->values),
         ];
     }

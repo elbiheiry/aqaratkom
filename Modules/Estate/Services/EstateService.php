@@ -156,6 +156,7 @@ class EstateService
             [
                 'title' => __('validation.attributes.area'),
                 'value' => (string) $estate->area,
+                'unit' => __('admin.attribute_units.meter'),
             ]
         ];
         if ($estate->is_building) {
@@ -164,17 +165,20 @@ class EstateService
                 [
                     'title' => __('validation.attributes.bedroom'),
                     'value' => (string) $estate->bedroom,
+                    'unit' => __('admin.attribute_units.bedroom'),
                 ],
                 [
                     'title' => __('validation.attributes.age'),
                     'value' => (string) $estate->age,
+                    'unit' => __('admin.attribute_units.year'),
                 ],
             ];
         }
         foreach ($estate->details as $detail) {
             $formattedDetails[] = [
                 'title' => $detail->attribute->name,
-                'value' => $detail->attributeValue?->value ?? $detail->value['value'] . ""
+                'value' => $detail->attributeValue?->value ?? $detail->value['value'] . "",
+                'unit' => $detail->attribute->unit,
             ];
         }
         return $formattedDetails;

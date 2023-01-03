@@ -171,5 +171,10 @@ return [
         'age'       => 'العمر',
     ],
     'values_count_is_not_equal' => 'عدد القيم غير متساوي',
-    'min_values_should_be_min' => 'يجب ان تكون قيم الاقل اقل فعلا من قيم الاعلى'
+    'min_values_should_be_min' => 'يجب ان تكون قيم الاقل اقل فعلا من قيم الاعلى',
+    'attribute_units' => [
+        'bedroom' => 'غرفة',
+        'meter' => 'متر',
+        'year' => 'سنة',
+    ]
 ];
