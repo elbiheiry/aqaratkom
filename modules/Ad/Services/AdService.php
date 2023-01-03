@@ -150,7 +150,7 @@ class AdService
             'estate',
             'estate.media' => fn ($query) => $query->select(['uuid', 'estate_id', 'url', 'type', 'storage_location']),
             'estate.details' => fn ($query) => $query->select(['estate_id', 'estate_attribute_id', 'estate_attribute_value_id', 'value']),
-            'estate.details.attribute' => fn ($query) => $query->select(['id', 'name', 'type']),
+            'estate.details.attribute' => fn ($query) => $query->select(['id', 'name', 'type', 'unit']),
             'estate.details.attributeValue' => fn ($query) => $query->select(['id', 'value']),
             'estate.city' => fn ($query) => $query->select(['id', 'name']),
             'estate.neighborhood' => fn ($query) => $query->select(['id', 'name']),

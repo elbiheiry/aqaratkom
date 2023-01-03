@@ -18,6 +18,7 @@ class EstateDetailResource extends JsonResource
         return [
             'attribute_id' => $this->attribute->id,
             'title' => $this->attribute->name,
+            'unit' => $this->attribute->unit,
             'value' => (string)($this->attributeValue?->value ?? $this->value['value']),
             'value_id' => $this->attributeValue?->id,
             'attribute_type'  => $this->attribute->type,

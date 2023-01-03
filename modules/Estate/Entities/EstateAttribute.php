@@ -12,6 +12,7 @@ class EstateAttribute extends Model
         'name',
         'category_id',
         'type',
+        'unit',
     ];
 
     public function values(): \Illuminate\Database\Eloquent\Relations\HasMany

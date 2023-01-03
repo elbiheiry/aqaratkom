@@ -245,7 +245,8 @@ return [
         'max' => 'اعلى قيمة',
         'old_password'  => 'كلمة المرور القديمة',
         'new_password'  => 'كلمة المرور الجديدة',
-        'new_password_confirmation' => 'تاكيد كلمة المرور الجديدة'
+        'new_password_confirmation' => 'تاكيد كلمة المرور الجديدة',
+        'unit' => 'وحدة'
     ],
 
 ];

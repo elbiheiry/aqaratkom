@@ -10,6 +10,17 @@
                         <div class="pristine-error text-danger mt-2">{{ $errors->first('name') }}</div>
                     @enderror
                 </div>
+                <div class="input-form">
+                    <label for="validation-form-1" class="form-label w-full flex flex-col sm:flex-row">
+                        {{ __('validation.attributes.unit') }}
+                        {{-- <span class="sm:ml-auto mt-1 sm:mt-0 text-xs text-slate-500">Required, at least 3 characters</span> --}}
+                    </label>
+                    <input id="validation-form-1" type="text" name="unit" class="form-control" placeholder="رياض"
+                        minlength="3" maxlength="120" value="{{ isset($attribute) ? $attribute->unit : old('unit') }}">
+                    @error('unit')
+                        <div class="pristine-error text-danger mt-2">{{ $errors->first('unit') }}</div>
+                    @enderror
+                </div>
                 <div class="input-form mt-3">
                     <label for="type" class="form-label">{{ __('validation.attributes.type') }}</label>
                     <select data-placeholder="اختر" name="type" class="tom-select w-full" id="type" required>
