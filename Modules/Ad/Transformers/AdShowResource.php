@@ -17,7 +17,7 @@ class AdShowResource extends JsonResource
     {
         return [
             'estate'        => new EstateShowResource($this->estate),
-            'id'          => $this->uuid,
+            'id'            => $this->uuid,
             'type'          => $this->type,
             'status'        => $this->formattedStatus,
             'views'         => $this->views,
@@ -29,6 +29,7 @@ class AdShowResource extends JsonResource
             'owner_name'    => \get_owner_name($this->owner),
             'phone'         => get_contact_number($this->owner),
             'whatsapp'      => \get_whatsapp_number($this->owner),
+            'link'          => $this->shareLink,
         ];
     }
 }

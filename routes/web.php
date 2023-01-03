@@ -31,20 +31,28 @@ use Modules\Setting\Services\SettingsService;
 
 Route::get('dark-mode-switcher', [DarkModeController::class, 'switch'])->name('dark-mode-switcher');
 
-Route::get('test', function () {
-    $cities = City::where('name', '!=', 'الرياض')->get();
-    $categories = [];
-    foreach ($cities as $city) {
-        $categories = [
-            ...$categories,
-            ['category_id' => 1, 'city_id' => $city->id, 'background' => 'default/categories/1.png', 'type' => 'sell', 'title' => 'فلل للبيع'],
-            ['category_id' => 2, 'city_id' => $city->id, 'background' => 'default/categories/2.png', 'type' => 'sell', 'title' => 'شقق للبيع'],
-            ['category_id' => 6, 'city_id' => $city->id, 'background' => 'default/categories/3.png', 'type' => 'sell', 'title' => 'استراحات للبيع'],
-            ['category_id' => 8, 'city_id' => $city->id, 'background' => 'default/categories/4.png', 'type' => 'sell', 'title' => 'أراضي للبيع'],
-        ];
-    }
-
-    // 'latlng' => $city->lat . ',' . $city->long
-
-    FeaturedCategory::insert($categories);
+Route::get('/.well-known/assetlinks.json', function () {
+    return [[
+        "relation" => ["delegate_permission/common.handle_all_urls"],
+        "target" => [
+            "namespace" => "android_app",
+            "package_name" => "com.fivegfordesign.aqaratikom",
+            "sha256_cert_fingerprints" => ["F6:46:45:5D:BD:D0:67:CA:D9:8D:ED:CF:50:92:52:31:A6:B2:7C:13:6E:B5:26:01:EF:07:14:D6:3D:A8:AD:CE"]
+        ]
+    ]];
+});
+Route::get('/.well-known/apple-app-site-association', function () {
+    return [
+        "applinks" => [
+            "apps" => [],
+            "details" => [
+                [
+                    "appID" => "CAD8L7SA8G.com.fivegfordesign.aqaratikom",
+                    "paths" => [
+                        "/*"
+                    ]
+                ]
+            ]
+        ]
+    ];
 });
