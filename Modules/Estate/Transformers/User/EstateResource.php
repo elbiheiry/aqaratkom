@@ -4,6 +4,7 @@ namespace Modules\Estate\Transformers\User;
 
 use Illuminate\Http\Resources\Json\JsonResource;
 use Modules\City\Http\Resources\CityResource;
+use Modules\Estate\Services\EstateDetailService;
 
 class EstateResource extends JsonResource
 {
@@ -15,6 +16,8 @@ class EstateResource extends JsonResource
      */
     public function toArray($request)
     {
+
+        $this->details = EstateDetailService::findMissingAttributes($this->category->id, $this->details->keyBy('estate_attribute_id'));
         return [
             'area'          => $this->area,
             'title'         => $this->title,
