@@ -2,6 +2,7 @@
 
 use App\DataTransferObjects\FCMDTO;
 use App\Helpers\FCMHelper;
+use App\Helpers\PriceFormatter;
 use App\Http\Controllers\DarkModeController;
 use App\Notifications\AdIsAcceptedNotification;
 use App\Services\MsegatService;
@@ -26,8 +27,6 @@ use Modules\Setting\Services\SettingsService;
 | contains the "web" middleware group. Now create something great!
 |
 */
-
-
 
 Route::get('dark-mode-switcher', [DarkModeController::class, 'switch'])->name('dark-mode-switcher');
 

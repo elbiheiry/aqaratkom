@@ -176,5 +176,12 @@ return [
         'bedroom' => 'غرفة',
         'meter' => 'متر',
         'year' => 'سنة',
-    ]
+    ],
+    // 'millions_and_hundreds' => ':millions مليون و:hundreds الف ',
+    'millions' => ':millions مليون ',
+    'hundreds' => ':hundreds الف ',
+    'billions' => ':billions مليار ',
+    'trillions' => ':trillions تريليون',
+    // '',
+    'normal_price' => ':price '
 ];
