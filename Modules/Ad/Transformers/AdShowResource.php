@@ -2,6 +2,7 @@
 
 namespace Modules\Ad\Transformers;
 
+use App\Helpers\PriceFormatter;
 use Illuminate\Http\Resources\Json\JsonResource;
 use Modules\Estate\Transformers\EstateShowResource;
 
@@ -21,7 +22,7 @@ class AdShowResource extends JsonResource
             'type'          => $this->type,
             'status'        => $this->formattedStatus,
             'views'         => $this->views,
-            'price'         => $this->price,
+            'price'         => PriceFormatter::format($this->price),
             'is_dependable' => (bool)$this->is_dependable,
             'is_viewed'     => true,
             'is_favorite' => $this->is_favorite ?? false,
