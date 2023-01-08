@@ -22,9 +22,8 @@ class AuctionShowResource extends JsonResource
             'initial_price' => PriceFormatter::format(
                 $this->initial_price
             ),
-            'top_price' => PriceFormatter::format(
-                $this->top_price
-            ),
+            'top_price' => $this->top_price,
+            'calculated_area' => PriceFormatter::format($this->top_price * $this->estate->area),
             'is_closed' => $this->is_closed,
             'end_at' => $this->end_at,
             'estate' => new EstateShowResource($this->estate),
