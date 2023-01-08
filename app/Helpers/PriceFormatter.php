@@ -54,7 +54,7 @@ class PriceFormatter
     }
     public static function getSecondPart(string $name, $price)
     {
-        return  "و" . __("admin.$name", [$name => static::formatToArabic($price)]) . "ريال";
+        return  "و" . __("admin.$name", [$name => static::formatToArabic($price)]);
     }
     public static function formatMultipleParts(int $startIndex, string $price, string $firstName, string $secondName)
     {

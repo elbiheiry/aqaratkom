@@ -46,7 +46,11 @@ class GetCityService
                 break;
             }
         }
-        $city = City::firstWhere('name', 'like', "%$cityName%");
-        return is_null($city) ? static::getDefaultCity() : $city;
+        if (strlen($cityName)) {
+            $city = City::firstWhere('name', 'like', "%$cityName%");
+            return is_null($city) ? static::getDefaultCity() : $city;
+        } else {
+            return static::getDefaultCity();
+        }
     }
 }
