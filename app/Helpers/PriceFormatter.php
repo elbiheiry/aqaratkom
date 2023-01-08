@@ -27,22 +27,23 @@ class PriceFormatter
     }
     public static function format($price)
     {
-        $price = $price . "";
-        $priceLength = strlen($price);
-        if ($priceLength >= 13 && $priceLength <= 15) {
-            return static::formatMultipleParts(13, $price, "trillions", "billions");
-        }
-        if ($priceLength >= 10 && $priceLength <= 12) {
-            return static::formatMultipleParts(10, $price, "billions", "millions");
-        }
-        if ($priceLength >= 7 && $priceLength <= 9) {
-            return static::formatMultipleParts(7, $price, "millions", "hundreds");
-        }
-        if ($priceLength >= 4 && $priceLength <= 6) {
-            $hundreds = substr($price, 0, static::getPartLength(4, $priceLength));
-            return __("admin.hundreds", ['hundreds' => static::formatToArabic($hundreds)]);
-        }
-        return __('admin.normal_price', ['price' => $price]);
+        // $price = $price . "";
+        // $priceLength = strlen($price);
+        // if ($priceLength >= 13 && $priceLength <= 15) {
+        //     return static::formatMultipleParts(13, $price, "trillions", "billions");
+        // }
+        // if ($priceLength >= 10 && $priceLength <= 12) {
+        //     return static::formatMultipleParts(10, $price, "billions", "millions");
+        // }
+        // if ($priceLength >= 7 && $priceLength <= 9) {
+        //     return static::formatMultipleParts(7, $price, "millions", "hundreds");
+        // }
+        // if ($priceLength >= 4 && $priceLength <= 6) {
+        //     $hundreds = substr($price, 0, static::getPartLength(4, $priceLength));
+        //     return __("admin.hundreds", ['hundreds' => static::formatToArabic($hundreds)]);
+        // }
+        // return __('admin.normal_price', ['price' => $price]);
+        return \number_format($price) . '';
     }
     public static function getPartLength(int $startIndex, int $priceLength)
     {
