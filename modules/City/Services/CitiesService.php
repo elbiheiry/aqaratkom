@@ -13,6 +13,7 @@ class CitiesService
 
         return City::select(['cities.id', 'name', 'cities.lat', 'cities.long'])
             ->withCount('estates as ads_count')
+            ->orderBy('priority')
             ->get();
     }
 }
