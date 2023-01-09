@@ -19,6 +19,7 @@ class AdsResource extends JsonResource
     {
         return [
             'id' => $this->uuid,
+            'is_dependable' => $this->is_dependable,
             'price' => PriceFormatter::format($this->price),
             'type' => $this->type,
             'views' => $this->views,
