@@ -42,7 +42,7 @@ class AdService
                 $adDto->setEstateID($estate->id);
                 $ad = Ad::create(
                     [
-                        'is_dependable' => true,
+                        // 'is_dependable' => true,
                         'accepted_at' => now(),
                         'status' => 'approved',
                         ...$adDto->toArray()
@@ -68,7 +68,7 @@ class AdService
     public function getAll()
     {
 
-        $query = Ad::select(['estate_id', 'uuid', 'ads.type', 'views', 'accepted_at', 'price', 'user_id'])
+        $query = Ad::select(['estate_id', 'uuid', 'ads.type', 'views', 'accepted_at', 'price', 'user_id', 'is_dependable'])
             ->join('estates', 'estates.id', '=', 'ads.estate_id')
             ->with([
                 'estate' => fn ($query) => $query->select(['id', 'city_id', 'category_id', 'area', 'title', 'address', 'lat', 'long']),
@@ -105,8 +105,7 @@ class AdService
                 Recent::class,
                 Map::class
             ])
-            ->thenReturn()
-            ->paginate(50);
+            ->thenReturn();
     }
     public  function getAdminAll()
     {
@@ -134,7 +133,7 @@ class AdService
     {
         return Ad::select(['estate_id', 'uuid', 'type', 'views', 'accepted_at', 'price'])
             ->with([
-                'estate' => fn ($query) => $query->select(['id', 'city_id', 'category_id', 'area', 'title', 'address', 'lat', 'long']),
+                'estate' => fn ($query) => $query->select(['id', 'city_id', 'category_id', 'area', 'title', 'address', 'lat', 'long', 'bedroom']),
                 'estate.media' => fn ($query) => $query->select(['estate_id', 'url', 'storage_location', 'type']),
                 'estate.category' => fn ($query) => $query->select(['id', 'name']),
                 'estate.city' => fn ($query) => $query->select(['id', 'name']),
@@ -184,7 +183,7 @@ class AdService
     {
         $this->updateStatus($ad, 'approved');
         $ad->accepted_at = now();
-        $ad->is_dependable = true;
+        // $ad->is_dependable = true;
         if ($ad->owner->type != 'admin')
             $ad->owner->notify(new AdIsAcceptedNotification($ad->owner->mobile_token));
         $ad->save();
