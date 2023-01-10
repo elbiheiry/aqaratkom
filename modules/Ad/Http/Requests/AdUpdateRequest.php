@@ -23,6 +23,13 @@ class AdUpdateRequest extends FormRequest
                     return $status;
                 }), 'array',
             ],
+            'estate.neighborhood'       => [
+                'required', 'numeric',
+                Rule::exists('neighborhoods', 'id')->where(function ($query) {
+                    return $query
+                        ->where('city_id', request()->get('estate')['city']);
+                })
+            ],
             'price' => 'required|numeric|min:1',
             'type'  => 'required|string|in:sell,rent',
         ];

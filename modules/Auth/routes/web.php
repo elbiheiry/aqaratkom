@@ -25,7 +25,8 @@ use Modules\Auth\Http\Controllers\ProfileController;
 // Admin routes
 Route::group(['prefix' => 'dashboard'], function () {
     Route::group(['middleware' => 'guest'], function () {
-        Route::get('login', AdminAuthenticationController::class)->name('admin.login');
+        Route::get('login', [AdminAuthenticationController::class, 'showForm'])->name('admin.login');
+        Route::post('login', [AdminAuthenticationController::class, 'store'])->name('login.store');
         Route::get('forgot-password', AdminForgotPasswordController::class)->name('admin.password.request');
     });
 

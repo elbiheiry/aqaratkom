@@ -17,6 +17,13 @@ class StoreAuctionRequest extends FormRequest
     {
         return [
             ...config('estate.validation_rules'),
+            'estate.neighborhood'       => [
+                'required', 'numeric',
+                Rule::exists('neighborhoods', 'id')->where(function ($query) {
+                    return $query
+                        ->where('city_id', request()->get('estate')['city']);
+                })
+            ],
             'details'                   => [
                 Rule::requiredIf(function () {
                     $status = EstateAttribute::where('category_id', request()->get('estate')['category'])->count() != 0;

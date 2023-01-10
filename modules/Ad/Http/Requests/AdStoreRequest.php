@@ -23,6 +23,13 @@ class AdStoreRequest extends FormRequest
                     return $status;
                 }), 'array',
             ],
+            'estate.neighborhood'       => [
+                'required', 'numeric',
+                Rule::exists('neighborhoods', 'id')->where(function ($query) {
+                    return $query
+                        ->where('city_id', request()->get('estate')['city']);
+                })
+            ],
             'media' => 'required|array|min:2|max:10',
             'media.*' => 'required|file|mimes:jpg,png,jpeg,mp4|max:30720',
             'price' => 'required|numeric|min:1',
