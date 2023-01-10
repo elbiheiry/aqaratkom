@@ -17,7 +17,7 @@ class EstateAttributeResource extends JsonResource
         return [
             'id' => $this->id,
             'name' => $this->name,
-            'type' => $this->type,
+            'type' => $this->type == 'select' ? 'radio' : $this->type,
             'unit' => $this->unit,
             'values' => EstateAttributeValueResource::collection($this->values),
         ];
