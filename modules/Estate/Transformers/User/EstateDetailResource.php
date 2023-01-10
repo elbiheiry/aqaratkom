@@ -21,7 +21,7 @@ class EstateDetailResource extends JsonResource
             'unit' => $this->attribute->unit,
             'value' => (string)($this->attributeValue?->value ?? $this->value['value']),
             'value_id' => $this->attributeValue?->id,
-            'attribute_type'  => $this->attribute->type,
+            'attribute_type'  => $this->attribute->type == 'select' ? 'radio' : $this->attribute->type,
             'value_type' => isset($this->value['value']) ? $this->value['value'] : 'number',
             'values' => EstateAttributeValueResource::collection($this->attribute->values),
         ];
