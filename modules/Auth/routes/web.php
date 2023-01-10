@@ -20,6 +20,7 @@ use Modules\Auth\Http\Controllers\AuthenticatedSessionController;
 use Modules\Auth\Http\Controllers\DashboardController;
 use Modules\Auth\Http\Controllers\NewPasswordController;
 use Modules\Auth\Http\Controllers\PasswordResetLinkController;
+use Modules\Auth\Http\Controllers\ProfileController;
 
 // Admin routes
 Route::group(['prefix' => 'dashboard'], function () {
@@ -40,12 +41,19 @@ Route::group(['prefix' => 'dashboard'], function () {
 // Shared routes
 Route::group(['middleware' => 'auth'], function () {
     Route::any('/logout', [AuthenticatedSessionController::class, 'destroy'])->name('logout');
+    Route::name('front.')->prefix('profile/')->group(function () {
+        Route::get('', [ProfileController::class, 'index'])->name('profile');
+        Route::get('change-data', [ProfileController::class, 'showChangeDataForm'])->name('change-data.show');
+        Route::post('change-data', [ProfileController::class, 'updateProfile'])->name('change-data.update');
+        Route::get('change-password', [ProfileController::class, 'showChangePasswordForm'])->name('change-password.show');
+        Route::post('change-password', [ProfileController::class, 'updatePassword'])->name('change-password.update');
+        Route::get('change-phone', [ProfileController::class, 'showChangePhoneForm'])->name('change-phone.show');
+        Route::post('change-phone', [ProfileController::class, 'updatePassword'])->name('change-phone.update');
+    });
 });
 
-Route::group(['middleware' => 'guest'], function () {
-    Route::get('login', function () {
-        return 'WIP';
-    })->name('login');
+Route::name('front.')->middleware(['guest'])->group(function () {
+    Route::view('login', 'auth::front-end.login')->name('login');
     Route::post('login', [AuthenticatedSessionController::class, 'store'])->name('login.store');
     Route::post('forgot-password', PasswordResetLinkController::class)->name('password.email');
     Route::post('reset-password', [NewPasswordController::class, 'store'])->name('password.store');

@@ -13,6 +13,7 @@ class AuthenticatedSessionController extends Controller
         $request->authenticate();
 
         $request->session()->regenerate();
+        return redirect('/');
     }
 
     public function destroy(Request $request)

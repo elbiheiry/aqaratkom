@@ -4,6 +4,7 @@ use App\DataTransferObjects\FCMDTO;
 use App\Helpers\FCMHelper;
 use App\Helpers\PriceFormatter;
 use App\Http\Controllers\DarkModeController;
+use App\Http\Controllers\FrontEndController;
 use App\Notifications\AdIsAcceptedNotification;
 use App\Services\MsegatService;
 use Illuminate\Support\Facades\DB;
@@ -55,3 +56,5 @@ Route::get('/.well-known/apple-app-site-association', function () {
         ]
     ];
 });
+
+Route::get('/', FrontEndController::class)->name('front.index');

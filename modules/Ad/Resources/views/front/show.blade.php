@@ -1,0 +1,203 @@
+@extends('front-end.main')
+
+@section('content')
+    <!-- start of breadcramp-->
+    <div class="breadcramp">
+        <div class="container">
+            <ul class="d-flex">
+                <li>
+                    <a href="#">الرئسية</a>
+                </li>
+                >
+
+                <li>
+                    <span>{{ $ad->estate->title }}</span>
+                </li>
+            </ul>
+        </div>
+    </div>
+    <!--end of breadcramp -->
+
+    <!-- start section of mzad-details -->
+    <section class="mzad-details theAqarDetails">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-8">
+                    <div class="slider">
+                        <div class="owl-carousel owl-theme" id="mzadPhotos">
+                            @foreach ($ad->estate->media as $media)
+                                @if ($media->type == 'image')
+                                    <div class="box">
+                                        <figure class="photo">
+                                            <img src="{{ $media->formatted_url }}">
+                                        </figure>
+                                    </div>
+                                @else
+                                    <div class="box">
+                                        <video controls>
+                                            <source src="{{ $media->formatted_url }}" type="video/mp4">
+                                        </video>
+                                    </div>
+                                @endif
+                            @endforeach
+
+                        </div>
+                    </div>
+                    <ul class="d-flex features">
+                        <li>
+                            <img src="{{ asset('front-end/images/icons/true.png') }}">
+                            <span>معتمد</span>
+                        </li>
+                        <li>
+                            <span>تمت المشاهدة</span>
+                        </li>
+                    </ul>
+                    <div class="description">
+                        <p class="title">{{ $ad->estate->title }}</p>
+                        <p class="content">
+                            {{ $ad->estate->address }}
+                            <a href="#">عرض علي الخريطة
+                                <i class="fa-solid fa-chevron-left"></i>
+                            </a>
+                        </p>
+                        <p class="title">التفاصيل</p>
+                        <p class="content">
+                            {{ $ad->estate->description }}
+                        </p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <ul class="d-flex actions">
+                        <li>
+                            <button>
+                                <i class="fa-regular fa-heart"></i>
+                                المفضلة
+                            </button>
+                        </li>
+                        <li>
+                            <button>
+                                <i class="fa-solid fa-share"></i>
+                                مشاركة
+                            </button>
+                        </li>
+                        <li>
+                            <button>
+                                <i class="fa-solid fa-ellipsis-vertical"></i>
+                                إبلاع عن العقار
+                            </button>
+                        </li>
+                    </ul>
+                    <div class="mzadPeriod aqarperiod">
+                        <h2 class="price">
+                            {{ \number_format($ad->price) }}
+                            <span>ر.س</span>
+                        </h2>
+                        <p class="sub">
+                            {{ ceil($ad->price / $ad->estate->area) }} ر.س/متر
+                        </p>
+                        <ul class="d-flex">
+                            <li>{{ $ad->formattedStatus }}</li>
+                            <li>{{ $ad->views }}</li>
+                            <li>{{ $ad->estate->category->name }}</li>
+                            @if ($ad->is_furniture)
+                                <li>مفروشه</li>
+                            @else
+                                <li> غير مفروشه</li>
+                            @endif
+                        </ul>
+                        <div class="words">
+                            <h2>تسويق وإدارة العقار من قبل الوسيط</h2>
+                            <p>
+                                الرقم المرجعي {{ $ad->uuid }} | خر تحديث: منذ {{ $ad->formattedAcceptedDate }}
+                                {{-- <br> --}}
+                                {{-- رقم المعلن بالهيئة العامة للعقار : 5272507 --}}
+                            </p>
+                        </div>
+                        <div class="call d-flex">
+                            <div class="whatsapp">
+                                <a href="https://wa.me/{{ \str_replace('+', '', \get_whatsapp_number($ad->owner)) }}"
+                                    target="_blank">
+                                    <img src="{{ asset('front-end/images/icons/whatsapp.svg') }}">
+                                    واتساب
+                                </a>
+                            </div>
+                            <div class="phone">
+                                <a href="tel:{{ get_contact_number($ad->owner) }}" target="_blank">
+                                    <i class="fa-solid fa-phone-volume"></i>
+                                    اتصل بنا
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- end section of mzad-details -->
+
+    <!-- start section of aqarDescription -->
+    <section class="aqarDescription">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-4">
+                    <div class="info">
+                        <h2 class="title">مواصفات العقار</h2>
+                        <ul>
+                            <li class="d-flex">
+                                <div class="right">
+                                    <p>المساحه</p>
+                                </div>
+                                <div class="left">
+                                    <p>
+                                        <span>{{ $ad->estate->area }}</span>
+                                        متر
+                                    </p>
+                                </div>
+                            </li>
+                            @if ($ad->estate->bedroom)
+                                <li class="d-flex">
+                                    <div class="right">
+                                        <p>عدد الغرف</p>
+                                    </div>
+                                    <div class="left">
+                                        <p>
+                                            <span>{{ $ad->estate->bedroom }}</span>
+                                            غرف
+                                        </p>
+                                    </div>
+                                </li>
+                            @endif
+                            @if ($ad->estate->age)
+                                <li class="d-flex">
+                                    <div class="right">
+                                        <p> عمر العقار</p>
+                                    </div>
+                                    <div class="left">
+                                        <p>
+                                            <span>{{ $ad->estate->age }}</span>
+                                            سنة
+                                        </p>
+                                    </div>
+                                </li>
+                            @endif
+                            @foreach ($ad->estate->details as $detail)
+                                <li class="d-flex">
+                                    <div class="right">
+                                        <p>{{ $detail->attribute->name }}</p>
+                                    </div>
+                                    <div class="left">
+                                        <p>
+                                            <span>{{ $detail->attributeValue?->value ?? $detail->value['value'] }}</span>
+                                            {{ $detail->attribute->unit }}
+                                        </p>
+                                    </div>
+                                </li>
+                            @endforeach
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+@endsection

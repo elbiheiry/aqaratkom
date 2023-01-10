@@ -8,6 +8,7 @@ use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
+use Illuminate\Support\Carbon;
 use Laravel\Sanctum\HasApiTokens;
 use Spatie\Permission\Traits\HasRoles;
 use Illuminate\Support\Str;
@@ -183,6 +184,17 @@ class User extends Authenticatable
     {
         return Attribute::make(
             get: fn ($value, $attributes) => asset($attributes['profile']),
+        );
+    }
+    /**
+     * Get the background url.
+     *
+     * @return \Illuminate\Database\Eloquent\Casts\Attribute
+     */
+    protected function formattedSince(): Attribute
+    {
+        return Attribute::make(
+            get: fn ($value, $attributes) => Carbon::parse($attributes['created_at'])->diffForHumans(),
         );
     }
 }

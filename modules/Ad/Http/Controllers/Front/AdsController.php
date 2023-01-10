@@ -1,0 +1,41 @@
+<?php
+
+namespace Modules\Ad\Http\Controllers\Front;
+
+use App\Helpers\FavoriteTrait;
+use Illuminate\Contracts\Support\Renderable;
+use Illuminate\Http\Request;
+use Illuminate\Routing\Controller;
+use Modules\Ad\Entities\Ad;
+use Modules\Ad\Services\AdService;
+
+class AdsController extends Controller
+{
+
+    use FavoriteTrait;
+    public function __construct(private AdService $adService)
+    {
+    }
+    /**
+     * Display a listing of the resource.
+     * @return Renderable
+     */
+    public function index()
+    {
+        $ads = $this->adService->getAll()->paginate(50);
+        return view('ad::front.index', \compact('ads'));
+    }
+    /**
+     * Show the specified resource.
+     * @param int $id
+     * @return Renderable
+     */
+    public function show(Ad $ad)
+    {
+        $ad->views++;
+        $ad->save();
+        $this->adService->loadRelations($ad);
+        $ad->is_favorite = $this->addIsFavorite($ad->id, Ad::class);
+        return view('ad::front.show', \compact('ad'));
+    }
+}

@@ -50,8 +50,12 @@ class AuthService
             throw new UserCredentialsAreWrong();
         }
         $user = Auth::user();
-        if ($user->is_blocked)
+
+        if ($user->is_blocked) {
+            auth()->logout();
             throw new UserIsBlocked();
+        }
+
         if ($mobileToken) {
             // Revoke old token
             // $user = User::where('phone', $credentials['phone'])->first();

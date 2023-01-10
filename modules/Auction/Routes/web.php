@@ -15,6 +15,7 @@ use Illuminate\Support\Facades\Route;
 use Modules\Auction\Http\Controllers\Admin\AuctionBidController;
 use Modules\Auction\Http\Controllers\Admin\AuctionController;
 use Modules\Auction\Http\Controllers\Admin\BidRequestController;
+use Modules\Auction\Http\Controllers\Front\AuctionController as FrontAuctionController;
 
 Route::get('share-auction/{auction}', function () {
 })->name('share-auction');
@@ -30,3 +31,7 @@ Route::prefix('dashboard')->name('dashboard.')
         Route::resource('auction/{auction}/bid', AuctionBidController::class);
         // Route::resource("category/{category}/attribute")->except(['index', 'store']);
     });
+
+Route::name('front.')->group(function () {
+    Route::resource('auction', FrontAuctionController::class)->only(['index', 'show']);
+});

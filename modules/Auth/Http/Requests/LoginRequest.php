@@ -3,6 +3,7 @@
 namespace Modules\Auth\Http\Requests;
 
 use Illuminate\Foundation\Http\FormRequest;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Support\Str;
 use Illuminate\Validation\ValidationException;
@@ -28,8 +29,18 @@ class LoginRequest extends FormRequest
     public function rules()
     {
         return [
-            'email' => ['required', 'string', 'email'],
-            'password' => ['required', 'string'],
+            'phone' => [
+                'required',
+                'string',
+                'regex:' . config('regex_validation.phone')
+            ],
+
+            'password' => [
+                'required',
+                'string',
+                'min:8',
+                'max:120'
+            ],
         ];
     }
 
@@ -44,16 +55,23 @@ class LoginRequest extends FormRequest
     {
         $this->ensureIsNotRateLimited();
         AuthService::login($this->credentials());
+        // if (!Auth::attempt($this->credentials(), $this->boolean('remember'))) {
+        //     RateLimiter::hit($this->throttleKey());
+
+        //     throw ValidationException::withMessages([
+        //         'phone' => trans('auth.failed'),
+        //     ]);
+        // }
         RateLimiter::clear($this->throttleKey());
     }
 
     /**
-     * 
+     *
      * @return array
      */
     public function credentials()
     {
-        return $this->only(['email', 'password']);;
+        return $this->only(['phone', 'password']);
     }
 
     /**
@@ -65,14 +83,14 @@ class LoginRequest extends FormRequest
      */
     public function ensureIsNotRateLimited()
     {
-        if (! RateLimiter::tooManyAttempts($this->throttleKey(), 5)) {
+        if (!RateLimiter::tooManyAttempts($this->throttleKey(), 5)) {
             return;
         }
 
         $seconds = RateLimiter::availableIn($this->throttleKey());
 
         throw ValidationException::withMessages([
-            'email' => trans('auth.throttle', [
+            'phone' => trans('auth.throttle', [
                 'seconds' => $seconds,
                 'minutes' => ceil($seconds / 60),
             ]),
@@ -86,6 +104,16 @@ class LoginRequest extends FormRequest
      */
     public function throttleKey()
     {
-        return Str::transliterate(Str::lower($this->input('email')).'|'.$this->ip());
+        return Str::transliterate(Str::lower($this->input('phone')) . '|' . $this->ip());
+    }
+    /**
+     * Prepare the data for validation.
+     *
+     * @return void
+     */
+    protected function prepareForValidation()
+    {
+        $this->phone = '+966' . $this->phone;
+        $this->merge(['phone' => $this->phone]);
     }
 }

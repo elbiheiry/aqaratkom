@@ -1,0 +1,57 @@
+                                    <div class="col-md-6">
+                                        <div class="feat">
+                                            <a href="{{ route('front.ads.show', ['ad' => $ad->uuid]) }}">
+                                                <img src="{{ asset($ad->estate->media->first()->url) }}" class="photo" />
+                                            </a>
+                                            <div class="info">
+                                                <ul>
+                                                    <li>
+                                                        <div class="first">
+                                                            <p>{{ $ad->estate->title }}</p>
+                                                        </div>
+                                                        <div class="second">
+                                                            <i class="fa-regular fa-eye"></i>
+                                                            <span>{{ $ad->views }}</span>
+                                                        </div>
+                                                    </li>
+                                                    <li>
+                                                        <div class="first">
+                                                            <img
+                                                                src="{{ asset('front-end/images/icons/place.png') }}" />
+                                                            <span>
+                                                                {{ $ad->estate->address }}
+                                                            </span>
+                                                        </div>
+                                                        <div class="second">
+                                                            <h2>{{ \number_format($ad->price) }} ريال</h2>
+                                                        </div>
+                                                    </li>
+                                                    <li>
+                                                        <div class="first">
+                                                            <img
+                                                                src="{{ asset('front-end/images/icons/plans.png') }}" />
+
+                                                            <span>{{ $ad->estate->area }} متر</span>
+                                                        </div>
+                                                        <div class="second">
+                                                            <img
+                                                                src="{{ asset('front-end/images/icons/plans.png') }}" />
+
+                                                            <span>{{ $ad->estate->bedroom }} غرف</span>
+                                                        </div>
+                                                        <div class="second">
+                                                            <img
+                                                                src="{{ asset('front-end/images/icons/time.png') }}" />
+
+                                                            <span>{{ $ad->formattedAcceptedDate }}</span>
+                                                        </div>
+                                                    </li>
+                                                </ul>
+                                                <a href="{{ route('front.ads.show', ['ad' => $ad->uuid]) }}"
+                                                    class="watch-details">
+                                                    مشاهدة تفاصيل الإعلان
+                                                    <i class="fa-solid fa-arrow-left"></i>
+                                                </a>
+                                            </div>
+                                        </div>
+                                    </div>

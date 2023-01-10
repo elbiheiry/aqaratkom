@@ -25,19 +25,19 @@
                         <div class="mt-3 w-1/2">
                             <label for="change-password-form-2"
                                 class="form-label">{{ __('validation.attributes.new_password') }}</label>
-                            <input id="change-password-form-2" type="password" name="new_password" class="form-control"
+                            <input id="change-password-form-2" type="password" name="password" class="form-control"
                                 placeholder="" required>
-                            @error('new_password')
-                                <div class="pristine-error text-danger mt-2">{{ $errors->first('new_password') }}</div>
+                            @error('password')
+                                <div class="pristine-error text-danger mt-2">{{ $errors->first('password') }}</div>
                             @enderror
                         </div>
                         <div class="mt-3 w-1/2">
                             <label for="change-password-form-3"
                                 class="form-label">{{ __('validation.attributes.new_password_confirmation') }}</label>
-                            <input id="change-password-form-3" type="password" name="new_password_confirmation"
+                            <input id="change-password-form-3" type="password" name="password_confirmation"
                                 class="form-control" placeholder="" required>
-                            @error('new_password_confirmation')
-                                <div class="pristine-error text-danger mt-2">{{ $errors->first('new_password_confirmation') }}
+                            @error('password_confirmation')
+                                <div class="pristine-error text-danger mt-2">{{ $errors->first('password_confirmation') }}
                                 </div>
                             @enderror
                         </div>

@@ -26,16 +26,8 @@ class RedirectIfAuthenticated
                 switch (true) {
                     case auth()->user()->hasRole('admin'):
                         return redirect()->intended(RouteServiceProvider::ADMIN_HOME);
-
-                    case auth()->user()->hasRole('company'):
-                        return redirect()->intended(RouteServiceProvider::COMPANY_HOME);
-
-                    case auth()->user()->hasRole('marketer'):
-                        return redirect()->intended(RouteServiceProvider::MARKETER_HOME);
-
                     default:
-                        auth()->logout();
-                        abort(403, 'unauthorized');
+                        return redirect()->intended(RouteServiceProvider::FRONT_HOME);
                 }
             }
         }

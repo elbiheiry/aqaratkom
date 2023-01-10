@@ -1,6 +1,6 @@
 <?php
 
-namespace Modules\Users\Http\Controllers;
+namespace Modules\Users\Http\Controllers\Admin;
 
 use App\Services\BreadCrumbGenerator;
 use Illuminate\Contracts\Support\Renderable;

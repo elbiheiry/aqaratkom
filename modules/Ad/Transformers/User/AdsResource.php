@@ -2,6 +2,7 @@
 
 namespace Modules\Ad\Transformers\User;
 
+use App\Helpers\PriceFormatter;
 use Illuminate\Http\Resources\Json\JsonResource;
 use Modules\Estate\Transformers\EstateResource;
 
@@ -18,7 +19,7 @@ class AdsResource extends JsonResource
         return [
 
             'id' => $this->uuid,
-            'price' => $this->price,
+            'price' => PriceFormatter::format($this->price),
             'type' => $this->type,
             'views' => $this->views,
             'accepted_at' => $this->formattedAcceptedDate,
