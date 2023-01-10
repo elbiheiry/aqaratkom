@@ -28,7 +28,7 @@ class ChangePasswordController extends Controller
     public function store(UpdatePasswordRequest $request)
     {
         $changePasswordDto = new ChangePasswordDTO(
-            $request->get('old_password'),
+            $request->get('password'),
             $request->get('new_password'),
             auth()->user()->password,
         );

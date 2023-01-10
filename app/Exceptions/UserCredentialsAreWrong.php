@@ -3,6 +3,7 @@
 namespace App\Exceptions;
 
 use Exception;
+use Illuminate\Validation\ValidationException;
 
 class UserCredentialsAreWrong extends Exception
 {
@@ -14,8 +15,12 @@ class UserCredentialsAreWrong extends Exception
      */
     public function render($request)
     {
-        return response()->json([
-            'message' => __('auth.failed'),
-        ], 422);
+        if (\request()->isJson())
+            return response()->json([
+                'message' => __('auth.failed'),
+            ], 422);
+        throw ValidationException::withMessages([
+            'phone' => trans('auth.failed'),
+        ]);
     }
 }

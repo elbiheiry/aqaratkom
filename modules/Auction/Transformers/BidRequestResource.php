@@ -2,6 +2,7 @@
 
 namespace Modules\Auction\Transformers;
 
+use App\Helpers\PriceFormatter;
 use Illuminate\Http\Resources\Json\JsonResource;
 
 class BidRequestResource extends JsonResource
@@ -16,7 +17,7 @@ class BidRequestResource extends JsonResource
     {
         return [
             'id' => $this->id,
-            'amount' => $this->amount,
+            'amount' => PriceFormatter::format($this->amount),
             'auction' => new AuctionResource($this->auction),
         ];
     }

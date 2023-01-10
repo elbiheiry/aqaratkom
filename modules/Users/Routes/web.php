@@ -14,11 +14,12 @@
 use Illuminate\Support\Facades\Route;
 use Modules\Auth\Entities\CompanyProfile;
 use Modules\Auth\Entities\User;
-use Modules\Users\Http\Controllers\AdminController;
-use Modules\Users\Http\Controllers\CompaniesController;
-use Modules\Users\Http\Controllers\CustomersController;
-use Modules\Users\Http\Controllers\MarketersController;
-use Modules\Users\Http\Controllers\RolesController;
+use Modules\Users\Http\Controllers\Admin\AdminController;
+use Modules\Users\Http\Controllers\Admin\CompaniesController;
+use Modules\Users\Http\Controllers\Admin\CustomersController;
+use Modules\Users\Http\Controllers\Admin\MarketersController;
+use Modules\Users\Http\Controllers\Admin\RolesController;
+use Modules\Users\Http\Controllers\Front\CompaniesController as FrontCompaniesController;
 
 Route::get('share-company/{company}', function (CompanyProfile $company) {
 })->name('share-company');
@@ -51,12 +52,5 @@ Route::prefix('dashboard')->name('dashboard.')
         })->name('toggle-block');
     });
 
-
-// Route::group(['prefix' => 'dashboard', 'middleware' => 'auth'], function () {
-//     Route::get('/admin', [AdminController::class, 'index'])->name('admin.index');
-//     Route::get('/admin/create', [AdminController::class, 'create'])->name('admin.create');
-//     Route::post('/admin', [AdminController::class, 'store'])->name('admin.store');
-//     Route::delete('/admin/{user}', [AdminController::class, 'destroy'])->name('admin.store');
-//     Route::get('/admin/{user}', [AdminController::class, 'edit'])->name('admin.edit');
-//     Route::put('/admin/{user}', [AdminController::class, 'update'])->name('admin.update');
-// });
+Route::get('company', [FrontCompaniesController::class, 'index'])->name('front.companies');
+Route::get('company/{company}', [FrontCompaniesController::class, 'show'])->name('front.companies.show');

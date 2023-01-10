@@ -18,8 +18,8 @@ class CityResource extends JsonResource
             'id'        => $this->id,
             'name'      => $this->name,
             'ads_count' => (int)$this->ads_count,
-            'lat'       => (float)round($this->lat, 7),
-            'long'      => (float)round($this->long, 7),
+            'lat'       => (float)$this->lat,
+            'long'      => (float)$this->long,
         ];
     }
 }

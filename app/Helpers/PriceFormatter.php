@@ -27,6 +27,7 @@ class PriceFormatter
     }
     public static function format($price)
     {
+        $priority
         // $price = $price . "";
         // $priceLength = strlen($price);
         // if ($priceLength >= 13 && $priceLength <= 15) {

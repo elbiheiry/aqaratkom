@@ -23,6 +23,6 @@ class CompaniesService
                 Search::class,
             ])
             ->thenReturn()
-            ->paginate();
+            ->paginate(15);
     }
 }

@@ -3,6 +3,7 @@
 namespace App\Exceptions;
 
 use Exception;
+use Illuminate\Validation\ValidationException;
 
 class UserIsBlocked extends Exception
 {
@@ -14,8 +15,13 @@ class UserIsBlocked extends Exception
      */
     public function render($request)
     {
-        return response()->json([
-            'message' => trans('messages.user_is_blocked'),
-        ], 422);
+        if (\request()->isJson())
+            return response()->json([
+                'message' => trans('messages.user_is_blocked'),
+            ], 422);
+
+        throw ValidationException::withMessages([
+            'phone' => trans('messages.user_is_blocked'),
+        ]);
     }
 }

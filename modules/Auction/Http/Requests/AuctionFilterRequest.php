@@ -15,7 +15,8 @@ class AuctionFilterRequest extends FormRequest
     {
         return [
             'search' => 'sometimes|string|min:3|max:120',
-            'city'  => 'sometimes|numeric|exists:cities,id'
+            'city'  => 'sometimes|numeric|exists:cities,id',
+            'closed' => 'sometimes|boolean',
         ];
     }
 

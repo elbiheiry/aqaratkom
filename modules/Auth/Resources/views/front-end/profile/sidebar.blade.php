@@ -1,0 +1,75 @@
+                <div class="col-md-4">
+                    <div class="personal-data">
+                        <div class="infoTitle">
+                            <figure class="photo">
+                                <img src="{{ auth()->user()->formatted_profile }}" class="profile-img">
+                            </figure>
+                            <h2>
+                                {{ auth()->user()->name }}
+                                <img src="{{ asset('front-end/images/correct.png') }}">
+                            </h2>
+                            <p>عضو {{ auth()->user()->formattedSince }}</p>
+                        </div>
+                        <ul class="nav nav-pills" id="pills-tab" role="tablist">
+                            <li class="nav-item" role="presentation">
+                                <a class="nav-link {{ request()->routeIs('front.change-data.show') ? 'active' : '' }}"
+                                    href="#">
+                                    <img src="{{ asset('front-end/images/icons/user.png') }}">
+                                    إعلاناتي
+                                </a>
+                            </li>
+                            <li class="nav-item" role="presentation">
+                                <a class="nav-link {{ request()->routeIs('front.change-data.show') ? 'active' : '' }}"
+                                    href="#">
+                                    <img src="{{ asset('front-end/images/icons/user.png') }}">
+                                    مزايداتي
+                                </a>
+                            </li>
+                            <li class="nav-item" role="presentation">
+                                <a class="nav-link {{ request()->routeIs('front.change-data.show') ? 'active' : '' }}"
+                                    id="pills-fav-tab" href="#">
+                                    <img src="{{ asset('front-end/images/icons/user.png') }}">
+                                    المفضلة
+                                </a>
+                            </li>
+                            @if (auth()->user()->type == 'company')
+                                <li class="nav-item" role="presentation">
+                                    <a class="nav-link {{ request()->routeIs('front.change-data.show') ? 'active' : '' }}"
+                                        id="pills-fav-tab" href="#">
+                                        <img src="{{ asset('front-end/images/icons/user.png') }}">
+                                        بيانات الشركة
+                                    </a>
+                                </li>
+                            @endif
+
+
+                            <li class="nav-item" role="presentation">
+                                <a class="nav-link {{ request()->routeIs('front.change-data.show') ? 'active' : '' }}"
+                                    id="pills-update-tab" href="{{ route('front.change-data.show') }}">
+                                    <img src="{{ asset('front-end/images/icons/user.png') }}">
+                                    تحديث معلوماتي
+                                </a>
+                            </li>
+                            <li class="nav-item" role="presentation">
+                                <a class="nav-link {{ request()->routeIs('front.change-password.show') ? 'active' : '' }}"
+                                    id="pills-update-tab" href="{{ route('front.change-password.show') }}">
+                                    <img src="{{ asset('front-end/images/icons/hide.png') }}">
+                                    تغير كلمة المرور
+                                </a>
+                            </li>
+                            <li class="nav-item" role="presentation">
+                                <a class="nav-link {{ request()->routeIs('front.change-data.show') ? 'active' : '' }}"
+                                    id="pills-update-tab" href="{{ route('front.change-data.show') }}">
+                                    <img src="{{ asset('front-end/images/icons/telephone-call.png') }}">
+                                    تغير رقم الجوال
+                                </a>
+                            </li>
+                            <li class="nav-item" role="presentation">
+                                <a class="nav-link" id="pills-update-tab" href="{{ route('logout') }}">
+                                    <img src="{{ asset('front-end/images/icons/user.png') }}">
+                                    تسجيل الخروج
+                                </a>
+                            </li>
+                        </ul>
+                    </div>
+                </div>

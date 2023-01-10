@@ -23,7 +23,7 @@ class AuthUserResource extends JsonResource
             'email' => $this->email,
             'profile' => $this->formattedProfile,
             'phone' => $this->phone,
-            'created_at' => Carbon::parse($this->created_at)->diffForHumans(),
+            'created_at' => $this->formattedSince,
             'token' => $this->createToken('access token')->plainTextToken,
         ];
     }

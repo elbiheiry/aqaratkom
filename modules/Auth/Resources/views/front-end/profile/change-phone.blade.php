@@ -1,0 +1,56 @@
+@extends('front-end.main')
+
+@section('content')
+    <div class="breadcramp">
+        <div class="container">
+            <ul class="d-flex">
+                <li>
+                    <a href="{{ route('front.index') }}">الرئسية</a>
+                </li>
+                >
+                <li>
+                    <a href="#">الملف الشخصي</a>
+                </li>
+                >
+                <li>
+                    <span>إعلاناتي</span>
+                </li>
+            </ul>
+        </div>
+    </div>
+    <!--end of breadcramp -->
+    <!-- start of myProfile -->
+    <section class="myProfile">
+        <div class="container">
+            <div class="row">
+                @include('auth::front-end.profile/sidebar')
+                <div class="col-md-8">
+                    <div class="tab-pane fade" id="pills-phone" role="tabpanel" aria-labelledby="pills-phone-tab">
+                        <div class="editPersonalData register">
+                            <h2>تغير رقم الجوال</h2>
+                            <form action="" method="POST">
+                                @csrf
+                                <div class="row">
+                                    <div class="col-md-6">
+                                        <div class="first">
+                                            <label for="phone">رقم الجوال</label>
+                                            <input type="tel" value="521365478" id="phone" name="phone"
+                                                class="form-control" />
+                                            <i class="fa-solid fa-phone-volume"></i>
+                                            <p class="country">
+                                                +966
+                                                <img src="{{ asset('front-end/images/flag.png" ') }}" />
+                                            </p>
+                                        </div>
+                                    </div>
+                                </div>
+                                <input type="submit" value="حفظ" style="margin-top: 50px;">
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </section>
+@endsection

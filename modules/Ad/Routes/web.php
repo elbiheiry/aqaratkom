@@ -17,6 +17,8 @@ use Modules\Ad\Http\Controllers\Admin\AdController;
 use Modules\Ad\Http\Controllers\Admin\AdFilterController;
 use Modules\Ad\Http\Controllers\Admin\AdReportController;
 use Modules\Ad\Http\Controllers\Admin\AdVisitController;
+use Modules\Ad\Http\Controllers\Api\AdUserController;
+use Modules\Ad\Http\Controllers\Front\AdsController;
 
 Route::get('share-ad/{ad}', function () {
 })->name('share-ad');
@@ -37,3 +39,9 @@ Route::prefix('dashboard')->name('dashboard.')
         Route::put('ad/{ad}/accept', [AdController::class, 'accept'])->name('ad.accept');
         Route::put('ad/{ad}/cancel', [AdController::class, 'cancel'])->name('ad.cancel');
     });
+
+Route::get('ad', [AdsController::class, 'index'])->name('front.ads.index');
+Route::get('ad/{ad}', [AdsController::class, 'show'])->name('front.ads.show');
+Route::name('front.')->group(function () {
+    Route::resource('user/ad', AdUserController::class)->except(['show'])->middleware(['auth']);
+});
