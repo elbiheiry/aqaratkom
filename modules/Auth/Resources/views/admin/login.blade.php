@@ -81,7 +81,7 @@
                 $('#btn-login').html('<i data-loading-icon="oval" data-color="white" class="w-5 h-5 mx-auto"></i>')
                 tailwind.svgLoader()
                 await helper.delay(1500)
-                axios.post(`/login`, {
+                axios.post(`/dashboard/login`, {
                     email: email,
                     password: password
                 }).then(res => {

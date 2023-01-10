@@ -17,6 +17,13 @@ class AdRequest extends FormRequest
     {
         return [
             ...config('estate.validation_rules'),
+            'estate.neighborhood'       => [
+                'required', 'numeric', 'exists:neighborhoods,id',
+             Rule::exists('neighborhoods')->where(function($query){
+                $query->where('id',request()->get('estate.neighborhood'))
+                ->where('city_id',request()->get('estate.city'));
+             })
+            ],
             'details'                   => [
                 Rule::requiredIf(function () {
                     $status = EstateAttribute::where('category_id', request()->get('estate')['category'])->count() != 0;

@@ -20,6 +20,13 @@ class AdUpdateRequest extends FormRequest
             'media'                     => 'sometimes|array|max:10',
             'media.*'                   => 'required|string|uuid|exists:media,uuid',
             ...config('estate.validation_rules'),
+            'estate.neighborhood'       => [
+                'required', 'numeric', 'exists:neighborhoods,id',
+                Rule::exists('neighborhoods')->where(function ($query) {
+                    return $query->where('id', request()->get('estate')['neighborhood'])
+                        ->where('city_id', request()->get('estate')['city']);
+                })
+            ],
             'details'                   => [
                 Rule::requiredIf(function () {
                     $status = EstateAttribute::where('category_id', request()->get('estate')['category'])->count() != 0;
