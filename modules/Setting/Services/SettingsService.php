@@ -17,7 +17,7 @@ class SettingsService
         Settings::upsert($settingsCollectionDTO->format($group), ['key']);
         Cache::forget('settings');
     }
-    public function cache()
+    protected function cache()
     {
         return Cache::rememberForever('settings', function () {
             $formattedData = [];

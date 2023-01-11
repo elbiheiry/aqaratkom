@@ -12,6 +12,8 @@
       <link href="https://cdnjs.cloudflare.com/ajax/libs/select2/4.0.6-rc.0/css/select2.min.css" rel="stylesheet" />
       <link rel="stylesheet" href="{{ asset('front-end/css/style.css') }}" />
       <link rel="stylesheet" href="{{ asset('front-end/css/responsive.css') }}" />
+
+      @stack('custom-head')
+      <title>عقارتكم</title>
       @stack('custom-style')
-      <title>Home</title>
   </head>
