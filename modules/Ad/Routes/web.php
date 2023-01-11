@@ -20,9 +20,6 @@ use Modules\Ad\Http\Controllers\Admin\AdVisitController;
 use Modules\Ad\Http\Controllers\Api\AdUserController;
 use Modules\Ad\Http\Controllers\Front\AdsController;
 
-Route::get('share-ad/{ad}', function () {
-})->name('share-ad');
-
 Route::prefix('dashboard')->name('dashboard.')
     ->middleware(['auth', 'role:admin', 'permission:manage-ads'])
     ->group(function () {

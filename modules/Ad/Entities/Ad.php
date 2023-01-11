@@ -93,7 +93,7 @@ class Ad extends Model
     protected function shareLink(): Attribute
     {
         return Attribute::make(
-            get: fn ($value, $attributes) => route('share-ad', ['ad' => $attributes['uuid']]),
+            get: fn ($value, $attributes) => route('front.ad.show', ['ad' => $attributes['uuid']]),
         );
     }
 
