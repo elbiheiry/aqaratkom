@@ -22,7 +22,9 @@
     <section class="mzad-details">
         <div class="container">
             <div class="row">
+
                 <div class="col-md-8">
+                    <input type="hidden" value="{{ $auction->end_at }}" id="timer" />
                     <div class="slider">
                         <div class="owl-carousel owl-theme" id="mzadPhotos">
                             @foreach ($auction->estate->media as $media)
@@ -103,15 +105,15 @@
                             <p class="title">متبقي علي انتهاء المزاد</p>
                             <ul class="d-flex">
                                 <li>
-                                    <p class="number">10</p>
+                                    <p class="number" id="days">00</p>
                                     <p class="date">يوم</p>
                                 </li>
                                 <li>
-                                    <p class="number">112</p>
+                                    <p class="number" id="hours">00</p>
                                     <p class="date">ساعه</p>
                                 </li>
                                 <li>
-                                    <p class="number">56</p>
+                                    <p class="number" id="minutes">00</p>
                                     <p class="date">دقيقه</p>
                                 </li>
                             </ul>
@@ -215,3 +217,42 @@
         </div>
     </section>
 @endsection
+
+@push('custom-script')
+    <script>
+        // document.onload = () => {
+
+        // }
+
+        function loadTimer() {
+            let timer = document.getElementById('timer');
+            console.log('timer');
+             document.getElementById(`days`);
+ document.getElementById(`hours`);
+ document.getElementById(`minutes`);
+            let timerInterval = setInterval(function() {
+
+                var now = new Date().getTime();
+                var timeleft = new Date(timer.value) - now;
+                // Calculating the days, hours, minutes and seconds left
+                var days = Math.floor(timeleft / (1000 * 60 * 60 * 24));
+                var hours = Math.floor((timeleft % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                var minutes = Math.floor((timeleft % (1000 * 60 * 60)) / (1000 * 60));
+
+                // Result is output to the specific element
+                document.getElementById(`days`).innerHTML = days
+                document.getElementById(`hours`).innerHTML = hours
+                document.getElementById(`minutes`).innerHTML = minutes
+
+                // Display the message when countdown is over
+                if (timeleft < 0) {
+                    clearInterval(timerInterval);
+                    document.getElementById(`days`).innerHTML = "00"
+                    document.getElementById(`hours`).innerHTML = "00"
+                    document.getElementById(`minutes`).innerHTML = "00"
+                }
+            }, 1000);
+        }
+        loadTimer();
+    </script>
+@endpush

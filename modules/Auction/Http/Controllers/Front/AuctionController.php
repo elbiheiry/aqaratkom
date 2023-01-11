@@ -5,6 +5,7 @@ namespace Modules\Auction\Http\Controllers\Front;
 use Illuminate\Contracts\Support\Renderable;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
+use Modules\Auction\Entities\Auction;
 use Modules\Auction\Http\Requests\AuctionFilterRequest;
 use Modules\Auction\Services\AuctionService;
 use Modules\City\Services\CitiesService;
@@ -31,8 +32,13 @@ class AuctionController extends Controller
      * @param int $id
      * @return Renderable
      */
-    public function show($id)
+    public function show(Auction $auction)
     {
-        return view('auction::show');
+        $auction->load([
+            'estate.details',
+            'estate.details.attribute',
+            'estate.details.attributeValue',
+        ]);
+        return view('auction::front.show', compact('auction'));
     }
 }
