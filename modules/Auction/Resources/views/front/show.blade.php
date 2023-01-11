@@ -1,12 +1,22 @@
 @extends('front-end.main')
-
+@push('custom-head')
+    <title>{{ $auction->estate->title }}|عقارتكم</title>
+    <meta property="og:title" content="{{ $auction->estate->title }}">
+    <meta property="og:type" content="article" />
+    <meta property="og:description" content="{{ $auction->estate->title }}">
+    <meta property="og:image" content="{{ $auction->estate->media->firstWhere('type', 'image')->formatted_url }}">
+    <meta name="twitter:image:alt" content="{{ $auction->estate->title }}">
+    <meta property="og:site_name" content="عقارتكم">
+    <meta property="og:url" content="{{ route('front.auction.show', ['auction' => $auction->uuid]) }}">
+    <meta name="twitter:card" content="summary_large_image">
+@endpush
 @section('content')
     <!-- start of breadcramp-->
     <div class="breadcramp">
         <div class="container">
             <ul class="d-flex">
                 <li>
-                    <a href="#">الرئسية</a>
+                    <a href="{{ route('front.index') }}">الرئسية</a>
                 </li>
                 >
 
@@ -88,7 +98,7 @@
                             </button>
                         </li>
                         <li>
-                            <button>
+                            <button onclick="copyContent()">
                                 <i class="fa-solid fa-share"></i>
                                 مشاركة
                             </button>
@@ -122,25 +132,26 @@
                             <div class="total">
                                 <p class="title">اعلي مزايدة</p>
                                 <p class="content">
-                                    <span>{{ $auction->top_price }}</span>
+                                    <span>{{ number_format($auction->top_price) }}</span>
                                     ريال / م 2
                                 </p>
                             </div>
                             <div class="total">
                                 <p class="title">السعر الإجمالي</p>
                                 <p class="content">
-                                    <span>{{ $auction->top_price * $auction->estate->area }}</span>
+                                    <span>{{ number_format($auction->top_price * $auction->estate->area) }}</span>
                                     ر.س
                                 </p>
                             </div>
                         </div>
                         <div class="download">
-                            <label for="file-upload" class="custom-file-upload">
+                            <a href="{{ asset($settings['auction']['auction_document']['value']) }}" for="file-upload"
+                                class="custom-file-upload" target="_blank">
                                 <img src="{{ asset('front-end/images/icons/download (4).svg') }}">
                                 <span>
                                     تحميل النشرة التسويقية للعقار
                                 </span>
-                            </label>
+                            </a>
                             <input id="file-upload" type="file" />
                         </div>
                         <a href="#" class="Participation">المشاركة في المزاد</a>
@@ -223,13 +234,20 @@
         // document.onload = () => {
 
         // }
+        const copyContent = async () => {
+            try {
+                await navigator.clipboard.writeText(location.href);
+                console.log('Content copied to clipboard');
+            } catch (err) {
+                console.error('Failed to copy: ', err);
+            }
+        }
 
         function loadTimer() {
             let timer = document.getElementById('timer');
-            console.log('timer');
-             document.getElementById(`days`);
- document.getElementById(`hours`);
- document.getElementById(`minutes`);
+            let daysElements = document.getElementById(`days`);
+            let hoursElements = document.getElementById(`hours`);
+            let minutesElements = document.getElementById(`minutes`);
             let timerInterval = setInterval(function() {
 
                 var now = new Date().getTime();
@@ -240,16 +258,16 @@
                 var minutes = Math.floor((timeleft % (1000 * 60 * 60)) / (1000 * 60));
 
                 // Result is output to the specific element
-                document.getElementById(`days`).innerHTML = days
-                document.getElementById(`hours`).innerHTML = hours
-                document.getElementById(`minutes`).innerHTML = minutes
+                daysElements.innerHTML = days
+                hoursElements.innerHTML = hours
+                minutesElements.innerHTML = minutes
 
                 // Display the message when countdown is over
                 if (timeleft < 0) {
                     clearInterval(timerInterval);
-                    document.getElementById(`days`).innerHTML = "00"
-                    document.getElementById(`hours`).innerHTML = "00"
-                    document.getElementById(`minutes`).innerHTML = "00"
+                    daysElements.innerHTML = "00"
+                    hoursElements.innerHTML = "00"
+                    minutesElements.innerHTML = "00"
                 }
             }, 1000);
         }
