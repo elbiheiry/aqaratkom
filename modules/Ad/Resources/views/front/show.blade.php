@@ -7,7 +7,7 @@
     <meta property="og:image" content="{{ $ad->estate->media->firstWhere('type', 'image')->formatted_url }}">
     <meta name="twitter:image:alt" content="{{ $ad->estate->title }}">
     <meta property="og:site_name" content="عقارتكم">
-    <meta property="og:url" content="{{ route('front.ad.show', ['ad' => $ad->uuid]) }}">
+    <meta property="og:url" content="{{ route('front.aqar.show', ['ad' => $ad->uuid]) }}">
     <meta name="twitter:card" content="summary_large_image">
 @endpush
 @section('content')

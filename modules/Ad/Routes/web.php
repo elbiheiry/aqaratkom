@@ -37,8 +37,8 @@ Route::prefix('dashboard')->name('dashboard.')
         Route::put('ad/{ad}/cancel', [AdController::class, 'cancel'])->name('ad.cancel');
     });
 
-Route::get('ad', [AdsController::class, 'index'])->name('front.ads.index');
-Route::get('ad/{ad}', [AdsController::class, 'show'])->name('front.ads.show');
+Route::get('aqar', [AdsController::class, 'index'])->name('front.aqar.index');
+Route::get('aqar/{ad}', [AdsController::class, 'show'])->name('front.aqar.show');
 Route::name('front.')->group(function () {
     Route::resource('user/ad', AdUserController::class)->except(['show'])->middleware(['auth']);
 });
