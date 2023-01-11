@@ -27,9 +27,9 @@ class AdShowResource extends JsonResource
             'is_viewed'     => true,
             'is_favorite' => $this->is_favorite ?? false,
             'accepted_at'   => $this->formattedAcceptedDate,
-            'owner_name'    => \get_owner_name($this->owner),
-            'phone'         => get_contact_number($this->owner),
-            'whatsapp'      => \get_whatsapp_number($this->owner),
+            'owner_name'    => is_null($this->owner) ? $this->owner_name : \get_owner_name($this->owner),
+            'phone'         => is_null($this->owner) ? $this->owner_phone : get_contact_number($this->owner),
+            'whatsapp'      => is_null($this->owner) ? $this->owner_phone : \get_whatsapp_number($this->owner),
             'link'          => $this->shareLink,
         ];
     }
