@@ -1,6 +1,6 @@
                                     <div class="col-md-6">
                                         <div class="feat">
-                                            <a href="{{ route('front.ads.show', ['ad' => $ad->uuid]) }}">
+                                            <a href="{{ route('front.aqar.show', ['ad' => $ad->uuid]) }}">
                                                 <img src="{{ asset($ad->estate->media->first()->url) }}" class="photo" />
                                             </a>
                                             <div class="info">
@@ -47,7 +47,7 @@
                                                         </div>
                                                     </li>
                                                 </ul>
-                                                <a href="{{ route('front.ads.show', ['ad' => $ad->uuid]) }}"
+                                                <a href="{{ route('front.aqar.show', ['ad' => $ad->uuid]) }}"
                                                     class="watch-details">
                                                     مشاهدة تفاصيل الإعلان
                                                     <i class="fa-solid fa-arrow-left"></i>
