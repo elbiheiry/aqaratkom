@@ -72,7 +72,7 @@ class Auction extends Model
     protected function shareLink(): Attribute
     {
         return Attribute::make(
-            get: fn ($value, $attributes) => route('share-auction', ['auction' => $attributes['uuid']]),
+            get: fn ($value, $attributes) => route('front.auction.show', ['auction' => $attributes['uuid']]),
         );
     }
     /**

@@ -17,8 +17,6 @@ use Modules\Auction\Http\Controllers\Admin\AuctionController;
 use Modules\Auction\Http\Controllers\Admin\BidRequestController;
 use Modules\Auction\Http\Controllers\Front\AuctionController as FrontAuctionController;
 
-Route::get('auction/{auction}', [FrontAuctionController::class, 'show'])->name('share-auction');
-
 Route::prefix('dashboard')->name('dashboard.')
     ->middleware(['auth', 'role:admin', 'permission:manage-auctions'])
     ->group(function () {
