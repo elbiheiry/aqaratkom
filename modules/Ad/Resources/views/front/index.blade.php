@@ -66,12 +66,12 @@
                         <div class="choosing">
                             <div class="btn-group" role="group" aria-label="Basic radio toggle button group">
                                 <input type="radio" onclick="changeType('sell')" class="btn-check" name="btnradio"
-                                    id="btnradio1" autocomplete="off" checked />
-                                <label class="btn" for="btnradio1">للبيع</label>
+                                    id="sellBtn" autocomplete="off" />
+                                <label class="btn" for="sellBtn">للبيع</label>
 
                                 <input type="radio" onclick="changeType('rent')" class="btn-check" name="btnradio"
-                                    id="btnradio2" autocomplete="off" />
-                                <label class="btn" for="btnradio2">للإيجار</label>
+                                    id="rentBtn" autocomplete="off" />
+                                <label class="btn" for="rentBtn">للإيجار</label>
                             </div>
                         </div>
                         <div class="budget">
@@ -131,12 +131,14 @@
                                 aria-label="Basic radio toggle button group">
                                 <div>
                                     @foreach ($categories as $category)
-                                        <input type="radio" class="btn-check" name="btnradio1" id="type1"
-                                            autocomplete="off" />
                                         <input type="hidden" value="{{ $category->is_building }}"
                                             id="category-{{ $category->id }}" />
-                                        <label class="btn" for="type1">
-                                            <img src="{{ $category->formattedUrl }}" class="category-icon"/>
+                                        <input type="radio" class="btn-check categoryBtn" name="btnradio1"
+                                            id="type{{ $loop->index }}" autocomplete="off"
+                                            onclick="changeCategory({{ $category->id }})" value="{{ $category->id }}" />
+
+                                        <label class="btn" for="type{{ $loop->index }}">
+                                            <img src="{{ $category->formattedUrl }}" class="category-icon" />
                                             <span>{{ $category->name }}</span>
                                         </label>
                                     @endforeach
@@ -313,10 +315,57 @@
 
 @push('custom-script')
     <script>
-        let adType = '';
-        let category = '';
-        const changeType = (type) => {
-            adType = type;
+        let sellBtn = document.getElementById('sellBtn');
+        let rentBtn = document.getElementById('rentBtn');
+        const searchForm = {
+            type: '',
+            category: '',
+            prices: [],
+            area: [],
+            place: '',
+            age: '',
+            furniture: '',
+        };
+
+        const setFilters = () => {
+            const searchParams = new URLSearchParams(location.search);
+            for (const [key, value] of searchParams) {
+                searchForm[key] = value;
+            }
+            setTypeFilter();
+            setCategoryFilter();
         }
+        const changeType = (type) => {
+            searchForm.type = type;
+            search();
+        }
+        const changeCategory = (selectedCategory) => {
+            console.log(selectedCategory)
+            searchForm.category = selectedCategory;
+            search();
+        }
+        const search = () => {
+            let newSearchParams = new URLSearchParams(searchForm);
+            let url = `{{ route('front.aqar.index') }}?${newSearchParams.toString()}`;
+            window.location.href = url;
+        }
+        const setTypeFilter = () => {
+            if (searchForm.type == 'sell') {
+                sellBtn.checked = true;
+                rentBtn.checked = false;
+            } else if (searchForm.type == 'rent') {
+                rentBtn.checked = true;
+                sellBtn.checked = false;
+            }
+        }
+        const setCategoryFilter = () => {
+            let categoryBtns = document.querySelectorAll('.categoryBtn');
+            categoryBtns.forEach(btn => {
+                if (btn.value == searchForm.category) {
+                    btn.checked = true;
+                }
+            })
+        }
+        setFilters();
     </script>
 @endpush

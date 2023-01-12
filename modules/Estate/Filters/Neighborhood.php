@@ -9,7 +9,7 @@ class Neighborhood
 {
     public function handle($request, Closure $next)
     {
-        if (request()->has('neighborhood')) {
+        if (request()->has('neighborhood') && request()->get('neighborhood') != null) {
             return $next($request)->where('neighborhood_id', request()->get('neighborhood'));
         }
         return $next($request);

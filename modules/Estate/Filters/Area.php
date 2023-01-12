@@ -9,7 +9,7 @@ class Area
 {
     public function handle($request, Closure $next)
     {
-        if (request()->has('area')) {
+        if (request()->has('area') && request()->get('area') != null) {
             return $next($request)->whereBetween('area', request()->get('area'));
         }
         return $next($request);
