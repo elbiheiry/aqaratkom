@@ -8,6 +8,7 @@ use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 use Modules\Ad\Entities\Ad;
 use Modules\Ad\Services\AdService;
+use Modules\Category\Services\CategoriesService;
 
 class AdsController extends Controller
 {
@@ -23,7 +24,8 @@ class AdsController extends Controller
     public function index()
     {
         $ads = $this->adService->getAll()->paginate(50);
-        return view('ad::front.index', \compact('ads'));
+        $categories = CategoriesService::getAll();
+        return view('ad::front.index', \compact('ads', 'categories'));
     }
     /**
      * Show the specified resource.

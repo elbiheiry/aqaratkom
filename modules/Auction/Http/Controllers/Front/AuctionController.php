@@ -13,8 +13,12 @@ use Modules\City\Services\CitiesService;
 class AuctionController extends Controller
 {
 
-    public function filter()
+    public function filter(AuctionFilterRequest $request)
     {
+        $auctions = AuctionService::getAll($request->closed)->withQueryString();
+        return response()->json([
+            'data' => view('auction::front.auctions-container', compact('auctions'))->render()
+        ]);
     }
     /**
      * Display a listing of the resource.

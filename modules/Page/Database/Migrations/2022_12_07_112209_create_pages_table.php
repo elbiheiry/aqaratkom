@@ -17,7 +17,7 @@ return new class extends Migration
             $table->id();
             $table->string('title');
             $table->string('slug')->index();
-            $table->text('content');
+            $table->longText('content');
             $table->timestamps();
         });
     }
