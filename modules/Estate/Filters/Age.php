@@ -9,7 +9,7 @@ class Age
 {
     public function handle($request, Closure $next)
     {
-        if (request()->has('age')) {
+        if (request()->has('age') && request()->get('age') != null) {
             return $next($request)->whereBetween('age', request()->get('age'));
         }
         return $next($request);

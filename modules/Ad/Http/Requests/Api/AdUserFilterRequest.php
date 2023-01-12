@@ -27,6 +27,8 @@ class AdUserFilterRequest extends FormRequest
             'area.0'      => 'numeric|lt:area.1',
             'area.1'      => 'numeric|gt:area.0',
             'category'      => 'sometimes|numeric|exists:categories,id',
+            'category_array'      => 'sometimes|array',
+            'category_array.*'      => 'sometimes|numeric|exists:categories,id',
             'city'          => 'sometimes|numeric|exists:cities,id',
             'neighborhood'  => 'sometimes|numeric|exists:neighborhoods,id',
             "center"        => 'sometimes|array|size:2',

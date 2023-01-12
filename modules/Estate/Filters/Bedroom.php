@@ -9,7 +9,7 @@ class Bedroom
 {
     public function handle($request, Closure $next)
     {
-        if (request()->has('bedroom')) {
+        if (request()->has('bedroom') && request()->get('bedroom') != null) {
             return $next($request)->whereIn('bedroom', request()->get('bedroom'));
         }
         return $next($request);

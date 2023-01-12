@@ -12,7 +12,12 @@ class CitiesService
     {
 
         return City::select(['cities.id', 'name', 'cities.lat', 'cities.long'])
-            ->withCount('estates as ads_count')
+            ->withCount([
+                'estates as ads_count' => function ($query) {
+                    $query->join('ads', 'ads.estate_id', '=', 'estates.id')
+                        ->where('ads.status', 'approved');
+                }
+            ])
             ->orderBy('priority')
             ->get();
     }
