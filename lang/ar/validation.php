@@ -258,6 +258,7 @@ return [
             'area' => 'مساحة العقار',
             'lat' => 'احداثيات العقار',
             'long' => 'احداثيات العقار',
+            'bedroom' => 'غرف النوم',
         ], 'estate.neighborhood' => 'الواجهة',
         'estate.age' => 'عمر العقار',
         'estate.city' => 'المدينة',
@@ -268,6 +269,7 @@ return [
         'estate.area' => 'مساحة العقار',
         'estate.lat' => 'احداثيات العقار',
         'estate.long' => 'احداثيات العقار',
+        'estate.bedroom' => 'غرف النوم',
     ],
 
 ];
