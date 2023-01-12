@@ -1,0 +1,7 @@
+<?php
+
+return [
+    'The given data was invalid.' => 'هذه البيانات غير صالحة',
+    '(and :count more errors)' => '(و :count أخطاء أكثر)',
+    '(and :count more error)' => '(و :count خطأ أكثر)'
+];
