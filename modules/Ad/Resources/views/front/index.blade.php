@@ -319,11 +319,11 @@
         let rentBtn = document.getElementById('rentBtn');
         const searchForm = {
             type: '',
-            category: '',
+            category: [],
             prices: [],
             area: [],
             place: '',
-            age: '',
+            age: [],
             furniture: '',
         };
 
@@ -361,7 +361,7 @@
         const setCategoryFilter = () => {
             let categoryBtns = document.querySelectorAll('.categoryBtn');
             categoryBtns.forEach(btn => {
-                if (btn.value == searchForm.category) {
+                if (searchForm.category.indexOf(btn.value) > -1) {
                     btn.checked = true;
                 }
             })

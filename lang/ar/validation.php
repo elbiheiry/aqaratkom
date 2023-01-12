@@ -248,8 +248,28 @@ return [
         'new_password_confirmation' => 'تاكيد كلمة المرور الجديدة',
         'unit' => 'وحدة',
         'estate' => [
-            'neighborhood' => 'الواجهة'
-        ], 'estate.neighborhood' => 'الواجهة'
+            'neighborhood' => 'الواجهة',
+            'age' => 'عمر العقار',
+            'city' => 'المدينة',
+            'category' => 'الفئة',
+            'title' => 'عنوان',
+            'address' => 'عنوان العقار',
+            'description' => 'تفاصيل العقار',
+            'area' => 'مساحة العقار',
+            'lat' => 'احداثيات العقار',
+            'long' => 'احداثيات العقار',
+            'bedroom' => 'غرف النوم',
+        ], 'estate.neighborhood' => 'الواجهة',
+        'estate.age' => 'عمر العقار',
+        'estate.city' => 'المدينة',
+        'estate.category' => 'الفئة',
+        'estate.title' => 'عنوان',
+        'estate.address' => 'عنوان العقار',
+        'estate.description' => 'تفاصيل العقار',
+        'estate.area' => 'مساحة العقار',
+        'estate.lat' => 'احداثيات العقار',
+        'estate.long' => 'احداثيات العقار',
+        'estate.bedroom' => 'غرف النوم',
     ],
 
 ];
