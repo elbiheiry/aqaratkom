@@ -14,7 +14,7 @@ class PageUpdateRequest extends FormRequest
     public function rules()
     {
         return [
-            'content' => 'required|string|min:3|max:10000'
+            'content' => 'required|string|min:3|max:15000'
         ];
     }
 
