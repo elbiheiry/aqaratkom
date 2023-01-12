@@ -270,6 +270,8 @@ return [
         'estate.lat' => 'احداثيات العقار',
         'estate.long' => 'احداثيات العقار',
         'estate.bedroom' => 'غرف النوم',
+        'media.*' => 'البوم',
+        'details' => 'تفاصيل العقار'
     ],
 
 ];

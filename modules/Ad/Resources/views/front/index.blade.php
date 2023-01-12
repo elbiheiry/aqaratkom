@@ -319,7 +319,7 @@
         let rentBtn = document.getElementById('rentBtn');
         const searchForm = {
             type: '',
-            category: [],
+            category: new Set(),
             prices: [],
             area: [],
             place: '',
@@ -330,7 +330,10 @@
         const setFilters = () => {
             const searchParams = new URLSearchParams(location.search);
             for (const [key, value] of searchParams) {
-                searchForm[key] = value;
+                if (key == 'category[]') {
+                    searchForm.category.add(value);
+                } else
+                    searchForm[key] = value;
             }
             setTypeFilter();
             setCategoryFilter();
@@ -340,8 +343,8 @@
             search();
         }
         const changeCategory = (selectedCategory) => {
-            console.log(selectedCategory)
-            searchForm.category = selectedCategory;
+            console.log(searchForm)
+            searchForm.category.add(selectedCategory);
             search();
         }
         const search = () => {
@@ -361,7 +364,7 @@
         const setCategoryFilter = () => {
             let categoryBtns = document.querySelectorAll('.categoryBtn');
             categoryBtns.forEach(btn => {
-                if (searchForm.category.indexOf(btn.value) > -1) {
+                if (searchForm.category.has(btn.value)) {
                     btn.checked = true;
                 }
             })
