@@ -1,6 +1,6 @@
 @extends('front-end.main')
 @push('custom-head')
-        <title>{{ $ad->estate->title }}|عقارتكم</title>
+    <title>{{ $ad->estate->title }}|عقارتكم</title>
     <meta property="og:title" content="{{ $ad->estate->title }}">
     <meta property="og:type" content="article" />
     <meta property="og:description" content="{{ $ad->estate->title }}">
@@ -85,7 +85,7 @@
                             </button>
                         </li>
                         <li>
-                            <button>
+                            <button onclick="copyContent()">
                                 <i class="fa-solid fa-share"></i>
                                 مشاركة
                             </button>

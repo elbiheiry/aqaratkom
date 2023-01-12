@@ -6,12 +6,12 @@
         </div>
         <!--end of top-header -->
         <!--start of navbar -->
-        <nav class="navbar navbar-expand-lg navbar-light shadow-navbar">
+        <nav class="navbar navbar-expand-lg navbar-light shadow-navbar" id="nav">
             <div class="container">
                 <a class="navbar-brand" href="#"><img src="{{ asset('front-end/images/logo.png') }}" /></a>
                 <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
-                    data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false"
-                    aria-label="Toggle navigation">
+                    data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent"
+                    aria-expanded="false" aria-label="Toggle navigation">
                     <i class="fa-solid fa-bars"></i>
                 </button>
                 <div class="collapse navbar-collapse" id="navbarSupportedContent">

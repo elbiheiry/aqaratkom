@@ -65,11 +65,12 @@
                         </div>
                         <div class="choosing">
                             <div class="btn-group" role="group" aria-label="Basic radio toggle button group">
-                                <input type="radio" class="btn-check" name="btnradio" id="btnradio1" autocomplete="off"
-                                    checked />
+                                <input type="radio" onclick="changeType('sell')" class="btn-check" name="btnradio"
+                                    id="btnradio1" autocomplete="off" checked />
                                 <label class="btn" for="btnradio1">للبيع</label>
 
-                                <input type="radio" class="btn-check" name="btnradio" id="btnradio2" autocomplete="off" />
+                                <input type="radio" onclick="changeType('rent')" class="btn-check" name="btnradio"
+                                    id="btnradio2" autocomplete="off" />
                                 <label class="btn" for="btnradio2">للإيجار</label>
                             </div>
                         </div>
@@ -129,31 +130,16 @@
                             <div class="btn-group d-flex justify-content-between" role="group"
                                 aria-label="Basic radio toggle button group">
                                 <div>
-                                    <input type="radio" class="btn-check" name="btnradio1" id="type1"
-                                        autocomplete="off" checked />
-                                    <label class="btn" for="type1">
-                                        <img src="{{ asset('images/icons/placeholder.png')}}" />
-                                        <span>شقة</span>
-                                    </label>
-
-                                    <input type="radio" class="btn-check" name="btnradio1" id="type2"
-                                        autocomplete="off" />
-                                    <label class="btn" for="type2">
-                                        <img src="{{ asset('images/icons/placeholder.png')}}" />
-                                        <span>فيلا</span>
-                                    </label>
-                                    <input type="radio" class="btn-check" name="btnradio1" id="type3"
-                                        autocomplete="off" />
-                                    <label class="btn" for="type3">
-                                        <img src="{{ asset('images/icons/placeholder.png')}}" />
-                                        <span>دوبلكس</span>
-                                    </label>
-                                    <input type="radio" class="btn-check" name="btnradio1" id="type4"
-                                        autocomplete="off" />
-                                    <label class="btn" for="type4">
-                                        <img src="{{ asset('images/icons/placeholder.png')}}" />
-                                        <span>عمارة</span>
-                                    </label>
+                                    @foreach ($categories as $category)
+                                        <input type="radio" class="btn-check" name="btnradio1" id="type1"
+                                            autocomplete="off" />
+                                        <input type="hidden" value="{{ $category->is_building }}"
+                                            id="category-{{ $category->id }}" />
+                                        <label class="btn" for="type1">
+                                            <img src="{{ $category->formattedUrl }}" class="category-icon"/>
+                                            <span>{{ $category->name }}</span>
+                                        </label>
+                                    @endforeach
                                 </div>
                             </div>
                         </div>
@@ -323,3 +309,14 @@
             </div>
     </section>
 @endsection
+
+
+@push('custom-script')
+    <script>
+        let adType = '';
+        let category = '';
+        const changeType = (type) => {
+            adType = type;
+        }
+    </script>
+@endpush

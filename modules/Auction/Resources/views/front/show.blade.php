@@ -230,18 +230,12 @@
 @endsection
 
 @push('custom-script')
+    <script src="{{ asset('front-end/js/clipboard.js') }}"></script>
     <script>
         // document.onload = () => {
 
         // }
-        const copyContent = async () => {
-            try {
-                await navigator.clipboard.writeText(location.href);
-                console.log('Content copied to clipboard');
-            } catch (err) {
-                console.error('Failed to copy: ', err);
-            }
-        }
+
 
         function loadTimer() {
             let timer = document.getElementById('timer');
