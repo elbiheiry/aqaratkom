@@ -72,7 +72,7 @@ class AdService
             ->join('estates', 'estates.id', '=', 'ads.estate_id')
             ->with([
                 'estate' => fn ($query) => $query->select(['id', 'city_id', 'category_id', 'area', 'title', 'address', 'lat', 'long']),
-                'estate.media' => fn ($query) => $query->select(['estate_id', 'url', 'storage_location', 'type']),
+                'estate.images' => fn ($query) => $query->select(['estate_id', 'url', 'storage_location', 'type']),
                 'estate.category' => fn ($query) => $query->select(['id', 'name']),
                 'estate.city' => fn ($query) => $query->select(['id', 'name']),
                 'owner' => fn ($query) => $query->select(['id', 'phone', 'name', 'phone', 'type']),
