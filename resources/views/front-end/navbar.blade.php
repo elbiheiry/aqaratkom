@@ -34,9 +34,6 @@
                             </a>
                         </li>
                         <li class="nav-item">
-                            <a class="nav-link" href="#">المؤشرات العقارية</a>
-                        </li>
-                        <li class="nav-item">
                             <a class="nav-link" href="#">المساعدة</a>
                         </li>
                     </ul>
