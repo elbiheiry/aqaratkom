@@ -88,6 +88,7 @@ if (!function_exists('get_gender')) {
     }
 }
 if (!function_exists('arabic_date')) {
+
     function arabic_date($date)
     {
 
@@ -110,6 +111,23 @@ if (!function_exists('arabic_date')) {
         $arabic_date = str_replace($standard, $eastern_arabic_symbols, $current_date);
 
         return $arabic_date;
+    }
+}
+if (!function_exists('get_arabic_number')) {
+    function get_arabic_number($number)
+    {
+        return [
+            "0" => "٠",
+            "1" => "١",
+            "2" => "٢",
+            "3" => "٣",
+            "4" => "٤",
+            "5" => "٥",
+            "6" => "٦",
+            "7" => "٧",
+            "8" => "٨",
+            "9" => "٩",
+        ][$number];
     }
 }
 if (!function_exists('generate_coordination')) {

@@ -85,7 +85,6 @@ class AdService
             $query->selectRaw("ACOS(SIN(RADIANS(lat))*SIN(RADIANS($lat))+COS(RADIANS(lat))*COS(RADIANS($lat))*COS(RADIANS(estates.long)-RADIANS($long)))*6380 as distance")
                 ->orderBy('distance');
         }
-
         return app(Pipeline::class)
             ->send($query)
             ->through([

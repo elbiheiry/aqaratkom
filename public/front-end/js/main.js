@@ -167,10 +167,19 @@ $(document).ready(function () {
     $("#destination").select2({
         placeholder: "تحديد الوجهة",
     });
+    $("#neighborhood").select2({
+        placeholder: "تحديد الوجهة",
+    });
     $("#lowest").select2({
         placeholder: "200000 رس",
     });
     $("#highest").select2({
+        placeholder: "200000 رس",
+    });
+    $("#lowestPrice").select2({
+        placeholder: "200000 رس",
+    });
+    $("#highestPrice").select2({
         placeholder: "200000 رس",
     });
     $("#lowestSize").select2({

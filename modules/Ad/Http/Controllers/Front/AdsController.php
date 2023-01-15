@@ -7,8 +7,10 @@ use Illuminate\Contracts\Support\Renderable;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 use Modules\Ad\Entities\Ad;
+use Modules\Ad\Entities\AdFilter;
 use Modules\Ad\Services\AdService;
 use Modules\Category\Services\CategoriesService;
+use Modules\City\Services\CitiesService;
 
 class AdsController extends Controller
 {
@@ -25,7 +27,9 @@ class AdsController extends Controller
     {
         $ads = $this->adService->getAll()->paginate(50);
         $categories = CategoriesService::getAll();
-        return view('ad::front.index', \compact('ads', 'categories'));
+        $filters = AdFilter::select(['name', 'group', 'values'])->get()->groupBy('group')->toArray();
+        $cities = CitiesService::getAll();
+        return view('ad::front.index', \compact('ads', 'categories', 'filters', 'cities'));
     }
     /**
      * Show the specified resource.
