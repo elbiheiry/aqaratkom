@@ -2765,3 +2765,6 @@ datalist {
 .profile-img{
     width:100px;
 }
+.categories .single:hover{
+    cursor: pointer;
+}

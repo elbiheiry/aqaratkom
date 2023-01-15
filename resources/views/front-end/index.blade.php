@@ -41,11 +41,13 @@
             </div>
             <div class="row">
                 @foreach ($categories as $category)
-                    <div class="col-lg-4 col-md-6 single">
+                    <div class="col-lg-4 col-md-6 single"
+                        href="{{ route('front.aqar.index', ['category_array[]' => $category->id, 'type' => 'rent']) }}">
                         <div class="cat">
                             <img src="{{ $category->formatted_background }}" class="photo " />
                             <div class="content">
-                                <a href="#">
+                                <a
+                                    href="{{ route('front.aqar.index', ['category_array[]' => $category->id, 'type' => 'rent']) }}">
                                     <img src="{{ $category->formatted_url }}" class="category-icon" />
                                     <span>{{ $category->name }}</span>
                                 </a>
@@ -445,3 +447,10 @@
     </section>
     <!--end of download app -->
 @endsection
+@push('custom-script')
+    <script>
+        document.querySelectorAll('.categories .single').forEach((element) => element.addEventListener('click', () => {
+            location.href = element.attributes.href.value;
+        }));
+    </script>
+@endpush
