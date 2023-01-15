@@ -188,6 +188,12 @@ $(document).ready(function () {
     $("#highestSize").select2({
         placeholder: "200000 رس",
     });
+    $("#lowestArea").select2({
+        placeholder: "200000 متر",
+    });
+    $("#highestArea").select2({
+        placeholder: "200000 متر",
+    });
     $("#type").select2({
         placeholder: "الرجاء تحديد نوع العقار للبيع أو الإيجار",
     });
