@@ -82,7 +82,17 @@ class Ad extends Model
     protected function formattedAcceptedDate(): Attribute
     {
         return Attribute::make(
-            get: fn ($value, $attributes) => !\is_null($attributes['accepted_at']) ? Carbon::parse($attributes['accepted_at'])->diffForHumans() : null,
+            get: function ($value, $attributes) {
+                $formattedDate = null;
+                if (!\is_null($attributes['accepted_at'])) {
+                    $formattedDate = \str_replace('منذ', '', Carbon::parse($attributes['accepted_at'])->diffForHumans());
+                    $numbers = ["1", "2", "3", "4", "5", "6", "7", "8", "9"];
+                    foreach ($numbers as $number) {
+                        $formattedDate = \str_replace($number, \get_arabic_number($number), $formattedDate);
+                    }
+                }
+                return $formattedDate;
+            },
         );
     }
     /**
