@@ -56,7 +56,7 @@
                         <div class="choosing">
                             <div class="btn-group" role="group" aria-label="Basic radio toggle button group">
                                 <input type="radio" onclick="changeType('sell')" class="btn-check" name="btnradio"
-                                    id="sellBtn" autocomplete="off" />
+                                    id="sellBtn" autocomplete="off" checked />
                                 <label class="btn" for="sellBtn">للبيع</label>
 
                                 <input type="radio" onclick="changeType('rent')" class="btn-check" name="btnradio"
@@ -66,12 +66,12 @@
                         </div>
                         <div class="budget">
                             <p>الميزانية ( ريال سعودي)</p>
-                            <div class="row">
+                            <div class="row" style="flex-flow: row-reverse;">
                                 <div class="col-md-6">
                                     <div class="low">
                                         <label>أقل سعر</label>
                                         <select id="lowestPrice" class="js-states priceSelect"
-                                            onchange="removeLessPrices()">
+                                            onchange="removeLessValues(pricesSlider, priceSliderAttributes)">
                                             <option></option>
                                             @foreach ($filters['prices'][0]['values'] as $value)
                                                 <option value="{{ $value }}">{{ $value }} ر.س</option>
@@ -81,9 +81,9 @@
                                 </div>
                                 <div class="col-md-6">
                                     <div class="high">
-                                        <label>أقل سعر</label>
+                                        <label>اعلى سعر</label>
                                         <select id="highestPrice" class="js-states priceSelect"
-                                            onchange="removeHighestPrices()">
+                                            onchange="removeHighestValues(pricesSlider, priceSliderAttributes)">
                                             <option></option>
                                             @foreach ($filters['prices'][1]['values'] as $value)
                                                 <option value="{{ $value }}">{{ $value }} ر.س</option>
@@ -104,14 +104,6 @@
                                 </div>
                                 <div class="caption text-right">
                                     <span id="slider-range-value1"></span>
-                                </div>
-                            </div>
-                            <div class="row">
-                                <div class="col-sm-12">
-                                    <form>
-                                        <input type="hidden" name="min-value" value="" />
-                                        <input type="hidden" name="max-value" value="" />
-                                    </form>
                                 </div>
                             </div>
                         </div>
@@ -155,11 +147,12 @@
                         </div>
                         <div class="budget">
                             <p>مساحة العقار</p>
-                            <div class="row">
+                            <div class="row" style="flex-flow: row-reverse;">
                                 <div class="col-md-6">
                                     <div class="low">
                                         <label>أقل مساحة</label>
-                                        <select id="lowestSize" class="js-states">
+                                        <select id="lowestArea" class="js-states areaSelect"
+                                            onchange="removeLessValues(areaSlider, areaSliderAttributes)">>
                                             <option></option>
                                             @foreach ($filters['area'][0]['values'] as $value)
                                                 <option value="{{ $value }}">{{ $value }} متر</option>
@@ -170,7 +163,8 @@
                                 <div class="col-md-6">
                                     <div class="high">
                                         <label>أعلى مساحة</label>
-                                        <select id="highestSize" class="js-states">
+                                        <select id="highestArea" class="js-states areaSelect"
+                                            onchange="removeHighestValues(areaSlider, areaSliderAttributes)">>
                                             <option></option>
                                             @foreach ($filters['area'][1]['values'] as $value)
                                                 <option value="{{ $value }}">{{ $value }} متر</option>
@@ -291,115 +285,92 @@
     <script src="https://cdnjs.cloudflare.com/ajax/libs/axios/1.2.2/axios.min.js"
         integrity="sha512-QTnb9BQkG4fBYIt9JGvYmxPpd6TBeKp6lsUrtiVQsrJ9sb33Bn9s0wMQO9qVBFbPX3xHRAsBHvXlcsrnJjExjg=="
         crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    <script src="{{ asset('front-end/js/rangeSliderHelpers.js') }}"></script>
     <script>
-        const getOptionsValues = (target) => {
-            let valuesSet = new Set();
-            document.querySelectorAll(`${target} option`).forEach((option) => {
-                if (option.value != "")
-                    valuesSet.add(parseInt(option.value));
-
-            })
-            return Array.from(valuesSet);
-        }
-        let priceValues = getOptionsValues(".priceSelect");
-
-        let lowestPriceOptions = document.querySelectorAll('#lowestPrice option');
-        let highestPriceOptions = document.querySelectorAll('#highestPrice option');
-        let lowestPriceSelect = document.querySelector('#lowestPrice');
-        let highestPriceSelect = document.querySelector('#highestPrice');
-        let lowestPriceValues = [];
-        let highestPriceValues = [];
-        lowestPriceSelect.value = priceValues[0];
-        highestPriceSelect.value = priceValues[priceValues.length - 1];
-        lowestPriceOptions.forEach((option) => {
-            if (option.value != "")
-                lowestPriceValues.push(parseInt(option.value));
-        })
-        highestPriceOptions.forEach((option) => {
-            if (option.value != "")
-                highestPriceValues.push(parseInt(option.value));
-        })
-        priceState = priceValues[0] + "," + priceValues[priceValues.length - 1];
-        var priceSlider = new rSlider({
-            target: '#priceSlider',
-            values: priceValues,
+        const priceSliderAttributes = {
+            selectIds: {
+                lowest: "#lowestPrice",
+                highest: "#highestPrice",
+            },
+            optionClass: ".priceSelect",
+            sliderTarget: "#priceSlider",
+            unit: "ر.س"
+        };
+        const pricesSlider = {
+            values: {
+                lowest: getValues(priceSliderAttributes.selectIds.lowest),
+                highest: getValues(priceSliderAttributes.selectIds.highest),
+                all: getOptionsValues(priceSliderAttributes.optionClass),
+            },
+            selects: {
+                lowest: document.querySelector(priceSliderAttributes.selectIds.lowest),
+                highest: document.querySelector(priceSliderAttributes.selectIds.highest)
+            },
+            state: null,
+            select2: {
+                lowest: "select2-lowestPrice-container",
+                highest: "select2-highestPrice-container"
+            },
+            formKey: "prices",
+        };
+        pricesSlider.selects.lowest.value = pricesSlider.values.all[0];
+        pricesSlider.selects.highest.value = pricesSlider.values.all[pricesSlider.values.all.length - 1];
+        pricesSlider.state = pricesSlider.selects.lowest.value + "," + pricesSlider.selects.highest.value;
+        pricesSlider.rangeSlider = new rSlider({
+            target: priceSliderAttributes.sliderTarget,
+            values: pricesSlider.values.all,
             range: true,
             tooltip: true,
             scale: true,
             labels: true,
-            set: priceState.split(','),
+            set: pricesSlider.state.split(','),
             onChange: (values) => {
-                console.log('before', values)
-                if (values == priceState)
-                    return;
-                console.log('after', values)
-                priceState = values;
-                values = values.split(',');
-                if (lowestPriceSelect.value != values[0]) {
-                    lowestPriceSelect.value = values[0];
-                    document.getElementById('select2-lowestPrice-container').innerHTML = values[0] + "ر.س";
-                    removeLessPrices(false);
-                    return;
-                }
-                if (highestPriceSelect.value != values[1]) {
-                    highestPriceSelect.value = values[1];
-                    document.getElementById('select2-highestPrice-container').innerHTML = values[1] + "ر.س";
-                    removeHighestPrices(false);
-                    return;
-                }
+                changeSliderSelect(values, pricesSlider, priceSliderAttributes);
             }
         });
-        var areaSlider = new rSlider({
-            target: '#areaSlider',
-            values: [2008, 2009, 2010, 2011, 2012, 2013, 2014, 2015, 2016],
+
+
+        const areaSliderAttributes = {
+            selectIds: {
+                lowest: "#lowestArea",
+                highest: "#highestArea",
+            },
+            optionClass: ".areaSelect",
+            sliderTarget: "#areaSlider",
+            unit: "ر.س"
+        };
+        const areaSlider = {
+            values: {
+                lowest: getValues(areaSliderAttributes.selectIds.lowest),
+                highest: getValues(areaSliderAttributes.selectIds.highest),
+                all: getOptionsValues(areaSliderAttributes.optionClass),
+            },
+            selects: {
+                lowest: document.querySelector(areaSliderAttributes.selectIds.lowest),
+                highest: document.querySelector(areaSliderAttributes.selectIds.highest)
+            },
+            state: null,
+            select2: {
+                lowest: "select2-lowestArea-container",
+                highest: "select2-highestArea-container"
+            },
+            formKey: "area"
+        };
+        areaSlider.selects.lowest.value = areaSlider.values.all[0];
+        areaSlider.selects.highest.value = areaSlider.values.all[areaSlider.values.all.length - 1];
+        areaSlider.state = areaSlider.selects.lowest.value + "," + areaSlider.selects.highest.value;
+        areaSlider.rangeSlider = new rSlider({
+            target: areaSliderAttributes.sliderTarget,
+            values: areaSlider.values.all,
             range: true,
             tooltip: true,
             scale: true,
             labels: true,
-            set: [2010, 2013]
+            set: areaSlider.state.split(','),
+            onChange: (values) => {
+                changeSliderSelect(values, areaSlider, areaSliderAttributes);
+            }
         });
-        const removeLessPrices = (isSelectInput = true) => {
-            let min = parseInt(lowestPriceSelect.value);
-            let currentValue = highestPriceSelect.value
-            returnToInitStatus(highestPriceValues, highestPriceSelect);
-            document.querySelectorAll('#highestPrice option').forEach((option) => {
-                if (parseInt(option.value) <= min) {
-                    option.remove();
-                }
-            });
-            highestPriceSelect.value = currentValue
-            // if (isSelectInput)
-            setPriceSliderValues(priceSlider)
-        };
-        const removeHighestPrices = (isSelectInput = true) => {
-            let max = parseInt(highestPriceSelect.value);
-            let currentValue = lowestPriceSelect.value
-            returnToInitStatus(lowestPriceValues, lowestPriceSelect);
-            document.querySelectorAll('#lowestPrice option').forEach((option) => {
-                if (parseInt(option.value) >= max) {
-                    option.remove();
-                }
-            })
-            lowestPriceSelect.value = currentValue
-            // if (isSelectInput)
-            setPriceSliderValues(priceSlider)
-        };
-        const returnToInitStatus = (values, element) => {
-            element.innerHTML = "";
-            values.forEach((value) => {
-                let option = document.createElement('option');
-                option.value = value;
-                option.innerHTML = value + "ر.س";
-                element.appendChild(option);
-            })
-        }
-
-        const setPriceSliderValues = (slider) => {
-            console.log(parseInt(lowestPriceSelect.value));
-            console.log(parseInt(highestPriceSelect.value));
-            slider.setValues(parseInt(
-                lowestPriceSelect.value), parseInt(highestPriceSelect.value));
-        }
     </script>
     <script>
         let sellBtn = document.getElementById('sellBtn');
@@ -444,6 +415,8 @@
             if (searchForm.city != "")
                 setNeighborhood();
             setOrder();
+            setSliderAttributes(pricesSlider, searchFormArray.prices);
+            setSliderAttributes(areaSlider, searchFormArray.area);
         }
         /* chnage functions section*/
         const changeType = (type) => {
