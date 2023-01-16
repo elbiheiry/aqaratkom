@@ -62,7 +62,8 @@
                                         <i class="fa-solid fa-angle-down"></i>
                                     </a>
                                     <ul class="dropdown-menu" aria-labelledby="navbarDropdown" style="height: auto">
-                                        <li><a class="dropdown-item" href="{{ route('front.profile') }}">لوحة التحكم</a>
+                                        <li><a class="dropdown-item" href="{{ route('front.profile.ads') }}">لوحة
+                                                التحكم</a>
                                         </li>
                                         <li>
                                             <a class="dropdown-item" href="{{ route('logout') }}">تسجيل خروج</a>

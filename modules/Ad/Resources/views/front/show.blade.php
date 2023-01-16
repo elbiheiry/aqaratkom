@@ -78,12 +78,15 @@
                 </div>
                 <div class="col-md-4">
                     <ul class="d-flex actions">
-                        <li>
-                            <button>
-                                <i class="fa-regular fa-heart"></i>
-                                المفضلة
-                            </button>
-                        </li>
+                        @auth
+                            <li>
+                                <button onclick="toggleFavorite('{{ $ad->uuid }}','ad')">
+                                    <i class="fa-regular fa-heart"></i>
+                                    المفضلة
+                                </button>
+                            </li>
+                        @endauth
+
                         <li>
                             <button onclick="copyContent()">
                                 <i class="fa-solid fa-share"></i>
@@ -211,3 +214,6 @@
         </div>
     </section>
 @endsection
+@push('custom-script')
+    <script src="{{ asset('front-end/js/favorite.js') }}"></script>
+@endpush

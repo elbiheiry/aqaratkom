@@ -12,8 +12,8 @@
                         </div>
                         <ul class="nav nav-pills" id="pills-tab" role="tablist">
                             <li class="nav-item" role="presentation">
-                                <a class="nav-link {{ request()->routeIs('front.change-data.show') ? 'active' : '' }}"
-                                    href="#">
+                                <a class="nav-link {{ request()->routeIs('front.profile.ads') ? 'active' : '' }}"
+                                    href="{{ route('front.profile.ads') }}">
                                     <img src="{{ asset('front-end/images/icons/user.png') }}">
                                     إعلاناتي
                                 </a>
@@ -41,8 +41,6 @@
                                     </a>
                                 </li>
                             @endif
-
-
                             <li class="nav-item" role="presentation">
                                 <a class="nav-link {{ request()->routeIs('front.change-data.show') ? 'active' : '' }}"
                                     id="pills-update-tab" href="{{ route('front.change-data.show') }}">
@@ -58,7 +56,7 @@
                                 </a>
                             </li>
                             <li class="nav-item" role="presentation">
-                                <a class="nav-link {{ request()->routeIs('front.change-data.show') ? 'active' : '' }}"
+                                <a class="nav-link {{ request()->routeIs('front.change-phone.show') ? 'active' : '' }}"
                                     id="pills-update-tab" href="{{ route('front.change-phone.show') }}">
                                     <img src="{{ asset('front-end/images/icons/telephone-call.png') }}">
                                     تغير رقم الجوال

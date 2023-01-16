@@ -91,12 +91,15 @@
                 </div>
                 <div class="col-md-4">
                     <ul class="d-flex actions">
-                        <li>
-                            <button>
-                                <i class="fa-regular fa-heart"></i>
-                                المفضلة
-                            </button>
-                        </li>
+                        @auth
+                            <li>
+                                <button onclick="toggleFavorite('{{ $auction->uuid }}','auction')">
+                                    <i class="fa-regular fa-heart"></i>
+                                    المفضلة
+                                </button>
+                            </li>
+                        @endauth
+
                         <li>
                             <button onclick="copyContent()">
                                 <i class="fa-solid fa-share"></i>
@@ -231,6 +234,7 @@
 
 @push('custom-script')
     <script src="{{ asset('front-end/js/clipboard.js') }}"></script>
+    <script src="{{ asset('front-end/js/favorite.js') }}"></script>
     <script>
         // document.onload = () => {
 
