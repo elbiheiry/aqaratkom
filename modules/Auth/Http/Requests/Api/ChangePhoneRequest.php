@@ -1,6 +1,6 @@
 <?php
 
-namespace Modules\Auth\Http\Requests;
+namespace Modules\Auth\Http\Requests\Api;
 
 use Illuminate\Foundation\Http\FormRequest;
 
@@ -26,5 +26,16 @@ class ChangePhoneRequest extends FormRequest
     public function authorize()
     {
         return true;
+    }
+
+    /**
+     * Prepare the data for validation.
+     *
+     * @return void
+     */
+    protected function prepareForValidation()
+    {
+        \str_contains('+966', $this->phone) ?: $this->phone = '+966' . $this->phone;
+        $this->merge(['phone' => $this->phone]);
     }
 }

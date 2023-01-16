@@ -1,0 +1,163 @@
+let sellBtn = document.getElementById("sellBtn");
+let rentBtn = document.getElementById("rentBtn");
+let nonFurnitureBtn = document.getElementById("nonFurnitureBtn");
+let furnitureBtn = document.getElementById("furnitureBtn");
+let city = document.getElementById("country");
+let sortSelect = document.getElementById("order");
+let neighborhoodSelect = document.getElementById("neighborhood");
+const searchForm = {
+    type: "",
+    neighborhood: "",
+    city: "",
+    is_furniture: false,
+    sort: "",
+};
+const searchFormArray = {
+    category_array: [],
+    prices: [],
+    area: [],
+    age: [],
+    bedroom: [],
+};
+let ageButtons = document.querySelectorAll(".ageBtn");
+ageButtons.forEach((btn) => {
+    btn.addEventListener("click", changeAgeFilter);
+});
+const setFilters = () => {
+    const searchParams = new URLSearchParams(decodeURI(location.search));
+    for (const [key, value] of searchParams) {
+        if (key.indexOf("[]") > -1) {
+            searchFormArray[key.replace("[]", "")].push(parseInt(value));
+        } else searchForm[key] = value;
+    }
+    console.log(searchForm);
+    setTypeFilter();
+    setCategoryFilter();
+    setFurnitureFilter();
+    setAgeFilter();
+    setBedroomFilter();
+    if (searchForm.city != "") setNeighborhood();
+    if (sortSelect) setOrder();
+    setSliderAttributes(pricesSlider, searchFormArray.prices);
+    setSliderAttributes(areaSlider, searchFormArray.area);
+};
+/* chnage functions section*/
+const changeType = (type) => {
+    searchForm.type = type;
+    search();
+};
+const changeFurniture = (status) => {
+    searchForm.is_furniture = !!status;
+    search();
+};
+const changeArrayFilter = (arrayName, value) => {
+    if (searchFormArray[arrayName].indexOf(value) > -1) {
+        searchFormArray[arrayName] = searchFormArray[arrayName].filter(
+            (item) => item != value
+        );
+    } else searchFormArray[arrayName].push(value);
+    search();
+};
+
+function changeAgeFilter(event) {
+    const buttonDataset = event.target.dataset;
+    searchFormArray.age = [buttonDataset.min, buttonDataset.max];
+    search();
+}
+const changeNeighborhood = () => {
+    searchForm.neighborhood = neighborhoodSelect.value;
+    searchForm.city = city.value;
+    search();
+};
+const changeOrder = () => {
+    searchForm.sort = sortSelect.value;
+    search();
+};
+
+/*set functions section*/
+const setTypeFilter = () => {
+    if (searchForm.type == "sell") {
+        sellBtn.checked = true;
+        rentBtn.checked = false;
+    } else if (searchForm.type == "rent") {
+        rentBtn.checked = true;
+        sellBtn.checked = false;
+    }
+};
+const setCategoryFilter = () => {
+    let categoryBtns = document.querySelectorAll(".categoryBtn");
+    categoryBtns.forEach((btn) => {
+        if (searchFormArray.category_array.indexOf(parseInt(btn.value)) > -1) {
+            btn.checked = true;
+        }
+    });
+};
+const setFurnitureFilter = () => {
+    if (searchForm.is_furniture == "true") {
+        furnitureBtn.checked = true;
+        nonFurnitureBtn.checked = false;
+    } else {
+        nonFurnitureBtn.checked = true;
+        furnitureBtn.checked = false;
+    }
+};
+const setAgeFilter = () => {
+    ageButtons.forEach((btn) => {
+        if (
+            searchFormArray.age[0] == btn.dataset.min &&
+            searchFormArray.age[1] == btn.dataset.max
+        ) {
+            btn.checked = true;
+        }
+    });
+};
+const convertArraysToSearch = () => {
+    let newSearchParams = new URLSearchParams(searchForm);
+    for (const [key, value] of Object.entries(searchFormArray)) {
+        value.forEach((val) => {
+            newSearchParams.append(`${key}[]`, val);
+        });
+    }
+    return newSearchParams.toString();
+};
+const setBedroomFilter = () => {
+    let bedroomBtns = document.querySelectorAll(".bedroomBtn");
+    bedroomBtns.forEach((btn) => {
+        if (searchFormArray.bedroom.indexOf(parseInt(btn.value)) > -1) {
+            btn.checked = true;
+        }
+    });
+};
+const setNeighborhood = () => {
+    city.value = searchForm.city;
+    getNeighborhoods();
+};
+const setOrder = () => {
+    sortSelect.value = searchForm.sort;
+};
+
+/**/
+const getNeighborhoods = () => {
+    let cityId = city.value;
+    axios
+        .get(`/api/v1/city/${cityId}/neighborhood`)
+        .then((res) => res.data)
+        .then((res) => {
+            let neighborhoods = res.data;
+
+            neighborhoodSelect.innerHTML = "";
+            let option = document.createElement("option");
+            option.value = " ";
+            option.innerText = "اختر الحي";
+            neighborhoodSelect.appendChild(option);
+            neighborhoods.forEach((neighborhood) => {
+                let option = document.createElement("option");
+                option.value = neighborhood.id;
+                option.innerText = neighborhood.name;
+                neighborhoodSelect.appendChild(option);
+            });
+            if (searchForm.neighborhood != "")
+                neighborhoodSelect.value = searchForm.neighborhood;
+        });
+};
+setFilters();

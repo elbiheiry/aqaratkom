@@ -669,9 +669,11 @@ datalist {
 }
 .register .number-verification input {
   border-radius: 3px 3px 0px 0px;
-  width: 105px;
+  width: 80px;
   height: 79px;
   background-color: rgba(38, 47, 106, 0.05);
+  text-align: center;
+  padding-right: 0;
 }
 
 .aqar-company {
@@ -2767,4 +2769,27 @@ datalist {
 }
 .categories .single:hover{
     cursor: pointer;
+}
+
+ .rs-container .rs-scale span {
+            text-align: left;
+        }
+.rs-container .rs-scale span:last-of-type ins {
+            margin-right: -30px !important;
+            margin-left: 0 !important;
+        }
+
+.rs-container .rs-selected {
+            background-color: var(--primary-color)!important;
+            border-color: var(--primary-color)!important;
+        }
+
+        .rs-tooltip {
+            border-color: var(--primary-color)!important;
+        }
+
+.verify-btn {
+    background-color: var(--primary-color) !important;
+    border-color:var(--primary-color);
+    color:#fff
 }

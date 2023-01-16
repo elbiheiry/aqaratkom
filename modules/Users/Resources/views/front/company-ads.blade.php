@@ -6,7 +6,7 @@
         <div class="container">
             <div class="parent d-flex">
                 <figure class="photo">
-                    <img src="images/compainies/arkan.png">
+                    <img src="{{ $company->user->formatted_profile }}">
                 </figure>
                 <div class="content">
                     <h2>{{ $company->user->name }}</h2>
@@ -43,256 +43,7 @@
     <section class="filteration">
         <div class="container">
             <div class="row">
-                <div class="col-md-4">
-                    <div class="search-filter">
-                        <div class="title">
-                            <p>فلتر البحث</p>
-                        </div>
-                        <div class="choosing">
-                            <div class="btn-group" role="group" aria-label="Basic radio toggle button group">
-                                <input type="radio" class="btn-check" name="btnradio" id="btnradio1" autocomplete="off"
-                                    checked />
-                                <label class="btn" for="btnradio1">للبيع</label>
-
-                                <input type="radio" class="btn-check" name="btnradio" id="btnradio2" autocomplete="off" />
-                                <label class="btn" for="btnradio2">للإيجار</label>
-                            </div>
-                        </div>
-                        <div class="budget">
-                            <p>الميزانية ( ريال سعودي)</p>
-                            <div class="row">
-                                <div class="col-md-6">
-                                    <div class="low">
-                                        <label>أقل سعر</label>
-                                        <select id="lowest" class="js-states">
-                                            <option></option>
-                                            <option>200000 ر.س</option>
-                                            <option>300000 ر.س</option>
-                                            <option>400000 ر.س</option>
-                                            <option>500000 ر.س</option>
-                                        </select>
-                                    </div>
-                                </div>
-                                <div class="col-md-6">
-                                    <div class="high">
-                                        <label>أعلى سعر</label>
-                                        <select id="highest" class="js-states">
-                                            <option></option>
-                                            <option>200000 ر.س</option>
-                                            <option>300000 ر.س</option>
-                                            <option>400000 ر.س</option>
-                                            <option>500000 ر.س</option>
-                                        </select>
-                                    </div>
-                                </div>
-                            </div>
-
-                            <div class="row">
-                                <div class="col-sm-12">
-                                    <div id="slider-range"></div>
-                                </div>
-                            </div>
-                            <div class="slider-labels d-flex justify-content-around">
-                                <div class="caption">
-                                    <span id="slider-range-value2"></span>
-                                </div>
-                                <div class="caption text-right">
-                                    <span id="slider-range-value1"></span>
-                                </div>
-                            </div>
-                            <div class="row">
-                                <div class="col-sm-12">
-                                    <form>
-                                        <input type="hidden" name="min-value" value="" />
-                                        <input type="hidden" name="max-value" value="" />
-                                    </form>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="aqarType">
-                            <p>نوع العقار</p>
-                            <div class="btn-group d-flex justify-content-between" role="group"
-                                aria-label="Basic radio toggle button group">
-                                <div>
-                                    <input type="radio" class="btn-check" name="btnradio1" id="type1"
-                                        autocomplete="off" checked />
-                                    <label class="btn" for="type1">
-                                        <img src="images/icons/placeholder.png" />
-                                        <span>شقة</span>
-                                    </label>
-
-                                    <input type="radio" class="btn-check" name="btnradio1" id="type2"
-                                        autocomplete="off" />
-                                    <label class="btn" for="type2">
-                                        <img src="images/icons/placeholder.png" />
-                                        <span>فيلا</span>
-                                    </label>
-                                    <input type="radio" class="btn-check" name="btnradio1" id="type3"
-                                        autocomplete="off" />
-                                    <label class="btn" for="type3">
-                                        <img src="images/icons/placeholder.png" />
-                                        <span>دوبلكس</span>
-                                    </label>
-                                    <input type="radio" class="btn-check" name="btnradio1" id="type4"
-                                        autocomplete="off" />
-                                    <label class="btn" for="type4">
-                                        <img src="images/icons/placeholder.png" />
-                                        <span>عمارة</span>
-                                    </label>
-                                </div>
-                            </div>
-                        </div>
-
-                        <div class="aqarType bedrooms">
-                            <p>غرف نوم</p>
-                            <div class="btn-group d-flex justify-content-center" role="group"
-                                aria-label="Basic checkbox toggle button group">
-                                <div>
-                                    <input type="checkbox" class="btn-check" id="btncheck1" autocomplete="off" />
-                                    <label class="btn" for="btncheck1">1</label>
-
-                                    <input type="checkbox" class="btn-check" id="btncheck2" autocomplete="off" />
-                                    <label class="btn" for="btncheck2">2</label>
-
-                                    <input type="checkbox" class="btn-check" id="btncheck3" autocomplete="off" />
-                                    <label class="btn" for="btncheck3">3</label>
-                                    <input type="checkbox" class="btn-check" id="btncheck4" autocomplete="off" />
-                                    <label class="btn" for="btncheck4">4</label>
-                                    <input type="checkbox" class="btn-check" id="btncheck5" autocomplete="off" />
-                                    <label class="btn" for="btncheck5">5</label>
-                                    <input type="checkbox" class="btn-check" id="btncheck6" autocomplete="off" />
-                                    <label class="btn" for="btncheck6">6</label>
-                                    <input type="checkbox" class="btn-check" id="btncheck7" autocomplete="off" />
-                                    <label class="btn" for="btncheck7">7</label>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="budget">
-                            <p>مساحة العقار</p>
-                            <div class="row">
-                                <div class="col-md-6">
-                                    <div class="low">
-                                        <label>أقل سعر</label>
-                                        <select id="lowestSize" class="js-states">
-                                            <option></option>
-                                            <option>200000 ر.س</option>
-                                            <option>300000 ر.س</option>
-                                            <option>400000 ر.س</option>
-                                            <option>500000 ر.س</option>
-                                        </select>
-                                    </div>
-                                </div>
-                                <div class="col-md-6">
-                                    <div class="high">
-                                        <label>أعلى سعر</label>
-                                        <select id="highestSize" class="js-states">
-                                            <option></option>
-                                            <option>200000 ر.س</option>
-                                            <option>300000 ر.س</option>
-                                            <option>400000 ر.س</option>
-                                            <option>500000 ر.س</option>
-                                        </select>
-                                    </div>
-                                </div>
-                            </div>
-
-                            <div class="row">
-                                <div class="col-sm-12">
-                                    <div id="slider-rangesize"></div>
-                                </div>
-                            </div>
-                            <div class="slider-labels d-flex justify-content-around">
-                                <div class="caption">
-                                    <span id="slider-range-value2size"></span>
-                                </div>
-                                <div class="caption text-right">
-                                    <span id="slider-range-value1size"></span>
-                                </div>
-                            </div>
-                            <div class="row">
-                                <div class="col-sm-12">
-                                    <form>
-                                        <input type="hidden" name="min-valuesize" value="" />
-                                        <input type="hidden" name="max-valuesize" value="" />
-                                    </form>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="aqarType placeDirection">
-                            <p>الواجهات في الرياض</p>
-                            <div class="btn-group d-flex justify-content-between" role="group"
-                                aria-label="Basic radio toggle button group">
-                                <div>
-                                    <input type="radio" class="btn-check" name="place" id="est"
-                                        autocomplete="off" checked />
-                                    <label class="btn" for="est">
-                                        شرق الرياض
-                                    </label>
-
-                                    <input type="radio" class="btn-check" name="place" id="south"
-                                        autocomplete="off" />
-                                    <label class="btn" for="south">
-                                        جنوب الرياض
-                                    </label>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="aqarType placeDirection ageBuilding">
-                            <p>عمر العقار</p>
-                            <div class="btn-group d-flex justify-content-between" role="group"
-                                aria-label="Basic radio toggle button group">
-                                <div>
-                                    <input type="radio" class="btn-check" name="age" id="age1"
-                                        autocomplete="off" checked />
-                                    <label class="btn" for="age1">
-                                        بناء جديد
-                                    </label>
-
-                                    <input type="radio" class="btn-check" name="age" id="age2"
-                                        autocomplete="off" checked />
-                                    <label class="btn" for="age2">
-                                        1-3
-                                    </label>
-                                    <input type="radio" class="btn-check" name="age" id="age3"
-                                        autocomplete="off" checked />
-                                    <label class="btn" for="age3">
-                                        3-5
-                                    </label>
-                                    <input type="radio" class="btn-check" name="age" id="age4"
-                                        autocomplete="off" checked />
-                                    <label class="btn" for="age4">
-                                        5-10
-                                    </label>
-                                </div>
-                            </div>
-                        </div>
-
-                        <div class="aqarType placeDirection">
-                            <p>الأثاث</p>
-                            <div class="btn-group d-flex justify-content-between" role="group"
-                                aria-label="Basic radio toggle button group">
-                                <div>
-                                    <input type="radio" class="btn-check" name="furniture" id="non"
-                                        autocomplete="off" checked />
-                                    <label class="btn" for="non">
-                                        غير مفروش
-                                    </label>
-
-                                    <input type="radio" class="btn-check" name="furniture" id="ya"
-                                        autocomplete="off" />
-                                    <label class="btn" for="ya">
-                                        مفروش
-                                    </label>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                    <figure class="aqar-photo">
-                        <a href="#">
-                            <img src="images/add-aqar.png" />
-                        </a>
-                    </figure>
-                </div>
+                @include('ad::front.filter-sidebar')
                 <div class="col-md-8">
                     <div class="featured-aqars pagination">
                         <div class="row">
@@ -306,3 +57,23 @@
             </div>
     </section>
 @endsection
+
+@push('custom-style')
+    <link rel="stylesheet" href="{{ asset('front-end/css/rSlider.min.css') }}">
+@endpush
+
+@push('custom-script')
+    <script>
+        const search = () => {
+            let url = `{{ route('front.companies.show', ['company' => $company->uuid]) }}?${convertArraysToSearch()}`;
+            window.location.href = url;
+        };
+    </script>
+    <script src="{{ asset('front-end/js/rSlider.min.js') }}"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/axios/1.2.2/axios.min.js"
+        integrity="sha512-QTnb9BQkG4fBYIt9JGvYmxPpd6TBeKp6lsUrtiVQsrJ9sb33Bn9s0wMQO9qVBFbPX3xHRAsBHvXlcsrnJjExjg=="
+        crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    <script src="{{ asset('front-end/js/rangeSliderHelpers.js') }}"></script>
+    <script src="{{ asset('front-end/js/rangeSliderFilter.js') }}"></script>
+    <script src="{{ asset('front-end/js/adFilter.js') }}"></script>
+@endpush

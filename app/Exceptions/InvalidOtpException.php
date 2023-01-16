@@ -3,6 +3,7 @@
 namespace App\Exceptions;
 
 use Exception;
+use Illuminate\Validation\ValidationException;
 use Symfony\Component\HttpFoundation\Response;
 
 class InvalidOtpException extends Exception
@@ -15,6 +16,10 @@ class InvalidOtpException extends Exception
 
     public function render()
     {
-        return response(["message" => __('auth.verification_code_is_not_found')], Response::HTTP_BAD_REQUEST);
+        return  request()->isJson() ?
+            response(["message" => __('auth.verification_code_is_not_found')], Response::HTTP_BAD_REQUEST)
+            : throw  ValidationException::withMessages([
+                'code' => [__('auth.verification_code_is_not_found')],
+            ]);
     }
 }

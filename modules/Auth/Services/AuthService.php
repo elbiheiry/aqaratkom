@@ -198,7 +198,6 @@ class AuthService
                 ['phone', $phone],
                 ['code', $code]
             ])->latest()->first();
-
         if (!isset($verificationCode) || now()->isAfter($verificationCode->expire_at)) {
             throw new InvalidOtpException();
         }
