@@ -453,15 +453,15 @@ const KEYBOARDS = {
 function handleInput(e) {
     const input = e.target;
     const nextInput = input.nextElementSibling;
+    if (getCode().length == 6) {
+        submitButton.disabled = false;
+    } else submitButton.disabled = true;
     if (nextInput && input.value) {
         nextInput.focus();
         if (nextInput.value) {
             nextInput.select();
         }
     }
-    if (getCode().length == 6) {
-        submitButton.disabled = false;
-    } else submitButton.disabled = true;
 }
 
 function handlePaste(e) {
@@ -471,6 +471,7 @@ function handlePaste(e) {
     inputs.forEach((input, i) => {
         input.value = paste[i] || "";
     });
+    submitButton.disabled = false;
 }
 
 function handleBackspace(e) {
