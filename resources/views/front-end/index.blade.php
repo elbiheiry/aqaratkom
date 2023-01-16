@@ -86,7 +86,7 @@
     <!--end of add-aqar -->
 
     <!--start of featured-aqars -->
-    <section class="featured-aqars">
+    {{-- <section class="featured-aqars">
         <div class="container">
             <div class="the-title">
                 <div class="first">
@@ -415,7 +415,7 @@
                 </div>
             </div>
         </div>
-    </section>
+    </section> --}}
     <!--end of featured-aqars -->
 
     <!--start of download app -->

@@ -13,8 +13,8 @@ use Modules\Auth\DataTransferObjects\ChangeProfileImageDTO;
 use Modules\Auth\Http\Requests\Api\UpdatePasswordRequest;
 use Modules\Auth\Http\Requests\Api\UpdateProfileImageRequest;
 use Modules\Auth\Http\Requests\Api\UpdateProfileRequest;
-use Modules\Auth\Http\Requests\ChangePhoneRequest;
-use Modules\Auth\Http\Requests\VerifyNewPhoneRequest;
+use Modules\Auth\Http\Requests\Api\ChangePhoneRequest;
+use Modules\Auth\Http\Requests\Api\VerifyNewPhoneRequest;
 use Modules\Auth\Services\AuthService;
 
 class ProfileController extends Controller

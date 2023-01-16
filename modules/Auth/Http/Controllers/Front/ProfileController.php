@@ -1,6 +1,6 @@
 <?php
 
-namespace Modules\Auth\Http\Controllers;
+namespace Modules\Auth\Http\Controllers\Front;
 
 use Illuminate\Contracts\Support\Renderable;
 use Illuminate\Http\Request;
@@ -9,6 +9,8 @@ use Modules\Auth\DataTransferObjects\ChangePasswordDTO;
 use Modules\Auth\DataTransferObjects\ChangeProfileDTO;
 use Modules\Auth\DataTransferObjects\ChangeProfileImageDTO;
 use Modules\Auth\Http\Requests\Admin\UpdatePasswordRequest;
+use Modules\Auth\Http\Requests\Api\ChangePhoneRequest;
+use Modules\Auth\Http\Requests\Api\VerifyNewPhoneRequest;
 use Modules\Auth\Http\Requests\Front\UpdateProfileRequest;
 use Modules\Auth\Services\AuthService;
 
@@ -50,8 +52,27 @@ class ProfileController extends Controller
         AuthService::changePassword($changePasswordDto);
         return \redirect_response('success', __('messages.success_update'), 'front.change-password.show');
     }
-    public function showChangPhoneForm()
+    public function showChangePhoneForm()
     {
         return \view('auth::front-end.profile.change-phone');
+    }
+    public function changePhone(ChangePhoneRequest $request)
+    {
+        $phone = $request->phone;
+        $code = (string)AuthService::changePhoneNumber($phone)->code;
+        session()->put('phone', $phone);
+        session()->put('code', $code);
+        return redirect()->to(route('front.verify-phone.show'));
+    }
+    public function showVerifyPhoneForm()
+    {
+        $code = session()->get('code');
+        $phone = session()->get('phone');
+        return view('auth::front-end.verify', compact('code', 'phone'));
+    }
+    public function verifyPhone(VerifyNewPhoneRequest $request)
+    {
+        AuthService::verifyNewNumber($request->phone, $request->code);
+        return redirect()->to(route('front.index'));
     }
 }

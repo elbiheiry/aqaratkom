@@ -6,6 +6,7 @@ use Illuminate\Contracts\Support\Renderable;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 use Modules\Ad\Entities\AdFilter;
+use Modules\Ad\Http\Requests\Front\AdFilterRequest;
 use Modules\Ad\Services\AdService;
 use Modules\Auth\Entities\CompanyProfile;
 use Modules\Category\Services\CategoriesService;
@@ -31,10 +32,10 @@ class CompaniesController extends Controller
      * @param int $id
      * @return Renderable
      */
-    public function show(CompanyProfile $company)
+    public function show(AdFilterRequest $request, CompanyProfile $company)
     {
 
-        $company->load(['user' => fn ($query) => $query->select(['id', 'name', 'phone', 'type'])]);
+        $company->load(['user' => fn ($query) => $query->select(['id', 'name', 'phone', 'type', 'profile'])]);
         $adService = new AdService();
         $ads = $adService->getUserAds($company->user_id, 'approved');
         $categories = CategoriesService::getAll();

@@ -6,7 +6,7 @@
         <div class="container">
             <div class="parent d-flex">
                 <figure class="photo">
-                    <img src="images/compainies/arkan.png">
+                    <img src="{{ $company->user->formatted_profile }}">
                 </figure>
                 <div class="content">
                     <h2>{{ $company->user->name }}</h2>

@@ -59,7 +59,7 @@
                             </li>
                             <li class="nav-item" role="presentation">
                                 <a class="nav-link {{ request()->routeIs('front.change-data.show') ? 'active' : '' }}"
-                                    id="pills-update-tab" href="{{ route('front.change-data.show') }}">
+                                    id="pills-update-tab" href="{{ route('front.change-phone.show') }}">
                                     <img src="{{ asset('front-end/images/icons/telephone-call.png') }}">
                                     تغير رقم الجوال
                                 </a>

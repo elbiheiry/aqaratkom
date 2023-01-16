@@ -9,7 +9,7 @@
                     <div class="col-lg-3 col-md-4 col-6">
                         <div class="company">
                             <figure class="photo">
-                                <a href="{{ route('front.companies.show', ['company' => $company->uuid]) }}">
+                                <a href="{{ route('front.companies.show', ['company' => $company->uuid]) }}?type=sell">
                                     <img src="{{ asset($company->logo) }}" />
                                 </a>
                             </figure>

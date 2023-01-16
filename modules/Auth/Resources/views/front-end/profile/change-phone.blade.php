@@ -25,31 +25,36 @@
             <div class="row">
                 @include('auth::front-end.profile/sidebar')
                 <div class="col-md-8">
-                    <div class="tab-pane fade" id="pills-phone" role="tabpanel" aria-labelledby="pills-phone-tab">
-                        <div class="editPersonalData register">
-                            <h2>تغير رقم الجوال</h2>
-                            <form action="" method="POST">
-                                @csrf
-                                <div class="row">
-                                    <div class="col-md-6">
-                                        <div class="first">
-                                            <label for="phone">رقم الجوال</label>
-                                            <input type="tel" value="521365478" id="phone" name="phone"
-                                                class="form-control" />
-                                            <i class="fa-solid fa-phone-volume"></i>
-                                            <p class="country">
-                                                +966
-                                                <img src="{{ asset('front-end/images/flag.png" ') }}" />
-                                            </p>
-                                        </div>
+
+                    <div class="editPersonalData register">
+                        <h2>تغير رقم الجوال</h2>
+                        <form action="" method="POST">
+                            @csrf
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <div class="first">
+                                        <label for="phone">رقم الجوال</label>
+                                        <input type="tel" placeholder="521365478" id="phone" name="phone"
+                                            class="form-control  @error('phone') is-invalid @enderror" />
+                                        <i class="fa-solid fa-phone-volume"></i>
+                                        <p class="country">
+                                            +966
+                                            <img src="{{ asset('front-end/images/flag.png') }}" />
+                                        </p>
+                                        @error('phone')
+                                            <div class="invalid-feedback">
+                                                {{ $errors->first('phone') }}
+                                            </div>
+                                        @enderror
                                     </div>
                                 </div>
-                                <input type="submit" value="حفظ" style="margin-top: 50px;">
-                            </form>
-                        </div>
+                            </div>
+                            <input type="submit" value="حفظ" style="margin-top: 50px;">
+                        </form>
                     </div>
                 </div>
             </div>
+
         </div>
 
     </section>

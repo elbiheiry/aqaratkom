@@ -339,30 +339,30 @@ var locations = [
         "https://maps.google.com/mapfiles/ms/micons/green.png",
     ],
 ];
-var map = new google.maps.Map(document.getElementById("map"), {
-    zoom: 10,
-    center: new google.maps.LatLng(-33.92, 151.25),
-    mapTypeId: google.maps.MapTypeId.ROADMAP,
-});
-var infowindow = new google.maps.InfoWindow();
-var marker, i;
-for (i = 0; i < locations.length; i++) {
-    marker = new google.maps.Marker({
-        position: new google.maps.LatLng(locations[i][1], locations[i][2]),
-        icon: locations[i][4],
-        map: map,
-    });
-    google.maps.event.addListener(
-        marker,
-        "click",
-        (function (marker, i) {
-            return function () {
-                infowindow.setContent(locations[i][0]);
-                infowindow.open(map, marker);
-            };
-        })(marker, i)
-    );
-}
+// var map = new google.maps.Map(document.getElementById("map"), {
+//     zoom: 10,
+//     center: new google.maps.LatLng(-33.92, 151.25),
+//     mapTypeId: google.maps.MapTypeId.ROADMAP,
+// });
+// var infowindow = new google.maps.InfoWindow();
+// var marker, i;
+// for (i = 0; i < locations.length; i++) {
+//     marker = new google.maps.Marker({
+//         position: new google.maps.LatLng(locations[i][1], locations[i][2]),
+//         icon: locations[i][4],
+//         map: map,
+//     });
+//     google.maps.event.addListener(
+//         marker,
+//         "click",
+//         (function (marker, i) {
+//             return function () {
+//                 infowindow.setContent(locations[i][0]);
+//                 infowindow.open(map, marker);
+//             };
+//         })(marker, i)
+//     );
+// }
 
 function myFunction() {
     let pass = document.getElementById("inputpass");
@@ -440,7 +440,10 @@ $(function () {
 });
 
 const form = document.querySelector(".verify form");
-const inputs = form.querySelectorAll(".verify input");
+const inputs = form.querySelectorAll(".verify input.codeNumber");
+const code = form.querySelector("#code");
+const submitButton = document.querySelector("#submitButton");
+const getCode = () => [...inputs].map((input) => input.value).join("");
 const KEYBOARDS = {
     backspace: 8,
     arrowLeft: 37,
@@ -456,11 +459,15 @@ function handleInput(e) {
             nextInput.select();
         }
     }
+    if (getCode().length == 6) {
+        submitButton.disabled = false;
+    } else submitButton.disabled = true;
 }
 
 function handlePaste(e) {
     e.preventDefault();
     const paste = e.clipboardData.getData("text");
+    code.value = paste;
     inputs.forEach((input, i) => {
         input.value = paste[i] || "";
     });
@@ -488,6 +495,11 @@ function handleArrowRight(e) {
     nextInput.focus();
 }
 
+form.addEventListener("submit", (event) => {
+    event.preventDefault();
+    code.value = getCode();
+    form.submit();
+});
 form.addEventListener("input", handleInput);
 inputs[0].addEventListener("paste", handlePaste);
 

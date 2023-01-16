@@ -8,6 +8,7 @@ use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 use Modules\Ad\Entities\Ad;
 use Modules\Ad\Entities\AdFilter;
+use Modules\Ad\Http\Requests\Front\AdFilterRequest;
 use Modules\Ad\Services\AdService;
 use Modules\Category\Services\CategoriesService;
 use Modules\City\Services\CitiesService;
@@ -23,7 +24,7 @@ class AdsController extends Controller
      * Display a listing of the resource.
      * @return Renderable
      */
-    public function index()
+    public function index(AdFilterRequest $request)
     {
         $ads = $this->adService->getAll()->paginate(50);
         $categories = CategoriesService::getAll();
