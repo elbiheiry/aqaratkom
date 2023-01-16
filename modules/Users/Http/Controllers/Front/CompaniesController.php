@@ -5,8 +5,11 @@ namespace Modules\Users\Http\Controllers\Front;
 use Illuminate\Contracts\Support\Renderable;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
+use Modules\Ad\Entities\AdFilter;
 use Modules\Ad\Services\AdService;
 use Modules\Auth\Entities\CompanyProfile;
+use Modules\Category\Services\CategoriesService;
+use Modules\City\Services\CitiesService;
 use Modules\Users\Services\CompaniesService;
 use Modules\Users\Services\UsersService;
 
@@ -30,13 +33,16 @@ class CompaniesController extends Controller
      */
     public function show(CompanyProfile $company)
     {
+
         $company->load(['user' => fn ($query) => $query->select(['id', 'name', 'phone', 'type'])]);
         $adService = new AdService();
         $ads = $adService->getUserAds($company->user_id, 'approved');
-
+        $categories = CategoriesService::getAll();
+        $filters = AdFilter::select(['name', 'group', 'values'])->get()->groupBy('group')->toArray();
+        $cities = CitiesService::getAll();
         foreach ($ads->items() as $ad) {
             $ad->owner = $company->user;
         }
-        return view('users::front.company-ads', \compact('company', 'ads'));
+        return view('users::front.company-ads', \compact('company', 'ads', 'categories', 'filters', 'cities'));
     }
 }

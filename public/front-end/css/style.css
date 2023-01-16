@@ -2768,3 +2768,20 @@ datalist {
 .categories .single:hover{
     cursor: pointer;
 }
+
+ .rs-container .rs-scale span {
+            text-align: left;
+        }
+.rs-container .rs-scale span:last-of-type ins {
+            margin-right: -30px !important;
+            margin-left: 0 !important;
+        }
+
+.rs-container .rs-selected {
+            background-color: var(--primary-color)!important;
+            border-color: var(--primary-color)!important;
+        }
+
+        .rs-tooltip {
+            border-color: var(--primary-color)!important;
+        }
