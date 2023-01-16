@@ -3,6 +3,7 @@
 namespace Modules\Favorite\Services;
 
 use Illuminate\Database\Eloquent\ModelNotFoundException;
+use Illuminate\Http\JsonResponse;
 use Modules\Ad\Entities\Ad;
 use Modules\Ad\Transformers\AdsResource;
 use Modules\Favorite\Contracts\FavoriteInterface;
@@ -31,5 +32,13 @@ class FavoriteAdService implements FavoriteInterface
     public function toJson(): \Illuminate\Http\Resources\Json\AnonymousResourceCollection
     {
         return AdsResource::collection($this->getAll());
+    }
+    public function render(): JsonResponse
+    {
+        $ads = $this->getAll();
+        return response()->json([
+            'data' => view('ad::front.ads-container', ['ads' => $ads, 'isFavorite' => true])->render(),
+            'has_more' => $ads->hasMorePages(),
+        ]);
     }
 }

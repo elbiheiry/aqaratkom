@@ -22,4 +22,8 @@ class FavoriteService
     {
         return $this->favoriteService->getAll();
     }
+    public function render()
+    {
+        return $this->favoriteService->render();
+    }
 }

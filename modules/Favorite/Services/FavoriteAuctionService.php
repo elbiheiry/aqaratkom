@@ -3,6 +3,7 @@
 namespace Modules\Favorite\Services;
 
 use Illuminate\Database\Eloquent\ModelNotFoundException;
+use Illuminate\Http\JsonResponse;
 use Illuminate\Support\Facades\DB;
 use Modules\Auction\Entities\Auction;
 use Modules\Auction\Transformers\AuctionResource;
@@ -30,5 +31,13 @@ class FavoriteAuctionService implements FavoriteInterface
     public function toJson(): \Illuminate\Http\Resources\Json\AnonymousResourceCollection
     {
         return AuctionResource::collection($this->getAll());
+    }
+    public function render(): JsonResponse
+    {
+        $auctions = $this->getAll();
+        return response()->json([
+            'data' => view('auction::front.auctions-container', ['auctions' => $auctions, 'isFavorite' => true])->render(),
+            'has_more' => $auctions->hasMorePages(),
+        ]);
     }
 }

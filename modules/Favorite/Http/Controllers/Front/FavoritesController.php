@@ -26,10 +26,6 @@ class FavoritesController extends Controller
     public function __invoke(FavoriteRequest $request)
     {
         $service = new FavoriteService(new ($this->services[$request->get('type')]));
-        $ads = $service->getAll();
-        return response()->json([
-            'data' => view('ad::front.ads-container', ['ads' => $ads])->render(),
-            'has_more' => $ads->hasMorePages(),
-        ]);
+        return $service->render();
     }
 }

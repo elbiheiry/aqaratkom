@@ -31,14 +31,14 @@
                                 <li class="nav-item" role="presentation">
                                     <button class="nav-link active" id="pills-aqar-tab" data-bs-toggle="pill"
                                         data-bs-target="#pills-aqar" type="button" role="tab"
-                                        aria-controls="pills-aqar" aria-selected="true" onclick="currentTab('ads')">
+                                        aria-controls="pills-aqar" aria-selected="true" onclick="currentTab('ad')">
                                         العقارات
                                     </button>
                                 </li>
                                 <li class="nav-item" role="presentation">
                                     <button class="nav-link" id="pills-mzads-tab" data-bs-toggle="pill"
                                         data-bs-target="#pills-mzads" type="button" role="tab"
-                                        aria-controls="pills-mzads" aria-selected="false" onclick="currentTab('auctions')">
+                                        aria-controls="pills-mzads" aria-selected="false" onclick="currentTab('auction')">
                                         المزادات
                                     </button>
                                 </li>
@@ -70,22 +70,40 @@
 
 
 @push('custom-script')
+    <script src="{{ asset('front-end/js/favorite.js') }}"></script>
     <script>
         let tab = 'ad';
+        let currentPage = 1;
+        const data = {
+            ad: {
+                currentPage: 1,
+                container: document.querySelector('.myaqrs'),
+            },
+            auction: {
+                currentPage: 1,
+                container: document.querySelector('.mymzads'),
+            }
+        }
+        const loadingStatus = {
+            ad: true,
+            auction: false,
+        }
         const currentTab = (currentTab) => {
             tab = currentTab;
-        }
-        const containers = {
-            ad: document.querySelector('.myaqrs'),
-            auction: document.querySelector('.mymzads'),
+            getFavorite();
         }
         const getFavorite = () => {
             axios.get('/favorite', {
                 params: {
-                    type: tab
+                    type: tab,
+                    page: data[tab].currentPage,
                 }
             }).then((response) => {
-                containers[tab].innerHTML = response.data.data;
+                data[tab].container.innerHTML += response.data.data;
+                if (tab == 'auction')
+                    loadMazadCarousel();
+                if (response.data.has_more)
+                    data[tab].currentPage++;
             }).catch((error) => {
                 console.log(error);
             });

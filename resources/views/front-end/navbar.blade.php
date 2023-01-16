@@ -28,7 +28,7 @@
                                 href="{{ route('front.companies') }}">الشركات العقارية</a>
                         </li>
                         <li class="nav-item">
-                            <a class="nav-link" href="#">
+                            <a class="nav-link" href="{{ route('front.auction.index') }}">
                                 <span>جديد</span>
                                 منصة المزادات
                             </a>

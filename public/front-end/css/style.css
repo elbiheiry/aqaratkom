@@ -2793,3 +2793,8 @@ datalist {
     border-color:var(--primary-color);
     color:#fff
 }
+
+  a,
+        a:hover {
+            color: #000;
+        }
