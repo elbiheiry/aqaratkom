@@ -70,9 +70,7 @@
         };
     </script>
     <script src="{{ asset('front-end/js/rSlider.min.js') }}"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/axios/1.2.2/axios.min.js"
-        integrity="sha512-QTnb9BQkG4fBYIt9JGvYmxPpd6TBeKp6lsUrtiVQsrJ9sb33Bn9s0wMQO9qVBFbPX3xHRAsBHvXlcsrnJjExjg=="
-        crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+
     <script src="{{ asset('front-end/js/rangeSliderHelpers.js') }}"></script>
     <script src="{{ asset('front-end/js/rangeSliderFilter.js') }}"></script>
     <script src="{{ asset('front-end/js/adFilter.js') }}"></script>

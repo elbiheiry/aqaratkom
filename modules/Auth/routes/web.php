@@ -43,7 +43,7 @@ Route::group(['prefix' => 'dashboard'], function () {
 Route::group(['middleware' => 'auth'], function () {
     Route::any('/logout', [AuthenticatedSessionController::class, 'destroy'])->name('logout');
     Route::name('front.')->prefix('profile/')->group(function () {
-        Route::get('', [ProfileController::class, 'ads'])->name('profile');
+        Route::get('ads', [ProfileController::class, 'ads'])->name('profile.ads');
         Route::get('change-data', [ProfileController::class, 'showChangeDataForm'])->name('change-data.show');
         Route::post('change-data', [ProfileController::class, 'updateProfile'])->name('change-data.update');
         Route::get('change-password', [ProfileController::class, 'showChangePasswordForm'])->name('change-password.show');
@@ -52,6 +52,7 @@ Route::group(['middleware' => 'auth'], function () {
         Route::post('change-phone', [ProfileController::class, 'changePhone'])->name('change-phone.update');
         Route::get('verify', [ProfileController::class, 'showVerifyPhoneForm'])->name('verify-phone.show');
         Route::post('verify', [ProfileController::class, 'verifyPhone'])->name('verify-phone');
+        Route::get('favorites', [ProfileController::class, 'favorites'])->name('favorites');
     });
 });
 Route::post('', []);

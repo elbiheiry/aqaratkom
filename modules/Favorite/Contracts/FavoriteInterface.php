@@ -3,6 +3,7 @@
 namespace Modules\Favorite\Contracts;
 
 use Illuminate\Database\Eloquent\ModelNotFoundException;
+use Illuminate\Http\JsonResponse;
 
 interface FavoriteInterface
 {
@@ -11,4 +12,5 @@ interface FavoriteInterface
     public function getAll();
     public function validate(string $modelUUID): int|ModelNotFoundException;
     public function toJson(): \Illuminate\Http\Resources\Json\AnonymousResourceCollection;
+    public function render(): JsonResponse;
 }

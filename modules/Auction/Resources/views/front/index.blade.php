@@ -104,12 +104,3 @@
         }
     </script>
 @endpush
-
-@push('custom-style')
-    <style>
-        a,
-        a:hover {
-            color: #000;
-        }
-    </style>
-@endpush

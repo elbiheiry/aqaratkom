@@ -57,7 +57,7 @@ class AuctionService
             ->thenReturn()
             ->closed($closed)
             ->orderBy('auctions.created_at', 'DESC')
-            ->paginate(1);
+            ->paginate(15);
     }
 
 

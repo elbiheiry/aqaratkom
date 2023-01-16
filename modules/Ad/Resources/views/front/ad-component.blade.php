@@ -1,8 +1,16 @@
                                     <div class="col-md-6">
                                         <div class="feat">
-                                            <a href="{{ route('front.aqar.show', ['ad' => $ad->uuid]) }}">
+                                            <div class="photo">
+                                                {{-- <a href="{{ route('front.aqar.show', ['ad' => $ad->uuid]) }}"> --}}
                                                 <img src="{{ asset($ad->estate->media->first()->url) }}" class="photo" />
-                                            </a>
+                                                @if (isset($isFavorite) && $isFavorite)
+                                                    <button class="heart"
+                                                        onclick="toggleFavorite('{{ $ad->uuid }}','ad',true)">
+                                                        <i class="fa-solid fa-xmark"></i>
+                                                    </button>
+                                                @endif
+                                                {{-- </a> --}}
+                                            </div>
                                             <div class="info">
                                                 <ul>
                                                     <li>

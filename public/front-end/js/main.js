@@ -1,3 +1,27 @@
+const loadMazadCarousel = () => {
+    $(".mzadSingle").owlCarousel({
+        autoplay: false,
+        rtl: true,
+        loop: true,
+        autoplayHoverPause: true,
+        nav: false,
+        dots: true,
+        transitionStyle: true,
+        autoplayTimeout: 10000,
+        navText: false,
+        responsive: {
+            0: {
+                items: 1,
+            },
+            600: {
+                items: 1,
+            },
+            1000: {
+                items: 1,
+            },
+        },
+    });
+};
 $(document).ready(function () {
     $("#stars li")
         .on("mouseover", function () {
@@ -297,28 +321,7 @@ $(document).ready(function () {
         },
     });
 
-    $(".mzadSingle").owlCarousel({
-        autoplay: false,
-        rtl: true,
-        loop: true,
-        autoplayHoverPause: true,
-        nav: false,
-        dots: true,
-        transitionStyle: true,
-        autoplayTimeout: 10000,
-        navText: false,
-        responsive: {
-            0: {
-                items: 1,
-            },
-            600: {
-                items: 1,
-            },
-            1000: {
-                items: 1,
-            },
-        },
-    });
+    loadMazadCarousel();
 });
 
 /*  start of map location */

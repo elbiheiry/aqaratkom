@@ -14,8 +14,16 @@ class FavoriteService
         $id = $this->favoriteService->validate($modelUUID);
         return $this->favoriteService->toggle($id);
     }
-    public function getAll()
+    public function toJson()
     {
         return $this->favoriteService->toJson();
+    }
+    public function getAll()
+    {
+        return $this->favoriteService->getAll();
+    }
+    public function render()
+    {
+        return $this->favoriteService->render();
     }
 }
