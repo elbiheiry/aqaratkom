@@ -26,7 +26,7 @@ class FavoriteController extends Controller
     public function index(FavoriteRequest $request)
     {
         $service = new FavoriteService(new ($this->services[$request->get('type')]));
-        return $service->getAll();
+        return $service->toJson();
     }
 
     /**

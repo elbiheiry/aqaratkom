@@ -26,8 +26,8 @@
                                 </a>
                             </li>
                             <li class="nav-item" role="presentation">
-                                <a class="nav-link {{ request()->routeIs('front.change-data.show') ? 'active' : '' }}"
-                                    id="pills-fav-tab" href="#">
+                                <a class="nav-link {{ request()->routeIs('front.favorites') ? 'active' : '' }}"
+                                    id="pills-fav-tab" href="{{ route('front.favorites') }}">
                                     <img src="{{ asset('front-end/images/icons/user.png') }}">
                                     المفضلة
                                 </a>

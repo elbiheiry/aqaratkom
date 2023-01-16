@@ -52,6 +52,7 @@ Route::group(['middleware' => 'auth'], function () {
         Route::post('change-phone', [ProfileController::class, 'changePhone'])->name('change-phone.update');
         Route::get('verify', [ProfileController::class, 'showVerifyPhoneForm'])->name('verify-phone.show');
         Route::post('verify', [ProfileController::class, 'verifyPhone'])->name('verify-phone');
+        Route::get('favorites', [ProfileController::class, 'favorites'])->name('favorites');
     });
 });
 Route::post('', []);

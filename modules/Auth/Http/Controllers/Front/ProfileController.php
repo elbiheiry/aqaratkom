@@ -75,4 +75,8 @@ class ProfileController extends Controller
         AuthService::verifyNewNumber($request->phone, $request->code);
         return redirect()->to(route('front.index'));
     }
+    public function favorites()
+    {
+        return view('auth::front-end.profile.favorite');
+    }
 }
