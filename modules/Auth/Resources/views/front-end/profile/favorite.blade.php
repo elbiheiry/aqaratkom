@@ -48,13 +48,60 @@
                                 <div class="tab-pane fade show active" id="pills-aqar" role="tabpanel"
                                     aria-labelledby="pills-aqar-tab">
                                     <div class="featured-aqars myaqrs">
+                                        <div class="row">
 
+                                        </div>
+                                        <div id="loader" class="skeleton-loader">
+
+                                            <div class="skeleton-card">
+                                                <div class="feat">
+                                                    <div class="skeleton-photo">
+                                                    </div>
+                                                    <div class="info">
+                                                        <ul>
+                                                            <li class="skeleton-detial">
+
+                                                            </li>
+                                                            <li class="skeleton-detial">
+                                                            </li>
+                                                            <li class="skeleton-detial">
+                                                            </li>
+                                                        </ul>
+                                                        <a href="#" class="skeleton-detial">
+                                                        </a>
+                                                    </div>
+                                                </div>
+                                            </div>
+
+                                            <div class="skeleton-card">
+                                                <div class="feat">
+                                                    <div class="skeleton-photo">
+                                                    </div>
+                                                    <div class="info">
+                                                        <ul>
+                                                            <li class="skeleton-detial">
+
+                                                            </li>
+                                                            <li class="skeleton-detial">
+                                                            </li>
+                                                            <li class="skeleton-detial">
+                                                            </li>
+                                                        </ul>
+                                                        <a href="#" class="skeleton-detial">
+                                                        </a>
+                                                    </div>
+                                                </div>
+                                            </div>
+
+                                        </div>
                                     </div>
                                 </div>
                                 <div class="tab-pane fade" id="pills-mzads" role="tabpanel"
                                     aria-labelledby="pills-mzads-tab">
                                     <div class="allMzads mymzads">
+                                        <div class="row">
 
+                                        </div>
 
                                     </div>
                                 </div>
@@ -74,14 +121,20 @@
     <script>
         let tab = 'ad';
         let currentPage = 1;
+        const btnLoadMore =
+            `<div class="d-flex justify-content-center load-container"><button class="load-btn" onclick="getFavorite()">اظهر المزيد</button></div>`
         const data = {
             ad: {
                 currentPage: 1,
-                container: document.querySelector('.myaqrs'),
+                container: document.querySelector('.myaqrs .row'),
+                hasMorePages: false,
+                skeletonLoader: document.querySelector('.myaqrs .skeleton-loader'),
             },
             auction: {
                 currentPage: 1,
-                container: document.querySelector('.mymzads'),
+                container: document.querySelector('.mymzads .row'),
+                hasMorePages: false,
+                skeletonLoader: document.querySelector('.mymzads .skeleton-loader'),
             }
         }
         const loadingStatus = {
@@ -93,6 +146,8 @@
             getFavorite();
         }
         const getFavorite = () => {
+
+            data[tab].skeletonLoader.style.display = 'flex';
             axios.get('/favorite', {
                 params: {
                     type: tab,
@@ -102,12 +157,88 @@
                 data[tab].container.innerHTML += response.data.data;
                 if (tab == 'auction')
                     loadMazadCarousel();
-                if (response.data.has_more)
+                data[tab].hasMorePages = response.data.has_more;
+                data[tab].container.skeletonLoader.style.display = 'none';
+                if (response.data.has_more) {
                     data[tab].currentPage++;
+                    data[tab].container.innerHTML += btnLoadMore;
+                } else {
+                    data[tab].container.querySelector('.load-container').remove();
+                }
+
             }).catch((error) => {
                 console.log(error);
             });
         }
+
         getFavorite();
     </script>
+@endpush
+
+@push('custom-style')
+    <style>
+        #loader {
+            display: flex;
+        }
+
+        .skeleton-card {
+            width: calc((100% / 2) - 16px);
+            margin: 8px;
+            border-radius: 3px;
+
+            border-radius: 15px;
+        }
+
+        .skeleton-card,
+        .skeleton-photo,
+        .skeleton-detial {
+            transition: all 200ms ease-in-out;
+            position: relative;
+            background-color: #eaeaea;
+            overflow: hidden;
+            display: block;
+        }
+
+        .skeleton-card .feat {
+            margin-bottom: 0px;
+        }
+
+        .skeleton-photo {
+            height: 180px;
+            width: 100%;
+        }
+
+        .skeleton-detial {
+            height: 35px;
+            width: 100%;
+        }
+
+        .info a.skeleton-detial:last-of-type {
+            height: 70px;
+        }
+
+        .skeleton-card::after {
+            content: "";
+            position: absolute;
+            top: 0;
+            right: 0;
+            bottom: 0;
+            left: 0;
+            transform: translateX(-100%);
+            background-image: linear-gradient(90deg, rgba(255, 255, 255, 0) 0, rgba(255, 255, 255, 0.2) 20%, rgba(255, 255, 255, 0.5) 60%, rgba(255, 255, 255, 0));
+            animation: load 1s infinite;
+        }
+
+        @keyframes load {
+            100% {
+                transform: translateX(100%);
+            }
+        }
+
+        @media screen and (prefers-reduced-motion: reduce) {
+            .skeleton-card::after {
+                animation: none;
+            }
+        }
+    </style>
 @endpush
