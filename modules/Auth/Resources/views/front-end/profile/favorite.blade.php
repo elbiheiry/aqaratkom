@@ -102,7 +102,49 @@
                                         <div class="row">
 
                                         </div>
+                                        <div id="loader" class="skeleton-loader">
 
+                                            <div class="skeleton-card">
+                                                <div class="feat">
+                                                    <div class="skeleton-photo">
+                                                    </div>
+                                                    <div class="info">
+                                                        <ul>
+                                                            <li class="skeleton-detial">
+
+                                                            </li>
+                                                            <li class="skeleton-detial">
+                                                            </li>
+                                                            <li class="skeleton-detial">
+                                                            </li>
+                                                        </ul>
+                                                        <a href="#" class="skeleton-detial">
+                                                        </a>
+                                                    </div>
+                                                </div>
+                                            </div>
+
+                                            <div class="skeleton-card">
+                                                <div class="feat">
+                                                    <div class="skeleton-photo">
+                                                    </div>
+                                                    <div class="info">
+                                                        <ul>
+                                                            <li class="skeleton-detial">
+
+                                                            </li>
+                                                            <li class="skeleton-detial">
+                                                            </li>
+                                                            <li class="skeleton-detial">
+                                                            </li>
+                                                        </ul>
+                                                        <a href="#" class="skeleton-detial">
+                                                        </a>
+                                                    </div>
+                                                </div>
+                                            </div>
+
+                                        </div>
                                     </div>
                                 </div>
                             </div>
@@ -143,10 +185,15 @@
         }
         const currentTab = (currentTab) => {
             tab = currentTab;
-            getFavorite();
+            if (!data[currentTab].container.childElementCount)
+                getFavorite();
+        }
+        const removeLoaderButton = () => {
+            if (data[tab].container.querySelector('.load-container'))
+                data[tab].container.querySelector('.load-container').remove();
         }
         const getFavorite = () => {
-
+            removeLoaderButton();
             data[tab].skeletonLoader.style.display = 'flex';
             axios.get('/favorite', {
                 params: {
@@ -158,12 +205,12 @@
                 if (tab == 'auction')
                     loadMazadCarousel();
                 data[tab].hasMorePages = response.data.has_more;
-                data[tab].container.skeletonLoader.style.display = 'none';
+                data[tab].skeletonLoader.style.display = 'none';
                 if (response.data.has_more) {
                     data[tab].currentPage++;
                     data[tab].container.innerHTML += btnLoadMore;
                 } else {
-                    data[tab].container.querySelector('.load-container').remove();
+                    removeLoaderButton();
                 }
 
             }).catch((error) => {
