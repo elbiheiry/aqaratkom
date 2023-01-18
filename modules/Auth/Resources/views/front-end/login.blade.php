@@ -49,7 +49,7 @@
                                 </label>
                             </div>
                             <div class="forget">
-                                <a href="#">نسيت كلمة المرور؟</a>
+                                <a href="{{ route('front.forget-password') }}">نسيت كلمة المرور؟</a>
                             </div>
                         </div>
                         <div class="first">
@@ -58,7 +58,7 @@
                     </form>
                     <p class="haveAccount">
                         ليس لديك حساب ؟
-                        <a href="#">انشاء حساب جديد</a>
+                        <a href="{{ route('front.register') }}">انشاء حساب جديد</a>
                     </p>
                 </div>
             </div>

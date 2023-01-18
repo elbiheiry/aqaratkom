@@ -18,9 +18,12 @@ use Modules\Auth\Http\Controllers\Admin\ChangePasswordController;
 use Modules\Auth\Http\Controllers\Admin\ChangeProfileController;
 use Modules\Auth\Http\Controllers\AuthenticatedSessionController;
 use Modules\Auth\Http\Controllers\DashboardController;
+use Modules\Auth\Http\Controllers\Front\ForgetPasswordController;
 use Modules\Auth\Http\Controllers\NewPasswordController;
 use Modules\Auth\Http\Controllers\PasswordResetLinkController;
 use Modules\Auth\Http\Controllers\Front\ProfileController;
+use Modules\Auth\Http\Controllers\Front\ResetPasswordController;
+use Modules\Auth\Http\Controllers\RegisterController;
 
 // Admin routes
 Route::group(['prefix' => 'dashboard'], function () {
@@ -59,7 +62,10 @@ Route::post('', []);
 Route::name('front.')->middleware(['guest'])->group(function () {
     Route::view('login', 'auth::front-end.login')->name('login');
     Route::post('login', [AuthenticatedSessionController::class, 'store'])->name('login.store');
-    Route::post('forgot-password', PasswordResetLinkController::class)->name('password.email');
-    Route::post('reset-password', [NewPasswordController::class, 'store'])->name('password.store');
-    Route::get('reset-password/{token}', [NewPasswordController::class, 'create'])->name('password.reset');
+    Route::view('register', 'auth::front-end.register')->name('register');
+    Route::post('register', [RegisterController::class, 'store'])->name('register.store');
+    Route::view('forget-password', 'auth::front-end.forget-password')->name('forget-password');
+    Route::post('forget-password', ForgetPasswordController::class)->name('forget-password.store');
+    Route::get('reset-password', [ResetPasswordController::class, 'showForm'])->name('reset-password');
+    Route::post('reset-password', [ResetPasswordController::class, 'store'])->name('reset-password.store');
 });
