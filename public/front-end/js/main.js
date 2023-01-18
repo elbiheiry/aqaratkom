@@ -444,7 +444,7 @@ $(function () {
 
 const form = document.querySelector(".verify form");
 const inputs = form.querySelectorAll(".verify input.codeNumber");
-const code = form.querySelector("#code");
+const code = document.querySelector("#code");
 const submitButton = document.querySelector("#submitButton");
 const getCode = () => [...inputs].map((input) => input.value).join("");
 const KEYBOARDS = {

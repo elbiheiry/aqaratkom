@@ -45,7 +45,7 @@
                                     <i class="fa-solid fa-phone-volume"></i>
                                     <p class="country">
                                         +966
-                                        <img src="images/flag.png" />
+                                        <img src="{{ asset('front-end/images/flag.png') }}" />
                                     </p>
                                 </div>
                                 <div class="first">
@@ -231,7 +231,7 @@
                 </div>
             </div>
             <div class="image">
-                <img src="images/agent.png" />
+                <img src="{{ asset('front-end/images/people.png') }}" />
                 <div class="overlay"></div>
             </div>
         </div>

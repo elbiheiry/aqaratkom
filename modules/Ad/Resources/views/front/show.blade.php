@@ -53,6 +53,8 @@
 
                         </div>
                     </div>
+                    <input type="hidden" id="lat" value="{{ $ad->estate->lat }}" />
+                    <input type="hidden" id="long" value="{{ $ad->estate->long }}" />
                     <ul class="d-flex features">
                         <li>
                             <img src="{{ asset('front-end/images/icons/true.png') }}">
@@ -210,10 +212,41 @@
                         </ul>
                     </div>
                 </div>
+                <div class="col-md-8">
+                    @include('ad::front.map')
+                </div>
             </div>
         </div>
     </section>
 @endsection
 @push('custom-script')
     <script src="{{ asset('front-end/js/favorite.js') }}"></script>
+    <script async
+        src="https://maps.googleapis.com/maps/api/js?key=AIzaSyBSji4f8rxgtuD-JnkBgm4jrIUaXkFDyCw&callback=initMap&v=weekly&libraries=places">
+    </script>
+
+    <script>
+        const icons = {
+            mosque: "{{ asset('icons_map/Mosque.svg') }}",
+            food: "{{ asset('icons_map/food.svg') }}",
+            home: "{{ asset('icons_map/home.svg') }}",
+            hospital: "{{ asset('icons_map/hospital.svg') }}",
+            school: "{{ asset('icons_map/school.svg') }}",
+            market: "{{ asset('icons_map/market.svg') }}",
+        }
+        window.initMap = initMap;
+    </script>
+    <script src="{{ asset('front-end/js/map.js') }}"></script>
+@endpush
+@push('custom-style')
+    <style>
+        #nearby-places {
+            height: 400px;
+        }
+
+        .nearby ul li.active {
+            color: #262F6A;
+
+        }
+    </style>
 @endpush

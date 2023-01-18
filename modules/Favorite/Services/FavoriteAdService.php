@@ -23,7 +23,7 @@ class FavoriteAdService implements FavoriteInterface
             'estate.category' => fn ($query) => $query->select(['id', 'name']),
             'estate.city' => fn ($query) => $query->select(['id', 'name']),
             'owner' => fn ($query) => $query->select(['id', 'phone', 'name', 'phone', 'type']),
-        ])->paginate();
+        ])->paginate(1);
     }
     public function validate(string $modelUUID): int|ModelNotFoundException
     {
