@@ -23,6 +23,6 @@ class RegisterController extends Controller
      */
     public function store()
     {
-        return view('auth::create');
+        return redirect()->route('front.reset-password');
     }
 }

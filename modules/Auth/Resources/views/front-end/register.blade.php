@@ -14,13 +14,6 @@
                             </button>
                         </li>
                         <li class="nav-item" role="presentation">
-                            <button class="nav-link" id="pills-marketer-tab" data-bs-toggle="pill"
-                                data-bs-target="#pills-marketer" type="button" role="tab"
-                                aria-controls="pills-marketer" aria-selected="false">
-                                مسوق عقاري
-                            </button>
-                        </li>
-                        <li class="nav-item" role="presentation">
                             <button class="nav-link" id="pills-company-tab" data-bs-toggle="pill"
                                 data-bs-target="#pills-company" type="button" role="tab" aria-controls="pills-company"
                                 aria-selected="false">
@@ -91,74 +84,6 @@
                             </p>
                         </div>
 
-                        <div class="tab-pane fade" id="pills-marketer" role="tabpanel"
-                            aria-labelledby="pills-marketer-tab">
-                            <form method="post" action="">
-                                <div class="first">
-                                    <label for="fullname">الاسم الكامل</label>
-                                    <input type="text" placeholder="محمد أحمد" id="fullname" name="fullname"
-                                        class="form-control" />
-                                    <i class="fa-regular fa-user"></i>
-                                </div>
-                                <div class="first">
-                                    <label for="phone">رقم الجوال</label>
-                                    <input type="tel" placeholder="521365478" id="phone" name="phone"
-                                        class="form-control" />
-                                    <i class="fa-solid fa-phone-volume"></i>
-                                    <p class="country">
-                                        +966
-                                        <img src="images/flag.png" />
-                                    </p>
-                                </div>
-                                <div class="first">
-                                    <label for="advertise">رقم المعلن</label>
-                                    <input type="tel" placeholder="25145879" id="advertise" name="advertise"
-                                        class="form-control" />
-                                    <img src="images/icons/megaphone.png" class="mice" />
-                                </div>
-                                <div class="first">
-                                    <label for="email">البريد الإلكتروني</label>
-                                    <input type="email" placeholder="mohamed@gmail.com" id="email" name="email"
-                                        class="form-control" />
-                                    <i class="fa-regular fa-envelope"></i>
-                                </div>
-                                <div class="first">
-                                    <label for="inputpass">كلمة المرور</label>
-                                    <input type="password" placeholder="***********" id="inputpass" name="pass"
-                                        class="form-control" />
-                                    <i class="fa-solid fa-lock"></i>
-                                    <div class="showEl" onclick="myFunction()">
-                                        <i class="fa-regular fa-eye-slash"></i>
-                                    </div>
-                                </div>
-                                <div class="first">
-                                    <label for="confirmpass">تأكيد كلمة المرور</label>
-                                    <input type="password" placeholder="***********" id="confirmpass" name="confirm"
-                                        class="form-control" />
-                                    <i class="fa-solid fa-lock"></i>
-                                    <div class="showEl" onclick="myFunction2()">
-                                        <i class="fa-regular fa-eye-slash"></i>
-                                    </div>
-                                </div>
-                                <div class="form-check">
-                                    <input class="form-check-input" type="checkbox" value=""
-                                        id="flexCheckDefault" />
-                                    <label class="form-check-label" for="flexCheckDefault">
-                                        بتسجل العضوية أنت توافق علي
-                                        <a href="#">الشروط والأحكام</a>
-                                        و
-                                        <a href="#">سياسة الخصوصيه</a>
-                                    </label>
-                                </div>
-                                <div class="first">
-                                    <input type="submit" value="انشاء الحساب" class="form-control" />
-                                </div>
-                            </form>
-                            <p class="haveAccount">
-                                لديك حساب ؟
-                                <a href="#">سجل دخول الان</a>
-                            </p>
-                        </div>
                         <div class="tab-pane fade" id="pills-company" role="tabpanel"
                             aria-labelledby="pills-company-tab">
                             <form method="post" action="">
