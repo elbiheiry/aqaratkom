@@ -2874,3 +2874,8 @@ datalist {
                 animation: none;
             }
         }
+
+        .phone-input{
+  width: 100% !important;
+}
+

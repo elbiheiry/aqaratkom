@@ -45,8 +45,9 @@
                                                                 </div>
                                                             </div>
                                                         </div>
-                                                        @if ($ad->status == 'approved')
-                                                            <button>تحديث</button>
+                                                        @if ($ad->status->value == 'approved')
+                                                            <button class="mt-4"
+                                                                onclick="refresh('{{ $ad->uuid }}')">تحديث</button>
                                                         @endif
 
                                                     </div>
