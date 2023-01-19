@@ -576,7 +576,33 @@
                 console.log(error);
             });
         }
-
+        const active = (adId) => {
+            axios.post(`/user/ad/${adId}/active`).then((response) => {
+                if (response.data.status) {
+                    // alert('تم تفعيل الاعلان بنجاح');
+                }
+            }).catch((error) => {
+                console.log(error);
+            });
+        }
+        const uncactive = (adId) => {
+            axios.post(`/user/ad/${adId}/active`).then((response) => {
+                if (response.data.status) {
+                    // alert('تم تفعيل الاعلان بنجاح');
+                }
+            }).catch((error) => {
+                console.log(error);
+            });
+        }
+        const refresh = (adId) => {
+            axios.post(`/user/ad/${adId}/refresh`).then((response) => {
+                if (response.data.status) {
+                    // alert('تم تحديث الاعلان بنجاح');
+                }
+            }).catch((error) => {
+                console.log(error);
+            });
+        }
         getAds();
     </script>
 @endpush

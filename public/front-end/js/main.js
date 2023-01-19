@@ -443,7 +443,8 @@ $(function () {
 });
 
 const form = document.querySelector(".verify form");
-const inputs = form.querySelectorAll(".verify input.codeNumber");
+
+const inputs = document.querySelectorAll("input.codeNumber");
 const code = document.querySelector("#code");
 const submitButton = document.querySelector("#submitButton");
 const getCode = () => [...inputs].map((input) => input.value).join("");
@@ -456,7 +457,8 @@ const KEYBOARDS = {
 function handleInput(e) {
     const input = e.target;
     const nextInput = input.nextElementSibling;
-    if (getCode().length == 6) {
+    if (getCode().length == 5) {
+        console.log("test");
         submitButton.disabled = false;
     } else submitButton.disabled = true;
     if (nextInput && input.value) {
@@ -470,7 +472,7 @@ function handleInput(e) {
 function handlePaste(e) {
     e.preventDefault();
     const paste = e.clipboardData.getData("text");
-    code.value = paste;
+    if (code) code.value = paste;
     inputs.forEach((input, i) => {
         input.value = paste[i] || "";
     });
@@ -499,12 +501,7 @@ function handleArrowRight(e) {
     nextInput.focus();
 }
 
-form.addEventListener("submit", (event) => {
-    event.preventDefault();
-    code.value = getCode();
-    form.submit();
-});
-form.addEventListener("input", handleInput);
+// form.addEventListener("input", handleInput);
 inputs[0].addEventListener("paste", handlePaste);
 
 inputs.forEach((input) => {
@@ -513,7 +510,7 @@ inputs.forEach((input) => {
             e.target.select();
         }, 0);
     });
-
+    input.addEventListener("keydown", handleInput);
     input.addEventListener("keydown", (e) => {
         switch (e.keyCode) {
             case KEYBOARDS.backspace:
@@ -529,3 +526,11 @@ inputs.forEach((input) => {
         }
     });
 });
+
+if (form) {
+    form.addEventListener("submit", (event) => {
+        event.preventDefault();
+        code.value = getCode();
+        form.submit();
+    });
+}

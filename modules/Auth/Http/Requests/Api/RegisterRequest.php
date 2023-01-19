@@ -65,52 +65,52 @@ class RegisterRequest extends FormRequest
                 'digits:6'
             ],
             'mobile_token' => [
-                'required',
+                'sometimes',
                 'string',
                 'min:8',
                 'max:200',
             ],
-            'whatsapp_number' => [
-                'required_if:type,marketer,company',
-                'string',
+            // 'whatsapp_number' => [
+            //     'required_if:type,marketer,company',
+            //     'string',
 
-                'regex:' . config('regex_validation.phone')
-            ],
-            'advertisement_number' => [
+            //     'regex:' . config('regex_validation.phone')
+            // ],
+            // 'advertisement_number' => [
 
-                'required_if:type,marketer',
-                'string',
-                'min:3',
-                'max:120',
-            ],
+            //     'required_if:type,marketer',
+            //     'string',
+            //     'min:3',
+            //     'max:120',
+            // ],
             'commercial_register_number'  => [
                 'required_if:type,company',
                 'string',
                 'min:3',
                 'max:120',
             ],
-            'logo'  => [
+            // 'logo'  => [
 
-                'required_if:type,company',
-                'image',
-                'max:10240'
-            ],
-            'description'  => [
+            //     'required_if:type,company',
+            //     'image',
+            //     'max:10240'
+            // ],
+            // 'description'  => [
 
-                'required_if:type,company',
-                'string',
-                'min:3',
-                'max:2000'
-            ],
-            'lat' => [
+            //     'required_if:type,company',
+            //     'string',
+            //     'min:3',
+            //     'max:2000'
+            // ],
+            // 'lat' => [
 
-                'required_if:type,company',
-                'numeric',
-            ],
-            'long' => [
-                'required_if:type,company',
-                'numeric',
-            ],
+            //     'required_if:type,company',
+            //     'numeric',
+            // ],
+            // 'long' => [
+            //     'required_if:type,company',
+            //     'numeric',
+            // ],
         ];
     }
 
@@ -122,7 +122,16 @@ class RegisterRequest extends FormRequest
     {
         return $this->merge(['password' => Hash::make($this->password)])->all();
     }
-
+    /**
+     * Prepare the data for validation.
+     *
+     * @return void
+     */
+    protected function prepareForValidation()
+    {
+        \str_contains('+966', $this->phone) ?: $this->phone = '+966' . $this->phone;
+        $this->merge(['phone' => $this->phone]);
+    }
     /**
      * Determine if the user is authorized to make this request.
      *

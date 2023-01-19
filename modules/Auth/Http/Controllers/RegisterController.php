@@ -5,6 +5,9 @@ namespace Modules\Auth\Http\Controllers;
 use Illuminate\Contracts\Support\Renderable;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
+use Illuminate\Support\Facades\Auth;
+use Modules\Auth\Http\Requests\Api\RegisterRequest;
+use Modules\Auth\Services\AuthService;
 
 class RegisterController extends Controller
 {
@@ -21,8 +24,12 @@ class RegisterController extends Controller
      * Show the form for creating a new resource.
      * @return Renderable
      */
-    public function store()
+    public function store(RegisterRequest $request)
     {
-        return redirect()->route('front.reset-password');
+        Auth::login(AuthService::register($request->credentials()), true);
+        if (\request()->get('type') == 'customer')
+            return redirect()->route('front.index');
+        else
+            return '';
     }
 }
