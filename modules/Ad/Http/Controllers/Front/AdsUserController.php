@@ -8,6 +8,7 @@ use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 use Modules\Ad\DataTransferObject\AdDto;
 use Modules\Ad\Http\Requests\AdStoreRequest;
+use Modules\Ad\Http\Requests\Api\AdFilterRequest;
 use Modules\Ad\Services\AdService;
 use Modules\Category\Entities\Category;
 use Modules\City\Entities\City;
@@ -21,6 +22,15 @@ class AdsUserController extends Controller
         private MediaService $mediaService,
         private AdService $adService,
     ) {
+    }
+    public function ajax(AdFilterRequest $request)
+    {
+        $ads = $this->adService->getUserAds(auth()->id(), $request->get('status'));
+
+        return response()->json([
+            'data' =>  view('ad::front.user.ads-container', compact('ads'))->render(),
+            'has_more' => $ads->hasMorePages(),
+        ]);
     }
     /**
      * Display a listing of the resource.
@@ -42,6 +52,7 @@ class AdsUserController extends Controller
         $cities = City::select(['id', 'name'])->get();
         return view('ad::front.create', compact('cities', 'categories', 'coordinate'));
     }
+
 
     /**
      * Store a newly created resource in storage.

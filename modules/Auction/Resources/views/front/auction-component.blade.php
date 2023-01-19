@@ -1,5 +1,5 @@
 @if (isset($isFavorite) && $isFavorite)
-    <div class="col-md-6">
+    <div class="col-md-6" id="favorite-{{ $auction->uuid }}">
     @else
         <div class="col-md-4">
 @endif

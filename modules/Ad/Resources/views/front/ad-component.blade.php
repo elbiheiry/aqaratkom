@@ -1,4 +1,4 @@
-                                    <div class="col-md-6">
+                                    <div class="col-md-6" id="favorite-{{ $ad->uuid }}">
                                         <div class="feat">
                                             <div class="photo">
                                                 {{-- <a href="{{ route('front.aqar.show', ['ad' => $ad->uuid]) }}"> --}}

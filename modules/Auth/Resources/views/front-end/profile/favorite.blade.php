@@ -102,7 +102,49 @@
                                         <div class="row">
 
                                         </div>
+                                        <div id="loader" class="skeleton-loader">
 
+                                            <div class="skeleton-card">
+                                                <div class="feat">
+                                                    <div class="skeleton-photo">
+                                                    </div>
+                                                    <div class="info">
+                                                        <ul>
+                                                            <li class="skeleton-detial">
+
+                                                            </li>
+                                                            <li class="skeleton-detial">
+                                                            </li>
+                                                            <li class="skeleton-detial">
+                                                            </li>
+                                                        </ul>
+                                                        <a href="#" class="skeleton-detial">
+                                                        </a>
+                                                    </div>
+                                                </div>
+                                            </div>
+
+                                            <div class="skeleton-card">
+                                                <div class="feat">
+                                                    <div class="skeleton-photo">
+                                                    </div>
+                                                    <div class="info">
+                                                        <ul>
+                                                            <li class="skeleton-detial">
+
+                                                            </li>
+                                                            <li class="skeleton-detial">
+                                                            </li>
+                                                            <li class="skeleton-detial">
+                                                            </li>
+                                                        </ul>
+                                                        <a href="#" class="skeleton-detial">
+                                                        </a>
+                                                    </div>
+                                                </div>
+                                            </div>
+
+                                        </div>
                                     </div>
                                 </div>
                             </div>
@@ -137,16 +179,17 @@
                 skeletonLoader: document.querySelector('.mymzads .skeleton-loader'),
             }
         }
-        const loadingStatus = {
-            ad: true,
-            auction: false,
-        }
         const currentTab = (currentTab) => {
             tab = currentTab;
-            getFavorite();
+            if (!data[currentTab].container.childElementCount)
+                getFavorite();
+        }
+        const removeLoaderButton = () => {
+            if (data[tab].container.querySelector('.load-container'))
+                data[tab].container.querySelector('.load-container').remove();
         }
         const getFavorite = () => {
-
+            removeLoaderButton();
             data[tab].skeletonLoader.style.display = 'flex';
             axios.get('/favorite', {
                 params: {
@@ -158,12 +201,12 @@
                 if (tab == 'auction')
                     loadMazadCarousel();
                 data[tab].hasMorePages = response.data.has_more;
-                data[tab].container.skeletonLoader.style.display = 'none';
+                data[tab].skeletonLoader.style.display = 'none';
                 if (response.data.has_more) {
                     data[tab].currentPage++;
                     data[tab].container.innerHTML += btnLoadMore;
                 } else {
-                    data[tab].container.querySelector('.load-container').remove();
+                    removeLoaderButton();
                 }
 
             }).catch((error) => {
@@ -177,10 +220,6 @@
 
 @push('custom-style')
     <style>
-        #loader {
-            display: flex;
-        }
-
         .skeleton-card {
             width: calc((100% / 2) - 16px);
             margin: 8px;
@@ -215,30 +254,6 @@
 
         .info a.skeleton-detial:last-of-type {
             height: 70px;
-        }
-
-        .skeleton-card::after {
-            content: "";
-            position: absolute;
-            top: 0;
-            right: 0;
-            bottom: 0;
-            left: 0;
-            transform: translateX(-100%);
-            background-image: linear-gradient(90deg, rgba(255, 255, 255, 0) 0, rgba(255, 255, 255, 0.2) 20%, rgba(255, 255, 255, 0.5) 60%, rgba(255, 255, 255, 0));
-            animation: load 1s infinite;
-        }
-
-        @keyframes load {
-            100% {
-                transform: translateX(100%);
-            }
-        }
-
-        @media screen and (prefers-reduced-motion: reduce) {
-            .skeleton-card::after {
-                animation: none;
-            }
         }
     </style>
 @endpush

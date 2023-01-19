@@ -17,7 +17,7 @@ use Modules\Ad\Http\Controllers\Admin\AdController;
 use Modules\Ad\Http\Controllers\Admin\AdFilterController;
 use Modules\Ad\Http\Controllers\Admin\AdReportController;
 use Modules\Ad\Http\Controllers\Admin\AdVisitController;
-use Modules\Ad\Http\Controllers\Api\AdUserController;
+use Modules\Ad\Http\Controllers\Front\AdsUserController;
 use Modules\Ad\Http\Controllers\Front\AdsController;
 
 Route::prefix('dashboard')->name('dashboard.')
@@ -40,5 +40,6 @@ Route::prefix('dashboard')->name('dashboard.')
 Route::get('aqar', [AdsController::class, 'index'])->name('front.aqar.index');
 Route::get('aqar/{ad}', [AdsController::class, 'show'])->name('front.aqar.show');
 Route::name('front.')->group(function () {
-    Route::resource('user/ad', AdUserController::class)->except(['show'])->middleware(['auth']);
+    Route::get('user/ad-ajax', [AdsUserController::class, 'ajax'])->name('user.ad.ajax')->middleware(['auth']);
+    Route::resource('user/ad', AdsUserController::class)->except(['show'])->middleware(['auth']);
 });
