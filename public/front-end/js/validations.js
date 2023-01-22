@@ -28,5 +28,5 @@ const isSame = (password, confirmPassword) => {
     return password === confirmPassword;
 };
 const isValidAdvertisement = (advertisement) => {
-    return /^[0-9]{3,120}$/;
+    return /^[0-9]{3,120}$/.test(advertisement);
 };

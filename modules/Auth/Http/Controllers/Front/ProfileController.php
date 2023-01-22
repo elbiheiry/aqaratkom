@@ -11,8 +11,10 @@ use Modules\Auth\DataTransferObjects\ChangeProfileImageDTO;
 use Modules\Auth\Http\Requests\Admin\UpdatePasswordRequest;
 use Modules\Auth\Http\Requests\Api\ChangePhoneRequest;
 use Modules\Auth\Http\Requests\Api\VerifyNewPhoneRequest;
+use Modules\Auth\Http\Requests\Front\UpdateCompanyProfileRequest;
 use Modules\Auth\Http\Requests\Front\UpdateProfileRequest;
 use Modules\Auth\Services\AuthService;
+use Modules\City\Entities\City;
 
 class ProfileController extends Controller
 {
@@ -78,5 +80,17 @@ class ProfileController extends Controller
     public function favorites()
     {
         return view('auth::front-end.profile.favorite');
+    }
+    public function showCompanyProfileForm()
+    {
+        $cities = City::select(['id', 'name'])->get();
+        $company = auth()->user()->companyProfile;
+        return view('auth::front-end.profile.company-profile', compact('company', 'cities'));
+    }
+    public function updateCompanyProfile(UpdateCompanyProfileRequest $request)
+    {
+        $request->merge(['whatsapp_number' => $request->get('whatsapp')]);
+        auth()->user()->companyProfile()->update($request->except(['_token', 'whatsapp']));
+        return redirect()->route('front.company-profile.show');
     }
 }

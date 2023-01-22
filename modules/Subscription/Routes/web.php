@@ -10,3 +10,10 @@
 | contains the "web" middleware group. Now create something great!
 |
 */
+
+use Illuminate\Support\Facades\Route;
+use Modules\Subscription\Http\Controllers\Front\SubscriptionController;
+
+Route::name('front.')->group(function () {
+    Route::resource('subscription', SubscriptionController::class)->middleware(['auth', 'role:company']);
+});

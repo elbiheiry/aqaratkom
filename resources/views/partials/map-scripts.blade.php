@@ -2,6 +2,13 @@
     src="https://maps.googleapis.com/maps/api/js?key=AIzaSyBSji4f8rxgtuD-JnkBgm4jrIUaXkFDyCw&callback=initAutocomplete&v=weekly&libraries=places">
 </script>
 <script>
+    const SAUDI_ARABA_BOUNDS = {
+        north: 32.0,
+        south: 16.0,
+        west: 34.0,
+        east: 55.0,
+    };
+
     function initAutocomplete() {
         let long = document.getElementById('long');
         let lat = document.getElementById('lat');
@@ -11,21 +18,30 @@
         }
 
         if (long != null && lat != null) {
-            lat = lat.value;
-            long = long.value;
-            center = {};
 
-            lat = parseFloat(lat);
-            long = parseFloat(long);
-            center = {
-                lat: lat,
-                lng: long,
+            if (long.value && lat.value) {
+                lat = lat.value;
+                long = long.value;
+                center = {};
+
+                lat = parseFloat(lat);
+                long = parseFloat(long);
+                center = {
+                    lat: lat,
+                    lng: long,
+                }
             }
         }
+
         const map = new google.maps.Map(document.getElementById("map"), {
             center,
             zoom: 13,
             mapTypeId: "roadmap",
+            restriction: {
+                latLngBounds: SAUDI_ARABA_BOUNDS,
+                strictBounds: false,
+            },
+
         });
         // Create the search box and link it to the UI element.
         const input = document.getElementById("pac-input");
@@ -103,6 +119,7 @@
             marker = new google.maps.Marker({
                 position: location,
                 map: map,
+                icon: "{{ asset('icons_map/home.svg') }}"
             });
             long = document.getElementById('long');
             lat = document.getElementById('lat');

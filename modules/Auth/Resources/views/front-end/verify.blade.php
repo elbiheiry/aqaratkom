@@ -49,6 +49,7 @@
     </section>
 @endsection
 @push('custom-script')
+    <script src="{{ asset('front-end/js/verify.js') }}"></script>
     <script>
         const timerText = document.querySelector('.haveAccount');
         const sendCodeBtn = document.querySelector('#sendBtn');
