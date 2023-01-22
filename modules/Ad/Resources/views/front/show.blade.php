@@ -218,6 +218,86 @@
             </div>
         </div>
     </section>
+    <section class="featured-aqars">
+        <div class="container">
+            <div class="the-title">
+                <div class="first">
+                    <h2>
+                        <img style="padding-left: 5px;" src="{{ asset('front-end/images/icons/placeholder.png') }}" />
+                        العقارات المجاورة
+                    </h2>
+                    <p>
+                        عقارات بالقرب من هذا العقار
+                    </p>
+                </div>
+                <div class="second">
+                    <a href="{{ route('front.aqar.index') . '?city=' . $ad->estate->city_id . '&neighborhood=' . $ad->estate->neighborhood_id }}"
+                        class="link-style-small"><span>عرض الكل</span></a>
+                </div>
+            </div>
+            <div class="row">
+                @foreach ($nearbyAds as $nearbyAd)
+                    <div class="col-lg-4 col-md-6" data-sal-duration="700" data-sal="slide-up">
+                        <div class="feat hvr-reveal">
+                            <figure class="photo hover-effect">
+                                <a href="{{ route('front.aqar.show', ['ad' => $nearbyAd->uuid]) }}">
+                                    <img src="{{ asset($ad->estate->media->first()->url) }}" />
+                                </a>
+                            </figure>
+                            <div class="info">
+                                <ul>
+                                    <li>
+                                        <div class="first">
+                                            <p>{{ $ad->estate->title }}</p>
+                                        </div>
+                                        <div class="second">
+                                            <i class="fa-regular fa-eye"></i>
+                                            <span>{{ $ad->views }}</span>
+                                        </div>
+                                    </li>
+                                    <li>
+                                        <div class="first">
+                                            <img src="{{ asset('front-end/images/icons/place.png') }}" />
+                                            <span>
+                                                {{ $nearbyAd->estate->address }}
+                                            </span>
+                                        </div>
+                                        <div class="second">
+                                            <h2>{{ \number_format($ad->price) }} ريال</h2>
+                                        </div>
+                                    </li>
+                                    <li>
+                                        <div class="first">
+                                            <img src="{{ asset('front-end/images/icons/plans.png') }}" />
+
+                                            <span>{{ $nearbyAd->estate->area }} متر</span>
+                                        </div>
+                                        @if ($nearbyAd->estate->bedroom)
+                                            <div class="second">
+                                                <img src="{{ asset('front-end/images/icons/plans.png') }}" />
+
+                                                <span>{{ $nearbyAd->estate->bedroom }}</span>
+                                            </div>
+                                        @endif
+                                        <div class="second">
+                                            <img src="{{ asset('front-end/images/icons/time.png') }}" />
+
+                                            <span>{{ $nearbyAd->formattedAcceptedDate }}</span>
+                                        </div>
+                                    </li>
+                                </ul>
+                                <a href="{{ route('front.aqar.show', ['ad' => $nearbyAd->uuid]) }}"
+                                    class="watch-details">
+                                    مشاهدة تفاصيل الإعلان
+                                    <i class="fa-solid fa-arrow-left"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                @endforeach
+            </div>
+        </div>
+    </section>
 @endsection
 @push('custom-script')
     <script src="{{ asset('front-end/js/favorite.js') }}"></script>

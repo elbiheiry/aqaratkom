@@ -46,7 +46,7 @@
                 @include('ad::front.filter-sidebar')
                 <div class="col-md-8">
                     <div class="featured-aqars pagination">
-                        <div class="row">
+                        <div class="row" style="width:100%">
                             @foreach ($ads as $ad)
                                 @include('ad::front.ad-component')
                             @endforeach
