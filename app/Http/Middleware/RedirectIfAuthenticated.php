@@ -20,12 +20,14 @@ class RedirectIfAuthenticated
     public function handle(Request $request, Closure $next, ...$guards)
     {
         $guards = empty($guards) ? [null] : $guards;
-
         foreach ($guards as $guard) {
             if (Auth::guard($guard)->check()) {
+
                 switch (true) {
                     case auth()->user()->hasRole('admin'):
                         return redirect()->intended(RouteServiceProvider::ADMIN_HOME);
+                        // case auth()->user()->hasRole('company') && is_null(auth()->user()->activeSubscription()):
+                        //     return redirect()->route('front.subscription.create');
                     default:
                         return redirect()->intended(RouteServiceProvider::FRONT_HOME);
                 }

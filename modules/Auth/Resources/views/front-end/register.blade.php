@@ -185,7 +185,7 @@
                                 @csrf
                                 <div class="first">
                                     <label for="fullname">الاسم الكامل</label>
-                                    <input type="text" placeholder="" id="fullname" name="fullname"
+                                    <input type="text" placeholder="" id="fullname" name="name"
                                         class="form-control  @error('name') is-invalid @enderror" />
                                     <i class="fa-regular fa-user"></i>
                                     <div class="invalid-feedback" id="name-error-message">
@@ -202,12 +202,12 @@
                                     <i class="fa-solid fa-phone-volume"></i>
                                     <p class="country">
                                         +966
-                                        <img src="{{ asset('fornt-end/images/flag.png') }}" />
+                                        <img src="{{ asset('front-end/images/flag.png') }}" />
                                     </p>
                                     <input type="hidden" class="phone-input" name="phone" value="" />
                                 </div>
-                                <input type="hidden" class="code" name="code" value="" />
-                                <div class="first">
+                                <input type="hidden" class="code" name="otp" value="" />
+                                {{-- <div class="first">
                                     <label for="advertise">رقم السجل التجارى</label>
                                     <input type="text" placeholder="" id="advertise"
                                         name="commercial_register_number" class="form-control" />
@@ -217,7 +217,7 @@
                                             {{ $errors->first('commercial_register_number') }}
                                         @enderror
                                     </div>
-                                </div>
+                                </div> --}}
                                 <div class="first">
                                     <label for="email">البريد الإلكتروني</label>
                                     <input type="email" id="email" name="email"
@@ -289,6 +289,7 @@
 
 @push('custom-script')
     <script src="{{ asset('front-end/js/validations.js') }}"></script>
+    <script src="{{ asset('front-end/js/verify.js') }}"></script>
     <script>
         const timerText = document.querySelector('#timer-code');
         const sendCodeBtn = document.querySelector('#sendBtn');
@@ -361,8 +362,8 @@
             let emailInput = currentForm.querySelector('#email');
             let passwordInput = currentForm.querySelector('#inputpass');
             let confirmPasswordInput = currentForm.querySelector('#confirmpass');
-            let advertisementInput = currentForm.querySelector('#advertise');
-            let advertisementMessage = currentForm.querySelector('#advertisement-error-message');
+            // let advertisementInput = currentForm.querySelector('#advertise');
+            // let advertisementMessage = currentForm.querySelector('#advertisement-error-message');
             let nameErrorMessage = currentForm.querySelector('#name-error-message');
             let emailErrorMessage = currentForm.querySelector('#email-error-message');
             let passwordErrorMessage = currentForm.querySelector('#password-error-message');
@@ -373,7 +374,7 @@
                 email: false,
                 password: false,
                 confirmPassword: false,
-                advertisement: false
+                // advertisement: false
             }
             if (!isValidLength(nameInput.value, 3, 120)) {
                 nameInput.classList.add('is-invalid');
@@ -430,30 +431,30 @@
                 confirmPasswordErrorMessage.innerHTML = "";
                 errorStatuses.confirmPassword = false;
             }
-            if (advertisementInput) {
-                if (currentTab == 'company' && !isValidLength(advertisementInput.value, 3, 120)) {
-                    advertisementInput.classList.add('is-invalid');
-                    advertisementMessage.innerHTML = "يجب ان يكون السجل التجاري اكثر من 3 احرف واقل من ١٢٠ حرف";
-                    advertisementMessage.classList.add('d-block');
-                    errorStatuses.advertisement = true;
-                } else {
-                    advertisementInput.classList.remove('is-invalid');
-                    advertisementMessage.classList.remove('d-block');
-                    advertisementMessage.innerHTML = "";
-                    errorStatuses.advertisement = false;
-                }
-                if (currentTab == 'company' && !isValidAdvertisement(advertisementInput.value)) {
-                    advertisementInput.classList.add('is-invalid');
-                    advertisementMessage.innerHTML = "السجل التجاري غير صحيح";
-                    advertisementMessage.classList.add('d-block');
-                    errorStatuses.advertisement = true;
-                } else {
-                    advertisementInput.classList.remove('is-invalid');
-                    advertisementMessage.classList.remove('d-block');
-                    advertisementMessage.innerHTML = "";
-                    errorStatuses.advertisement = false;
-                }
-            }
+            // if (advertisementInput) {
+            //     if (currentTab == 'company' && !isValidLength(advertisementInput.value, 3, 120)) {
+            //         advertisementInput.classList.add('is-invalid');
+            //         advertisementMessage.innerHTML = "يجب ان يكون السجل التجاري اكثر من 3 احرف واقل من ١٢٠ حرف";
+            //         advertisementMessage.classList.add('d-block');
+            //         errorStatuses.advertisement = true;
+            //     } else {
+            //         advertisementInput.classList.remove('is-invalid');
+            //         advertisementMessage.classList.remove('d-block');
+            //         advertisementMessage.innerHTML = "";
+            //         errorStatuses.advertisement = false;
+            //     }
+            //     if (currentTab == 'company' && !isValidAdvertisement(advertisementInput.value)) {
+            //         advertisementInput.classList.add('is-invalid');
+            //         advertisementMessage.innerHTML = "السجل التجاري غير صحيح";
+            //         advertisementMessage.classList.add('d-block');
+            //         errorStatuses.advertisement = true;
+            //     } else {
+            //         advertisementInput.classList.remove('is-invalid');
+            //         advertisementMessage.classList.remove('d-block');
+            //         advertisementMessage.innerHTML = "";
+            //         errorStatuses.advertisement = false;
+            //     }
+            // }
             let errorStatus = false;
             for (const key in errorStatuses) {
                 errorStatus |= errorStatuses[key];

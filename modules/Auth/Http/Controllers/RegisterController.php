@@ -30,6 +30,6 @@ class RegisterController extends Controller
         if (\request()->get('type') == 'customer')
             return redirect()->route('front.index');
         else
-            return '';
+            return redirect()->route('front.subscription.create');
     }
 }

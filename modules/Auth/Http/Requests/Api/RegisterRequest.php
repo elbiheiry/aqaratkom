@@ -83,12 +83,12 @@ class RegisterRequest extends FormRequest
             //     'min:3',
             //     'max:120',
             // ],
-            'commercial_register_number'  => [
-                'required_if:type,company',
-                'string',
-                'min:3',
-                'max:120',
-            ],
+            // 'commercial_register_number'  => [
+            //     'required_if:type,company',
+            //     'string',
+            //     'min:3',
+            //     'max:120',
+            // ],
             // 'logo'  => [
 
             //     'required_if:type,company',
