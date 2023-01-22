@@ -43,6 +43,11 @@ class AdsController extends Controller
         $ad->save();
         $this->adService->loadRelations($ad);
         $ad->is_favorite = $this->addIsFavorite($ad->id, Ad::class);
-        return view('ad::front.show', \compact('ad'));
+        request([
+            'city' => $ad->estate->city_id,
+            'neighborhood' => $ad->estate->neighborhood_id,
+        ]);
+        $nearbyAds = $this->adService->getAll()->limit(6)->get();
+        return view('ad::front.show', \compact('ad', 'nearbyAds'));
     }
 }
