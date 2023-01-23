@@ -50,7 +50,7 @@ class UpdateCompanyProfileRequest extends FormRequest
      */
     protected function prepareForValidation()
     {
-        \str_contains('+966', $this->whatsapp) ?: $this->whatsapp = '+966' . $this->whatsapp;
+        str_contains($this->whatsapp, '+966') ?: $this->whatsapp = '+966' . $this->whatsapp;
         $this->merge(['whatsapp' => $this->whatsapp]);
     }
 }
