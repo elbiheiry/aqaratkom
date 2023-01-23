@@ -9,7 +9,7 @@
                         <form action="" method="post" role="form">
                             <div class="form-wizard-header">
                                 <ul class="list-unstyled form-wizard-steps clearfix">
-                                    <li class="active">
+                                    <li class="active" data-validation="image">
                                         <span>1</span>
                                         <h1>صور العقار</h1>
                                     </li>
@@ -34,14 +34,15 @@
                                         <div class="form-group">
                                             <label for="" style="padding-bottom: 20px;">اختار صور عقارك</label>
                                             <input type="file" class="form-control" name="media[]" multiple
-                                                id="upload-img" />
+                                                id="upload-img" accept="image/*" />
                                         </div>
                                         <div class="img-thumbs img-thumbs-hidden" id="img-preview"></div>
-
+                                        <div class="invalid-feedback" id="images-error-message">
+                                        </div>
                                     </div>
                                     <div class="row">
                                         <div class="form-group clearfix  confim-info"><a href="javascript:;"
-                                                class="form-wizard-next-btn float-right">
+                                                onclick="validateImagesCount()" class="form-wizard-next-btn float-right">
                                                 استمرار
                                             </a>
                                         </div>
@@ -370,3 +371,139 @@
         </div>
     </section>
 @endsection
+@push('custom-script')
+    <script src="{{ asset('front-end/js/image-viewer.js') }}"></script>
+    <script>
+        const validateImagesCount = () => {
+            if (imgUpload.files.length < 2 || imgUpload.files.length > 10) {
+                const errorMessage = document.querySelector('#images-error-message');
+                errorMessage.classList.add('d-block');
+                errorMessage.innerHTML = "يجب ان يكون عدد الصور بين 2 و 10"
+                return true;
+            }
+            return false;
+        };
+
+        const validationMethods = {
+            image: validateImagesCount,
+        }
+        // click on next button
+        jQuery(".form-wizard-next-btn").click(function() {
+            var parentFieldset = jQuery(this).parents(".wizard-fieldset");
+            var currentActiveStep = jQuery(this)
+                .parents(".form-wizard")
+                .find(".form-wizard-steps .active");
+            var next = jQuery(this);
+            var nextWizardStep = true;
+            parentFieldset.find(".wizard-required").each(function() {
+                var thisValue = jQuery(this).val();
+
+                if (thisValue == "") {
+                    jQuery(this).siblings(".wizard-form-error").slideDown();
+                    nextWizardStep = false;
+                } else {
+                    jQuery(this).siblings(".wizard-form-error").slideUp();
+                }
+            });
+            nextWizardStep = !validationMethods[currentActiveStep[0].dataset.validation]();
+
+            if (nextWizardStep) {
+                next.parents(".wizard-fieldset").removeClass("show", "400");
+                currentActiveStep
+                    .removeClass("active")
+                    .addClass("activated")
+                    .next()
+                    .addClass("active", "400");
+                next.parents(".wizard-fieldset")
+                    .next(".wizard-fieldset")
+                    .addClass("show", "400");
+                jQuery(document)
+                    .find(".wizard-fieldset")
+                    .each(function() {
+                        if (jQuery(this).hasClass("show")) {
+                            var formAtrr = jQuery(this).attr("data-tab-content");
+                            jQuery(document)
+                                .find(".form-wizard-steps .form-wizard-step-item")
+                                .each(function() {
+                                    if (
+                                        jQuery(this).attr("data-attr") == formAtrr
+                                    ) {
+                                        jQuery(this).addClass("active");
+                                        var innerWidth = jQuery(this).innerWidth();
+                                        var position = jQuery(this).position();
+                                        jQuery(document)
+                                            .find(".form-wizard-step-move")
+                                            .css({
+                                                left: position.left,
+                                                width: innerWidth,
+                                            });
+                                    } else {
+                                        jQuery(this).removeClass("active");
+                                    }
+                                });
+                        }
+                    });
+            }
+        });
+        //click on previous button
+        jQuery(".form-wizard-previous-btn").click(function() {
+            var counter = parseInt(jQuery(".wizard-counter").text());
+            var prev = jQuery(this);
+            var currentActiveStep = jQuery(this)
+                .parents(".form-wizard")
+                .find(".form-wizard-steps .active");
+            prev.parents(".wizard-fieldset").removeClass("show", "400");
+            prev.parents(".wizard-fieldset")
+                .prev(".wizard-fieldset")
+                .addClass("show", "400");
+            currentActiveStep
+                .removeClass("active")
+                .prev()
+                .removeClass("activated")
+                .addClass("active", "400");
+            jQuery(document)
+                .find(".wizard-fieldset")
+                .each(function() {
+                    if (jQuery(this).hasClass("show")) {
+                        var formAtrr = jQuery(this).attr("data-tab-content");
+                        jQuery(document)
+                            .find(".form-wizard-steps .form-wizard-step-item")
+                            .each(function() {
+                                if (jQuery(this).attr("data-attr") == formAtrr) {
+                                    jQuery(this).addClass("active");
+                                    var innerWidth = jQuery(this).innerWidth();
+                                    var position = jQuery(this).position();
+                                    jQuery(document)
+                                        .find(".form-wizard-step-move")
+                                        .css({
+                                            left: position.left,
+                                            width: innerWidth,
+                                        });
+                                } else {
+                                    jQuery(this).removeClass("active");
+                                }
+                            });
+                    }
+                });
+        });
+        //click on form submit button
+        jQuery(document).on(
+            "click",
+            ".form-wizard .form-wizard-submit",
+            function() {
+                var parentFieldset = jQuery(this).parents(".wizard-fieldset");
+                var currentActiveStep = jQuery(this)
+                    .parents(".form-wizard")
+                    .find(".form-wizard-steps .active");
+                parentFieldset.find(".wizard-required").each(function() {
+                    var thisValue = jQuery(this).val();
+                    if (thisValue == "") {
+                        jQuery(this).siblings(".wizard-form-error").slideDown();
+                    } else {
+                        jQuery(this).siblings(".wizard-form-error").slideUp();
+                    }
+                });
+            }
+        );
+    </script>
+@endpush
