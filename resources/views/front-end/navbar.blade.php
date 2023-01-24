@@ -40,7 +40,7 @@
                     <div class="actions">
                         <ul class="d-flex">
                             <li class="add">
-                                <a href="#">
+                                <a href="{{ route('front.ad.create') }}">
                                     <img src="{{ asset('front-end/images/icons/home.png') }}" />
                                     إضافة عقار
                                 </a>
