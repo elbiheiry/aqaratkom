@@ -345,36 +345,45 @@
                 radius: "1500",
                 type: [type],
             };
-            service.nearbySearch(request, callback);
 
             currentButton = nearbyButtons[index].parentElement;
+
             if (currentButton.classList.contains("active")) {
                 currentButton.classList.remove("active");
                 clearMarkers();
-            } else currentButton.classList.add("active");
+            } else {
+                console.log('clicked')
+                currentButton.classList.add("active");
+                service.nearbySearch(request, callback);
+            }
 
-            function callback(results, status) {
-                if (status == google.maps.places.PlacesServiceStatus.OK) {
-                    for (var i = 0; i < results.length; i++) {
-                        createMarker(results[i]);
-                    }
+
+
+        }
+
+        function callback(results, status) {
+            if (status == google.maps.places.PlacesServiceStatus.OK) {
+                for (var i = 0; i < results.length; i++) {
+                    createMarker(results[i]);
                 }
             }
         }
 
         function clearMarkers() {
+
             for (let i = 0; i < markers.length; i++) {
-                if (markers[i].type == currentType) {
-                    markers[i].setMap(null);
-                    markers.splice(i, 1);
+                let marker = markers[i];
+                if (marker.type == currentType) {
+                    marker.setMap(null);
+                    // markers.splice(i, 1);
                 }
             }
-            // markers = [];
+
         }
 
         function createMarker(place) {
             if (!place.geometry || !place.geometry.location) return;
-            const marker = new google.maps.Marker({
+            let marker = new google.maps.Marker({
                 map,
                 position: place.geometry.location,
                 icon: icons[currentType],
