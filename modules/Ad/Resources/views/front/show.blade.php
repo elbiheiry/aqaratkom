@@ -90,7 +90,7 @@
                         @endauth
 
                         <li>
-                            <button onclick="copyContent()">
+                            <button onclick="copyContent(location.href)">
                                 <i class="fa-solid fa-share"></i>
                                 مشاركة
                             </button>
