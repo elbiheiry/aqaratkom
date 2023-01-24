@@ -49,10 +49,10 @@ class AdsUserController extends Controller
      */
     public function create()
     {
-        $coordinate = new CoordinateDto(latName: "estate[lat]", longName: "estate[long]");
+
         $categories = Category::select(['id', 'name', 'is_building'])->get();
         $cities = City::select(['id', 'name'])->get();
-        return view('ad::front.create', compact('cities', 'categories', 'coordinate'));
+        return view('ad::front.create', compact('cities', 'categories'));
     }
 
 
@@ -79,23 +79,24 @@ class AdsUserController extends Controller
     }
 
     /**
-     * Show the specified resource.
-     * @param int $id
-     * @return Renderable
-     */
-    public function show($id)
-    {
-        return view('ad::show');
-    }
-
-    /**
      * Show the form for editing the specified resource.
      * @param int $id
      * @return Renderable
      */
-    public function edit($id)
+    public function edit(Ad $ad)
     {
-        return view('ad::edit');
+        $ad->load([
+            'estate',
+            'estate.category',
+            'estate.details' => fn ($query) => $query->select(['estate_id', 'estate_attribute_id', 'estate_attribute_value_id', 'value']),
+            'estate.details.attribute' => fn ($query) => $query->select(['id', 'name', 'type', 'unit']),
+            'estate.details.attributeValue' => fn ($query) => $query->select(['id', 'value']),
+            'estate.details.attribute.values' => fn ($query) => $query->select(['id', 'estate_attribute_id', 'value'])
+        ]);
+        $categories = Category::select(['id', 'name', 'is_building'])->get();
+        $cities = City::select(['id', 'name'])->get();
+        $model = $ad;
+        return view('ad::front.edit', compact('cities', 'categories', 'ad'));
     }
 
     /**
