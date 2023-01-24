@@ -68,6 +68,9 @@ $(document).ready(function () {
     $("#city_select").select2({
         placeholder: "الرياض",
     });
+    $("#city-select").select2({
+        placeholder: "الرياض",
+    });
     $("#city-input").select2({
         placeholder: "الرياض",
     });
@@ -80,6 +83,10 @@ $(document).ready(function () {
     $("#neighborhood").select2({
         placeholder: "تحديد الوجهة",
     });
+    $("#neighborhood-select").select2({
+        placeholder: "تحديد الوجهة",
+    });
+
     $("#lowest").select2({
         placeholder: "200000 رس",
     });
@@ -139,6 +146,9 @@ $(document).ready(function () {
     });
     $("#elevator").select2({
         placeholder: "يوجد مصعد",
+    });
+    $("#category-select").select2({
+        placeholder: "اختر الفئة",
     });
     $("#search").select2({
         placeholder: "كل المملكة",

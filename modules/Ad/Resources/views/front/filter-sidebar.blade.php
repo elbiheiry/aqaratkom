@@ -178,7 +178,7 @@
                         </div>
                     </div>
                     <figure class="aqar-photo">
-                        <a href="#">
+                        <a href="{{ route('front.ad.create') }}">
                             <img src="{{ asset('front-end/images/add-aqar.png') }}" />
                         </a>
                     </figure>

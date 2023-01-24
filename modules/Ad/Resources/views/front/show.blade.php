@@ -241,18 +241,19 @@
                         <div class="feat hvr-reveal">
                             <figure class="photo hover-effect">
                                 <a href="{{ route('front.aqar.show', ['ad' => $nearbyAd->uuid]) }}">
-                                    <img src="{{ asset($ad->estate->media->first()->url) }}" />
+                                    <img src="{{ asset($nearbyAd->estate->media->first()->url) }}"
+                                        style="height: 250px;" />
                                 </a>
                             </figure>
                             <div class="info">
                                 <ul>
                                     <li>
                                         <div class="first">
-                                            <p>{{ $ad->estate->title }}</p>
+                                            <p>{{ $nearbyAd->estate->title }}</p>
                                         </div>
                                         <div class="second">
                                             <i class="fa-regular fa-eye"></i>
-                                            <span>{{ $ad->views }}</span>
+                                            <span>{{ $nearbyAd->views }}</span>
                                         </div>
                                     </li>
                                     <li>
@@ -263,7 +264,7 @@
                                             </span>
                                         </div>
                                         <div class="second">
-                                            <h2>{{ \number_format($ad->price) }} ريال</h2>
+                                            <h2>{{ \number_format($nearbyAd->price) }} ريال</h2>
                                         </div>
                                     </li>
                                     <li>

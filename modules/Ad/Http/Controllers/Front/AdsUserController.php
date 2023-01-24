@@ -75,6 +75,7 @@ class AdsUserController extends Controller
         );
         $adDto = new AdDto($request->get('type'), $request->get('price'), auth()->user());
         $ad = $this->adService->createOrUpdate($adDto, $estateDto);
+        return \redirect()->route('front.aqar.show', $ad->uuid);
     }
 
     /**
