@@ -30,7 +30,7 @@ use Modules\Setting\Services\SettingsService;
 */
 
 Route::get('dark-mode-switcher', [DarkModeController::class, 'switch'])->name('dark-mode-switcher');
-
+Route::view('map', 'front-end.map');
 Route::get('/.well-known/assetlinks.json', function () {
     return [[
         "relation" => ["delegate_permission/common.handle_all_urls"],

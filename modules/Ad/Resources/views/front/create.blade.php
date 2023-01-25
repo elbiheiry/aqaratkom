@@ -6,7 +6,7 @@
             <div class="row no-gutters">
                 <div class="col-md-12">
                     <div class="form-wizard">
-                        {{ dump($errors) }}
+
                         <form action="{{ route('front.ad.store') }}" id="submitForm" method="post" role="form"
                             enctype="multipart/form-data">
                             @csrf
@@ -40,6 +40,12 @@
                                                 id="upload-img" accept="image/*" />
                                         </div>
                                         <div class="img-thumbs img-thumbs-hidden" id="img-preview"></div>
+                                        <div class="adding-video">
+                                            <h2>إضافة فيديو</h2>
+                                            <input id="video_uploader" class="form-control" type="file"
+                                                accept="video/mp4" name="media[]">
+                                            <video id="video" controls></video>
+                                        </div>
                                         <div class="invalid-feedback" id="images-error-message">
                                         </div>
                                     </div>
@@ -376,6 +382,7 @@
 @endsection
 @push('custom-script')
     <script src="{{ asset('front-end/js/image-viewer.js') }}"></script>
+    <script src="{{ asset('front-end/js/video_previewer.js') }}"></script>
     @include('partials.map-scripts')
     <script>
         const validateImagesCount = () => {

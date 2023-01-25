@@ -44,5 +44,6 @@ Route::name('front.')->group(function () {
     Route::post('user/ad/{ad}/refresh', [AdsUserController::class, 'refresh'])->name('user.ad.refresh')->middleware(['auth']);
     Route::post('user/ad/{ad}/active', [AdsUserController::class, 'active'])->name('user.ad.active')->middleware(['auth']);
     Route::post('user/ad/{ad}/unactive', [AdsUserController::class, 'unactive'])->name('user.ad.unactive')->middleware(['auth']);
+    Route::delete('user/ad/{ad}', [AdsUserController::class, 'destroy'])->name('user.ad.destroy')->middleware(['auth']);
     Route::resource('user/ad', AdsUserController::class)->except(['show'])->middleware(['auth']);
 });

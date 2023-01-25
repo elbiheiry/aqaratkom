@@ -511,6 +511,7 @@
 
 
 @push('custom-script')
+    <script src="{{ asset('front-end/js/clipboard.js') }}"></script>
     <script>
         let tab = 'pending';
         let currentPage = 1;
@@ -576,32 +577,50 @@
                 console.log(error);
             });
         }
-        const active = (adId) => {
-            axios.post(`/user/ad/${adId}/active`).then((response) => {
-                if (response.data.status) {
-                    // alert('تم تفعيل الاعلان بنجاح');
-                }
-            }).catch((error) => {
-                console.log(error);
-            });
-        }
-        const uncactive = (adId) => {
-            axios.post(`/user/ad/${adId}/active`).then((response) => {
-                if (response.data.status) {
-                    // alert('تم تفعيل الاعلان بنجاح');
-                }
-            }).catch((error) => {
-                console.log(error);
-            });
-        }
+
         const refresh = (adId) => {
             axios.post(`/user/ad/${adId}/refresh`).then((response) => {
-                if (response.data.status) {
-                    // alert('تم تحديث الاعلان بنجاح');
-                }
+                resetAds();
+                swal("تم التحديث بنجاح", "تم تحديث الاعلان بنجاح", "success");
+                getAds();
             }).catch((error) => {
                 console.log(error);
             });
+        }
+        const deleteAd = (adId) => {
+            axios.delete(`/user/ad/${adId}`).then((response) => {
+                resetAds();
+                swal("تم الحذف بنجاح", "تم حذف الاعلان بنجاح", "success");
+                getAds();
+                // alert('تم حذف الاعلان بنجاح');
+            }).catch((error) => {
+                console.log(error);
+            });
+        }
+        const activeAd = (adId) => {
+            axios.post(`/user/ad/${adId}/active`).then((response) => {
+                resetAds();
+                swal("تم التحديث بنجاح", "تم تنشيط الاعلان بنجاح", "success");
+                // alert('تم حذف الاعلان بنجاح');
+                getAds();
+            }).catch((error) => {
+                console.log(error);
+            });
+        }
+        const unactiveAd = (adId) => {
+            axios.post(`/user/ad/${adId}/unactive`).then((response) => {
+                resetAds();
+                swal("تم التحديث بنجاح", "تم تعطيل الاعلان بنجاح", "success");
+                // alert('تم حذف الاعلان بنجاح');
+                getAds();
+            }).catch((error) => {
+                console.log(error);
+            });
+        }
+        const resetAds = () => {
+            data[tab].currentPage = 1;
+            data[tab].container.innerHTML = '';
+            data[tab].container.hasMorePages = false;
         }
         getAds();
     </script>

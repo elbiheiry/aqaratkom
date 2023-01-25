@@ -1,6 +1,6 @@
-const copyContent = async () => {
+const copyContent = async (link) => {
     try {
-        await navigator.clipboard.writeText(location.href);
+        await navigator.clipboard.writeText(link);
         swal("تم النسخ بنجاح", "تم نسخ رابط المشاركة بنجاح", "success");
         console.log("Content copied to clipboard");
     } catch (err) {
