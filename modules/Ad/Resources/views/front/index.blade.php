@@ -49,7 +49,7 @@
         <div class="container">
             <div class="row">
                 @include('ad::front.filter-sidebar')
-                <div class="col-md-8">
+                <div class="col-md-8 d-none" id="result-ads">
                     <div class="featured-aqars pagination">
                         <div class="box">
                             <div class="row">
@@ -60,6 +60,9 @@
                             </div>
                         </div>
                     </div>
+                </div>
+                <div class="col-md-8 " id="map-ads">
+                    <div id="map"></div>
                 </div>
             </div>
     </section>
@@ -83,4 +86,8 @@
     <script src="{{ asset('front-end/js/rangeSliderHelpers.js') }}"></script>
     <script src="{{ asset('front-end/js/rangeSliderFilter.js') }}"></script>
     <script src="{{ asset('front-end/js/adFilter.js') }}"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/lodash.js/4.17.21/lodash.min.js"
+        integrity="sha512-WFN04846sdKMIP5LKNphMaWzU7YpMyCU245etK3g/2ARYbPK9Ub18eG+ljU96qKRCWh+quCY7yefSmlkQw1ANQ=="
+        crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    @include('ad::front.map-filter-scripts')
 @endpush

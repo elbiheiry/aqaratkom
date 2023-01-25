@@ -112,12 +112,17 @@ const setAgeFilter = () => {
     });
 };
 const convertArraysToSearch = () => {
-    let newSearchParams = new URLSearchParams(searchForm);
+    let newSearchParams = new URLSearchParams();
     for (const [key, value] of Object.entries(searchFormArray)) {
         value.forEach((val) => {
-            newSearchParams.append(`${key}[]`, val);
+            if (val) newSearchParams.append(`${key}[]`, val);
         });
     }
+    for (const [key, value] of Object.entries(searchForm)) {
+        if (typeof value == "string" && value.length)
+            newSearchParams.append(`${key}`, value);
+    }
+    newSearchParams.append("is_furniture", searchForm.is_furniture);
     return newSearchParams.toString();
 };
 const setBedroomFilter = () => {
