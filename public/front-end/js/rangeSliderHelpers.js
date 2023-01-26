@@ -21,14 +21,14 @@ const changeSliderSelect = (values, slider, attributes) => {
         document.getElementById(slider.select2.lowest).innerHTML =
             values[0] + attributes.unit;
         removeLessValues(slider, attributes, false);
-        return;
+        // return;
     }
     if (slider.selects.highest.value != values[1]) {
         slider.selects.highest.value = values[1];
         document.getElementById(slider.select2.highest).innerHTML =
             values[1] + attributes.unit;
         removeHighestValues(slider, attributes, false);
-        return;
+        // return;
     }
 };
 const removeLessValues = (slider, attributes, isSelectInput = true) => {
@@ -80,7 +80,7 @@ const setSliderValues = (slider, reload = true) => {
         parseInt(slider.selects.lowest.value),
         parseInt(slider.selects.highest.value)
     );
-    if (reload) search();
+    if (reload) getAds();
 };
 
 const setSliderAttributes = (slider, values) => {

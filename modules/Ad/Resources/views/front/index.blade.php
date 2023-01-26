@@ -35,11 +35,15 @@
                 </div>
                 <div class="col-md-2 offset-md-2">
                     <div class="showMap">
-                        <a href="#">
+                        <a href="javascript:;" onclick="showMap()" id="mapButton">
                             <img src="{{ asset('front-end/images/icons/map.png') }}" />
                             عرض الخريطة
                         </a>
+                        <a href="javascript:;" class="d-none" onclick="showGroupAds()" id="groupButton">
+                            <img src="{{ asset('front-end/images/group-icon.svg') }}" />
+                            عرض القائمة </a>
                     </div>
+
                 </div>
             </div>
         </div>
@@ -49,19 +53,19 @@
         <div class="container">
             <div class="row">
                 @include('ad::front.filter-sidebar')
-                <div class="col-md-8 d-none" id="result-ads">
+                <div class="col-md-8" id="result-ads">
                     <div class="featured-aqars pagination">
                         <div class="box">
                             <div class="row">
-                                @foreach ($ads as $ad)
+                                {{-- @foreach ($ads as $ad)
                                     @include('ad::front.ad-component')
-                                @endforeach
+                                @endforeach --}}
 
                             </div>
                         </div>
                     </div>
                 </div>
-                <div class="col-md-8 " id="map-ads">
+                <div class="col-md-8 d-none" id="map-ads">
                     <div id="map"></div>
                 </div>
             </div>
@@ -70,24 +74,153 @@
 
 @push('custom-style')
     <link rel="stylesheet" href="{{ asset('front-end/css/rSlider.min.css') }}">
+    <style>
+        .marker-label {
+            padding-bottom: 12px
+        }
+
+        .photo img {
+            border-radius: 12px;
+            width: 125px;
+            height: 104px;
+        }
+    </style>
 @endpush
 
 @push('custom-script')
-    <script>
-        const search = () => {
-            let url = `{{ route('front.aqar.index') }}?${convertArraysToSearch()}`;
-            window.location.href = url;
-        };
-    </script>
     <script src="{{ asset('front-end/js/rSlider.min.js') }}"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/axios/1.2.2/axios.min.js"
         integrity="sha512-QTnb9BQkG4fBYIt9JGvYmxPpd6TBeKp6lsUrtiVQsrJ9sb33Bn9s0wMQO9qVBFbPX3xHRAsBHvXlcsrnJjExjg=="
         crossorigin="anonymous" referrerpolicy="no-referrer"></script>
     <script src="{{ asset('front-end/js/rangeSliderHelpers.js') }}"></script>
     <script src="{{ asset('front-end/js/rangeSliderFilter.js') }}"></script>
-    <script src="{{ asset('front-end/js/adFilter.js') }}"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/lodash.js/4.17.21/lodash.min.js"
         integrity="sha512-WFN04846sdKMIP5LKNphMaWzU7YpMyCU245etK3g/2ARYbPK9Ub18eG+ljU96qKRCWh+quCY7yefSmlkQw1ANQ=="
         crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    <script src="{{ asset('front-end/js/adFilter.js') }}"></script>
     @include('ad::front.map-filter-scripts')
+    <script>
+        const adsContainer = document.querySelector('#result-ads');
+        const mapContainer = document.querySelector('#map-ads');
+        const mapButton = document.querySelector('#mapButton');
+        const groupButton = document.querySelector('#groupButton');
+        const showMap = () => {
+            mapContainer.classList.remove('d-none');
+            adsContainer.classList.add('d-none');
+            mapButton.classList.add('d-none');
+            groupButton.classList.remove('d-none');
+        }
+        const showGroupAds = () => {
+            mapContainer.classList.add('d-none');
+            adsContainer.classList.remove('d-none');
+            mapButton.classList.remove('d-none');
+            groupButton.classList.add('d-none');
+        }
+    </script>
+    <script>
+        navigator.geolocation.getCurrentPosition((pos) => {
+            getDefaultCity(pos.coords.latitude, pos.coords.longitude);
+        }, (error) => {
+            getDefaultCity();
+        })
+        const setDefaultLocation = () => {
+            searchForm.center = {
+                lat: 24.774265,
+                long: 46.738586,
+            };
+            searchForm.second_point = {
+                lat: 24.815250108574347,
+                long: 46.812057069335935,
+            };
+
+        }
+        const getDefaultCity = (lat, lng, city) => {
+            axios.get('/api/v1/home', {
+                params: {
+                    lat: lat,
+                    lng: lng,
+                    city
+                }
+            }).then((res) => {
+                return res.data
+            }).then((res) => {
+
+                searchForm.city = res.city.id;
+                setNeighborhood();
+                changeCenter(res.city.lat, res.city.long);
+
+                getAds();
+            })
+        }
+    </script>
+    <script>
+        const buildAds = (ads) => {
+            const adsContainerResults = document.querySelector('#result-ads .row');
+            const adsHtml = ads.map(ad => {
+                return `
+                                                    <div class="col-md-6" id="favorite-${ad.uuid}">
+                                        <div class="feat">
+                                            <div class="photo">
+                                                <a href="${ad.link}">
+                                                <img src="${ad.estate.media[0].url}" class="photo" />
+                                                 </a>
+                                            </div>
+                                            <div class="info">
+                                                <ul>
+                                                    <li>
+                                                        <div class="first">
+                                                            <p>${ad.estate.title}</p>
+                                                        </div>
+                                                        <div class="second">
+                                                            <i class="fa-regular fa-eye"></i>
+                                                            <span> ${ad.views}</span>
+                                                        </div>
+                                                    </li>
+                                                    <li>
+                                                        <div class="first">
+                                                            <img
+                                                                src=" {{ asset('front-end/images/icons/place.png') }}" />
+                                                            <span>
+                                                                 ${ad.estate.address}
+                                                            </span>
+                                                        </div>
+                                                        <div class="second">
+                                                            <h2> ${ad.price} ريال</h2>
+                                                        </div>
+                                                    </li>
+                                                    <li>
+                                                        <div class="first">
+                                                            <img
+                                                                src=" {{ asset('front-end/images/icons/plans.png') }}" />
+
+                                                            <span> ${ad.estate.area}  متر</span>
+                                                        </div>
+                                                        <div class="second">
+                                                            <img
+                                                                src=" {{ asset('front-end/images/icons/plans.png') }}" />
+
+                                                            <span> ${ad.estate.bedroom} غرف</span>
+                                                        </div>
+                                                        <div class="second">
+                                                            <img
+                                                                src=" {{ asset('front-end/images/icons/time.png') }}" />
+
+                                                            <span> ${ad.accepted_at}</span>
+                                                        </div>
+                                                    </li>
+                                                </ul>
+                                                <a href="${ad.link}"
+                                                    class="watch-details">
+                                                    مشاهدة تفاصيل الإعلان
+                                                    <i class="fa-solid fa-arrow-left"></i>
+                                                </a>
+                                            </div>
+                                        </div>
+                                    </div>
+                `
+            }).join('');
+            adsContainerResults.innerHTML = adsHtml;
+        }
+        // getAds();
+    </script>
 @endpush

@@ -18,6 +18,7 @@ class EstateResource extends JsonResource
             'area'      => $this->area,
             'title'     => $this->title,
             'address'   => $this->address,
+            'bedroom'   => $this->bedroom,
             'category'  => $this->category->name,
             'city'      => $this->city->name,
             'lat'       => (float)$this->lat,

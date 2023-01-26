@@ -30,7 +30,6 @@ const setFilters = () => {
             searchFormArray[key.replace("[]", "")].push(parseInt(value));
         } else searchForm[key] = value;
     }
-    console.log(searchForm);
     setTypeFilter();
     setCategoryFilter();
     setFurnitureFilter();
@@ -44,11 +43,13 @@ const setFilters = () => {
 /* chnage functions section*/
 const changeType = (type) => {
     searchForm.type = type;
-    search();
+    getAds();
 };
 const changeFurniture = (status) => {
     searchForm.is_furniture = !!status;
-    search();
+
+    setFurnitureFilter();
+    getAds();
 };
 const changeArrayFilter = (arrayName, value) => {
     if (searchFormArray[arrayName].indexOf(value) > -1) {
@@ -56,22 +57,22 @@ const changeArrayFilter = (arrayName, value) => {
             (item) => item != value
         );
     } else searchFormArray[arrayName].push(value);
-    search();
+    getAds();
 };
 
 function changeAgeFilter(event) {
     const buttonDataset = event.target.dataset;
     searchFormArray.age = [buttonDataset.min, buttonDataset.max];
-    search();
+    getAds();
 }
 const changeNeighborhood = () => {
     searchForm.neighborhood = neighborhoodSelect.value;
     searchForm.city = city.value;
-    search();
+    getAds();
 };
 const changeOrder = () => {
     searchForm.sort = sortSelect.value;
-    search();
+    getAds();
 };
 
 /*set functions section*/
@@ -93,7 +94,7 @@ const setCategoryFilter = () => {
     });
 };
 const setFurnitureFilter = () => {
-    if (searchForm.is_furniture == "true") {
+    if (searchForm.is_furniture) {
         furnitureBtn.checked = true;
         nonFurnitureBtn.checked = false;
     } else {
@@ -125,6 +126,25 @@ const convertArraysToSearch = () => {
     newSearchParams.append("is_furniture", searchForm.is_furniture);
     return newSearchParams.toString();
 };
+const getSearchParams = () => {
+    let searchParamsObj = {};
+    for (const [key, value] of Object.entries(searchFormArray)) {
+        value.forEach((val) => {
+            if (val) {
+                if (!searchParamsObj[key]) searchParamsObj[key] = [];
+                searchParamsObj[key].push(val);
+            }
+        });
+    }
+    console.log(Object.entries(searchForm));
+    for (const [key, value] of Object.entries(searchForm)) {
+        if (typeof (value + "") == "string" && (value + "").length)
+            searchParamsObj[key] = value;
+    }
+    searchParamsObj.center = searchForm.center;
+    searchParamsObj.second_point = searchForm.second_point;
+    return searchParamsObj;
+};
 const setBedroomFilter = () => {
     let bedroomBtns = document.querySelectorAll(".bedroomBtn");
     bedroomBtns.forEach((btn) => {
@@ -144,6 +164,7 @@ const setOrder = () => {
 /**/
 const getNeighborhoods = () => {
     let cityId = city.value;
+    // getDefaultCity(null, null, cityId);
     axios
         .get(`/api/v1/city/${cityId}/neighborhood`)
         .then((res) => res.data)
