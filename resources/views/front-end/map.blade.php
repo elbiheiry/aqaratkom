@@ -1,96 +1,286 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" dir="rtl">
 
 <head>
     <meta charset="UTF-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Document</title>
+    <style>
+        .marker-label {
+            padding-bottom: 15px;
+        }
+    </style>
+    <link href="{{ asset('front-end/css/style.css') }}" rel="stylesheet" />
+
+
 </head>
 
 <body>
-    <div id="map" style="width:100%;height:400px;"></div>
+    <div id="map" style="width:100%;height:400px;direction: ltr !important;"></div>
+
+    <script src="https://polyfill.io/v3/polyfill.min.js?features=default"></script>
+
     <script async
-        src="https://maps.googleapis.com/maps/api/js?key=AIzaSyBSji4f8rxgtuD-JnkBgm4jrIUaXkFDyCw&callback=initAutocomplete&v=weekly&libraries=places">
+        src="https://maps.googleapis.com/maps/api/js?key=AIzaSyBSji4f8rxgtuD-JnkBgm4jrIUaXkFDyCw&callback=initMap&libraries=marker&v=beta">
     </script>
     <script>
-        const SAUDI_ARABA_BOUNDS = {
-            north: 32.0,
-            south: 16.0,
-            west: 34.0,
-            east: 55.0,
-        };
-
-        function initAutocomplete() {
-
-            let center = {
-                lat: 24.774265,
-                lng: 46.738586,
-            }
-
-
-
+        function initMap() {
+            const center = {
+                lat: 37.43238031167444,
+                lng: -122.16795397128632,
+            };
             const map = new google.maps.Map(document.getElementById("map"), {
+                zoom: 11,
                 center,
-                zoom: 13,
-                mapTypeId: "roadmap",
-                restriction: {
-                    latLngBounds: SAUDI_ARABA_BOUNDS,
-                    strictBounds: false,
-                },
-
-            });
-            // Create the search box and link it to the UI element.
-            let marker = null;
-            placeMarker(center);
-            // Bias the SearchBox results towards current map's viewport.
-
-            google.maps.event.addListener(map, 'click', function(event) {
-                placeMarker(event.latLng);
-            });
-            let markers = [];
-
-            // Listen for the event fired when the user selects a prediction and retrieve
-            // more details for that place.
-            new google.maps.Marker({
-                position: {
-                    lat: 24.574265,
-                    lng: 46.538586,
-                },
-                label: "1",
-                map: map,
-                icon: "{{ asset('front-end/map-markers/selectedMarkerVerify.svg') }}"
+                mapId: "4504f8b37365c3d0",
             });
 
-            function placeMarker(location) {
-
-                if (marker != null)
-                    marker.setMap(null);
-
-                // console.log(location.lat());
-                marker = new google.maps.Marker({
-                    position: location,
-                    map: map,
-                    icon: "{{ asset('icons_map/home.svg') }}"
+            for (const property of properties) {
+                const advancedMarkerView = new google.maps.marker.AdvancedMarkerView({
+                    map,
+                    content: buildContent(property),
+                    position: property.position,
+                    title: property.description,
                 });
-                long = document.getElementById('long');
-                lat = document.getElementById('lat');
-
-                // if (typeof location.lat == "function") {
-                //     long.value = location.lng();
-                //     lat.value = location.lat();
-                // } else {
-                //     long.value = location.lng;
-                //     lat.value = location.lat;
-                // }
-
-                map.setCenter(location);
+                const element = advancedMarkerView.element;
+                console.log(advancedMarkerView);
+                ["focus", "pointerenter"].forEach((event) => {
+                    element.addEventListener(event, () => {
+                        highlight(advancedMarkerView, property);
+                    });
+                });
+                ["blur", "pointerleave"].forEach((event) => {
+                    element.addEventListener(event, () => {
+                        unhighlight(advancedMarkerView, property);
+                    });
+                });
+                advancedMarkerView.addListener("click", (event) => {
+                    unhighlight(advancedMarkerView, property);
+                });
             }
         }
 
-        window.initAutocomplete = initAutocomplete;
-    </script>
+        function highlight(markerView, property) {
+            markerView.content.classList.add("highlight");
+            markerView.element.style.zIndex = 1;
+        }
 
+        function unhighlight(markerView, property) {
+            markerView.content.classList.remove("highlight");
+            markerView.element.style.zIndex = "";
+        }
+
+        function buildContent(property) {
+            const content = document.createElement("div");
+            content.style.backgroundImage = "url({{ asset('front-end/map-markers/selectedMarker.svg') }})";
+            content.classList.add("property");
+            content.innerHTML = `
+    <div class="icon">
+        ${property.price}
+    </div>
+    <div class="details">
+        <div class="d-flex">
+        <div class="photo-map">
+            <img src=${property.url}>
+            </div>
+            <div class="info-map">
+        <h2 class="map-address">${property.address}</h2>
+        <h2 class="map-location">${property.place}</h2>
+        <h2 class="map-size">${property.size}</h2>
+        <h2 class="map-hour">${property.hour}</h2>
+        <h3 class="map-price">${property.price}</h3>
+        </div>
+       </div>
+        <div class="features">
+
+            <ul class="d-flex mapLinks">
+                <li><a href=${property.whatsapp}>واتساب <img src="{{ asset('front-end/images/icons/whatsapp.svg') }}"></a></li>
+                <li><a href=${property.appointment}>حجز موعد <i class="fa-solid fa-calendar-days"></i></a></li>
+                <li><a href=${property.phone}>اتصل بنا <i class="fa-solid fa-phone-volume"></i></a></li>
+                </ul>
+
+        </div>
+    </div>
+    `;
+            return content;
+        }
+
+        const properties = [{
+                address: "فيلا للبيع حي النرجس",
+                description: "فيلا للبيع حي النرجس",
+                price: "1.5 مليون ريال",
+                place: 'النرجس ، شمال ، الرياض',
+                size: '350 متر',
+                hour: 'تم إضافتها قبل 16 يوم',
+                url: "{{ asset('front-end/images/mapimage.png') }}",
+                whatsapp: '#',
+                phone: '#',
+                appointment: '#',
+
+                position: {
+                    lat: 37.50024109655184,
+                    lng: -122.28528451834352,
+                },
+            },
+            {
+                address: "فيلا للبيع حي النرجس",
+                description: "فيلا للبيع حي النرجس",
+                price: "1.5 مليون ريال",
+                place: 'النرجس ، شمال ، الرياض',
+                size: '350 متر',
+                hour: 'تم إضافتها قبل 16 يوم',
+                url: "{{ asset('front-end/images/mapimage.png') }}",
+                whatsapp: '#',
+                phone: '#',
+                appointment: '#',
+
+                position: {
+                    lat: 37.44440882321596,
+                    lng: -122.2160620727,
+                },
+            },
+            {
+                address: "فيلا للبيع حي النرجس",
+                description: "فيلا للبيع حي النرجس",
+                price: "1.5 مليون ريال",
+                place: 'النرجس ، شمال ، الرياض',
+                size: '350 متر',
+                hour: 'تم إضافتها قبل 16 يوم',
+                url: "{{ asset('front-end/images/mapimage.png') }}",
+                whatsapp: '#',
+                phone: '#',
+                appointment: '#',
+
+                position: {
+                    lat: 37.39561833718522,
+                    lng: -122.21855116258479,
+                },
+            },
+            {
+                address: "فيلا للبيع حي النرجس",
+                description: "فيلا للبيع حي النرجس",
+                price: "1.5 مليون ريال",
+                place: 'النرجس ، شمال ، الرياض',
+                size: '350 متر',
+                hour: 'تم إضافتها قبل 16 يوم',
+                url: "{{ asset('front-end/images/mapimage.png') }}",
+                whatsapp: '#',
+                phone: '#',
+                appointment: '#',
+
+                position: {
+                    lat: 37.423928529779644,
+                    lng: -122.1087629822001,
+                },
+            },
+            {
+                address: "فيلا للبيع حي النرجس",
+                description: "فيلا للبيع حي النرجس",
+                price: "1.5 مليون ريال",
+                place: 'النرجس ، شمال ، الرياض',
+                size: '350 متر',
+                hour: 'تم إضافتها قبل 16 يوم',
+                url: "{{ asset('front-end/images/mapimage.png') }}",
+                whatsapp: '#',
+                phone: '#',
+                appointment: '#',
+
+                position: {
+                    lat: 37.40578635332598,
+                    lng: -122.15043378466069,
+                },
+            },
+            {
+                address: "فيلا للبيع حي النرجس",
+                description: "فيلا للبيع حي النرجس",
+                price: "1.5 مليون ريال",
+                place: 'النرجس ، شمال ، الرياض',
+                size: '350 متر',
+                hour: 'تم إضافتها قبل 16 يوم',
+                url: "{{ asset('front-end/images/mapimage.png') }}",
+                whatsapp: '#',
+                phone: '#',
+                appointment: '#',
+
+                position: {
+                    lat: 37.36399747905774,
+                    lng: -122.10465384268522,
+                },
+            },
+            {
+                address: "فيلا للبيع حي النرجس",
+                description: "فيلا للبيع حي النرجس",
+                price: "1.5 مليون ريال",
+                place: 'النرجس ، شمال ، الرياض',
+                size: '350 متر',
+                hour: 'تم إضافتها قبل 16 يوم',
+                url: "{{ asset('front-end/images/mapimage.png') }}",
+                whatsapp: '#',
+                phone: '#',
+                appointment: '#',
+
+                position: {
+                    lat: 37.38343706184458,
+                    lng: -122.02340436985183,
+                },
+            },
+            {
+                address: "فيلا للبيع حي النرجس",
+                description: "فيلا للبيع حي النرجس",
+                price: "1.5 مليون ريال",
+                place: 'النرجس ، شمال ، الرياض',
+                size: '350 متر',
+                hour: 'تم إضافتها قبل 16 يوم',
+                url: "{{ asset('front-end/images/mapimage.png') }}",
+                whatsapp: '#',
+                phone: '#',
+                appointment: '#',
+
+                position: {
+                    lat: 37.34576403052,
+                    lng: -122.04455090047453,
+                },
+            },
+            {
+                address: "فيلا للبيع حي النرجس",
+                description: "فيلا للبيع حي النرجس",
+                price: "1.5 مليون ريال",
+                place: 'النرجس ، شمال ، الرياض',
+                size: '350 متر',
+                hour: 'تم إضافتها قبل 16 يوم',
+                url: "{{ asset('front-end/images/mapimage.png') }}",
+                whatsapp: '#',
+                phone: '#',
+                appointment: '#',
+
+                position: {
+                    lat: 37.362863347890716,
+                    lng: -121.97802139023555,
+                },
+            },
+            {
+                address: "فيلا للبيع حي النرجس",
+                description: "فيلا للبيع حي النرجس",
+                price: "1.5 مليون ريال",
+                place: 'النرجس ، شمال ، الرياض',
+                size: '350 متر',
+                hour: 'تم إضافتها قبل 16 يوم',
+                url: "{{ asset('front-end/images/mapimage.png') }}",
+                whatsapp: '#',
+                phone: '#',
+                appointment: '#',
+
+                position: {
+                    lat: 37.41391636421949,
+                    lng: -121.94592071575907,
+                },
+            },
+        ];
+
+
+        window.initMap = initMap;
+    </script>
 </body>
 
 </html>
