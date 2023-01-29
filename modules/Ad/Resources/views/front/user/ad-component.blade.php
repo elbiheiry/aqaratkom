@@ -7,7 +7,8 @@
                                                                 <i class="fa-solid fa-ellipsis-vertical"></i>
                                                             </a>
                                                             <ul class="dropdown-menu" aria-labelledby="navbarDropdown">
-                                                                <li><a class="dropdown-item" href="#">تعديل
+                                                                <li><a class="dropdown-item"
+                                                                        href="{{ route('front.ad.edit', ['ad' => $ad->uuid]) }}">تعديل
                                                                         الاعلان</a></li>
                                                                 <li><a class="dropdown-item" href="javascript:;"
                                                                         onclick="deleteAd('{{ $ad->uuid }}')">حذف

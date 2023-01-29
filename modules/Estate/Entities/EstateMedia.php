@@ -33,4 +33,8 @@ class EstateMedia extends Model
     {
         return 'uuid';
     }
+    public function estate()
+    {
+        return $this->belongsTo(Estate::class);
+    }
 }

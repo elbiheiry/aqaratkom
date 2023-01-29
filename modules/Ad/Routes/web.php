@@ -46,4 +46,5 @@ Route::name('front.')->group(function () {
     Route::post('user/ad/{ad}/unactive', [AdsUserController::class, 'unactive'])->name('user.ad.unactive')->middleware(['auth']);
     Route::delete('user/ad/{ad}', [AdsUserController::class, 'destroy'])->name('user.ad.destroy')->middleware(['auth']);
     Route::resource('user/ad', AdsUserController::class)->except(['show'])->middleware(['auth']);
+    Route::delete('user/media/{media}', [AdsUserController::class, 'destroyMedia'])->name('user.ad.media.destroy')->middleware(['auth']);
 });

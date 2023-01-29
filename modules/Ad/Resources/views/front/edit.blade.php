@@ -40,7 +40,27 @@
                                             <input type="file" class="form-control" name="media[]" multiple
                                                 id="upload-img" accept="image/*" />
                                         </div>
-                                        <div class="img-thumbs img-thumbs-hidden" id="img-preview"></div>
+                                        <div class="img-thumbs" id="img-preview">
+                                            @foreach ($ad->estate->media as $media)
+                                                @if ($media->type == 'image')
+                                                    <div class="wrapper-thumb" data-id="{{ $media->uuid }}">
+                                                        <img src="{{ $media->formattedUrl }}" class="img-preview-thumb">
+                                                        <span class="remove-btn">x</span>
+                                                    </div>
+                                                @endif
+                                            @endforeach
+                                        </div>
+                                        <div class="adding-video">
+                                            <h2>إضافة فيديو</h2>
+                                            @forelse ($ad->estate->media->where('type','video') as $video)
+                                                <video id="video" controls src="{{ $media->formattedUrl }}"></video>
+                                            @empty
+                                                <input id="video_uploader" class="form-control" type="file"
+                                                    accept="video/mp4" name="media[]">
+                                                <video id="video" controls></video>
+                                            @endforelse
+
+                                        </div>
                                         <div class="invalid-feedback" id="images-error-message">
                                         </div>
                                     </div>
@@ -64,7 +84,7 @@
                                                     class="form-control  @error('estate.title') is-invalid @enderror required-field length-field"
                                                     data-title="عنوان للاعلان" data-length-min="3" data-length-max="50"
                                                     placeholder="" minlength="3" maxlength="50"
-                                                    value="{{ isset($model) ? $model->estate->title : old('estate.title') }}"
+                                                    value="{{ isset($ad) ? $ad->estate->title : old('estate.title') }}"
                                                     required placeholder="الرجاء كتابة عنوان مختصر للعقار">
                                                 <div class="invalid-feedback">
                                                     @error('estate.title')
@@ -80,7 +100,7 @@
                                                     class="form-control  @error('estate.title') is-invalid @enderror required-field length-field"
                                                     data-title="عنوان العقار" data-length-min="3" data-length-max="120"
                                                     placeholder="" minlength="3" maxlength="120"
-                                                    value="{{ isset($model) ? $model->estate->address : old('estate.address') }}"
+                                                    value="{{ isset($ad) ? $ad->estate->address : old('estate.address') }}"
                                                     required>
                                                 <div class="invalid-feedback">
                                                     @error('estate.address')
@@ -96,8 +116,8 @@
                                                 <input id="validation-form-1" type="number" name="price"
                                                     class="form-control  @error('price')is-invalid @enderror required-field"
                                                     style="padding-left: 10%;" data-title="السعر" placeholder=""
-                                                    min="1"
-                                                    value="{{ isset($model) ? $model->price : old('price') }}" required>
+                                                    min="1" value="{{ isset($ad) ? $ad->price : old('price') }}"
+                                                    required>
                                                 <span class="define">ر .س</span>
 
                                                 <div class="invalid-feedback">
@@ -115,11 +135,11 @@
                                                     style="width:100%">
                                                     <option></option>
                                                     <option
-                                                        value="sell"{{ isset($model) ? ($model->type->value == 'sell' ? 'selected' : '') : '' }}>
+                                                        value="sell"{{ isset($ad) ? ($ad->type->value == 'sell' ? 'selected' : '') : '' }}>
                                                         {{ __('admin.ad_type.sell') }}
                                                     </option>
                                                     <option
-                                                        value="rent"{{ isset($model) ? ($model->type->value == 'rent' ? 'selected' : '') : '' }}>
+                                                        value="rent"{{ isset($ad) ? ($ad->type->value == 'rent' ? 'selected' : '') : '' }}>
                                                         {{ __('admin.ad_type.rent') }}
                                                     </option>
 
@@ -138,7 +158,7 @@
                                                 <input id="validation-form-1" type="number" name="estate[area]"
                                                     class="form-control required-field" placeholder="" min="1"
                                                     data-title="المساحة" style="padding-left: 10%;"
-                                                    value="{{ isset($model) ? $model->estate->area : old('estate.area') }}"
+                                                    value="{{ isset($ad) ? $ad->estate->area : old('estate.area') }}"
                                                     required>
                                                 <div class="invalid-feedback">
                                                     @error('estate.area')
@@ -151,7 +171,7 @@
                                             <div class="first">
                                                 <label>الوصف</label>
                                                 <textarea id="update-profile-form-5" name="estate[description]" class="form-control required-field length-field"
-                                                    data-title="الوصف" placeholder="" data-length-min="3" data-length-max="2000" required>{{ isset($model) ? $model->estate->description : old('estate.description') }}</textarea>
+                                                    data-title="الوصف" placeholder="" data-length-min="3" data-length-max="2000" required>{{ isset($ad) ? $ad->estate->description : old('estate.description') }}</textarea>
                                                 <div class="invalid-feedback">
                                                     @error('estate.description')
                                                         {{ $errors->first('estate.description') }}
@@ -170,7 +190,7 @@
                                                     @foreach ($categories as $category)
                                                         <option value="{{ $category->id }}"
                                                             data-check="{{ $category->is_building }}"
-                                                            @isset($model){{ $model->estate->category_id == $category->id ? 'selected' : '' }}@endisset>
+                                                            @isset($ad){{ $ad->estate->category_id == $category->id ? 'selected' : '' }}@endisset>
                                                             {{ $category->name }}</option>
                                                     @endforeach
                                                 </select>
@@ -191,7 +211,7 @@
                                                     <option value=""></option>
                                                     @foreach ($cities as $city)
                                                         <option value="{{ $city->id }}"
-                                                            @isset($model){{ $model->estate->city_id == $city->id ? 'selected' : '' }}@endisset>
+                                                            @isset($ad){{ $ad->estate->city_id == $city->id ? 'selected' : '' }}@endisset>
                                                             {{ $city->name }}</option>
                                                     @endforeach
                                                 </select>
@@ -211,6 +231,11 @@
                                                     class="tom-select w-full required-field" id="neighborhood-select"
                                                     style="width:100%" data-title="واجهة المدينة">
                                                     <option value=""></option>
+                                                    @foreach ($neighborhoods as $neighborhood)
+                                                        <option value="{{ $neighborhood->id }}"
+                                                            @isset($ad){{ $ad->estate->neighborhood_id == $neighborhood->id ? 'selected' : '' }}@endisset>
+                                                            {{ $neighborhood->name }}</option>
+                                                    @endforeach
                                                 </select>
                                                 <div class="invalid-feedback">
                                                     @error('estate.neighborhood')
@@ -253,7 +278,7 @@
                                                     class="form-control required-field" placeholder="" min="1"
                                                     max="50"
                                                     data-title=" {{ __('validation.attributes.bedroom') }}"
-                                                    value="{{ isset($model) ? $model->estate->bedroom : old('estate.bedroom') }}"
+                                                    value="{{ isset($ad) ? $ad->estate->bedroom : old('estate.bedroom') }}"
                                                     required>
                                                 <div class="invalid-feedback">
                                                     @error('estate.bedroom')
@@ -268,7 +293,7 @@
                                                 <input id="validation-form-1" type="number" name="estate[age]"
                                                     class="form-control required-field" placeholder="" min="1"
                                                     max="50" data-title=" {{ __('validation.attributes.age') }}"
-                                                    value="{{ isset($model) ? $model->estate->age : old('estate.age') }}"
+                                                    value="{{ isset($ad) ? $ad->estate->age : old('estate.age') }}"
                                                     required>
                                                 <div class="invalid-feedback">
                                                     @error('estate.age')
@@ -298,7 +323,72 @@
                                         </div>
                                     </div>
                                     <div class="row" id="details">
-
+                                        @foreach ($ad->estate->details as $key => $detail)
+                                            @if ($detail->attribute->type == 'number')
+                                                <div class="col-md-6">
+                                                    <div class="first">
+                                                        <label for="validation-form-1"
+                                                            class="form-label w-full flex flex-col sm:flex-row">
+                                                            {{ $detail->attribute->name }}
+                                                        </label>
+                                                        <input type="hidden"
+                                                            name="details[{{ $key }}][attribute]"
+                                                            value="{{ $detail->attribute->id }}" />
+                                                        <input id="validation-form-1" type="number"
+                                                            name="details[{{ $key }}][value]"
+                                                            class="form-control required-field"
+                                                            data-title="{{ $detail->attribute->name }}" placeholder=""
+                                                            min="1" max="50" required
+                                                            value="{{ $detail->value['value'] }}">
+                                                        <div class="invalid-feedback"></div>
+                                                    </div>
+                                                </div>
+                                            @endif
+                                            @if ($detail->attribute->type == 'string')
+                                                <div class="col-md-6">
+                                                    <div class="first">
+                                                        <label for="validation-form-1"
+                                                            class="form-label w-full flex flex-col sm:flex-row">
+                                                            {{ $detail->attribute->name }}
+                                                        </label>
+                                                        <input type="hidden"
+                                                            name="details[{{ $key }}][attribute]"
+                                                            value="{{ $detail->attribute->id }}" />
+                                                        <input id="validation-form-1" data-length-min="3"
+                                                            data-length-max="120"
+                                                            data-title="{{ $detail->attribute->name }}" type="text"
+                                                            name="details[{{ $key }}][value]"
+                                                            class="form-control required-field length-field"
+                                                            value="{{ $detail->value['value'] }}" placeholder=""
+                                                            required>
+                                                        <div class="invalid-feedback"></div>
+                                                    </div>
+                                                </div>
+                                            @endif
+                                            @if ($detail->attribute->type == 'radio' || $detail->attribute->type == 'select')
+                                                <div class="col-md-6">
+                                                    <div class="first">
+                                                        <label for="city-select"
+                                                            class="form-label">{{ $detail->attribute->name }}</label>
+                                                        <input type="hidden"
+                                                            name="details[{{ $key }}][attribute]"
+                                                            value="{{ $detail->attribute->id }}" />
+                                                        <select data-placeholder="اختر"
+                                                            name="details[{{ $key }}][value]"
+                                                            style="width: 100%"
+                                                            class="tom-select w-full required-field custom-input"
+                                                            data-title="{{ $detail->attribute->name }}">
+                                                            @foreach ($detail->attribute->values as $value)
+                                                                <option value="{{ $value->id }}"
+                                                                    {{ $value->id == $detail->estate_attribute_value_id ? 'selected' : '' }}>
+                                                                    {{ $value->value }}</option>
+                                                            @endforeach
+                                                        </select>
+                                                        <div class="invalid-feedback"></div>
+                                                    </div>
+                                                </div>
+                                            @endif
+                                        @endforeach
                                     </div>
                                     <div class="row">
 
@@ -323,9 +413,10 @@
                                 <div class="aqar-detalis">
                                     <div class="row">
                                         <div class="col-12">
-                                            <input type="hidden" id="lat" name="estate[lat]" value="24.774265" />
+                                            <input type="hidden" id="lat" name="estate[lat]"
+                                                value="{{ $ad->estate->lat }}" />
                                             <input type="hidden" id="long" name="estate[long]"
-                                                value="46.738586" />
+                                                value="{{ $ad->estate->long }}" />
 
                                             <div class="row" style="height:400px;margin-top:5%;">
                                                 <input id="pac-input" class="controls" style="width:50%" type="text"
@@ -345,7 +436,7 @@
                                             <div class="form-group clearfix confim-info">
 
                                                 <a href="javascript:;"
-                                                    class="form-wizard-next-btn float-right form-wizard-submit">نشر
+                                                    class="form-wizard-next-btn float-right form-wizard-submit">تعديل
                                                     الإعلان</a>
                                             </div>
 
@@ -368,7 +459,7 @@
                 </div>
                 <div class="modal-body">
                     <i class="fa-solid fa-check"></i>
-                    <p>تم إضافة إعلانك بنجاح</p>
+                    <p>تم تعديل إعلانك بنجاح</p>
                 </div>
 
             </div>
@@ -377,11 +468,16 @@
 @endsection
 @push('custom-script')
     <script src="{{ asset('front-end/js/image-viewer.js') }}"></script>
+    <script src="{{ asset('front-end/js/video_previewer.js') }}"></script>
     @include('partials.map-scripts')
     <script>
+        $(".custom-input").select2({
+            placeholder: "",
+        });
         const validateImagesCount = () => {
             let hasError = false;
-            if (imgUpload.files.length < 2 || imgUpload.files.length > 10) {
+            let count = imgUpload.files.length + document.querySelectorAll('.wrapper-thumb').length;
+            if (count < 2 || count > 10) {
                 const errorMessage = document.querySelector('#images-error-message');
                 errorMessage.classList.add('d-block');
                 errorMessage.innerHTML = "يجب ان يكون عدد الصور بين 2 و 10"
@@ -652,7 +748,7 @@
                             ${attribute.name}
                         </label>
                         <input type="hidden" name="details[${index}][attribute]" value="${attribute.id}" />
-                        <input id="validation-form-1" data-length-min="3" data-length-max="120 data-title="${attribute.name}"
+                        <input id="validation-form-1" data-length-min="3" data-length-max="120" data-title="${attribute.name}"
                         type="text" name="details[${index}][value]" class="form-control required-field length-field"
                             placeholder=""  required>
                              <div class="invalid-feedback"></div>
