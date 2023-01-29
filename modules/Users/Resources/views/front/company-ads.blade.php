@@ -45,11 +45,11 @@
             <div class="row">
                 @include('ad::front.filter-sidebar')
                 <div class="col-md-8">
-                    <div class="featured-aqars pagination">
+                    <div class="featured-aqars pagination" id="result-ads">
                         <div class="row" style="width:100%">
-                            @foreach ($ads as $ad)
+                            {{-- @foreach ($ads as $ad)
                                 @include('ad::front.ad-component')
-                            @endforeach
+                            @endforeach --}}
 
                         </div>
                     </div>
@@ -71,7 +71,13 @@
     </script>
     <script src="{{ asset('front-end/js/rSlider.min.js') }}"></script>
 
+    @include('ad::front.ads-builder')
+
     <script src="{{ asset('front-end/js/rangeSliderHelpers.js') }}"></script>
     <script src="{{ asset('front-end/js/rangeSliderFilter.js') }}"></script>
     <script src="{{ asset('front-end/js/adFilter.js') }}"></script>
+    @include('ad::front.map-filter-scripts')
+    <script>
+        getAds(false);
+    </script>
 @endpush

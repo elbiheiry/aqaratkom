@@ -98,6 +98,7 @@
         integrity="sha512-WFN04846sdKMIP5LKNphMaWzU7YpMyCU245etK3g/2ARYbPK9Ub18eG+ljU96qKRCWh+quCY7yefSmlkQw1ANQ=="
         crossorigin="anonymous" referrerpolicy="no-referrer"></script>
     <script src="{{ asset('front-end/js/adFilter.js') }}"></script>
+    @include('ad::front.ads-builder')
     @include('ad::front.map-filter-scripts')
     <script>
         const adsContainer = document.querySelector('#result-ads');
@@ -152,75 +153,5 @@
                 getAds();
             })
         }
-    </script>
-    <script>
-        const buildAds = (ads) => {
-            const adsContainerResults = document.querySelector('#result-ads .row');
-            const adsHtml = ads.map(ad => {
-                return `
-                                                    <div class="col-md-6" id="favorite-${ad.uuid}">
-                                        <div class="feat">
-                                            <div class="photo">
-                                                <a href="${ad.link}">
-                                                <img src="${ad.estate.media[0].url}" class="photo" />
-                                                 </a>
-                                            </div>
-                                            <div class="info">
-                                                <ul>
-                                                    <li>
-                                                        <div class="first">
-                                                            <p>${ad.estate.title}</p>
-                                                        </div>
-                                                        <div class="second">
-                                                            <i class="fa-regular fa-eye"></i>
-                                                            <span> ${ad.views}</span>
-                                                        </div>
-                                                    </li>
-                                                    <li>
-                                                        <div class="first">
-                                                            <img
-                                                                src=" {{ asset('front-end/images/icons/place.png') }}" />
-                                                            <span>
-                                                                 ${ad.estate.address}
-                                                            </span>
-                                                        </div>
-                                                        <div class="second">
-                                                            <h2> ${ad.price} ريال</h2>
-                                                        </div>
-                                                    </li>
-                                                    <li>
-                                                        <div class="first">
-                                                            <img
-                                                                src=" {{ asset('front-end/images/icons/plans.png') }}" />
-
-                                                            <span> ${ad.estate.area}  متر</span>
-                                                        </div>
-                                                        <div class="second">
-                                                            <img
-                                                                src=" {{ asset('front-end/images/icons/plans.png') }}" />
-
-                                                            <span> ${ad.estate.bedroom} غرف</span>
-                                                        </div>
-                                                        <div class="second">
-                                                            <img
-                                                                src=" {{ asset('front-end/images/icons/time.png') }}" />
-
-                                                            <span> ${ad.accepted_at}</span>
-                                                        </div>
-                                                    </li>
-                                                </ul>
-                                                <a href="${ad.link}"
-                                                    class="watch-details">
-                                                    مشاهدة تفاصيل الإعلان
-                                                    <i class="fa-solid fa-arrow-left"></i>
-                                                </a>
-                                            </div>
-                                        </div>
-                                    </div>
-                `
-            }).join('');
-            adsContainerResults.innerHTML = adsHtml;
-        }
-        // getAds();
     </script>
 @endpush
