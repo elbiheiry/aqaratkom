@@ -40,16 +40,21 @@ const setFilters = () => {
     setSliderAttributes(pricesSlider, searchFormArray.prices);
     setSliderAttributes(areaSlider, searchFormArray.area);
 };
+const isCompany = () => location.href.search("company") > -1;
+if (isCompany()) {
+    const pathSplit = location.pathname.split("/");
+    searchForm.company = pathSplit[pathSplit.length - 1];
+}
 /* chnage functions section*/
 const changeType = (type) => {
     searchForm.type = type;
-    getAds();
+    getAds(!isCompany());
 };
 const changeFurniture = (status) => {
     searchForm.is_furniture = !!status;
 
     setFurnitureFilter();
-    getAds();
+    getAds(!isCompany());
 };
 const changeArrayFilter = (arrayName, value) => {
     if (searchFormArray[arrayName].indexOf(value) > -1) {
@@ -57,22 +62,22 @@ const changeArrayFilter = (arrayName, value) => {
             (item) => item != value
         );
     } else searchFormArray[arrayName].push(value);
-    getAds();
+    getAds(!isCompany());
 };
 
 function changeAgeFilter(event) {
     const buttonDataset = event.target.dataset;
     searchFormArray.age = [buttonDataset.min, buttonDataset.max];
-    getAds();
+    getAds(!isCompany());
 }
 const changeNeighborhood = () => {
     searchForm.neighborhood = neighborhoodSelect.value;
     searchForm.city = city.value;
-    getAds();
+    getAds(!isCompany());
 };
 const changeOrder = () => {
     searchForm.sort = sortSelect.value;
-    getAds();
+    getAds(!isCompany());
 };
 
 /*set functions section*/

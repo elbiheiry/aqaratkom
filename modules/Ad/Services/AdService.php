@@ -22,6 +22,7 @@ use Modules\Estate\Filters\Area;
 use Modules\Estate\Filters\Bedroom;
 use Modules\Estate\Filters\Category;
 use Modules\Estate\Filters\City;
+use Modules\Estate\Filters\CompanyFilter;
 use Modules\Estate\Filters\Furniture;
 use Modules\Estate\Filters\Map;
 use Modules\Estate\Filters\Neighborhood;
@@ -102,7 +103,8 @@ class AdService
                 SortArea::class,
                 Price::class,
                 Recent::class,
-                Map::class
+                Map::class,
+                CompanyFilter::class
             ])
             ->thenReturn();
     }
