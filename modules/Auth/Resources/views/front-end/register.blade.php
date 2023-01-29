@@ -58,8 +58,8 @@
                         @csrf
 
                         <div class="first" style="margin-bottom: 50px;">
-                            <button type="button" id="submitButton" onclick="showForm()" class="form-control verify-btn"
-                                disabled>رمز
+                            <button type="button" id="submitButton" onclick="showForm()"
+                                class="form-control verify-btn">رمز
                                 التحقق</button>
                         </div>
                         <p class="haveAccount" id="timer-code">
@@ -110,8 +110,9 @@
                                 <div class="first">
                                     <label for="phone">رقم الجوال</label>
                                     <input type="text" class="phone-input form-control" placeholder="" id="phone"
-                                        name="phone" disabled />
-                                    <input type="hidden" class="phone-input" name="phone" value="" />
+                                        name="phone" disabled value="{{ old('phone') }}" />
+                                    <input type="hidden" class="phone-input" name="phone"
+                                        value="{{ old('phone') }}" />
                                     <i class="fa-solid fa-phone-volume"></i>
                                     <p class="country">
                                         +966
@@ -129,7 +130,7 @@
                                         @enderror
                                     </div>
                                 </div>
-                                <input type="hidden" class="code" name="otp" value="" />
+                                <input type="hidden" class="code" name="otp" value="{{ old('otp') }}" />
                                 <div class="first">
                                     <label for="inputpass">كلمة المرور</label>
                                     <input type="password" placeholder="" id="inputpass" name="password"
@@ -159,14 +160,17 @@
                                     </div>
                                 </div>
                                 <div class="form-check">
-                                    <input class="form-check-input" type="checkbox" value="" id="flexCheckDefault"
-                                        required />
+                                    <input class="form-check-input " type="checkbox" value=""
+                                        id="flexCheckDefault" />
                                     <label class="form-check-label" for="flexCheckDefault">
                                         بتسجل العضوية أنت توافق علي
                                         <a href="#">الشروط والأحكام</a>
                                         و
                                         <a href="#">سياسة الخصوصيه</a>
                                     </label>
+                                    <div class="invalid-feedback" id="check-error-message">
+
+                                    </div>
                                 </div>
                                 <div class="first">
                                     <input type="submit" value="انشاء الحساب" class="form-control" />
@@ -204,9 +208,10 @@
                                         +966
                                         <img src="{{ asset('front-end/images/flag.png') }}" />
                                     </p>
-                                    <input type="hidden" class="phone-input" name="phone" value="" />
+                                    <input type="hidden" class="phone-input" name="phone"
+                                        value="{{ old('phone') }}" />
                                 </div>
-                                <input type="hidden" class="code" name="otp" value="" />
+                                <input type="hidden" class="code" name="otp" value="{{ old('otp') }}" />
                                 {{-- <div class="first">
                                     <label for="advertise">رقم السجل التجارى</label>
                                     <input type="text" placeholder="" id="advertise"
@@ -266,6 +271,9 @@
                                         و
                                         <a href="#">سياسة الخصوصيه</a>
                                     </label>
+                                    <div class="invalid-feedback" id="check-error-message">
+
+                                    </div>
                                 </div>
                                 <div class="first">
                                     <input type="submit" value="انشاء الحساب" class="form-control" />
@@ -299,7 +307,7 @@
         let errorStatus = false;
         let currentTab = 'customer';
         const changeTimer = () => {
-            let time = 120;
+            let time = 60;
             sendCodeBtn.disabled = true;
             const timer = setInterval(() => {
                 time--;
@@ -362,18 +370,21 @@
             let emailInput = currentForm.querySelector('#email');
             let passwordInput = currentForm.querySelector('#inputpass');
             let confirmPasswordInput = currentForm.querySelector('#confirmpass');
+            let checkInput = currentForm.querySelector('#flexCheckDefault');
             // let advertisementInput = currentForm.querySelector('#advertise');
             // let advertisementMessage = currentForm.querySelector('#advertisement-error-message');
             let nameErrorMessage = currentForm.querySelector('#name-error-message');
             let emailErrorMessage = currentForm.querySelector('#email-error-message');
             let passwordErrorMessage = currentForm.querySelector('#password-error-message');
             let confirmPasswordErrorMessage = currentForm.querySelector('#password-confirmation-error-message');
+            let checkErrorMessage = currentForm.querySelector('#check-error-message');
 
             let errorStatuses = {
                 name: false,
                 email: false,
                 password: false,
                 confirmPassword: false,
+                check: false,
                 // advertisement: false
             }
             if (!isValidLength(nameInput.value, 3, 120)) {
@@ -398,9 +409,9 @@
                 emailErrorMessage.innerHTML = "";
                 errorStatuses.email = false;
             }
-            if (!isValidLength(passwordInput.value, 3, 120)) {
+            if (!isValidLength(passwordInput.value, 8, 120)) {
                 passwordInput.classList.add('is-invalid');
-                passwordErrorMessage.innerHTML = "يجب ان يكون كلمة المرور اكثر من 3 احرف واقل من ١٢٠ حرف";
+                passwordErrorMessage.innerHTML = "يجب ان يكون كلمة المرور اكثر من 8 احرف واقل من ١٢٠ حرف";
                 passwordErrorMessage.classList.add('d-block');
                 errorStatuses.password = true;
             } else {
@@ -409,9 +420,9 @@
                 passwordErrorMessage.innerHTML = "";
                 errorStatuses.password = false;
             }
-            if (!isValidLength(confirmPasswordInput.value, 3, 120)) {
+            if (!isValidLength(confirmPasswordInput.value, 8, 120)) {
                 confirmPasswordInput.classList.add('is-invalid');
-                confirmPasswordErrorMessage.innerHTML = "يجب ان يكون تاكيد كلمة المرور اكثر من 3 احرف واقل من ١٢٠ حرف";
+                confirmPasswordErrorMessage.innerHTML = "يجب ان يكون تاكيد كلمة المرور اكثر من 8 احرف واقل من ١٢٠ حرف";
                 confirmPasswordErrorMessage.classList.add('d-block');
                 errorStatuses.confirmPassword = true;
             } else {
@@ -430,6 +441,17 @@
                 confirmPasswordErrorMessage.classList.remove('d-block');
                 confirmPasswordErrorMessage.innerHTML = "";
                 errorStatuses.confirmPassword = false;
+            }
+            if (!checkInput.checked) {
+                checkInput.classList.add('is-invalid');
+                checkErrorMessage.innerHTML = "يجب الموافقة على الشروط والاحكام";
+                checkErrorMessage.classList.add('d-block');
+                errorStatuses.check = true;
+            } else {
+                checkInput.classList.remove('is-invalid');
+                checkErrorMessage.innerHTML = "";
+                checkErrorMessage.classList.remove('d-block');
+                errorStatuses.check = false;
             }
             // if (advertisementInput) {
             //     if (currentTab == 'company' && !isValidLength(advertisementInput.value, 3, 120)) {
