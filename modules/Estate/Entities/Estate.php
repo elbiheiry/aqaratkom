@@ -4,6 +4,7 @@ namespace Modules\Estate\Entities;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Modules\Ad\Entities\Ad;
 use Modules\Auction\Entities\Auction;
 use Modules\Category\Entities\Category;
 use Modules\City\Entities\City;
@@ -58,5 +59,9 @@ class Estate extends Model
     public function auction()
     {
         return $this->hasOne(Auction::class);
+    }
+    public function ad()
+    {
+        return $this->hasOne(Ad::class);
     }
 }

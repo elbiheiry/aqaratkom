@@ -658,7 +658,7 @@
                             ${attribute.name}
                         </label>
                         <input type="hidden" name="details[${index}][attribute]" value="${attribute.id}" />
-                        <input id="validation-form-1" data-length-min="3" data-length-max="120 data-title="${attribute.name}"
+                        <input id="validation-form-1" data-length-min="3" data-length-max="120" data-title="${attribute.name}"
                         type="text" name="details[${index}][value]" class="form-control required-field length-field"
                             placeholder=""  required>
                              <div class="invalid-feedback"></div>

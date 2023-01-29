@@ -10,11 +10,13 @@ use Illuminate\Routing\Controller;
 use Modules\Ad\DataTransferObject\AdDto;
 use Modules\Ad\Entities\Ad;
 use Modules\Ad\Http\Requests\AdStoreRequest;
+use Modules\Ad\Http\Requests\AdUpdateRequest;
 use Modules\Ad\Http\Requests\Api\AdFilterRequest;
 use Modules\Ad\Services\AdService;
 use Modules\Category\Entities\Category;
 use Modules\City\Entities\City;
 use Modules\Estate\DataTransferObject\EstateDto;
+use Modules\Estate\Entities\EstateMedia;
 use Modules\Media\DataTransferObject\MediaDto;
 use Modules\Media\Services\MediaService;
 
@@ -87,6 +89,7 @@ class AdsUserController extends Controller
     {
         $ad->load([
             'estate',
+            'estate.city:id',
             'estate.category',
             'estate.details' => fn ($query) => $query->select(['estate_id', 'estate_attribute_id', 'estate_attribute_value_id', 'value']),
             'estate.details.attribute' => fn ($query) => $query->select(['id', 'name', 'type', 'unit']),
@@ -95,8 +98,8 @@ class AdsUserController extends Controller
         ]);
         $categories = Category::select(['id', 'name', 'is_building'])->get();
         $cities = City::select(['id', 'name'])->get();
-        $model = $ad;
-        return view('ad::front.edit', compact('cities', 'categories', 'ad'));
+        $neighborhoods = $ad->estate->city->neighborhoods()->select(['id', 'name'])->get();
+        return view('ad::front.edit', compact('cities', 'categories', 'ad', 'neighborhoods'));
     }
 
     /**
@@ -105,9 +108,21 @@ class AdsUserController extends Controller
      * @param int $id
      * @return Renderable
      */
-    public function update(Request $request, $id)
+    public function update(AdUpdateRequest $request, Ad $ad)
     {
-        //
+        $media = [];
+        foreach ($request->file('media') as $file) {
+            $mediaDto = new MediaDto($file, 'media');
+            $media[] = $this->mediaService->create($mediaDto)->uuid;
+        }
+        $adDto = new AdDto($request->get('type'), $request->get('price'), $ad->owner);
+        $estateDto = new EstateDto(
+            $request->get('estate'),
+            $request->get('details') ?? [],
+            $media
+        );
+        $this->adService->createOrUpdate($adDto, $estateDto, $ad);
+        return \redirect()->route('front.profile.ads');
     }
 
     /**
@@ -119,6 +134,13 @@ class AdsUserController extends Controller
     {
         $ad->delete();
     }
+    public function destroyMedia($media)
+    {
+        $media = EstateMedia::where('uuid', $media)->with(['estate:id', 'estate.ad:estate_id,user_id'])->firstOrFail();
+        $this->adService->isAdOwner($media->estate->ad);
+        $media->delete();
+    }
+
     public function active(Ad $ad)
     {
         $this->adService->isAdOwner($ad);
