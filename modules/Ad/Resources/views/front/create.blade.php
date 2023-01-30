@@ -1,5 +1,11 @@
 @extends('front-end.main')
-
+@push('custom-style')
+    <style>
+        .form-wizard .form-control {
+            padding-left: 15px;
+        }
+    </style>
+@endpush
 @section('content')
     <section class="wizard-section">
         <div class="container">
@@ -20,7 +26,7 @@
                                         <span>2</span>
                                         <h1>تفاصيل العقار</h1>
                                     </li>
-                                    <li data-validation="static-details">
+                                    <li data-validation="static-details-second">
                                         <span>3</span>
                                         <h1>مواصفات العقار</h1>
                                     </li>
@@ -248,7 +254,7 @@
                                 </div>
                             </fieldset>
                             <fieldset class="wizard-fieldset">
-                                <div class="aqar-detalis">
+                                <div class="aqar-detalis static-details-second">
                                     <h2>موصفات العقار</h2>
                                     <div class="row">
                                         <div class="col-md-6 hidden" id="bedroom-input">
@@ -387,7 +393,8 @@
     <script>
         const validateImagesCount = () => {
             let hasError = false;
-            if (imgUpload.files.length < 2 || imgUpload.files.length > 10) {
+            count = imgUpload.files.length + document.querySelector('#video_uploader').files.length;
+            if (count < 2 || count > 10) {
                 const errorMessage = document.querySelector('#images-error-message');
                 errorMessage.classList.add('d-block');
                 errorMessage.innerHTML = "يجب ان يكون عدد الصور بين 2 و 10"
@@ -405,19 +412,24 @@
 
             return hasError;
         };
-        const validateStaticDetails = () => {
-            const staticDetails = document.querySelectorAll('.static-details .required-field');
+        const validateStaticDetails = (isSecond = false) => {
+            const query = isSecond ? '.static-details-second' : '.static-details'
+            const staticDetails = document.querySelectorAll(`${query} .required-field`);
             let hasError = false;
+
             staticDetails.forEach((detail) => {
+                let errorMessage = detail.parentNode.querySelector('.invalid-feedback');
                 if (detail.value === '') {
-                    let errorMessage = detail.parentNode.querySelector('.invalid-feedback');
                     errorMessage.classList.add('d-block');
                     errorMessage.innerHTML = `هذا الحقل ${detail.dataset.title} مطلوب`;
                     hasError = true;
                     detail.classList.add('is-invalid');
+                } else {
+                    errorMessage.classList.remove('d-block');
+                    detail.classList.remove('is-invalid');
                 }
             });
-            const lengthInputs = document.querySelectorAll('.static-details .length-field');
+            const lengthInputs = document.querySelectorAll(`${query} .length-field`);
             lengthInputs.forEach((input) => {
                 let min = input.dataset.lengthMin;
                 let max = input.dataset.lengthMax;
@@ -428,6 +440,9 @@
                         `يجب ان يكون ${input.dataset.title} اكبر من ${min} حروف واقل من ${max} حروف`;
                     hasError = true;
                     input.classList.add('is-invalid');
+                } else {
+                    errorMessage.classList.remove('d-block');
+                    input.classList.remove('is-invalid');
                 }
             });
             return hasError;
@@ -435,6 +450,7 @@
         const validationMethods = {
             image: validateImagesCount,
             "static-details": validateStaticDetails,
+            "static-details-second": validateStaticDetails,
             "default": () => false
         }
         // click on next button
@@ -455,7 +471,8 @@
                     jQuery(this).siblings(".wizard-form-error").slideUp();
                 }
             });
-            nextWizardStep = !validationMethods[currentActiveStep[0].dataset.validation]();
+            nextWizardStep = !validationMethods[currentActiveStep[0].dataset.validation](currentActiveStep[0]
+                .dataset.validation == 'static-details-second');
 
             if (nextWizardStep) {
                 next.parents(".wizard-fieldset").removeClass("show", "400");
