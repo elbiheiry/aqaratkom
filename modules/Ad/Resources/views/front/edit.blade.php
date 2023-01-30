@@ -12,7 +12,6 @@
             <div class="row no-gutters">
                 <div class="col-md-12">
                     <div class="form-wizard">
-                        {{ dump($errors) }}
                         <form action="{{ route('front.ad.update', ['ad' => $ad->uuid]) }}" id="submitForm" method="post"
                             role="form" enctype="multipart/form-data">
                             @csrf
