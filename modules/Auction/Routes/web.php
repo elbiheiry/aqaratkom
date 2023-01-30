@@ -31,4 +31,6 @@ Route::prefix('dashboard')->name('dashboard.')
 
 Route::name('front.')->group(function () {
     Route::resource('auction', FrontAuctionController::class)->only(['index', 'show']);
+    Route::get('auction/{auction}/bid', [FrontAuctionController::class, 'bid'])->name('auction.bid.show')->middleware('auth');
+    Route::post('auction/{auction}/bid', [FrontAuctionController::class, 'participant'])->name('auction.bid.store')->middleware('auth');
 });

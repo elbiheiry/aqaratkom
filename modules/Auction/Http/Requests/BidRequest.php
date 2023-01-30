@@ -30,4 +30,14 @@ class BidRequest extends FormRequest
     {
         return true;
     }
+    /**
+     * Prepare the data for validation.
+     *
+     * @return void
+     */
+    protected function prepareForValidation()
+    {
+        str_contains($this->phone, '+966') ?: $this->phone = '+966' . $this->phone;
+        $this->merge(['phone' => $this->phone]);
+    }
 }
