@@ -95,12 +95,5 @@
             })
         }
         loadTimers();
-        document.querySelectorAll('.page-link').forEach((link) => {
-            link.href = "javascript:;";
-            console.log(link.innerText);
-        });
-        const loadData = (page = 1) => {
-
-        }
     </script>
 @endpush

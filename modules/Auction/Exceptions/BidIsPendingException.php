@@ -4,6 +4,7 @@ namespace Modules\Auction\Exceptions;
 
 use Exception;
 use Illuminate\Http\Response;
+use Illuminate\Validation\ValidationException;
 
 class BidIsPendingException extends Exception
 {
@@ -15,6 +16,11 @@ class BidIsPendingException extends Exception
 
     public function render()
     {
-        return response(["message" => __('messages.request_is_not_approved_yet')], Response::HTTP_BAD_REQUEST);
+        if (\request()->isJson())
+            return response(["message" => __('messages.request_is_not_approved_yet')], Response::HTTP_BAD_REQUEST);
+        else
+            throw ValidationException::withMessages([
+                'amount' => __('messages.request_is_not_approved_yet')
+            ]);
     }
 }

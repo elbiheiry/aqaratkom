@@ -39,7 +39,7 @@ class BidStoreRequest extends FormRequest
     {
 
         $this->phone = \str_replace('+9665', '', $this->phone);
-        $this->phone = '+9665' . $this->phone;
+        $this->phone = '+966' . $this->phone;
         $this->merge(['phone' => $this->phone]);
     }
 }
