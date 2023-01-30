@@ -111,10 +111,11 @@ class AdsUserController extends Controller
     public function update(AdUpdateRequest $request, Ad $ad)
     {
         $media = [];
-        foreach ($request->file('media') as $file) {
-            $mediaDto = new MediaDto($file, 'media');
-            $media[] = $this->mediaService->create($mediaDto)->uuid;
-        }
+        if ($request->has('media'))
+            foreach ($request->file('media') as $file) {
+                $mediaDto = new MediaDto($file, 'media');
+                $media[] = $this->mediaService->create($mediaDto)->uuid;
+            }
         $adDto = new AdDto($request->get('type'), $request->get('price'), $ad->owner);
         $estateDto = new EstateDto(
             $request->get('estate'),
