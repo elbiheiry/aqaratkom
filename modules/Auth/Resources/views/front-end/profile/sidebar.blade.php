@@ -19,8 +19,8 @@
                                 </a>
                             </li>
                             <li class="nav-item" role="presentation">
-                                <a class="nav-link {{ request()->routeIs('front.change-data.show') ? 'active' : '' }}"
-                                    href="#">
+                                <a class="nav-link {{ request()->routeIs('front.profile.bids') ? 'active' : '' }}"
+                                    href="{{ route('front.profile.bids') }}">
                                     <img src="{{ asset('front-end/images/icons/user.png') }}">
                                     مزايداتي
                                 </a>

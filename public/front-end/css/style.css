@@ -2783,7 +2783,7 @@ datalist {
 .allMzads .myMzad .building {
   padding-top: 15px;
 }
-.allMzads .myMzad .bottom-button button {
+.allMzads .myMzad .bottom-button a {
   background: #ff881b17 0% 0% no-repeat padding-box;
   border: 0.5px solid #ff881b;
   border-radius: 5px;
@@ -2792,6 +2792,7 @@ datalist {
   line-height: 35px;
   width: 100%;
   color: #ff881b;
+  display: block;
 }
 .allMzads .myMzad .bottom-button {
   padding: 10px 10px;
