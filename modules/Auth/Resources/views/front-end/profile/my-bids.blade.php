@@ -508,6 +508,7 @@
     @endsection
 
     @push('custom-script')
+        <script src="{{ asset('front-end/js/auction-multiple-timers.js') }}"></script>
         <script src="{{ asset('front-end/js/clipboard.js') }}"></script>
         <script>
             let tab = 'pending';
@@ -569,7 +570,7 @@
                     } else {
                         removeLoaderButton();
                     }
-
+                    loadTimers();
                 }).catch((error) => {
                     console.log(error);
                 });
