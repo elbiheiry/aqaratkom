@@ -16,6 +16,7 @@ use Modules\Auction\Http\Controllers\Admin\AuctionBidController;
 use Modules\Auction\Http\Controllers\Admin\AuctionController;
 use Modules\Auction\Http\Controllers\Admin\BidRequestController;
 use Modules\Auction\Http\Controllers\Front\AuctionController as FrontAuctionController;
+use Modules\Auction\Http\Controllers\Front\BidController;
 
 Route::prefix('dashboard')->name('dashboard.')
     ->middleware(['auth', 'role:admin', 'permission:manage-auctions'])
@@ -31,6 +32,10 @@ Route::prefix('dashboard')->name('dashboard.')
 
 Route::name('front.')->group(function () {
     Route::resource('auction', FrontAuctionController::class)->only(['index', 'show']);
-    Route::get('auction/{auction}/bid', [FrontAuctionController::class, 'bid'])->name('auction.bid.show')->middleware('auth');
-    Route::post('auction/{auction}/bid', [FrontAuctionController::class, 'participant'])->name('auction.bid.store')->middleware('auth');
+    Route::middleware('auth')->group(function () {
+        Route::get('user/bids-ajax', [BidController::class, 'ajax'])->name('user.bids');
+        Route::get('auction/{auction}/bid', [BidController::class, 'create'])->name('auction.bid.show');
+        Route::post('auction/{auction}/bid', [BidController::class, 'store'])->name('auction.bid.store');
+        Route::get('auction/{auction}/bid-edit', [BidController::class, 'edit'])->name('auction.bid.edit');
+    });
 });

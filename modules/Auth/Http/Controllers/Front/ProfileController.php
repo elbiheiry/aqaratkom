@@ -26,6 +26,10 @@ class ProfileController extends Controller
     {
         return view('auth::front-end.profile.my-ads');
     }
+    public function bids()
+    {
+        return view('auth::front-end.profile.my-bids');
+    }
     public function showChangeDataForm()
     {
         return \view('auth::front-end.profile.change-data');
