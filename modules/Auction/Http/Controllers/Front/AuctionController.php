@@ -64,11 +64,6 @@ class AuctionController extends Controller
         $bidDto = new BidDto($request);
         $bid = $bidService->createOrUpdate($auction, $bidDto);
         return \redirect()->route('front.auction.show', $auction->uuid);
-        // $auction->load([
-        //     'estate.details',
-        //     'estate.details.attribute',
-        //     'estate.details.attributeValue',
-        // ]);
-        // return view('auction::front.participant', compact('auction'));
     }
+    
 }
