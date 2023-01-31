@@ -12,8 +12,11 @@ use Modules\Ad\Enums\AdTypeEnum;
 use Modules\Auth\Entities\User;
 use Modules\Estate\Entities\Estate;
 use Illuminate\Support\Str;
+use Spatie\Sitemap\Contracts\Sitemapable;
 
-class Ad extends Model
+use Spatie\Sitemap\Tags\Url;
+
+class Ad extends Model implements Sitemapable
 {
     use HasFactory;
 
@@ -119,6 +122,10 @@ class Ad extends Model
     public function scopeStatus(Builder $query, string $status): Builder
     {
         return $query->where('status', $status);
+    }
+    public function toSitemapTag(): \Spatie\Sitemap\Tags\Url|array|string
+    {
+        return route('front.aqar.show', ['ad' => $this->uuid]);
     }
     // protected static function newFactory()
     // {
