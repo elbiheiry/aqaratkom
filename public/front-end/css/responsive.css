@@ -1,183 +1,279 @@
-@media(max-width:767px) {
-    .navbar-toggler {
-        color: #fff;
-        border: 1px solid #fff;
-    }
-    .navbar-toggler:focus {
-        box-shadow: none;
-    }
-    .top-header .parent {
-        display: block !important;
-        text-align: center;
-    }
-    .top-header .contact-info,
-    .top-header .social ul {
-        justify-content: center;
-    }
-    .slider p {
-        font-size: 18px;
-    }
-    .slider h1 {
-        font-size: 25px;
-    }
-    .about-us .bottom ul {
-        right: 0px;
-    }
-    .about-us .bottom .info {
-        display: none;
-    }
-    .about-us .our-goals {
-        margin-top: 50px;
-    }
-    .about-us .our-goals .parent {
-        display: block;
-        text-align: center;
-    }
-    .about-us .our-goals .nav {
-        flex-wrap: nowrap;
-    }
-    .nav-pills .nav-item {
-        margin-right: 5px;
-    }
-    .statstics .feature {
-        margin-bottom: 40px;
-    }
-    .newletters {
-        display: block !important;
-    }
-    .newletters .help {
-        width: 100%;
-    }
-    .newletters .send {
-        padding-top: 20px;
-    }
-    .owl-carousel .owl-item img {
-        margin: auto;
-    }
-    .newletters .sign p {
-        padding-bottom: 20px;
-    }
-    .navbar-light .navbar-nav .nav-link {
-        text-align: center;
-    }
-    .navbar .quate a {
-        margin: auto;
-    }
-    .about-us .our-goals .parent .content {
-        margin-left: 0px;
-    }
-    .top-footer {
-        padding-top: 30px;
-        padding-bottom: 30px;
-    }
-    .top-footer .links h2,
-    .top-footer .contact-us h2 {
-        margin-top: 30px;
-        margin-bottom: 20px;
-    }
-    .top-footer .contact-us .parent {
-        margin-bottom: 10px;
-    }
-    .benefits {
-        padding-top: 0px;
-        padding-bottom: 30px;
-    }
-    .slider {
-        min-height: auto;
-        padding-top: 70px;
-        padding-bottom: 70px;
-        position: relative;
-    }
-    .slider .all {
-        display: block;
-        height: auto;
-    }
-    .owl-carousel .owl-dots {
-        position: absolute;
-        left: 50%;
-        transform: translateX(-50%);
-        bottom: -30%;
-    }
-    .benefits .second {
-        margin-left: 10px;
-    }
-    .benefits .photo {
-        width: 50%;
-    }
-    .clients {
-        padding-top: 0px;
-    }
-    .contact-with .parent .photo {
-        width: 50%;
-    }
-    .letter-contact {
-        padding-bottom: 40px;
-    }
-    .contact-with {
-        padding-top: 35px;
-        padding-bottom: 35px;
-    }
-    .about-company ul {
-        display: block !important;
-        margin: auto;
-        margin-bottom: 50px;
-    }
-    .about-company .words ul li:first-of-type {
-        margin-right: 0px;
-    }
-    .about-company .words ul li a {
-        display: table;
-        margin: auto;
-        margin-bottom: 20px;
-    }
+@media (max-width: 767px) {
+  .navbar-toggler {
+    color: #fff;
+    border: 1px solid #fff;
+  }
+  .navbar-toggler:focus {
+    box-shadow: none;
+  }
+
+  .navbar-light .navbar-nav .nav-link {
+    text-align: center;
+  }
+  .btn-close {
+    display: block;
+  }
+  .main-content {
+    width: 90%;
+    height: auto;
+    padding: 10px;
+    border-radius: 20px;
+    padding-bottom: 0px;
+  }
+  .offcanvas {
+    flex-direction: column;
+    height: 100%;
+    background-color: var(--primary-color);
+    padding-top: 50px;
+  }
+  .top-footer {
+    overflow: hidden;
+  }
+  .main-content h2 {
+    font-size: 18px;
+    text-align: center;
+  }
+  .main-content p {
+    font-size: 16px;
+  }
+  .main-search .main-content .content {
+    width: 90%;
+  }
+  .link-style-small {
+    margin: auto;
+    margin-top: 20px;
+  }
+  .the-title {
+    display: block;
+    text-align: center;
+  }
+  .add-aqar p {
+    max-width: 100%;
+    text-align: center;
+  }
+  .add-aqar .first a {
+    margin: auto;
+    margin-top: 25px;
+    margin-bottom: 25px;
+  }
+  .featured-aqars {
+    padding-bottom: 50px;
+  }
+  .downloadNow .second {
+    position: static;
+  }
+  .top-footer .parent {
+    flex-wrap: wrap;
+  }
+  .top-footer .parent .social {
+    margin: auto;
+    margin-bottom: 15px;
+  }
+  .top-footer .parent .pages ul {
+    flex-wrap: wrap;
+    text-align: center;
+    justify-content: center;
+  }
+  .main-content input {
+    font-size: 14px;
+  }
+  .navbar-light .navbar-nav {
+    margin-top: 30px;
+  }
+  .navbar-light .navbar-nav .nav-link {
+    color: #fff;
+    padding-bottom: 25px;
+    font-size: 20px;
+  }
+  .btn-close {
+    background-image: none;
+    opacity: 1;
+    position: absolute;
+    left: 10%;
+  }
+  .fa-xmark {
+    color: #fff;
+    font-size: 30px;
+  }
+  .navbar-nav .nav-item span {
+    bottom: 60px;
+  }
+  .navbar .actions ul .login a {
+    background-color: var(--secondary-color);
+    color: #fff;
+  }
+  .navbar .actions ul {
+    justify-content: space-around;
+  }
+  .main-content p {
+    padding-bottom: 15px;
+  }
+  .main-content h2 {
+    padding-bottom: 5px;
+  }
+  .featured-aqars .feat {
+    width: 100%;
+  }
+  .featured-aqars .feat .photo img {
+    width: 100%;
+  }
+  .navbar .actions .dropdown a {
+    color: #fff;
+  }
+  .navbar .actions .dropdown {
+    margin-left: 25px;
+    margin-top: 15px;
+  }
+  .aqar-company .owl-theme .owl-nav {
+    display: none;
+  }
+  .myProfile .addAdsData {
+    margin-top: 25px;
+  }
+  .myProfile .addAdsData .nav-pills .nav-item {
+    margin-left: 0px;
+  }
+  .myProfile .addAdsData .ads-filter button {
+    margin-top: 25px;
+  }
+  .myProfile .addAdsData .ads-filter .parent .photo {
+    margin-top: 15%;
+  }
+  .myProfile .personal-data .nav-item {
+    width: 50%;
+  }
+  .myProfile .personal-data .nav {
+    display: flex;
+  }
+  .allMzads .single-mzad .building .types {
+    margin-bottom: 15px;
+  }
+  .allMzads .myMzad {
+    text-align: center;
+  }
+  .allMzads .single-mzad .some-details .finish ul {
+    justify-content: center;
+    margin-top: 15px;
+  }
+  .company-data {
+    padding-top: 20px;
+  }
+  .myProfile .company-data .photo {
+    margin: auto;
+    display: table;
+    margin-top: 0px;
+  }
+  .myProfile .editPersonalData h2 {
+    padding-top: 20px;
+    padding-bottom: 20px;
+  }
+  .myProfile .editPersonalData input[type='submit'] {
+    display: table;
+    margin: auto;
+  }
+  .myProfile,
+  .company-subscripe {
+    padding-bottom: 20px;
+  }
+  .register .parent {
+    display: block !important;
+  }
+  .register .parent .fill-data .enroll {
+    margin: 50px 20px 40px 20px;
+  }
+  .form-wizard-steps h1 {
+    font-size: 12px;
+  }
+  .form-wizard .form-wizard-previous-btn,
+  .form-wizard .form-wizard-next-btn {
+    width: 100%;
+  }
+  .upFilter .search {
+    margin-bottom: 20px;
+  }
+  .upFilter .list {
+    margin-top: 20px;
+    width: 100%;
+  }
 }
 
-@media(min-width:768px) and (max-width:991px) {
-    .newletters {
-        display: block !important;
-    }
-    .newletters .help {
-        width: 100%;
-    }
-    .newletters .send {
-        padding-top: 20px;
-    }
-    .owl-carousel .owl-item img {
-        margin: auto;
-    }
-    .newletters .sign p {
-        padding-bottom: 20px;
-    }
-    .benefits .right-photo {
-        text-align: center;
-    }
-    .about-us .our-goals {
-        margin-top: 30px;
-    }
-    .slider {
-        min-height: auto;
-        padding-top: 70px;
-        padding-bottom: 70px;
-        position: relative;
-    }
-    .slider .all {
-        display: block;
-        height: auto;
-    }
-    .owl-carousel .owl-dots {
-        position: absolute;
-        left: 50%;
-        transform: translateX(-50%);
-        bottom: -20%;
-    }
-    .top-header .content {
-        display: none;
-    }
-    .navbar-toggler {
-        color: #fff;
-        border: 1px solid #fff;
-    }
-    .navbar-toggler:focus {
-        box-shadow: none;
-    }
+@media (min-width: 768px) and (max-width: 991px) {
+  .navbar-toggler {
+    color: #fff;
+    border: 1px solid #fff;
+  }
+  .navbar .actions .dropdown a {
+    color: #fff;
+  }
+  .navbar-toggler:focus {
+    box-shadow: none;
+  }
+  .navbar .actions .dropdown {
+    margin-left: 25px;
+    margin-top: 15px;
+  }
+  .navbar-light .navbar-nav .nav-link {
+    text-align: center;
+  }
+  .btn-close {
+    display: block;
+  }
+  .offcanvas {
+    flex-direction: column;
+    height: 100%;
+    background-color: var(--primary-color);
+    padding-top: 50px;
+  }
+  .fa-xmark {
+    color: #fff;
+    font-size: 30px;
+  }
+  .navbar-nav .nav-item span {
+    bottom: 60px;
+  }
+  .navbar .actions ul .login a {
+    background-color: var(--secondary-color);
+    color: #fff;
+  }
+  .navbar-light .navbar-nav .nav-link {
+    color: #fff;
+    padding-bottom: 25px;
+    font-size: 20px;
+  }
+  .downloadNow .second {
+    position: static;
+  }
+  .top-footer .pages ul li {
+    padding-left: 10px;
+  }
+  .featured-aqars {
+    padding-bottom: 40px;
+  }
+  .btn-close {
+    background-image: none;
+    opacity: 1;
+    position: absolute;
+    left: 10%;
+  }
+  .navbar .actions ul {
+    justify-content: space-around;
+  }
+  .aqar-company .owl-theme .owl-nav {
+    display: none;
+  }
+  .myProfile .personal-data .nav-item {
+    width: 50%;
+  }
+  .myProfile .personal-data .nav {
+    display: flex;
+  }
+  .myProfile .addAdsData {
+    margin-top: 25px;
+  }
+  .register .parent {
+    display: block !important;
+  }
+  .register .parent .fill-data .enroll {
+    margin: 50px 20px 40px 20px;
+  }
 }

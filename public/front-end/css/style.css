@@ -105,16 +105,177 @@ input:focus,
 }
 
 .the-title .second a {
+
+}
+.link-style-small {
   width: 165px;
   height: 50px;
-  /* UI Properties */
-  background: #262f6a0f 0% 0% no-repeat padding-box;
+  background-color: #262f6a0f;
   border: 0.25px solid var(--primary-color);
   border-radius: 10px;
   color: var(--primary-color);
   display: table;
   text-align: center;
   line-height: 50px;
+  position: relative;
+  overflow: hidden;
+  transition: 0.7s;
+}
+.link-style-small span {
+  position: relative;
+  z-index: 9;
+}
+.link-style-small:hover {
+  color: #fff;
+  transition: 0.7s;
+}
+.link-style-small:before,
+.link-style-small:after {
+  position: absolute;
+  top: 50%;
+  content: '';
+  width: 20px;
+  height: 20px;
+  background-color: var(--primary-color);
+  border-radius: 50%;
+}
+.link-style-small:before {
+  left: -20px;
+  -webkit-transform: translate(-50%, -50%);
+  transform: translate(-50%, -50%);
+}
+.link-style-small:after {
+  right: -20px;
+  -webkit-transform: translate(50%, -50%);
+  transform: translate(50%, -50%);
+}
+.link-style-small:hover:before {
+  -webkit-animation: criss-cross-left 0.8s both;
+  animation: criss-cross-left 0.8s both;
+  -webkit-animation-direction: alternate;
+  animation-direction: alternate;
+}
+.link-style-small:hover:after {
+  -webkit-animation: criss-cross-right 0.8s both;
+  animation: criss-cross-right 0.8s both;
+  -webkit-animation-direction: alternate;
+  animation-direction: alternate;
+}
+
+@-webkit-keyframes criss-cross-left {
+  0% {
+    left: -20px;
+  }
+  50% {
+    left: 50%;
+    width: 20px;
+    height: 20px;
+  }
+  100% {
+    left: 50%;
+    width: 150px;
+    height: 150px;
+    z-index: 2;
+  }
+}
+
+@keyframes criss-cross-left {
+  0% {
+    left: -20px;
+  }
+  50% {
+    left: 50%;
+    width: 20px;
+    height: 20px;
+  }
+  100% {
+    left: 50%;
+    width: 220px;
+    height: 220px;
+    z-index: 2;
+  }
+}
+
+@-webkit-keyframes criss-cross-right {
+  0% {
+    right: -20px;
+  }
+  50% {
+    right: 50%;
+    width: 20px;
+    height: 20px;
+  }
+  100% {
+    right: 50%;
+    width: 220px;
+    height: 220px;
+    z-index: 2;
+  }
+}
+
+@keyframes criss-cross-right {
+  0% {
+    right: -20px;
+  }
+  50% {
+    right: 50%;
+    width: 20px;
+    height: 20px;
+  }
+  100% {
+    right: 50%;
+    width: 355px;
+    height: 355px;
+    z-index: 2;
+  }
+}
+.hover-effect {
+  position: relative;
+  overflow: hidden;
+}
+
+.hover-effect::before {
+  right: 0;
+  opacity: 1;
+  top: 0;
+}
+
+.hover-effect::before,
+.hover-effect::after {
+  content: '';
+  background: #fff;
+  height: 0;
+  width: 0;
+  z-index: 1;
+  position: absolute;
+  -webkit-transition-duration: 1.3s;
+  -o-transition-duration: 1.3s;
+  transition-duration: 1.3s;
+}
+
+.hover-effect::after {
+  bottom: 0;
+  opacity: 0.7;
+  left: 0;
+}
+
+.hover-effect::before,
+.hover-effect::after {
+  content: '';
+  background: #fff;
+  height: 0;
+  width: 0;
+  z-index: 1;
+  position: absolute;
+  -webkit-transition-duration: 1.3s;
+  -o-transition-duration: 1.3s;
+  transition-duration: 1.3s;
+}
+.feat:hover .hover-effect::after,
+.feat:hover .hover-effect::before {
+  height: 100%;
+  opacity: 0;
+  width: 100%;
 }
 .fixed {
   position: fixed;
@@ -147,6 +308,7 @@ input:focus,
 
 .navbar {
   background-color: #fff;
+   padding-bottom: 0px;
 }
 .shadow-navbar {
   box-shadow: 0px 3px 6px #00000052;
@@ -160,6 +322,7 @@ input:focus,
 .navbar-light .navbar-nav .nav-link {
   color: var(--primary-color);
   font-size: 15px;
+    padding: 1rem 0.5rem;
 }
 
 .dropdown-toggle::after {
@@ -171,21 +334,21 @@ input:focus,
 }
 
 .navbar-nav .nav-item span {
-  border-radius: 4px;
+ border-radius: 4px;
   background-color: #10a26f;
   color: #fff;
   position: absolute;
   padding: 1px 12px;
   font-size: 12px;
   left: 0px;
-  bottom: 30px;
+  bottom: 40px;
 }
 
 .navbar .actions ul .add a {
-  width: 155px;
+ width: 155px;
   height: 45px;
   background-color: var(--secondary-color);
-  border: 1px solid var(--secondary-color);
+  border: 0.25 solid var(--secondary-color);
   border-radius: 10px;
   display: table;
   text-align: center;
@@ -202,7 +365,6 @@ input:focus,
   border-radius: 10px;
   display: table;
   text-align: center;
-  color: var(--primary-color);
   line-height: 45px;
 }
 
@@ -243,6 +405,7 @@ input:focus,
   left: 0;
   min-width: 100%;
   min-height: 100%;
+  max-width: 100%;
 }
 
 .main-content {
@@ -3100,4 +3263,10 @@ background-size: cover;
 .property.highlight .info-map .map-price {
   font-size: 14px;
   color: #262f6a;
+}
+.btn-close {
+  display: none;
+}
+.offcanvas {
+  flex-direction: row;
 }

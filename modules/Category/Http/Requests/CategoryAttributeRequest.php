@@ -15,7 +15,7 @@ class CategoryAttributeRequest extends FormRequest
     {
         return [
             'name' => 'required|string|min:3|max:120',
-            'unit' => 'sometimes|string|min:3|max:120',
+            'unit' => 'nullable|string|min:3|max:120',
             'type' => 'required|string|in:radio,number,string,select',
             'values' => 'required_if:type,select',
             'values.*' => 'required|string|min:1|max:120'
