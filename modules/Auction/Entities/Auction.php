@@ -8,8 +8,9 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Modules\Estate\Entities\Estate;
 use Illuminate\Support\Str;
+use Spatie\Sitemap\Contracts\Sitemapable;
 
-class Auction extends Model
+class Auction extends Model implements Sitemapable
 {
     use HasFactory;
 
@@ -89,5 +90,9 @@ class Auction extends Model
     public function isClosed(): bool
     {
         return ($this->is_closed || now()->isAfter($this->end_at));
+    }
+    public function toSitemapTag(): \Spatie\Sitemap\Tags\Url|array|string
+    {
+        return route('front.auction.show', ['auction' => $this->uuid]);
     }
 }
