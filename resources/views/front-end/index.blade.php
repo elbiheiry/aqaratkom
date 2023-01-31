@@ -36,7 +36,9 @@
                     <p>احصل علي عقارك بكل سهولة في منصة عقارتكم</p>
                 </div>
                 <div class="second">
-                    <a href="{{ route('front.aqar.index') }}">عرض الكل</a>
+                    <a href="{{ route('front.aqar.index') }}" class="link-style-small">
+                        <span>عرض الكل</span>
+                    </a>
                 </div>
             </div>
             <div class="row">
