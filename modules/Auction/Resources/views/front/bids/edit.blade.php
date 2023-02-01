@@ -94,6 +94,7 @@
                                     data-title="الاسم" data-length-min="3" data-length-max="50" placeholder=""
                                     minlength="3" maxlength="50" name="name" id="name" value="{{ $bid->name }}"
                                     disabled>
+                                <input type="hidden" name="name" value="{{ $bid->name }}" />
                                 <div class="invalid-feedback">
                                     @error('name')
                                         {{ $errors->first('name') }}
@@ -105,7 +106,8 @@
                                 <input type="number"
                                     class="form-control required-field @error('phone') is-invalid @enderror"
                                     data-title="رقم الجوال" name="phone" min="0" id="phone"
-                                    value="{{ $bid->phone }}" disabled>
+                                    value="{{ str_replace('+966', '', $bid->phone) }}" disabled>
+                                <input type="hidden" name="phone" value="{{ str_replace('+966', '', $bid->phone) }}" />
                                 <div class="invalid-feedback ">
                                     @error('phone')
                                         {{ $errors->first('phone') }}
@@ -116,9 +118,9 @@
                                 <label for="national_number">رقم الهوية الوطنية</label>
                                 <input type="number"
                                     class="form-control required-field @error('national_number') is-invalid @enderror"
-                                    value="{{ old('national_number') }}" name="national_number"
-                                    data-title="رقم الهوية الوطنية" id="national_number"
+                                    name="national_number" data-title="رقم الهوية الوطنية" id="national_number"
                                     value="{{ $bid->national_number }}" min="0" disabled>
+                                <input type="hidden" name="national_number" value="{{ $bid->national_number }}" />
                                 <div class="invalid-feedback">
                                     @error('national_number')
                                         {{ $errors->first('national_number') }}

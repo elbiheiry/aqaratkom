@@ -41,7 +41,7 @@ class GetCityService
         $addresses = $response['results'][0]['address_components'];
         $cityName = '';
         foreach ($addresses as $address) {
-            if (in_array('locality', $address['types']) && in_array('political', $address['types'])) {
+            if (in_array('administrative_area_level_2', $address['types']) && in_array('political', $address['types'])) {
                 $cityName = $address['long_name'];
                 break;
             }
