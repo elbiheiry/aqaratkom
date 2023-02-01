@@ -49,7 +49,7 @@ class AuctionController extends Controller
             'estate.details.attribute',
             'estate.details.attributeValue',
         ]);
-        $isFavorite = (new FavoriteService(new FavoriteAuctionService))->isExist($auction->id);
+        $isFavorite = auth()->check() ? (new FavoriteService(new FavoriteAuctionService))->isExist($auction->id) : false;
         return view('auction::front.show', compact('auction', 'isFavorite'));
     }
     public function bid(Auction $auction)
