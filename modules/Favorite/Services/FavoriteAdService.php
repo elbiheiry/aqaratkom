@@ -41,4 +41,8 @@ class FavoriteAdService implements FavoriteInterface
             'has_more' => $ads->hasMorePages(),
         ]);
     }
+    public function isExist(int $id): bool
+    {
+        return auth()->user()->favoriteAds()->where('favoritable_id', $id)->exists();
+    }
 }

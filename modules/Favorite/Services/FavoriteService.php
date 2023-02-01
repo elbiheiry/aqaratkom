@@ -26,4 +26,8 @@ class FavoriteService
     {
         return $this->favoriteService->render();
     }
+    public function isExist(int $id)
+    {
+        return $this->favoriteService->isExist($id);
+    }
 }

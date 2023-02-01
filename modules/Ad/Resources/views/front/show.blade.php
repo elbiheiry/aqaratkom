@@ -82,8 +82,14 @@
                     <ul class="d-flex actions">
                         @auth
                             <li>
-                                <button onclick="toggleFavorite('{{ $ad->uuid }}','ad')">
-                                    <i class="fa-regular fa-heart"></i>
+                                <button onclick="toggleFavorite('{{ $ad->uuid }}','ad')"
+                                    data-favorite="{{ $isFavorite ? '1' : '0' }}">
+                                    <span id="favorite" class="{{ $isFavorite ? 'd-none' : '' }}">
+                                        <i class="fa-regular fa-heart"></i>
+                                    </span>
+                                    <span id="unfavorite" class="{{ $isFavorite ? '' : 'd-none' }}">
+                                        <i class="fa-solid fa-heart"></i>
+                                    </span>
                                     المفضلة
                                 </button>
                             </li>
