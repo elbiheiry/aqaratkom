@@ -50,7 +50,7 @@ class AdsController extends Controller
             'neighborhood' => $ad->estate->neighborhood_id,
         ]);
         $nearbyAds = $this->adService->getAll()->limit(6)->get();
-        $isFavorite = (new FavoriteService(new FavoriteAdService))->isExist($ad->id);
+        $isFavorite = auth()->check() ? (new FavoriteService(new FavoriteAdService))->isExist($ad->id) : false;
         return view('ad::front.show', \compact('ad', 'nearbyAds', 'isFavorite'));
     }
 }
