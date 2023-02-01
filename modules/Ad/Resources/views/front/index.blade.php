@@ -62,6 +62,9 @@
                                 @endforeach --}}
 
                             </div>
+                            <div class="d-flex justify-content-center d-none" id="loadMoreBtn"><button class="load-btn"
+                                    onclick="getAds(true)">اظهر المزيد</button></div>
+
                         </div>
                     </div>
                 </div>
@@ -97,9 +100,9 @@
     <script src="https://cdnjs.cloudflare.com/ajax/libs/lodash.js/4.17.21/lodash.min.js"
         integrity="sha512-WFN04846sdKMIP5LKNphMaWzU7YpMyCU245etK3g/2ARYbPK9Ub18eG+ljU96qKRCWh+quCY7yefSmlkQw1ANQ=="
         crossorigin="anonymous" referrerpolicy="no-referrer"></script>
-    <script src="{{ asset('front-end/js/adFilter.js') }}"></script>
-    @include('ad::front.ads-builder')
     @include('ad::front.map-filter-scripts')
+    @include('ad::front.ads-builder')
+    <script src="{{ asset('front-end/js/adFilter.js') }}"></script>
     <script>
         const adsContainer = document.querySelector('#result-ads');
         const mapContainer = document.querySelector('#map-ads');

@@ -52,6 +52,8 @@
                             @endforeach --}}
 
                         </div>
+                        <div class="d-flex justify-content-center d-none" id="loadMoreBtn"><button class="load-btn"
+                                onclick="getAds()">اظهر المزيد</button></div>
                     </div>
                 </div>
             </div>

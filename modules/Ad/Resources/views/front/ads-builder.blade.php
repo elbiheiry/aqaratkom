@@ -66,6 +66,9 @@
                 `;
             })
             .join("");
-        adsContainerResults.innerHTML = adsHtml;
+        if (currentPage == 1)
+            adsContainerResults.innerHTML = adsHtml;
+        else
+            adsContainerResults.innerHTML += adsHtml;
     };
 </script>
