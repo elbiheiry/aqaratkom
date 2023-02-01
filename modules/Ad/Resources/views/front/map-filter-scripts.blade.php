@@ -1,4 +1,6 @@
     <script>
+        let currentPage = 1;
+        const loadMoreBtn = document.getElementById('loadMoreBtn');
         async function postData(url = '', data = {}) {
             // Default options are marked with *
             const response = await fetch(url, {
@@ -17,8 +19,16 @@
             return response.json(); // parses JSON response into native JavaScript objects
         }
         const getAds = (isMap = true) => {
-
-            postData('/api/v1/ad', getSearchParams()).then((response) => {
+            postData('/api/v1/ad', {
+                ...getSearchParams(),
+                page: currentPage
+            }).then((response) => {
+                if (response.meta.last_page > currentPage) {
+                    currentPage++;
+                    loadMoreBtn.classList.remove('d-none')
+                } else {
+                    loadMoreBtn.classList.add('d-none')
+                }
                 buildAds(response.data);
                 if (isMap) {
                     let markers = buildMarkers(response.data);
@@ -29,13 +39,23 @@
             });
         }
     </script>
-    @if (request()->routeIs('front.ad.index'))
+
+    @if (request()->routeIs('front.aqar.index'))
         <script src="https://unpkg.com/@googlemaps/markerclusterer/dist/index.min.js"></script>
 
         <script async
             src="https://maps.googleapis.com/maps/api/js?key=AIzaSyBSji4f8rxgtuD-JnkBgm4jrIUaXkFDyCw&callback=initAutocomplete&libraries=marker&v=beta">
         </script>
         <script>
+            let map;
+            let infowindow;
+            const changeCenter = (lat, long) => {
+                map.panTo({
+                    lat,
+                    lng: long
+                });
+
+            }
             const SAUDI_ARABA_BOUNDS = {
                 north: 32.0,
                 south: 16.0,
@@ -60,10 +80,10 @@
                                 </ul>
                                 </div>`
             }
-            let map;
-            let infowindow;
+
             const dependableIcon = "{{ asset('front-end/map-markers/selectedMarkerVerify.svg') }}";
             const undependableIcon = "{{ asset('front-end/map-markers/selectedMarker.svg') }}";
+
 
             function initAutocomplete() {
                 let center = {
@@ -91,12 +111,7 @@
                 map.addListener("bounds_changed", _.debounce(onBoundsChangedHandler, 1000));
             }
 
-            const changeCenter = (lat, long) => {
-                map.panTo({
-                    lat,
-                    lng: long
-                })
-            }
+
             const clusterIconRenderer = (cluster, stats) => {
 
                 let position = cluster._position;
@@ -130,6 +145,7 @@
                     lat: bounds.north,
                     long: bounds.east,
                 }
+                currentPage = 1;
                 getAds()
 
             }
