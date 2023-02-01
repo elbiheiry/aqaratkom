@@ -13,4 +13,5 @@ interface FavoriteInterface
     public function validate(string $modelUUID): int|ModelNotFoundException;
     public function toJson(): \Illuminate\Http\Resources\Json\AnonymousResourceCollection;
     public function render(): JsonResponse;
+    public function isExist(int $id): bool;
 }

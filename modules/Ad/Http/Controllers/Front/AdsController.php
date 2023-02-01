@@ -12,6 +12,8 @@ use Modules\Ad\Http\Requests\Front\AdFilterRequest;
 use Modules\Ad\Services\AdService;
 use Modules\Category\Services\CategoriesService;
 use Modules\City\Services\CitiesService;
+use Modules\Favorite\Services\FavoriteAdService;
+use Modules\Favorite\Services\FavoriteService;
 
 class AdsController extends Controller
 {
@@ -48,6 +50,7 @@ class AdsController extends Controller
             'neighborhood' => $ad->estate->neighborhood_id,
         ]);
         $nearbyAds = $this->adService->getAll()->limit(6)->get();
-        return view('ad::front.show', \compact('ad', 'nearbyAds'));
+        $isFavorite = (new FavoriteService(new FavoriteAdService))->isExist($ad->id);
+        return view('ad::front.show', \compact('ad', 'nearbyAds', 'isFavorite'));
     }
 }

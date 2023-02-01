@@ -104,8 +104,8 @@
                                 <label for="phone">رقم الجوال</label>
                                 <input type="number"
                                     class="form-control required-field @error('phone') is-invalid @enderror"
-                                    data-title="رقم الجوال" name="phone" id="phone" value="{{ $bid->phone }}"
-                                    disabled>
+                                    data-title="رقم الجوال" name="phone" min="0" id="phone"
+                                    value="{{ $bid->phone }}" disabled>
                                 <div class="invalid-feedback ">
                                     @error('phone')
                                         {{ $errors->first('phone') }}
@@ -118,7 +118,7 @@
                                     class="form-control required-field @error('national_number') is-invalid @enderror"
                                     value="{{ old('national_number') }}" name="national_number"
                                     data-title="رقم الهوية الوطنية" id="national_number"
-                                    value="{{ $bid->national_number }}" disabled>
+                                    value="{{ $bid->national_number }}" min="0" disabled>
                                 <div class="invalid-feedback">
                                     @error('national_number')
                                         {{ $errors->first('national_number') }}
@@ -129,7 +129,8 @@
                                 <label for="amount">سعر المزايدة</label>
                                 <input type="text" placeholder="الرجاء ادخال سعر المزايدة"
                                     class="form-control required-field @error('amount') is-invalid @enderror"
-                                    value="{{ $bid->amount }}" data-title="سعر المزايدة" name="amount" id="amount">
+                                    value="{{ $bid->amount }}" min="0" data-title="سعر المزايدة" name="amount"
+                                    id="amount">
                                 <div class="invalid-feedback">
                                     @error('amount')
                                         {{ $errors->first('amount') }}

@@ -13,6 +13,8 @@ use Modules\Auction\Http\Requests\BidStoreRequest;
 use Modules\Auction\Services\AuctionService;
 use Modules\Auction\Services\BidService;
 use Modules\City\Services\CitiesService;
+use Modules\Favorite\Services\FavoriteAuctionService;
+use Modules\Favorite\Services\FavoriteService;
 
 class AuctionController extends Controller
 {
@@ -47,7 +49,8 @@ class AuctionController extends Controller
             'estate.details.attribute',
             'estate.details.attributeValue',
         ]);
-        return view('auction::front.show', compact('auction'));
+        $isFavorite = (new FavoriteService(new FavoriteAuctionService))->isExist($auction->id);
+        return view('auction::front.show', compact('auction', 'isFavorite'));
     }
     public function bid(Auction $auction)
     {
@@ -65,5 +68,4 @@ class AuctionController extends Controller
         $bid = $bidService->createOrUpdate($auction, $bidDto);
         return \redirect()->route('front.auction.show', $auction->uuid);
     }
-    
 }

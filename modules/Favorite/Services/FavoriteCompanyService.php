@@ -32,4 +32,8 @@ class FavoriteCompanyService implements FavoriteInterface
     {
         return CompaniesResource::collection($this->getAll());
     }
+    public function isExist(int $id): bool
+    {
+        return auth()->user()->favoriteCompanies()->where('favoritable_id', $id)->exists();
+    }
 }

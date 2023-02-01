@@ -102,7 +102,7 @@
                             <div class="first">
                                 <label for="phone">رقم الجوال</label>
                                 <input type="number"
-                                    class="form-control required-field @error('phone') is-invalid @enderror"
+                                    class="form-control required-field @error('phone') is-invalid @enderror" min="0"
                                     data-title="رقم الجوال" name="phone" id="phone">
                                 <div class="invalid-feedback ">
                                     @error('phone')
@@ -114,7 +114,7 @@
                                 <label for="national_number">رقم الهوية الوطنية</label>
                                 <input type="number"
                                     class="form-control required-field @error('national_number') is-invalid @enderror"
-                                    value="{{ old('national_number') }}" name="national_number"
+                                    value="{{ old('national_number') }}" name="national_number" min="0"
                                     data-title="رقم الهوية الوطنية" id="national_number">
                                 <div class="invalid-feedback">
                                     @error('national_number')
@@ -126,7 +126,8 @@
                                 <label for="amount">سعر المزايدة</label>
                                 <input type="text" placeholder="الرجاء ادخال سعر المزايدة"
                                     class="form-control required-field @error('amount') is-invalid @enderror"
-                                    value="{{ old('amount') }}" data-title="سعر المزايدة" name="amount" id="amount">
+                                    value="{{ old('amount') }}" data-title="سعر المزايدة" min="1" name="amount"
+                                    id="amount">
                                 <div class="invalid-feedback">
                                     @error('amount')
                                         {{ $errors->first('amount') }}

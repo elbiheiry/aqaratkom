@@ -40,4 +40,8 @@ class FavoriteAuctionService implements FavoriteInterface
             'has_more' => $auctions->hasMorePages(),
         ]);
     }
+    public function isExist(int $id): bool
+    {
+        return auth()->user()->favoriteAuctions()->where('favoritable_id', $id)->exists();
+    }
 }
