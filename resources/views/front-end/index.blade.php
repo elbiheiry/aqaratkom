@@ -78,7 +78,7 @@
                     <a href="{{ route('front.ad.create') }}">أضف عقارك الأن</a>
                 </div>
                 <div class="second">
-                    <a href="#">
+                    <a href="{{ route('front.ad.create') }}">
                         <img src="{{ asset('front-end/images/add-property.png') }}" />
                     </a>
                 </div>
@@ -88,336 +88,81 @@
     <!--end of add-aqar -->
 
     <!--start of featured-aqars -->
-    {{-- <section class="featured-aqars">
+    <section class="featured-aqars">
         <div class="container">
             <div class="the-title">
                 <div class="first">
                     <h2>
                         <img style="padding-left: 5px;" src="{{ asset('front-end/images/icons/placeholder.png') }}" />
-                        العقارات المميزة
+                        العقارات المضافة حديثا
                     </h2>
-                    <p>تصفح أفضل العقارات المميزة علي منصة عقارتكم</p>
+                    <p>تصفح أفضل العقارات المضافة حديثا علي منصة عقارتكم</p>
                 </div>
                 <div class="second">
-                    <a href="#">عرض الكل</a>
+                    <a href="{{ route('front.aqar.index') }}" class="link-style-small">
+                        <span>عرض الكل</span>
+                    </a>
                 </div>
             </div>
             <div class="row">
-                <div class="col-lg-4 col-md-6">
-                    <div class="feat">
-                        <a href="#">
-                            <img src="{{ asset('front-end/images/building/home2.png') }}" class="photo" />
-                        </a>
-                        <div class="info">
-                            <ul>
-                                <li>
-                                    <div class="first">
-                                        <p>شقة للإيجار بالرياض</p>
-                                    </div>
-                                    <div class="second">
-                                        <i class="fa-regular fa-eye"></i>
-                                        <span>3542</span>
-                                    </div>
-                                </li>
-                                <li>
-                                    <div class="first">
-                                        <img src="images/icons/place.png" />
-                                        <span>
-                                            الرياض - حي النرجس
-                                        </span>
-                                    </div>
-                                    <div class="second">
-                                        <h2>1750000 ريال</h2>
-                                    </div>
-                                </li>
-                                <li>
-                                    <div class="first">
-                                        <img src="images/icons/plans.png" />
-
-                                        <span>500 متر</span>
-                                    </div>
-                                    <div class="second">
-                                        <img src="images/icons/plans.png" />
-
-                                        <span>3 غرف</span>
-                                    </div>
-                                    <div class="second">
-                                        <img src="images/icons/time.png" />
-
-                                        <span>منذ شهرين</span>
-                                    </div>
-                                </li>
-                            </ul>
-                            <a href="#" class="watch-details">
-                                مشاهدة تفاصيل الإعلان
-                                <i class="fa-solid fa-arrow-left"></i>
+                @foreach ($latestAds as $ad)
+                    <div class="col-lg-4 col-md-6">
+                        <div class="feat">
+                            <a href="{{ route('front.aqar.show', ['ad' => $ad->uuid]) }}">
+                                <img src="{{ asset($ad->estate->media->first()->url) }}" class="photo" />
                             </a>
+                            <div class="info">
+                                <ul>
+                                    <li>
+                                        <div class="first">
+                                            <p>{{ $ad->estate->title }}</p>
+                                        </div>
+                                        <div class="second">
+                                            <i class="fa-regular fa-eye"></i>
+                                            <span>{{ $ad->views }}</span>
+                                        </div>
+                                    </li>
+                                    <li>
+                                        <div class="first">
+                                            <img src="{{ asset('front-end/images/icons/place.png') }}" />
+                                            <span>
+                                                {{ $ad->estate->address }}
+                                            </span>
+                                        </div>
+                                        <div class="second">
+                                            <h2>{{ $ad->price }} ريال</h2>
+                                        </div>
+                                    </li>
+                                    <li>
+                                        <div class="first">
+                                            <img src="{{ asset('front-end/images/icons/plans.png') }}" />
+
+                                            <span>{{ $ad->estate->area }} متر</span>
+                                        </div>
+                                        <div class="second">
+                                            <img src="{{ asset('front-end/images/icons/plans.png') }}" />
+
+                                            <span>{{ $ad->estate->bedroom }} غرف</span>
+                                        </div>
+                                        <div class="second">
+                                            <img src="{{ asset('front-end/images/icons/time.png') }}" />
+
+                                            <span>{{ $ad->formattedAcceptedDate }}</span>
+                                        </div>
+                                    </li>
+                                </ul>
+                                <a href="{{ route('front.aqar.show', ['ad' => $ad->uuid]) }}" class="watch-details">
+                                    مشاهدة تفاصيل الإعلان
+                                    <i class="fa-solid fa-arrow-left"></i>
+                                </a>
+                            </div>
                         </div>
                     </div>
-                </div>
-                <div class="col-lg-4 col-md-6">
-                    <div class="feat">
-                        <a href="#">
-                            <img src="images/building/home3.png" class="photo" />
-                        </a>
-                        <div class="info">
-                            <ul>
-                                <li>
-                                    <div class="first">
-                                        <p>شقة للإيجار بالرياض</p>
-                                    </div>
-                                    <div class="second">
-                                        <i class="fa-regular fa-eye"></i>
-                                        <span>3542</span>
-                                    </div>
-                                </li>
-                                <li>
-                                    <div class="first">
-                                        <img src="images/icons/place.png" />
-                                        <span>
-                                            الرياض - حي النرجس
-                                        </span>
-                                    </div>
-                                    <div class="second">
-                                        <h2>1750000 ريال</h2>
-                                    </div>
-                                </li>
-                                <li>
-                                    <div class="first">
-                                        <img src="images/icons/plans.png" />
+                @endforeach
 
-                                        <span>500 متر</span>
-                                    </div>
-                                    <div class="second">
-                                        <img src="images/icons/plans.png" />
-
-                                        <span>3 غرف</span>
-                                    </div>
-                                    <div class="second">
-                                        <img src="images/icons/time.png" />
-
-                                        <span>منذ شهرين</span>
-                                    </div>
-                                </li>
-                            </ul>
-                            <a href="#" class="watch-details">
-                                مشاهدة تفاصيل الإعلان
-                                <i class="fa-solid fa-arrow-left"></i>
-                            </a>
-                        </div>
-                    </div>
-                </div>
-                <div class="col-lg-4 col-md-6">
-                    <div class="feat">
-                        <a href="#">
-                            <img src="images/building/home4.png" class="photo" />
-                        </a>
-                        <div class="info">
-                            <ul>
-                                <li>
-                                    <div class="first">
-                                        <p>شقة للإيجار بالرياض</p>
-                                    </div>
-                                    <div class="second">
-                                        <i class="fa-regular fa-eye"></i>
-                                        <span>3542</span>
-                                    </div>
-                                </li>
-                                <li>
-                                    <div class="first">
-                                        <img src="images/icons/place.png" />
-                                        <span>
-                                            الرياض - حي النرجس
-                                        </span>
-                                    </div>
-                                    <div class="second">
-                                        <h2>1750000 ريال</h2>
-                                    </div>
-                                </li>
-                                <li>
-                                    <div class="first">
-                                        <img src="images/icons/plans.png" />
-
-                                        <span>500 متر</span>
-                                    </div>
-                                    <div class="second">
-                                        <img src="images/icons/plans.png" />
-
-                                        <span>3 غرف</span>
-                                    </div>
-                                    <div class="second">
-                                        <img src="images/icons/time.png" />
-
-                                        <span>منذ شهرين</span>
-                                    </div>
-                                </li>
-                            </ul>
-                            <a href="#" class="watch-details">
-                                مشاهدة تفاصيل الإعلان
-                                <i class="fa-solid fa-arrow-left"></i>
-                            </a>
-                        </div>
-                    </div>
-                </div>
-                <div class="col-lg-4 col-md-6">
-                    <div class="feat">
-                        <a href="#">
-                            <img src="images/building/home4.png" class="photo" />
-                        </a>
-                        <div class="info">
-                            <ul>
-                                <li>
-                                    <div class="first">
-                                        <p>شقة للإيجار بالرياض</p>
-                                    </div>
-                                    <div class="second">
-                                        <i class="fa-regular fa-eye"></i>
-                                        <span>3542</span>
-                                    </div>
-                                </li>
-                                <li>
-                                    <div class="first">
-                                        <img src="images/icons/place.png" />
-                                        <span>
-                                            الرياض - حي النرجس
-                                        </span>
-                                    </div>
-                                    <div class="second">
-                                        <h2>1750000 ريال</h2>
-                                    </div>
-                                </li>
-                                <li>
-                                    <div class="first">
-                                        <img src="images/icons/plans.png" />
-
-                                        <span>500 متر</span>
-                                    </div>
-                                    <div class="second">
-                                        <img src="images/icons/plans.png" />
-
-                                        <span>3 غرف</span>
-                                    </div>
-                                    <div class="second">
-                                        <img src="images/icons/time.png" />
-
-                                        <span>منذ شهرين</span>
-                                    </div>
-                                </li>
-                            </ul>
-                            <a href="#" class="watch-details">
-                                مشاهدة تفاصيل الإعلان
-                                <i class="fa-solid fa-arrow-left"></i>
-                            </a>
-                        </div>
-                    </div>
-                </div>
-                <div class="col-lg-4 col-md-6">
-                    <div class="feat">
-                        <a href="#">
-                            <img src="images/building/home5.png" class="photo" />
-                        </a>
-                        <div class="info">
-                            <ul>
-                                <li>
-                                    <div class="first">
-                                        <p>شقة للإيجار بالرياض</p>
-                                    </div>
-                                    <div class="second">
-                                        <i class="fa-regular fa-eye"></i>
-                                        <span>3542</span>
-                                    </div>
-                                </li>
-                                <li>
-                                    <div class="first">
-                                        <img src="images/icons/place.png" />
-                                        <span>
-                                            الرياض - حي النرجس
-                                        </span>
-                                    </div>
-                                    <div class="second">
-                                        <h2>1750000 ريال</h2>
-                                    </div>
-                                </li>
-                                <li>
-                                    <div class="first">
-                                        <img src="images/icons/plans.png" />
-
-                                        <span>500 متر</span>
-                                    </div>
-                                    <div class="second">
-                                        <img src="images/icons/plans.png" />
-
-                                        <span>3 غرف</span>
-                                    </div>
-                                    <div class="second">
-                                        <img src="images/icons/time.png" />
-
-                                        <span>منذ شهرين</span>
-                                    </div>
-                                </li>
-                            </ul>
-                            <a href="#" class="watch-details">
-                                مشاهدة تفاصيل الإعلان
-                                <i class="fa-solid fa-arrow-left"></i>
-                            </a>
-                        </div>
-                    </div>
-                </div>
-                <div class="col-lg-4 col-md-6">
-                    <div class="feat">
-                        <a href="#">
-                            <img src="images/building/home6.png" class="photo" />
-                        </a>
-                        <div class="info">
-                            <ul>
-                                <li>
-                                    <div class="first">
-                                        <p>شقة للإيجار بالرياض</p>
-                                    </div>
-                                    <div class="second">
-                                        <i class="fa-regular fa-eye"></i>
-                                        <span>3542</span>
-                                    </div>
-                                </li>
-                                <li>
-                                    <div class="first">
-                                        <img src="images/icons/place.png" />
-                                        <span>
-                                            الرياض - حي النرجس
-                                        </span>
-                                    </div>
-                                    <div class="second">
-                                        <h2>1750000 ريال</h2>
-                                    </div>
-                                </li>
-                                <li>
-                                    <div class="first">
-                                        <img src="images/icons/plans.png" />
-
-                                        <span>500 متر</span>
-                                    </div>
-                                    <div class="second">
-                                        <img src="images/icons/plans.png" />
-
-                                        <span>3 غرف</span>
-                                    </div>
-                                    <div class="second">
-                                        <img src="images/icons/time.png" />
-
-                                        <span>منذ شهرين</span>
-                                    </div>
-                                </li>
-                            </ul>
-                            <a href="#" class="watch-details">
-                                مشاهدة تفاصيل الإعلان
-                                <i class="fa-solid fa-arrow-left"></i>
-                            </a>
-                        </div>
-                    </div>
-                </div>
             </div>
         </div>
-    </section> --}}
+    </section>
     <!--end of featured-aqars -->
 
     <!--start of download app -->

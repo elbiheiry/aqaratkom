@@ -106,7 +106,8 @@ class AdService
                 Map::class,
                 CompanyFilter::class
             ])
-            ->thenReturn();
+            ->thenReturn()
+            ->orderByDesc('ads.accepted_at');
     }
     public  function getAdminAll()
     {
