@@ -3271,3 +3271,17 @@ background-size: cover;
 .offcanvas {
   flex-direction: row;
 }
+.clear-filters{
+border-radius: 10px;
+background-color: var(--primary-color);
+width: 257px;
+height: 46px;
+display: table;
+text-align: center;
+line-height: 46px;
+color: #fff;
+font-size: 16px;
+margin: 20px auto;
+  margin-top: 20px;
+margin-top: 30px;
+}

@@ -176,6 +176,7 @@
                                 </div>
                             </div>
                         </div>
+                        <button class="clear-filters" onclick="clearFilters()">اعادة تعيين</button>
                     </div>
                     <figure class="aqar-photo">
                         <a href="{{ route('front.ad.create') }}">
@@ -183,3 +184,10 @@
                         </a>
                     </figure>
                 </div>
+                @push('custom-script')
+                    <script>
+                        const clearFilters = () => {
+                            location.href = location.origin + location.pathname;
+                        };
+                    </script>
+                @endpush
