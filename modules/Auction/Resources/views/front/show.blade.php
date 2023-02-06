@@ -34,7 +34,7 @@
             <div class="row">
                 <input type="hidden" id="lat" value="{{ $auction->estate->lat }}" />
                 <input type="hidden" id="long" value="{{ $auction->estate->long }}" />
-                <div class="col-md-8">
+                <div class="col-lg-8">
                     <input type="hidden" value="{{ $auction->end_at }}" id="timer" />
                     <div class="slider">
                         <div class="owl-carousel owl-theme" id="mzadPhotos">
@@ -91,7 +91,7 @@
                         </p>
                     </div>
                 </div>
-                <div class="col-md-4">
+                <div class="col-lg-4">
                     <ul class="d-flex actions">
                         @auth
                             <li>

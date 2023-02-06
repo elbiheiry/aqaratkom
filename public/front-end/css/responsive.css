@@ -195,6 +195,60 @@
     margin-top: 20px;
     width: 100%;
   }
+  .company-profile .parent{
+          padding: 20px 5px;
+    display: block !important;
+    text-align: center;
+  }
+  .company-profile .parent .content{
+        margin-right: 0px;
+}
+.company-profile .parent .content ul{
+        display: block !important;
+    margin: auto;
+    text-align: center;
+}
+.company-profile .parent .content ul li a{
+    display: table !important;
+    margin: auto !important;
+    margin-bottom: 20px !important;
+    width: 100% !important;
+}
+.featured-aqars .feat .photo img{
+    height:auto;
+}
+.company-profile .parent .content p{
+    width:100%;
+}
+.filteration .search-filter .budget .low, .filteration .search-filter .budget .high{
+    padding-bottom:30px;
+}
+.filteration .search-filter .aqartype,.allMzads .single-mzad .info{
+    text-align:center;
+}
+.filteration .aqar-photo img{
+    width:100%;
+}
+.pagination .row{
+    width:auto !important;
+}
+.mzad-details .features{
+    justify-content: center;
+    flex-wrap: wrap;
+}
+.mzad-details .features li{
+        margin-bottom: 15px;
+    margin-right: 5px;
+}
+.mzad-details .description{
+    text-align:center;
+}
+.mzad-details .actions li button{
+    margin:auto;
+}
+.upFilter ul li:first-of-type a{
+    margin-right:0px;
+}
 }
 
 @media (min-width: 768px) and (max-width: 991px) {
@@ -275,5 +329,13 @@
   }
   .register .parent .fill-data .enroll {
     margin: 50px 20px 40px 20px;
+  }
+}
+@media (max-width: 347px) {
+  .downloadNow ul {
+    display: block !important;
+  }
+  .downloadNow ul li:last-of-type {
+    margin-right: 0px;
   }
 }
