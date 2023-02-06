@@ -80,7 +80,8 @@
                         <p class="title">{{ $auction->estate->title }}</p>
                         <p class="content">
                             {{ $auction->estate->address }}
-                            <a href="#">عرض علي الخريطة
+                            <a href="https://maps.google.com?q={{ $auction->estate->lat }},{{ $auction->estate->long }}">عرض
+                                علي الخريطة
                                 <i class="fa-solid fa-chevron-left"></i>
                             </a>
                         </p>
