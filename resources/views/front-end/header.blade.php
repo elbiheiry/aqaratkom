@@ -20,7 +20,7 @@
       <meta property="og:site_name" content="عقارتكم">
       <meta property="og:url" content="{{ route('front.index') }}">
       <meta name="twitter:card" content="summary_large_image">
-
+      <meta name="google-site-verification" content="IceeIJXakyVYfFvbxISFH-FjOh5416TsGvMDsobKo4A" />
       @stack('custom-head')
       <title>عقارتكم</title>
       @stack('custom-style')
