@@ -8,15 +8,16 @@
         <!--start of navbar -->
         <nav class="navbar navbar-expand-lg navbar-light shadow-navbar" id="nav">
             <div class="container">
-                <a class="navbar-brand" href="#"><img src="{{ asset('front-end/images/logo.png') }}" /></a>
+                <a class="navbar-brand" href="{{ route('front.index') }}"><img
+                        src="{{ asset('front-end/images/logo.png') }}" /></a>
                 <button class="navbar-toggler" type="button" data-bs-toggle="offcanvas"
-          data-bs-target="#navbarSupportedContent">
-          <i class="fa-solid fa-bars"></i>
-        </button>
+                    data-bs-target="#navbarSupportedContent">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
                 <div class="offcanvas offcanvas-top" id="navbarSupportedContent">
-                      <button type="button" class="btn-close text-reset" data-bs-dismiss="offcanvas" aria-label="Close">
-            <i class="fa-solid fa-xmark"></i>
-          </button>
+                    <button type="button" class="btn-close text-reset" data-bs-dismiss="offcanvas" aria-label="Close">
+                        <i class="fa-solid fa-xmark"></i>
+                    </button>
                     <ul class="navbar-nav mx-auto mb-2 mb-lg-0">
                         <li class="nav-item">
                             <a class="nav-link {{ request()->routeIs('front.index') ? 'active' : '' }}"
@@ -43,19 +44,19 @@
                         <ul class="d-flex">
                             <li class="add">
                                 <a href="{{ route('front.ad.create') }}" class="link-style-small">
-                                       <span>
-                    <i class="fa-solid fa-house-chimney"></i>
-                    إضافة عقار
-                  </span>
+                                    <span>
+                                        <i class="fa-solid fa-house-chimney"></i>
+                                        إضافة عقار
+                                    </span>
                                 </a>
                             </li>
                             @guest
                                 <li class="login">
                                     <a href="{{ route('front.login') }}" class="link-style-small">
-                                          <span>
-                    <i class="fa-regular fa-user"></i>
-                    تسجيل الدخول
-                  </span>
+                                        <span>
+                                            <i class="fa-regular fa-user"></i>
+                                            تسجيل الدخول
+                                        </span>
                                     </a>
                                 </li>
                             @endguest

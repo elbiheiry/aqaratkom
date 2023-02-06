@@ -68,7 +68,8 @@
                         <p class="title">{{ $ad->estate->title }}</p>
                         <p class="content">
                             {{ $ad->estate->address }}
-                            <a href="#">عرض علي الخريطة
+                            <a href="https://maps.google.com?q={{ $ad->estate->lat }},{{ $ad->estate->long }}">عرض علي
+                                الخريطة
                                 <i class="fa-solid fa-chevron-left"></i>
                             </a>
                         </p>
