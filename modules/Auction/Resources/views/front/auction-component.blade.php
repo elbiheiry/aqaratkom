@@ -1,7 +1,7 @@
 @if (isset($isFavorite) && $isFavorite)
     <div class="col-md-6" id="favorite-{{ $auction->uuid }}">
     @else
-        <div class="col-md-4">
+        <div class="col-lg-4 col-md-6">
 @endif
 <a href="{{ route('front.auction.show', ['auction' => $auction->uuid]) }}">
     <input type="hidden" value="{{ $auction->end_at }}" class="timer" />
@@ -32,17 +32,17 @@
         </div>
         <div class="building">
             <div class="row">
-                <div class="col-md-4">
+                <div class="col-4">
                     <div class="types">
                         <p>{{ $auction->estate->category->name }}</p>
                     </div>
                 </div>
-                <div class="col-md-4">
+                <div class="col-4">
                     <div class="types">
                         <p>{{ $auction->estate->area }} متر</p>
                     </div>
                 </div>
-                <div class="col-md-4">
+                <div class="col-4">
                     <div class="types">
                         <p>{{ 'AUC' . str_pad($auction->id, 2, 0, STR_PAD_LEFT) }}</p>
                     </div>

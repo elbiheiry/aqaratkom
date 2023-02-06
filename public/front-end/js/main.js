@@ -1,3 +1,4 @@
+
 const loadMazadCarousel = () => {
     $(".mzadSingle").owlCarousel({
         autoplay: false,

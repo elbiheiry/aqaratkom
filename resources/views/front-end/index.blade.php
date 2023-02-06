@@ -41,7 +41,7 @@
                     </a>
                 </div>
             </div>
-            <div class="row">
+             <div class="row">
                 @foreach ($categories as $category)
                     <div class="col-lg-4 col-md-6 single"
                         href="{{ route('front.aqar.index', ['category_array[]' => $category->id, 'type' => 'rent']) }}">
@@ -106,11 +106,13 @@
             </div>
             <div class="row">
                 @foreach ($latestAds as $ad)
-                    <div class="col-lg-4 col-md-6">
-                        <div class="feat">
+                <div class="col-lg-4 col-md-6">
+                        <div class="feat hvr-reveal">
+                                    <figure class="photo hover-effect">
                             <a href="{{ route('front.aqar.show', ['ad' => $ad->uuid]) }}">
                                 <img src="{{ asset($ad->estate->media->first()->url) }}" class="photo" />
                             </a>
+                            </figure>
                             <div class="info">
                                 <ul>
                                     <li>
@@ -124,10 +126,12 @@
                                     </li>
                                     <li>
                                         <div class="first">
+                                            <p>
                                             <img src="{{ asset('front-end/images/icons/place.png') }}" />
                                             <span>
                                                 {{ $ad->estate->address }}
                                             </span>
+                                            </p>
                                         </div>
                                         <div class="second">
                                             <h2>{{ $ad->price }} ريال</h2>
@@ -179,10 +183,10 @@
                     </p>
                     <ul class="d-flex">
                         <li>
-                            <a href="#"><img src="{{ asset('front-end/images/app/PlayStore.png') }}" /></a>
+                            <a href="#" class="hvr-bounce-in"><img src="{{ asset('front-end/images/app/PlayStore.png') }}" /></a>
                         </li>
                         <li>
-                            <a href="#"><img src="{{ asset('front-end/images/app/AppStore.png') }}" /></a>
+                            <a href="#" class="hvr-bounce-in"><img src="{{ asset('front-end/images/app/AppStore.png') }}" /></a>
                         </li>
                     </ul>
                 </div>

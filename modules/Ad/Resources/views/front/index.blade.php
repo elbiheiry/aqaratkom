@@ -13,7 +13,7 @@
                         <option value="4">البناء - الأقدم إلي الأحدث</option>
                     </select>
                 </div>
-                <div class="col-md-4 offset-md-1">
+                <div class="col-md-5 offset-md-1">
                     <div class="detectCountry d-flex">
                         <div class="search">
                             <button><i class="fa-solid fa-magnifying-glass"></i></button>
@@ -33,7 +33,7 @@
                         </div>
                     </div>
                 </div>
-                <div class="col-md-2 offset-md-2">
+                <div class="col-md-2 offset-md-1">
                     <div class="showMap">
                         <a href="javascript:;" onclick="showMap()" id="mapButton">
                             <img src="{{ asset('front-end/images/icons/map.png') }}" />

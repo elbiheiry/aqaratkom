@@ -6,8 +6,8 @@
       <link rel="stylesheet" href="{{ asset('front-end/css/bootstrap.rtl.min.css') }}" />
       <link rel="stylesheet" href="{{ asset('front-end/css/all.min.css') }}" />
       <link rel="stylesheet" href="{{ asset('front-end/css/owl.carousel.min.css') }}" />
-      <link rel="stylesheet" href="{{ asset('front-end/css/animate.min.css') }}" />
       <link rel="stylesheet" href="{{ asset('front-end/css/owl.theme.default.min.css') }}" />
+           <link rel="stylesheet" href="{{ asset('front-end/css/hover.css') }}" />
       <!-- Select2 CSS -->
       <link href="https://cdnjs.cloudflare.com/ajax/libs/select2/4.0.6-rc.0/css/select2.min.css" rel="stylesheet" />
       <link rel="stylesheet" href="{{ asset('front-end/css/style.css') }}" />
