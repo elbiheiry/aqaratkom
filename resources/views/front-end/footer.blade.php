@@ -30,13 +30,14 @@
                 <div class="pages">
                     <ul class="d-flex">
                         <li>
-                            <a href="#">شروط الإعلان علي الموقع</a>
+                            <a href="{{ route('front.policy', ['page' => 'terms-conditions']) }}">شروط الإعلان علي
+                                الموقع</a>
                         </li>
                         <li>
-                            <a href="#">سياسية الخصوصية</a>
+                            <a href="{{ route('front.policy', ['page' => 'privacy-policy']) }}">سياسية الخصوصية</a>
                         </li>
                         <li>
-                            <a href="#">شروط واحكام المزادات</a>
+                            <a href="{{ route('front.policy', ['page' => 'auction-policy']) }}">شروط واحكام المزادات</a>
                         </li>
                     </ul>
                 </div>

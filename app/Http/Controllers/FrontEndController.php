@@ -22,9 +22,9 @@ class FrontEndController extends Controller
         $latestAds = (new AdService())->getAll()->limit(6)->get();
         return view('front-end.index', \compact('categories', 'latestAds'));
     }
-    public function policy()
+    public function policy(Page $page)
     {
-        $page = Page::firstWhere('slug', 'privacy-policy');
+
         return view('front-end.policy', \compact('page'));
     }
 }
