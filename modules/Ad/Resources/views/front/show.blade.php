@@ -265,10 +265,12 @@
                                     </li>
                                     <li>
                                         <div class="first">
+                                            <p>
                                             <img src="{{ asset('front-end/images/icons/place.png') }}" />
                                             <span>
                                                 {{ $nearbyAd->estate->address }}
                                             </span>
+                                            </p>
                                         </div>
                                         <div class="second">
                                             <h2>{{ \number_format($nearbyAd->price) }} ريال</h2>

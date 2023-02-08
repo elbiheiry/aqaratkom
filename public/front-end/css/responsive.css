@@ -131,7 +131,8 @@
     margin-top: 25px;
   }
   .myProfile .addAdsData .nav-pills .nav-item {
-    margin-left: 0px;
+    margin-left: 10px;
+    margin-bottom:15px;
   }
   .myProfile .addAdsData .ads-filter button {
     margin-top: 25px;
@@ -249,8 +250,20 @@
 .upFilter ul li:first-of-type a{
     margin-right:0px;
 }
+  .myaqrs .heart,
+  .mymzads .heart {
+    width: auto;
+    height: auto;
+  }
 }
-
+@media (max-width: 405px) {
+.myProfile .personal-data .nav-link{
+    font-size:14px;
+}
+.myProfile .personal-data .nav-link img {
+    padding-left: 5px;
+}    
+}
 @media (min-width: 768px) and (max-width: 991px) {
   .navbar-toggler {
     color: #fff;

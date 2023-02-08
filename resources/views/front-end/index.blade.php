@@ -183,11 +183,20 @@
                     </p>
                     <ul class="d-flex">
                         <li>
+<<<<<<< Updated upstream
                             <a href="{{ $settings['app']['google_play']['value'] }}"><img
                                     src="{{ asset('front-end/images/app/PlayStore.png') }}" /></a>
                         </li>
                         <li>
                             <a href="{{ $settings['app']['app_store']['value'] }}"><img
+=======
+
+                            <a href="{{ $settings['app']['app_store']['value'] }}" class="hvr-bounce-in"><img
+                                    src="{{ asset('front-end/images/app/PlayStore.png') }}" /></a>
+                        </li>
+                        <li>
+                            <a href="{{ $settings['app']['google_play']['value'] }}" class="hvr-bounce-in"><img
+>>>>>>> Stashed changes
                                     src="{{ asset('front-end/images/app/AppStore.png') }}" /></a>
                         </li>
                     </ul>

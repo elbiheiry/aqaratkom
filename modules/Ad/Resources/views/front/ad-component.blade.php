@@ -1,6 +1,6 @@
                                     <div class="col-md-6" id="favorite-{{ $ad->uuid }}">
-                                        <div class="feat">
-                                            <div class="photo">
+                                        <div class="feat hvr-reveal">
+                                            <div class="photo hover-effect">
                                                 {{-- <a href="{{ route('front.aqar.show', ['ad' => $ad->uuid]) }}"> --}}
                                                 <img src="{{ asset($ad->estate->media->first()->url) }}" class="photo" />
                                                 @if (isset($isFavorite) && $isFavorite)
@@ -24,11 +24,14 @@
                                                     </li>
                                                     <li>
                                                         <div class="first">
+                                                            <p>
                                                             <img
                                                                 src="{{ asset('front-end/images/icons/place.png') }}" />
                                                             <span>
+                                                              
                                                                 {{ $ad->estate->address }}
                                                             </span>
+                                                              </p>
                                                         </div>
                                                         <div class="second">
                                                             <h2>{{ \number_format($ad->price) }} ريال</h2>

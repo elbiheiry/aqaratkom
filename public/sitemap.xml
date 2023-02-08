@@ -1,2432 +1,2834 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
     <url>
-        <loc>http://new_aqaratikom.test/aqar/bd9fdca6-894b-4a07-a0aa-8c6a5d50352a</loc>
-        <lastmod>2023-01-31T11:48:42+03:00</lastmod>
+        <loc>https://aqaratikom.ga/</loc>
+        <lastmod>2023-02-06T10:37:36+03:00</lastmod>
         <changefreq>daily</changefreq>
         <priority>0.8</priority>
         </url>
     <url>
-        <loc>http://new_aqaratikom.test/aqar/ebe97bbd-adaa-4f92-a0ee-1e1b80d32abb</loc>
-        <lastmod>2023-01-31T11:48:42+03:00</lastmod>
+        <loc>https://aqaratikom.ga/company</loc>
+        <lastmod>2023-02-06T10:37:37+03:00</lastmod>
         <changefreq>daily</changefreq>
         <priority>0.8</priority>
         </url>
     <url>
-        <loc>http://new_aqaratikom.test/aqar/b27d855f-7f66-4ad9-9311-1f2e3489fd6e</loc>
-        <lastmod>2023-01-31T11:48:42+03:00</lastmod>
+        <loc>https://aqaratikom.ga/login</loc>
+        <lastmod>2023-02-06T10:37:37+03:00</lastmod>
         <changefreq>daily</changefreq>
         <priority>0.8</priority>
         </url>
     <url>
-        <loc>http://new_aqaratikom.test/aqar/dcd33e0d-e3db-49e5-b23f-d6fde5a61453</loc>
-        <lastmod>2023-01-31T11:48:42+03:00</lastmod>
+        <loc>https://aqaratikom.ga</loc>
+        <lastmod>2023-02-06T10:37:37+03:00</lastmod>
         <changefreq>daily</changefreq>
         <priority>0.8</priority>
         </url>
     <url>
-        <loc>http://new_aqaratikom.test/aqar/96c215fb-d347-466e-9f3d-531853b6e798</loc>
-        <lastmod>2023-01-31T11:48:42+03:00</lastmod>
+        <loc>https://aqaratikom.ga/auction</loc>
+        <lastmod>2023-02-06T10:37:37+03:00</lastmod>
         <changefreq>daily</changefreq>
         <priority>0.8</priority>
         </url>
     <url>
-        <loc>http://new_aqaratikom.test/aqar/1e7299f7-d7fa-4c2a-8b49-cf484c90c198</loc>
-        <lastmod>2023-01-31T11:48:42+03:00</lastmod>
+        <loc>https://aqaratikom.ga/user/ad/create</loc>
+        <lastmod>2023-02-06T10:37:37+03:00</lastmod>
         <changefreq>daily</changefreq>
         <priority>0.8</priority>
         </url>
     <url>
-        <loc>http://new_aqaratikom.test/aqar/bb7ffdc7-9cab-414e-bccb-4d3dc589670f</loc>
-        <lastmod>2023-01-31T11:48:42+03:00</lastmod>
+        <loc>https://aqaratikom.ga/aqar</loc>
+        <lastmod>2023-02-06T10:37:37+03:00</lastmod>
         <changefreq>daily</changefreq>
         <priority>0.8</priority>
         </url>
     <url>
-        <loc>http://new_aqaratikom.test/aqar/4bbff784-98c6-4d13-ab31-c2a9d198f0b2</loc>
-        <lastmod>2023-01-31T11:48:42+03:00</lastmod>
+        <loc>https://aqaratikom.ga/aqar?category_array%5B%5D=2&amp;type=rent</loc>
+        <lastmod>2023-02-06T10:37:37+03:00</lastmod>
         <changefreq>daily</changefreq>
         <priority>0.8</priority>
         </url>
     <url>
-        <loc>http://new_aqaratikom.test/aqar/9d7b9975-5f25-40bd-b33e-5fe5b65fce01</loc>
-        <lastmod>2023-01-31T11:48:42+03:00</lastmod>
+        <loc>https://aqaratikom.ga/aqar?category_array%5B%5D=1&amp;type=rent</loc>
+        <lastmod>2023-02-06T10:37:37+03:00</lastmod>
         <changefreq>daily</changefreq>
         <priority>0.8</priority>
         </url>
     <url>
-        <loc>http://new_aqaratikom.test/aqar/57b50b04-a99e-4b1e-a474-da308674fb0c</loc>
-        <lastmod>2023-01-31T11:48:42+03:00</lastmod>
+        <loc>https://aqaratikom.ga/aqar?category_array%5B%5D=3&amp;type=rent</loc>
+        <lastmod>2023-02-06T10:37:37+03:00</lastmod>
         <changefreq>daily</changefreq>
         <priority>0.8</priority>
         </url>
     <url>
-        <loc>http://new_aqaratikom.test/aqar/c296f04d-40c4-4429-b5c1-fb49773189ac</loc>
-        <lastmod>2023-01-31T11:48:42+03:00</lastmod>
+        <loc>https://aqaratikom.ga/aqar?category_array%5B%5D=4&amp;type=rent</loc>
+        <lastmod>2023-02-06T10:37:38+03:00</lastmod>
         <changefreq>daily</changefreq>
         <priority>0.8</priority>
         </url>
     <url>
-        <loc>http://new_aqaratikom.test/aqar/73ad0c38-9fcf-42f1-bd1a-c891fe0da15d</loc>
-        <lastmod>2023-01-31T11:48:42+03:00</lastmod>
+        <loc>https://aqaratikom.ga/aqar?category_array%5B%5D=7&amp;type=rent</loc>
+        <lastmod>2023-02-06T10:37:38+03:00</lastmod>
         <changefreq>daily</changefreq>
         <priority>0.8</priority>
         </url>
     <url>
-        <loc>http://new_aqaratikom.test/aqar/720ee79c-063b-4332-8ed3-007712a86f7a</loc>
-        <lastmod>2023-01-31T11:48:42+03:00</lastmod>
+        <loc>https://aqaratikom.ga/aqar?category_array%5B%5D=5&amp;type=rent</loc>
+        <lastmod>2023-02-06T10:37:38+03:00</lastmod>
         <changefreq>daily</changefreq>
         <priority>0.8</priority>
         </url>
     <url>
-        <loc>http://new_aqaratikom.test/aqar/db14689f-a156-4969-95c6-384a8ef56696</loc>
-        <lastmod>2023-01-31T11:48:42+03:00</lastmod>
+        <loc>https://aqaratikom.ga/aqar?category_array%5B%5D=6&amp;type=rent</loc>
+        <lastmod>2023-02-06T10:37:38+03:00</lastmod>
         <changefreq>daily</changefreq>
         <priority>0.8</priority>
         </url>
     <url>
-        <loc>http://new_aqaratikom.test/aqar/16551663-1e5f-4be5-b2c5-4c893f99c878</loc>
-        <lastmod>2023-01-31T11:48:42+03:00</lastmod>
+        <loc>https://aqaratikom.ga/aqar?category_array%5B%5D=8&amp;type=rent</loc>
+        <lastmod>2023-02-06T10:37:38+03:00</lastmod>
         <changefreq>daily</changefreq>
         <priority>0.8</priority>
         </url>
     <url>
-        <loc>http://new_aqaratikom.test/aqar/21e3d4a1-0b07-421b-939e-94ab1df4f035</loc>
-        <lastmod>2023-01-31T11:48:42+03:00</lastmod>
+        <loc>https://aqaratikom.ga/aqar/420abbc6-6289-4404-83a3-a8796370e6fb</loc>
+        <lastmod>2023-02-06T10:37:38+03:00</lastmod>
         <changefreq>daily</changefreq>
         <priority>0.8</priority>
         </url>
     <url>
-        <loc>http://new_aqaratikom.test/aqar/47d67a07-4521-43e5-a55c-a895f161b8bc</loc>
-        <lastmod>2023-01-31T11:48:42+03:00</lastmod>
+        <loc>https://aqaratikom.ga/aqar/055aebb0-e2fc-468b-91ef-08f294294495</loc>
+        <lastmod>2023-02-06T10:37:39+03:00</lastmod>
         <changefreq>daily</changefreq>
         <priority>0.8</priority>
         </url>
     <url>
-        <loc>http://new_aqaratikom.test/aqar/55981fe8-4f1a-43d3-a3ba-0e1f94ad90a2</loc>
-        <lastmod>2023-01-31T11:48:42+03:00</lastmod>
+        <loc>https://aqaratikom.ga/aqar/cbd1aef0-9376-4f05-87a3-f54790711d99</loc>
+        <lastmod>2023-02-06T10:37:39+03:00</lastmod>
         <changefreq>daily</changefreq>
         <priority>0.8</priority>
         </url>
     <url>
-        <loc>http://new_aqaratikom.test/aqar/2ba4519d-e973-4348-b219-2b2616360cf3</loc>
-        <lastmod>2023-01-31T11:48:42+03:00</lastmod>
+        <loc>https://aqaratikom.ga/aqar/d6963cef-a83e-41c4-b8e1-d8b536b40101</loc>
+        <lastmod>2023-02-06T10:37:39+03:00</lastmod>
         <changefreq>daily</changefreq>
         <priority>0.8</priority>
         </url>
     <url>
-        <loc>http://new_aqaratikom.test/aqar/8982ec48-fefc-4542-be07-f246e05fde48</loc>
-        <lastmod>2023-01-31T11:48:42+03:00</lastmod>
+        <loc>https://aqaratikom.ga/aqar/564a4db7-e5db-4391-8955-134e1fb5d457</loc>
+        <lastmod>2023-02-06T10:37:39+03:00</lastmod>
         <changefreq>daily</changefreq>
         <priority>0.8</priority>
         </url>
     <url>
-        <loc>http://new_aqaratikom.test/aqar/ae93fb52-117b-4d1b-b3d4-ee2d102ea71a</loc>
-        <lastmod>2023-01-31T11:48:42+03:00</lastmod>
+        <loc>https://aqaratikom.ga/aqar/989524ea-7c1f-4de3-bc9c-38a93d4cfbf9</loc>
+        <lastmod>2023-02-06T10:37:39+03:00</lastmod>
         <changefreq>daily</changefreq>
         <priority>0.8</priority>
         </url>
     <url>
-        <loc>http://new_aqaratikom.test/aqar/fa09cfba-cddc-41e9-9685-f9698fa910a5</loc>
-        <lastmod>2023-01-31T11:48:42+03:00</lastmod>
+        <loc>https://aqaratikom.ga/company/33cbb58c-d902-4173-96ff-3e079340a8e3?type=sell</loc>
+        <lastmod>2023-02-06T10:37:39+03:00</lastmod>
         <changefreq>daily</changefreq>
         <priority>0.8</priority>
         </url>
     <url>
-        <loc>http://new_aqaratikom.test/aqar/02f89016-2118-47f7-939f-dfe63849eefb</loc>
-        <lastmod>2023-01-31T11:48:42+03:00</lastmod>
+        <loc>https://aqaratikom.ga/company/1484ee42-3a72-4445-a4b3-c32d571c9659?type=sell</loc>
+        <lastmod>2023-02-06T10:37:39+03:00</lastmod>
         <changefreq>daily</changefreq>
         <priority>0.8</priority>
         </url>
     <url>
-        <loc>http://new_aqaratikom.test/aqar/480187c0-27dd-428b-82e0-9474fa7fc4b4</loc>
-        <lastmod>2023-01-31T11:48:42+03:00</lastmod>
+        <loc>https://aqaratikom.ga/company/e96ff5eb-f24e-4fb3-a9f0-af206ef328aa?type=sell</loc>
+        <lastmod>2023-02-06T10:37:39+03:00</lastmod>
         <changefreq>daily</changefreq>
         <priority>0.8</priority>
         </url>
     <url>
-        <loc>http://new_aqaratikom.test/aqar/d9594546-8b3f-4b5e-b825-5f5f6c469106</loc>
-        <lastmod>2023-01-31T11:48:42+03:00</lastmod>
+        <loc>https://aqaratikom.ga/company/297699b9-98af-42eb-8295-332680d37313?type=sell</loc>
+        <lastmod>2023-02-06T10:37:39+03:00</lastmod>
         <changefreq>daily</changefreq>
         <priority>0.8</priority>
         </url>
     <url>
-        <loc>http://new_aqaratikom.test/aqar/1facf55a-1635-428d-bad4-c4a357e4488e</loc>
-        <lastmod>2023-01-31T11:48:42+03:00</lastmod>
+        <loc>https://aqaratikom.ga/company/fe70b5d7-bf5a-43d2-8d02-68adb4b25ac2?type=sell</loc>
+        <lastmod>2023-02-06T10:37:40+03:00</lastmod>
         <changefreq>daily</changefreq>
         <priority>0.8</priority>
         </url>
     <url>
-        <loc>http://new_aqaratikom.test/aqar/539d6455-c2f6-41a6-ba7d-4e5da72feb59</loc>
-        <lastmod>2023-01-31T11:48:42+03:00</lastmod>
+        <loc>https://aqaratikom.ga/company/c0e6e2d8-fec9-46e0-99fd-ae7e637367e7?type=sell</loc>
+        <lastmod>2023-02-06T10:37:40+03:00</lastmod>
         <changefreq>daily</changefreq>
         <priority>0.8</priority>
         </url>
     <url>
-        <loc>http://new_aqaratikom.test/aqar/54cb0c02-50ce-4094-9572-e3d3c7b54b3a</loc>
-        <lastmod>2023-01-31T11:48:42+03:00</lastmod>
+        <loc>https://aqaratikom.ga/company/85c72f23-fb61-4d67-8703-3bbdb8c6bed2?type=sell</loc>
+        <lastmod>2023-02-06T10:37:40+03:00</lastmod>
         <changefreq>daily</changefreq>
         <priority>0.8</priority>
         </url>
     <url>
-        <loc>http://new_aqaratikom.test/aqar/34683e5b-d81c-4aa0-b1f5-68ca3ce6cd06</loc>
-        <lastmod>2023-01-31T11:48:42+03:00</lastmod>
+        <loc>https://aqaratikom.ga/company/3df30f47-9146-4729-9981-0c2c0af68ae1?type=sell</loc>
+        <lastmod>2023-02-06T10:37:40+03:00</lastmod>
         <changefreq>daily</changefreq>
         <priority>0.8</priority>
         </url>
     <url>
-        <loc>http://new_aqaratikom.test/aqar/b8d994b1-a3c5-41b0-b014-32c2bedd0814</loc>
-        <lastmod>2023-01-31T11:48:42+03:00</lastmod>
+        <loc>https://aqaratikom.ga/company/bde95906-2149-4511-aebe-67680e8ac82f?type=sell</loc>
+        <lastmod>2023-02-06T10:37:40+03:00</lastmod>
         <changefreq>daily</changefreq>
         <priority>0.8</priority>
         </url>
     <url>
-        <loc>http://new_aqaratikom.test/aqar/06c35417-e020-4dc8-9c90-e15a86a53e96</loc>
-        <lastmod>2023-01-31T11:48:42+03:00</lastmod>
+        <loc>https://aqaratikom.ga/company/80caa27d-5bc2-4a03-a7b4-73221bd205de?type=sell</loc>
+        <lastmod>2023-02-06T10:37:40+03:00</lastmod>
         <changefreq>daily</changefreq>
         <priority>0.8</priority>
         </url>
     <url>
-        <loc>http://new_aqaratikom.test/aqar/44a16a96-47e0-45f3-aeba-0cee010125e8</loc>
-        <lastmod>2023-01-31T11:48:42+03:00</lastmod>
+        <loc>https://aqaratikom.ga/company/fcfc881e-f251-46be-a38e-bfb9e09b83f9?type=sell</loc>
+        <lastmod>2023-02-06T10:37:40+03:00</lastmod>
         <changefreq>daily</changefreq>
         <priority>0.8</priority>
         </url>
     <url>
-        <loc>http://new_aqaratikom.test/aqar/7061fd09-6643-4d46-bd31-638d556cd1fc</loc>
-        <lastmod>2023-01-31T11:48:42+03:00</lastmod>
+        <loc>https://aqaratikom.ga/company/9616f2e4-0f82-4285-949a-49c4d254dcdf?type=sell</loc>
+        <lastmod>2023-02-06T10:37:40+03:00</lastmod>
         <changefreq>daily</changefreq>
         <priority>0.8</priority>
         </url>
     <url>
-        <loc>http://new_aqaratikom.test/aqar/994a2645-19bc-4ce2-a7e5-7ebeb5f99161</loc>
-        <lastmod>2023-01-31T11:48:42+03:00</lastmod>
+        <loc>https://aqaratikom.ga/company/a89093bd-51d6-4fa2-a52b-80166abca5ba?type=sell</loc>
+        <lastmod>2023-02-06T10:37:40+03:00</lastmod>
         <changefreq>daily</changefreq>
         <priority>0.8</priority>
         </url>
     <url>
-        <loc>http://new_aqaratikom.test/aqar/9d361b11-8aca-460f-83b5-981dc8bc3e86</loc>
-        <lastmod>2023-01-31T11:48:42+03:00</lastmod>
+        <loc>https://aqaratikom.ga/company/15c0d586-c63d-44c3-9b5b-fb76b660b9c4?type=sell</loc>
+        <lastmod>2023-02-06T10:37:40+03:00</lastmod>
         <changefreq>daily</changefreq>
         <priority>0.8</priority>
         </url>
     <url>
-        <loc>http://new_aqaratikom.test/aqar/0bcefe26-29ad-46af-9dcc-14a3ad9e7834</loc>
-        <lastmod>2023-01-31T11:48:42+03:00</lastmod>
+        <loc>https://aqaratikom.ga/company/c56c44ed-7a95-4af0-b0f4-401eb864dfa0?type=sell</loc>
+        <lastmod>2023-02-06T10:37:41+03:00</lastmod>
         <changefreq>daily</changefreq>
         <priority>0.8</priority>
         </url>
     <url>
-        <loc>http://new_aqaratikom.test/aqar/3e3bcd58-24b4-4c29-b20c-7ac1c4dd4ada</loc>
-        <lastmod>2023-01-31T11:48:42+03:00</lastmod>
+        <loc>https://aqaratikom.ga/company?page=2</loc>
+        <lastmod>2023-02-06T10:37:41+03:00</lastmod>
         <changefreq>daily</changefreq>
         <priority>0.8</priority>
         </url>
     <url>
-        <loc>http://new_aqaratikom.test/aqar/204ad354-89c6-4c33-bdf5-e23bb084837b</loc>
-        <lastmod>2023-01-31T11:48:42+03:00</lastmod>
+        <loc>https://aqaratikom.ga/forget-password</loc>
+        <lastmod>2023-02-06T10:37:41+03:00</lastmod>
         <changefreq>daily</changefreq>
         <priority>0.8</priority>
         </url>
     <url>
-        <loc>http://new_aqaratikom.test/aqar/6b5fc704-38be-4100-aa4a-cf0e4c3c9ef6</loc>
-        <lastmod>2023-01-31T11:48:42+03:00</lastmod>
+        <loc>https://aqaratikom.ga/register</loc>
+        <lastmod>2023-02-06T10:37:41+03:00</lastmod>
         <changefreq>daily</changefreq>
         <priority>0.8</priority>
         </url>
     <url>
-        <loc>http://new_aqaratikom.test/aqar/cb2c9eb0-0951-4f31-b7f7-186f0734c614</loc>
-        <lastmod>2023-01-31T11:48:42+03:00</lastmod>
+        <loc>https://aqaratikom.ga/auction/9a21ca9c-b07a-4c7a-a50d-8e7df4d045db</loc>
+        <lastmod>2023-02-06T10:37:41+03:00</lastmod>
         <changefreq>daily</changefreq>
         <priority>0.8</priority>
         </url>
     <url>
-        <loc>http://new_aqaratikom.test/aqar/9c68979a-89e9-47c0-999c-b325ad473709</loc>
-        <lastmod>2023-01-31T11:48:42+03:00</lastmod>
+        <loc>https://aqaratikom.ga/auction/b35625ce-4399-4967-93fe-c6843d34987f</loc>
+        <lastmod>2023-02-06T10:37:41+03:00</lastmod>
         <changefreq>daily</changefreq>
         <priority>0.8</priority>
         </url>
     <url>
-        <loc>http://new_aqaratikom.test/aqar/27705873-207a-431d-993e-4afe8b2078f1</loc>
-        <lastmod>2023-01-31T11:48:42+03:00</lastmod>
+        <loc>https://aqaratikom.ga/auction/f3264be7-d477-4e26-8d40-11ff3f7bf887</loc>
+        <lastmod>2023-02-06T10:37:41+03:00</lastmod>
         <changefreq>daily</changefreq>
         <priority>0.8</priority>
         </url>
     <url>
-        <loc>http://new_aqaratikom.test/aqar/869c07cc-0dea-4f07-92a6-0898ff5ed642</loc>
-        <lastmod>2023-01-31T11:48:42+03:00</lastmod>
+        <loc>https://aqaratikom.ga/auction/b162de7d-7c54-4e2b-b0b9-d6bfc94d4ea5</loc>
+        <lastmod>2023-02-06T10:37:41+03:00</lastmod>
         <changefreq>daily</changefreq>
         <priority>0.8</priority>
         </url>
     <url>
-        <loc>http://new_aqaratikom.test/aqar/518f75ea-0bd4-4e3c-8736-3070b0e3a814</loc>
-        <lastmod>2023-01-31T11:48:42+03:00</lastmod>
+        <loc>https://aqaratikom.ga/auction/50e395b5-fbee-4648-a224-5c50bfcb8f60</loc>
+        <lastmod>2023-02-06T10:37:41+03:00</lastmod>
         <changefreq>daily</changefreq>
         <priority>0.8</priority>
         </url>
     <url>
-        <loc>http://new_aqaratikom.test/aqar/4e0b7f13-83d9-4b5c-92c9-aa3508b6d0d6</loc>
-        <lastmod>2023-01-31T11:48:42+03:00</lastmod>
+        <loc>https://aqaratikom.ga/auction/a7dff8d7-4802-41f9-bcbd-b91a096c577a</loc>
+        <lastmod>2023-02-06T10:37:42+03:00</lastmod>
         <changefreq>daily</changefreq>
         <priority>0.8</priority>
         </url>
     <url>
-        <loc>http://new_aqaratikom.test/aqar/a6cc4b2e-3991-466c-ae7a-5a322f2f66b2</loc>
-        <lastmod>2023-01-31T11:48:42+03:00</lastmod>
+        <loc>https://aqaratikom.ga/auction/fbc62e40-cf3d-4f7f-bd46-65887790264e</loc>
+        <lastmod>2023-02-06T10:37:42+03:00</lastmod>
         <changefreq>daily</changefreq>
         <priority>0.8</priority>
         </url>
     <url>
-        <loc>http://new_aqaratikom.test/aqar/13e8f892-d556-4f57-bd4c-0bf7afe5c821</loc>
-        <lastmod>2023-01-31T11:48:42+03:00</lastmod>
+        <loc>https://aqaratikom.ga/auction/985e7385-2561-4130-be5e-0ee5bec8b2f7</loc>
+        <lastmod>2023-02-06T10:37:42+03:00</lastmod>
         <changefreq>daily</changefreq>
         <priority>0.8</priority>
         </url>
     <url>
-        <loc>http://new_aqaratikom.test/aqar/5f321a99-42c2-4dd1-8d6e-240c068fbc35</loc>
-        <lastmod>2023-01-31T11:48:42+03:00</lastmod>
+        <loc>https://aqaratikom.ga/auction/5c6e090e-bd61-4092-9837-46345c0235cb</loc>
+        <lastmod>2023-02-06T10:37:42+03:00</lastmod>
         <changefreq>daily</changefreq>
         <priority>0.8</priority>
         </url>
     <url>
-        <loc>http://new_aqaratikom.test/aqar/8e0dd529-d0bb-4242-85df-c20b60859c89</loc>
-        <lastmod>2023-01-31T11:48:42+03:00</lastmod>
+        <loc>https://aqaratikom.ga/auction/ad0d5f42-5ade-4b08-81f8-2ce6cba1f631</loc>
+        <lastmod>2023-02-06T10:37:42+03:00</lastmod>
         <changefreq>daily</changefreq>
         <priority>0.8</priority>
         </url>
     <url>
-        <loc>http://new_aqaratikom.test/aqar/243cfed8-0bd0-4ba6-808c-669652282868</loc>
-        <lastmod>2023-01-31T11:48:42+03:00</lastmod>
+        <loc>https://aqaratikom.ga/auction/a1c595ca-410b-481d-b839-d580a812bfdf</loc>
+        <lastmod>2023-02-06T10:37:42+03:00</lastmod>
         <changefreq>daily</changefreq>
         <priority>0.8</priority>
         </url>
     <url>
-        <loc>http://new_aqaratikom.test/aqar/0751ba40-ed2b-44a0-a80b-01f69f9eb6b5</loc>
-        <lastmod>2023-01-31T11:48:42+03:00</lastmod>
+        <loc>https://aqaratikom.ga/aqar?city=31&amp;neighborhood=142</loc>
+        <lastmod>2023-02-06T10:37:42+03:00</lastmod>
         <changefreq>daily</changefreq>
         <priority>0.8</priority>
         </url>
     <url>
-        <loc>http://new_aqaratikom.test/aqar/f45b99c0-c3ba-43fc-90bf-78ba700ba9d0</loc>
-        <lastmod>2023-01-31T11:48:42+03:00</lastmod>
+        <loc>https://aqaratikom.ga/aqar?city=44&amp;neighborhood=210</loc>
+        <lastmod>2023-02-06T10:37:42+03:00</lastmod>
         <changefreq>daily</changefreq>
         <priority>0.8</priority>
         </url>
     <url>
-        <loc>http://new_aqaratikom.test/aqar/579877da-9ad6-4687-8d90-b6bd362a8094</loc>
-        <lastmod>2023-01-31T11:48:42+03:00</lastmod>
+        <loc>https://aqaratikom.ga/aqar?city=31&amp;neighborhood=141</loc>
+        <lastmod>2023-02-06T10:37:43+03:00</lastmod>
         <changefreq>daily</changefreq>
         <priority>0.8</priority>
         </url>
     <url>
-        <loc>http://new_aqaratikom.test/aqar/36f0ec16-3d6a-4cb5-b1fb-8d8c9c24412e</loc>
-        <lastmod>2023-01-31T11:48:42+03:00</lastmod>
+        <loc>https://aqaratikom.ga/aqar?city=58&amp;neighborhood=3</loc>
+        <lastmod>2023-02-06T10:37:43+03:00</lastmod>
         <changefreq>daily</changefreq>
         <priority>0.8</priority>
         </url>
     <url>
-        <loc>http://new_aqaratikom.test/aqar/f23c9ac2-5598-4d2f-87a9-040981b324a1</loc>
-        <lastmod>2023-01-31T11:48:42+03:00</lastmod>
+        <loc>https://aqaratikom.ga/aqar?city=58&amp;neighborhood=4</loc>
+        <lastmod>2023-02-06T10:37:43+03:00</lastmod>
         <changefreq>daily</changefreq>
         <priority>0.8</priority>
         </url>
     <url>
-        <loc>http://new_aqaratikom.test/aqar/ade35c95-1e9b-4c3b-9920-af6bc0d2d73b</loc>
-        <lastmod>2023-01-31T11:48:42+03:00</lastmod>
+        <loc>https://aqaratikom.ga/storage/documents/kvSms5MBygCNxlgH0xEg9c60XxCQGqszF7Aa8DAF.pdf</loc>
+        <lastmod>2023-02-06T10:37:43+03:00</lastmod>
         <changefreq>daily</changefreq>
         <priority>0.8</priority>
         </url>
     <url>
-        <loc>http://new_aqaratikom.test/aqar/e4d3a9c6-eff9-4d95-b39e-cf79abf0738f</loc>
-        <lastmod>2023-01-31T11:48:42+03:00</lastmod>
+        <loc>https://aqaratikom.ga/company/b3c9877c-821e-4cda-8cd1-42df36f020b6?type=sell</loc>
+        <lastmod>2023-02-06T10:37:43+03:00</lastmod>
         <changefreq>daily</changefreq>
         <priority>0.8</priority>
         </url>
     <url>
-        <loc>http://new_aqaratikom.test/aqar/3a3bc4d9-2c97-48d5-9903-aa7959bbc01b</loc>
-        <lastmod>2023-01-31T11:48:42+03:00</lastmod>
+        <loc>https://aqaratikom.ga/company/c7cbf9c8-0a8f-4ba5-a5aa-f31c1eba125c?type=sell</loc>
+        <lastmod>2023-02-06T10:37:43+03:00</lastmod>
         <changefreq>daily</changefreq>
         <priority>0.8</priority>
         </url>
     <url>
-        <loc>http://new_aqaratikom.test/aqar/ba0f110b-da54-4aaf-8b59-cb0aea4e626e</loc>
-        <lastmod>2023-01-31T11:48:42+03:00</lastmod>
+        <loc>https://aqaratikom.ga/company/cb651515-8594-4926-bf08-934868ad4f6b?type=sell</loc>
+        <lastmod>2023-02-06T10:37:43+03:00</lastmod>
         <changefreq>daily</changefreq>
         <priority>0.8</priority>
         </url>
     <url>
-        <loc>http://new_aqaratikom.test/aqar/2ab7736c-226f-4f4b-848f-56717170a9e8</loc>
-        <lastmod>2023-01-31T11:48:42+03:00</lastmod>
+        <loc>https://aqaratikom.ga/company/cde6a36a-bfbe-4039-8259-83f52a4323f9?type=sell</loc>
+        <lastmod>2023-02-06T10:37:43+03:00</lastmod>
         <changefreq>daily</changefreq>
         <priority>0.8</priority>
         </url>
     <url>
-        <loc>http://new_aqaratikom.test/aqar/d30e48c7-02c0-4363-b2ba-0e9960c3cacb</loc>
-        <lastmod>2023-01-31T11:48:42+03:00</lastmod>
+        <loc>https://aqaratikom.ga/company/d6c4e4d6-794a-4884-bbb5-3787b54dda34?type=sell</loc>
+        <lastmod>2023-02-06T10:37:44+03:00</lastmod>
         <changefreq>daily</changefreq>
         <priority>0.8</priority>
         </url>
     <url>
-        <loc>http://new_aqaratikom.test/aqar/a89c4a21-3254-4479-8301-dd5eea7650d4</loc>
-        <lastmod>2023-01-31T11:48:42+03:00</lastmod>
+        <loc>https://aqaratikom.ga/company/ab2d5244-6be4-4992-825f-27e0cd75dfb0?type=sell</loc>
+        <lastmod>2023-02-06T10:37:44+03:00</lastmod>
         <changefreq>daily</changefreq>
         <priority>0.8</priority>
         </url>
     <url>
-        <loc>http://new_aqaratikom.test/aqar/c7129d88-07f9-4fea-aaa9-305445bdbfc1</loc>
-        <lastmod>2023-01-31T11:48:42+03:00</lastmod>
+        <loc>https://aqaratikom.ga/company/5a434f51-a82b-4107-88e6-85ddbb9d7c3f?type=sell</loc>
+        <lastmod>2023-02-06T10:37:44+03:00</lastmod>
         <changefreq>daily</changefreq>
         <priority>0.8</priority>
         </url>
     <url>
-        <loc>http://new_aqaratikom.test/aqar/42907ba2-1593-4464-99f4-9378f2884e03</loc>
-        <lastmod>2023-01-31T11:48:42+03:00</lastmod>
+        <loc>https://aqaratikom.ga/company?page=1</loc>
+        <lastmod>2023-02-06T10:37:44+03:00</lastmod>
         <changefreq>daily</changefreq>
         <priority>0.8</priority>
         </url>
     <url>
-        <loc>http://new_aqaratikom.test/aqar/16de97bf-9de6-4c6e-b3dc-9d744120f101</loc>
-        <lastmod>2023-01-31T11:48:42+03:00</lastmod>
+        <loc>https://aqaratikom.ga/aqar/d3de6940-398c-46b1-932d-78f078931f1a</loc>
+        <lastmod>2023-02-06T10:37:44+03:00</lastmod>
         <changefreq>daily</changefreq>
         <priority>0.8</priority>
         </url>
     <url>
-        <loc>http://new_aqaratikom.test/aqar/a6dbe6ab-00d6-49a3-b342-b025e6454399</loc>
-        <lastmod>2023-01-31T11:48:42+03:00</lastmod>
+        <loc>https://aqaratikom.ga/aqar/22bf021c-b76e-40b0-8753-ecefea8ad3ea</loc>
+        <lastmod>2023-02-06T10:37:44+03:00</lastmod>
         <changefreq>daily</changefreq>
         <priority>0.8</priority>
         </url>
     <url>
-        <loc>http://new_aqaratikom.test/aqar/4b56f723-5f56-4b17-bd1c-cb4147b5085e</loc>
-        <lastmod>2023-01-31T11:48:42+03:00</lastmod>
+        <loc>https://aqaratikom.ga/aqar/20b823da-af49-4c09-97d4-ea136cc14745</loc>
+        <lastmod>2023-02-06T10:37:44+03:00</lastmod>
         <changefreq>daily</changefreq>
         <priority>0.8</priority>
         </url>
     <url>
-        <loc>http://new_aqaratikom.test/aqar/ede2abe3-8371-42a6-85cc-7a3e7379ab45</loc>
-        <lastmod>2023-01-31T11:48:42+03:00</lastmod>
+        <loc>https://aqaratikom.ga/aqar/05c1cb74-8c15-4be8-8cb0-c58c172cbf2b</loc>
+        <lastmod>2023-02-06T10:37:44+03:00</lastmod>
         <changefreq>daily</changefreq>
         <priority>0.8</priority>
         </url>
     <url>
-        <loc>http://new_aqaratikom.test/aqar/3dcd94ce-2af0-4821-ace2-f7262564b00f</loc>
-        <lastmod>2023-01-31T11:48:42+03:00</lastmod>
+        <loc>https://aqaratikom.ga/aqar/ba62e8cd-8e5d-4f81-9826-6ed7d5122488</loc>
+        <lastmod>2023-02-06T10:37:44+03:00</lastmod>
         <changefreq>daily</changefreq>
         <priority>0.8</priority>
         </url>
     <url>
-        <loc>http://new_aqaratikom.test/aqar/b9c15e78-28e2-4d44-b33f-9fffd6a4ebc6</loc>
-        <lastmod>2023-01-31T11:48:42+03:00</lastmod>
+        <loc>https://aqaratikom.ga/aqar/5554c08b-2d6f-4ab5-84fc-0f4522eb6e09</loc>
+        <lastmod>2023-02-06T10:37:44+03:00</lastmod>
         <changefreq>daily</changefreq>
         <priority>0.8</priority>
         </url>
     <url>
-        <loc>http://new_aqaratikom.test/aqar/2a116361-64ad-4a15-9147-c0285f71a817</loc>
-        <lastmod>2023-01-31T11:48:42+03:00</lastmod>
+        <loc>https://aqaratikom.ga/aqar/4da2db2f-8e6c-4920-aab7-ba6fabcc7c53</loc>
+        <lastmod>2023-02-06T10:37:44+03:00</lastmod>
         <changefreq>daily</changefreq>
         <priority>0.8</priority>
         </url>
     <url>
-        <loc>http://new_aqaratikom.test/aqar/6a26b63d-7537-49ff-8d23-bac8d4dfd80e</loc>
-        <lastmod>2023-01-31T11:48:42+03:00</lastmod>
+        <loc>https://aqaratikom.ga/aqar/3e4676e3-8167-4354-bcc5-046cf95f0f35</loc>
+        <lastmod>2023-02-06T10:37:44+03:00</lastmod>
         <changefreq>daily</changefreq>
         <priority>0.8</priority>
         </url>
     <url>
-        <loc>http://new_aqaratikom.test/aqar/0c61de20-774a-4f47-a97d-266ab3fef838</loc>
-        <lastmod>2023-01-31T11:48:42+03:00</lastmod>
+        <loc>https://aqaratikom.ga/aqar/6886a181-9cd6-402a-9d7e-b271f426f4cc</loc>
+        <lastmod>2023-02-06T10:37:44+03:00</lastmod>
         <changefreq>daily</changefreq>
         <priority>0.8</priority>
         </url>
     <url>
-        <loc>http://new_aqaratikom.test/aqar/e90f3abc-969d-4754-9832-4cd2955d3061</loc>
-        <lastmod>2023-01-31T11:48:42+03:00</lastmod>
+        <loc>https://aqaratikom.ga/aqar/c22f8b30-8aee-4adf-8ec1-804da689d412</loc>
+        <lastmod>2023-02-06T10:37:44+03:00</lastmod>
         <changefreq>daily</changefreq>
         <priority>0.8</priority>
         </url>
     <url>
-        <loc>http://new_aqaratikom.test/aqar/33c7b6f0-57ed-4c60-8827-bfd8ce3b8710</loc>
-        <lastmod>2023-01-31T11:48:42+03:00</lastmod>
+        <loc>https://aqaratikom.ga/aqar/8a6a0adf-4752-417f-ac9a-58b34ab1c0cf</loc>
+        <lastmod>2023-02-06T10:37:44+03:00</lastmod>
         <changefreq>daily</changefreq>
         <priority>0.8</priority>
         </url>
     <url>
-        <loc>http://new_aqaratikom.test/aqar/37fe045d-27a4-4fd0-bbac-16f48b3af1dd</loc>
-        <lastmod>2023-01-31T11:48:42+03:00</lastmod>
+        <loc>https://aqaratikom.ga/aqar/d204bb5d-c4f6-49b7-a697-76417336e145</loc>
+        <lastmod>2023-02-06T10:37:44+03:00</lastmod>
         <changefreq>daily</changefreq>
         <priority>0.8</priority>
         </url>
     <url>
-        <loc>http://new_aqaratikom.test/aqar/e2756671-7c19-4c33-a353-078bcc805cfe</loc>
-        <lastmod>2023-01-31T11:48:42+03:00</lastmod>
+        <loc>https://aqaratikom.ga/aqar/aaf85c2c-ca07-4eea-8cf6-d6792e8e115e</loc>
+        <lastmod>2023-02-06T10:37:44+03:00</lastmod>
         <changefreq>daily</changefreq>
         <priority>0.8</priority>
         </url>
     <url>
-        <loc>http://new_aqaratikom.test/aqar/968a04ee-7a14-4f28-ae94-6625db2c8371</loc>
-        <lastmod>2023-01-31T11:48:42+03:00</lastmod>
+        <loc>https://aqaratikom.ga/aqar/0b535f9b-f58c-44e7-964f-39464da6804f</loc>
+        <lastmod>2023-02-06T10:37:44+03:00</lastmod>
         <changefreq>daily</changefreq>
         <priority>0.8</priority>
         </url>
     <url>
-        <loc>http://new_aqaratikom.test/aqar/5fc207d8-659b-40ef-8ab8-a9254ab59c05</loc>
-        <lastmod>2023-01-31T11:48:42+03:00</lastmod>
+        <loc>https://aqaratikom.ga/aqar/79f64dcf-1832-4b07-a686-9e2dcc3fdb26</loc>
+        <lastmod>2023-02-06T10:37:44+03:00</lastmod>
         <changefreq>daily</changefreq>
         <priority>0.8</priority>
         </url>
     <url>
-        <loc>http://new_aqaratikom.test/aqar/37c0af3b-cb67-4fe4-9973-9325257e8521</loc>
-        <lastmod>2023-01-31T11:48:42+03:00</lastmod>
+        <loc>https://aqaratikom.ga/aqar/6294ade6-fddd-4928-baa5-8aa910f0d43a</loc>
+        <lastmod>2023-02-06T10:37:44+03:00</lastmod>
         <changefreq>daily</changefreq>
         <priority>0.8</priority>
         </url>
     <url>
-        <loc>http://new_aqaratikom.test/aqar/26179547-9ee1-4162-a0be-cca4d58814a8</loc>
-        <lastmod>2023-01-31T11:48:42+03:00</lastmod>
+        <loc>https://aqaratikom.ga/aqar/9c068f9b-229b-4faa-a023-265782690dd5</loc>
+        <lastmod>2023-02-06T10:37:44+03:00</lastmod>
         <changefreq>daily</changefreq>
         <priority>0.8</priority>
         </url>
     <url>
-        <loc>http://new_aqaratikom.test/aqar/408ad4c8-6301-403b-9335-f4a23ef660ac</loc>
-        <lastmod>2023-01-31T11:48:42+03:00</lastmod>
+        <loc>https://aqaratikom.ga/aqar/eb0982d6-908e-47b3-8dc7-bfdc8e81c4c9</loc>
+        <lastmod>2023-02-06T10:37:44+03:00</lastmod>
         <changefreq>daily</changefreq>
         <priority>0.8</priority>
         </url>
     <url>
-        <loc>http://new_aqaratikom.test/aqar/56e9443c-2761-4f4c-8637-666e9ea0002f</loc>
-        <lastmod>2023-01-31T11:48:42+03:00</lastmod>
+        <loc>https://aqaratikom.ga/aqar/abc3ebca-0772-4e91-9839-ee895572cb12</loc>
+        <lastmod>2023-02-06T10:37:44+03:00</lastmod>
         <changefreq>daily</changefreq>
         <priority>0.8</priority>
         </url>
     <url>
-        <loc>http://new_aqaratikom.test/aqar/8dc1b112-b6eb-4dcf-8912-7ebebeb451da</loc>
-        <lastmod>2023-01-31T11:48:42+03:00</lastmod>
+        <loc>https://aqaratikom.ga/aqar/bc64985e-430a-413b-a600-4d90605291c0</loc>
+        <lastmod>2023-02-06T10:37:44+03:00</lastmod>
         <changefreq>daily</changefreq>
         <priority>0.8</priority>
         </url>
     <url>
-        <loc>http://new_aqaratikom.test/aqar/0f04c817-a0ba-413f-b6f6-d55ee9981432</loc>
-        <lastmod>2023-01-31T11:48:42+03:00</lastmod>
+        <loc>https://aqaratikom.ga/aqar/17204637-c15c-4269-91d4-79d4676c3009</loc>
+        <lastmod>2023-02-06T10:37:44+03:00</lastmod>
         <changefreq>daily</changefreq>
         <priority>0.8</priority>
         </url>
     <url>
-        <loc>http://new_aqaratikom.test/aqar/67d55b16-8a0f-43a0-a53a-430325d69625</loc>
-        <lastmod>2023-01-31T11:48:42+03:00</lastmod>
+        <loc>https://aqaratikom.ga/aqar/95702a86-d63c-4bdb-a2b9-93173cb9237e</loc>
+        <lastmod>2023-02-06T10:37:44+03:00</lastmod>
         <changefreq>daily</changefreq>
         <priority>0.8</priority>
         </url>
     <url>
-        <loc>http://new_aqaratikom.test/aqar/ea609b2c-5cb4-466f-8d55-a353b2f9d0e2</loc>
-        <lastmod>2023-01-31T11:48:42+03:00</lastmod>
+        <loc>https://aqaratikom.ga/aqar/25e78293-8c90-4f78-82e3-d0a1dc63616d</loc>
+        <lastmod>2023-02-06T10:37:44+03:00</lastmod>
         <changefreq>daily</changefreq>
         <priority>0.8</priority>
         </url>
     <url>
-        <loc>http://new_aqaratikom.test/aqar/1d82b433-0f07-483a-ae04-3ce57d1bd593</loc>
-        <lastmod>2023-01-31T11:48:42+03:00</lastmod>
+        <loc>https://aqaratikom.ga/aqar/544dc8f3-0544-4342-838b-021415efb604</loc>
+        <lastmod>2023-02-06T10:37:44+03:00</lastmod>
         <changefreq>daily</changefreq>
         <priority>0.8</priority>
         </url>
     <url>
-        <loc>http://new_aqaratikom.test/aqar/da1810b6-ab55-4555-936c-ee5da132f58f</loc>
-        <lastmod>2023-01-31T11:48:42+03:00</lastmod>
+        <loc>https://aqaratikom.ga/aqar/8f89b903-20f9-4cb2-8180-acdb9b38a91c</loc>
+        <lastmod>2023-02-06T10:37:44+03:00</lastmod>
         <changefreq>daily</changefreq>
         <priority>0.8</priority>
         </url>
     <url>
-        <loc>http://new_aqaratikom.test/aqar/462a6eae-ec07-4ca0-bb78-c76894ddee49</loc>
-        <lastmod>2023-01-31T11:48:42+03:00</lastmod>
+        <loc>https://aqaratikom.ga/aqar/95bc93ba-4255-40bd-a1a7-3c757c5db2b3</loc>
+        <lastmod>2023-02-06T10:37:44+03:00</lastmod>
         <changefreq>daily</changefreq>
         <priority>0.8</priority>
         </url>
     <url>
-        <loc>http://new_aqaratikom.test/aqar/d71aa9f5-5ece-44b5-a5fe-be7852855dda</loc>
-        <lastmod>2023-01-31T11:48:42+03:00</lastmod>
+        <loc>https://aqaratikom.ga/aqar/b452b7ab-d7b4-494c-b6c7-6754b46448f5</loc>
+        <lastmod>2023-02-06T10:37:44+03:00</lastmod>
         <changefreq>daily</changefreq>
         <priority>0.8</priority>
         </url>
     <url>
-        <loc>http://new_aqaratikom.test/aqar/8333298f-412f-4f36-8cdb-c92528ec11c3</loc>
-        <lastmod>2023-01-31T11:48:42+03:00</lastmod>
+        <loc>https://aqaratikom.ga/aqar/430d8505-8feb-4100-9827-e2900e8afb98</loc>
+        <lastmod>2023-02-06T10:37:44+03:00</lastmod>
         <changefreq>daily</changefreq>
         <priority>0.8</priority>
         </url>
     <url>
-        <loc>http://new_aqaratikom.test/aqar/fb628563-61de-4371-b6cb-f737fa7fcc8b</loc>
-        <lastmod>2023-01-31T11:48:42+03:00</lastmod>
+        <loc>https://aqaratikom.ga/aqar/be413cc7-14f9-44cf-971f-cbb85e388c89</loc>
+        <lastmod>2023-02-06T10:37:44+03:00</lastmod>
         <changefreq>daily</changefreq>
         <priority>0.8</priority>
         </url>
     <url>
-        <loc>http://new_aqaratikom.test/aqar/4ad960de-3142-49fe-941f-133ea5924528</loc>
-        <lastmod>2023-01-31T11:48:42+03:00</lastmod>
+        <loc>https://aqaratikom.ga/aqar/c96f70cb-ceb1-451f-8c38-adefa8ed4a9d</loc>
+        <lastmod>2023-02-06T10:37:44+03:00</lastmod>
         <changefreq>daily</changefreq>
         <priority>0.8</priority>
         </url>
     <url>
-        <loc>http://new_aqaratikom.test/aqar/297562ad-7d4c-43fa-ab93-4b6a9af92a89</loc>
-        <lastmod>2023-01-31T11:48:42+03:00</lastmod>
+        <loc>https://aqaratikom.ga/aqar/33f24d22-d0ce-4caf-a05c-f4d8908b6865</loc>
+        <lastmod>2023-02-06T10:37:44+03:00</lastmod>
         <changefreq>daily</changefreq>
         <priority>0.8</priority>
         </url>
     <url>
-        <loc>http://new_aqaratikom.test/aqar/b6749950-31fe-4a35-918f-a47017b6ba73</loc>
-        <lastmod>2023-01-31T11:48:42+03:00</lastmod>
+        <loc>https://aqaratikom.ga/aqar/536f1665-1bf9-4819-be69-d5688c922e14</loc>
+        <lastmod>2023-02-06T10:37:44+03:00</lastmod>
         <changefreq>daily</changefreq>
         <priority>0.8</priority>
         </url>
     <url>
-        <loc>http://new_aqaratikom.test/aqar/7ed0d469-21d2-4ef6-b03f-c89d09ba0acc</loc>
-        <lastmod>2023-01-31T11:48:42+03:00</lastmod>
+        <loc>https://aqaratikom.ga/aqar/71cc20b5-5020-4d5a-b745-7003c189bcad</loc>
+        <lastmod>2023-02-06T10:37:44+03:00</lastmod>
         <changefreq>daily</changefreq>
         <priority>0.8</priority>
         </url>
     <url>
-        <loc>http://new_aqaratikom.test/aqar/7bb0aaec-3208-4fa5-8e3a-23b27aafb06b</loc>
-        <lastmod>2023-01-31T11:48:42+03:00</lastmod>
+        <loc>https://aqaratikom.ga/aqar/94ddbb2c-8941-45f8-bd25-215976c09b1e</loc>
+        <lastmod>2023-02-06T10:37:44+03:00</lastmod>
         <changefreq>daily</changefreq>
         <priority>0.8</priority>
         </url>
     <url>
-        <loc>http://new_aqaratikom.test/aqar/f75cb85c-0b61-4585-bbd2-6db30d474ba7</loc>
-        <lastmod>2023-01-31T11:48:42+03:00</lastmod>
+        <loc>https://aqaratikom.ga/aqar/02211cc9-aa20-49bc-b436-8d3d38a67a40</loc>
+        <lastmod>2023-02-06T10:37:44+03:00</lastmod>
         <changefreq>daily</changefreq>
         <priority>0.8</priority>
         </url>
     <url>
-        <loc>http://new_aqaratikom.test/aqar/21eb8a64-5efb-440d-b172-947eb5177308</loc>
-        <lastmod>2023-01-31T11:48:42+03:00</lastmod>
+        <loc>https://aqaratikom.ga/aqar/e07648d6-a619-4261-912f-b7f64cf3032d</loc>
+        <lastmod>2023-02-06T10:37:44+03:00</lastmod>
         <changefreq>daily</changefreq>
         <priority>0.8</priority>
         </url>
     <url>
-        <loc>http://new_aqaratikom.test/aqar/557e7bc2-2edc-4dbf-8305-b3d4fbd6a824</loc>
-        <lastmod>2023-01-31T11:48:42+03:00</lastmod>
+        <loc>https://aqaratikom.ga/aqar/23d85f4d-3180-4927-abb2-4a3800d22680</loc>
+        <lastmod>2023-02-06T10:37:44+03:00</lastmod>
         <changefreq>daily</changefreq>
         <priority>0.8</priority>
         </url>
     <url>
-        <loc>http://new_aqaratikom.test/aqar/839d74e5-aed5-446d-bd51-d5d3131a729b</loc>
-        <lastmod>2023-01-31T11:48:42+03:00</lastmod>
+        <loc>https://aqaratikom.ga/aqar/569cf583-e371-4af6-ae5b-38caa17c5e91</loc>
+        <lastmod>2023-02-06T10:37:44+03:00</lastmod>
         <changefreq>daily</changefreq>
         <priority>0.8</priority>
         </url>
     <url>
-        <loc>http://new_aqaratikom.test/aqar/acc90186-e21c-4356-874a-04e73b738564</loc>
-        <lastmod>2023-01-31T11:48:42+03:00</lastmod>
+        <loc>https://aqaratikom.ga/aqar/059170cc-793f-452d-95db-e42a73532d2a</loc>
+        <lastmod>2023-02-06T10:37:44+03:00</lastmod>
         <changefreq>daily</changefreq>
         <priority>0.8</priority>
         </url>
     <url>
-        <loc>http://new_aqaratikom.test/aqar/bc537e33-4757-4285-91d6-e0c7cc83d150</loc>
-        <lastmod>2023-01-31T11:48:42+03:00</lastmod>
+        <loc>https://aqaratikom.ga/aqar/3ed0657d-62ac-45dc-a599-1fdd345b77de</loc>
+        <lastmod>2023-02-06T10:37:44+03:00</lastmod>
         <changefreq>daily</changefreq>
         <priority>0.8</priority>
         </url>
     <url>
-        <loc>http://new_aqaratikom.test/aqar/6e4fdd68-1c0d-4073-a26f-1a26c29c82b4</loc>
-        <lastmod>2023-01-31T11:48:42+03:00</lastmod>
+        <loc>https://aqaratikom.ga/aqar/3000c7e0-ecb7-4e39-9cbf-6608078e0282</loc>
+        <lastmod>2023-02-06T10:37:44+03:00</lastmod>
         <changefreq>daily</changefreq>
         <priority>0.8</priority>
         </url>
     <url>
-        <loc>http://new_aqaratikom.test/aqar/2eba14a6-f508-42b6-8bc1-cdae6eed4e14</loc>
-        <lastmod>2023-01-31T11:48:42+03:00</lastmod>
+        <loc>https://aqaratikom.ga/aqar/f5bf14eb-42d2-4592-868a-e372688d8e17</loc>
+        <lastmod>2023-02-06T10:37:44+03:00</lastmod>
         <changefreq>daily</changefreq>
         <priority>0.8</priority>
         </url>
     <url>
-        <loc>http://new_aqaratikom.test/aqar/9eee4d99-8e9b-4a6b-8e7b-44767840fc3b</loc>
-        <lastmod>2023-01-31T11:48:42+03:00</lastmod>
+        <loc>https://aqaratikom.ga/aqar/0f368b33-3c7d-47f3-a3fd-8a0447c9c43c</loc>
+        <lastmod>2023-02-06T10:37:44+03:00</lastmod>
         <changefreq>daily</changefreq>
         <priority>0.8</priority>
         </url>
     <url>
-        <loc>http://new_aqaratikom.test/aqar/d0295a6c-57fb-4ac9-b1f8-eb53a975aa08</loc>
-        <lastmod>2023-01-31T11:48:42+03:00</lastmod>
+        <loc>https://aqaratikom.ga/aqar/d211874d-0918-4670-9127-097e04018bb0</loc>
+        <lastmod>2023-02-06T10:37:44+03:00</lastmod>
         <changefreq>daily</changefreq>
         <priority>0.8</priority>
         </url>
     <url>
-        <loc>http://new_aqaratikom.test/aqar/a20ac356-fca4-40fc-8693-5079460c8fcb</loc>
-        <lastmod>2023-01-31T11:48:42+03:00</lastmod>
+        <loc>https://aqaratikom.ga/aqar/e6aae890-eb94-4577-ba26-e425662dc6d0</loc>
+        <lastmod>2023-02-06T10:37:44+03:00</lastmod>
         <changefreq>daily</changefreq>
         <priority>0.8</priority>
         </url>
     <url>
-        <loc>http://new_aqaratikom.test/aqar/95b0376a-aa0d-47c8-b5fc-5dc89a2c2817</loc>
-        <lastmod>2023-01-31T11:48:42+03:00</lastmod>
+        <loc>https://aqaratikom.ga/aqar/5a1d83f4-4b73-4a34-804c-54604e87fc4f</loc>
+        <lastmod>2023-02-06T10:37:44+03:00</lastmod>
         <changefreq>daily</changefreq>
         <priority>0.8</priority>
         </url>
     <url>
-        <loc>http://new_aqaratikom.test/aqar/22a07a0a-eebf-4d79-a436-7a7bd41fdc1e</loc>
-        <lastmod>2023-01-31T11:48:42+03:00</lastmod>
+        <loc>https://aqaratikom.ga/aqar/b54955bb-0700-4170-9977-5677b196287e</loc>
+        <lastmod>2023-02-06T10:37:44+03:00</lastmod>
         <changefreq>daily</changefreq>
         <priority>0.8</priority>
         </url>
     <url>
-        <loc>http://new_aqaratikom.test/aqar/d6549718-e459-4f52-a8bc-216c218ee86e</loc>
-        <lastmod>2023-01-31T11:48:42+03:00</lastmod>
+        <loc>https://aqaratikom.ga/aqar/e47790ac-41d3-41b6-9618-b1dd16d0ec56</loc>
+        <lastmod>2023-02-06T10:37:44+03:00</lastmod>
         <changefreq>daily</changefreq>
         <priority>0.8</priority>
         </url>
     <url>
-        <loc>http://new_aqaratikom.test/aqar/6eae3a4b-d9fd-4e89-b9b0-cec6d0f0b74e</loc>
-        <lastmod>2023-01-31T11:48:42+03:00</lastmod>
+        <loc>https://aqaratikom.ga/aqar/d284eee2-e204-4404-8fe0-111ca2bc7c2b</loc>
+        <lastmod>2023-02-06T10:37:44+03:00</lastmod>
         <changefreq>daily</changefreq>
         <priority>0.8</priority>
         </url>
     <url>
-        <loc>http://new_aqaratikom.test/aqar/8d5b3fc9-da51-4e45-9928-d8211819f616</loc>
-        <lastmod>2023-01-31T11:48:42+03:00</lastmod>
+        <loc>https://aqaratikom.ga/aqar/a05d6a08-50a7-400b-9aac-985176901508</loc>
+        <lastmod>2023-02-06T10:37:44+03:00</lastmod>
         <changefreq>daily</changefreq>
         <priority>0.8</priority>
         </url>
     <url>
-        <loc>http://new_aqaratikom.test/aqar/5bcaf2bc-b9e6-41c1-b534-cbbf9d177931</loc>
-        <lastmod>2023-01-31T11:48:42+03:00</lastmod>
+        <loc>https://aqaratikom.ga/aqar/300be507-7a95-4769-bd75-055f7dc2b19c</loc>
+        <lastmod>2023-02-06T10:37:44+03:00</lastmod>
         <changefreq>daily</changefreq>
         <priority>0.8</priority>
         </url>
     <url>
-        <loc>http://new_aqaratikom.test/aqar/99959e3a-8e50-4398-bd40-e3658a124490</loc>
-        <lastmod>2023-01-31T11:48:42+03:00</lastmod>
+        <loc>https://aqaratikom.ga/aqar/267f09da-2037-4ee5-ab33-7783a363c075</loc>
+        <lastmod>2023-02-06T10:37:44+03:00</lastmod>
         <changefreq>daily</changefreq>
         <priority>0.8</priority>
         </url>
     <url>
-        <loc>http://new_aqaratikom.test/aqar/71c9b983-7df1-42d4-91cd-174af97b6c1c</loc>
-        <lastmod>2023-01-31T11:48:42+03:00</lastmod>
+        <loc>https://aqaratikom.ga/aqar/d6eda71b-3e89-482f-9f1f-880bf9f75742</loc>
+        <lastmod>2023-02-06T10:37:44+03:00</lastmod>
         <changefreq>daily</changefreq>
         <priority>0.8</priority>
         </url>
     <url>
-        <loc>http://new_aqaratikom.test/aqar/b48ef9e0-a793-4122-8cff-e7d50ded1d64</loc>
-        <lastmod>2023-01-31T11:48:42+03:00</lastmod>
+        <loc>https://aqaratikom.ga/aqar/d18ec8ba-01e1-4f51-9406-6fb7dd93ccc3</loc>
+        <lastmod>2023-02-06T10:37:44+03:00</lastmod>
         <changefreq>daily</changefreq>
         <priority>0.8</priority>
         </url>
     <url>
-        <loc>http://new_aqaratikom.test/aqar/8d1e925a-5661-4dd9-9928-8d411a5603f9</loc>
-        <lastmod>2023-01-31T11:48:42+03:00</lastmod>
+        <loc>https://aqaratikom.ga/aqar/6234a5ab-9266-413a-95b3-fa03fe3d685a</loc>
+        <lastmod>2023-02-06T10:37:44+03:00</lastmod>
         <changefreq>daily</changefreq>
         <priority>0.8</priority>
         </url>
     <url>
-        <loc>http://new_aqaratikom.test/aqar/0d75eb74-acc4-4be9-b063-2119ab8cbec6</loc>
-        <lastmod>2023-01-31T11:48:42+03:00</lastmod>
+        <loc>https://aqaratikom.ga/aqar/780adb20-fd58-4a5c-b7b5-a23a2fe2c815</loc>
+        <lastmod>2023-02-06T10:37:44+03:00</lastmod>
         <changefreq>daily</changefreq>
         <priority>0.8</priority>
         </url>
     <url>
-        <loc>http://new_aqaratikom.test/aqar/16ec18f3-5808-48f7-9650-d421c8acaad7</loc>
-        <lastmod>2023-01-31T11:48:42+03:00</lastmod>
+        <loc>https://aqaratikom.ga/aqar/5b2d6e12-19ee-437b-a563-71b490115530</loc>
+        <lastmod>2023-02-06T10:37:44+03:00</lastmod>
         <changefreq>daily</changefreq>
         <priority>0.8</priority>
         </url>
     <url>
-        <loc>http://new_aqaratikom.test/aqar/b6d09113-b415-4723-8992-fff9f281150a</loc>
-        <lastmod>2023-01-31T11:48:42+03:00</lastmod>
+        <loc>https://aqaratikom.ga/aqar/44187d90-3006-4237-be1d-9d751c28541b</loc>
+        <lastmod>2023-02-06T10:37:44+03:00</lastmod>
         <changefreq>daily</changefreq>
         <priority>0.8</priority>
         </url>
     <url>
-        <loc>http://new_aqaratikom.test/aqar/b933e39a-476c-4255-a066-a0e3a34fad91</loc>
-        <lastmod>2023-01-31T11:48:42+03:00</lastmod>
+        <loc>https://aqaratikom.ga/aqar/a06b13fe-e7da-4558-9ca9-209bee3bdafc</loc>
+        <lastmod>2023-02-06T10:37:44+03:00</lastmod>
         <changefreq>daily</changefreq>
         <priority>0.8</priority>
         </url>
     <url>
-        <loc>http://new_aqaratikom.test/aqar/cd884b36-65c6-4c9c-94d9-d22ac328d202</loc>
-        <lastmod>2023-01-31T11:48:42+03:00</lastmod>
+        <loc>https://aqaratikom.ga/aqar/4d662b57-73b3-4aa7-9e19-451b5f7599a7</loc>
+        <lastmod>2023-02-06T10:37:44+03:00</lastmod>
         <changefreq>daily</changefreq>
         <priority>0.8</priority>
         </url>
     <url>
-        <loc>http://new_aqaratikom.test/aqar/cef6ede3-ef9d-4438-8f2f-65f600255427</loc>
-        <lastmod>2023-01-31T11:48:42+03:00</lastmod>
+        <loc>https://aqaratikom.ga/aqar/033c1d67-0cfb-4aef-87f2-816cb6db6581</loc>
+        <lastmod>2023-02-06T10:37:44+03:00</lastmod>
         <changefreq>daily</changefreq>
         <priority>0.8</priority>
         </url>
     <url>
-        <loc>http://new_aqaratikom.test/aqar/5345da41-1c00-4696-8cc1-5299915b4a4f</loc>
-        <lastmod>2023-01-31T11:48:42+03:00</lastmod>
+        <loc>https://aqaratikom.ga/aqar/e7908a40-cc78-4f77-8d67-ce0f4b090cad</loc>
+        <lastmod>2023-02-06T10:37:44+03:00</lastmod>
         <changefreq>daily</changefreq>
         <priority>0.8</priority>
         </url>
     <url>
-        <loc>http://new_aqaratikom.test/aqar/3c5db5b4-a98c-4aa8-b234-877f1014cd03</loc>
-        <lastmod>2023-01-31T11:48:42+03:00</lastmod>
+        <loc>https://aqaratikom.ga/aqar/ec051607-c976-4d96-8dc3-7b9997a35e82</loc>
+        <lastmod>2023-02-06T10:37:44+03:00</lastmod>
         <changefreq>daily</changefreq>
         <priority>0.8</priority>
         </url>
     <url>
-        <loc>http://new_aqaratikom.test/aqar/dbd00a0f-579e-4388-b74d-a052a097b080</loc>
-        <lastmod>2023-01-31T11:48:42+03:00</lastmod>
+        <loc>https://aqaratikom.ga/aqar/c617590b-0fdf-4a7d-84d9-9dd7d2a6c40e</loc>
+        <lastmod>2023-02-06T10:37:44+03:00</lastmod>
         <changefreq>daily</changefreq>
         <priority>0.8</priority>
         </url>
     <url>
-        <loc>http://new_aqaratikom.test/aqar/7b7cd5ee-79b0-4ef0-a02b-3cd8c1ccb6d9</loc>
-        <lastmod>2023-01-31T11:48:42+03:00</lastmod>
+        <loc>https://aqaratikom.ga/aqar/cde2fea2-c2a4-430c-a5b1-08f01eeba8ee</loc>
+        <lastmod>2023-02-06T10:37:44+03:00</lastmod>
         <changefreq>daily</changefreq>
         <priority>0.8</priority>
         </url>
     <url>
-        <loc>http://new_aqaratikom.test/aqar/444969c6-39a8-47fa-b10f-951887af02a7</loc>
-        <lastmod>2023-01-31T11:48:42+03:00</lastmod>
+        <loc>https://aqaratikom.ga/aqar/30c3e258-9c19-449a-9c82-df120e4b6822</loc>
+        <lastmod>2023-02-06T10:37:44+03:00</lastmod>
         <changefreq>daily</changefreq>
         <priority>0.8</priority>
         </url>
     <url>
-        <loc>http://new_aqaratikom.test/aqar/17857e50-c0e5-48c9-a350-e88c1ddb3898</loc>
-        <lastmod>2023-01-31T11:48:42+03:00</lastmod>
+        <loc>https://aqaratikom.ga/aqar/cd97c708-ade3-4778-aae6-cc84b3af4323</loc>
+        <lastmod>2023-02-06T10:37:44+03:00</lastmod>
         <changefreq>daily</changefreq>
         <priority>0.8</priority>
         </url>
     <url>
-        <loc>http://new_aqaratikom.test/aqar/904dbf12-142d-4c26-a11e-7634e2dba755</loc>
-        <lastmod>2023-01-31T11:48:42+03:00</lastmod>
+        <loc>https://aqaratikom.ga/aqar/0c27af22-242f-47b1-aa05-7fd5a788dd2f</loc>
+        <lastmod>2023-02-06T10:37:44+03:00</lastmod>
         <changefreq>daily</changefreq>
         <priority>0.8</priority>
         </url>
     <url>
-        <loc>http://new_aqaratikom.test/aqar/44a4eb0c-59fb-473a-a872-a485e2885e81</loc>
-        <lastmod>2023-01-31T11:48:42+03:00</lastmod>
+        <loc>https://aqaratikom.ga/aqar/4d8cfdcb-8fd2-48db-a8c5-8272203d7c63</loc>
+        <lastmod>2023-02-06T10:37:44+03:00</lastmod>
         <changefreq>daily</changefreq>
         <priority>0.8</priority>
         </url>
     <url>
-        <loc>http://new_aqaratikom.test/aqar/c5290281-650c-431d-b9ca-baccf64c4f67</loc>
-        <lastmod>2023-01-31T11:48:42+03:00</lastmod>
+        <loc>https://aqaratikom.ga/aqar/d9eb0234-2b61-40a2-bebb-450a648f9d1d</loc>
+        <lastmod>2023-02-06T10:37:44+03:00</lastmod>
         <changefreq>daily</changefreq>
         <priority>0.8</priority>
         </url>
     <url>
-        <loc>http://new_aqaratikom.test/aqar/2cd6a64d-5a5e-4569-a056-ac05a7326cbe</loc>
-        <lastmod>2023-01-31T11:48:42+03:00</lastmod>
+        <loc>https://aqaratikom.ga/aqar/9410e159-94e1-4ac5-8337-74b464efac3d</loc>
+        <lastmod>2023-02-06T10:37:44+03:00</lastmod>
         <changefreq>daily</changefreq>
         <priority>0.8</priority>
         </url>
     <url>
-        <loc>http://new_aqaratikom.test/aqar/67f50762-c213-4a8e-8377-8c39f0a0e908</loc>
-        <lastmod>2023-01-31T11:48:42+03:00</lastmod>
+        <loc>https://aqaratikom.ga/aqar/e9424610-3c26-4d7b-96ae-51a093ac28bb</loc>
+        <lastmod>2023-02-06T10:37:44+03:00</lastmod>
         <changefreq>daily</changefreq>
         <priority>0.8</priority>
         </url>
     <url>
-        <loc>http://new_aqaratikom.test/aqar/3d8541d9-1be4-41b4-881b-cd6084913e0a</loc>
-        <lastmod>2023-01-31T11:48:42+03:00</lastmod>
+        <loc>https://aqaratikom.ga/aqar/acd7094e-9122-4c23-97b4-ddd35c005eb0</loc>
+        <lastmod>2023-02-06T10:37:44+03:00</lastmod>
         <changefreq>daily</changefreq>
         <priority>0.8</priority>
         </url>
     <url>
-        <loc>http://new_aqaratikom.test/aqar/2069df38-fc0e-423c-91ea-44e99073c92b</loc>
-        <lastmod>2023-01-31T11:48:42+03:00</lastmod>
+        <loc>https://aqaratikom.ga/aqar/7b891d1c-63d2-464d-93c3-8269fe4446f7</loc>
+        <lastmod>2023-02-06T10:37:44+03:00</lastmod>
         <changefreq>daily</changefreq>
         <priority>0.8</priority>
         </url>
     <url>
-        <loc>http://new_aqaratikom.test/aqar/33b00ff0-19a6-4186-84df-48ce9630e1ce</loc>
-        <lastmod>2023-01-31T11:48:42+03:00</lastmod>
+        <loc>https://aqaratikom.ga/aqar/fe3b7de8-879d-45ec-86c3-1be5b467d6f0</loc>
+        <lastmod>2023-02-06T10:37:44+03:00</lastmod>
         <changefreq>daily</changefreq>
         <priority>0.8</priority>
         </url>
     <url>
-        <loc>http://new_aqaratikom.test/aqar/3e73bdfd-68b7-43e2-9a61-869e323e0444</loc>
-        <lastmod>2023-01-31T11:48:42+03:00</lastmod>
+        <loc>https://aqaratikom.ga/aqar/2a0abd81-85e8-456a-9d1b-169b1361d9a0</loc>
+        <lastmod>2023-02-06T10:37:44+03:00</lastmod>
         <changefreq>daily</changefreq>
         <priority>0.8</priority>
         </url>
     <url>
-        <loc>http://new_aqaratikom.test/aqar/d7a30b76-5abd-4256-9ffa-cdf468429057</loc>
-        <lastmod>2023-01-31T11:48:42+03:00</lastmod>
+        <loc>https://aqaratikom.ga/aqar/46a7d642-6da3-4486-81d9-b2f3527a6c46</loc>
+        <lastmod>2023-02-06T10:37:44+03:00</lastmod>
         <changefreq>daily</changefreq>
         <priority>0.8</priority>
         </url>
     <url>
-        <loc>http://new_aqaratikom.test/aqar/b0d79047-8200-4701-83e0-47ea4528993b</loc>
-        <lastmod>2023-01-31T11:48:42+03:00</lastmod>
+        <loc>https://aqaratikom.ga/aqar/657c7a9f-a324-446b-b801-0f4bf4aea481</loc>
+        <lastmod>2023-02-06T10:37:44+03:00</lastmod>
         <changefreq>daily</changefreq>
         <priority>0.8</priority>
         </url>
     <url>
-        <loc>http://new_aqaratikom.test/aqar/5fb53bbc-264b-4c1b-88dc-8b5c65001dfb</loc>
-        <lastmod>2023-01-31T11:48:42+03:00</lastmod>
+        <loc>https://aqaratikom.ga/aqar/f30217fa-6f07-4bfa-a1af-2e63eab454d3</loc>
+        <lastmod>2023-02-06T10:37:44+03:00</lastmod>
         <changefreq>daily</changefreq>
         <priority>0.8</priority>
         </url>
     <url>
-        <loc>http://new_aqaratikom.test/aqar/996b59ed-3661-4186-9cab-e796776ea16a</loc>
-        <lastmod>2023-01-31T11:48:42+03:00</lastmod>
+        <loc>https://aqaratikom.ga/aqar/e4441f64-10ac-4455-86df-d34a00368f91</loc>
+        <lastmod>2023-02-06T10:37:44+03:00</lastmod>
         <changefreq>daily</changefreq>
         <priority>0.8</priority>
         </url>
     <url>
-        <loc>http://new_aqaratikom.test/aqar/56ddcf1b-4aa4-4e08-9ad0-1144f7ed50ae</loc>
-        <lastmod>2023-01-31T11:48:42+03:00</lastmod>
+        <loc>https://aqaratikom.ga/aqar/4d26680e-990a-49aa-82cd-22f9520d2401</loc>
+        <lastmod>2023-02-06T10:37:44+03:00</lastmod>
         <changefreq>daily</changefreq>
         <priority>0.8</priority>
         </url>
     <url>
-        <loc>http://new_aqaratikom.test/aqar/158b8d63-c2d7-4ba1-bc21-e8906f9f980c</loc>
-        <lastmod>2023-01-31T11:48:42+03:00</lastmod>
+        <loc>https://aqaratikom.ga/aqar/8d3cd164-de0c-47ad-83c6-3c8698e389af</loc>
+        <lastmod>2023-02-06T10:37:44+03:00</lastmod>
         <changefreq>daily</changefreq>
         <priority>0.8</priority>
         </url>
     <url>
-        <loc>http://new_aqaratikom.test/aqar/4a096b92-835d-47ff-9245-951f3f2aec47</loc>
-        <lastmod>2023-01-31T11:48:42+03:00</lastmod>
+        <loc>https://aqaratikom.ga/aqar/1b273624-f23f-412a-86e6-aaf5d9491095</loc>
+        <lastmod>2023-02-06T10:37:44+03:00</lastmod>
         <changefreq>daily</changefreq>
         <priority>0.8</priority>
         </url>
     <url>
-        <loc>http://new_aqaratikom.test/aqar/989807da-ec3f-4737-a523-37fc5fcd6542</loc>
-        <lastmod>2023-01-31T11:48:42+03:00</lastmod>
+        <loc>https://aqaratikom.ga/aqar/953f3ee5-a249-46af-910e-b85fb2a4a68b</loc>
+        <lastmod>2023-02-06T10:37:44+03:00</lastmod>
         <changefreq>daily</changefreq>
         <priority>0.8</priority>
         </url>
     <url>
-        <loc>http://new_aqaratikom.test/aqar/89471259-4663-451b-87ca-bd6c1c3572f8</loc>
-        <lastmod>2023-01-31T11:48:42+03:00</lastmod>
+        <loc>https://aqaratikom.ga/aqar/c395bdc9-e2e0-4e82-9c76-9696f66d3700</loc>
+        <lastmod>2023-02-06T10:37:44+03:00</lastmod>
         <changefreq>daily</changefreq>
         <priority>0.8</priority>
         </url>
     <url>
-        <loc>http://new_aqaratikom.test/aqar/e5e3a792-5356-41c0-a8d2-92969cd71f32</loc>
-        <lastmod>2023-01-31T11:48:42+03:00</lastmod>
+        <loc>https://aqaratikom.ga/aqar/842a5e54-e651-4a53-9c08-be501b5c6468</loc>
+        <lastmod>2023-02-06T10:37:44+03:00</lastmod>
         <changefreq>daily</changefreq>
         <priority>0.8</priority>
         </url>
     <url>
-        <loc>http://new_aqaratikom.test/aqar/defaef3b-91a4-48b7-a250-84c0c23ab46f</loc>
-        <lastmod>2023-01-31T11:48:42+03:00</lastmod>
+        <loc>https://aqaratikom.ga/aqar/369be856-d834-4bc4-b04a-5c6638bba1d9</loc>
+        <lastmod>2023-02-06T10:37:44+03:00</lastmod>
         <changefreq>daily</changefreq>
         <priority>0.8</priority>
         </url>
     <url>
-        <loc>http://new_aqaratikom.test/aqar/dcdf1a41-7925-4de9-a17d-22b9b3ebbea1</loc>
-        <lastmod>2023-01-31T11:48:42+03:00</lastmod>
+        <loc>https://aqaratikom.ga/aqar/87daeed6-2e42-47e1-bd2a-23e37cd811c7</loc>
+        <lastmod>2023-02-06T10:37:44+03:00</lastmod>
         <changefreq>daily</changefreq>
         <priority>0.8</priority>
         </url>
     <url>
-        <loc>http://new_aqaratikom.test/aqar/43f48b66-c834-402c-8459-5d5389096e88</loc>
-        <lastmod>2023-01-31T11:48:42+03:00</lastmod>
+        <loc>https://aqaratikom.ga/aqar/a8096f9e-3e9d-4b8a-b951-840a0128aa8a</loc>
+        <lastmod>2023-02-06T10:37:44+03:00</lastmod>
         <changefreq>daily</changefreq>
         <priority>0.8</priority>
         </url>
     <url>
-        <loc>http://new_aqaratikom.test/aqar/7d9d0a10-151c-4642-b43f-170f5e212a30</loc>
-        <lastmod>2023-01-31T11:48:42+03:00</lastmod>
+        <loc>https://aqaratikom.ga/aqar/000d621d-726e-40f4-861e-b91ee6dd6ebd</loc>
+        <lastmod>2023-02-06T10:37:44+03:00</lastmod>
         <changefreq>daily</changefreq>
         <priority>0.8</priority>
         </url>
     <url>
-        <loc>http://new_aqaratikom.test/aqar/29eada73-5529-42cf-ae3b-54b0dce83f4d</loc>
-        <lastmod>2023-01-31T11:48:42+03:00</lastmod>
+        <loc>https://aqaratikom.ga/aqar/958f1b88-dfaa-48ec-8e59-c6a9867fd630</loc>
+        <lastmod>2023-02-06T10:37:44+03:00</lastmod>
         <changefreq>daily</changefreq>
         <priority>0.8</priority>
         </url>
     <url>
-        <loc>http://new_aqaratikom.test/aqar/e10e1bf1-0d11-4edd-ae45-fd5a726890f8</loc>
-        <lastmod>2023-01-31T11:48:42+03:00</lastmod>
+        <loc>https://aqaratikom.ga/aqar/30830093-52ad-432f-8efd-3190d7a7726c</loc>
+        <lastmod>2023-02-06T10:37:44+03:00</lastmod>
         <changefreq>daily</changefreq>
         <priority>0.8</priority>
         </url>
     <url>
-        <loc>http://new_aqaratikom.test/aqar/0d4ba84a-272c-4f18-85c1-66ededc0393e</loc>
-        <lastmod>2023-01-31T11:48:42+03:00</lastmod>
+        <loc>https://aqaratikom.ga/aqar/369b697b-6280-4051-a8a5-8646caa1e634</loc>
+        <lastmod>2023-02-06T10:37:44+03:00</lastmod>
         <changefreq>daily</changefreq>
         <priority>0.8</priority>
         </url>
     <url>
-        <loc>http://new_aqaratikom.test/aqar/597d5d08-f21e-4ae3-83fd-be0d88011c90</loc>
-        <lastmod>2023-01-31T11:48:42+03:00</lastmod>
+        <loc>https://aqaratikom.ga/aqar/3853a2dd-c786-4109-bade-49a8049a341d</loc>
+        <lastmod>2023-02-06T10:37:44+03:00</lastmod>
         <changefreq>daily</changefreq>
         <priority>0.8</priority>
         </url>
     <url>
-        <loc>http://new_aqaratikom.test/aqar/38250f38-542b-4f25-ac5e-1339012f7267</loc>
-        <lastmod>2023-01-31T11:48:42+03:00</lastmod>
+        <loc>https://aqaratikom.ga/aqar/f3c95e26-6455-4403-a8ab-7dc64aa376c4</loc>
+        <lastmod>2023-02-06T10:37:44+03:00</lastmod>
         <changefreq>daily</changefreq>
         <priority>0.8</priority>
         </url>
     <url>
-        <loc>http://new_aqaratikom.test/aqar/ccb2345d-feaf-46d0-90d6-e5251d0839d7</loc>
-        <lastmod>2023-01-31T11:48:42+03:00</lastmod>
+        <loc>https://aqaratikom.ga/aqar/4bc4afd0-16bb-4c06-93b8-9a8b0bb73584</loc>
+        <lastmod>2023-02-06T10:37:44+03:00</lastmod>
         <changefreq>daily</changefreq>
         <priority>0.8</priority>
         </url>
     <url>
-        <loc>http://new_aqaratikom.test/aqar/4e65a499-2c57-45a1-8d8a-ca6ec6c3d322</loc>
-        <lastmod>2023-01-31T11:48:42+03:00</lastmod>
+        <loc>https://aqaratikom.ga/aqar/362d9bc1-31d5-4482-892a-56b551062cc3</loc>
+        <lastmod>2023-02-06T10:37:44+03:00</lastmod>
         <changefreq>daily</changefreq>
         <priority>0.8</priority>
         </url>
     <url>
-        <loc>http://new_aqaratikom.test/aqar/9f589976-6028-464f-8039-d9dcd090e76b</loc>
-        <lastmod>2023-01-31T11:48:42+03:00</lastmod>
+        <loc>https://aqaratikom.ga/aqar/3746c664-2a4c-4d9b-bcb6-7478b447c063</loc>
+        <lastmod>2023-02-06T10:37:44+03:00</lastmod>
         <changefreq>daily</changefreq>
         <priority>0.8</priority>
         </url>
     <url>
-        <loc>http://new_aqaratikom.test/aqar/f1f5bad8-9fd5-4082-b438-e05976b235b1</loc>
-        <lastmod>2023-01-31T11:48:42+03:00</lastmod>
+        <loc>https://aqaratikom.ga/aqar/41b7d53b-8332-4d79-b9e9-39cd89a2304f</loc>
+        <lastmod>2023-02-06T10:37:44+03:00</lastmod>
         <changefreq>daily</changefreq>
         <priority>0.8</priority>
         </url>
     <url>
-        <loc>http://new_aqaratikom.test/aqar/4311b067-25b3-488c-beb6-3751b1647f0b</loc>
-        <lastmod>2023-01-31T11:48:42+03:00</lastmod>
+        <loc>https://aqaratikom.ga/aqar/fd8c137e-047d-4f32-aa3d-47c95598ad71</loc>
+        <lastmod>2023-02-06T10:37:44+03:00</lastmod>
         <changefreq>daily</changefreq>
         <priority>0.8</priority>
         </url>
     <url>
-        <loc>http://new_aqaratikom.test/aqar/58234cb8-22c0-44fe-8f32-788dd87966b8</loc>
-        <lastmod>2023-01-31T11:48:42+03:00</lastmod>
+        <loc>https://aqaratikom.ga/aqar/e22f4e68-c64c-4df5-94fd-7e057fc6e181</loc>
+        <lastmod>2023-02-06T10:37:44+03:00</lastmod>
         <changefreq>daily</changefreq>
         <priority>0.8</priority>
         </url>
     <url>
-        <loc>http://new_aqaratikom.test/aqar/20736c55-d641-4b55-bce8-ba216ac39d82</loc>
-        <lastmod>2023-01-31T11:48:42+03:00</lastmod>
+        <loc>https://aqaratikom.ga/aqar/5c989463-9258-4baa-bbac-3bbb64973f87</loc>
+        <lastmod>2023-02-06T10:37:44+03:00</lastmod>
         <changefreq>daily</changefreq>
         <priority>0.8</priority>
         </url>
     <url>
-        <loc>http://new_aqaratikom.test/aqar/eff9a9ed-2f79-4813-9e50-7a0b7e53dde5</loc>
-        <lastmod>2023-01-31T11:48:42+03:00</lastmod>
+        <loc>https://aqaratikom.ga/aqar/b1f3fd08-d870-45ed-a678-ab03a9367935</loc>
+        <lastmod>2023-02-06T10:37:44+03:00</lastmod>
         <changefreq>daily</changefreq>
         <priority>0.8</priority>
         </url>
     <url>
-        <loc>http://new_aqaratikom.test/aqar/dacc38f3-798c-43e3-9741-1b1ea62da920</loc>
-        <lastmod>2023-01-31T11:48:42+03:00</lastmod>
+        <loc>https://aqaratikom.ga/aqar/781b3da9-4495-4865-8bcc-e64c08e1cb11</loc>
+        <lastmod>2023-02-06T10:37:44+03:00</lastmod>
         <changefreq>daily</changefreq>
         <priority>0.8</priority>
         </url>
     <url>
-        <loc>http://new_aqaratikom.test/aqar/e5a4f458-bde9-4638-812e-b4f4dd5a370b</loc>
-        <lastmod>2023-01-31T11:48:42+03:00</lastmod>
+        <loc>https://aqaratikom.ga/aqar/7f6e8e99-96aa-4f93-a6cb-7b58149dc3c4</loc>
+        <lastmod>2023-02-06T10:37:44+03:00</lastmod>
         <changefreq>daily</changefreq>
         <priority>0.8</priority>
         </url>
     <url>
-        <loc>http://new_aqaratikom.test/aqar/c96f94e3-660c-4f71-857b-d76262e743d8</loc>
-        <lastmod>2023-01-31T11:48:42+03:00</lastmod>
+        <loc>https://aqaratikom.ga/aqar/703e1d54-434e-4e06-ab4f-ef418ba54b31</loc>
+        <lastmod>2023-02-06T10:37:44+03:00</lastmod>
         <changefreq>daily</changefreq>
         <priority>0.8</priority>
         </url>
     <url>
-        <loc>http://new_aqaratikom.test/aqar/9ff6bf47-5e86-4562-b48b-205589f42208</loc>
-        <lastmod>2023-01-31T11:48:42+03:00</lastmod>
+        <loc>https://aqaratikom.ga/aqar/51059af9-0037-4660-9d3c-d50d7db4e2b5</loc>
+        <lastmod>2023-02-06T10:37:44+03:00</lastmod>
         <changefreq>daily</changefreq>
         <priority>0.8</priority>
         </url>
     <url>
-        <loc>http://new_aqaratikom.test/aqar/f458a558-5bee-461f-a1e3-7f0479343143</loc>
-        <lastmod>2023-01-31T11:48:42+03:00</lastmod>
+        <loc>https://aqaratikom.ga/aqar/01e22018-094c-44b4-94d1-25cbb8d88597</loc>
+        <lastmod>2023-02-06T10:37:44+03:00</lastmod>
         <changefreq>daily</changefreq>
         <priority>0.8</priority>
         </url>
     <url>
-        <loc>http://new_aqaratikom.test/aqar/cd0c7af7-2e41-4cd2-bc86-8eb96ce31014</loc>
-        <lastmod>2023-01-31T11:48:42+03:00</lastmod>
+        <loc>https://aqaratikom.ga/aqar/4a06411c-26c0-4435-9c1a-508cd97c75a6</loc>
+        <lastmod>2023-02-06T10:37:44+03:00</lastmod>
         <changefreq>daily</changefreq>
         <priority>0.8</priority>
         </url>
     <url>
-        <loc>http://new_aqaratikom.test/aqar/ef0b732a-50d5-4ce3-92f4-2c08213b2be0</loc>
-        <lastmod>2023-01-31T11:48:42+03:00</lastmod>
+        <loc>https://aqaratikom.ga/aqar/7fa9ebb9-a8c3-4e26-9123-a843dc1fd4fc</loc>
+        <lastmod>2023-02-06T10:37:44+03:00</lastmod>
         <changefreq>daily</changefreq>
         <priority>0.8</priority>
         </url>
     <url>
-        <loc>http://new_aqaratikom.test/aqar/93c66023-dfd7-480f-894b-13ed8bc94c67</loc>
-        <lastmod>2023-01-31T11:48:42+03:00</lastmod>
+        <loc>https://aqaratikom.ga/aqar/13deb6f9-968c-453b-9b23-50bdcc043588</loc>
+        <lastmod>2023-02-06T10:37:44+03:00</lastmod>
         <changefreq>daily</changefreq>
         <priority>0.8</priority>
         </url>
     <url>
-        <loc>http://new_aqaratikom.test/aqar/273065c9-b1ff-4744-8ce4-edc60b5c16ad</loc>
-        <lastmod>2023-01-31T11:48:42+03:00</lastmod>
+        <loc>https://aqaratikom.ga/aqar/3ac0d51e-470d-4f0e-bddc-dc8e92344f94</loc>
+        <lastmod>2023-02-06T10:37:44+03:00</lastmod>
         <changefreq>daily</changefreq>
         <priority>0.8</priority>
         </url>
     <url>
-        <loc>http://new_aqaratikom.test/aqar/e1caa52b-eeb6-45a9-810d-b59c50717e76</loc>
-        <lastmod>2023-01-31T11:48:42+03:00</lastmod>
+        <loc>https://aqaratikom.ga/aqar/94767521-822b-450d-8a39-0fb9e4d442de</loc>
+        <lastmod>2023-02-06T10:37:44+03:00</lastmod>
         <changefreq>daily</changefreq>
         <priority>0.8</priority>
         </url>
     <url>
-        <loc>http://new_aqaratikom.test/aqar/e15b2dc5-2c03-4a4b-9179-5681f517e62e</loc>
-        <lastmod>2023-01-31T11:48:42+03:00</lastmod>
+        <loc>https://aqaratikom.ga/aqar/270ff9dd-01b5-43fe-827d-51bb6a7548b2</loc>
+        <lastmod>2023-02-06T10:37:44+03:00</lastmod>
         <changefreq>daily</changefreq>
         <priority>0.8</priority>
         </url>
     <url>
-        <loc>http://new_aqaratikom.test/aqar/8b909d57-47a8-42f2-aade-8cc3aa3618b3</loc>
-        <lastmod>2023-01-31T11:48:42+03:00</lastmod>
+        <loc>https://aqaratikom.ga/aqar/e7f44a27-d37d-4592-af3d-2bebc49798cc</loc>
+        <lastmod>2023-02-06T10:37:44+03:00</lastmod>
         <changefreq>daily</changefreq>
         <priority>0.8</priority>
         </url>
     <url>
-        <loc>http://new_aqaratikom.test/aqar/daca4ff4-af0f-4db2-a323-c39088d88b21</loc>
-        <lastmod>2023-01-31T11:48:42+03:00</lastmod>
+        <loc>https://aqaratikom.ga/aqar/cf8853b3-fb0f-4b32-93ae-6b98325d948f</loc>
+        <lastmod>2023-02-06T10:37:44+03:00</lastmod>
         <changefreq>daily</changefreq>
         <priority>0.8</priority>
         </url>
     <url>
-        <loc>http://new_aqaratikom.test/aqar/34e84791-1ec9-46bc-a526-0eaabc92e982</loc>
-        <lastmod>2023-01-31T11:48:42+03:00</lastmod>
+        <loc>https://aqaratikom.ga/aqar/405a89bd-4d35-4a49-9411-ac4e8a3dd826</loc>
+        <lastmod>2023-02-06T10:37:44+03:00</lastmod>
         <changefreq>daily</changefreq>
         <priority>0.8</priority>
         </url>
     <url>
-        <loc>http://new_aqaratikom.test/aqar/af9cfd63-0c66-4027-8552-867a9415ada6</loc>
-        <lastmod>2023-01-31T11:48:42+03:00</lastmod>
+        <loc>https://aqaratikom.ga/aqar/e09d28fc-97d8-475b-b827-ffcbcd2eb622</loc>
+        <lastmod>2023-02-06T10:37:44+03:00</lastmod>
         <changefreq>daily</changefreq>
         <priority>0.8</priority>
         </url>
     <url>
-        <loc>http://new_aqaratikom.test/aqar/be11dd6b-3ea8-43c9-9d98-81147e354d40</loc>
-        <lastmod>2023-01-31T11:48:42+03:00</lastmod>
+        <loc>https://aqaratikom.ga/aqar/62b87ae9-2957-480f-a2ee-f27b4b0ae6da</loc>
+        <lastmod>2023-02-06T10:37:44+03:00</lastmod>
         <changefreq>daily</changefreq>
         <priority>0.8</priority>
         </url>
     <url>
-        <loc>http://new_aqaratikom.test/aqar/5f381f47-82aa-4b60-982b-acea0f4f7b7e</loc>
-        <lastmod>2023-01-31T11:48:42+03:00</lastmod>
+        <loc>https://aqaratikom.ga/aqar/394d1c0d-060b-4314-aa52-140c7e3084ac</loc>
+        <lastmod>2023-02-06T10:37:44+03:00</lastmod>
         <changefreq>daily</changefreq>
         <priority>0.8</priority>
         </url>
     <url>
-        <loc>http://new_aqaratikom.test/aqar/1bacd6d2-0795-4592-9519-eab060dc6480</loc>
-        <lastmod>2023-01-31T11:48:42+03:00</lastmod>
+        <loc>https://aqaratikom.ga/aqar/82112c04-0dab-4a6e-8a38-a05f709fe8df</loc>
+        <lastmod>2023-02-06T10:37:44+03:00</lastmod>
         <changefreq>daily</changefreq>
         <priority>0.8</priority>
         </url>
     <url>
-        <loc>http://new_aqaratikom.test/aqar/64ca8764-942b-4e2f-b902-d50dc489cf28</loc>
-        <lastmod>2023-01-31T11:48:42+03:00</lastmod>
+        <loc>https://aqaratikom.ga/aqar/4d883b31-9a2f-4ea7-8cbe-5f6fec152a88</loc>
+        <lastmod>2023-02-06T10:37:44+03:00</lastmod>
         <changefreq>daily</changefreq>
         <priority>0.8</priority>
         </url>
     <url>
-        <loc>http://new_aqaratikom.test/aqar/740c883d-c155-4dd0-b06e-bf473b1e4091</loc>
-        <lastmod>2023-01-31T11:48:42+03:00</lastmod>
+        <loc>https://aqaratikom.ga/aqar/627598ca-928b-49f6-a2a1-accf21c9efdb</loc>
+        <lastmod>2023-02-06T10:37:44+03:00</lastmod>
         <changefreq>daily</changefreq>
         <priority>0.8</priority>
         </url>
     <url>
-        <loc>http://new_aqaratikom.test/aqar/5a3cce85-55ff-4367-bbf7-86b26817f311</loc>
-        <lastmod>2023-01-31T11:48:42+03:00</lastmod>
+        <loc>https://aqaratikom.ga/aqar/3b50eb0a-5c93-4dc0-9ee4-a3c821386496</loc>
+        <lastmod>2023-02-06T10:37:44+03:00</lastmod>
         <changefreq>daily</changefreq>
         <priority>0.8</priority>
         </url>
     <url>
-        <loc>http://new_aqaratikom.test/aqar/a0edbb72-a433-44aa-b135-de3595bae742</loc>
-        <lastmod>2023-01-31T11:48:42+03:00</lastmod>
+        <loc>https://aqaratikom.ga/aqar/99e93338-7c59-4966-9c98-203de9b0f747</loc>
+        <lastmod>2023-02-06T10:37:44+03:00</lastmod>
         <changefreq>daily</changefreq>
         <priority>0.8</priority>
         </url>
     <url>
-        <loc>http://new_aqaratikom.test/aqar/1dfdab29-912e-4c4f-b401-a1de4ed1d486</loc>
-        <lastmod>2023-01-31T11:48:42+03:00</lastmod>
+        <loc>https://aqaratikom.ga/aqar/23ead4f9-5d74-4114-aa44-e4e2c501e4af</loc>
+        <lastmod>2023-02-06T10:37:44+03:00</lastmod>
         <changefreq>daily</changefreq>
         <priority>0.8</priority>
         </url>
     <url>
-        <loc>http://new_aqaratikom.test/aqar/e5b41cb5-30c8-4852-807e-328c21298c64</loc>
-        <lastmod>2023-01-31T11:48:42+03:00</lastmod>
+        <loc>https://aqaratikom.ga/aqar/4e746c7f-8870-4d7e-b12d-9acef7e2ed9b</loc>
+        <lastmod>2023-02-06T10:37:44+03:00</lastmod>
         <changefreq>daily</changefreq>
         <priority>0.8</priority>
         </url>
     <url>
-        <loc>http://new_aqaratikom.test/aqar/6b2a3b2d-0f01-467e-a107-432d31832f87</loc>
-        <lastmod>2023-01-31T11:48:42+03:00</lastmod>
+        <loc>https://aqaratikom.ga/aqar/7f253579-f915-4e8b-92dc-0401da492626</loc>
+        <lastmod>2023-02-06T10:37:44+03:00</lastmod>
         <changefreq>daily</changefreq>
         <priority>0.8</priority>
         </url>
     <url>
-        <loc>http://new_aqaratikom.test/aqar/e1579067-bb45-4263-b791-3051ee406975</loc>
-        <lastmod>2023-01-31T11:48:42+03:00</lastmod>
+        <loc>https://aqaratikom.ga/aqar/4e983730-22d4-4a2c-8bb7-bb09702f15d0</loc>
+        <lastmod>2023-02-06T10:37:44+03:00</lastmod>
         <changefreq>daily</changefreq>
         <priority>0.8</priority>
         </url>
     <url>
-        <loc>http://new_aqaratikom.test/aqar/fc9d4ad4-5608-445d-aa57-b7305a2f2bf0</loc>
-        <lastmod>2023-01-31T11:48:42+03:00</lastmod>
+        <loc>https://aqaratikom.ga/aqar/6aacd878-d25d-429d-876e-8659475004c7</loc>
+        <lastmod>2023-02-06T10:37:44+03:00</lastmod>
         <changefreq>daily</changefreq>
         <priority>0.8</priority>
         </url>
     <url>
-        <loc>http://new_aqaratikom.test/aqar/ea053955-dbf0-4799-b557-2da6ad704cf6</loc>
-        <lastmod>2023-01-31T11:48:42+03:00</lastmod>
+        <loc>https://aqaratikom.ga/aqar/5d007815-566d-4d02-88fc-aa2b33596772</loc>
+        <lastmod>2023-02-06T10:37:44+03:00</lastmod>
         <changefreq>daily</changefreq>
         <priority>0.8</priority>
         </url>
     <url>
-        <loc>http://new_aqaratikom.test/aqar/95924cb0-ce2c-481d-83dc-ef5ae30f6546</loc>
-        <lastmod>2023-01-31T11:48:42+03:00</lastmod>
+        <loc>https://aqaratikom.ga/aqar/0901f024-bab2-4a8d-9418-9b3975adeab2</loc>
+        <lastmod>2023-02-06T10:37:44+03:00</lastmod>
         <changefreq>daily</changefreq>
         <priority>0.8</priority>
         </url>
     <url>
-        <loc>http://new_aqaratikom.test/aqar/6f35c11d-051c-43a8-aad5-5ca4d5eb6589</loc>
-        <lastmod>2023-01-31T11:48:42+03:00</lastmod>
+        <loc>https://aqaratikom.ga/aqar/53f3d5d6-9137-4ed4-83c7-0c4c73431f08</loc>
+        <lastmod>2023-02-06T10:37:44+03:00</lastmod>
         <changefreq>daily</changefreq>
         <priority>0.8</priority>
         </url>
     <url>
-        <loc>http://new_aqaratikom.test/aqar/3cfb0ce6-8bef-4e95-9fa7-5521683f7240</loc>
-        <lastmod>2023-01-31T11:48:42+03:00</lastmod>
+        <loc>https://aqaratikom.ga/aqar/6cb0b658-7764-48b9-b59d-6a89acecfdb5</loc>
+        <lastmod>2023-02-06T10:37:44+03:00</lastmod>
         <changefreq>daily</changefreq>
         <priority>0.8</priority>
         </url>
     <url>
-        <loc>http://new_aqaratikom.test/aqar/03b83649-bf0a-48a9-8374-cbf25f785624</loc>
-        <lastmod>2023-01-31T11:48:42+03:00</lastmod>
+        <loc>https://aqaratikom.ga/aqar/313ac47b-74af-440b-a1cd-f89b4078f1e2</loc>
+        <lastmod>2023-02-06T10:37:44+03:00</lastmod>
         <changefreq>daily</changefreq>
         <priority>0.8</priority>
         </url>
     <url>
-        <loc>http://new_aqaratikom.test/aqar/8341179b-7717-4786-9538-f2ac92a864f0</loc>
-        <lastmod>2023-01-31T11:48:42+03:00</lastmod>
+        <loc>https://aqaratikom.ga/aqar/60d64c4e-83d1-434a-8e3b-279df8e4e17b</loc>
+        <lastmod>2023-02-06T10:37:44+03:00</lastmod>
         <changefreq>daily</changefreq>
         <priority>0.8</priority>
         </url>
     <url>
-        <loc>http://new_aqaratikom.test/aqar/09debe02-d069-4493-bc5b-3bb423ba6c22</loc>
-        <lastmod>2023-01-31T11:48:42+03:00</lastmod>
+        <loc>https://aqaratikom.ga/aqar/6c0b4a08-6993-4a0c-8120-1799720f8101</loc>
+        <lastmod>2023-02-06T10:37:44+03:00</lastmod>
         <changefreq>daily</changefreq>
         <priority>0.8</priority>
         </url>
     <url>
-        <loc>http://new_aqaratikom.test/aqar/e122ce56-931d-436c-a1f5-5c688cd4a11b</loc>
-        <lastmod>2023-01-31T11:48:42+03:00</lastmod>
+        <loc>https://aqaratikom.ga/aqar/19584e34-cf21-4147-ac99-26c5a5b9805e</loc>
+        <lastmod>2023-02-06T10:37:44+03:00</lastmod>
         <changefreq>daily</changefreq>
         <priority>0.8</priority>
         </url>
     <url>
-        <loc>http://new_aqaratikom.test/aqar/47b40c26-9db7-4028-9211-83321f86a348</loc>
-        <lastmod>2023-01-31T11:48:42+03:00</lastmod>
+        <loc>https://aqaratikom.ga/aqar/cb4b30a4-c8ff-4047-993e-162daf9261d8</loc>
+        <lastmod>2023-02-06T10:37:44+03:00</lastmod>
         <changefreq>daily</changefreq>
         <priority>0.8</priority>
         </url>
     <url>
-        <loc>http://new_aqaratikom.test/aqar/7a0488e3-a56c-4b01-8cd5-28f3327c974d</loc>
-        <lastmod>2023-01-31T11:48:42+03:00</lastmod>
+        <loc>https://aqaratikom.ga/aqar/5103c9cf-787c-47e6-902e-63b6ad69eabb</loc>
+        <lastmod>2023-02-06T10:37:44+03:00</lastmod>
         <changefreq>daily</changefreq>
         <priority>0.8</priority>
         </url>
     <url>
-        <loc>http://new_aqaratikom.test/aqar/435a0e60-dc4b-4c54-ad4e-5aafc3abf5b1</loc>
-        <lastmod>2023-01-31T11:48:42+03:00</lastmod>
+        <loc>https://aqaratikom.ga/aqar/bbc6bb3f-28bb-4248-b389-9b69b2c0f157</loc>
+        <lastmod>2023-02-06T10:37:44+03:00</lastmod>
         <changefreq>daily</changefreq>
         <priority>0.8</priority>
         </url>
     <url>
-        <loc>http://new_aqaratikom.test/aqar/c623a05a-9823-4ac0-b4ed-035cc4bb9ecd</loc>
-        <lastmod>2023-01-31T11:48:42+03:00</lastmod>
+        <loc>https://aqaratikom.ga/aqar/c234fb89-99fb-4487-8189-44bcc30a0ffe</loc>
+        <lastmod>2023-02-06T10:37:44+03:00</lastmod>
         <changefreq>daily</changefreq>
         <priority>0.8</priority>
         </url>
     <url>
-        <loc>http://new_aqaratikom.test/aqar/17f36ea7-43c1-4b6b-ae99-78b482c637ff</loc>
-        <lastmod>2023-01-31T11:48:42+03:00</lastmod>
+        <loc>https://aqaratikom.ga/aqar/1d712075-d383-47bd-9309-95f4fb525697</loc>
+        <lastmod>2023-02-06T10:37:44+03:00</lastmod>
         <changefreq>daily</changefreq>
         <priority>0.8</priority>
         </url>
     <url>
-        <loc>http://new_aqaratikom.test/aqar/ee051a71-bb6e-4abc-9010-d0a29bb9d355</loc>
-        <lastmod>2023-01-31T11:48:42+03:00</lastmod>
+        <loc>https://aqaratikom.ga/aqar/d18aebd0-c340-4fd5-a8b2-f14043d7a45c</loc>
+        <lastmod>2023-02-06T10:37:44+03:00</lastmod>
         <changefreq>daily</changefreq>
         <priority>0.8</priority>
         </url>
     <url>
-        <loc>http://new_aqaratikom.test/aqar/daed0dc2-7d2d-48c2-8051-2c76057bf157</loc>
-        <lastmod>2023-01-31T11:48:42+03:00</lastmod>
+        <loc>https://aqaratikom.ga/aqar/e28c0e64-dd4f-44f1-81d1-dad3b439770e</loc>
+        <lastmod>2023-02-06T10:37:44+03:00</lastmod>
         <changefreq>daily</changefreq>
         <priority>0.8</priority>
         </url>
     <url>
-        <loc>http://new_aqaratikom.test/aqar/96d68163-6a27-41ca-b9a7-76fa8539c4fb</loc>
-        <lastmod>2023-01-31T11:48:42+03:00</lastmod>
+        <loc>https://aqaratikom.ga/aqar/b9a36f3a-620f-4049-bd8a-74526f93ca71</loc>
+        <lastmod>2023-02-06T10:37:44+03:00</lastmod>
         <changefreq>daily</changefreq>
         <priority>0.8</priority>
         </url>
     <url>
-        <loc>http://new_aqaratikom.test/aqar/a77b88d3-cf5c-4812-b580-fa39a6caf57d</loc>
-        <lastmod>2023-01-31T11:48:42+03:00</lastmod>
+        <loc>https://aqaratikom.ga/aqar/0a6529a1-fc6d-4f58-ae61-9649cc46ef25</loc>
+        <lastmod>2023-02-06T10:37:44+03:00</lastmod>
         <changefreq>daily</changefreq>
         <priority>0.8</priority>
         </url>
     <url>
-        <loc>http://new_aqaratikom.test/aqar/e196e807-7c09-489e-969b-8a576dc58195</loc>
-        <lastmod>2023-01-31T11:48:42+03:00</lastmod>
+        <loc>https://aqaratikom.ga/aqar/37a0321e-6fca-44ad-b354-215e599999ec</loc>
+        <lastmod>2023-02-06T10:37:44+03:00</lastmod>
         <changefreq>daily</changefreq>
         <priority>0.8</priority>
         </url>
     <url>
-        <loc>http://new_aqaratikom.test/aqar/62961f65-f0b7-412f-ade1-d4671ca51af9</loc>
-        <lastmod>2023-01-31T11:48:42+03:00</lastmod>
+        <loc>https://aqaratikom.ga/aqar/48897260-5031-4b43-bd9d-35945cd4bfd1</loc>
+        <lastmod>2023-02-06T10:37:44+03:00</lastmod>
         <changefreq>daily</changefreq>
         <priority>0.8</priority>
         </url>
     <url>
-        <loc>http://new_aqaratikom.test/aqar/251e8b1f-af51-4714-ab2f-79449170a795</loc>
-        <lastmod>2023-01-31T11:48:42+03:00</lastmod>
+        <loc>https://aqaratikom.ga/aqar/c3effb30-ea2f-42e0-9aa9-fac5a338ca87</loc>
+        <lastmod>2023-02-06T10:37:44+03:00</lastmod>
         <changefreq>daily</changefreq>
         <priority>0.8</priority>
         </url>
     <url>
-        <loc>http://new_aqaratikom.test/aqar/37eee034-4a02-472c-aa6f-fe4b7987daa3</loc>
-        <lastmod>2023-01-31T11:48:42+03:00</lastmod>
+        <loc>https://aqaratikom.ga/aqar/7dc6b3d8-1bde-4479-ab3b-3e7f7fe766c5</loc>
+        <lastmod>2023-02-06T10:37:44+03:00</lastmod>
         <changefreq>daily</changefreq>
         <priority>0.8</priority>
         </url>
     <url>
-        <loc>http://new_aqaratikom.test/aqar/fc0f8ab2-d2a6-4d50-a138-c47b605b034f</loc>
-        <lastmod>2023-01-31T11:48:42+03:00</lastmod>
+        <loc>https://aqaratikom.ga/aqar/2b76a24e-5ddb-4823-b8f5-a302934fdc02</loc>
+        <lastmod>2023-02-06T10:37:44+03:00</lastmod>
         <changefreq>daily</changefreq>
         <priority>0.8</priority>
         </url>
     <url>
-        <loc>http://new_aqaratikom.test/aqar/bbf53cdb-c159-49fb-a1af-cdb37edcb8ff</loc>
-        <lastmod>2023-01-31T11:48:42+03:00</lastmod>
+        <loc>https://aqaratikom.ga/aqar/ff40f595-c895-4f79-841f-f35ac6c0346c</loc>
+        <lastmod>2023-02-06T10:37:44+03:00</lastmod>
         <changefreq>daily</changefreq>
         <priority>0.8</priority>
         </url>
     <url>
-        <loc>http://new_aqaratikom.test/aqar/cd4f2e6e-1411-43c3-a65f-e7763f32f101</loc>
-        <lastmod>2023-01-31T11:48:42+03:00</lastmod>
+        <loc>https://aqaratikom.ga/aqar/dd9ba78e-89b0-45b3-8fc5-882191d9c30e</loc>
+        <lastmod>2023-02-06T10:37:44+03:00</lastmod>
         <changefreq>daily</changefreq>
         <priority>0.8</priority>
         </url>
     <url>
-        <loc>http://new_aqaratikom.test/aqar/f6ecacba-8d56-4c99-838c-65250f505dc6</loc>
-        <lastmod>2023-01-31T11:48:42+03:00</lastmod>
+        <loc>https://aqaratikom.ga/aqar/2d475629-9009-4055-926b-a4cba6b13b23</loc>
+        <lastmod>2023-02-06T10:37:44+03:00</lastmod>
         <changefreq>daily</changefreq>
         <priority>0.8</priority>
         </url>
     <url>
-        <loc>http://new_aqaratikom.test/aqar/d6196953-180b-407e-a165-415a810b4f5d</loc>
-        <lastmod>2023-01-31T11:48:42+03:00</lastmod>
+        <loc>https://aqaratikom.ga/aqar/cc821c6c-ba5a-4b2a-ac32-002e6a2909aa</loc>
+        <lastmod>2023-02-06T10:37:44+03:00</lastmod>
         <changefreq>daily</changefreq>
         <priority>0.8</priority>
         </url>
     <url>
-        <loc>http://new_aqaratikom.test/aqar/fba73aa6-f610-450b-980e-3b5136a10a6d</loc>
-        <lastmod>2023-01-31T11:48:42+03:00</lastmod>
+        <loc>https://aqaratikom.ga/aqar/329fcc93-8c13-4a73-8411-68a9d4894382</loc>
+        <lastmod>2023-02-06T10:37:44+03:00</lastmod>
         <changefreq>daily</changefreq>
         <priority>0.8</priority>
         </url>
     <url>
-        <loc>http://new_aqaratikom.test/aqar/da7b2401-bed4-4799-b8c1-063d2716590c</loc>
-        <lastmod>2023-01-31T11:48:42+03:00</lastmod>
+        <loc>https://aqaratikom.ga/aqar/8f6be6e2-7e35-47fd-8f2b-2b816a1b63ac</loc>
+        <lastmod>2023-02-06T10:37:44+03:00</lastmod>
         <changefreq>daily</changefreq>
         <priority>0.8</priority>
         </url>
     <url>
-        <loc>http://new_aqaratikom.test/aqar/5db4ea8d-c007-4cbf-bff3-f9ca94952ab6</loc>
-        <lastmod>2023-01-31T11:48:42+03:00</lastmod>
+        <loc>https://aqaratikom.ga/aqar/081c8417-477d-4b41-a2b7-f0e831b47c08</loc>
+        <lastmod>2023-02-06T10:37:44+03:00</lastmod>
         <changefreq>daily</changefreq>
         <priority>0.8</priority>
         </url>
     <url>
-        <loc>http://new_aqaratikom.test/aqar/5ccb7555-4f8c-4a9a-a42f-267e67efe1e9</loc>
-        <lastmod>2023-01-31T11:48:42+03:00</lastmod>
+        <loc>https://aqaratikom.ga/aqar/16785eef-1523-4ceb-8831-c6712f21513a</loc>
+        <lastmod>2023-02-06T10:37:44+03:00</lastmod>
         <changefreq>daily</changefreq>
         <priority>0.8</priority>
         </url>
     <url>
-        <loc>http://new_aqaratikom.test/aqar/e36a6af7-76a2-4457-beac-1d1782922fb6</loc>
-        <lastmod>2023-01-31T11:48:42+03:00</lastmod>
+        <loc>https://aqaratikom.ga/aqar/5761dc8d-1649-4b48-b69e-de6d66d9c752</loc>
+        <lastmod>2023-02-06T10:37:44+03:00</lastmod>
         <changefreq>daily</changefreq>
         <priority>0.8</priority>
         </url>
     <url>
-        <loc>http://new_aqaratikom.test/aqar/b04e2c56-9254-4aa5-abeb-dc556d8bef0d</loc>
-        <lastmod>2023-01-31T11:48:42+03:00</lastmod>
+        <loc>https://aqaratikom.ga/aqar/58a243c4-56da-4e6a-8838-b942ca796bc0</loc>
+        <lastmod>2023-02-06T10:37:44+03:00</lastmod>
         <changefreq>daily</changefreq>
         <priority>0.8</priority>
         </url>
     <url>
-        <loc>http://new_aqaratikom.test/aqar/166c25f7-25cd-49be-9155-0c6c30622e0c</loc>
-        <lastmod>2023-01-31T11:48:42+03:00</lastmod>
+        <loc>https://aqaratikom.ga/aqar/7c23992d-2cda-45ea-839b-44b31d030c84</loc>
+        <lastmod>2023-02-06T10:37:44+03:00</lastmod>
         <changefreq>daily</changefreq>
         <priority>0.8</priority>
         </url>
     <url>
-        <loc>http://new_aqaratikom.test/aqar/1e5a6007-0b7c-4a71-bcb5-4a0d843200b3</loc>
-        <lastmod>2023-01-31T11:48:42+03:00</lastmod>
+        <loc>https://aqaratikom.ga/aqar/2fce0021-bdad-44c3-915e-4717c98cc6a7</loc>
+        <lastmod>2023-02-06T10:37:44+03:00</lastmod>
         <changefreq>daily</changefreq>
         <priority>0.8</priority>
         </url>
     <url>
-        <loc>http://new_aqaratikom.test/aqar/361744bb-cff7-4bed-9d34-39afce5f42bd</loc>
-        <lastmod>2023-01-31T11:48:42+03:00</lastmod>
+        <loc>https://aqaratikom.ga/aqar/94ea8683-6b03-4f9d-b163-29ccad9bc800</loc>
+        <lastmod>2023-02-06T10:37:44+03:00</lastmod>
         <changefreq>daily</changefreq>
         <priority>0.8</priority>
         </url>
     <url>
-        <loc>http://new_aqaratikom.test/aqar/04007420-d985-4211-a8de-677197838912</loc>
-        <lastmod>2023-01-31T11:48:42+03:00</lastmod>
+        <loc>https://aqaratikom.ga/aqar/9f49ed96-fe67-47b2-9921-015e0a920fc0</loc>
+        <lastmod>2023-02-06T10:37:44+03:00</lastmod>
         <changefreq>daily</changefreq>
         <priority>0.8</priority>
         </url>
     <url>
-        <loc>http://new_aqaratikom.test/aqar/d7af51a7-320b-4271-a485-49b2005167a6</loc>
-        <lastmod>2023-01-31T11:48:42+03:00</lastmod>
+        <loc>https://aqaratikom.ga/aqar/359c42e8-d025-4c9f-9576-55def132e8a4</loc>
+        <lastmod>2023-02-06T10:37:44+03:00</lastmod>
         <changefreq>daily</changefreq>
         <priority>0.8</priority>
         </url>
     <url>
-        <loc>http://new_aqaratikom.test/aqar/016c2a02-34c4-46a8-880c-9c2361db01e4</loc>
-        <lastmod>2023-01-31T11:48:42+03:00</lastmod>
+        <loc>https://aqaratikom.ga/aqar/a9573cca-2203-48fd-a2fe-22aad6e3aa01</loc>
+        <lastmod>2023-02-06T10:37:44+03:00</lastmod>
         <changefreq>daily</changefreq>
         <priority>0.8</priority>
         </url>
     <url>
-        <loc>http://new_aqaratikom.test/aqar/737cd6bc-8b2c-4652-b778-05a8ebaeab79</loc>
-        <lastmod>2023-01-31T11:48:42+03:00</lastmod>
+        <loc>https://aqaratikom.ga/aqar/67e8ecc1-f6e9-4a17-a634-ae6fd0d4a4cf</loc>
+        <lastmod>2023-02-06T10:37:44+03:00</lastmod>
         <changefreq>daily</changefreq>
         <priority>0.8</priority>
         </url>
     <url>
-        <loc>http://new_aqaratikom.test/aqar/6c369dbe-197c-4cbc-8467-f620b2570f04</loc>
-        <lastmod>2023-01-31T11:48:42+03:00</lastmod>
+        <loc>https://aqaratikom.ga/aqar/bdc245d2-c321-43c6-960b-bf58ad052b01</loc>
+        <lastmod>2023-02-06T10:37:44+03:00</lastmod>
         <changefreq>daily</changefreq>
         <priority>0.8</priority>
         </url>
     <url>
-        <loc>http://new_aqaratikom.test/aqar/5188a994-d01c-4bf3-abc7-0f2e7a39532b</loc>
-        <lastmod>2023-01-31T11:48:42+03:00</lastmod>
+        <loc>https://aqaratikom.ga/aqar/46f46ef7-8057-47fe-86e9-427998df2e24</loc>
+        <lastmod>2023-02-06T10:37:44+03:00</lastmod>
         <changefreq>daily</changefreq>
         <priority>0.8</priority>
         </url>
     <url>
-        <loc>http://new_aqaratikom.test/aqar/9895076e-37ae-48d7-9656-537e4ea9ad26</loc>
-        <lastmod>2023-01-31T11:48:42+03:00</lastmod>
+        <loc>https://aqaratikom.ga/aqar/8f49c58c-c557-41fe-a78b-1942f308b836</loc>
+        <lastmod>2023-02-06T10:37:44+03:00</lastmod>
         <changefreq>daily</changefreq>
         <priority>0.8</priority>
         </url>
     <url>
-        <loc>http://new_aqaratikom.test/aqar/0dcf9354-3841-4c5e-80bb-cc713170f179</loc>
-        <lastmod>2023-01-31T11:48:42+03:00</lastmod>
+        <loc>https://aqaratikom.ga/aqar/344f756b-871f-42b0-9aa3-5ac631c1fa2e</loc>
+        <lastmod>2023-02-06T10:37:44+03:00</lastmod>
         <changefreq>daily</changefreq>
         <priority>0.8</priority>
         </url>
     <url>
-        <loc>http://new_aqaratikom.test/aqar/34d2dea8-6a69-4f1f-a957-82cd03eccdd4</loc>
-        <lastmod>2023-01-31T11:48:42+03:00</lastmod>
+        <loc>https://aqaratikom.ga/aqar/8c0c6dd3-ae1e-4ab2-841f-3b0c7692f39e</loc>
+        <lastmod>2023-02-06T10:37:44+03:00</lastmod>
         <changefreq>daily</changefreq>
         <priority>0.8</priority>
         </url>
     <url>
-        <loc>http://new_aqaratikom.test/aqar/1aabad31-e48c-4bd2-a524-acc13dfdacca</loc>
-        <lastmod>2023-01-31T11:48:42+03:00</lastmod>
+        <loc>https://aqaratikom.ga/aqar/61513ada-bcf1-4305-abd7-ae6e707f21f1</loc>
+        <lastmod>2023-02-06T10:37:44+03:00</lastmod>
         <changefreq>daily</changefreq>
         <priority>0.8</priority>
         </url>
     <url>
-        <loc>http://new_aqaratikom.test/aqar/d4b461af-98b5-482f-a774-bde68351c668</loc>
-        <lastmod>2023-01-31T11:48:42+03:00</lastmod>
+        <loc>https://aqaratikom.ga/aqar/8b6580ad-af7c-4300-849e-b62a9b46b74c</loc>
+        <lastmod>2023-02-06T10:37:44+03:00</lastmod>
         <changefreq>daily</changefreq>
         <priority>0.8</priority>
         </url>
     <url>
-        <loc>http://new_aqaratikom.test/aqar/2884b442-3600-4c40-8a2c-10d6c9edf2a4</loc>
-        <lastmod>2023-01-31T11:48:42+03:00</lastmod>
+        <loc>https://aqaratikom.ga/aqar/24565fc6-949c-462a-8217-846bb496931a</loc>
+        <lastmod>2023-02-06T10:37:44+03:00</lastmod>
         <changefreq>daily</changefreq>
         <priority>0.8</priority>
         </url>
     <url>
-        <loc>http://new_aqaratikom.test/aqar/ec77cd88-5d67-4d6e-8dd8-966d23f33d04</loc>
-        <lastmod>2023-01-31T11:48:42+03:00</lastmod>
+        <loc>https://aqaratikom.ga/aqar/c2b128d2-9292-4541-b2cc-b78c8a088178</loc>
+        <lastmod>2023-02-06T10:37:44+03:00</lastmod>
         <changefreq>daily</changefreq>
         <priority>0.8</priority>
         </url>
     <url>
-        <loc>http://new_aqaratikom.test/aqar/1c7549ed-0627-455b-8fa6-be7551d30dc7</loc>
-        <lastmod>2023-01-31T11:48:42+03:00</lastmod>
+        <loc>https://aqaratikom.ga/aqar/d2356d1a-a160-4e03-b14b-fb5ef1afc16f</loc>
+        <lastmod>2023-02-06T10:37:44+03:00</lastmod>
         <changefreq>daily</changefreq>
         <priority>0.8</priority>
         </url>
     <url>
-        <loc>http://new_aqaratikom.test/aqar/c22d6e10-0dea-46f2-bd54-50d0476eb411</loc>
-        <lastmod>2023-01-31T11:48:42+03:00</lastmod>
+        <loc>https://aqaratikom.ga/aqar/b095bcc7-1bf9-47b5-9c8d-131a35338db1</loc>
+        <lastmod>2023-02-06T10:37:44+03:00</lastmod>
         <changefreq>daily</changefreq>
         <priority>0.8</priority>
         </url>
     <url>
-        <loc>http://new_aqaratikom.test/aqar/fe366b8b-fc47-423c-ab5b-40c3dc0e5636</loc>
-        <lastmod>2023-01-31T11:48:42+03:00</lastmod>
+        <loc>https://aqaratikom.ga/aqar/7f46e041-0b60-4900-94f1-ecd6f7ad578d</loc>
+        <lastmod>2023-02-06T10:37:44+03:00</lastmod>
         <changefreq>daily</changefreq>
         <priority>0.8</priority>
         </url>
     <url>
-        <loc>http://new_aqaratikom.test/aqar/5311e4f4-a1a5-44dc-8a3a-518197d086a3</loc>
-        <lastmod>2023-01-31T11:48:42+03:00</lastmod>
+        <loc>https://aqaratikom.ga/aqar/6b112bfb-c63a-4878-842b-e95d750b68ca</loc>
+        <lastmod>2023-02-06T10:37:44+03:00</lastmod>
         <changefreq>daily</changefreq>
         <priority>0.8</priority>
         </url>
     <url>
-        <loc>http://new_aqaratikom.test/aqar/91e9cdf9-0446-405a-a362-82acc6cace48</loc>
-        <lastmod>2023-01-31T11:48:42+03:00</lastmod>
+        <loc>https://aqaratikom.ga/aqar/de0ec57b-a63e-4372-805d-674552638a4d</loc>
+        <lastmod>2023-02-06T10:37:44+03:00</lastmod>
         <changefreq>daily</changefreq>
         <priority>0.8</priority>
         </url>
     <url>
-        <loc>http://new_aqaratikom.test/aqar/9e5bb4a2-1391-4240-b1f9-476c466c791e</loc>
-        <lastmod>2023-01-31T11:48:42+03:00</lastmod>
+        <loc>https://aqaratikom.ga/aqar/0bf1c620-48af-4539-8613-84ecea7244ce</loc>
+        <lastmod>2023-02-06T10:37:44+03:00</lastmod>
         <changefreq>daily</changefreq>
         <priority>0.8</priority>
         </url>
     <url>
-        <loc>http://new_aqaratikom.test/aqar/cef76fa8-ec02-49e5-ac9e-a996d6f98a00</loc>
-        <lastmod>2023-01-31T11:48:42+03:00</lastmod>
+        <loc>https://aqaratikom.ga/aqar/11cfc972-ed23-48aa-bff0-b743c79af64d</loc>
+        <lastmod>2023-02-06T10:37:44+03:00</lastmod>
         <changefreq>daily</changefreq>
         <priority>0.8</priority>
         </url>
     <url>
-        <loc>http://new_aqaratikom.test/aqar/286228c9-395f-42f9-bd18-2f385c10eb4d</loc>
-        <lastmod>2023-01-31T11:48:42+03:00</lastmod>
+        <loc>https://aqaratikom.ga/aqar/e1b490d8-e1e8-481f-9b4a-99c36f570d80</loc>
+        <lastmod>2023-02-06T10:37:44+03:00</lastmod>
         <changefreq>daily</changefreq>
         <priority>0.8</priority>
         </url>
     <url>
-        <loc>http://new_aqaratikom.test/aqar/8979291a-b8cb-40eb-abb3-e0d0907c8e76</loc>
-        <lastmod>2023-01-31T11:48:42+03:00</lastmod>
+        <loc>https://aqaratikom.ga/aqar/f9ad491b-7eba-4748-a3ec-3ea3e58a28b4</loc>
+        <lastmod>2023-02-06T10:37:44+03:00</lastmod>
         <changefreq>daily</changefreq>
         <priority>0.8</priority>
         </url>
     <url>
-        <loc>http://new_aqaratikom.test/aqar/9c53b016-e268-4079-8a49-7d1136d25e18</loc>
-        <lastmod>2023-01-31T11:48:42+03:00</lastmod>
+        <loc>https://aqaratikom.ga/aqar/fe89ba49-c38a-48e3-89f0-f23099352b95</loc>
+        <lastmod>2023-02-06T10:37:44+03:00</lastmod>
         <changefreq>daily</changefreq>
         <priority>0.8</priority>
         </url>
     <url>
-        <loc>http://new_aqaratikom.test/aqar/2a272c10-94f8-429b-a75a-887ad0239462</loc>
-        <lastmod>2023-01-31T11:48:42+03:00</lastmod>
+        <loc>https://aqaratikom.ga/aqar/266b6f68-2f1a-49b1-bfd7-8a3be988c23c</loc>
+        <lastmod>2023-02-06T10:37:44+03:00</lastmod>
         <changefreq>daily</changefreq>
         <priority>0.8</priority>
         </url>
     <url>
-        <loc>http://new_aqaratikom.test/aqar/515efecf-5dd0-4e3e-a8a4-9fa35c3a5b20</loc>
-        <lastmod>2023-01-31T11:48:42+03:00</lastmod>
+        <loc>https://aqaratikom.ga/aqar/be00b7fa-ef09-4516-94c8-7e1433c8dbca</loc>
+        <lastmod>2023-02-06T10:37:44+03:00</lastmod>
         <changefreq>daily</changefreq>
         <priority>0.8</priority>
         </url>
     <url>
-        <loc>http://new_aqaratikom.test/aqar/a8167a5d-a730-4c5c-affc-0236e2311c36</loc>
-        <lastmod>2023-01-31T11:48:42+03:00</lastmod>
+        <loc>https://aqaratikom.ga/aqar/d62e4741-418a-42cb-ae7d-eaeabea97f0a</loc>
+        <lastmod>2023-02-06T10:37:44+03:00</lastmod>
         <changefreq>daily</changefreq>
         <priority>0.8</priority>
         </url>
     <url>
-        <loc>http://new_aqaratikom.test/aqar/8cab52a8-b85a-4122-90a5-d13dc3cb149e</loc>
-        <lastmod>2023-01-31T11:48:42+03:00</lastmod>
+        <loc>https://aqaratikom.ga/aqar/eed3e350-7b13-47fb-b2dc-dc6a218bc4c7</loc>
+        <lastmod>2023-02-06T10:37:44+03:00</lastmod>
         <changefreq>daily</changefreq>
         <priority>0.8</priority>
         </url>
     <url>
-        <loc>http://new_aqaratikom.test/aqar/ca737b4a-6602-40cf-927d-a5bc5b5d73ba</loc>
-        <lastmod>2023-01-31T11:48:42+03:00</lastmod>
+        <loc>https://aqaratikom.ga/aqar/6ea87b95-6478-4b64-a49b-9f39c98cd5db</loc>
+        <lastmod>2023-02-06T10:37:44+03:00</lastmod>
         <changefreq>daily</changefreq>
         <priority>0.8</priority>
         </url>
     <url>
-        <loc>http://new_aqaratikom.test/aqar/5efa3a55-6bae-4b3e-9fe8-3414d06077ad</loc>
-        <lastmod>2023-01-31T11:48:42+03:00</lastmod>
+        <loc>https://aqaratikom.ga/aqar/94df849c-a8b9-437b-91fb-0231381341a3</loc>
+        <lastmod>2023-02-06T10:37:44+03:00</lastmod>
         <changefreq>daily</changefreq>
         <priority>0.8</priority>
         </url>
     <url>
-        <loc>http://new_aqaratikom.test/aqar/07577d92-589a-4b23-ab28-01f41781790c</loc>
-        <lastmod>2023-01-31T11:48:42+03:00</lastmod>
+        <loc>https://aqaratikom.ga/aqar/d02fa240-96c6-4992-b2a4-ba97e24bedf9</loc>
+        <lastmod>2023-02-06T10:37:44+03:00</lastmod>
         <changefreq>daily</changefreq>
         <priority>0.8</priority>
         </url>
     <url>
-        <loc>http://new_aqaratikom.test/aqar/71924826-c7de-4484-b8fd-804c87bbaf5e</loc>
-        <lastmod>2023-01-31T11:48:42+03:00</lastmod>
+        <loc>https://aqaratikom.ga/aqar/28cf0839-f47b-4f81-afb3-2f74b9de1c84</loc>
+        <lastmod>2023-02-06T10:37:44+03:00</lastmod>
         <changefreq>daily</changefreq>
         <priority>0.8</priority>
         </url>
     <url>
-        <loc>http://new_aqaratikom.test/aqar/7499e4b8-fd68-4330-ba95-dbd656eca54c</loc>
-        <lastmod>2023-01-31T11:48:42+03:00</lastmod>
+        <loc>https://aqaratikom.ga/aqar/e5c0e533-844b-49c0-841a-03539b0a0464</loc>
+        <lastmod>2023-02-06T10:37:44+03:00</lastmod>
         <changefreq>daily</changefreq>
         <priority>0.8</priority>
         </url>
     <url>
-        <loc>http://new_aqaratikom.test/aqar/c0826465-c5aa-4f71-abcb-8264a2ce7c80</loc>
-        <lastmod>2023-01-31T11:48:42+03:00</lastmod>
+        <loc>https://aqaratikom.ga/aqar/3c31173d-4a47-40df-be8c-fed4e06d372f</loc>
+        <lastmod>2023-02-06T10:37:44+03:00</lastmod>
         <changefreq>daily</changefreq>
         <priority>0.8</priority>
         </url>
     <url>
-        <loc>http://new_aqaratikom.test/aqar/56f57df5-acc6-4007-8f76-d455988a609c</loc>
-        <lastmod>2023-01-31T11:48:42+03:00</lastmod>
+        <loc>https://aqaratikom.ga/aqar/39eba05e-b3f0-403e-a175-b5ed1c5ddaaf</loc>
+        <lastmod>2023-02-06T10:37:44+03:00</lastmod>
         <changefreq>daily</changefreq>
         <priority>0.8</priority>
         </url>
     <url>
-        <loc>http://new_aqaratikom.test/aqar/6b67c5eb-0f0b-4560-a78e-0e850fd62d17</loc>
-        <lastmod>2023-01-31T11:48:42+03:00</lastmod>
+        <loc>https://aqaratikom.ga/aqar/5d6f5685-53c9-460b-8044-27967d60c41b</loc>
+        <lastmod>2023-02-06T10:37:44+03:00</lastmod>
         <changefreq>daily</changefreq>
         <priority>0.8</priority>
         </url>
     <url>
-        <loc>http://new_aqaratikom.test/aqar/4e0fab85-a403-404a-a399-242f074383ff</loc>
-        <lastmod>2023-01-31T11:48:42+03:00</lastmod>
+        <loc>https://aqaratikom.ga/aqar/7f62a717-795f-4609-bce8-cf9f7a6ed035</loc>
+        <lastmod>2023-02-06T10:37:44+03:00</lastmod>
         <changefreq>daily</changefreq>
         <priority>0.8</priority>
         </url>
     <url>
-        <loc>http://new_aqaratikom.test/aqar/18bcf93a-1f26-4073-b9ca-d92d33ac9342</loc>
-        <lastmod>2023-01-31T11:48:42+03:00</lastmod>
+        <loc>https://aqaratikom.ga/aqar/8fd972d9-bb74-485b-9d89-edad3eea4207</loc>
+        <lastmod>2023-02-06T10:37:44+03:00</lastmod>
         <changefreq>daily</changefreq>
         <priority>0.8</priority>
         </url>
     <url>
-        <loc>http://new_aqaratikom.test/aqar/b6cb2af9-4213-4710-84da-f85bf93eb9b5</loc>
-        <lastmod>2023-01-31T11:48:42+03:00</lastmod>
+        <loc>https://aqaratikom.ga/aqar/b6b4d32d-cdf9-4134-95d9-23b1e9ca0541</loc>
+        <lastmod>2023-02-06T10:37:44+03:00</lastmod>
         <changefreq>daily</changefreq>
         <priority>0.8</priority>
         </url>
     <url>
-        <loc>http://new_aqaratikom.test/aqar/3afaf42d-6e4f-467d-8b52-d717e2d74c1a</loc>
-        <lastmod>2023-01-31T11:48:42+03:00</lastmod>
+        <loc>https://aqaratikom.ga/aqar/e2b54181-6203-4e7b-a742-36ca48f01956</loc>
+        <lastmod>2023-02-06T10:37:44+03:00</lastmod>
         <changefreq>daily</changefreq>
         <priority>0.8</priority>
         </url>
     <url>
-        <loc>http://new_aqaratikom.test/aqar/cb3bc19b-7614-42a9-90ba-cf2a38be7c85</loc>
-        <lastmod>2023-01-31T11:48:42+03:00</lastmod>
+        <loc>https://aqaratikom.ga/aqar/548ae2d9-f593-4bf0-9e9f-719155b966bb</loc>
+        <lastmod>2023-02-06T10:37:44+03:00</lastmod>
         <changefreq>daily</changefreq>
         <priority>0.8</priority>
         </url>
     <url>
-        <loc>http://new_aqaratikom.test/aqar/bd646445-b4ac-4352-97b8-e0fddf8f242b</loc>
-        <lastmod>2023-01-31T11:48:42+03:00</lastmod>
+        <loc>https://aqaratikom.ga/aqar/bc9de44d-0260-440a-ad6c-ccf992ef147b</loc>
+        <lastmod>2023-02-06T10:37:44+03:00</lastmod>
         <changefreq>daily</changefreq>
         <priority>0.8</priority>
         </url>
     <url>
-        <loc>http://new_aqaratikom.test/aqar/1dd641ca-0ab5-472b-bab7-b6d2f1bc5a1f</loc>
-        <lastmod>2023-01-31T11:48:42+03:00</lastmod>
+        <loc>https://aqaratikom.ga/aqar/c9953b31-6477-44bd-872b-0e45a28288a6</loc>
+        <lastmod>2023-02-06T10:37:44+03:00</lastmod>
         <changefreq>daily</changefreq>
         <priority>0.8</priority>
         </url>
     <url>
-        <loc>http://new_aqaratikom.test/aqar/3855b27c-128e-44ef-833f-f3caa4794e8c</loc>
-        <lastmod>2023-01-31T11:48:42+03:00</lastmod>
+        <loc>https://aqaratikom.ga/aqar/796a0b26-901a-4850-837b-38abf4c0f77e</loc>
+        <lastmod>2023-02-06T10:37:44+03:00</lastmod>
         <changefreq>daily</changefreq>
         <priority>0.8</priority>
         </url>
     <url>
-        <loc>http://new_aqaratikom.test/aqar/faaf5720-9d72-44ca-a037-d1f09c7196de</loc>
-        <lastmod>2023-01-31T11:48:42+03:00</lastmod>
+        <loc>https://aqaratikom.ga/aqar/6742623b-623c-4378-95e1-ac21c8d6c3d3</loc>
+        <lastmod>2023-02-06T10:37:44+03:00</lastmod>
         <changefreq>daily</changefreq>
         <priority>0.8</priority>
         </url>
     <url>
-        <loc>http://new_aqaratikom.test/aqar/27a3aa3c-b398-4691-8a4f-302d14ac982c</loc>
-        <lastmod>2023-01-31T11:48:42+03:00</lastmod>
+        <loc>https://aqaratikom.ga/aqar/d8a8a1b9-4342-444b-8b59-a79dfc8e99bf</loc>
+        <lastmod>2023-02-06T10:37:44+03:00</lastmod>
         <changefreq>daily</changefreq>
         <priority>0.8</priority>
         </url>
     <url>
-        <loc>http://new_aqaratikom.test/aqar/73cb9eb6-3449-4baf-b396-b4564d59fe43</loc>
-        <lastmod>2023-01-31T11:48:42+03:00</lastmod>
+        <loc>https://aqaratikom.ga/aqar/60497b42-3017-45ec-b573-140fe52521c5</loc>
+        <lastmod>2023-02-06T10:37:44+03:00</lastmod>
         <changefreq>daily</changefreq>
         <priority>0.8</priority>
         </url>
     <url>
-        <loc>http://new_aqaratikom.test/aqar/3a37f97a-96ee-4990-96f3-128a073e9d00</loc>
-        <lastmod>2023-01-31T11:48:42+03:00</lastmod>
+        <loc>https://aqaratikom.ga/aqar/d21e7fa7-e5ba-4fb4-823c-ecbe479b698d</loc>
+        <lastmod>2023-02-06T10:37:44+03:00</lastmod>
         <changefreq>daily</changefreq>
         <priority>0.8</priority>
         </url>
     <url>
-        <loc>http://new_aqaratikom.test/aqar/599ebac8-94fa-4a4a-b4f9-fdbc6a9490ac</loc>
-        <lastmod>2023-01-31T11:48:42+03:00</lastmod>
+        <loc>https://aqaratikom.ga/aqar/ed39dd5b-9d94-486b-92bb-18c9c6352fde</loc>
+        <lastmod>2023-02-06T10:37:44+03:00</lastmod>
         <changefreq>daily</changefreq>
         <priority>0.8</priority>
         </url>
     <url>
-        <loc>http://new_aqaratikom.test/aqar/c97da61b-f75b-41fe-bd80-fae7fb473604</loc>
-        <lastmod>2023-01-31T11:48:42+03:00</lastmod>
+        <loc>https://aqaratikom.ga/aqar/d998fda3-d42d-462b-882e-fe7bd557cf87</loc>
+        <lastmod>2023-02-06T10:37:44+03:00</lastmod>
         <changefreq>daily</changefreq>
         <priority>0.8</priority>
         </url>
     <url>
-        <loc>http://new_aqaratikom.test/aqar/e36c2736-fd1a-41bf-8e54-3f86526aeb45</loc>
-        <lastmod>2023-01-31T11:48:42+03:00</lastmod>
+        <loc>https://aqaratikom.ga/aqar/8bcaa2ec-fe44-41f3-a522-f44d2cc723c4</loc>
+        <lastmod>2023-02-06T10:37:44+03:00</lastmod>
         <changefreq>daily</changefreq>
         <priority>0.8</priority>
         </url>
     <url>
-        <loc>http://new_aqaratikom.test/aqar/2b899fe6-779f-4c68-a71d-765b96a7739c</loc>
-        <lastmod>2023-01-31T11:48:42+03:00</lastmod>
+        <loc>https://aqaratikom.ga/aqar/f56984d0-ee08-4975-99cc-44deef40a445</loc>
+        <lastmod>2023-02-06T10:37:44+03:00</lastmod>
         <changefreq>daily</changefreq>
         <priority>0.8</priority>
         </url>
     <url>
-        <loc>http://new_aqaratikom.test/aqar/7cb967fc-761c-4e33-84f3-c07457af4f23</loc>
-        <lastmod>2023-01-31T11:48:42+03:00</lastmod>
+        <loc>https://aqaratikom.ga/aqar/3dee5c86-1f14-40e9-becd-87a465a407c5</loc>
+        <lastmod>2023-02-06T10:37:44+03:00</lastmod>
         <changefreq>daily</changefreq>
         <priority>0.8</priority>
         </url>
     <url>
-        <loc>http://new_aqaratikom.test/aqar/2a4d810e-4c57-42ce-892a-995d333eab88</loc>
-        <lastmod>2023-01-31T11:48:42+03:00</lastmod>
+        <loc>https://aqaratikom.ga/aqar/6f3f5bd4-09d4-403c-bcb6-14d26e585f9b</loc>
+        <lastmod>2023-02-06T10:37:44+03:00</lastmod>
         <changefreq>daily</changefreq>
         <priority>0.8</priority>
         </url>
     <url>
-        <loc>http://new_aqaratikom.test/aqar/c9bbe456-33e4-4352-9f6b-2d4bb5443131</loc>
-        <lastmod>2023-01-31T11:48:42+03:00</lastmod>
+        <loc>https://aqaratikom.ga/aqar/0f69954e-90c4-4210-8a86-ea0190ac7a33</loc>
+        <lastmod>2023-02-06T10:37:44+03:00</lastmod>
         <changefreq>daily</changefreq>
         <priority>0.8</priority>
         </url>
     <url>
-        <loc>http://new_aqaratikom.test/aqar/0920a18e-1a64-4557-8249-2e0ca92e79f0</loc>
-        <lastmod>2023-01-31T11:48:42+03:00</lastmod>
+        <loc>https://aqaratikom.ga/aqar/c23fcae2-c935-46fc-8221-90db9747b390</loc>
+        <lastmod>2023-02-06T10:37:44+03:00</lastmod>
         <changefreq>daily</changefreq>
         <priority>0.8</priority>
         </url>
     <url>
-        <loc>http://new_aqaratikom.test/aqar/038053db-ff2a-4c7e-ba2d-a209474d965b</loc>
-        <lastmod>2023-01-31T11:48:42+03:00</lastmod>
+        <loc>https://aqaratikom.ga/aqar/01b81b71-58d3-41a0-bbe5-ced384d11636</loc>
+        <lastmod>2023-02-06T10:37:44+03:00</lastmod>
         <changefreq>daily</changefreq>
         <priority>0.8</priority>
         </url>
     <url>
-        <loc>http://new_aqaratikom.test/aqar/1fbca9a1-16b1-41a1-8e1e-01bd5a92e45b</loc>
-        <lastmod>2023-01-31T11:48:42+03:00</lastmod>
+        <loc>https://aqaratikom.ga/aqar/c425a85d-b3de-4575-abfe-91e5c0d15987</loc>
+        <lastmod>2023-02-06T10:37:44+03:00</lastmod>
         <changefreq>daily</changefreq>
         <priority>0.8</priority>
         </url>
     <url>
-        <loc>http://new_aqaratikom.test/aqar/0510467f-4b4e-42ed-86df-32a699d63b05</loc>
-        <lastmod>2023-01-31T11:48:42+03:00</lastmod>
+        <loc>https://aqaratikom.ga/aqar/ffcdd2a3-c3d5-4114-8b88-48ca00de56a4</loc>
+        <lastmod>2023-02-06T10:37:44+03:00</lastmod>
         <changefreq>daily</changefreq>
         <priority>0.8</priority>
         </url>
     <url>
-        <loc>http://new_aqaratikom.test/aqar/a59aed42-5e02-4bc9-a257-b4e22dee3dfe</loc>
-        <lastmod>2023-01-31T11:48:42+03:00</lastmod>
+        <loc>https://aqaratikom.ga/aqar/478ea3a8-ea7a-4b45-8a24-cbd1fbcf2680</loc>
+        <lastmod>2023-02-06T10:37:44+03:00</lastmod>
         <changefreq>daily</changefreq>
         <priority>0.8</priority>
         </url>
     <url>
-        <loc>http://new_aqaratikom.test/aqar/7913393c-faa6-4d84-90f8-cbd46c206a84</loc>
-        <lastmod>2023-01-31T11:48:42+03:00</lastmod>
+        <loc>https://aqaratikom.ga/aqar/7cec9288-f19e-404f-bc6b-3f39cf2fc2a1</loc>
+        <lastmod>2023-02-06T10:37:44+03:00</lastmod>
         <changefreq>daily</changefreq>
         <priority>0.8</priority>
         </url>
     <url>
-        <loc>http://new_aqaratikom.test/aqar/0a6c5be0-1bad-4075-8838-2e9b6a8e5a32</loc>
-        <lastmod>2023-01-31T11:48:42+03:00</lastmod>
+        <loc>https://aqaratikom.ga/aqar/30dfb93f-8794-4682-94c2-7a158dafdf8c</loc>
+        <lastmod>2023-02-06T10:37:44+03:00</lastmod>
         <changefreq>daily</changefreq>
         <priority>0.8</priority>
         </url>
     <url>
-        <loc>http://new_aqaratikom.test/aqar/dc46a0af-4086-4ecf-92ba-0b3ffec50091</loc>
-        <lastmod>2023-01-31T11:48:42+03:00</lastmod>
+        <loc>https://aqaratikom.ga/aqar/bb417c2c-c543-480d-8434-fa6ce53d9a1c</loc>
+        <lastmod>2023-02-06T10:37:44+03:00</lastmod>
         <changefreq>daily</changefreq>
         <priority>0.8</priority>
         </url>
     <url>
-        <loc>http://new_aqaratikom.test/aqar/37af65a7-ee15-4f0a-823d-5b5a38b1ea3f</loc>
-        <lastmod>2023-01-31T11:48:42+03:00</lastmod>
+        <loc>https://aqaratikom.ga/aqar/035ba35f-c51b-4cec-bee3-94e8254d66b4</loc>
+        <lastmod>2023-02-06T10:37:44+03:00</lastmod>
         <changefreq>daily</changefreq>
         <priority>0.8</priority>
         </url>
     <url>
-        <loc>http://new_aqaratikom.test/aqar/83bc8cad-781f-4422-82ce-00dc95cbbb35</loc>
-        <lastmod>2023-01-31T11:48:42+03:00</lastmod>
+        <loc>https://aqaratikom.ga/aqar/71ef937e-ba90-4f7a-bc75-b1de93c63fc3</loc>
+        <lastmod>2023-02-06T10:37:44+03:00</lastmod>
         <changefreq>daily</changefreq>
         <priority>0.8</priority>
         </url>
     <url>
-        <loc>http://new_aqaratikom.test/aqar/d6c147d9-fd4d-4c47-9879-a1bf96155a71</loc>
-        <lastmod>2023-01-31T11:48:42+03:00</lastmod>
+        <loc>https://aqaratikom.ga/aqar/51abdb7e-7740-49e0-84b3-58f65305c610</loc>
+        <lastmod>2023-02-06T10:37:44+03:00</lastmod>
         <changefreq>daily</changefreq>
         <priority>0.8</priority>
         </url>
     <url>
-        <loc>http://new_aqaratikom.test/aqar/ce9a6664-842e-4c4e-af4e-7da427fd4ba9</loc>
-        <lastmod>2023-01-31T11:48:42+03:00</lastmod>
+        <loc>https://aqaratikom.ga/aqar/6bf7825b-412d-4f2c-bea5-93c4dce827cc</loc>
+        <lastmod>2023-02-06T10:37:44+03:00</lastmod>
         <changefreq>daily</changefreq>
         <priority>0.8</priority>
         </url>
     <url>
-        <loc>http://new_aqaratikom.test/aqar/8f6fa425-a446-412a-ba9b-0867d00e3f45</loc>
-        <lastmod>2023-01-31T11:48:42+03:00</lastmod>
+        <loc>https://aqaratikom.ga/aqar/12e572bd-d1f0-4d69-9ab9-f5cac43cd3f3</loc>
+        <lastmod>2023-02-06T10:37:44+03:00</lastmod>
         <changefreq>daily</changefreq>
         <priority>0.8</priority>
         </url>
     <url>
-        <loc>http://new_aqaratikom.test/aqar/cf561aec-0d3b-4514-a3d0-d5d89b00f4af</loc>
-        <lastmod>2023-01-31T11:48:42+03:00</lastmod>
+        <loc>https://aqaratikom.ga/aqar/f71614dd-4b5e-4a47-be90-0b5f47df8285</loc>
+        <lastmod>2023-02-06T10:37:44+03:00</lastmod>
         <changefreq>daily</changefreq>
         <priority>0.8</priority>
         </url>
     <url>
-        <loc>http://new_aqaratikom.test/aqar/657f4045-a224-4a72-9463-3708bedebf46</loc>
-        <lastmod>2023-01-31T11:48:42+03:00</lastmod>
+        <loc>https://aqaratikom.ga/aqar/6aae7b7f-1b23-401f-a2c1-0cfde20e2d6a</loc>
+        <lastmod>2023-02-06T10:37:44+03:00</lastmod>
         <changefreq>daily</changefreq>
         <priority>0.8</priority>
         </url>
     <url>
-        <loc>http://new_aqaratikom.test/aqar/7da91580-4eb2-4a12-81c7-e62c8102e294</loc>
-        <lastmod>2023-01-31T11:48:42+03:00</lastmod>
+        <loc>https://aqaratikom.ga/aqar/e1bb0109-4fe9-431c-b1ba-e8f98175021e</loc>
+        <lastmod>2023-02-06T10:37:44+03:00</lastmod>
         <changefreq>daily</changefreq>
         <priority>0.8</priority>
         </url>
     <url>
-        <loc>http://new_aqaratikom.test/aqar/8b92ba08-9d2a-4ae5-9e23-9e58da85693e</loc>
-        <lastmod>2023-01-31T11:48:42+03:00</lastmod>
+        <loc>https://aqaratikom.ga/aqar/85fbedaa-a537-4845-803d-e67f0c67a1eb</loc>
+        <lastmod>2023-02-06T10:37:44+03:00</lastmod>
         <changefreq>daily</changefreq>
         <priority>0.8</priority>
         </url>
     <url>
-        <loc>http://new_aqaratikom.test/aqar/c72ece02-8b6a-458b-9a79-bf7d8f9faa69</loc>
-        <lastmod>2023-01-31T11:48:42+03:00</lastmod>
+        <loc>https://aqaratikom.ga/aqar/be1fdd13-085a-4e91-9056-6875cf36361c</loc>
+        <lastmod>2023-02-06T10:37:44+03:00</lastmod>
         <changefreq>daily</changefreq>
         <priority>0.8</priority>
         </url>
     <url>
-        <loc>http://new_aqaratikom.test/aqar/21a047b8-229c-4407-a60c-91976c6f017c</loc>
-        <lastmod>2023-01-31T11:48:42+03:00</lastmod>
+        <loc>https://aqaratikom.ga/aqar/581f37af-2fb5-4d80-a9f3-dff43b7e37be</loc>
+        <lastmod>2023-02-06T10:37:44+03:00</lastmod>
         <changefreq>daily</changefreq>
         <priority>0.8</priority>
         </url>
     <url>
-        <loc>http://new_aqaratikom.test/aqar/d8d1ebad-2a99-4dd7-9596-68cc6950abaf</loc>
-        <lastmod>2023-01-31T11:48:42+03:00</lastmod>
+        <loc>https://aqaratikom.ga/aqar/7b0fe522-e398-4203-ae29-9a5d561f2449</loc>
+        <lastmod>2023-02-06T10:37:44+03:00</lastmod>
         <changefreq>daily</changefreq>
         <priority>0.8</priority>
         </url>
     <url>
-        <loc>http://new_aqaratikom.test/aqar/2452bdd7-db93-45ac-97b4-0ba669f7404c</loc>
-        <lastmod>2023-01-31T11:48:42+03:00</lastmod>
+        <loc>https://aqaratikom.ga/aqar/3fc55d78-efde-4aa0-8928-14c8a727fb8c</loc>
+        <lastmod>2023-02-06T10:37:44+03:00</lastmod>
         <changefreq>daily</changefreq>
         <priority>0.8</priority>
         </url>
     <url>
-        <loc>http://new_aqaratikom.test/aqar/f1d1082d-0a0c-4046-83ad-296da17010b0</loc>
-        <lastmod>2023-01-31T11:48:42+03:00</lastmod>
+        <loc>https://aqaratikom.ga/aqar/48fe39dc-45fc-490c-a8a1-dfb531a9a6e2</loc>
+        <lastmod>2023-02-06T10:37:44+03:00</lastmod>
         <changefreq>daily</changefreq>
         <priority>0.8</priority>
         </url>
     <url>
-        <loc>http://new_aqaratikom.test/aqar/25a644d7-4627-411d-bcfa-814f50697235</loc>
-        <lastmod>2023-01-31T11:48:42+03:00</lastmod>
+        <loc>https://aqaratikom.ga/aqar/8d223d0a-e76c-413b-9820-a829e910c35e</loc>
+        <lastmod>2023-02-06T10:37:44+03:00</lastmod>
         <changefreq>daily</changefreq>
         <priority>0.8</priority>
         </url>
     <url>
-        <loc>http://new_aqaratikom.test/aqar/7d9c2fda-9999-4d58-9fb3-789046b27395</loc>
-        <lastmod>2023-01-31T11:48:42+03:00</lastmod>
+        <loc>https://aqaratikom.ga/aqar/6b48be72-0517-4686-9db9-55215a647c6e</loc>
+        <lastmod>2023-02-06T10:37:44+03:00</lastmod>
         <changefreq>daily</changefreq>
         <priority>0.8</priority>
         </url>
     <url>
-        <loc>http://new_aqaratikom.test/aqar/23fd4447-fa8a-48fa-897c-6065cc3cd3f5</loc>
-        <lastmod>2023-01-31T11:48:42+03:00</lastmod>
+        <loc>https://aqaratikom.ga/aqar/182bdc38-1739-45bc-949c-c84ab40bb395</loc>
+        <lastmod>2023-02-06T10:37:44+03:00</lastmod>
         <changefreq>daily</changefreq>
         <priority>0.8</priority>
         </url>
     <url>
-        <loc>http://new_aqaratikom.test/aqar/9b94b1c2-107e-4185-866f-b759c383aea8</loc>
-        <lastmod>2023-01-31T11:48:42+03:00</lastmod>
+        <loc>https://aqaratikom.ga/aqar/39022dac-d9b7-4e4c-8e04-8a6e40e02238</loc>
+        <lastmod>2023-02-06T10:37:44+03:00</lastmod>
         <changefreq>daily</changefreq>
         <priority>0.8</priority>
         </url>
     <url>
-        <loc>http://new_aqaratikom.test/aqar/564e895a-de6f-4eab-aabc-dd641c9563ff</loc>
-        <lastmod>2023-01-31T11:48:42+03:00</lastmod>
+        <loc>https://aqaratikom.ga/aqar/8ea46a8a-3298-49c9-9404-59717fc9e201</loc>
+        <lastmod>2023-02-06T10:37:44+03:00</lastmod>
         <changefreq>daily</changefreq>
         <priority>0.8</priority>
         </url>
     <url>
-        <loc>http://new_aqaratikom.test/aqar/48c75784-e8ad-417d-aa04-55c920789a50</loc>
-        <lastmod>2023-01-31T11:48:42+03:00</lastmod>
+        <loc>https://aqaratikom.ga/aqar/84f15359-480a-48be-b0c7-a3e12556693e</loc>
+        <lastmod>2023-02-06T10:37:44+03:00</lastmod>
         <changefreq>daily</changefreq>
         <priority>0.8</priority>
         </url>
     <url>
-        <loc>http://new_aqaratikom.test/aqar/4a6a10e0-ccb1-4a3f-8d33-d7299e65c7a5</loc>
-        <lastmod>2023-01-31T11:48:42+03:00</lastmod>
+        <loc>https://aqaratikom.ga/aqar/2a35c78a-f858-4575-9229-1bf65d0c6ce3</loc>
+        <lastmod>2023-02-06T10:37:44+03:00</lastmod>
         <changefreq>daily</changefreq>
         <priority>0.8</priority>
         </url>
     <url>
-        <loc>http://new_aqaratikom.test/aqar/051226dd-14d8-4855-a1ad-05e5ffd95e95</loc>
-        <lastmod>2023-01-31T11:48:42+03:00</lastmod>
+        <loc>https://aqaratikom.ga/aqar/e89d3115-87b9-4716-8901-3bd3f90efdde</loc>
+        <lastmod>2023-02-06T10:37:44+03:00</lastmod>
         <changefreq>daily</changefreq>
         <priority>0.8</priority>
         </url>
     <url>
-        <loc>http://new_aqaratikom.test/aqar/1451e485-6a4d-4e60-bb1e-59af3affce60</loc>
-        <lastmod>2023-01-31T11:48:42+03:00</lastmod>
+        <loc>https://aqaratikom.ga/aqar/e71f5630-780d-414b-810a-1578bccf55ce</loc>
+        <lastmod>2023-02-06T10:37:44+03:00</lastmod>
         <changefreq>daily</changefreq>
         <priority>0.8</priority>
         </url>
     <url>
-        <loc>http://new_aqaratikom.test/aqar/a84e5a4b-c905-47a3-893c-54468f948ebe</loc>
-        <lastmod>2023-01-31T11:48:42+03:00</lastmod>
+        <loc>https://aqaratikom.ga/aqar/06403598-168c-4bfa-9ad0-06f2d873e88e</loc>
+        <lastmod>2023-02-06T10:37:44+03:00</lastmod>
         <changefreq>daily</changefreq>
         <priority>0.8</priority>
         </url>
     <url>
-        <loc>http://new_aqaratikom.test/aqar/2608d234-f10c-48b0-a3c8-8d562cf0eb37</loc>
-        <lastmod>2023-01-31T11:48:42+03:00</lastmod>
+        <loc>https://aqaratikom.ga/aqar/40850daa-8241-4861-8239-522289412c83</loc>
+        <lastmod>2023-02-06T10:37:44+03:00</lastmod>
         <changefreq>daily</changefreq>
         <priority>0.8</priority>
         </url>
     <url>
-        <loc>http://new_aqaratikom.test/aqar/60cb1429-9668-482a-b256-26177dd6c184</loc>
-        <lastmod>2023-01-31T11:48:42+03:00</lastmod>
+        <loc>https://aqaratikom.ga/aqar/ddd92d42-bbf9-4959-a917-c8117861763b</loc>
+        <lastmod>2023-02-06T10:37:44+03:00</lastmod>
         <changefreq>daily</changefreq>
         <priority>0.8</priority>
         </url>
     <url>
-        <loc>http://new_aqaratikom.test/aqar/36056c44-abf1-490f-87e2-576d514d4d3c</loc>
-        <lastmod>2023-01-31T11:48:42+03:00</lastmod>
+        <loc>https://aqaratikom.ga/aqar/030e5c62-87ae-4cc7-a5bd-7ed6e8390dac</loc>
+        <lastmod>2023-02-06T10:37:44+03:00</lastmod>
         <changefreq>daily</changefreq>
         <priority>0.8</priority>
         </url>
     <url>
-        <loc>http://new_aqaratikom.test/aqar/5eff36ca-b713-4a7e-87ee-fd819ea7a11b</loc>
-        <lastmod>2023-01-31T11:48:42+03:00</lastmod>
+        <loc>https://aqaratikom.ga/aqar/434a5ee1-f436-43e7-8de1-a6bef149d526</loc>
+        <lastmod>2023-02-06T10:37:44+03:00</lastmod>
         <changefreq>daily</changefreq>
         <priority>0.8</priority>
         </url>
     <url>
-        <loc>http://new_aqaratikom.test/aqar/39b288b9-b44e-471b-8f6a-6b231198b504</loc>
-        <lastmod>2023-01-31T11:48:42+03:00</lastmod>
+        <loc>https://aqaratikom.ga/aqar/28171d03-07b7-4721-b513-80fad7b682fe</loc>
+        <lastmod>2023-02-06T10:37:44+03:00</lastmod>
         <changefreq>daily</changefreq>
         <priority>0.8</priority>
         </url>
     <url>
-        <loc>http://new_aqaratikom.test/aqar/c15d3d53-8249-4d18-b6ab-6d71da20162a</loc>
-        <lastmod>2023-01-31T11:48:42+03:00</lastmod>
+        <loc>https://aqaratikom.ga/aqar/84a0dda4-a480-4ab9-ae36-4f8d74dd0e43</loc>
+        <lastmod>2023-02-06T10:37:44+03:00</lastmod>
         <changefreq>daily</changefreq>
         <priority>0.8</priority>
         </url>
     <url>
-        <loc>http://new_aqaratikom.test/aqar/022c1249-9fdd-40fe-a99e-2005f6a1fb9c</loc>
-        <lastmod>2023-01-31T11:48:42+03:00</lastmod>
+        <loc>https://aqaratikom.ga/aqar/e1e0ebe9-48cf-45e3-9b14-8ad2747bc1e5</loc>
+        <lastmod>2023-02-06T10:37:44+03:00</lastmod>
         <changefreq>daily</changefreq>
         <priority>0.8</priority>
         </url>
     <url>
-        <loc>http://new_aqaratikom.test/aqar/728b68ae-3d06-4344-ac1f-49b18dbb6e68</loc>
-        <lastmod>2023-01-31T11:48:42+03:00</lastmod>
+        <loc>https://aqaratikom.ga/aqar/9ece3120-e03b-4052-bb8c-df171902fb89</loc>
+        <lastmod>2023-02-06T10:37:44+03:00</lastmod>
         <changefreq>daily</changefreq>
         <priority>0.8</priority>
         </url>
     <url>
-        <loc>http://new_aqaratikom.test/aqar/84ec902c-dac7-43ce-91ae-299afa67104a</loc>
-        <lastmod>2023-01-31T11:48:42+03:00</lastmod>
+        <loc>https://aqaratikom.ga/aqar/9b725436-7f54-49d8-99b9-c839de49bfa8</loc>
+        <lastmod>2023-02-06T10:37:44+03:00</lastmod>
         <changefreq>daily</changefreq>
         <priority>0.8</priority>
         </url>
     <url>
-        <loc>http://new_aqaratikom.test/aqar/8f1b1e9d-7073-4cc6-9024-1f452898c490</loc>
-        <lastmod>2023-01-31T11:48:42+03:00</lastmod>
+        <loc>https://aqaratikom.ga/aqar/445211dd-6c19-40aa-9eda-896cc243296c</loc>
+        <lastmod>2023-02-06T10:37:44+03:00</lastmod>
         <changefreq>daily</changefreq>
         <priority>0.8</priority>
         </url>
     <url>
-        <loc>http://new_aqaratikom.test/aqar/ba726c7b-80e3-4f77-9701-8ec326ae683f</loc>
-        <lastmod>2023-01-31T11:48:42+03:00</lastmod>
+        <loc>https://aqaratikom.ga/aqar/d0fdd171-59b9-451d-9f89-dcf8136d4bc4</loc>
+        <lastmod>2023-02-06T10:37:44+03:00</lastmod>
         <changefreq>daily</changefreq>
         <priority>0.8</priority>
         </url>
     <url>
-        <loc>http://new_aqaratikom.test/aqar/a7dece29-78da-42e7-adde-abe809cf0468</loc>
-        <lastmod>2023-01-31T11:48:42+03:00</lastmod>
+        <loc>https://aqaratikom.ga/aqar/57a9efcc-0571-4d6d-b89f-81986ae1bd49</loc>
+        <lastmod>2023-02-06T10:37:44+03:00</lastmod>
         <changefreq>daily</changefreq>
         <priority>0.8</priority>
         </url>
     <url>
-        <loc>http://new_aqaratikom.test/aqar/13aeab42-3443-494d-b269-af4a8b642667</loc>
-        <lastmod>2023-01-31T11:48:42+03:00</lastmod>
+        <loc>https://aqaratikom.ga/aqar/a980cabd-22a4-414d-b7aa-84e377cef217</loc>
+        <lastmod>2023-02-06T10:37:44+03:00</lastmod>
         <changefreq>daily</changefreq>
         <priority>0.8</priority>
         </url>
     <url>
-        <loc>http://new_aqaratikom.test/aqar/138af99f-f132-4035-81e2-fd6963f766b0</loc>
-        <lastmod>2023-01-31T11:48:42+03:00</lastmod>
+        <loc>https://aqaratikom.ga/aqar/3b0b671e-8c89-44f1-ace0-06a234bd6125</loc>
+        <lastmod>2023-02-06T10:37:44+03:00</lastmod>
         <changefreq>daily</changefreq>
         <priority>0.8</priority>
         </url>
     <url>
-        <loc>http://new_aqaratikom.test/aqar/7e85f6f3-177e-498c-9afe-43b474a26319</loc>
-        <lastmod>2023-01-31T11:48:42+03:00</lastmod>
+        <loc>https://aqaratikom.ga/aqar/3c045a56-6d0a-46ab-9eff-22ada4d6756c</loc>
+        <lastmod>2023-02-06T10:37:44+03:00</lastmod>
         <changefreq>daily</changefreq>
         <priority>0.8</priority>
         </url>
     <url>
-        <loc>http://new_aqaratikom.test/aqar/7449cb94-3d01-4135-82d8-49638233bcb7</loc>
-        <lastmod>2023-01-31T11:48:42+03:00</lastmod>
+        <loc>https://aqaratikom.ga/aqar/368c0b54-c032-455f-81a4-b4b13bef9631</loc>
+        <lastmod>2023-02-06T10:37:44+03:00</lastmod>
         <changefreq>daily</changefreq>
         <priority>0.8</priority>
         </url>
     <url>
-        <loc>http://new_aqaratikom.test/aqar/51283d1c-1e7a-49c1-a453-0d4349c0b1ad</loc>
-        <lastmod>2023-01-31T11:48:42+03:00</lastmod>
+        <loc>https://aqaratikom.ga/aqar/8a0c95fd-14b9-4f4b-aa40-191d38979d04</loc>
+        <lastmod>2023-02-06T10:37:44+03:00</lastmod>
         <changefreq>daily</changefreq>
         <priority>0.8</priority>
         </url>
     <url>
-        <loc>http://new_aqaratikom.test/aqar/a3edaa46-42ce-44b2-aa05-0889897c2634</loc>
-        <lastmod>2023-01-31T11:48:42+03:00</lastmod>
+        <loc>https://aqaratikom.ga/aqar/ac78ebb3-324a-4f78-be7d-5fbe96ca2059</loc>
+        <lastmod>2023-02-06T10:37:44+03:00</lastmod>
         <changefreq>daily</changefreq>
         <priority>0.8</priority>
         </url>
     <url>
-        <loc>http://new_aqaratikom.test/aqar/2d557337-ed0d-400b-96aa-745c01967454</loc>
-        <lastmod>2023-01-31T11:48:42+03:00</lastmod>
+        <loc>https://aqaratikom.ga/aqar/417399b5-e3a4-44a7-bba5-506601da1237</loc>
+        <lastmod>2023-02-06T10:37:44+03:00</lastmod>
         <changefreq>daily</changefreq>
         <priority>0.8</priority>
         </url>
     <url>
-        <loc>http://new_aqaratikom.test/aqar/fcc8a549-bc4e-491e-83df-0df466c7714a</loc>
-        <lastmod>2023-01-31T11:48:42+03:00</lastmod>
+        <loc>https://aqaratikom.ga/aqar/1ee0ba16-53a8-4f28-ab49-8a0b79d0dcb3</loc>
+        <lastmod>2023-02-06T10:37:44+03:00</lastmod>
         <changefreq>daily</changefreq>
         <priority>0.8</priority>
         </url>
     <url>
-        <loc>http://new_aqaratikom.test/aqar/10f463c3-1884-4732-a53a-d1a6d69620d6</loc>
-        <lastmod>2023-01-31T11:48:42+03:00</lastmod>
+        <loc>https://aqaratikom.ga/aqar/b17f4489-115e-48b8-800c-fc6171b974ea</loc>
+        <lastmod>2023-02-06T10:37:44+03:00</lastmod>
         <changefreq>daily</changefreq>
         <priority>0.8</priority>
         </url>
     <url>
-        <loc>http://new_aqaratikom.test/aqar/f8c60363-f3ad-4f0b-aa8c-2de051b51250</loc>
-        <lastmod>2023-01-31T11:48:42+03:00</lastmod>
+        <loc>https://aqaratikom.ga/aqar/46f067e5-39a7-47a4-9f54-18ee452fa9a5</loc>
+        <lastmod>2023-02-06T10:37:44+03:00</lastmod>
         <changefreq>daily</changefreq>
         <priority>0.8</priority>
         </url>
     <url>
-        <loc>http://new_aqaratikom.test/aqar/5366c53f-16e0-4e86-a21d-94dd63614943</loc>
-        <lastmod>2023-01-31T11:48:42+03:00</lastmod>
+        <loc>https://aqaratikom.ga/aqar/b4d78794-6f4a-468b-a900-0f92a7b46ce5</loc>
+        <lastmod>2023-02-06T10:37:44+03:00</lastmod>
         <changefreq>daily</changefreq>
         <priority>0.8</priority>
         </url>
     <url>
-        <loc>http://new_aqaratikom.test/aqar/4ec94bcd-facb-42e5-be43-e187c779dccf</loc>
-        <lastmod>2023-01-31T11:48:42+03:00</lastmod>
+        <loc>https://aqaratikom.ga/aqar/e3aa3396-eff4-4282-b29b-7cc81017eb90</loc>
+        <lastmod>2023-02-06T10:37:44+03:00</lastmod>
         <changefreq>daily</changefreq>
         <priority>0.8</priority>
         </url>
     <url>
-        <loc>http://new_aqaratikom.test/aqar/5ae6714e-aa8d-492a-9fa5-bef62c5d7711</loc>
-        <lastmod>2023-01-31T11:48:42+03:00</lastmod>
+        <loc>https://aqaratikom.ga/aqar/fedde976-d58f-432e-9003-ad0552d49c3f</loc>
+        <lastmod>2023-02-06T10:37:44+03:00</lastmod>
         <changefreq>daily</changefreq>
         <priority>0.8</priority>
         </url>
     <url>
-        <loc>http://new_aqaratikom.test/aqar/636769ae-82b2-46cf-8189-03345316434c</loc>
-        <lastmod>2023-01-31T11:48:42+03:00</lastmod>
+        <loc>https://aqaratikom.ga/aqar/c4d8bdf0-9f46-48ba-91ab-ab1566cc1bc1</loc>
+        <lastmod>2023-02-06T10:37:44+03:00</lastmod>
         <changefreq>daily</changefreq>
         <priority>0.8</priority>
         </url>
     <url>
-        <loc>http://new_aqaratikom.test/aqar/b2717569-318b-40e5-9605-b6d8ddaefdbb</loc>
-        <lastmod>2023-01-31T11:48:42+03:00</lastmod>
+        <loc>https://aqaratikom.ga/aqar/ad684900-c327-469b-8093-f6f3b47e92cf</loc>
+        <lastmod>2023-02-06T10:37:44+03:00</lastmod>
         <changefreq>daily</changefreq>
         <priority>0.8</priority>
         </url>
     <url>
-        <loc>http://new_aqaratikom.test/aqar/b5515b51-8938-4c0d-8851-3065d3af7d3a</loc>
-        <lastmod>2023-01-31T11:48:42+03:00</lastmod>
+        <loc>https://aqaratikom.ga/aqar/33e24852-43e1-4a54-a8e4-2339119fbbdb</loc>
+        <lastmod>2023-02-06T10:37:44+03:00</lastmod>
         <changefreq>daily</changefreq>
         <priority>0.8</priority>
         </url>
     <url>
-        <loc>http://new_aqaratikom.test/aqar/8eebb1c6-753b-46fe-ac25-430db6d25c7f</loc>
-        <lastmod>2023-01-31T11:48:42+03:00</lastmod>
+        <loc>https://aqaratikom.ga/aqar/4c655973-d828-4f2f-bb8c-df36adb159f7</loc>
+        <lastmod>2023-02-06T10:37:44+03:00</lastmod>
         <changefreq>daily</changefreq>
         <priority>0.8</priority>
         </url>
     <url>
-        <loc>http://new_aqaratikom.test/aqar/9baf4c29-92d2-4b2e-a859-ecf7900e127b</loc>
-        <lastmod>2023-01-31T11:48:42+03:00</lastmod>
+        <loc>https://aqaratikom.ga/aqar/a1f83a7a-fbc9-4f38-a50b-426a7fb7e544</loc>
+        <lastmod>2023-02-06T10:37:44+03:00</lastmod>
         <changefreq>daily</changefreq>
         <priority>0.8</priority>
         </url>
     <url>
-        <loc>http://new_aqaratikom.test/aqar/558ad28f-0bee-46a5-833a-f06b2bd4778f</loc>
-        <lastmod>2023-01-31T11:48:42+03:00</lastmod>
+        <loc>https://aqaratikom.ga/aqar/44173f07-2cef-4e75-b3ff-f43a1c35d42a</loc>
+        <lastmod>2023-02-06T10:37:44+03:00</lastmod>
         <changefreq>daily</changefreq>
         <priority>0.8</priority>
         </url>
     <url>
-        <loc>http://new_aqaratikom.test/aqar/e9bd88dc-fd26-450d-aac1-b81643e6560d</loc>
-        <lastmod>2023-01-31T11:48:42+03:00</lastmod>
+        <loc>https://aqaratikom.ga/aqar/02057ab0-dfe8-42e0-a9ad-c7d59522a3ba</loc>
+        <lastmod>2023-02-06T10:37:44+03:00</lastmod>
         <changefreq>daily</changefreq>
         <priority>0.8</priority>
         </url>
     <url>
-        <loc>http://new_aqaratikom.test/aqar/6fa70e94-ba43-4b88-8783-b0b6f0177118</loc>
-        <lastmod>2023-01-31T11:48:42+03:00</lastmod>
+        <loc>https://aqaratikom.ga/aqar/bfac7886-bb2e-4a18-b63b-677fcfb640c2</loc>
+        <lastmod>2023-02-06T10:37:44+03:00</lastmod>
         <changefreq>daily</changefreq>
         <priority>0.8</priority>
         </url>
     <url>
-        <loc>http://new_aqaratikom.test/aqar/5c9d169b-0596-485e-9dff-08e6eb91fcfe</loc>
-        <lastmod>2023-01-31T11:48:42+03:00</lastmod>
+        <loc>https://aqaratikom.ga/aqar/a540541a-cd2a-4274-8421-f0e0ae0eaad5</loc>
+        <lastmod>2023-02-06T10:37:44+03:00</lastmod>
         <changefreq>daily</changefreq>
         <priority>0.8</priority>
         </url>
     <url>
-        <loc>http://new_aqaratikom.test/aqar/ec62b578-c233-47d8-b667-5b462185e9cc</loc>
-        <lastmod>2023-01-31T11:48:42+03:00</lastmod>
+        <loc>https://aqaratikom.ga/aqar/8ec3febe-02c3-43c5-be9d-3d81cc868465</loc>
+        <lastmod>2023-02-06T10:37:44+03:00</lastmod>
         <changefreq>daily</changefreq>
         <priority>0.8</priority>
         </url>
     <url>
-        <loc>http://new_aqaratikom.test/aqar/811c0f4c-a303-4ae7-91a4-2656ae1e0814</loc>
-        <lastmod>2023-01-31T11:48:42+03:00</lastmod>
+        <loc>https://aqaratikom.ga/aqar/38be9d7e-3b7b-471a-b364-4f23dc6b787c</loc>
+        <lastmod>2023-02-06T10:37:44+03:00</lastmod>
         <changefreq>daily</changefreq>
         <priority>0.8</priority>
         </url>
     <url>
-        <loc>http://new_aqaratikom.test/aqar/290b7f0e-359f-44e3-a9d2-edccfd565057</loc>
-        <lastmod>2023-01-31T11:48:42+03:00</lastmod>
+        <loc>https://aqaratikom.ga/aqar/0e80f51a-d515-4af2-9a53-f408758cbe50</loc>
+        <lastmod>2023-02-06T10:37:44+03:00</lastmod>
         <changefreq>daily</changefreq>
         <priority>0.8</priority>
         </url>
     <url>
-        <loc>http://new_aqaratikom.test/aqar/00e5726c-67e0-4f5c-9b0e-b436f73e814e</loc>
-        <lastmod>2023-01-31T11:48:42+03:00</lastmod>
+        <loc>https://aqaratikom.ga/aqar/a793871d-9e0e-45f0-936b-40c26e2caee0</loc>
+        <lastmod>2023-02-06T10:37:44+03:00</lastmod>
         <changefreq>daily</changefreq>
         <priority>0.8</priority>
         </url>
     <url>
-        <loc>http://new_aqaratikom.test/aqar/30ae278c-dda1-4254-978d-ca3886903659</loc>
-        <lastmod>2023-01-31T11:48:42+03:00</lastmod>
+        <loc>https://aqaratikom.ga/aqar/3f99f56b-b263-465d-8dee-4579009b9474</loc>
+        <lastmod>2023-02-06T10:37:44+03:00</lastmod>
         <changefreq>daily</changefreq>
         <priority>0.8</priority>
         </url>
     <url>
-        <loc>http://new_aqaratikom.test/aqar/c72612b7-f00d-4d56-891b-9121a6a1e89c</loc>
-        <lastmod>2023-01-31T11:48:42+03:00</lastmod>
+        <loc>https://aqaratikom.ga/aqar/80c9e2d1-64ba-42ad-a296-c771d3828cc6</loc>
+        <lastmod>2023-02-06T10:37:44+03:00</lastmod>
         <changefreq>daily</changefreq>
         <priority>0.8</priority>
         </url>
     <url>
-        <loc>http://new_aqaratikom.test/aqar/e7170c90-4d75-4da8-a2b7-e6be46bdc149</loc>
-        <lastmod>2023-01-31T11:48:42+03:00</lastmod>
+        <loc>https://aqaratikom.ga/aqar/f7dd4bd9-4c55-4329-a7b1-58257e2d9115</loc>
+        <lastmod>2023-02-06T10:37:44+03:00</lastmod>
         <changefreq>daily</changefreq>
         <priority>0.8</priority>
         </url>
     <url>
-        <loc>http://new_aqaratikom.test/aqar/ba1ac4c5-53ac-41ae-825c-e233fdc0357f</loc>
-        <lastmod>2023-01-31T11:48:42+03:00</lastmod>
+        <loc>https://aqaratikom.ga/aqar/f079d974-240f-4ae0-9acd-9798b18909bf</loc>
+        <lastmod>2023-02-06T10:37:44+03:00</lastmod>
         <changefreq>daily</changefreq>
         <priority>0.8</priority>
         </url>
     <url>
-        <loc>http://new_aqaratikom.test/aqar/22ab4aaf-6452-4648-ba08-8221d3a9842d</loc>
-        <lastmod>2023-01-31T11:48:42+03:00</lastmod>
+        <loc>https://aqaratikom.ga/aqar/30af3b6c-169f-4555-81c3-e23e6e097fb5</loc>
+        <lastmod>2023-02-06T10:37:44+03:00</lastmod>
         <changefreq>daily</changefreq>
         <priority>0.8</priority>
         </url>
     <url>
-        <loc>http://new_aqaratikom.test/aqar/184242a5-697d-4c96-9c8a-e14471953ef8</loc>
-        <lastmod>2023-01-31T11:48:42+03:00</lastmod>
+        <loc>https://aqaratikom.ga/aqar/ac6caf60-66a4-4fef-ac7e-814d1d896eb7</loc>
+        <lastmod>2023-02-06T10:37:44+03:00</lastmod>
         <changefreq>daily</changefreq>
         <priority>0.8</priority>
         </url>
     <url>
-        <loc>http://new_aqaratikom.test/aqar/ecab6090-ba34-4133-ac28-64e998c79706</loc>
-        <lastmod>2023-01-31T11:48:42+03:00</lastmod>
+        <loc>https://aqaratikom.ga/aqar/773f8ad7-1bba-4234-a81d-f9f77360a089</loc>
+        <lastmod>2023-02-06T10:37:44+03:00</lastmod>
         <changefreq>daily</changefreq>
         <priority>0.8</priority>
         </url>
     <url>
-        <loc>http://new_aqaratikom.test/aqar/e26c129c-c3d4-40c3-bfce-0c07a26cb12d</loc>
-        <lastmod>2023-01-31T11:48:42+03:00</lastmod>
+        <loc>https://aqaratikom.ga/aqar/792e7176-8abc-46c3-8dad-3cfe9b747376</loc>
+        <lastmod>2023-02-06T10:37:44+03:00</lastmod>
         <changefreq>daily</changefreq>
         <priority>0.8</priority>
         </url>
     <url>
-        <loc>http://new_aqaratikom.test/aqar/78e321e4-90b4-4cf3-8a37-19df673279e2</loc>
-        <lastmod>2023-01-31T11:48:42+03:00</lastmod>
+        <loc>https://aqaratikom.ga/aqar/8e5557ff-0491-4c67-80dc-29e2f4fc72e6</loc>
+        <lastmod>2023-02-06T10:37:44+03:00</lastmod>
         <changefreq>daily</changefreq>
         <priority>0.8</priority>
         </url>
     <url>
-        <loc>http://new_aqaratikom.test/aqar/c12ef8b7-367a-4f45-afc1-21a0a549a0a8</loc>
-        <lastmod>2023-01-31T11:48:42+03:00</lastmod>
+        <loc>https://aqaratikom.ga/aqar/8b321b68-6132-4760-bc0b-1beb362d8884</loc>
+        <lastmod>2023-02-06T10:37:44+03:00</lastmod>
         <changefreq>daily</changefreq>
         <priority>0.8</priority>
         </url>
     <url>
-        <loc>http://new_aqaratikom.test/aqar/beed3989-24a9-4af2-9612-810419afa376</loc>
-        <lastmod>2023-01-31T11:48:42+03:00</lastmod>
+        <loc>https://aqaratikom.ga/aqar/999a203f-e7e6-4b33-bdc0-6a206662f6cc</loc>
+        <lastmod>2023-02-06T10:37:44+03:00</lastmod>
         <changefreq>daily</changefreq>
         <priority>0.8</priority>
         </url>
     <url>
-        <loc>http://new_aqaratikom.test/aqar/076b3e54-5910-43ef-b1c5-cedcde1bf8d4</loc>
-        <lastmod>2023-01-31T11:48:42+03:00</lastmod>
+        <loc>https://aqaratikom.ga/aqar/2e1cc646-d946-465a-a79c-c1b9117d55e0</loc>
+        <lastmod>2023-02-06T10:37:44+03:00</lastmod>
         <changefreq>daily</changefreq>
         <priority>0.8</priority>
         </url>
     <url>
-        <loc>http://new_aqaratikom.test/aqar/8d28f330-692c-427f-ac6c-eada0538bebe</loc>
-        <lastmod>2023-01-31T11:48:42+03:00</lastmod>
+        <loc>https://aqaratikom.ga/aqar/e94f2481-1ab6-489f-b524-6db384c51608</loc>
+        <lastmod>2023-02-06T10:37:44+03:00</lastmod>
         <changefreq>daily</changefreq>
         <priority>0.8</priority>
         </url>
     <url>
-        <loc>http://new_aqaratikom.test/aqar/7407e657-9d0a-48b9-a974-743c13285e8b</loc>
-        <lastmod>2023-01-31T11:48:42+03:00</lastmod>
+        <loc>https://aqaratikom.ga/aqar/889b1127-4332-467e-8013-c44302868fbc</loc>
+        <lastmod>2023-02-06T10:37:44+03:00</lastmod>
         <changefreq>daily</changefreq>
         <priority>0.8</priority>
         </url>
     <url>
-        <loc>http://new_aqaratikom.test/aqar/f087bd75-37ee-48c1-8bf8-7790665549d6</loc>
-        <lastmod>2023-01-31T11:48:42+03:00</lastmod>
+        <loc>https://aqaratikom.ga/aqar/c2e31bde-dca5-4671-b146-23736b4aecd5</loc>
+        <lastmod>2023-02-06T10:37:44+03:00</lastmod>
         <changefreq>daily</changefreq>
         <priority>0.8</priority>
         </url>
     <url>
-        <loc>http://new_aqaratikom.test/aqar/503ffafa-64b3-4b4f-af3a-7bad487c4a00</loc>
-        <lastmod>2023-01-31T11:48:42+03:00</lastmod>
+        <loc>https://aqaratikom.ga/aqar/2f413fa1-dc37-4e71-b831-d0af9ec90b91</loc>
+        <lastmod>2023-02-06T10:37:44+03:00</lastmod>
         <changefreq>daily</changefreq>
         <priority>0.8</priority>
         </url>
     <url>
-        <loc>http://new_aqaratikom.test/aqar/7d6aea96-ceb6-46ea-80a8-6fbd68565975</loc>
-        <lastmod>2023-01-31T11:48:42+03:00</lastmod>
+        <loc>https://aqaratikom.ga/aqar/2a3349f7-a584-41c7-b342-c1b2f699aa64</loc>
+        <lastmod>2023-02-06T10:37:44+03:00</lastmod>
         <changefreq>daily</changefreq>
         <priority>0.8</priority>
         </url>
     <url>
-        <loc>http://new_aqaratikom.test/aqar/f45e5d46-55ef-49d4-86f5-b8f1acedffed</loc>
-        <lastmod>2023-01-31T11:48:42+03:00</lastmod>
+        <loc>https://aqaratikom.ga/aqar/f5af363a-5797-40ab-bb3a-9f973a320fae</loc>
+        <lastmod>2023-02-06T10:37:44+03:00</lastmod>
         <changefreq>daily</changefreq>
         <priority>0.8</priority>
         </url>
     <url>
-        <loc>http://new_aqaratikom.test/aqar/805317c6-48c1-4022-a6a1-718f79b3a1f4</loc>
-        <lastmod>2023-01-31T11:48:42+03:00</lastmod>
+        <loc>https://aqaratikom.ga/aqar/162289b2-cf09-440c-aecc-d5a07ec0d89d</loc>
+        <lastmod>2023-02-06T10:37:44+03:00</lastmod>
         <changefreq>daily</changefreq>
         <priority>0.8</priority>
         </url>
     <url>
-        <loc>http://new_aqaratikom.test/aqar/94bef4f2-1cca-4456-aa17-c360e8889162</loc>
-        <lastmod>2023-01-31T11:48:42+03:00</lastmod>
+        <loc>https://aqaratikom.ga/aqar/a09c15cc-7e8f-49c5-acaf-6f8f0f244d8a</loc>
+        <lastmod>2023-02-06T10:37:44+03:00</lastmod>
         <changefreq>daily</changefreq>
         <priority>0.8</priority>
         </url>
     <url>
-        <loc>http://new_aqaratikom.test/aqar/71737d57-e0aa-4ad8-bfd8-2c86c8760b4c</loc>
-        <lastmod>2023-01-31T11:48:42+03:00</lastmod>
+        <loc>https://aqaratikom.ga/aqar/4736ebdb-36a2-4076-8235-1bffa7ec3a5d</loc>
+        <lastmod>2023-02-06T10:37:44+03:00</lastmod>
         <changefreq>daily</changefreq>
         <priority>0.8</priority>
         </url>
     <url>
-        <loc>http://new_aqaratikom.test/aqar/5eefaf0b-6d40-4fe8-bc10-b2f651e40069</loc>
-        <lastmod>2023-01-31T11:48:42+03:00</lastmod>
+        <loc>https://aqaratikom.ga/aqar/b985d96c-9a38-4fe8-9d01-2d746e552ddf</loc>
+        <lastmod>2023-02-06T10:37:44+03:00</lastmod>
         <changefreq>daily</changefreq>
         <priority>0.8</priority>
         </url>
     <url>
-        <loc>http://new_aqaratikom.test/aqar/4a5b8c3e-9087-4790-a924-390bbaa9ed6a</loc>
-        <lastmod>2023-01-31T11:48:42+03:00</lastmod>
+        <loc>https://aqaratikom.ga/aqar/20638f54-29fa-4202-be49-0cbc1ad1cded</loc>
+        <lastmod>2023-02-06T10:37:44+03:00</lastmod>
         <changefreq>daily</changefreq>
         <priority>0.8</priority>
         </url>
     <url>
-        <loc>http://new_aqaratikom.test/aqar/c89beef9-4d56-4f38-96bb-f561fc24c8e0</loc>
-        <lastmod>2023-01-31T11:48:42+03:00</lastmod>
+        <loc>https://aqaratikom.ga/aqar/d3093bd7-c0da-4fd0-a2c2-584ca1053817</loc>
+        <lastmod>2023-02-06T10:37:44+03:00</lastmod>
         <changefreq>daily</changefreq>
         <priority>0.8</priority>
         </url>
     <url>
-        <loc>http://new_aqaratikom.test/aqar/1262cd86-f8fe-4098-b534-280f13adbaf8</loc>
-        <lastmod>2023-01-31T11:48:42+03:00</lastmod>
+        <loc>https://aqaratikom.ga/aqar/c211ca3f-1aa3-4e9a-ac92-c77cb37c95a3</loc>
+        <lastmod>2023-02-06T10:37:44+03:00</lastmod>
         <changefreq>daily</changefreq>
         <priority>0.8</priority>
         </url>
     <url>
-        <loc>http://new_aqaratikom.test/aqar/32cb5cbe-1158-450e-a915-6fae7011cf30</loc>
-        <lastmod>2023-01-31T11:48:42+03:00</lastmod>
+        <loc>https://aqaratikom.ga/aqar/52ab359e-e7a1-4fc5-808d-babe9da884a8</loc>
+        <lastmod>2023-02-06T10:37:44+03:00</lastmod>
         <changefreq>daily</changefreq>
         <priority>0.8</priority>
         </url>
     <url>
-        <loc>http://new_aqaratikom.test/aqar/30a8e52a-fdf7-42f6-8082-977d866b44cc</loc>
-        <lastmod>2023-01-31T11:48:42+03:00</lastmod>
+        <loc>https://aqaratikom.ga/aqar/cb287fce-7722-49eb-a00b-4b25d8c0ed48</loc>
+        <lastmod>2023-02-06T10:37:44+03:00</lastmod>
         <changefreq>daily</changefreq>
         <priority>0.8</priority>
         </url>
     <url>
-        <loc>http://new_aqaratikom.test/aqar/f5015fe2-ef0f-4950-bda6-efb6c566e5a3</loc>
-        <lastmod>2023-01-31T11:48:42+03:00</lastmod>
+        <loc>https://aqaratikom.ga/aqar/edf2cd03-b1a7-4fff-8b19-06e11fff057c</loc>
+        <lastmod>2023-02-06T10:37:44+03:00</lastmod>
         <changefreq>daily</changefreq>
         <priority>0.8</priority>
         </url>
     <url>
-        <loc>http://new_aqaratikom.test/aqar/39567f1c-2627-41ac-b9f0-7c9e3f741b4c</loc>
-        <lastmod>2023-01-31T11:48:42+03:00</lastmod>
+        <loc>https://aqaratikom.ga/aqar/8487748d-0e9b-4f4b-b0d0-da48602ad33c</loc>
+        <lastmod>2023-02-06T10:37:44+03:00</lastmod>
         <changefreq>daily</changefreq>
         <priority>0.8</priority>
         </url>
     <url>
-        <loc>http://new_aqaratikom.test/aqar/271309ac-dd3d-4ae0-8284-71448eb602fe</loc>
-        <lastmod>2023-01-31T11:48:42+03:00</lastmod>
+        <loc>https://aqaratikom.ga/aqar/a9bfaeb9-7d5a-48b8-b422-98cd81cae9b9</loc>
+        <lastmod>2023-02-06T10:37:44+03:00</lastmod>
         <changefreq>daily</changefreq>
         <priority>0.8</priority>
         </url>
     <url>
-        <loc>http://new_aqaratikom.test/aqar/a0dc3c26-9072-40c4-b010-af3e67c45101</loc>
-        <lastmod>2023-01-31T11:48:42+03:00</lastmod>
+        <loc>https://aqaratikom.ga/aqar/635a6705-df1b-40ac-9f1c-05d4bdf7edf7</loc>
+        <lastmod>2023-02-06T10:37:44+03:00</lastmod>
         <changefreq>daily</changefreq>
         <priority>0.8</priority>
         </url>
     <url>
-        <loc>http://new_aqaratikom.test/aqar/b784fa5f-f5f5-4f17-a4a8-8473b1c6dbc6</loc>
-        <lastmod>2023-01-31T11:48:42+03:00</lastmod>
+        <loc>https://aqaratikom.ga/aqar/dab610ae-e842-4e91-8886-ddad62852b14</loc>
+        <lastmod>2023-02-06T10:37:44+03:00</lastmod>
         <changefreq>daily</changefreq>
         <priority>0.8</priority>
         </url>
     <url>
-        <loc>http://new_aqaratikom.test/aqar/ef0d9dd0-1175-42cb-a435-0db6516fc55d</loc>
-        <lastmod>2023-01-31T11:48:42+03:00</lastmod>
+        <loc>https://aqaratikom.ga/aqar/58710ce7-320f-40e6-9df7-3148632f047b</loc>
+        <lastmod>2023-02-06T10:37:44+03:00</lastmod>
         <changefreq>daily</changefreq>
         <priority>0.8</priority>
         </url>
     <url>
-        <loc>http://new_aqaratikom.test/aqar/c3d99255-83e6-491c-b46e-01d27ef8bbac</loc>
-        <lastmod>2023-01-31T11:48:42+03:00</lastmod>
+        <loc>https://aqaratikom.ga/aqar/05c5b490-0d02-43a6-b284-797c47dd9121</loc>
+        <lastmod>2023-02-06T10:37:44+03:00</lastmod>
         <changefreq>daily</changefreq>
         <priority>0.8</priority>
         </url>
     <url>
-        <loc>http://new_aqaratikom.test/aqar/e7c50582-8b5d-4a85-a06f-3303cf458baa</loc>
-        <lastmod>2023-01-31T11:48:42+03:00</lastmod>
+        <loc>https://aqaratikom.ga/aqar/52b55c72-27d0-41cd-b865-189ca4eb9d20</loc>
+        <lastmod>2023-02-06T10:37:44+03:00</lastmod>
         <changefreq>daily</changefreq>
         <priority>0.8</priority>
         </url>
     <url>
-        <loc>http://new_aqaratikom.test/aqar/de4df5fc-df56-4d77-a804-7beffbffdfd0</loc>
-        <lastmod>2023-01-31T11:48:42+03:00</lastmod>
+        <loc>https://aqaratikom.ga/aqar/1dd5c74b-4c33-4441-ae0c-3fa314daba05</loc>
+        <lastmod>2023-02-06T10:37:44+03:00</lastmod>
         <changefreq>daily</changefreq>
         <priority>0.8</priority>
         </url>
     <url>
-        <loc>http://new_aqaratikom.test/aqar/5979add9-70f2-44e7-94b5-8eaa1be0f46b</loc>
-        <lastmod>2023-01-31T11:48:42+03:00</lastmod>
+        <loc>https://aqaratikom.ga/aqar/b069dd3b-4f65-4fdf-a573-ed1be70ed0ca</loc>
+        <lastmod>2023-02-06T10:37:44+03:00</lastmod>
         <changefreq>daily</changefreq>
         <priority>0.8</priority>
         </url>
     <url>
-        <loc>http://new_aqaratikom.test/aqar/8afc6cba-9012-499c-89da-d6f40da75b2d</loc>
-        <lastmod>2023-01-31T11:48:42+03:00</lastmod>
+        <loc>https://aqaratikom.ga/aqar/396c7e89-600d-4d6d-9f0f-f4baa79a026f</loc>
+        <lastmod>2023-02-06T10:37:44+03:00</lastmod>
         <changefreq>daily</changefreq>
         <priority>0.8</priority>
         </url>
     <url>
-        <loc>http://new_aqaratikom.test/aqar/f6c57289-76e2-44c7-85f9-c0aa4b3b1b4c</loc>
-        <lastmod>2023-01-31T11:48:42+03:00</lastmod>
+        <loc>https://aqaratikom.ga/aqar/a04a757a-d15b-4c09-bfe7-051cae03e107</loc>
+        <lastmod>2023-02-06T10:37:44+03:00</lastmod>
         <changefreq>daily</changefreq>
         <priority>0.8</priority>
         </url>
     <url>
-        <loc>http://new_aqaratikom.test/aqar/f2ee7d32-b42c-4618-99b5-26a3ca72874f</loc>
-        <lastmod>2023-01-31T11:48:42+03:00</lastmod>
+        <loc>https://aqaratikom.ga/aqar/63fe2d0b-507d-4d72-89af-d6dbf82ef158</loc>
+        <lastmod>2023-02-06T10:37:44+03:00</lastmod>
         <changefreq>daily</changefreq>
         <priority>0.8</priority>
         </url>
     <url>
-        <loc>http://new_aqaratikom.test/aqar/1855a92a-f0fe-4370-807b-68ed791005f7</loc>
-        <lastmod>2023-01-31T11:48:42+03:00</lastmod>
+        <loc>https://aqaratikom.ga/aqar/1c8a3b10-1aaf-4c9a-96a6-65694e41c7d6</loc>
+        <lastmod>2023-02-06T10:37:44+03:00</lastmod>
         <changefreq>daily</changefreq>
         <priority>0.8</priority>
         </url>
     <url>
-        <loc>http://new_aqaratikom.test/aqar/1083d7b4-7faf-4ce6-8d3e-8a16bbbe3b69</loc>
-        <lastmod>2023-01-31T11:48:42+03:00</lastmod>
+        <loc>https://aqaratikom.ga/aqar/2479cea6-e8ae-4685-b51a-293724505f64</loc>
+        <lastmod>2023-02-06T10:37:44+03:00</lastmod>
         <changefreq>daily</changefreq>
         <priority>0.8</priority>
         </url>
     <url>
-        <loc>http://new_aqaratikom.test/aqar/f6dee1ea-c6ab-4627-90d6-957267c7e796</loc>
-        <lastmod>2023-01-31T11:48:42+03:00</lastmod>
+        <loc>https://aqaratikom.ga/aqar/83e60bc1-1bdd-4ab6-a9a0-b5703a7cfe7f</loc>
+        <lastmod>2023-02-06T10:37:44+03:00</lastmod>
         <changefreq>daily</changefreq>
         <priority>0.8</priority>
         </url>
     <url>
-        <loc>http://new_aqaratikom.test/aqar/40da416f-c3f8-4e12-aece-d0bbfdf0ad35</loc>
-        <lastmod>2023-01-31T11:48:42+03:00</lastmod>
+        <loc>https://aqaratikom.ga/aqar/e2a75149-cb6e-4f81-899a-8b1b17c4086a</loc>
+        <lastmod>2023-02-06T10:37:44+03:00</lastmod>
         <changefreq>daily</changefreq>
         <priority>0.8</priority>
         </url>
     <url>
-        <loc>http://new_aqaratikom.test/aqar/e5a13580-0b67-4afc-9365-bb1d75f60078</loc>
-        <lastmod>2023-01-31T11:48:42+03:00</lastmod>
+        <loc>https://aqaratikom.ga/aqar/f1e032f9-63b8-4a2e-9096-2905a64384d0</loc>
+        <lastmod>2023-02-06T10:37:44+03:00</lastmod>
         <changefreq>daily</changefreq>
         <priority>0.8</priority>
         </url>
     <url>
-        <loc>http://new_aqaratikom.test/aqar/ab3d6830-b41b-4702-90d9-a9823baeccae</loc>
-        <lastmod>2023-01-31T11:48:42+03:00</lastmod>
+        <loc>https://aqaratikom.ga/aqar/e37be61a-b8c7-44f4-97a3-5cec4cb25988</loc>
+        <lastmod>2023-02-06T10:37:44+03:00</lastmod>
         <changefreq>daily</changefreq>
         <priority>0.8</priority>
         </url>
     <url>
-        <loc>http://new_aqaratikom.test/aqar/56d43a92-e1a1-4021-bc53-3fcb5c10e2f7</loc>
-        <lastmod>2023-01-31T11:48:42+03:00</lastmod>
+        <loc>https://aqaratikom.ga/aqar/fe52c129-ea0a-44a5-93df-abd18890d3d1</loc>
+        <lastmod>2023-02-06T10:37:44+03:00</lastmod>
         <changefreq>daily</changefreq>
         <priority>0.8</priority>
         </url>
     <url>
-        <loc>http://new_aqaratikom.test/aqar/c328fa8f-3a2c-40c8-bd62-3e2861cad716</loc>
-        <lastmod>2023-01-31T11:48:42+03:00</lastmod>
+        <loc>https://aqaratikom.ga/aqar/e16aeea5-09c2-4b80-ad19-54eaa4e5b36c</loc>
+        <lastmod>2023-02-06T10:37:44+03:00</lastmod>
         <changefreq>daily</changefreq>
         <priority>0.8</priority>
         </url>
     <url>
-        <loc>http://new_aqaratikom.test/auction/15578b5f-d34e-4e74-beab-58d10fea8c5e</loc>
-        <lastmod>2023-01-31T11:48:42+03:00</lastmod>
+        <loc>https://aqaratikom.ga/aqar/0084cc10-2773-478d-888a-871aa706151a</loc>
+        <lastmod>2023-02-06T10:37:44+03:00</lastmod>
         <changefreq>daily</changefreq>
         <priority>0.8</priority>
         </url>
     <url>
-        <loc>http://new_aqaratikom.test/auction/5d983a1a-4bcb-4f74-b939-6700e05f2725</loc>
-        <lastmod>2023-01-31T11:48:42+03:00</lastmod>
+        <loc>https://aqaratikom.ga/aqar/67f1d451-c7b2-4f3c-8a6b-06d936346b7c</loc>
+        <lastmod>2023-02-06T10:37:44+03:00</lastmod>
         <changefreq>daily</changefreq>
         <priority>0.8</priority>
         </url>
     <url>
-        <loc>http://new_aqaratikom.test/auction/1bde417d-f91c-49e8-b02f-b579f9f235ca</loc>
-        <lastmod>2023-01-31T11:48:42+03:00</lastmod>
+        <loc>https://aqaratikom.ga/aqar/d9b54028-fe88-4d79-93fa-8b2978d45838</loc>
+        <lastmod>2023-02-06T10:37:44+03:00</lastmod>
         <changefreq>daily</changefreq>
         <priority>0.8</priority>
         </url>
     <url>
-        <loc>http://new_aqaratikom.test/auction/037ea13a-83f5-4fd7-bc14-453bb8f86e08</loc>
-        <lastmod>2023-01-31T11:48:42+03:00</lastmod>
+        <loc>https://aqaratikom.ga/aqar/b77b58c5-0a3b-4806-84d9-d0d69cfdb0b2</loc>
+        <lastmod>2023-02-06T10:37:44+03:00</lastmod>
+        <changefreq>daily</changefreq>
+        <priority>0.8</priority>
+        </url>
+    <url>
+        <loc>https://aqaratikom.ga/aqar/cf84aee0-64ca-4dd6-8643-6c88eff0962c</loc>
+        <lastmod>2023-02-06T10:37:44+03:00</lastmod>
+        <changefreq>daily</changefreq>
+        <priority>0.8</priority>
+        </url>
+    <url>
+        <loc>https://aqaratikom.ga/aqar/a737f1cd-7db8-40b5-9338-980260139314</loc>
+        <lastmod>2023-02-06T10:37:44+03:00</lastmod>
+        <changefreq>daily</changefreq>
+        <priority>0.8</priority>
+        </url>
+    <url>
+        <loc>https://aqaratikom.ga/aqar/10baa3c2-a0f2-4633-974b-c17d58d51d0f</loc>
+        <lastmod>2023-02-06T10:37:44+03:00</lastmod>
+        <changefreq>daily</changefreq>
+        <priority>0.8</priority>
+        </url>
+    <url>
+        <loc>https://aqaratikom.ga/aqar/2030dedb-64d9-4c76-abe8-876b79c32cbf</loc>
+        <lastmod>2023-02-06T10:37:44+03:00</lastmod>
+        <changefreq>daily</changefreq>
+        <priority>0.8</priority>
+        </url>
+    <url>
+        <loc>https://aqaratikom.ga/aqar/2cde6c93-3a45-401e-9b0c-870fb7cbb542</loc>
+        <lastmod>2023-02-06T10:37:44+03:00</lastmod>
+        <changefreq>daily</changefreq>
+        <priority>0.8</priority>
+        </url>
+    <url>
+        <loc>https://aqaratikom.ga/aqar/418b96e2-e61a-4132-b7ff-7ea4287adc30</loc>
+        <lastmod>2023-02-06T10:37:44+03:00</lastmod>
+        <changefreq>daily</changefreq>
+        <priority>0.8</priority>
+        </url>
+    <url>
+        <loc>https://aqaratikom.ga/aqar/17e87a8c-fb52-43a8-89e0-efb6c4aa7463</loc>
+        <lastmod>2023-02-06T10:37:44+03:00</lastmod>
+        <changefreq>daily</changefreq>
+        <priority>0.8</priority>
+        </url>
+    <url>
+        <loc>https://aqaratikom.ga/aqar/e00479e4-507d-49dd-aae1-32eea2681b60</loc>
+        <lastmod>2023-02-06T10:37:44+03:00</lastmod>
+        <changefreq>daily</changefreq>
+        <priority>0.8</priority>
+        </url>
+    <url>
+        <loc>https://aqaratikom.ga/aqar/c7cdd402-815d-4bc1-881e-3669e92810b9</loc>
+        <lastmod>2023-02-06T10:37:44+03:00</lastmod>
+        <changefreq>daily</changefreq>
+        <priority>0.8</priority>
+        </url>
+    <url>
+        <loc>https://aqaratikom.ga/aqar/addf44ae-16e9-403e-8ac1-e7d96b944c36</loc>
+        <lastmod>2023-02-06T10:37:44+03:00</lastmod>
+        <changefreq>daily</changefreq>
+        <priority>0.8</priority>
+        </url>
+    <url>
+        <loc>https://aqaratikom.ga/aqar/f57cfce0-8644-4f00-9c27-cb24c1f3288e</loc>
+        <lastmod>2023-02-06T10:37:44+03:00</lastmod>
+        <changefreq>daily</changefreq>
+        <priority>0.8</priority>
+        </url>
+    <url>
+        <loc>https://aqaratikom.ga/aqar/dcd3903d-5f71-4a56-8368-35429c638a40</loc>
+        <lastmod>2023-02-06T10:37:44+03:00</lastmod>
+        <changefreq>daily</changefreq>
+        <priority>0.8</priority>
+        </url>
+    <url>
+        <loc>https://aqaratikom.ga/aqar/5d12b64e-24ca-4707-8d00-d9a90a906ce6</loc>
+        <lastmod>2023-02-06T10:37:44+03:00</lastmod>
+        <changefreq>daily</changefreq>
+        <priority>0.8</priority>
+        </url>
+    <url>
+        <loc>https://aqaratikom.ga/aqar/9065000d-e138-4efd-bb92-c8bd201f46a3</loc>
+        <lastmod>2023-02-06T10:37:44+03:00</lastmod>
+        <changefreq>daily</changefreq>
+        <priority>0.8</priority>
+        </url>
+    <url>
+        <loc>https://aqaratikom.ga/aqar/75e6b667-f38a-46d2-b4a4-42db77d6be35</loc>
+        <lastmod>2023-02-06T10:37:44+03:00</lastmod>
+        <changefreq>daily</changefreq>
+        <priority>0.8</priority>
+        </url>
+    <url>
+        <loc>https://aqaratikom.ga/aqar/04b48d94-ba51-4277-af68-602849cfda1a</loc>
+        <lastmod>2023-02-06T10:37:44+03:00</lastmod>
+        <changefreq>daily</changefreq>
+        <priority>0.8</priority>
+        </url>
+    <url>
+        <loc>https://aqaratikom.ga/aqar/13bebdf6-4fbd-4595-8414-494f255d8346</loc>
+        <lastmod>2023-02-06T10:37:44+03:00</lastmod>
+        <changefreq>daily</changefreq>
+        <priority>0.8</priority>
+        </url>
+    <url>
+        <loc>https://aqaratikom.ga/aqar/ba1a25c6-08ed-463e-ac6a-e7be3ea909b4</loc>
+        <lastmod>2023-02-06T10:37:44+03:00</lastmod>
+        <changefreq>daily</changefreq>
+        <priority>0.8</priority>
+        </url>
+    <url>
+        <loc>https://aqaratikom.ga/aqar/4037b71f-0628-4b4f-9317-a4e1d0c1f521</loc>
+        <lastmod>2023-02-06T10:37:44+03:00</lastmod>
+        <changefreq>daily</changefreq>
+        <priority>0.8</priority>
+        </url>
+    <url>
+        <loc>https://aqaratikom.ga/aqar/68967373-428c-4418-9310-a68b6b6a5153</loc>
+        <lastmod>2023-02-06T10:37:44+03:00</lastmod>
+        <changefreq>daily</changefreq>
+        <priority>0.8</priority>
+        </url>
+    <url>
+        <loc>https://aqaratikom.ga/aqar/e74230f1-71cf-4077-9fa2-6b0be366960d</loc>
+        <lastmod>2023-02-06T10:37:44+03:00</lastmod>
+        <changefreq>daily</changefreq>
+        <priority>0.8</priority>
+        </url>
+    <url>
+        <loc>https://aqaratikom.ga/aqar/a3fd5080-269b-40c1-a825-d452b8b915e7</loc>
+        <lastmod>2023-02-06T10:37:44+03:00</lastmod>
+        <changefreq>daily</changefreq>
+        <priority>0.8</priority>
+        </url>
+    <url>
+        <loc>https://aqaratikom.ga/aqar/14b3667c-d7ed-4a0f-97b8-2578eb9d5739</loc>
+        <lastmod>2023-02-06T10:37:44+03:00</lastmod>
+        <changefreq>daily</changefreq>
+        <priority>0.8</priority>
+        </url>
+    <url>
+        <loc>https://aqaratikom.ga/aqar/014c9359-bff8-4afc-aacc-b258936f10da</loc>
+        <lastmod>2023-02-06T10:37:44+03:00</lastmod>
+        <changefreq>daily</changefreq>
+        <priority>0.8</priority>
+        </url>
+    <url>
+        <loc>https://aqaratikom.ga/aqar/d218e508-07fe-49c3-9f3f-e1245fa6e92d</loc>
+        <lastmod>2023-02-06T10:37:44+03:00</lastmod>
+        <changefreq>daily</changefreq>
+        <priority>0.8</priority>
+        </url>
+    <url>
+        <loc>https://aqaratikom.ga/aqar/9fd9ad8a-a280-4d83-ba12-ddab96f7d2c5</loc>
+        <lastmod>2023-02-06T10:37:44+03:00</lastmod>
+        <changefreq>daily</changefreq>
+        <priority>0.8</priority>
+        </url>
+    <url>
+        <loc>https://aqaratikom.ga/aqar/50106bee-bd33-4374-ad9f-29313e7fca6a</loc>
+        <lastmod>2023-02-06T10:37:44+03:00</lastmod>
+        <changefreq>daily</changefreq>
+        <priority>0.8</priority>
+        </url>
+    <url>
+        <loc>https://aqaratikom.ga/aqar/fe14ad6e-f539-4333-b67e-0f0c94add3a9</loc>
+        <lastmod>2023-02-06T10:37:44+03:00</lastmod>
+        <changefreq>daily</changefreq>
+        <priority>0.8</priority>
+        </url>
+    <url>
+        <loc>https://aqaratikom.ga/aqar/c27f3371-d339-495a-9947-e6283eef0d90</loc>
+        <lastmod>2023-02-06T10:37:44+03:00</lastmod>
+        <changefreq>daily</changefreq>
+        <priority>0.8</priority>
+        </url>
+    <url>
+        <loc>https://aqaratikom.ga/aqar/b8deac6d-3f7a-4b53-a785-ff30e46496f8</loc>
+        <lastmod>2023-02-06T10:37:44+03:00</lastmod>
+        <changefreq>daily</changefreq>
+        <priority>0.8</priority>
+        </url>
+    <url>
+        <loc>https://aqaratikom.ga/aqar/55f51ba7-23d8-4a82-bc07-353bde608372</loc>
+        <lastmod>2023-02-06T10:37:44+03:00</lastmod>
+        <changefreq>daily</changefreq>
+        <priority>0.8</priority>
+        </url>
+    <url>
+        <loc>https://aqaratikom.ga/aqar/ab5b68fe-1b5e-4f25-aca4-9b9e31a7e4ad</loc>
+        <lastmod>2023-02-06T10:37:44+03:00</lastmod>
+        <changefreq>daily</changefreq>
+        <priority>0.8</priority>
+        </url>
+    <url>
+        <loc>https://aqaratikom.ga/aqar/0b0dc04f-ac34-4eed-bb20-3be3a948ece9</loc>
+        <lastmod>2023-02-06T10:37:44+03:00</lastmod>
+        <changefreq>daily</changefreq>
+        <priority>0.8</priority>
+        </url>
+    <url>
+        <loc>https://aqaratikom.ga/aqar/1caf3b27-0f37-40d8-80fd-a4ae64b84c05</loc>
+        <lastmod>2023-02-06T10:37:44+03:00</lastmod>
+        <changefreq>daily</changefreq>
+        <priority>0.8</priority>
+        </url>
+    <url>
+        <loc>https://aqaratikom.ga/aqar/196baeb9-66a8-4f8c-815a-4596ce53be57</loc>
+        <lastmod>2023-02-06T10:37:44+03:00</lastmod>
+        <changefreq>daily</changefreq>
+        <priority>0.8</priority>
+        </url>
+    <url>
+        <loc>https://aqaratikom.ga/aqar/f1c6a7e2-5da4-4fa3-9a1a-85467b55e752</loc>
+        <lastmod>2023-02-06T10:37:44+03:00</lastmod>
+        <changefreq>daily</changefreq>
+        <priority>0.8</priority>
+        </url>
+    <url>
+        <loc>https://aqaratikom.ga/aqar/48142d5e-e775-4142-a5b9-d72a11648758</loc>
+        <lastmod>2023-02-06T10:37:44+03:00</lastmod>
+        <changefreq>daily</changefreq>
+        <priority>0.8</priority>
+        </url>
+    <url>
+        <loc>https://aqaratikom.ga/aqar/4e6a8792-2c38-4288-af51-6495a7a59250</loc>
+        <lastmod>2023-02-06T10:37:44+03:00</lastmod>
+        <changefreq>daily</changefreq>
+        <priority>0.8</priority>
+        </url>
+    <url>
+        <loc>https://aqaratikom.ga/aqar/71f35080-8b52-4504-bca7-45d962f5a7de</loc>
+        <lastmod>2023-02-06T10:37:44+03:00</lastmod>
+        <changefreq>daily</changefreq>
+        <priority>0.8</priority>
+        </url>
+    <url>
+        <loc>https://aqaratikom.ga/aqar/b61e7cca-3d89-4cd7-b716-976621b3795c</loc>
+        <lastmod>2023-02-06T10:37:44+03:00</lastmod>
+        <changefreq>daily</changefreq>
+        <priority>0.8</priority>
+        </url>
+    <url>
+        <loc>https://aqaratikom.ga/aqar/9d39e380-4ad2-4033-aeb3-0c2124e0fa18</loc>
+        <lastmod>2023-02-06T10:37:44+03:00</lastmod>
+        <changefreq>daily</changefreq>
+        <priority>0.8</priority>
+        </url>
+    <url>
+        <loc>https://aqaratikom.ga/aqar/ede3a7f4-6712-4830-8e27-d12894982141</loc>
+        <lastmod>2023-02-06T10:37:44+03:00</lastmod>
+        <changefreq>daily</changefreq>
+        <priority>0.8</priority>
+        </url>
+    <url>
+        <loc>https://aqaratikom.ga/aqar/572d326c-38a5-4aad-b309-9cb7cd42090a</loc>
+        <lastmod>2023-02-06T10:37:44+03:00</lastmod>
+        <changefreq>daily</changefreq>
+        <priority>0.8</priority>
+        </url>
+    <url>
+        <loc>https://aqaratikom.ga/aqar/988bb523-b9d6-46e5-bba6-9fa4137810b4</loc>
+        <lastmod>2023-02-06T10:37:44+03:00</lastmod>
+        <changefreq>daily</changefreq>
+        <priority>0.8</priority>
+        </url>
+    <url>
+        <loc>https://aqaratikom.ga/aqar/c9ad138c-9622-460f-8450-9740614f3fcb</loc>
+        <lastmod>2023-02-06T10:37:44+03:00</lastmod>
+        <changefreq>daily</changefreq>
+        <priority>0.8</priority>
+        </url>
+    <url>
+        <loc>https://aqaratikom.ga/aqar/65687aae-73da-4d15-a268-39b631e869df</loc>
+        <lastmod>2023-02-06T10:37:44+03:00</lastmod>
+        <changefreq>daily</changefreq>
+        <priority>0.8</priority>
+        </url>
+    <url>
+        <loc>https://aqaratikom.ga/aqar/9cadbcea-35bf-48b8-a77c-f87c5857ae8b</loc>
+        <lastmod>2023-02-06T10:37:44+03:00</lastmod>
+        <changefreq>daily</changefreq>
+        <priority>0.8</priority>
+        </url>
+    <url>
+        <loc>https://aqaratikom.ga/aqar/52b954e8-6bd5-4dc1-88fd-e72897e21a5f</loc>
+        <lastmod>2023-02-06T10:37:44+03:00</lastmod>
+        <changefreq>daily</changefreq>
+        <priority>0.8</priority>
+        </url>
+    <url>
+        <loc>https://aqaratikom.ga/aqar/20052bd1-9410-4f0e-9cda-3f5df889a69e</loc>
+        <lastmod>2023-02-06T10:37:44+03:00</lastmod>
+        <changefreq>daily</changefreq>
+        <priority>0.8</priority>
+        </url>
+    <url>
+        <loc>https://aqaratikom.ga/aqar/93adb60b-ef5b-4625-af8e-15e11d24f8fb</loc>
+        <lastmod>2023-02-06T10:37:44+03:00</lastmod>
+        <changefreq>daily</changefreq>
+        <priority>0.8</priority>
+        </url>
+    <url>
+        <loc>https://aqaratikom.ga/aqar/fc87f237-8e65-41be-a85b-18c4018505b7</loc>
+        <lastmod>2023-02-06T10:37:44+03:00</lastmod>
+        <changefreq>daily</changefreq>
+        <priority>0.8</priority>
+        </url>
+    <url>
+        <loc>https://aqaratikom.ga/aqar/887bec33-e0d8-48db-aa33-8d8cd29baf3e</loc>
+        <lastmod>2023-02-06T10:37:44+03:00</lastmod>
+        <changefreq>daily</changefreq>
+        <priority>0.8</priority>
+        </url>
+    <url>
+        <loc>https://aqaratikom.ga/aqar/c074e5ba-da7f-4806-8f39-334aa5b41359</loc>
+        <lastmod>2023-02-06T10:37:44+03:00</lastmod>
+        <changefreq>daily</changefreq>
+        <priority>0.8</priority>
+        </url>
+    <url>
+        <loc>https://aqaratikom.ga/aqar/69988b0e-45d3-4d6b-88da-dc954762ed75</loc>
+        <lastmod>2023-02-06T10:37:44+03:00</lastmod>
+        <changefreq>daily</changefreq>
+        <priority>0.8</priority>
+        </url>
+    <url>
+        <loc>https://aqaratikom.ga/aqar/88db7d84-16dd-4ee3-b630-10bd44181e36</loc>
+        <lastmod>2023-02-06T10:37:44+03:00</lastmod>
+        <changefreq>daily</changefreq>
+        <priority>0.8</priority>
+        </url>
+    <url>
+        <loc>https://aqaratikom.ga/aqar/b479cdea-93e4-4158-ab70-d3b86b365a86</loc>
+        <lastmod>2023-02-06T10:37:44+03:00</lastmod>
+        <changefreq>daily</changefreq>
+        <priority>0.8</priority>
+        </url>
+    <url>
+        <loc>https://aqaratikom.ga/aqar/b54aba14-9ec1-4725-bac6-a019d8566c76</loc>
+        <lastmod>2023-02-06T10:37:44+03:00</lastmod>
+        <changefreq>daily</changefreq>
+        <priority>0.8</priority>
+        </url>
+    <url>
+        <loc>https://aqaratikom.ga/aqar/57315f29-73f3-411e-acc8-938026a4e018</loc>
+        <lastmod>2023-02-06T10:37:44+03:00</lastmod>
+        <changefreq>daily</changefreq>
+        <priority>0.8</priority>
+        </url>
+    <url>
+        <loc>https://aqaratikom.ga/aqar/a1a99827-9bda-491f-b57c-729f13648af8</loc>
+        <lastmod>2023-02-06T10:37:44+03:00</lastmod>
+        <changefreq>daily</changefreq>
+        <priority>0.8</priority>
+        </url>
+    <url>
+        <loc>https://aqaratikom.ga/aqar/0cf3650d-16ee-45da-9211-fe11113d129d</loc>
+        <lastmod>2023-02-06T10:37:44+03:00</lastmod>
+        <changefreq>daily</changefreq>
+        <priority>0.8</priority>
+        </url>
+    <url>
+        <loc>https://aqaratikom.ga/aqar/53a50dd3-ab6a-4c60-ab44-50630b5b2a06</loc>
+        <lastmod>2023-02-06T10:37:44+03:00</lastmod>
+        <changefreq>daily</changefreq>
+        <priority>0.8</priority>
+        </url>
+    <url>
+        <loc>https://aqaratikom.ga/aqar/6e59395f-b0e8-4252-b212-d86f0f557617</loc>
+        <lastmod>2023-02-06T10:37:44+03:00</lastmod>
+        <changefreq>daily</changefreq>
+        <priority>0.8</priority>
+        </url>
+    <url>
+        <loc>https://aqaratikom.ga/aqar/c8812b80-b6e1-4728-9fed-46f1e72ec5a0</loc>
+        <lastmod>2023-02-06T10:37:44+03:00</lastmod>
+        <changefreq>daily</changefreq>
+        <priority>0.8</priority>
+        </url>
+    <url>
+        <loc>https://aqaratikom.ga/aqar/af437083-c9c7-4539-9d45-db1a28540254</loc>
+        <lastmod>2023-02-06T10:37:44+03:00</lastmod>
+        <changefreq>daily</changefreq>
+        <priority>0.8</priority>
+        </url>
+    <url>
+        <loc>https://aqaratikom.ga/aqar/28629ccc-5b3f-4dee-b0aa-3ee85bf182b3</loc>
+        <lastmod>2023-02-06T10:37:44+03:00</lastmod>
+        <changefreq>daily</changefreq>
+        <priority>0.8</priority>
+        </url>
+    <url>
+        <loc>https://aqaratikom.ga/aqar/a51e0d6b-78ed-46a7-a1c0-be5acdc806bf</loc>
+        <lastmod>2023-02-06T10:37:44+03:00</lastmod>
+        <changefreq>daily</changefreq>
+        <priority>0.8</priority>
+        </url>
+    <url>
+        <loc>https://aqaratikom.ga/aqar/046129ad-897e-470e-a143-7cf5b6be8f20</loc>
+        <lastmod>2023-02-06T10:37:44+03:00</lastmod>
         <changefreq>daily</changefreq>
         <priority>0.8</priority>
         </url>
