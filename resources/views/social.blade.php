@@ -62,13 +62,12 @@
         </p>
         <ul class="list-group list-group-horizontal">
             <li class="list-group-item">
-                <a href="https://play.google.com/store/apps/details?id=com.fivegfordesign.aqaratikom">
+                <a href="{{ $settings['app']['google_play']['value'] }}">
                     <img src="{{ asset('landing/images/PlayStore.png') }}">
                 </a>
             </li>
             <li class="list-group-item">
-                <a
-                    href="https://apps.apple.com/us/app/%D8%B9%D9%82%D8%A7%D8%B1%D8%A7%D8%AA%D9%83%D9%85-aqaratikom/id1615580720">
+                <a href="{{ $settings['app']['app_store']['value'] }}">
                     <img src="{{ asset('landing/images/AppStore.png') }}">
                 </a>
             </li>
