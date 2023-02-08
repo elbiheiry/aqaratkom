@@ -41,7 +41,7 @@
                     </a>
                 </div>
             </div>
-             <div class="row">
+            <div class="row">
                 @foreach ($categories as $category)
                     <div class="col-lg-4 col-md-6 single"
                         href="{{ route('front.aqar.index', ['category_array[]' => $category->id, 'type' => 'rent']) }}">
@@ -106,12 +106,12 @@
             </div>
             <div class="row">
                 @foreach ($latestAds as $ad)
-                <div class="col-lg-4 col-md-6">
+                    <div class="col-lg-4 col-md-6">
                         <div class="feat hvr-reveal">
-                                    <figure class="photo hover-effect">
-                            <a href="{{ route('front.aqar.show', ['ad' => $ad->uuid]) }}">
-                                <img src="{{ asset($ad->estate->media->first()->url) }}" class="photo" />
-                            </a>
+                            <figure class="photo hover-effect">
+                                <a href="{{ route('front.aqar.show', ['ad' => $ad->uuid]) }}">
+                                    <img src="{{ asset($ad->estate->media->first()->url) }}" class="photo" />
+                                </a>
                             </figure>
                             <div class="info">
                                 <ul>
@@ -127,10 +127,10 @@
                                     <li>
                                         <div class="first">
                                             <p>
-                                            <img src="{{ asset('front-end/images/icons/place.png') }}" />
-                                            <span>
-                                                {{ $ad->estate->address }}
-                                            </span>
+                                                <img src="{{ asset('front-end/images/icons/place.png') }}" />
+                                                <span>
+                                                    {{ $ad->estate->address }}
+                                                </span>
                                             </p>
                                         </div>
                                         <div class="second">
@@ -178,17 +178,17 @@
                         حمل التطبيق الآن
                     </h2>
                     <p>
-                        اضغط على الرابط لتحميل تطبيق وصلت للهواتف الذكية وتصفح آلاف
+                        اضغط على الرابط لتحميل تطبيق عقارتكم للهواتف الذكية وتصفح آلاف
                         العقارات المعتمدة من منصة عقارتكم
                     </p>
                     <ul class="d-flex">
                         <li>
 
-                            <a href="{{ $settings['app']['app_store']['value'] }}"><img
+                            <a href="{{ $settings['app']['google_play']['value'] }}"><img
                                     src="{{ asset('front-end/images/app/PlayStore.png') }}" /></a>
                         </li>
                         <li>
-                            <a href="{{ $settings['app']['google_play']['value'] }}"><img
+                            <a href="{{ $settings['app']['app_store']['value'] }}"><img
                                     src="{{ asset('front-end/images/app/AppStore.png') }}" /></a>
 
                         </li>
