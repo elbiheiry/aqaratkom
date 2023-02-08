@@ -57,5 +57,6 @@ Route::get('/.well-known/apple-app-site-association', function () {
     ];
 });
 
-Route::get('/', FrontEndController::class)->name('front.index');
+Route::get('/', [FrontEndController::class, 'home'])->name('front.index');
+Route::get('/policy', [FrontEndController::class, 'policy'])->name('front.policy');
 Route::view('landing-social', 'social');
