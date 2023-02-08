@@ -183,14 +183,12 @@
                     </p>
                     <ul class="d-flex">
                         <li>
-
                             <a href="{{ $settings['app']['google_play']['value'] }}"><img
                                     src="{{ asset('front-end/images/app/PlayStore.png') }}" /></a>
                         </li>
                         <li>
                             <a href="{{ $settings['app']['app_store']['value'] }}"><img
                                     src="{{ asset('front-end/images/app/AppStore.png') }}" /></a>
-
                         </li>
                     </ul>
                 </div>
