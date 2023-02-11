@@ -8,7 +8,7 @@
         <!--start of navbar -->
         <nav class="navbar navbar-expand-lg navbar-light shadow-navbar" id="nav">
             <div class="container">
-                <a class="navbar-brand" href="{{ route('front.index') }}"><img src="{{ asset('logo.svg') }}" /></a>
+                <a class="navbar-brand" href="{{ route('front.index') }}"><img class="logo-img" src="{{ asset('logo.svg') }}" /></a>
                 <button class="navbar-toggler" type="button" data-bs-toggle="offcanvas"
                     data-bs-target="#navbarSupportedContent">
                     <i class="fa-solid fa-bars"></i>
