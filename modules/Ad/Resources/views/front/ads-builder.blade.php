@@ -24,11 +24,13 @@
                                                     </li>
                                                     <li>
                                                         <div class="first">
+                                                        <p>
                                                             <img
                                                                 src=" {{ asset('front-end/images/icons/place.png') }}" />
                                                             <span>
                                                                  ${ad.estate.address}
                                                             </span>
+                                                            </p>
                                                         </div>
                                                         <div class="second">
                                                             <h2> ${ad.price} ريال</h2>

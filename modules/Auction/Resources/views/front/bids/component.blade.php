@@ -9,17 +9,17 @@
                                                     </div>
                                                     <div class="building">
                                                         <div class="row">
-                                                            <div class="col-md-4">
+                                                            <div class="col-4">
                                                                 <div class="types">
                                                                     <p>{{ $bid->auction->estate->category->name }}</p>
                                                                 </div>
                                                             </div>
-                                                            <div class="col-md-4">
+                                                            <div class="col-4">
                                                                 <div class="types">
                                                                     <p>{{ $bid->auction->estate->area }} متر</p>
                                                                 </div>
                                                             </div>
-                                                            <div class="col-md-4">
+                                                            <div class="col-4">
                                                                 <div class="types">
                                                                     <p>{{ 'AUC' . str_pad($bid->auction->id, 2, 0, STR_PAD_LEFT) }}
                                                                     </p>

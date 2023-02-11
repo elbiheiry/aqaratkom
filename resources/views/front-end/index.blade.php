@@ -187,7 +187,7 @@
                                     src="{{ asset('front-end/images/app/PlayStore.png') }}" /></a>
                         </li>
                         <li>
-                            <a href="{{ $settings['app']['app_store']['value'] }}"><img
+                            <a href="{{ $settings['app']['app_store']['value'] }}" class="hvr-bounce-in"><img
                                     src="{{ asset('front-end/images/app/AppStore.png') }}" /></a>
                         </li>
                     </ul>
