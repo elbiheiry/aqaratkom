@@ -18,5 +18,6 @@
     "Page": true,
     "Notification": true,
     "Package": true,
-    "Transaction": true
+    "Transaction": true,
+    "SEO": true
 }

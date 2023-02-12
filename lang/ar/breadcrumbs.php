@@ -28,5 +28,6 @@ return [
     'change-password'       => 'تغيير كلمة المرور',
     'change-profile'               => 'تغيير الحساب',
     'ad-filter'             => 'فلتر الاعلان',
-    'ad-filter-age' => 'فلتر عمر العقار'
+    'ad-filter-age' => 'فلتر عمر العقار',
+    'seo' => 'SEO'
 ];

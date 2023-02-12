@@ -402,5 +402,16 @@
                 </li>
             </ul>
         </li>
+        <li>
+            <a href="{{ route('dashboard.seo.index') }}" @class([
+                'side-menu',
+                'side-menu--active' => request()->routeIs('dashboard.seo.*'),
+            ])>
+                <div class="side-menu__icon"> <i data-feather="box"></i> </div>
+                <div class="side-menu__title">
+                    {{ __('sidebar.seo') }}
+                </div>
+            </a>
+        </li>
     </ul>
 </nav>

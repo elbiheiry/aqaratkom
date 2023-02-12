@@ -1,14 +1,14 @@
 @extends('front-end.main')
 @push('custom-head')
-    <title>{{ $ad->estate->title }}|عقارتكم</title>
+    <title>{{ $ad->estate->title }}|{{ $seos['title']['value'] }}</title>
     <meta property="og:title" content="{{ $ad->estate->title }}">
     <meta property="og:type" content="article" />
     <meta property="og:description" content="{{ $ad->estate->title }}">
     <meta property="og:image" content="{{ $ad->estate->media->firstWhere('type', 'image')->formatted_url }}">
     <meta name="twitter:image:alt" content="{{ $ad->estate->title }}">
-    <meta property="og:site_name" content="عقارتكم">
+    {{-- <meta property="og:site_name" content="عقارتكم"> --}}
     <meta property="og:url" content="{{ route('front.aqar.show', ['ad' => $ad->uuid]) }}">
-    <meta name="twitter:card" content="summary_large_image">
+    {{-- <meta name="twitter:card" content="summary_large_image"> --}}
 @endpush
 @section('content')
     <!-- start of breadcramp-->
