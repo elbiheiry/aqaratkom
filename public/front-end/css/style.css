@@ -3409,6 +3409,7 @@ margin-top: 30px;
 @media  (min-width:320px) and (max-width: 768px) {
     .navbar-brand {
         width: 50% !important;
+
     }
 }
 
