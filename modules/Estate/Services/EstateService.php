@@ -75,13 +75,17 @@ class EstateService
     }
     public function moveMedia(Estate $estate, array $media)
     {
-        $formattedMedia = Media::select(['uuid', 'url', 'type', 'storage_location'])
+
+        $retrievedMedia = Media::select(['uuid', 'url', 'type', 'storage_location'])
             ->whereIn('uuid', $media)
-            ->get()
-            ->map(function ($m) use ($estate) {
-                $m->estate_id = $estate->id;
-                return $m;
-            })->toArray();
+            ->get();
+        $firstImage = $retrievedMedia->where('type', 'image')->first();
+        $mediaCount = EstateMedia::where('estate_id', $estate->id)->where('type', 'image')->count();
+        $formattedMedia  = $retrievedMedia->map(function ($m) use ($estate, $firstImage, $mediaCount) {
+            $m->is_cover = ($m->uuid == $firstImage->uuid) && ($mediaCount == 0);
+            $m->estate_id = $estate->id;
+            return $m;
+        })->toArray();
         $estate->media()->insert($formattedMedia);
         Media::whereIn('uuid', $media)->delete();
     }
