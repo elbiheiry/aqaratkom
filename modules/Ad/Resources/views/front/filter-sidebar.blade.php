@@ -24,7 +24,8 @@
                                             onchange="removeLessValues(pricesSlider, priceSliderAttributes)">
                                             <option></option>
                                             @foreach ($filters['prices'][0]['values'] as $value)
-                                                <option value="{{ $value }}">{{ $value }} ر.س</option>
+                                                <option value="{{ $value }}">{{ number_format($value) }} ر.س
+                                                </option>
                                             @endforeach
                                         </select>
                                     </div>
@@ -36,7 +37,8 @@
                                             onchange="removeHighestValues(pricesSlider, priceSliderAttributes)">
                                             <option></option>
                                             @foreach ($filters['prices'][1]['values'] as $value)
-                                                <option value="{{ $value }}">{{ $value }} ر.س</option>
+                                                <option value="{{ $value }}">{{ number_format($value) }} ر.س
+                                                </option>
                                             @endforeach
                                         </select>
                                     </div>

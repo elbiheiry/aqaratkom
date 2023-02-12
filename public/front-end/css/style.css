@@ -3031,6 +3031,7 @@ datalist {
 
  .rs-container .rs-scale span {
             text-align: left;
+            display:none;
         }
 .rs-container .rs-scale span:last-of-type ins {
             margin-right: -30px !important;
@@ -3402,12 +3403,12 @@ margin-top: 30px;
   margin-bottom: 25px;
   line-height: 35px;
 }
-.logo-img {
-  width:80% !important;
+.navbar-brand {
+  width:20% !important;
 }
 @media  (min-width:320px) and (max-width: 768px) {
-    .logo-img {
-        width: 60% !important;
+    .navbar-brand {
+        width: 50% !important;
     }
 }
 
