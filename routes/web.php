@@ -7,6 +7,7 @@ use App\Http\Controllers\DarkModeController;
 use App\Http\Controllers\FrontEndController;
 use App\Notifications\AdIsAcceptedNotification;
 use App\Services\MsegatService;
+use Illuminate\Support\Arr;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Route;
@@ -14,9 +15,11 @@ use Modules\Auction\Entities\Auction;
 use Modules\Auth\Entities\User;
 use Modules\Category\Entities\FeaturedCategory;
 use Modules\City\Entities\City;
+use Modules\Estate\Entities\Estate;
 use Modules\Estate\Entities\EstateAttribute;
 use Modules\Neighborhood\Entities\Neighborhood;
 use Modules\SEO\Entities\SEO;
+use Modules\SEO\Services\SeoService;
 use Modules\Setting\Services\SettingsService;
 
 /*
@@ -30,100 +33,117 @@ use Modules\Setting\Services\SettingsService;
 |
 */
 
-Route::get('seed', function () {
-    SEO::insert([
-        [
-            'key' => 'og:title',
-            'value' => 'عقارتكم',
-            'type' => 'string'
-        ],
-        [
-            'key' => 'title',
-            'value' => 'عقارتكم',
-            'type' => 'string'
-        ],
-        [
-            'key' => 'og:type',
-            'value' => 'article',
-            'type' => 'string'
-        ],
-        [
-            'key' => 'og:url',
-            'value' => route('front.index'),
-            'type' => 'string'
-        ],
-        [
-            'key' => 'og:description',
-            'value' => 'عقارتكم',
-            'type' => 'string'
-        ],
-        [
-            'key' => 'og:image:alt',
-            'value' => 'عقارتكم',
-            'type' => 'string'
-        ],
-        // [
-        //     'key' => 'og:image',
-        //     'value' => asset('front-end/images/mzad.png'),
-        //     'type' => 'image'
-        // ],
-        [
-            'key' => 'og:site_name',
-            'value' => 'عقارتكم',
-            'type' => 'string'
-        ],
-        [
-            'key' => 'og:locale',
-            'value' => 'ar',
-            'type' => 'string'
-        ],
-        [
-            'key' => 'article:author',
-            'value' => 'عقارتكم',
-            'type' => 'string'
-        ],
-        [
-            'key' => 'twitter:card',
-            'value' => 'summary_large_image',
-            'type' => 'string'
-        ],
-        [
-            'key' => 'twitter:site',
-            'value' => '@AqaratikomA',
-            'type' => 'string'
-        ],
-        [
-            'key' => 'twitter:creator',
-            'value' => '@AqaratikomA',
-            'type' => 'string'
-        ],
-        [
-            'key' => 'twitter:url',
-            'value' => route('front.index'),
-            'type' => 'string'
-        ],
-        [
-            'key' => 'twitter:title',
-            'value' => 'عقارتكم',
-            'type' => 'string'
-        ],
-        [
-            'key' => 'twitter:description',
-            'value' => 'عقارتكم',
-            'type' => 'string'
-        ],
-        // [
-        //     'key' => 'twitter:image',
-        //     'value' => asset('front-end/images/mzad.png'),
-        //     'type' => 'image'
-        // ],
-        [
-            'key' => 'twitter:image:alt',
-            'value' => 'عقارتكم',
-            'type' => 'string'
-        ],
-    ]);
+Route::get('test', function () {
+    Estate::select(['id'])->with(['media'])->chunk(100, function ($estates) {
+        $formattedImages = [];
+        foreach ($estates as $estate) {
+            $imageCover = (array)$estate->media->where('type', 'image')->first();
+
+            $formattedImages[] = [
+                ...$imageCover["\x00*\x00attributes"],
+                'is_cover' => true
+            ];
+        }
+        // dd($formattedImages);
+        DB::table('estate_media')->upsert($formattedImages, ['id'], ['is_cover']);
+    });
 });
+
+// Route::get('seed', function () {
+
+//     SEO::insert([
+//         [
+//             'key' => 'og:title',
+//             'value' => 'عقارتكم',
+//             'type' => 'string'
+//         ],
+//         [
+//             'key' => 'title',
+//             'value' => 'عقارتكم',
+//             'type' => 'string'
+//         ],
+//         [
+//             'key' => 'og:type',
+//             'value' => 'article',
+//             'type' => 'string'
+//         ],
+//         [
+//             'key' => 'og:url',
+//             'value' => route('front.index'),
+//             'type' => 'string'
+//         ],
+//         [
+//             'key' => 'og:description',
+//             'value' => 'عقارتكم',
+//             'type' => 'string'
+//         ],
+//         [
+//             'key' => 'og:image:alt',
+//             'value' => 'عقارتكم',
+//             'type' => 'string'
+//         ],
+//         // [
+//         //     'key' => 'og:image',
+//         //     'value' => asset('front-end/images/mzad.png'),
+//         //     'type' => 'image'
+//         // ],
+//         [
+//             'key' => 'og:site_name',
+//             'value' => 'عقارتكم',
+//             'type' => 'string'
+//         ],
+//         [
+//             'key' => 'og:locale',
+//             'value' => 'ar',
+//             'type' => 'string'
+//         ],
+//         [
+//             'key' => 'article:author',
+//             'value' => 'عقارتكم',
+//             'type' => 'string'
+//         ],
+//         [
+//             'key' => 'twitter:card',
+//             'value' => 'summary_large_image',
+//             'type' => 'string'
+//         ],
+//         [
+//             'key' => 'twitter:site',
+//             'value' => '@AqaratikomA',
+//             'type' => 'string'
+//         ],
+//         [
+//             'key' => 'twitter:creator',
+//             'value' => '@AqaratikomA',
+//             'type' => 'string'
+//         ],
+//         [
+//             'key' => 'twitter:url',
+//             'value' => route('front.index'),
+//             'type' => 'string'
+//         ],
+//         [
+//             'key' => 'twitter:title',
+//             'value' => 'عقارتكم',
+//             'type' => 'string'
+//         ],
+//         [
+//             'key' => 'twitter:description',
+//             'value' => 'عقارتكم',
+//             'type' => 'string'
+//         ],
+//         // [
+//         //     'key' => 'twitter:image',
+//         //     'value' => asset('front-end/images/mzad.png'),
+//         //     'type' => 'image'
+//         // ],
+//         [
+//             'key' => 'twitter:image:alt',
+//             'value' => 'عقارتكم',
+//             'type' => 'string'
+//         ],
+//     ]);
+// });
 Route::get('dark-mode-switcher', [DarkModeController::class, 'switch'])->name('dark-mode-switcher');
 Route::view('map', 'front-end.map');
 Route::get('/.well-known/assetlinks.json', function () {
