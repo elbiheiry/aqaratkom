@@ -1,14 +1,14 @@
 @extends('front-end.main')
 @push('custom-head')
-    <title>{{ $auction->estate->title }}|عقارتكم</title>
+    <title>{{ $auction->estate->title }}|{{ $seos['title']['value'] }}</title>
     <meta property="og:title" content="{{ $auction->estate->title }}">
     <meta property="og:type" content="article" />
     <meta property="og:description" content="{{ $auction->estate->title }}">
     <meta property="og:image" content="{{ $auction->estate->media->firstWhere('type', 'image')->formatted_url }}">
     <meta name="twitter:image:alt" content="{{ $auction->estate->title }}">
-    <meta property="og:site_name" content="عقارتكم">
+    {{-- <meta property="og:site_name" content="عقارتكم"> --}}
     <meta property="og:url" content="{{ route('front.auction.show', ['auction' => $auction->uuid]) }}">
-    <meta name="twitter:card" content="summary_large_image">
+    {{-- <meta name="twitter:card" content="summary_large_image"> --}}
 @endpush
 @section('content')
     <!-- start of breadcramp-->
