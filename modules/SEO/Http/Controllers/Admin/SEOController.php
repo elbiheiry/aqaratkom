@@ -38,10 +38,13 @@ class SEOController extends Controller
         }
         $formattedSeo = [];
         foreach ($seoSettings as $seoSetting) {
-            $formattedSeo[$seoSetting->key] = $request->input($seoSetting->key);
+            $formattedSeo[] = [
+                'key' => $seoSetting->key,
+                'value' => $request->input($seoSetting->key)
+            ];
         }
-        DB::table('s_e_os')->upsert($formattedSeo, 'key', ['value']);
+        DB::table('s_e_os')->upsert($formattedSeo, ['key'], ['value']);
         Cache::forget('seo');
-        return success_update('dashboard.seo.index');
+        return success_update('seo.index');
     }
 }
