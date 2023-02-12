@@ -66,7 +66,11 @@ const returnToInitStatus = (values, element) => {
     values.forEach((value) => {
         let option = document.createElement("option");
         option.value = value;
-        option.innerHTML = value + "ر.س";
+
+        option.innerHTML =
+            value.toLocaleString(undefined, {
+                minimumFractionDigits: 2,
+            }) + "ر.س";
         element.appendChild(option);
     });
 };

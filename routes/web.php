@@ -34,19 +34,20 @@ use Modules\Setting\Services\SettingsService;
 */
 
 Route::get('test', function () {
-    Estate::select(['id'])->with(['media'])->chunk(100, function ($estates) {
-        $formattedImages = [];
-        foreach ($estates as $estate) {
-            $imageCover = (array)$estate->media->where('type', 'image')->first();
+    // Estate::select(['id'])->with(['media'])->chunk(100, function ($estates) {
+    //     $formattedImages = [];
+    //     foreach ($estates as $estate) {
+    //         $imageCover = (array)$estate->media->where('type', 'image')->first();
 
-            $formattedImages[] = [
-                ...$imageCover["\x00*\x00attributes"],
-                'is_cover' => true
-            ];
-        }
-        // dd($formattedImages);
-        DB::table('estate_media')->upsert($formattedImages, ['id'], ['is_cover']);
-    });
+    //         $formattedImages[] = [
+    //             ...$imageCover["\x00*\x00attributes"],
+    //             'is_cover' => true
+    //         ];
+    //     }
+    //     // dd($formattedImages);
+    //     DB::table('estate_media')->upsert($formattedImages, ['id'], ['is_cover']);
+    // });
+    dd(number_format(1000));
 });
 
 // Route::get('seed', function () {
