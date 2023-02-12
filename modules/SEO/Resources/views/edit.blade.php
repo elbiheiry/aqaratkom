@@ -15,7 +15,6 @@
                     <form action="{{ route('dashboard.seo.update') }}" class="w-100" method="POST"
                         enctype="multipart/form-data">
                         @csrf
-                        @method('PUT')
                         {{--  --}}
                         @foreach ($seoSettings as $setting)
                             <tr class="intro-x">
