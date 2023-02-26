@@ -3372,9 +3372,9 @@ margin: 20px auto;
   margin-top: 20px;
 margin-top: 30px;
 }
-.is-invalid~.invalid-feedback{
+/* .is-invalid~.invalid-feedback{
         position: absolute;
-}
+} */
 .form-control.is-invalid{
     background-image:none;
 }
