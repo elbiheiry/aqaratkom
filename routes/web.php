@@ -34,6 +34,7 @@ use Modules\Setting\Services\SettingsService;
 */
 
 Route::get('test', function () {
+    dd('test automate');
     // Estate::select(['id'])->with(['media'])->chunk(100, function ($estates) {
     //     $formattedImages = [];
     //     foreach ($estates as $estate) {
