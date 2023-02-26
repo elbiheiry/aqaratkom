@@ -17,6 +17,7 @@ use Modules\Package\Database\Seeders\PackageDatabaseSeeder;
 use Modules\Page\Database\Seeders\PageDatabaseSeeder;
 use Modules\Subscription\Database\Seeders\SubscriptionDatabaseSeeder;
 use Modules\Role\Database\Seeders\RoleDatabaseSeeder;
+use Modules\SEO\Database\Seeders\SEODatabaseSeeder;
 use Modules\Setting\Database\Seeders\SettingDatabaseSeeder;
 use Modules\Users\Database\Seeders\CompaniesTableSeeder;
 use Modules\Users\Database\Seeders\PermissionTableSeeder;
@@ -47,6 +48,7 @@ class DatabaseSeeder extends Seeder
         $this->call(SettingDatabaseSeeder::class);
         $this->call(PageDatabaseSeeder::class);
         $this->call(PackageDatabaseSeeder::class);
+        $this->call(SEODatabaseSeeder::class);
 
         // \App\Models\User::factory(10)->create();
 
