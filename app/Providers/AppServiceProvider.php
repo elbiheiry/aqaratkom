@@ -28,7 +28,7 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot()
     {
-        if (Schema::hasTable('settings') && Schema::hasTable('seos')) {
+        if (Schema::hasTable('settings')) {
             View::share('settings', SettingsService::cache());
             View::share('seos', SeoService::getAll());
         }
