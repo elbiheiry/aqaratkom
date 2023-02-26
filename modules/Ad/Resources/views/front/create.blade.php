@@ -106,7 +106,7 @@
                                                 <label>السعر</label>
                                                 <input id="validation-form-1" type="number" name="price"
                                                     class="form-control  @error('price')is-invalid @enderror required-field"
-                                                    style="padding-left: 10%;" data-title="السعر" placeholder=""
+                                                    style="padding-left: 12%;" data-title="السعر" placeholder=""
                                                     min="1"
                                                     value="{{ isset($model) ? $model->price : old('price') }}" required>
                                                 <span class="define">ر .س</span>
@@ -148,7 +148,7 @@
                                                 <label>المساحة</label>
                                                 <input id="validation-form-1" type="number" name="estate[area]"
                                                     class="form-control required-field" placeholder="" min="1"
-                                                    data-title="المساحة" style="padding-left: 10%;"
+                                                    data-title="المساحة" style="padding-left: 12%;"
                                                     value="{{ isset($model) ? $model->estate->area : old('estate.area') }}"
                                                     required>
                                                 <div class="invalid-feedback">
