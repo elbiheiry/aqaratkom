@@ -24,6 +24,5 @@ jobs:
           username: ${{ secrets.USERNAME }}
           port: ${{ secrets.PORT }}
           key: ${{ secrets.SSHKEY }}
-          script: "cd ./public_html/dev.aqaratikom.com && ./.scripts/deploy.sh"
-
+          script: "cd ./public_html/dev.aqaratikom.com && composer install && ./.scripts/deploy.sh"
 
