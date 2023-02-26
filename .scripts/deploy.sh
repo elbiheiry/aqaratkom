@@ -10,8 +10,7 @@ echo "Deployment started ..."
 # Pull the latest version of the app
 git pull origin dev
 
-# Install composer dependencies
-# composer install
+
 
 # Clear the old cache
 php artisan clear-compiled
