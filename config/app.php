@@ -2,6 +2,7 @@
 
 use App\Providers\TelescopeServiceProvider;
 use Illuminate\Support\Facades\Facade;
+use Modules\ModuleServiceProvider;
 
 return [
 
@@ -187,6 +188,7 @@ return [
          * Package Service Providers...
          */
         Spatie\Permission\PermissionServiceProvider::class,
+        ModuleServiceProvider::class,
         /*
          * Application Service Providers...
          */

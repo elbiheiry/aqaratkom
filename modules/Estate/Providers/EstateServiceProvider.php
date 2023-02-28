@@ -24,10 +24,10 @@ class EstateServiceProvider extends ServiceProvider
      */
     public function boot()
     {
-        $this->registerTranslations();
+        // $this->registerTranslations();
         $this->registerConfig();
         $this->registerViews();
-        $this->loadMigrationsFrom(module_path($this->moduleName, 'Database/Migrations'));
+        $this->loadMigrationsFrom(module_path($this->moduleName, '/Database/Migrations'));
     }
 
     /**
@@ -48,10 +48,11 @@ class EstateServiceProvider extends ServiceProvider
     protected function registerConfig()
     {
         $this->publishes([
-            module_path($this->moduleName, 'Config/config.php') => config_path($this->moduleNameLower . '.php'),
+            module_path($this->moduleName, '/Config/config.php') => config_path($this->moduleNameLower . '.php'),
         ], 'config');
         $this->mergeConfigFrom(
-            module_path($this->moduleName, 'Config/config.php'), $this->moduleNameLower
+            module_path($this->moduleName, '/Config/config.php'),
+            $this->moduleNameLower
         );
     }
 
@@ -64,7 +65,7 @@ class EstateServiceProvider extends ServiceProvider
     {
         $viewPath = resource_path('views/modules/' . $this->moduleNameLower);
 
-        $sourcePath = module_path($this->moduleName, 'Resources/views');
+        $sourcePath = module_path($this->moduleName, '/Resources/views');
 
         $this->publishes([
             $sourcePath => $viewPath

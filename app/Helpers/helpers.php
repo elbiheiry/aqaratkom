@@ -210,3 +210,9 @@ if (!function_exists('getDistanceBetweenPoints')) {
         return $kilometers;
     }
 }
+if (!function_exists('module_path')) {
+    function module_path($name, $path = '')
+    {
+        return app()->basePath() . DIRECTORY_SEPARATOR . 'Modules' . DIRECTORY_SEPARATOR . $name .  $path;
+    }
+}
