@@ -29,7 +29,7 @@ class AuctionServiceProvider extends ServiceProvider
         // $this->registerTranslations();
         // $this->registerConfig();
         $this->registerViews();
-        $this->loadMigrationsFrom(module_path($this->moduleName, 'Database/Migrations'));
+        $this->loadMigrationsFrom(module_path($this->moduleName, '/Database/Migrations'));
     }
 
     /**
@@ -67,7 +67,7 @@ class AuctionServiceProvider extends ServiceProvider
     {
         $viewPath = resource_path('views/modules/' . $this->moduleNameLower);
 
-        $sourcePath = module_path($this->moduleName, 'Resources/views');
+        $sourcePath = module_path($this->moduleName, '/Resources/views');
 
         $this->publishes([
             $sourcePath => $viewPath

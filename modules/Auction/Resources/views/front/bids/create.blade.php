@@ -103,7 +103,7 @@
                                 <label for="phone">رقم الجوال</label>
                                 <input type="number"
                                     class="form-control required-field @error('phone') is-invalid @enderror" min="0"
-                                    data-title="رقم الجوال" name="phone" id="phone">
+                                    data-title="رقم الجوال" name="phone" id="phone" value="{{ old('phone') }}">
                                 <div class="invalid-feedback ">
                                     @error('phone')
                                         {{ $errors->first('phone') }}
