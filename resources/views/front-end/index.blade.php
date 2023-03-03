@@ -110,7 +110,7 @@
                         <div class="feat hvr-reveal">
                             <figure class="photo hover-effect">
                                 <a href="{{ route('front.aqar.show', ['ad' => $ad->uuid]) }}">
-                                    <img src="{{ asset($ad->estate->media->first()->url) }}" class="photo" />
+                                    <img src="{{ asset($ad->estate->images->first()->url) }}" class="photo" />
                                 </a>
                             </figure>
                             <div class="info">
