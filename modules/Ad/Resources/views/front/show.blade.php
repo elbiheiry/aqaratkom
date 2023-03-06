@@ -137,7 +137,8 @@
                         </div>
                         <div class="call d-flex">
                             <div class="whatsapp">
-                                <a href="https://wa.me/{{ \str_replace('+', '', \get_whatsapp_number($ad->owner)) }}"
+                                <a href="https://wa.me/{{ \str_replace('+', '', \get_whatsapp_number($ad->owner)) }}?text=السلام عليكم %0Aاتواصل معك بخصوص إعلانكم على موقع عقاراتكم %0A({{ $ad->estate->title }})
+                                    %0A{{ $ad->shareLink }}"
                                     target="_blank">
                                     <img src="{{ asset('front-end/images/icons/whatsapp.svg') }}">
                                     واتساب
@@ -266,10 +267,10 @@
                                     <li>
                                         <div class="first">
                                             <p>
-                                            <img src="{{ asset('front-end/images/icons/place.png') }}" />
-                                            <span>
-                                                {{ $nearbyAd->estate->address }}
-                                            </span>
+                                                <img src="{{ asset('front-end/images/icons/place.png') }}" />
+                                                <span>
+                                                    {{ $nearbyAd->estate->address }}
+                                                </span>
                                             </p>
                                         </div>
                                         <div class="second">
