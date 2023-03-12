@@ -3074,6 +3074,7 @@ datalist {
   padding-bottom: 5px;
 }
 .nearby ul {
+    overflow-x: scroll;
   justify-content: space-between;
 }
 .nearby ul li {
@@ -3409,9 +3410,18 @@ margin-top: 30px;
 @media  (min-width:320px) and (max-width: 768px) {
     .navbar-brand {
         width: 50% !important;
-
     }
+    .nearby{
+        left: 0 !important;
+        right:0;
+    }
+   
 }
 
+@media(width:768px){
+     .theAqarDetails .aqarperiod .call{
+        flex-flow:column;
+    }
+}
 
 
