@@ -6,10 +6,10 @@
         <div class="container">
             <div class="parent d-flex">
                 <figure class="photo">
-                    <img src="{{ $company->user->formatted_profile }}">
+                    <img src="{{ asset($company->logo) }}">
                 </figure>
                 <div class="content">
-                    <h2>{{ $company->user->name }}</h2>
+                    <h2>{{ $company->name }}</h2>
                     <p>
                         {{ $company->description }}
                     </p>
