@@ -1,4 +1,4 @@
-/* start basic style */
+.invalid-feedback/* start basic style */
 
 @font-face {
   font-family: tajwal-medium;
@@ -3373,8 +3373,9 @@ margin: 20px auto;
   margin-top: 20px;
 margin-top: 30px;
 }
-.is-invalid~.invalid-feedback{
-        position: absolute;
+
+.invalid-feedback{
+position: absolute;
 }
 .form-control.is-invalid{
     background-image:none;
