@@ -38,7 +38,7 @@ class UsersService
     }
     public function getCompanies()
     {
-        return $this->get('company')->paginate(15);
+        return $this->get('company')->with('companyProfile')->paginate(15);
     }
     public function getMarketers()
     {

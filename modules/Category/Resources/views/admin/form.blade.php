@@ -37,7 +37,12 @@
             <label for="icon" class="col-md-2 col-form-label">{{ __('validation.attributes.icon') }}</label>
             <div class="col-md-10">
                 <input class="form-control @error('icon') is-invalid @enderror" type="file" accept="image/*"
-                    id="icon_input" name="icon" required>
+                    id="icon_input" name="icon"
+                    @if (!isset($catregory)) required
+
+
+                    @endisset
+                    >
                 @error('icon')
                     <span class="invalid-feedback" role="alert">
                         {{ $message }}
@@ -55,13 +60,15 @@
         @else
             <div class="row">
                 <img src="" class="mb-3" style="width:200px;height:200px" id="back_preview" />
-            </div>
-        @endif
-        <div class="form-group row">
-            <label for="background" class="col-md-2 col-form-label">{{ __('validation.attributes.background') }}</label>
-            <div class="col-md-10">
-                <input class="form-control @error('background') is-invalid @enderror" type="file" accept="image/*"
-                    id="back_input" name="background" required>
+            </div> @endif
+                    <div class="form-group row">
+                <label for="background"
+                    class="col-md-2 col-form-label">{{ __('validation.attributes.background') }}</label>
+                <div class="col-md-10">
+                    <input class="form-control @error('background') is-invalid @enderror" type="file"
+                        accept="image/*" id="back_input" name="background" @if (!isset($catregory))
+                    required
+                @endisset>
                 @error('background')
                     <span class="invalid-feedback" role="alert">
                         {{ $message }}
