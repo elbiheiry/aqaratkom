@@ -14,21 +14,24 @@
                             <li class="nav-item" role="presentation">
                                 <a class="nav-link {{ request()->routeIs('front.profile.ads') ? 'active' : '' }}"
                                     href="{{ route('front.profile.ads') }}">
-                                    <img src="{{ asset('front-end/images/icons/user.png') }}">
+                                    <img src="{{ asset('front-end/images/profile/Path 2658.png
+') }}">
                                     إعلاناتي
                                 </a>
                             </li>
                             <li class="nav-item" role="presentation">
                                 <a class="nav-link {{ request()->routeIs('front.profile.bids') ? 'active' : '' }}"
                                     href="{{ route('front.profile.bids') }}">
-                                    <img src="{{ asset('front-end/images/icons/user.png') }}">
+                                    <img src="{{ asset('front-end/images/profile/Group 11061.png
+') }}">
                                     مزايداتي
                                 </a>
                             </li>
                             <li class="nav-item" role="presentation">
                                 <a class="nav-link {{ request()->routeIs('front.favorites') ? 'active' : '' }}"
                                     id="pills-fav-tab" href="{{ route('front.favorites') }}">
-                                    <img src="{{ asset('front-end/images/icons/user.png') }}">
+                                    <img src="{{ asset('front-end/images/profile/heart (1).png
+') }}">
                                     المفضلة
                                 </a>
                             </li>
@@ -64,7 +67,7 @@
                             </li>
                             <li class="nav-item" role="presentation">
                                 <a class="nav-link" id="pills-update-tab" href="{{ route('logout') }}">
-                                    <img src="{{ asset('front-end/images/icons/user.png') }}">
+                                    <img src="{{ asset('front-end/images/profile/Layer 12.png') }}">
                                     تسجيل الخروج
                                 </a>
                             </li>

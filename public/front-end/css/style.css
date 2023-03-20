@@ -1,5 +1,4 @@
-.invalid-feedback/* start basic style */
-
+/* start basic style */
 @font-face {
   font-family: tajwal-medium;
   src: url('../webfonts/Tajawal-Medium.ttf');
@@ -3428,4 +3427,7 @@ position: absolute;
 
 .form-wizard .form-control{
     margin-bottom:0px !important;
+}
+.form-wizard .aqar-detalis  .invalid-feedback{
+    position:static !important;
 }

@@ -75,7 +75,7 @@
                                     تحميل النشرة التسويقية للعقار
                                 </span>
                             </label>
-                            <input id="file-upload" type="file" />
+                            
                         </a>
                     </div>
                 </div>
@@ -138,7 +138,9 @@
                             <div class="form-check">
                                 <input class="form-check-input" type="checkbox" value="" id="flexCheckDefaults" />
                                 <label class="form-check-label" for="flexCheckDefaults">
+                                    <a href="{{route('front.policy',['page'=>'auction-policy'])}}">
                                     الموافقة علي سياسية الخصوصية الخاصة بالمزادات الإلكترونية
+                                </a>
                                 </label>
                                 <div class="invalid-feedback">
                                 </div>

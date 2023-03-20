@@ -108,7 +108,9 @@
                                                     class="form-control  @error('price')is-invalid @enderror required-field"
                                                     style="padding-left: 12%;" data-title="السعر" placeholder=""
                                                     min="1"
-                                                    value="{{ isset($model) ? $model->price : old('price') }}" required>
+                                                    value="{{ isset($model) ? $model->price : old('price') }}"
+                                                    max="100000000000"
+                                                    required>
                                                 <span class="define">ر .س</span>
 
                                                 <div class="invalid-feedback">
@@ -150,7 +152,9 @@
                                                     class="form-control required-field" placeholder="" min="1"
                                                     data-title="المساحة" style="padding-left: 12%;"
                                                     value="{{ isset($model) ? $model->estate->area : old('estate.area') }}"
+                                                    max="1000000000"
                                                     required>
+                                                     <span class="define">متر٢</span>
                                                 <div class="invalid-feedback">
                                                     @error('estate.area')
                                                         {{ $errors->first('estate.area') }}

@@ -11,17 +11,24 @@
                                                         <div class="row">
                                                             <div class="col-4">
                                                                 <div class="types">
-                                                                    <p>{{ $bid->auction->estate->category->name }}</p>
+                                                                    <p>
+                                                                                                    <img src="{{ asset('front-end/images/newIcons/Group 546.png') }} " />
+                                                                        {{ $bid->auction->estate->category->name }}</p>
                                                                 </div>
                                                             </div>
                                                             <div class="col-4">
                                                                 <div class="types">
-                                                                    <p>{{ $bid->auction->estate->area }} متر</p>
+                                                                    
+                                                                    <p>
+                                                                         <img src="{{ asset('front-end/images/newIcons/area.png') }} " />
+                                                                        {{ $bid->auction->estate->area }} متر</p>
                                                                 </div>
                                                             </div>
                                                             <div class="col-4">
                                                                 <div class="types">
-                                                                    <p>{{ 'AUC' . str_pad($bid->auction->id, 2, 0, STR_PAD_LEFT) }}
+                                                                    <p>
+                                                                                                       <img src="{{ asset('front-end/images/newIcons/Path 2620.png') }} " />
+                                                                        {{ 'AUC' . str_pad($bid->auction->id, 2, 0, STR_PAD_LEFT) }}
                                                                     </p>
                                                                 </div>
                                                             </div>
