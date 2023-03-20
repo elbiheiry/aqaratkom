@@ -3431,3 +3431,10 @@ position: absolute;
 .form-wizard .aqar-detalis  .invalid-feedback{
     position:static !important;
 }
+
+.rs-container .rs-bg, .rs-container .rs-selected{
+    height: 5px !important;
+}
+.rs-container .rs-pointer{
+    height: 10px !important;
+}

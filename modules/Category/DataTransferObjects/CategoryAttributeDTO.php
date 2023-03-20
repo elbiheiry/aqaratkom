@@ -8,7 +8,7 @@ class CategoryAttributeDTO
     public function __construct(
         public string $type,
         public string $name,
-        public string $unit,
+        public ?string $unit = "",
         public int $categoryID,
         array $values = []
     ) {
