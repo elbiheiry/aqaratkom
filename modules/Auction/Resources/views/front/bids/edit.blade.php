@@ -75,7 +75,7 @@
                                     تحميل النشرة التسويقية للعقار
                                 </span>
                             </label>
-                            <input id="file-upload" type="file" />
+                            
                         </a>
                     </div>
                 </div>

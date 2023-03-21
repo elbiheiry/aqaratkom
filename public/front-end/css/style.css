@@ -1,5 +1,4 @@
-.invalid-feedback/* start basic style */
-
+/* start basic style */
 @font-face {
   font-family: tajwal-medium;
   src: url('../webfonts/Tajawal-Medium.ttf');
@@ -3389,6 +3388,7 @@ position: absolute;
 .myProfile .addAdsData .ads-filter .parent .photo img{
     object-fit:cover;
     height:149px;
+    width:100%;
 }
 .policy {
   padding-top: 70px;
@@ -3435,4 +3435,18 @@ width: 60px !important;
 }
 .marouf:hover{
     background-color:transparent !important;
+}
+.form-wizard .aqar-detalis  .invalid-feedback{
+    position:static !important;
+}
+
+.rs-container .rs-bg, .rs-container .rs-selected{
+    height: 5px !important;
+}
+.rs-container .rs-pointer{
+    height: 10px !important;
+}
+.rs-container .rs-pointer::after, .rs-container .rs-pointer::before {
+    
+    display:none;
 }

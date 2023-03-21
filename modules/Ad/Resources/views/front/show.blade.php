@@ -119,8 +119,12 @@
                         </p>
                         <ul class="d-flex">
                             <li>{{ $ad->formattedStatus }}</li>
-                            <li>{{ $ad->views }}</li>
-                            <li>{{ $ad->estate->category->name }}</li>
+                            <li>
+                                <img src="{{ asset('front-end/images/newIcons/view.png') }} " />
+                                {{ $ad->views }}</li>
+                            <li>
+                                  <img src="{{ asset('front-end/images/newIcons/Group 546.png') }} " />
+                                {{ $ad->estate->category->name }}</li>
                             @if ($ad->is_furniture)
                                 <li>مفروشه</li>
                             @else

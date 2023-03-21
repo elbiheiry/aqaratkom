@@ -34,17 +34,24 @@
             <div class="row">
                 <div class="col-4">
                     <div class="types">
-                        <p>{{ $auction->estate->category->name }}</p>
+                        <p>
+                            <img src="{{ asset('front-end/images/newIcons/Group 546.png') }} " />
+                            {{ $auction->estate->category->name }}
+                            </p>
                     </div>
                 </div>
                 <div class="col-4">
                     <div class="types">
-                        <p>{{ $auction->estate->area }} متر</p>
+                        <p>
+                               <img src="{{ asset('front-end/images/newIcons/area.png') }} " />
+                            {{ $auction->estate->area }} متر</p>
                     </div>
                 </div>
                 <div class="col-4">
                     <div class="types">
-                        <p>{{ 'AUC' . str_pad($auction->id, 2, 0, STR_PAD_LEFT) }}</p>
+                        <p>
+                               <img src="{{ asset('front-end/images/newIcons/Path 2620.png') }} " />
+                            {{ 'AUC' . str_pad($auction->id, 2, 0, STR_PAD_LEFT) }}</p>
                     </div>
                 </div>
             </div>
