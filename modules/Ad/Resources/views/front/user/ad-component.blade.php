@@ -58,17 +58,20 @@
                                                                     </div>
                                                                     <div class="col-md-6">
                                                                         <div class="amount">
-                                                                            <span>{{ $ad->formattedAcceptedDate }}</span>
+                                                                            <span>
+                                              <img src="{{ asset('front-end/images/profile/Group 538.png') }} " />                                        {{ $ad->formattedAcceptedDate }}</span>
                                                                         </div>
                                                                     </div>
                                                                     <div class="col-md-6">
                                                                         <div class="amount">
-                                                                            <span>{{ $ad->views }}</span>
+                                                                            <span>
+                                        <img src="{{ asset('front-end/images/profile/Group 11078.png') }} " />                                        {{ $ad->views }}</span>
                                                                         </div>
                                                                     </div>
                                                                     <div class="col-md-6">
                                                                         <div class="amount">
-                                                                            <span>{{ $ad->estate->area }} متر</span>
+                                                                            <span>
+                                          <img src="{{ asset('front-end/images/profile/m-2.png') }} " />                                         {{ $ad->estate->area }} متر</span>
                                                                         </div>
                                                                     </div>
                                                                     <div class="col-md-12">

@@ -3388,6 +3388,7 @@ position: absolute;
 .myProfile .addAdsData .ads-filter .parent .photo img{
     object-fit:cover;
     height:149px;
+    width:100%;
 }
 .policy {
   padding-top: 70px;
@@ -3437,4 +3438,8 @@ position: absolute;
 }
 .rs-container .rs-pointer{
     height: 10px !important;
+}
+.rs-container .rs-pointer::after, .rs-container .rs-pointer::before {
+    
+    display:none;
 }
