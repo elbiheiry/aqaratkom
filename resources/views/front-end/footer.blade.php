@@ -25,6 +25,11 @@
                                 <i class="fa-brands fa-linkedin-in"></i>
                             </a>
                         </li>
+                        <li class="marouf">
+                            <a href="https://maroof.sa/231111" target="_blank">
+                                <img src="{{ asset('front-end/images/gold-logo.png') }}" />
+                            </a>
+                        </li>
                     </ul>
                 </div>
                 <div class="pages">

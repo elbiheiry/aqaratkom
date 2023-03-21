@@ -3429,3 +3429,10 @@ position: absolute;
 .form-wizard .form-control{
     margin-bottom:0px !important;
 }
+.marouf{
+border: none !important;
+width: 60px !important;
+}
+.marouf:hover{
+    background-color:transparent !important;
+}
