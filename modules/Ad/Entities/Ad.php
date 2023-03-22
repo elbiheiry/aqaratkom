@@ -31,7 +31,8 @@ class Ad extends Model implements Sitemapable
         'is_dependable',
         'accepted_at',
         'owner_name',
-        'owner_phone'
+        'owner_phone',
+        'price_of_meters'
     ];
     protected $casts = [
         'status' => AdStatusEnum::class,

@@ -31,8 +31,9 @@ class AdRequest extends FormRequest
                 }), 'array',
             ],
             ...config('estate.media_validation_rule'),
-            'price' => 'required|numeric|min:1',
-            'type'  => 'required|string|in:rent,sell',
+            'price'             => 'required_if:type,rent|numeric|min:1',
+            'price_of_meters'   => 'required_if:type,sell|numeric|min:1',
+            'type'              => 'required|string|in:rent,sell',
         ];
     }
 
@@ -45,4 +46,14 @@ class AdRequest extends FormRequest
     {
         return true;
     }
+
+    // public function prepareForValidation()
+    // {
+    //     if ($this->type === 'sell') {
+    //         $this->merge([
+    //             'price_of_meters' => intval($this->price / $this->estate['area'])
+    //         ]);
+    //         // $this->price_of_meters = intval($this->price / $this->estate['area']);
+    //     }
+    // }
 }

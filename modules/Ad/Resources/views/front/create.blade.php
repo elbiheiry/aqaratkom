@@ -102,20 +102,22 @@
                                             </div>
                                         </div>
                                         <div class="col-md-6">
-                                            <div class="first">
+                                            <div class="first" id="price">
                                                 <label>السعر</label>
                                                 <input id="validation-form-1" type="number" name="price"
-                                                    class="form-control  @error('price')is-invalid @enderror required-field"
+                                                    class="form-control  @error('price') is-invalid @enderror @error('price_of_meters') is-invalid @enderror required-field"
                                                     style="padding-left: 12%;" data-title="السعر" placeholder=""
                                                     min="1"
                                                     value="{{ isset($model) ? $model->price : old('price') }}"
-                                                    max="100000000000"
-                                                    required>
+                                                    max="100000000000" required>
                                                 <span class="define">ر .س</span>
 
                                                 <div class="invalid-feedback">
                                                     @error('price')
                                                         {{ $errors->first('price') }}
+                                                    @enderror
+                                                    @error('price_of_meters')
+                                                        {{ $errors->first('price_of_meters') }}
                                                     @enderror
                                                 </div>
                                             </div>
@@ -125,7 +127,7 @@
                                                 <label>نوع الاعلان</label>
                                                 <select data-title="نوع الاعلان" data-placeholder="اختر" name="type"
                                                     class="tom-select w-full required-field" id="type" required
-                                                    style="width:100%">
+                                                    onchange="changePriceType(this.value)" style="width:100%">
                                                     <option></option>
                                                     <option
                                                         value="sell"{{ isset($model) ? ($model->type->value == 'sell' ? 'selected' : '') : '' }}>
@@ -152,9 +154,8 @@
                                                     class="form-control required-field" placeholder="" min="1"
                                                     data-title="المساحة" style="padding-left: 12%;"
                                                     value="{{ isset($model) ? $model->estate->area : old('estate.area') }}"
-                                                    max="1000000000"
-                                                    required>
-                                                     <span class="define">متر٢</span>
+                                                    max="1000000000" required>
+                                                <span class="define">متر٢</span>
                                                 <div class="invalid-feedback">
                                                     @error('estate.area')
                                                         {{ $errors->first('estate.area') }}
@@ -717,6 +718,23 @@
                             </div>
                             </div>
                     `;
+        }
+        const priceContainer = document.getElementById('price')
+
+        let label = priceContainer.querySelector('label');
+        input = priceContainer.querySelector('input');
+
+        function changePriceType(type) {
+
+            if (type == 'sell') {
+                label.innerText = "سعر المتر";
+                input.dataset.title = "سعر المتر";
+                input.name = "price_of_meters";
+            } else {
+                label.innerText = "سعر ";
+                input.dataset.title = "سعر ";
+                input.name = "price";
+            }
         }
     </script>
 @endpush
