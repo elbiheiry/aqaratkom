@@ -271,7 +271,8 @@ return [
         'estate.long' => 'احداثيات العقار',
         'estate.bedroom' => 'غرف النوم',
         'media.*' => 'البوم',
-        'details' => 'تفاصيل العقار'
+        'details' => 'تفاصيل العقار',
+        'price_of_meters' => 'سعر المتر',
     ],
 
 ];

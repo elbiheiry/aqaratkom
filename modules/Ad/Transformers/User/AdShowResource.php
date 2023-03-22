@@ -23,6 +23,7 @@ class AdShowResource extends JsonResource
                 'status'        => $this->formattedStatus,
                 'views'         => $this->views,
                 'price'         => $this->price,
+                'price_of_meters' => $this->price_of_meters,
                 'is_dependable' => (bool)$this->is_dependable,
                 'accepted_at'   => $this->formattedAcceptedDate,
             ];

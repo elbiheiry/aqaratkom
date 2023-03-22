@@ -116,18 +116,31 @@
                                             </div>
                                         </div>
                                         <div class="col-md-6">
-                                            <div class="first">
-                                                <label>السعر</label>
-                                                <input id="validation-form-1" type="number" name="price"
-                                                    class="form-control  @error('price')is-invalid @enderror required-field"
-                                                    style="padding-left: 10%;" data-title="السعر" placeholder=""
-                                                    min="1" value="{{ isset($ad) ? $ad->price : old('price') }}"
-                                                    required>
-                                                <span class="define">ر .س</span>
-
+                                            <div class="first" id="price">
+                                                @if ($ad->type == 'rent')
+                                                    <label>السعر</label>
+                                                    <input id="validation-form-1" type="number" name="price"
+                                                        class="form-control  @error('price')is-invalid @enderror required-field"
+                                                        style="padding-left: 10%;" data-title="السعر" placeholder=""
+                                                        min="1" value="{{ isset($ad) ? $ad->price : old('price') }}"
+                                                        required>
+                                                    <span class="define">ر .س</span>
+                                                @else
+                                                    <label>سعر المتر</label>
+                                                    <input id="validation-form-1" type="number" name="price_of_meters"
+                                                        class="form-control  @error('price_of_meters')is-invalid @enderror required-field"
+                                                        style="padding-left: 10%;" data-title="سعر المتر" placeholder=""
+                                                        min="1"
+                                                        value="{{ isset($ad) ? $ad->price_of_meters : old('price_of_meters') }}"
+                                                        required>
+                                                    <span class="define">ر .س</span>
+                                                @endif
                                                 <div class="invalid-feedback">
                                                     @error('price')
                                                         {{ $errors->first('price') }}
+                                                    @enderror
+                                                    @error('price_of_meters')
+                                                        {{ $errors->first('price_of_meters') }}
                                                     @enderror
                                                 </div>
                                             </div>
@@ -137,7 +150,7 @@
                                                 <label>نوع الاعلان</label>
                                                 <select data-title="نوع الاعلان" data-placeholder="اختر" name="type"
                                                     class="tom-select w-full required-field" id="type" required
-                                                    style="width:100%">
+                                                    onchange="changePriceType(this.value)" style="width:100%">
                                                     <option></option>
                                                     <option
                                                         value="sell"{{ isset($ad) ? ($ad->type->value == 'sell' ? 'selected' : '') : '' }}>
@@ -801,6 +814,19 @@
                             </div>
                             </div>
                     `;
+        }
+
+        function changePriceType(type) {
+
+            if (type == 'sell') {
+                label.innerText = "سعر المتر";
+                input.dataset.title = "سعر المتر";
+                input.name = "price_of_meters";
+            } else {
+                label.innerText = "سعر ";
+                input.dataset.title = "سعر ";
+                input.name = "price";
+            }
         }
     </script>
 @endpush
