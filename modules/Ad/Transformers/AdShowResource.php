@@ -23,6 +23,7 @@ class AdShowResource extends JsonResource
             'status'        => $this->formattedStatus,
             'views'         => $this->views,
             'price'         => PriceFormatter::format($this->price),
+            'price_of_meters' => $this->price_of_meters > 0 ? PriceFormatter::format($this->price_of_meters) : null,
             'is_dependable' => (bool)$this->is_dependable,
             'is_viewed'     => true,
             'is_favorite' => $this->is_favorite ?? false,

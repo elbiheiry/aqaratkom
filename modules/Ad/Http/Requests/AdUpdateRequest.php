@@ -30,8 +30,7 @@ class AdUpdateRequest extends FormRequest
                         ->where('city_id', request()->get('estate')['city']);
                 })
             ],
-            'price'             => 'required_if:type,rent|numeric|min:1',
-            'price_of_meters'   => 'required_if:type,sell|numeric|min:1',
+            'price'             => 'required|numeric|min:1',
             'type'  => 'required|string|in:sell,rent',
         ];
     }

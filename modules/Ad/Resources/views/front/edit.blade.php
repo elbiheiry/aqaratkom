@@ -723,7 +723,8 @@
             isBuildingInput.value = isBuilding;
             getCategoryAttributes(categoryID);
             checkIsBuilding(isBuilding);
-
+            let adType = document.getElementById('type').selectedOptions[0].value;
+            changePriceType(adType);
         }
 
         function checkIsBuilding(isBuilding) {
@@ -817,15 +818,14 @@
         }
 
         function changePriceType(type) {
-
-            if (type == 'sell') {
+            let isPricePerMeter = categorySelect.selectedOptions[0].dataset.isPrice;
+            if (type == 'sell' && isPricePerMeter == '1') {
                 label.innerText = "سعر المتر";
                 input.dataset.title = "سعر المتر";
-                input.name = "price_of_meters";
+
             } else {
-                label.innerText = "سعر ";
-                input.dataset.title = "سعر ";
-                input.name = "price";
+                label.innerText = "السعر";
+                input.dataset.title = "السعر";
             }
         }
     </script>
