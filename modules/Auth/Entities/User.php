@@ -103,6 +103,9 @@ class User extends Authenticatable
                 case 'customer':
                     $model->assignRole('customer');
                     break;
+                case 'owner':
+                    $model->assignRole('owner');
+                    break;
             }
         });
     }

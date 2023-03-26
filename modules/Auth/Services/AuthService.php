@@ -12,11 +12,13 @@ use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Str;
 use Illuminate\Auth\AuthenticationException;
+use Illuminate\Support\Facades\DB;
 use Modules\Auth\DataTransferObjects\ChangePasswordDTO;
 use Modules\Auth\DataTransferObjects\ChangeProfileDTO;
 use Modules\Auth\DataTransferObjects\ChangeProfileImageDTO;
 use Modules\Auth\Entities\ChangePhoneOTP;
 use Modules\Auth\Entities\VerificationCode;
+use Modules\Auth\Http\Requests\Api\RegisterRequest;
 
 class AuthService
 {
@@ -24,18 +26,34 @@ class AuthService
     /**
      * Register new users.
      *
-     * @param  \Requests\Auth\RegisterRequest  $request
      * @return \Illuminate\Http\Response
      */
-    public static function register($newUserData)
+    public static function register(RegisterRequest $request)
     {
-        self::verifyOtp($newUserData['phone'], $newUserData['otp']);
-        $user = User::create($newUserData);
-        $user->phone_verified_at = now();
-        $user->save();
-
-        $user->refresh();
-        return $user;
+        self::verifyOtp($request->get('phone'), $request->get('otp'));
+        $request->merge([
+            'password' => Hash::make($request->get('password')),
+        ]);
+        return DB::transaction(function () use ($request) {
+            $data = $request->all();
+            if ($request->get('type') == 'company') {
+                $data['type'] = 'customer';
+            }
+            if ($request->file('profile')) {
+                $data['profile'] = $request->file('profile')->store('', ['disk' => 'profile']);
+            }
+            $user = User::create($data);
+            $user->phone_verified_at = now();
+            $user->save();
+            if ($request->get('type') == 'marketer') {
+                $request->merge([
+                    'whatsapp_number' => $request->get('phone'),
+                ]);
+                MarketerProfileService::create($request, $user);
+            }
+            $user->refresh();
+            return $user;
+        });
     }
 
     /**
