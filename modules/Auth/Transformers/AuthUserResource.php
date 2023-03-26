@@ -17,7 +17,7 @@ class AuthUserResource extends JsonResource
      */
     public function toArray($request)
     {
-        return [
+        $data =  [
             'id' => $this->uuid,
             'name' => $this->name,
             'email' => $this->email,
@@ -25,6 +25,9 @@ class AuthUserResource extends JsonResource
             'phone' => $this->phone,
             'created_at' => $this->formattedSince,
             'token' => $this->createToken('access token')->plainTextToken,
+            'type' => $this->type,
         ];
+
+        return $data;
     }
 }
