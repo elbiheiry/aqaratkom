@@ -3,46 +3,74 @@
 namespace Modules\Subscription\Services;
 
 use Exception;
+use Illuminate\Support\Facades\DB;
 use Modules\Auth\Entities\User;
-use Modules\Subscription\Entities\Package;
+
 use Modules\Subscription\Entities\Subscription;
 use Modules\Subscription\Enums\SubscriptionStatusEnum;
+use Modules\Subscription\Http\Requests\StoreSubscriptionRequest;
+use Illuminate\Support\Str;
+use Modules\Package\Entities\Package;
 
 class SubscriptionService
 {
-  /**
-   * User subscription.
-   *
-   * @param  \Modules\Auth\Entities\User  $user
-   * @param  \Modules\Subscription\Entities\Package  $package
-   * @return \Modules\Subscription\Entities\Subscription
-   */
-  public static function subscribe(User $user, Package $package)
-  {
-    if ($currentSubscription = $user->activeSubscription()) {
-      self::changeState($currentSubscription, SubscriptionStatusEnum::SUSPENDED);
+    /**
+     * User subscription.
+     *
+     * @param  \Modules\Auth\Entities\User  $user
+     * @param  \Modules\Subscription\Entities\Package  $package
+     * @return \Modules\Subscription\Entities\Subscription
+     */
+    public static function subscribe(User $user, Package $package)
+    {
+        if ($currentSubscription = $user->activeSubscription()) {
+            self::changeState($currentSubscription, SubscriptionStatusEnum::SUSPENDED);
+        }
+        $subscription = $user->subscriptions()->create([
+            'status' => SubscriptionStatusEnum::PENDING,
+            'start_at' => now(),
+            'end_at' => $package->type == 'monthly' ? now()->addMonth(1) : now()->addYear(1)
+        ]);
+
+        $subscription->package()->associate($package);
+        return $subscription;
     }
-    $subscription = $user->subscriptions()->create([
-      'status' => SubscriptionStatusEnum::PENDING,
-      'start_at' => now(),
-      'end_at' => $package->type == 'monthly' ? now()->addMonth(1) : now()->addYear(1)
-    ]);
 
-    $subscription->package()->associate($package);
-    return $subscription;
-  }
-
-  /**
-   * Change subscription status
-   *
-   * @param  \Modules\Subscription\Entities\Subscription $subscription
-   * @param  String $state
-   * @return Boolean 
-   */
-  public static function changeState(Subscription &$subscription, $state)
-  {
-    $changed = $subscription->update(['status' => $state]);
-    $subscription->refresh();
-    return $changed;
-  }
+    /**
+     * Change subscription status
+     *
+     * @param  \Modules\Subscription\Entities\Subscription $subscription
+     * @param  String $state
+     * @return Boolean
+     */
+    public static function changeState(Subscription &$subscription, $state)
+    {
+        $changed = $subscription->update(['status' => $state]);
+        $subscription->refresh();
+        return $changed;
+    }
+    public function create(StoreSubscriptionRequest $request)
+    {
+        \abort_if(auth()->user()->type != 'company', 404);
+        \abort_if(!is_null(auth()->user()->companyProfile), 404);
+        $request->merge([
+            'logo' => $request->file('image')->store('', ['disk' => 'companies']),
+            'uuid' => Str::uuid(),
+            'whatsapp_number' => $request->get('whatsapp'),
+        ]);
+        DB::transaction(function () use ($request) {
+            auth()->user()->companyProfile()->create($request->all());
+            $package = Package::find($request->get('package'));
+            Subscription::create([
+                'user_id' => auth()->id(),
+                'package_id' => $package->id,
+                'package_name' => $package->title,
+                'user_name' => auth()->user()->name,
+                'user_phone' => auth()->user()->phone,
+                'status' => 'approved',
+                'start_at' => now()->toDateString(),
+                'end_at' => now()->addMonths($package->months)->toDateString(),
+            ]);
+        });
+    }
 }

@@ -14,4 +14,8 @@ class Package extends Model
         'price',
         'months',
     ];
+    protected $hidden = [
+        'created_at',
+        'updated_at',
+    ];
 }
