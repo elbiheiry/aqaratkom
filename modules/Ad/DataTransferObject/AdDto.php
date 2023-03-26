@@ -2,6 +2,7 @@
 
 namespace Modules\Ad\DataTransferObject;
 
+use Illuminate\Support\Facades\DB;
 use Modules\Auth\Entities\User;
 
 class AdDto
@@ -20,15 +21,26 @@ class AdDto
     }
     public function toArray(): array
     {
-        return [
+
+        $data =  [
             'user_id'           => $this->owner->id,
             'owner_name'        => $this->owner->name,
             'owner_phone'       => $this->owner->phone,
             'type'              => $this->type,
             'estate_id'         => $this->estateID,
-            'price'             => $this->type == 'rent' ? $this->price : \intval(request()->get('price_of_meters')) * \intval(request()->get('estate')['area']),
-            'price_of_meters'   => $this->type == 'sell' ? request()->get('price_of_meters') : 0,
         ];
+        $categoryID = request()->get('estate')['category'];
+        $isPriceMeters = DB::table('categories')
+            ->where('id', $categoryID)
+            ->where('is_price_per_meter', true)
+            ->exists();
+        if ($this->type == 'sell' && $isPriceMeters) {
+            $data['price'] = \intval(request()->get('price')) * \intval(request()->get('estate')['area']);
+            $data['price_of_meters'] = \intval(request()->get('price'));
+        } else {
+            $data['price'] = $this->price;
+        }
+        return $data;
     }
     public function uniqueKeys(): array
     {

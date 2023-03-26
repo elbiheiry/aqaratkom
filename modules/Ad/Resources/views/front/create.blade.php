@@ -50,7 +50,7 @@
                                             <h2>إضافة فيديو</h2>
                                             <input id="video_uploader" class="form-control" type="file"
                                                 accept="video/mp4" name="media[]">
-                                            <video id="video" controls></video>
+                                            <video id="video" width="100%" style="margin-top:50px" controls></video>
                                         </div>
                                         <div class="invalid-feedback" id="images-error-message">
                                         </div>
@@ -186,6 +186,7 @@
                                                     @foreach ($categories as $category)
                                                         <option value="{{ $category->id }}"
                                                             data-check="{{ $category->is_building }}"
+                                                            data-is-price="{{ $category->is_price_per_meter }}"
                                                             @isset($model){{ $model->estate->category_id == $category->id ? 'selected' : '' }}@endisset>
                                                             {{ $category->name }}</option>
                                                     @endforeach
@@ -585,6 +586,10 @@
         let ageInput = document.getElementById('age-input');
         let bedroomInput = document.getElementById('bedroom-input');
         let furnitureInput = document.getElementById('furniture-input');
+        const priceContainer = document.getElementById('price')
+
+        let label = priceContainer.querySelector('label');
+        input = priceContainer.querySelector('input');
         citySelect.onchange = event => {
             let selectedOption = citySelect.selectedOptions[0];
             let cityID = parseInt(selectedOption.value);
@@ -627,7 +632,8 @@
             isBuildingInput.value = isBuilding;
             getCategoryAttributes(categoryID);
             checkIsBuilding(isBuilding);
-
+            let adType = document.getElementById('type').selectedOptions[0].value;
+            changePriceType(adType);
         }
 
         function checkIsBuilding(isBuilding) {
@@ -719,21 +725,17 @@
                             </div>
                     `;
         }
-        const priceContainer = document.getElementById('price')
 
-        let label = priceContainer.querySelector('label');
-        input = priceContainer.querySelector('input');
 
         function changePriceType(type) {
-
-            if (type == 'sell') {
+            let isPricePerMeter = categorySelect.selectedOptions[0].dataset.isPrice;
+            if (type == 'sell' && isPricePerMeter == '1') {
                 label.innerText = "سعر المتر";
                 input.dataset.title = "سعر المتر";
-                input.name = "price_of_meters";
+
             } else {
-                label.innerText = "سعر ";
-                input.dataset.title = "سعر ";
-                input.name = "price";
+                label.innerText = "السعر";
+                input.dataset.title = "السعر";
             }
         }
     </script>

@@ -52,7 +52,7 @@ class AdsUserController extends Controller
     public function create()
     {
 
-        $categories = Category::select(['id', 'name', 'is_building'])->get();
+        $categories = Category::select(['id', 'name', 'is_building', 'is_price_per_meter'])->get();
         $cities = City::select(['id', 'name'])->get();
         return view('ad::front.create', compact('cities', 'categories'));
     }

@@ -16,7 +16,7 @@ class CategoriesService
     }
     public static function getAll()
     {
-        return Category::select(['id', 'name', 'is_building', 'icon', 'background'])->get();
+        return Category::select(['id', 'name', 'is_building', 'icon', 'background', 'is_price_per_meter'])->get();
     }
     protected function create(CategoryAttributeDTO $categoryAttributeDTO)
     {

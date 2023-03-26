@@ -183,5 +183,6 @@ return [
     'billions' => ':billions مليار ',
     'trillions' => ':trillions تريليون',
     // '',
-    'normal_price' => ':price '
+    'normal_price' => ':price ',
+    'is_price_per_meter' => 'تفعيل سعر المتر',
 ];
