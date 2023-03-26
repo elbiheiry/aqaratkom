@@ -10,9 +10,14 @@ use Modules\Package\Entities\Package;
 use Modules\Subscription\Entities\Subscription;
 use Modules\Subscription\Http\Requests\StoreSubscriptionRequest;
 use Illuminate\Support\Str;
+use Modules\Package\Services\PackageService;
+use Modules\Subscription\Services\SubscriptionService;
 
 class SubscriptionController extends Controller
 {
+    public function __construct(private SubscriptionService $service)
+    {
+    }
     /**
      * Display a listing of the resource.
      */
@@ -27,7 +32,7 @@ class SubscriptionController extends Controller
      */
     public function create()
     {
-        $packages = Package::all();
+        $packages = (new PackageService)->getAll();
         $cities = City::select(['id', 'name'])->get();
         return view('subscription::front-end.create', \compact('packages', 'cities'));
     }
@@ -38,25 +43,7 @@ class SubscriptionController extends Controller
      */
     public function store(StoreSubscriptionRequest $request)
     {
-        $request->merge([
-            'logo' => \upload_image($request->file('image'), 'companies'),
-            'uuid' => Str::uuid(),
-            'whatsapp_number' => $request->get('whatsapp'),
-        ]);
-        DB::transaction(function () use ($request) {
-            auth()->user()->companyProfile()->create($request->all());
-            $package = Package::find($request->get('package'));
-            Subscription::create([
-                'user_id' => auth()->id(),
-                'package_id' => $package->id,
-                'package_name' => $package->title,
-                'user_name' => auth()->user()->name,
-                'user_phone' => auth()->user()->phone,
-                'status' => 'approved',
-                'start_at' => now()->toDateString(),
-                'end_at' => now()->addMonths($package->months)->toDateString(),
-            ]);
-        });
+        $this->service->create($request);
         return redirect()->route('front.index');
     }
 

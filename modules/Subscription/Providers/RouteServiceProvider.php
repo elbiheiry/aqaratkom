@@ -61,8 +61,8 @@ class RouteServiceProvider extends ServiceProvider
      */
     protected function mapApiRoutes()
     {
-        Route::prefix('api')
-            ->middleware('api')
+        Route::prefix('api/v1')
+            ->middleware(['api', 'auth:sanctum'])
             ->namespace($this->moduleNamespace)
             ->group(module_path('Subscription', '/Routes/api.php'));
     }
