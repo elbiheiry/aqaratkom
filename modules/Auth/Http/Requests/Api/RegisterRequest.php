@@ -55,8 +55,8 @@ class RegisterRequest extends FormRequest
             ],
             'type' => [
                 'required',
-                'exists:roles,name',
-                'not_in:admin'
+                'string',
+                'in:marketer,customer,owner'
             ],
 
             'otp' => [
@@ -70,6 +70,17 @@ class RegisterRequest extends FormRequest
                 'min:8',
                 'max:200',
             ],
+            'profile' => [
+                'nullable',
+                'image',
+                'max:2048',
+            ],
+            'advertisement_number' => [
+                'required_if:type,marketer',
+                'string',
+                'min:3',
+                'max:120',
+            ],
             // 'whatsapp_number' => [
             //     'required_if:type,marketer,company',
             //     'string',
@@ -77,8 +88,13 @@ class RegisterRequest extends FormRequest
             //     'regex:' . config('regex_validation.phone')
             // ],
             // 'advertisement_number' => [
-
             //     'required_if:type,marketer',
+            //     'string',
+            //     'min:3',
+            //     'max:120',
+            // ],
+            // 'company_name' => [
+            //     'required_if:type,company',
             //     'string',
             //     'min:3',
             //     'max:120',

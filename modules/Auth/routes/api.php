@@ -2,6 +2,7 @@
 
 use Illuminate\Support\Facades\Route;
 use Modules\Auth\Http\Controllers\Api\AuthenticatedTokenController;
+use Modules\Auth\Http\Controllers\Api\CompanyProfileController;
 use Modules\Auth\Http\Controllers\Api\ForgotPasswordController;
 use Modules\Auth\Http\Controllers\Api\GenerateOtpController;
 use Modules\Auth\Http\Controllers\Api\ProfileController;
@@ -30,6 +31,7 @@ Route::group(['middleware' => 'guest'], function () {
 });
 
 Route::group(['middleware' => 'auth:sanctum'], function () {
+    Route::post('company-profile', [CompanyProfileController::class, 'store']);
     Route::post('/logout', [AuthenticatedTokenController::class, 'logout']);
     Route::delete('/user-delete', [AuthenticatedTokenController::class, 'destroy']);
     Route::get('user-data', function () {

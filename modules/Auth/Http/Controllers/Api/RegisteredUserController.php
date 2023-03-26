@@ -12,11 +12,11 @@ class RegisteredUserController extends Controller
 {
     /**
      * Store a newly created resource in storage.
-     * @param Request $request
+
      * @return Response
      */
     public function __invoke(RegisterRequest $request)
     {
-        return new AuthUserResource(AuthService::register($request->credentials()));
+        return new AuthUserResource(AuthService::register($request));
     }
 }
