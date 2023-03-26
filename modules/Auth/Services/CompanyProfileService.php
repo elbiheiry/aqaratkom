@@ -20,6 +20,8 @@ class CompanyProfileService
                 'whatsapp_number' => $user->phone,
             ]);
             $user->companyProfile()->create($request->all());
+            $user->removeRole('customer');
+            $user->assignRole('company');
         });
     }
 }
