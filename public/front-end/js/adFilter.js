@@ -166,6 +166,9 @@ const setBedroomFilter = () => {
 };
 const setNeighborhood = () => {
     city.value = searchForm.city;
+
+    // console.log(city.selectedOptions[0].dataset.lat);
+    // console.log(city.selectedOptions[0].dataset.lng);
     getNeighborhoods();
 };
 const setOrder = () => {
@@ -175,6 +178,12 @@ const setOrder = () => {
 /**/
 const getNeighborhoods = () => {
     let cityId = city.value;
+    changeCenter(
+        parseFloat(city.selectedOptions[0].dataset.lat),
+        parseFloat(city.selectedOptions[0].dataset.lng)
+    );
+    searchForm.city = cityId;
+    getAds();
     // getDefaultCity(null, null, cityId);
     axios
         .get(`/api/v1/city/${cityId}/neighborhood`)

@@ -83,7 +83,8 @@ class EstateService
 
         $mediaCount = EstateMedia::where('estate_id', $estate->id)->where('type', 'image')->count();
         $formattedMedia  = $retrievedMedia->map(function ($m) use ($estate, $firstImage, $mediaCount) {
-            $m->is_cover =  ($mediaCount == 0 && $m->uuid == $firstImage->uuid);
+            if (!\is_null($firstImage))
+                $m->is_cover =  ($mediaCount == 0 && $m->uuid == $firstImage->uuid);
             $m->estate_id = $estate->id;
             return $m;
         })->toArray();

@@ -267,11 +267,9 @@
                                             <div class="first">
                                                 <label> {{ __('validation.attributes.bedroom') }}</label>
                                                 <input id="validation-form-1" type="number" name="estate[bedroom]"
-                                                    class="form-control required-field" placeholder="" min="1"
-                                                    max="50"
+                                                    class="form-control " placeholder="" min="1" max="50"
                                                     data-title=" {{ __('validation.attributes.bedroom') }}"
-                                                    value="{{ isset($model) ? $model->estate->bedroom : old('estate.bedroom') }}"
-                                                    required>
+                                                    value="{{ isset($model) ? $model->estate->bedroom : old('estate.bedroom') }}">
                                                 <div class="invalid-feedback">
                                                     @error('estate.bedroom')
                                                         {{ $errors->first('estate.bedroom') }}
@@ -283,10 +281,9 @@
                                             <div class="first">
                                                 <label> {{ __('validation.attributes.age') }}</label>
                                                 <input id="validation-form-1" type="number" name="estate[age]"
-                                                    class="form-control required-field" placeholder="" min="1"
-                                                    max="50" data-title=" {{ __('validation.attributes.age') }}"
-                                                    value="{{ isset($model) ? $model->estate->age : old('estate.age') }}"
-                                                    required>
+                                                    class="form-control " placeholder="" min="1" max="50"
+                                                    data-title=" {{ __('validation.attributes.age') }}"
+                                                    value="{{ isset($model) ? $model->estate->age : old('estate.age') }}">
                                                 <div class="invalid-feedback">
                                                     @error('estate.age')
                                                         {{ $errors->first('estate.age') }}
@@ -301,7 +298,7 @@
                                                 <select data-placeholder="اختر"
                                                     data-title="{{ __('validation.attributes.is_furniture') }}"
                                                     name="estate[is_furniture]" style="width: 100%"
-                                                    class="tom-select w-full required-field custom-input">
+                                                    class="tom-select w-full  custom-input">
                                                     <option value="1">مؤثثة</option>
                                                     <option value="0">غير مؤثثة</option>
                                                 </select>
@@ -638,13 +635,19 @@
 
         function checkIsBuilding(isBuilding) {
             if (isBuilding) {
-                ageInput.classList.remove('hidden');
-                bedroomInput.classList.remove('hidden');
-                furnitureInput.classList.remove('hidden');
+                ageInput.classList.remove('d-none');
+                bedroomInput.classList.remove('d-none');
+                furnitureInput.classList.remove('d-none');
+                ageInput.querySelector('input').classList.add('required-field');
+                bedroomInput.querySelector('input').classList.add('required-field');
+                furnitureInput.querySelector('input').classList.add('required-field');
             } else {
-                ageInput.classList.add('hidden');
-                bedroomInput.classList.add('hidden');
-                furnitureInput.classList.add('hidden');
+                ageInput.classList.add('d-none');
+                bedroomInput.classList.add('d-none');
+                furnitureInput.classList.add('d-none');
+                ageInput.querySelector('input').classList.remove('required-field');
+                bedroomInput.querySelector('input').classList.remove('required-field');
+                furnitureInput.querySelector('input').classList.remove('required-field');
             }
         }
 
