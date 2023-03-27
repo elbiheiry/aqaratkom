@@ -22,7 +22,8 @@
                             <select id="country" class="js-states" onchange="getNeighborhoods()">
                                 <option></option>
                                 @foreach ($cities as $city)
-                                    <option value="{{ $city->id }}">{{ $city->name }}</option>
+                                    <option value="{{ $city->id }}" data-lat="{{ $city->lat }}"
+                                        data-lng="{{ $city->long }}">{{ $city->name }}</option>
                                 @endforeach
                             </select>
                         </div>
@@ -150,6 +151,7 @@
             }).then((res) => {
 
                 searchForm.city = res.city.id;
+                document.getElementById("country").value = res.city.id;
                 setNeighborhood();
                 changeCenter(res.city.lat, res.city.long);
 

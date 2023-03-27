@@ -2122,12 +2122,20 @@ datalist {
 }
 .myProfile .addAdsData .ads-filter .parent .title a {
   color: var(--primary-color);
+  text-overflow: ellipsis;
+white-space: nowrap;
+overflow: hidden;
+width: 100px;
 }
 .myProfile .addAdsData .ads-filter .parent .sub-title {
   color: #000;
   font-size: 14px;
   border-bottom: 1px solid #000;
   padding-bottom: 5px;
+  text-overflow: ellipsis;
+white-space: nowrap;
+overflow: hidden;
+width: 100px;
 }
 .myProfile .addAdsData .ads-filter .parent .info .amount {
   border-radius: 5px;
@@ -3447,6 +3455,6 @@ width: 60px !important;
     height: 10px !important;
 }
 .rs-container .rs-pointer::after, .rs-container .rs-pointer::before {
-    
+
     display:none;
 }

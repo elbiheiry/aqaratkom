@@ -600,6 +600,7 @@
         const activeAd = (adId) => {
             axios.post(`/user/ad/${adId}/active`).then((response) => {
                 resetAds();
+                resetAds('approved');
                 swal("تم التحديث بنجاح", "تم تنشيط الاعلان بنجاح", "success");
                 // alert('تم حذف الاعلان بنجاح');
                 getAds();
@@ -610,6 +611,7 @@
         const unactiveAd = (adId) => {
             axios.post(`/user/ad/${adId}/unactive`).then((response) => {
                 resetAds();
+                resetAds('closed');
                 swal("تم التحديث بنجاح", "تم تعطيل الاعلان بنجاح", "success");
                 // alert('تم حذف الاعلان بنجاح');
                 getAds();
@@ -617,10 +619,10 @@
                 console.log(error);
             });
         }
-        const resetAds = () => {
-            data[tab].currentPage = 1;
-            data[tab].container.innerHTML = '';
-            data[tab].container.hasMorePages = false;
+        const resetAds = (activeTab = tab) => {
+            data[activeTab].currentPage = 1;
+            data[activeTab].container.innerHTML = '';
+            data[activeTab].container.hasMorePages = false;
         }
         getAds();
     </script>

@@ -50,6 +50,7 @@
             let map;
             let infowindow;
             const changeCenter = (lat, long) => {
+                console.log(lat, long)
                 map.panTo({
                     lat,
                     lng: long
