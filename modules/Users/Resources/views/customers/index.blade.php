@@ -19,6 +19,12 @@
                     {{ __('admin.send_message_to_all_customers') }}
                 </a>
             </div>
+            <div class="w-full sm:w-auto mt-3 sm:mt-0 sm:ml-auto md:ml-0 mr-2">
+                <a class=" flex items-center btn btn-primary" href="{{ route('dashboard.customer.export') }}">
+
+                    {{ __('admin.export') }}
+                </a>
+            </div>
         </div>
         <!-- BEGIN: Data List -->
         <div class="intro-y col-span-12 overflow-auto lg:overflow-visible">
