@@ -3,6 +3,7 @@
 namespace Modules\Users\Http\Controllers\Admin;
 
 use App\DataTransferObjects\FCMDTO;
+use App\Exports\CustomersExport;
 use App\Helpers\FCMHelper;
 use Illuminate\Contracts\Support\Renderable;
 use Illuminate\Http\Request;
@@ -65,5 +66,9 @@ class CustomersController extends Controller
         );
         FCMHelper::sendTopic($dto);
         return redirect()->back();
+    }
+    public function exportExcel()
+    {
+        return \Excel::download(new CustomersExport, 'customers.xlsx');
     }
 }
