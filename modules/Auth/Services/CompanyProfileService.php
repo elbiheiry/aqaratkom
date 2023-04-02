@@ -6,7 +6,9 @@ use Illuminate\Support\Facades\DB;
 use Modules\Auth\Entities\User;
 use Modules\Auth\Http\Requests\Api\RegisterRequest;
 use Illuminate\Support\Str;
+use Modules\Auth\Entities\CompanyProfile;
 use Modules\Auth\Http\Requests\Api\CompanyRequest;
+use Modules\Auth\Http\Requests\Api\UpdateCompanyRequest;
 
 class CompanyProfileService
 {
@@ -22,6 +24,17 @@ class CompanyProfileService
             $user->companyProfile()->create($request->all());
             $user->removeRole('customer');
             $user->assignRole('company');
+        });
+    }
+    public static function update(UpdateCompanyRequest $request, CompanyProfile $profile)
+    {
+        DB::transaction(function () use ($request, $profile) {
+            if ($request->hasFile('logo')) {
+                $request->merge([
+                    'logo' => $request->file('logo')->store('', ['disk' => 'companies']),
+                ]);
+            }
+            $profile->update($request->all());
         });
     }
 }

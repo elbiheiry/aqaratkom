@@ -203,7 +203,7 @@ return [
         'verify_code'           => 'كود التحقق',
         'whatsapp'              => 'واتساب',
         'whatsapp_number'       => 'واتساب',
-        'logo'                  => 'شعار العيادة',
+        'logo'                  => 'شعار الشركة',
         'vendor.phone'          => 'جوال العيادة',
         'vendor.name'           => 'اسم العيادة',
         'vendor.address'        => 'عنوان العيادة',

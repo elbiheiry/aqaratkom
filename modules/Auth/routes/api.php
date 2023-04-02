@@ -32,6 +32,8 @@ Route::group(['middleware' => 'guest'], function () {
 
 Route::group(['middleware' => 'auth:sanctum'], function () {
     Route::post('company-profile', [CompanyProfileController::class, 'store']);
+    Route::get('company-profile', [CompanyProfileController::class, 'show']);
+    Route::put('company-profile', [CompanyProfileController::class, 'update']);
     Route::post('/logout', [AuthenticatedTokenController::class, 'logout']);
     Route::delete('/user-delete', [AuthenticatedTokenController::class, 'destroy']);
     Route::get('user-data', function () {

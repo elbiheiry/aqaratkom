@@ -9,7 +9,9 @@ use Illuminate\Http\Response;
 use Modules\Auth\Http\Requests\Api\CompanyRequest;
 use Modules\Auth\Transformers\AuthUserResource;
 use Modules\Auth\Http\Requests\Api\RegisterRequest;
+use Modules\Auth\Http\Requests\Api\UpdateCompanyRequest;
 use Modules\Auth\Services\CompanyProfileService;
+use Modules\Users\Transformers\CompanyShowResource;
 
 class CompanyProfileController extends Controller
 {
@@ -19,5 +21,18 @@ class CompanyProfileController extends Controller
             abort(404);
         CompanyProfileService::create($request, auth()->user());
         return JsonResponseMessages::created();
+    }
+    public function show()
+    {
+        if (auth()->user()->type !== 'company')
+            abort(404);
+        return new CompanyShowResource(auth()->user()->companyProfile);
+    }
+    public function update(UpdateCompanyRequest $request)
+    {
+        if (auth()->user()->type !== 'company')
+            abort(404);
+        CompanyProfileService::update($request, auth()->user()->companyProfile);
+        return JsonResponseMessages::updated();
     }
 }
