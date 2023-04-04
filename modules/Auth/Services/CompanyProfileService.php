@@ -16,11 +16,15 @@ class CompanyProfileService
     {
         DB::transaction(function () use ($request, $user) {
             $user->update(['type' => 'company']);
+            $uuid
+                = Str::uuid();
             $request->merge([
                 'logo' => $request->file('logo')->store('', ['disk' => 'companies']),
-                'uuid' => Str::uuid(),
+                'uuid' => $uuid,
                 'whatsapp_number' => $user->phone,
+                'qr_code' => create_qr_code($uuid)
             ]);
+
             $user->companyProfile()->create($request->all());
             $user->removeRole('customer');
             $user->assignRole('company');

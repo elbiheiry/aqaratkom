@@ -3,9 +3,11 @@
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\App;
 use Illuminate\Support\Facades\Session;
+use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 use Modules\Auth\Entities\User;
 use Modules\Setting\Services\SettingsService;
+use SimpleSoftwareIO\QrCode\Facades\QrCode;
 
 if (!function_exists('current_locale')) {
     function current_locale()
@@ -214,5 +216,18 @@ if (!function_exists('module_path')) {
     function module_path($name, $path = '')
     {
         return app()->basePath() . DIRECTORY_SEPARATOR . 'Modules' . DIRECTORY_SEPARATOR . $name .  $path;
+    }
+}
+
+if (!function_exists('create_qr_code')) {
+    function create_qr_code(string $id)
+    {
+        $image = QrCode::format('png')
+            ->size(200)
+            ->generate(route('front.companies.show', ['company' => $id]));
+
+        $qrcode = Str::random(40) . '.png';
+        Storage::disk('companies')->put($qrcode, $image);
+        return $qrcode;
     }
 }

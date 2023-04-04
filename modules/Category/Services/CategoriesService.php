@@ -2,6 +2,7 @@
 
 namespace Modules\Category\Services;
 
+use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\DB;
 use Modules\Category\DataTransferObjects\CategoryAttributeDTO;
 use Modules\Category\Entities\Category;
@@ -16,7 +17,15 @@ class CategoriesService
     }
     public static function getAll()
     {
-        return Category::select(['id', 'name', 'is_building', 'icon', 'background', 'is_price_per_meter'])->get();
+        return Cache::forever('categories', function () {
+            return Category::select(['id', 'name', 'is_building', 'icon', 'background', 'is_price_per_meter'])->get();
+        });
+    }
+    public static function getAllSimple()
+    {
+        return Cache::forever('categories_simple', function () {
+            return Category::select(['id', 'name'])->get();
+        });
     }
     protected function create(CategoryAttributeDTO $categoryAttributeDTO)
     {

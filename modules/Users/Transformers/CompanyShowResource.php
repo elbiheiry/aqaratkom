@@ -3,6 +3,7 @@
 namespace Modules\Users\Transformers;
 
 use Illuminate\Http\Resources\Json\JsonResource;
+use Illuminate\Support\Facades\Storage;
 
 class CompanyShowResource extends JsonResource
 {
@@ -25,6 +26,7 @@ class CompanyShowResource extends JsonResource
             'whatsapp' => $this->whatsapp_number,
             'phone' => $this->user->phone,
             'link' => $this->shareLink,
+            'qr_code' => Storage::disk('companies')->url($this->qr_code),
         ];
     }
 }

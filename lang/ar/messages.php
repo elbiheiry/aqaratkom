@@ -64,5 +64,7 @@ return [
     'bid_request_request_created_successfully' => 'تم اضافة طلبكم بنجاح',
     'auction_price_is_updated_title' => 'تم تحديث اعلى مزايدة',
     'auction_price_is_updated_body' => 'تم تحديث سعر مزاد :title ليصبح :price',
-    'values_count_is_not_equal' => 'عدد القيم غير متساوي'
+    'values_count_is_not_equal' => 'عدد القيم غير متساوي',
+    'city_is_not_found' => 'نعتذر المدينة غير موجودة',
+    'content_is_not_found' => 'نعتذر لا يمكننا مساعدتك في الوقت الحالي',
 ];
