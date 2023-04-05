@@ -17,13 +17,13 @@ class CategoriesService
     }
     public static function getAll()
     {
-        return Cache::forever('categories', function () {
+        return Cache::rememberForever('categories', function () {
             return Category::select(['id', 'name', 'is_building', 'icon', 'background', 'is_price_per_meter'])->get();
         });
     }
     public static function getAllSimple()
     {
-        return Cache::forever('categories_simple', function () {
+        return Cache::rememberForever('categories_simple', function () {
             return Category::select(['id', 'name'])->get();
         });
     }
