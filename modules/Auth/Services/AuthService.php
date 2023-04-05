@@ -111,9 +111,14 @@ class AuthService
             $verificationCode->phone = $phone;
             return $verificationCode;
         }
-        $code = rand(123456, 999999);
-        // $code = 111111;
-        MsegatService::sendOTP($phone, $code);
+        if (config('app.is_dev')) {
+            $code = 111111;
+        } else {
+            $code = rand(123456, 999999);
+            // $code = 111111;
+            MsegatService::sendOTP($phone, $code);
+        }
+
         return VerificationCode::create([
             'phone' => $phone,
             // 'otp' => rand(123456, 999999),
