@@ -56,7 +56,7 @@ class RegisterRequest extends FormRequest
             'type' => [
                 'required',
                 'string',
-                'in:marketer,customer,owner'
+                'in:marketer,customer,owner,company'
             ],
 
             'otp' => [
@@ -105,28 +105,28 @@ class RegisterRequest extends FormRequest
             //     'min:3',
             //     'max:120',
             // ],
-            // 'logo'  => [
+            'logo'  => [
 
-            //     'required_if:type,company',
-            //     'image',
-            //     'max:10240'
-            // ],
-            // 'description'  => [
+                'required_if:type,company',
+                'image',
+                'max:10240'
+            ],
+            'description'  => [
 
-            //     'required_if:type,company',
-            //     'string',
-            //     'min:3',
-            //     'max:2000'
-            // ],
-            // 'lat' => [
+                'required_if:type,company',
+                'string',
+                'min:3',
+                'max:2000'
+            ],
+            'lat' => [
 
-            //     'required_if:type,company',
-            //     'numeric',
-            // ],
-            // 'long' => [
-            //     'required_if:type,company',
-            //     'numeric',
-            // ],
+                'required_if:type,company',
+                'numeric',
+            ],
+            'long' => [
+                'required_if:type,company',
+                'numeric',
+            ],
         ];
     }
 

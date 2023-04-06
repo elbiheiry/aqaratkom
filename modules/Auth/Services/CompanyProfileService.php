@@ -12,21 +12,21 @@ use Modules\Auth\Http\Requests\Api\UpdateCompanyRequest;
 
 class CompanyProfileService
 {
-    public static function create(CompanyRequest $request, User $user)
+    public static function create(RegisterRequest $request, User $user)
     {
         DB::transaction(function () use ($request, $user) {
-            $user->update(['type' => 'company']);
             $uuid
                 = Str::uuid();
-            $request->merge([
-                'logo' => $request->file('logo')->store('', ['disk' => 'companies']),
+            $data = $request->merge([
+                'commercial_register_number' => '####',
+
                 'uuid' => $uuid,
                 'whatsapp_number' => $user->phone,
                 'qr_code' => create_qr_code($uuid)
-            ]);
-
-            $user->companyProfile()->create($request->all());
-            $user->removeRole('customer');
+            ])->all();
+            unset($data['logo']);
+            $data['logo'] = $request->file('logo')->store('', ['disk' => 'companies']);
+            $user->companyProfile()->create($data);
             $user->assignRole('company');
         });
     }
@@ -39,6 +39,7 @@ class CompanyProfileService
                 ]);
             }
             $profile->update($request->all());
+            auth()->user()->update($request->only('name', 'email', 'phone'));
         });
     }
 }

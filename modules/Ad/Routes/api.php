@@ -4,6 +4,7 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 use Modules\Ad\Http\Controllers\Api\AdFilterController;
 use Modules\Ad\Http\Controllers\Api\AdController;
+use Modules\Ad\Http\Controllers\Api\AdTypeController;
 use Modules\Ad\Http\Controllers\Api\AdUserController;
 
 /*
@@ -22,6 +23,7 @@ Route::post('ad', [AdController::class, 'index']);
 Route::get('ad-filters', AdFilterController::class);
 Route::post('ad/{ad}/report', [AdController::class, 'report']);
 Route::post('ad/{ad}/visit', [AdController::class, 'visit']);
+Route::get('ad-types', AdTypeController::class);
 Route::middleware('auth:sanctum')->prefix('user')->name('user.')->group(function () {
     Route::apiResource('ad', AdUserController::class);
     Route::post('ad/{ad}/active', [AdUserController::class, 'active']);

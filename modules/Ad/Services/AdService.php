@@ -142,6 +142,7 @@ class AdService
                         'estate.media' => fn ($query) => $query->select(['estate_id', 'url', 'storage_location', 'type']),
                         'estate.category' => fn ($query) => $query->select(['id', 'name']),
                         'estate.city' => fn ($query) => $query->select(['id', 'name']),
+                        'subtype:id,name'
                     ])
                     ->where('user_id', $userID)
                     ->status($status)

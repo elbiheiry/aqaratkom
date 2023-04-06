@@ -18,8 +18,9 @@ class CompanyShowResource extends JsonResource
         return [
             'id' => $this->uuid,
             'name' => $this->user->name,
+            'email' => $this->user->email,
             'company_name' => $this->name ?? "",
-            'logo' => asset($this->logo),
+            'logo' => Storage::disk('companies')->url($this->logo),
             'description' => $this->description,
             'lat' => (float)$this->lat,
             'long' => (float)$this->long,

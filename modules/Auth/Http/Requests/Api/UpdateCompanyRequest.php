@@ -24,17 +24,18 @@ class UpdateCompanyRequest extends FormRequest
                 'min:3',
                 'max:120',
             ],
-            // 'whatsapp_number' => [
-            //     'required',
-            //     'string',
-            //     'regex:' . config('regex_validation.phone')
-            // ],
-            'commercial_register_number'  => [
+            'phone' => [
                 'required',
                 'string',
-                'min:3',
-                'max:120',
+                'regex:' . config('regex_validation.phone')
             ],
+            'email' => 'required|string|email|unique:users,email,' . auth()->id(),
+            // 'commercial_register_number'  => [
+            //     'required',
+            //     'string',
+            //     'min:3',
+            //     'max:120',
+            // ],
             'logo'  => [
                 'nullable',
                 'image',

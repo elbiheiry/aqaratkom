@@ -32,7 +32,8 @@ class Ad extends Model implements Sitemapable
         'accepted_at',
         'owner_name',
         'owner_phone',
-        'price_of_meters'
+        'price_of_meters',
+        'ad_type_id'
     ];
     protected $casts = [
         'status' => AdStatusEnum::class,
@@ -127,6 +128,10 @@ class Ad extends Model implements Sitemapable
     public function toSitemapTag(): \Spatie\Sitemap\Tags\Url|array|string
     {
         return route('front.aqar.show', ['ad' => $this->uuid]);
+    }
+    public function subtype()
+    {
+        return $this->belongsTo(AdType::class);
     }
     // protected static function newFactory()
     // {

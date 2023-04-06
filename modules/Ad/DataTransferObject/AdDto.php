@@ -40,6 +40,8 @@ class AdDto
         } else {
             $data['price'] = $this->price;
         }
+
+        $this->addAdType($data);
         return $data;
     }
     public function uniqueKeys(): array
@@ -48,5 +50,15 @@ class AdDto
             'user_id' => $this->ownerID,
             'estate_id' => $this->estateID,
         ];
+    }
+    public function addAdType(&$data)
+    {
+        if ($this->type === 'sell' && is_null(request()->get('type_id'))) {
+            $data['ad_type_id'] = 1;
+        } else if ($this->type == 'rent' && is_null(request()->get('type_id'))) {
+            $data['ad_type_id'] = 4;
+        } else {
+            $data['ad_type_id'] = request()->get('type_id');
+        }
     }
 }

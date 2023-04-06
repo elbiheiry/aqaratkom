@@ -27,7 +27,9 @@ class AuthUserResource extends JsonResource
             'token' => $this->createToken('access token')->plainTextToken,
             'type' => $this->type,
         ];
-
+        if ($this->type == 'marketer') {
+            $data['advertisement_number'] = $this->marketerProfile->advertisement_number;
+        }
         return $data;
     }
 }

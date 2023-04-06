@@ -33,6 +33,7 @@ class AdRequest extends FormRequest
             ...config('estate.media_validation_rule'),
             'price'             => 'required|numeric|min:1',
             'type'              => 'required|string|in:rent,sell',
+            'type_id'           => 'required|numeric|exists:ad_types,id'
         ];
     }
 
@@ -46,13 +47,17 @@ class AdRequest extends FormRequest
         return true;
     }
 
-    // public function prepareForValidation()
-    // {
-    //     if ($this->type === 'sell') {
-    //         $this->merge([
-    //             'price_of_meters' => intval($this->price / $this->estate['area'])
-    //         ]);
-    //         // $this->price_of_meters = intval($this->price / $this->estate['area']);
-    //     }
-    // }
+    public function prepareForValidation()
+    {
+        if ($this->type === 'sell' && is_null($this->type_id)) {
+            $this->merge([
+                'type_id' => 1
+            ]);
+        }
+        if ($this->type == 'rent' && is_null($this->type_id)) {
+            $this->merge([
+                'type_id' => 4
+            ]);
+        }
+    }
 }
