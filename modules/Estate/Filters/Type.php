@@ -9,10 +9,16 @@ class Type
 {
     public function handle($request, Closure $next)
     {
-        if (request()->has('type') && request()->get('type') != null) {
-            // if (request()->get('ad_type')) {
-            return $next($request)->where('ads.type', request()->get('type'));
-            // }
+        $dataTypes = [
+            'rent' => 4,
+            'sell' => 1
+        ];
+        if (request()->get('type') != null && is_null(request()->get('ad_type'))) {
+            $type = request()->get('type');
+
+            return $next($request)->where('ads.type', $type)->where('ads.ad_type_id', $dataTypes[$type]);
+        } else if (!is_null(request()->get('ad_type'))) {
+            return $next($request)->where('ads.ad_type_id', request()->get('ad_type'));
         }
         return $next($request);
     }

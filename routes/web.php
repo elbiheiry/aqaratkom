@@ -34,30 +34,30 @@ use Modules\Setting\Services\SettingsService;
 |
 */
 
-Route::get('ad-types', function () {
-    AdType::insert([
-        [
-            'name' => 'بيع',
-            'type' => 'sell',
-        ],
-        [
-            'name' => 'يومي',
-            'type' => 'rent',
-        ],
-        [
-            'name' => 'شهري',
-            'type' => 'rent',
-        ],
-        [
-            'name' => 'سنوي',
-            'type' => 'rent',
-        ],
-    ]);
-});
-Route::get('add-ad-type', function () {
-    DB::table('ads')->where('type', 'sell')->update(['ad_type_id' => 1]);
-    DB::table('ads')->where('type', 'rent')->update(['ad_type_id' => 4]);
-});
+// Route::get('ad-types', function () {
+//     AdType::insert([
+//         [
+//             'name' => 'بيع',
+//             'type' => 'sell',
+//         ],
+//         [
+//             'name' => 'يومي',
+//             'type' => 'rent',
+//         ],
+//         [
+//             'name' => 'شهري',
+//             'type' => 'rent',
+//         ],
+//         [
+//             'name' => 'سنوي',
+//             'type' => 'rent',
+//         ],
+//     ]);
+// });
+// Route::get('add-ad-type', function () {
+//     DB::table('ads')->where('type', 'sell')->update(['ad_type_id' => 1]);
+//     DB::table('ads')->where('type', 'rent')->update(['ad_type_id' => 4]);
+// });
 // Route::get('qr-code', function () {
 //     dd(create_qr_code('bac3812a-c58c-4ac4-8de5-32b62cb22656'));
 // });
