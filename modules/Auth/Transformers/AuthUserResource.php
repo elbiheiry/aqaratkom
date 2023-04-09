@@ -4,6 +4,7 @@ namespace Modules\Auth\Transformers;
 
 use Illuminate\Http\Resources\Json\JsonResource;
 use Illuminate\Support\Carbon;
+use Modules\Users\Transformers\CompanyShowResource;
 
 class AuthUserResource extends JsonResource
 {
@@ -29,6 +30,9 @@ class AuthUserResource extends JsonResource
         ];
         if ($this->type == 'marketer') {
             $data['advertisement_number'] = $this->marketerProfile->advertisement_number;
+        }
+        if ($this->type == 'company') {
+            $data['company_profile'] = new CompanyShowResource($this->companyProfile);
         }
         return $data;
     }
