@@ -48,12 +48,14 @@ class CategoriesController extends Controller
      */
     public function store(CategoryRequest $request)
     {
-        $data = $request->only(['name', 'is_building']);
+        $data = $request->only(['name', 'is_building', 'is_price_per_meter']);
         $data = [
             ...$data,
             'icon' => upload_image($request->file('icon'), 'categories'),
             'background' => upload_image($request->file('background'), 'categories'),
         ];
+        if ($request->get('is_building'))
+            $data['is_bedroom_enable'] = $request->get('is_bedroom_enable');
         Category::create($data);
         cache()->forget('categories');
         cache()->forget('categories_simple');
@@ -90,7 +92,8 @@ class CategoriesController extends Controller
                 'icon'      => $request->file('background'),
                 'disk'      => 'categories'
             ]);
-
+        if ($request->get('is_building'))
+            $data['is_bedroom_enable'] = $request->get('is_bedroom_enable');
         $category->update($data);
         cache()->forget('categories');
         cache()->forget('categories_simple');

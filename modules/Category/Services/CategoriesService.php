@@ -18,7 +18,7 @@ class CategoriesService
     public static function getAll()
     {
         return Cache::rememberForever('categories', function () {
-            return Category::select(['id', 'name', 'is_building', 'icon', 'background', 'is_price_per_meter'])->get();
+            return Category::select(['id', 'name', 'is_building', 'icon', 'background', 'is_price_per_meter', 'is_bedroom_enable'])->get();
         });
     }
     public static function getAllSimple()
