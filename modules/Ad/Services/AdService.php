@@ -69,7 +69,7 @@ class AdService
     public function getAll()
     {
 
-        $query = Ad::select(['estate_id', 'uuid', 'ads.type', 'views', 'accepted_at', 'price', 'user_id', 'is_dependable'])
+        $query = Ad::select(['estate_id', 'uuid', 'ads.type', 'views', 'accepted_at', 'price', 'user_id', 'is_dependable', 'ad_type_id'])
             ->join('estates', 'estates.id', '=', 'ads.estate_id')
             ->with([
                 'estate' => fn ($query) => $query->select(['id', 'city_id', 'category_id', 'area', 'title', 'address', 'lat', 'long', 'bedroom']),
@@ -135,7 +135,7 @@ class AdService
     {
         return app(Pipeline::class)
             ->send(
-                Ad::select(['estate_id', 'uuid', 'ads.type', 'views', 'accepted_at', 'price', 'status'])
+                Ad::select(['estate_id', 'uuid', 'ads.type', 'views', 'accepted_at', 'price', 'status', 'ad_type_id'])
                     ->join('estates', 'estates.id', '=', 'ads.estate_id')
                     ->with([
                         'estate' => fn ($query) => $query->select(['id', 'city_id', 'category_id', 'area', 'title', 'address', 'lat', 'long', 'bedroom']),
