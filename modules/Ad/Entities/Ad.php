@@ -131,7 +131,7 @@ class Ad extends Model implements Sitemapable
     }
     public function subtype()
     {
-        return $this->belongsTo(AdType::class);
+        return $this->belongsTo(AdType::class, 'ad_type_id');
     }
     // protected static function newFactory()
     // {
