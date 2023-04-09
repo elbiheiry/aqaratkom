@@ -273,6 +273,7 @@ return [
         'media.*' => 'البوم',
         'details' => 'تفاصيل العقار',
         'price_of_meters' => 'سعر المتر',
+        'question' => 'السؤال',
     ],
 
 ];

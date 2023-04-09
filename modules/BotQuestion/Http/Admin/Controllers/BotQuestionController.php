@@ -6,6 +6,7 @@ use Illuminate\Contracts\Support\Renderable;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 use Modules\BotQuestion\Entities\BotQuestion;
+use Modules\BotQuestion\Services\BotQuestionService;
 
 class BotQuestionController extends Controller
 {
@@ -15,7 +16,8 @@ class BotQuestionController extends Controller
      */
     public function index()
     {
-        return view('bot_question::index');
+        $questions = BotQuestion::all();
+        return view('bot_question::admin.index', compact('questions'));
     }
 
     /**
@@ -25,7 +27,7 @@ class BotQuestionController extends Controller
      */
     public function edit(BotQuestion $question)
     {
-        return view('bot_question::edit');
+        return view('bot_question::admin.edit', \compact('question'));
     }
 
     /**
@@ -39,7 +41,8 @@ class BotQuestionController extends Controller
         $request->validate([
             'question' => 'required|string|min:3|max:250',
         ]);
-        $question->update($request->only('question'));
-        return \success_update('dashboard.bot_question.index');
+        $service  = new BotQuestionService();
+        $service->update($question, $request->get('question'));
+        return \success_update('bot-question.index');
     }
 }

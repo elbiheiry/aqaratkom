@@ -298,6 +298,17 @@
             </a>
         </li>
         <li>
+            <a href="{{ route('dashboard.bot-question.index') }}" @class([
+                'side-menu',
+                'side-menu--active' => request()->routeIs('dashboard.bot-question.*'),
+            ])>
+                <div class="side-menu__icon"> <i data-feather="inbox"></i> </div>
+                <div class="side-menu__title">
+                    {{ __('sidebar.bot-question') }}
+                </div>
+            </a>
+        </li>
+        <li>
             <a href="javascript:;" @class([
                 'side-menu',
                 'side-menu--active' => request()->routeIs('dashboard.page.*'),
@@ -375,8 +386,7 @@
                     <a href="{{ route('dashboard.settings-contact-us.index') }}" @class([
                         'side-menu',
                         'side-menu--active' => request()->routeIs(
-                            'dashboard.settings-contact-us.*'
-                        ),
+                            'dashboard.settings-contact-us.*'),
                     ])>
                         <div class="side-menu__icon"> <i data-feather="settings"></i> </div>
                         <div class="side-menu__title"> {{ __('breadcrumbs.settings-contact-us') }} </div>

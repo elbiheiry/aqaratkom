@@ -12,7 +12,7 @@ class RouteServiceProvider extends ServiceProvider
      *
      * @var string
      */
-    protected $moduleNamespace = 'Modules\BotQuestion\Http\Controllers';
+    protected $moduleNamespace = 'Modules\BotQuestion\Http\Admin\Controllers';
 
     /**
      * Called before routes are registered.
