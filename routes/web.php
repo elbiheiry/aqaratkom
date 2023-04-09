@@ -35,13 +35,13 @@ use Modules\Setting\Services\SettingsService;
 |
 */
 
-Route::get('change-users-roles', function () {
-    User::where('type', 'customer')->update(['type' => 'owner']);
-    User::role('customer')->get()->each(function ($user) {
-        $user->removeRole('customer');
-        $user->assignRole('owner');
-    });
-});
+// Route::get('change-users-roles', function () {
+//     User::where('type', 'customer')->update(['type' => 'owner']);
+//     User::role('customer')->get()->each(function ($user) {
+//         $user->removeRole('customer');
+//         $user->assignRole('owner');
+//     });
+// });
 // Route::get('ad-types', function () {
 //     AdType::insert([
 //         [
