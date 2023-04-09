@@ -33,6 +33,6 @@ return [
     'category_is_building_validation_rules' => [
         'estate.age'                => 'required|numeric|min:0|max:100',
         'estate.is_furniture'       => 'required|boolean',
-        'estate.bedroom'           => 'required|numeric|min:1|max:50',
+        'estate.bedroom'           => 'required|numeric|min:0|max:50',
     ]
 ];
