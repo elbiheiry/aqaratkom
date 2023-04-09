@@ -15,7 +15,7 @@ class BotQuestionService
      */
     public function getAll()
     {
-        return Cache::forever('bot_questions', function () {
+        return Cache::rememberForever('bot_questions', function () {
             return BotQuestion::all()->keyBy('content')->toArray();
         });
     }
@@ -28,11 +28,15 @@ class BotQuestionService
     {
         $question = isset($this->getAll()[$content]) ? $this->getAll()[$content] : null;
         if (is_null($question))
-            abort(404);
+            return $this->getResponse(false, __('messages.question_is_not_found'));
         if ($question['type'] == 'select')
             return $this->getOptions($question['content']);
-        if ($question['content'] == 'city')
+        if ($question['content'] == 'city') {
+            \request()->validate([
+                'search' => 'required|string|min:2|max:120',
+            ]);
             return $this->getSearch(request()->get('search'));
+        }
         return $this->getResponse(false, __('messages.content_is_not_found'));
     }
     public function getOptions(string $content)
@@ -40,11 +44,20 @@ class BotQuestionService
         $questionContent = [
             'category' => CategoriesService::getAllSimple(),
             'type' => [
-                ['id' => 'rent', 'name' => __('messages.rent')],
-                ['id' => 'sale', 'name' => __('messages.sale')],
+                ['id' => 'rent', 'name' => __('admin.ad_type.rent')],
+                ['id' => 'sell', 'name' => __('admin.ad_type.sell')],
             ],
         ];
         if ($content == 'neighborhood') {
+            \request()->validate([
+                'city' => 'required|numeric',
+            ]);
+            $city = City::select(['id'])->firstWhere('id', request()->get('city'));
+            if ($city) {
+                $city->load('neighborhoods:id,name,city_id');
+                return $this->getResponse(true, 'success', $city->neighborhoods);
+            }
+            return $this->getResponse(false, __('messages.city_is_not_found'));
         }
         if (isset($questionContent[$content]))
             return $this->getResponse(true, 'success', $questionContent[$content]);

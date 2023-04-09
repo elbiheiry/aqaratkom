@@ -10,7 +10,3 @@
 | contains the "web" middleware group. Now create something great!
 |
 */
-
-Route::prefix('bot_question')->group(function () {
-    Route::get('/', 'BotQuestionController@index');
-});

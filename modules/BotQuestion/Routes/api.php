@@ -15,4 +15,5 @@ use Modules\BotQuestion\Http\Api\V1\Controllers\BotQuestionController;
 |
 */
 
-Route::get('bot-question/{content}', BotQuestionController::class);
+Route::get('bot-question', [BotQuestionController::class, 'index']);
+Route::get('bot-question/{content}', [BotQuestionController::class, 'show']);

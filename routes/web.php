@@ -14,6 +14,7 @@ use Illuminate\Support\Facades\Route;
 use Modules\Ad\Entities\AdType;
 use Modules\Auction\Entities\Auction;
 use Modules\Auth\Entities\User;
+use Modules\BotQuestion\Entities\BotQuestion;
 use Modules\Category\Entities\FeaturedCategory;
 use Modules\City\Entities\City;
 use Modules\Estate\Entities\Estate;
@@ -61,6 +62,30 @@ use Modules\Setting\Services\SettingsService;
 // Route::get('qr-code', function () {
 //     dd(create_qr_code('bac3812a-c58c-4ac4-8de5-32b62cb22656'));
 // });
+Route::get('insert-bot-questions', function () {
+    BotQuestion::insert([
+        [
+            'question' => 'ماذا ترغب ان توفر لك منصة عقاراتكم ؟',
+            'type' => 'select',
+            'content' => 'type'
+        ],
+        [
+            'question' => 'ما العقار الذي تريد البحث عنه ؟',
+            'type' => 'select',
+            'content' => 'category'
+        ],
+        [
+            'question' => 'ما المدينة التي ان ترغب ان تسكن فيها ؟',
+            'type' => 'text',
+            'content' => 'city'
+        ],
+        [
+            'question' => 'ما هي واجهة المدينة التي ترغب ان تسكن فيها ؟',
+            'type' => 'select',
+            'content' => 'neighborhood'
+        ],
+    ]);
+});
 // Route::get('test', function () {
 //     $cities = City::select(['id', 'name'])->get();
 //     $featuredCategories = [];
