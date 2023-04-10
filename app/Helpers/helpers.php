@@ -175,7 +175,7 @@ if (!function_exists('get_owner_name')) {
 if (!function_exists('get_whatsapp_number')) {
     function get_whatsapp_number(User $user)
     {
-        if ($user->type == 'customer')
+        if ($user->type == 'owner')
             return $user->phone;
         // if ($user->type == 'customer' || $user->type == 'admin') {
         if ($user->type == 'admin') {
