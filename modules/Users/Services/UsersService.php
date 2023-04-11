@@ -34,7 +34,7 @@ class UsersService
     }
     public function getCustomers()
     {
-        return $this->get('customer')->paginate(15);
+        return $this->get('owner')->paginate(15);
     }
     public function getCompanies()
     {
