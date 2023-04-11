@@ -37,8 +37,8 @@ class DashboardController extends Controller
 
         if (!isset($adTypeCount['sell']))
             $adTypeCount['sell'] = ['ads_count' => 0];
-        if (!isset($adsCountType['customer']))
-            $adsCountType['customer'] = [
+        if (!isset($adsCountType['owner']))
+            $adsCountType['owner'] = [
                 'ads_count' => 0
             ];
         if (!isset($adsCountType['admin']))
@@ -53,7 +53,9 @@ class DashboardController extends Controller
             $adsCountType['marketer'] = [
                 'ads_count' => 0
             ];
-        $totalAds = $adsCountType['company']['ads_count'] + $adsCountType['marketer']['ads_count'] + $adsCountType['customer']['ads_count'] + $adsCountType['admin']['ads_count'];
+        $totalAds = $adsCountType['company']['ads_count'] + $adsCountType['marketer']['ads_count'] + $adsCountType['owner']['ads_count'] + $adsCountType['admin']['ads_count'];
+        if ($totalAds == 0)
+            $totalAds = 1;
         $auctionsCount = Auction::closed(0)->count(['id']);
         $marketers = MarketerProfile::count();
         $companies = CompanyProfile::count();
