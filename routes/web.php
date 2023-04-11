@@ -11,8 +11,10 @@ use Illuminate\Support\Arr;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Route;
+use Modules\Ad\Entities\AdType;
 use Modules\Auction\Entities\Auction;
 use Modules\Auth\Entities\User;
+use Modules\BotQuestion\Entities\BotQuestion;
 use Modules\Category\Entities\FeaturedCategory;
 use Modules\City\Entities\City;
 use Modules\Estate\Entities\Estate;
@@ -33,77 +35,135 @@ use Modules\Setting\Services\SettingsService;
 |
 */
 
-Route::get('test', function () {
-    $cities = City::select(['id', 'name'])->get();
-    $featuredCategories = [];
-    $neighborhoods = [];
-    foreach ($cities as $city) {
-        $neighborhoods[] = [
-            'city_id' => $city->id,
-            'name' => 'شمال ' . $city->name,
-        ];
-        $neighborhoods[] = [
-            'city_id' => $city->id,
-            'name' => 'شرق ' . $city->name,
-        ];
-        $neighborhoods[] = [
-            'city_id' => $city->id,
-            'name' => 'غرب ' . $city->name,
-        ];
-        $neighborhoods[] = [
-            'city_id' => $city->id,
-            'name' => 'جنوب ' . $city->name,
-        ];
-        $neighborhoods[] = [
-            'city_id' => $city->id,
-            'name' => 'وسط ' . $city->name,
-        ];
-        $featuredCategories[] = [
-            'title' => 'فلل للبيع',
-            'city_id' => $city->id,
-            'category_id' => 1,
-            'background' => 'default/categories/1.png',
-            'type' => 'sell'
-        ];
-        $featuredCategories[] = [
-            'title' => 'شقق للبيع',
-            'city_id' => $city->id,
-            'category_id' => 2,
-            'background' => 'default/categories/2.png',
-            'type' => 'sell'
-        ];
-        $featuredCategories[] = [
-            'title' => 'استراحات للبيع',
-            'city_id' => $city->id,
-            'category_id' => 6,
-            'background' => 'default/categories/3.png',
-            'type' => 'sell'
-        ];
-        $featuredCategories[] = [
-            'title' => 'فلل للبيع',
-            'city_id' => $city->id,
-            'category_id' => 8,
-            'background' => 'default/categories/4.png',
-            'type' => 'sell'
-        ];
-    }
-    DB::table('neighborhoods')->insert($neighborhoods);
-    DB::table('featured_categories')->insert($featuredCategories);
-    // Estate::select(['id'])->with(['media'])->chunk(100, function ($estates) {
-    //     $formattedImages = [];
-    //     foreach ($estates as $estate) {
-    //         $imageCover = (array)$estate->media->where('type', 'image')->first();
+// Route::get('change-users-roles', function () {
+//     User::where('type', 'customer')->update(['type' => 'owner']);
+//     User::role('customer')->get()->each(function ($user) {
+//         $user->removeRole('customer');
+//         $user->assignRole('owner');
+//     });
+// });
+// Route::get('ad-types', function () {
+//     AdType::insert([
+//         [
+//             'name' => 'بيع',
+//             'type' => 'sell',
+//         ],
+//         [
+//             'name' => 'يومي',
+//             'type' => 'rent',
+//         ],
+//         [
+//             'name' => 'شهري',
+//             'type' => 'rent',
+//         ],
+//         [
+//             'name' => 'سنوي',
+//             'type' => 'rent',
+//         ],
+//     ]);
+// });
+// Route::get('add-ad-type', function () {
+//     DB::table('ads')->where('type', 'sell')->update(['ad_type_id' => 1]);
+//     DB::table('ads')->where('type', 'rent')->update(['ad_type_id' => 4]);
+// });
+// Route::get('qr-code', function () {
+//     dd(create_qr_code('bac3812a-c58c-4ac4-8de5-32b62cb22656'));
+// });
+// Route::get('insert-bot-questions', function () {
+//     BotQuestion::insert([
+//         [
+//             'question' => 'ماذا ترغب ان توفر لك منصة عقاراتكم ؟',
+//             'type' => 'select',
+//             'content' => 'type'
+//         ],
+//         [
+//             'question' => 'ما العقار الذي تريد البحث عنه ؟',
+//             'type' => 'select',
+//             'content' => 'category'
+//         ],
+//         [
+//             'question' => 'ما المدينة التي ان ترغب ان تسكن فيها ؟',
+//             'type' => 'text',
+//             'content' => 'city'
+//         ],
+//         [
+//             'question' => 'ما هي واجهة المدينة التي ترغب ان تسكن فيها ؟',
+//             'type' => 'select',
+//             'content' => 'neighborhood'
+//         ],
+//     ]);
+// });
+// Route::get('test', function () {
+//     $cities = City::select(['id', 'name'])->get();
+//     $featuredCategories = [];
+//     $neighborhoods = [];
+//     foreach ($cities as $city) {
+//         $neighborhoods[] = [
+//             'city_id' => $city->id,
+//             'name' => 'شمال ' . $city->name,
+//         ];
+//         $neighborhoods[] = [
+//             'city_id' => $city->id,
+//             'name' => 'شرق ' . $city->name,
+//         ];
+//         $neighborhoods[] = [
+//             'city_id' => $city->id,
+//             'name' => 'غرب ' . $city->name,
+//         ];
+//         $neighborhoods[] = [
+//             'city_id' => $city->id,
+//             'name' => 'جنوب ' . $city->name,
+//         ];
+//         $neighborhoods[] = [
+//             'city_id' => $city->id,
+//             'name' => 'وسط ' . $city->name,
+//         ];
+//         $featuredCategories[] = [
+//             'title' => 'فلل للبيع',
+//             'city_id' => $city->id,
+//             'category_id' => 1,
+//             'background' => 'default/categories/1.png',
+//             'type' => 'sell'
+//         ];
+//         $featuredCategories[] = [
+//             'title' => 'شقق للبيع',
+//             'city_id' => $city->id,
+//             'category_id' => 2,
+//             'background' => 'default/categories/2.png',
+//             'type' => 'sell'
+//         ];
+//         $featuredCategories[] = [
+//             'title' => 'استراحات للبيع',
+//             'city_id' => $city->id,
+//             'category_id' => 6,
+//             'background' => 'default/categories/3.png',
+//             'type' => 'sell'
+//         ];
+//         $featuredCategories[] = [
+//             'title' => 'فلل للبيع',
+//             'city_id' => $city->id,
+//             'category_id' => 8,
+//             'background' => 'default/categories/4.png',
+//             'type' => 'sell'
+//         ];
+//     }
+//     DB::table('neighborhoods')->insert($neighborhoods);
+//     DB::table('featured_categories')->insert($featuredCategories);
+//     // Estate::select(['id'])->with(['media'])->chunk(100, function ($estates) {
+//     //     $formattedImages = [];
+//     //     foreach ($estates as $estate) {
+//     //         $imageCover = (array)$estate->media->where('type', 'image')->first();
 
-    //         $formattedImages[] = [
-    //             ...$imageCover["\x00*\x00attributes"],
-    //             'is_cover' => true
-    //         ];
-    //     }
-    //     // dd($formattedImages);
-    //     DB::table('estate_media')->upsert($formattedImages, ['id'], ['is_cover']);
-    // });
+//     //         $formattedImages[] = [
+//     //             ...$imageCover["\x00*\x00attributes"],
+//     //             'is_cover' => true
+//     //         ];
+//     //     }
+//     //     // dd($formattedImages);
+//     //     DB::table('estate_media')->upsert($formattedImages, ['id'], ['is_cover']);
+//     // });
 
-});
+// });
 
 // Route::get('seed', function () {
 

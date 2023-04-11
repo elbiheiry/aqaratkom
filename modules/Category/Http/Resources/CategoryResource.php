@@ -19,6 +19,7 @@ class CategoryResource extends JsonResource
             'name' => $this->name,
             'icon' => asset($this->formattedUrl),
             'is_building' => $this->is_building,
+            'is_bedroom_enable' => $this->is_bedroom_enable,
             'is_price_per_meter' => $this->is_price_per_meter
         ];
     }

@@ -26,6 +26,7 @@ class AdShowResource extends JsonResource
                 'price_of_meters' => $this->price_of_meters,
                 'is_dependable' => (bool)$this->is_dependable,
                 'accepted_at'   => $this->formattedAcceptedDate,
+                'subtype'       => $this->subtype
             ];
     }
 }

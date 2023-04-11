@@ -21,7 +21,8 @@ class CompanyProfile extends Model
         'city_id',
         'whatsapp_number',
         'commercial_register_number',
-        'name'
+        'name',
+        'qr_code',
     ];
 
     /**

@@ -53,10 +53,12 @@ class SubscriptionService
     {
         \abort_if(auth()->user()->type != 'company', 404);
         \abort_if(!is_null(auth()->user()->companyProfile), 404);
+        $uuid = Str::uuid();
         $request->merge([
             'logo' => $request->file('image')->store('', ['disk' => 'companies']),
-            'uuid' => Str::uuid(),
+            'uuid' => $uuid,
             'whatsapp_number' => $request->get('whatsapp'),
+            'qr_code' => create_qr_code($uuid)
         ]);
         DB::transaction(function () use ($request) {
             auth()->user()->companyProfile()->create($request->all());

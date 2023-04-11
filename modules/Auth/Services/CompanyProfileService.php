@@ -6,22 +6,40 @@ use Illuminate\Support\Facades\DB;
 use Modules\Auth\Entities\User;
 use Modules\Auth\Http\Requests\Api\RegisterRequest;
 use Illuminate\Support\Str;
+use Modules\Auth\Entities\CompanyProfile;
 use Modules\Auth\Http\Requests\Api\CompanyRequest;
+use Modules\Auth\Http\Requests\Api\UpdateCompanyRequest;
 
 class CompanyProfileService
 {
-    public static function create(CompanyRequest $request, User $user)
+    public static function create(RegisterRequest $request, User $user)
     {
         DB::transaction(function () use ($request, $user) {
-            $user->update(['type' => 'company']);
-            $request->merge([
-                'logo' => $request->file('logo')->store('', ['disk' => 'companies']),
-                'uuid' => Str::uuid(),
+            $uuid
+                = Str::uuid();
+            $data = $request->merge([
+                'commercial_register_number' => '####',
+
+                'uuid' => $uuid,
                 'whatsapp_number' => $user->phone,
-            ]);
-            $user->companyProfile()->create($request->all());
-            $user->removeRole('customer');
+                'qr_code' => create_qr_code($uuid)
+            ])->all();
+            unset($data['logo']);
+            $data['logo'] = $request->file('logo')->store('', ['disk' => 'companies']);
+            $user->companyProfile()->create($data);
             $user->assignRole('company');
+        });
+    }
+    public static function update(UpdateCompanyRequest $request, CompanyProfile $profile)
+    {
+        DB::transaction(function () use ($request, $profile) {
+            if ($request->hasFile('logo')) {
+                $request->merge([
+                    'logo' => $request->file('logo')->store('', ['disk' => 'companies']),
+                ]);
+            }
+            $profile->update($request->all());
+            auth()->user()->update($request->only('name', 'email', 'phone'));
         });
     }
 }

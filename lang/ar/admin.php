@@ -186,4 +186,5 @@ return [
     'normal_price' => ':price ',
     'is_price_per_meter' => 'تفعيل سعر المتر',
     'export' => 'تصدير',
+    'is_bedroom' => 'تفعيل عدد الغرف',
 ];

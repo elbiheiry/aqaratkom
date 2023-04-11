@@ -29,5 +29,6 @@ return [
     'change-profile'               => 'تغيير الحساب',
     'ad-filter'             => 'فلتر الاعلان',
     'ad-filter-age' => 'فلتر عمر العقار',
-    'seo' => 'SEO'
+    'seo' => 'SEO',
+    'bot-question' => 'الاسئلة البوت',
 ];

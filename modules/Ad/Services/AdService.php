@@ -69,7 +69,7 @@ class AdService
     public function getAll()
     {
 
-        $query = Ad::select(['estate_id', 'uuid', 'ads.type', 'views', 'accepted_at', 'price', 'user_id', 'is_dependable'])
+        $query = Ad::select(['estate_id', 'uuid', 'ads.type', 'views', 'accepted_at', 'price', 'user_id', 'is_dependable', 'ad_type_id'])
             ->join('estates', 'estates.id', '=', 'ads.estate_id')
             ->with([
                 'estate' => fn ($query) => $query->select(['id', 'city_id', 'category_id', 'area', 'title', 'address', 'lat', 'long', 'bedroom']),
@@ -135,13 +135,14 @@ class AdService
     {
         return app(Pipeline::class)
             ->send(
-                Ad::select(['estate_id', 'uuid', 'ads.type', 'views', 'accepted_at', 'price', 'status'])
+                Ad::select(['estate_id', 'uuid', 'ads.type', 'views', 'accepted_at', 'price', 'status', 'ad_type_id'])
                     ->join('estates', 'estates.id', '=', 'ads.estate_id')
                     ->with([
                         'estate' => fn ($query) => $query->select(['id', 'city_id', 'category_id', 'area', 'title', 'address', 'lat', 'long', 'bedroom']),
                         'estate.media' => fn ($query) => $query->select(['estate_id', 'url', 'storage_location', 'type']),
                         'estate.category' => fn ($query) => $query->select(['id', 'name']),
                         'estate.city' => fn ($query) => $query->select(['id', 'name']),
+                        'subtype:id,name'
                     ])
                     ->where('user_id', $userID)
                     ->status($status)
@@ -171,6 +172,7 @@ class AdService
             'estate.neighborhood' => fn ($query) => $query->select(['id', 'name']),
             'estate.category' => fn ($query) => $query->select(['id', 'name']),
             'owner' => fn ($query) => $query->select(['id', 'phone', 'name', 'type']),
+            'subtype:id,name'
         ];
     }
     public function loadRelations(Ad &$ad)

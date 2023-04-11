@@ -47,4 +47,5 @@ return [
     'companies' => 'شركات عقارية',
     'ad-filters' => 'فلاتر العقار',
     'seo' => 'SEO',
+    'bot-question' => 'الاسئلة البوت',
 ];

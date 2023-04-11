@@ -3,6 +3,7 @@
 namespace Modules\Users\Transformers;
 
 use Illuminate\Http\Resources\Json\JsonResource;
+use Illuminate\Support\Facades\Storage;
 
 class CompaniesResource extends JsonResource
 {
@@ -17,7 +18,7 @@ class CompaniesResource extends JsonResource
         return [
             'id' => $this->uuid,
             'name' => $this->user?->name ?? $this->name,
-            'logo' => asset($this->logo),
+            'logo' => Storage::disk('companies')->url($this->logo),
         ];
     }
 }

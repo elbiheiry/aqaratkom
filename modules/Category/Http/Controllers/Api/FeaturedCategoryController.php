@@ -11,6 +11,6 @@ class FeaturedCategoryController extends Controller
 {
     public function __invoke()
     {
-        return FeaturedCategoryResource::collection(FeaturedCategoriesService::getAll());
+        return FeaturedCategoryResource::collection(FeaturedCategoriesService::getAll(58));
     }
 }

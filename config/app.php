@@ -19,6 +19,7 @@ return [
 
     'name' => env('APP_NAME', 'Laravel'),
 
+    'is_dev' => env('APP_DEV', false),
     /*
     |--------------------------------------------------------------------------
     | Application Environment

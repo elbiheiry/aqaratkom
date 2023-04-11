@@ -37,6 +37,8 @@ class ProfileController extends Controller
             $request->get('email')
         );
         AuthService::changeProfile($changeProfileDto);
+        if (auth()->user()->type == 'marketer')
+            auth()->user()->marketerProfile->update($request->only('advertisement_number'));
         return JsonResponseMessages::updated();
     }
     public function updateProfileImage(UpdateProfileImageRequest $request)

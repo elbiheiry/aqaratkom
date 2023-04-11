@@ -36,9 +36,7 @@ class AuthService
         ]);
         return DB::transaction(function () use ($request) {
             $data = $request->all();
-            if ($request->get('type') == 'company') {
-                $data['type'] = 'customer';
-            }
+
             if ($request->file('profile')) {
                 $data['profile'] = $request->file('profile')->store('', ['disk' => 'profile']);
             }
@@ -50,6 +48,9 @@ class AuthService
                     'whatsapp_number' => $request->get('phone'),
                 ]);
                 MarketerProfileService::create($request, $user);
+            }
+            if ($request->get('type') == 'company') {
+                CompanyProfileService::create($request, $user);
             }
             $user->refresh();
             return $user;
@@ -111,9 +112,14 @@ class AuthService
             $verificationCode->phone = $phone;
             return $verificationCode;
         }
-        $code = rand(123456, 999999);
-        // $code = 111111;
-        MsegatService::sendOTP($phone, $code);
+        if (config('app.is_dev')) {
+            $code = 111111;
+        } else {
+            $code = rand(123456, 999999);
+            // $code = 111111;
+            MsegatService::sendOTP($phone, $code);
+        }
+
         return VerificationCode::create([
             'phone' => $phone,
             // 'otp' => rand(123456, 999999),
