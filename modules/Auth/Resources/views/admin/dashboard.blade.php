@@ -96,7 +96,7 @@
                     <div class="mt-8">
                         <div class="flex items-center">
                             <div class="w-2 h-2 bg-primary rounded-full mr-3"></div>
-                            <span class="truncate">{{ __('admin.users.owners') }}</span> <span
+                            <span class="truncate">{{ __('admin.users.customers') }}</span> <span
                                 class="font-medium xl:ml-auto">{{ round((($adsCountType['admin']['ads_count'] + $adsCountType['owner']['ads_count']) / $totalAds) * 100) }}%</span>
                         </div>
                         <div class="flex items-center mt-4">
