@@ -55,7 +55,7 @@ class UsersService
             return $this->prepareCompanyQuery($query);
         if ($roleName == 'marketer')
             return $this->prepareMarketerQuery($query);
-        if ($roleName == 'customer')
+        if ($roleName == 'owner')
             return $query;
     }
     private function prepareAdminQuery($query)
