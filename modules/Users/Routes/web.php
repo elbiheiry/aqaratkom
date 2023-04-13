@@ -48,6 +48,7 @@ Route::prefix('dashboard')->name('dashboard.')
                 ->parameter('company', 'user')
                 ->except(['create', 'store', 'show']);
             Route::post('send-topic', [OwnersController::class, 'sendTopic'])->name('send-topic');
+            Route::post('send-message', [CustomersController::class, 'sendMessage'])->name('send-message');
             Route::get('/owner-export', [OwnersController::class, 'exportExcel'])->name('owner.export');
             Route::get('/customer-export', [CustomersController::class, 'exportExcel'])->name('customer.export');
         });
