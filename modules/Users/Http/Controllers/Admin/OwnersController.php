@@ -1,0 +1,75 @@
+<?php
+
+namespace Modules\Users\Http\Controllers\Admin;
+
+use App\DataTransferObjects\FCMDTO;
+use App\Exports\CustomersExport;
+use App\Exports\OwnersExport;
+use App\Helpers\FCMHelper;
+use Illuminate\Contracts\Support\Renderable;
+use Illuminate\Http\Request;
+use Illuminate\Routing\Controller;
+use Modules\Auth\Entities\User;
+use Modules\Users\Http\Requests\SendTopicRequest;
+use Modules\Users\Http\Requests\UpdateCustomerRequest;
+use Modules\Users\Services\UsersService;
+
+class OwnersController extends Controller
+{
+    /**
+     * Display a listing of the resource.
+     * @return Renderable
+     */
+    public function index()
+    {
+        $usersService = new UsersService();
+        $customers = $usersService->getOwners();
+        return view('users::owners.index', compact('customers'));
+    }
+    /**
+     * Show the form for editing the specified resource.
+     * @param int $id
+     * @return Renderable
+     */
+    public function edit(User $user)
+    {
+        return view('users::owners.edit', compact('user'));
+    }
+
+    /**
+     * Update the specified resource in storage.
+     * @param Request $request
+     * @param int $id
+     * @return Renderable
+     */
+    public function update(UpdateCustomerRequest $request, User $user)
+    {
+        $user->update($request->validated());
+        return success_update('owner.index');
+    }
+
+    /**
+     * Remove the specified resource from storage.
+     * @param int $id
+     * @return Renderable
+     */
+    public function destroy(User $user)
+    {
+        $user->delete();
+        return \success_delete('owner.index');
+    }
+    public function sendTopic(SendTopicRequest $request)
+    {
+        $dto = new FCMDTO(
+            title: $request->get('title'),
+            body: $request->get('description'),
+            topic: "topic",
+        );
+        FCMHelper::sendTopic($dto);
+        return redirect()->back();
+    }
+    public function exportExcel()
+    {
+        return \Excel::download(new OwnersExport, 'owners.xlsx');
+    }
+}

@@ -22,6 +22,7 @@ return [
     'subcategories' => 'الاقسام الفرعية',
     'customer_messages' => 'رسائل العملاء',
     'customers' => 'العملاء',
+    'owners' => 'ملاك العقار',
     'users' => 'المستخدمين',
     'customers' => 'العملاء',
     'roles' => 'الادوار',

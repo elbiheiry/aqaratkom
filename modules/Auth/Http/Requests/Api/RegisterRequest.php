@@ -65,7 +65,7 @@ class RegisterRequest extends FormRequest
                 'digits:6'
             ],
             'mobile_token' => [
-                'sometimes',
+                'nullable',
                 'string',
                 'min:8',
                 'max:200',
