@@ -23,6 +23,7 @@ return [
     'ad-requests'           => 'طلبات العقار',
     'package'               => 'باقات',
     'customer'              => 'عملاء',
+    'owner'              => 'ملاك العقار',
     'marketer'              => 'مسوق عقاري',
     'company'               => 'شركة عقارية',
     'change-password'       => 'تغيير كلمة المرور',

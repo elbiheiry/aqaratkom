@@ -5,6 +5,7 @@ namespace Modules\Users\Http\Controllers\Admin;
 use App\DataTransferObjects\FCMDTO;
 use App\Exports\CustomersExport;
 use App\Helpers\FCMHelper;
+use App\Notifications\SendMessageUserNotification;
 use Illuminate\Contracts\Support\Renderable;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
@@ -65,6 +66,13 @@ class CustomersController extends Controller
             topic: "topic",
         );
         FCMHelper::sendTopic($dto);
+        return redirect()->back();
+    }
+    public function sendMessage(Request $request)
+    {
+
+        $user = User::firstWhere('uuid', $request->get('user_id'));
+        $user->notify(new SendMessageUserNotification($user->mobile_token, $request->get('title'), $request->get('description')));
         return redirect()->back();
     }
     public function exportExcel()

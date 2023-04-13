@@ -17,6 +17,7 @@ use Modules\Auth\Entities\User;
 use Modules\Users\Http\Controllers\Admin\AdminController;
 use Modules\Users\Http\Controllers\Admin\CompaniesController;
 use Modules\Users\Http\Controllers\Admin\CustomersController;
+use Modules\Users\Http\Controllers\Admin\OwnersController;
 use Modules\Users\Http\Controllers\Admin\MarketersController;
 use Modules\Users\Http\Controllers\Admin\RolesController;
 use Modules\Users\Http\Controllers\Front\CompaniesController as FrontCompaniesController;
@@ -34,6 +35,9 @@ Route::prefix('dashboard')->name('dashboard.')
             Route::resource('role', RolesController::class);
         });
         Route::middleware('permission:manage-users')->group(function () {
+            Route::resource('owner', OwnersController::class)
+                ->parameter('owner', 'user')
+                ->except(['create', 'store', 'show']);
             Route::resource('customer', CustomersController::class)
                 ->parameter('customer', 'user')
                 ->except(['create', 'store', 'show']);
@@ -43,7 +47,9 @@ Route::prefix('dashboard')->name('dashboard.')
             Route::resource('company', CompaniesController::class)
                 ->parameter('company', 'user')
                 ->except(['create', 'store', 'show']);
-            Route::post('send-topic', [CustomersController::class, 'sendTopic'])->name('send-topic');
+            Route::post('send-topic', [OwnersController::class, 'sendTopic'])->name('send-topic');
+            Route::post('send-message', [CustomersController::class, 'sendMessage'])->name('send-message');
+            Route::get('/owner-export', [OwnersController::class, 'exportExcel'])->name('owner.export');
             Route::get('/customer-export', [CustomersController::class, 'exportExcel'])->name('customer.export');
         });
         Route::post('user/{user}/toggle-block', function (User $user) {

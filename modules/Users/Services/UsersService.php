@@ -32,9 +32,13 @@ class UsersService
     {
         return $this->get('admin')->paginate(15);
     }
-    public function getCustomers()
+    public function getOwners()
     {
         return $this->get('owner')->paginate(15);
+    }
+    public function getCustomers()
+    {
+        return $this->get('customer')->paginate(15);
     }
     public function getCompanies()
     {
@@ -55,8 +59,11 @@ class UsersService
             return $this->prepareCompanyQuery($query);
         if ($roleName == 'marketer')
             return $this->prepareMarketerQuery($query);
-        if ($roleName == 'owner')
-            return $query;
+        // if ($roleName == 'owner')
+        //     return $query;
+        // if ($roleName == 'customer')
+        //     return $query;
+        return $query;
     }
     private function prepareAdminQuery($query)
     {

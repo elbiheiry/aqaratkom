@@ -20,12 +20,14 @@
                 'side-menu',
                 'side-menu--active' =>
                     request()->routeIs('dashboard.admin.*') ||
+                    request()->routeIs('dashboard.owner.*') ||
                     request()->routeIs('dashboard.customer.*') ||
                     request()->routeIs('dashboard.marketer.*') ||
                     request()->routeIs('dashboard.company.*') ||
                     request()->routeIs('dashboard.role.*'),
                 ' side-menu--open' =>
                     request()->routeIs('dashboard.admin.*') ||
+                    request()->routeIs('dashboard.owner.*') ||
                     request()->routeIs('dashboard.customer.*') ||
                     request()->routeIs('dashboard.marketer.*') ||
                     request()->routeIs('dashboard.company.*') ||
@@ -44,12 +46,22 @@
             <ul @class([
                 'side-menu__sub-open' =>
                     request()->routeIs('dashboard.admin.*') ||
+                    request()->routeIs('dashboard.owner.*') ||
                     request()->routeIs('dashboard.customer.*') ||
                     request()->routeIs('dashboard.marketer.*') ||
                     request()->routeIs('dashboard.company.*') ||
                     request()->routeIs('dashboard.role.*'),
             ])>
 
+                <li>
+                    <a href="{{ route('dashboard.owner.index') }}" @class([
+                        'side-menu',
+                        'side-menu--active' => request()->routeIs('dashboard.owner.index'),
+                    ])>
+                        <div class="side-menu__icon"> <i data-feather="user"></i> </div>
+                        <div class="side-menu__title"> {{ __('sidebar.owners') }} </div>
+                    </a>
+                </li>
                 <li>
                     <a href="{{ route('dashboard.customer.index') }}" @class([
                         'side-menu',
