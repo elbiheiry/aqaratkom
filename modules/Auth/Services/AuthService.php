@@ -79,11 +79,9 @@ class AuthService
             // Revoke old token
             // $user = User::where('phone', $credentials['phone'])->first();
             $user->update(['mobile_token' => $mobileToken]);
-            $user->tokens()->where('name', 'access token')->delete();
-            return $user;
         }
-
-        return true;
+        $user->tokens()->where('name', 'access token')->delete();
+        return $user;
     }
 
     /**
