@@ -155,6 +155,8 @@ if (!function_exists('generate_uuid')) {
 if (!function_exists('get_contact_number')) {
     function get_contact_number(User $user)
     {
+        if (!auth('sanctum')->check())
+            return ' ';
         // if ($user->type == 'customer' || $user->type == 'admin') {
         if ($user->type == 'admin') {
             return SettingsService::getContactPhone();
@@ -176,7 +178,8 @@ if (!function_exists('get_whatsapp_number')) {
     function get_whatsapp_number(User $user)
     {
 
-
+        if (!auth('sanctum')->check())
+            return ' ';
         // if ($user->type == 'customer' || $user->type == 'admin') {
         if ($user->type == 'admin') {
             return SettingsService::getContactPhone();
