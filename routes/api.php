@@ -77,7 +77,10 @@ Route::get('/v1/commission-settings', function () {
     $formattedSettings = [];
     $settings = SettingsService::getCommissionSettings();
     foreach ($settings as $setting) {
-        $formattedSettings[$setting['key']] = $setting['value'];
+        if ($setting['key'] == 'advertisement_rules') {
+            $formattedSettings[$setting['key']] = json_decode($setting['value']);
+        } else
+            $formattedSettings[$setting['key']] = $setting['value'];
     }
     return response()->json([
         'data' => $formattedSettings,
