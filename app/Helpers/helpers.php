@@ -1,5 +1,6 @@
 <?php
 
+use App\DataTransferObjects\QrcodeDto;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\App;
 use Illuminate\Support\Facades\Session;
@@ -224,14 +225,14 @@ if (!function_exists('module_path')) {
 }
 
 if (!function_exists('create_qr_code')) {
-    function create_qr_code(string $id)
+
+    function create_qr_code(QrcodeDto $dto)
     {
         $image = QrCode::format('png')
             ->size(200)
-            ->generate(route('front.companies.show', ['company' => $id]));
-
+            ->generate($dto->route);
         $qrcode = Str::random(40) . '.png';
-        Storage::disk('companies')->put($qrcode, $image);
+        Storage::disk($dto->disk)->put($qrcode, $image);
         return $qrcode;
     }
 }

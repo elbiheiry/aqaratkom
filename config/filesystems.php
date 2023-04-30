@@ -65,6 +65,13 @@ return [
             'visibility' => 'public',
             'throw' => false,
         ],
+        'marketers' => [
+            'driver' => 'local',
+            'root' => storage_path('app/public/marketers'),
+            'url' => env('APP_URL') . '/storage/marketers',
+            'visibility' => 'public',
+            'throw' => false,
+        ],
         'categories' => [
             'driver' => 'local',
             'root' => storage_path('app/public/categories'),

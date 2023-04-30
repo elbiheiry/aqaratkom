@@ -2,6 +2,7 @@
 
 namespace Modules\Subscription\Services;
 
+use App\DataTransferObjects\QrcodeDto;
 use Exception;
 use Illuminate\Support\Facades\DB;
 use Modules\Auth\Entities\User;
@@ -58,7 +59,10 @@ class SubscriptionService
             'logo' => $request->file('image')->store('', ['disk' => 'companies']),
             'uuid' => $uuid,
             'whatsapp_number' => $request->get('whatsapp'),
-            'qr_code' => create_qr_code($uuid)
+            'qr_code' => create_qr_code(new QrcodeDto(
+                route('front.companies.show', ['company' => $uuid]),
+                'companies'
+            ))
         ]);
         DB::transaction(function () use ($request) {
             auth()->user()->companyProfile()->create($request->all());

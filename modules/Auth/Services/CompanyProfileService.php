@@ -2,6 +2,7 @@
 
 namespace Modules\Auth\Services;
 
+use App\DataTransferObjects\QrcodeDto;
 use Illuminate\Support\Facades\DB;
 use Modules\Auth\Entities\User;
 use Modules\Auth\Http\Requests\Api\RegisterRequest;
@@ -22,7 +23,10 @@ class CompanyProfileService
 
                 'uuid' => $uuid,
                 'whatsapp_number' => $user->phone,
-                'qr_code' => create_qr_code($uuid)
+                'qr_code' => create_qr_code(new QrcodeDto(
+                    route('front.companies.show', ['company' => $uuid]),
+                    'companies'
+                ))
             ])->all();
             unset($data['logo']);
             $data['logo'] = $request->file('logo')->store('', ['disk' => 'companies']);

@@ -15,6 +15,7 @@ class GetCityService
         ?int $cityId = null
     ): City {
         if (!is_null($lat) && !is_null($lng)) {
+
             return static::getCityByGoogleApi($lat, $lng);
         }
         if (!is_null($cityId)) {
@@ -35,19 +36,34 @@ class GetCityService
             'language' => 'ar'
         ])->json();
         $status = $response['status']; //OK
+
         if ($status != 'OK') {
             return static::getDefaultCity();
         }
         $addresses = $response['results'][0]['address_components'];
         $cityName = '';
+        $secondCityName = '';
         foreach ($addresses as $address) {
-            if (in_array('administrative_area_level_2', $address['types']) && in_array('political', $address['types'])) {
+            if (
+                in_array('administrative_area_level_2', $address['types']) &&
+                in_array('political', $address['types'])
+            ) {
                 $cityName = $address['long_name'];
+                break;
+            }
+            if (
+                in_array('locality', $address['types']) &&
+                in_array('political', $address['types'])
+            ) {
+                $secondCityName = $address['long_name'];
                 break;
             }
         }
         if (strlen($cityName)) {
             $city = City::firstWhere('name', 'like', "%$cityName%");
+            return is_null($city) ? static::getDefaultCity() : $city;
+        } else if (strlen($secondCityName)) {
+            $city = City::firstWhere('name', 'like', "%$secondCityName%");
             return is_null($city) ? static::getDefaultCity() : $city;
         } else {
             return static::getDefaultCity();

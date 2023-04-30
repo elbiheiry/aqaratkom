@@ -73,6 +73,13 @@ Route::get('/v1/app-settings', function () {
         'data' => $formattedSettings,
     ]);
 });
+Route::get('/v1/ad-units', function () {
+    return response()->json([
+        'units' => [
+            '1', '2', '3', '4', '5', '6', '7', '8', '9', '10', '10+'
+        ]
+    ]);
+});
 // Route::get('/v1/indicators', function () {
 
 //     return response()->json([

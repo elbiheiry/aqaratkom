@@ -81,6 +81,11 @@ class RegisterRequest extends FormRequest
                 'min:3',
                 'max:120',
             ],
+            'city_id' => [
+                'required_if:type,marketer',
+                'numeric',
+                'exists:cities,id'
+            ],
             // 'whatsapp_number' => [
             //     'required_if:type,marketer,company',
             //     'string',
