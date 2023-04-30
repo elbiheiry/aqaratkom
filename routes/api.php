@@ -73,6 +73,16 @@ Route::get('/v1/app-settings', function () {
         'data' => $formattedSettings,
     ]);
 });
+Route::get('/v1/commission-settings', function () {
+    $formattedSettings = [];
+    $settings = SettingsService::getCommissionSettings();
+    foreach ($settings as $setting) {
+        $formattedSettings[$setting['key']] = $setting['value'];
+    }
+    return response()->json([
+        'data' => $formattedSettings,
+    ]);
+});
 Route::get('/v1/ad-units', function () {
     return response()->json([
         'units' => [

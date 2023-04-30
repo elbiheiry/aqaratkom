@@ -50,4 +50,8 @@ class SettingsService
     {
         return (new self)->getSingle('apis', 'google_map')['value'];
     }
+    public static function getCommissionSettings()
+    {
+        return (new self)->get('advertisement_commission');
+    }
 }
