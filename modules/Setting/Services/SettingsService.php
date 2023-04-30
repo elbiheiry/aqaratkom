@@ -52,6 +52,6 @@ class SettingsService
     }
     public static function getCommissionSettings()
     {
-        return (new self)->get('advertisement_commission');
+        return (new self)->get('advertisement');
     }
 }
