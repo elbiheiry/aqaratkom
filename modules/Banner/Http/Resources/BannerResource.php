@@ -15,7 +15,7 @@ class BannerResource extends JsonResource
     public function toArray($request)
     {
         return [
-            'ad' => $this->ad->shareLink,
+            'ad' => $this->ad->uuid,
             'url' => $this->formattedUrl,
         ];
     }
