@@ -10,7 +10,7 @@ use Modules\Category\Http\Resources\FeaturedCategoryResource;
 use Modules\Category\Services\FeaturedCategoriesService;
 use Modules\City\Entities\City;
 use Modules\City\Transformers\CityShowResource;
-use Modules\Media\Http\Resources\BannerResource;
+use Modules\Banner\Http\Resources\BannerResource;
 use Modules\Neighborhood\Entities\Neighborhood;
 
 class HomeController extends Controller

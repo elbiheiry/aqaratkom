@@ -1,6 +1,6 @@
 <?php
 
-namespace Modules\Media\Http\Resources;
+namespace Modules\Banner\Http\Resources;
 
 use Illuminate\Http\Resources\Json\JsonResource;
 
