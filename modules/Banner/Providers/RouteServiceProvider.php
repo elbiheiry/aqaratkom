@@ -1,6 +1,6 @@
 <?php
 
-namespace Modules\Media\Providers;
+namespace Modules\Banner\Providers;
 
 use Illuminate\Support\Facades\Route;
 use Illuminate\Foundation\Support\Providers\RouteServiceProvider as ServiceProvider;
@@ -12,7 +12,7 @@ class RouteServiceProvider extends ServiceProvider
      *
      * @var string
      */
-    protected $moduleNamespace = 'Modules\Media\Http\Controllers';
+    protected $moduleNamespace = 'Modules\Banner\Http\Controllers';
 
     /**
      * Called before routes are registered.
@@ -49,7 +49,7 @@ class RouteServiceProvider extends ServiceProvider
     {
         Route::middleware('web')
             ->namespace($this->moduleNamespace)
-            ->group(module_path('Media', '/Routes/web.php'));
+            ->group(module_path('Banner', '/Routes/web.php'));
     }
 
     /**
@@ -67,6 +67,6 @@ class RouteServiceProvider extends ServiceProvider
                 // 'auth:sanctum'
             ])
             ->namespace($this->moduleNamespace)
-            ->group(module_path('Media', '/Routes/api.php'));
+            ->group(module_path('Banner', '/Routes/api.php'));
     }
 }

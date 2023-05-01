@@ -1,24 +1,24 @@
 <?php
 
-namespace Modules\Media\Providers;
+namespace Modules\Banner\Providers;
 
 use Illuminate\Support\ServiceProvider;
 use Illuminate\Database\Eloquent\Factory;
-use Modules\Media\Contracts\MediaManagementInterface;
-use Modules\Media\Services\LocalMediaService;
-use Modules\Media\Services\RemoteMediaService;
+use Modules\Banner\Contracts\BannerManagementInterface;
+use Modules\Banner\Services\LocalBannerService;
+use Modules\Banner\Services\RemoteBannerService;
 
-class MediaServiceProvider extends ServiceProvider
+class BannerServiceProvider extends ServiceProvider
 {
     /**
      * @var string $moduleName
      */
-    protected $moduleName = 'Media';
+    protected $moduleName = 'Banner';
 
     /**
      * @var string $moduleNameLower
      */
-    protected $moduleNameLower = 'media';
+    protected $moduleNameLower = 'banner';
 
     /**
      * Boot the application events.
@@ -41,9 +41,6 @@ class MediaServiceProvider extends ServiceProvider
     public function register()
     {
         $this->app->register(RouteServiceProvider::class);
-        $this->app->bind(MediaManagementInterface::class, function ($app) {
-            return config('filesystems.location_storage') == 'local' ? new LocalMediaService() : new RemoteMediaService();
-        });
     }
 
     /**
