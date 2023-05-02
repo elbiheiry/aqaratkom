@@ -17,5 +17,5 @@ use Modules\Banner\Http\Controllers\Admin\BannerController;
 Route::prefix('dashboard')->name('dashboard.')
     ->middleware(['auth', 'role:admin'])
     ->group(function () {
-        Route::resource('banner', BannerController::class)->except(['show', 'update', 'destroy']);
+        Route::resource('banner', BannerController::class)->except(['show', 'update', 'edit']);
     });

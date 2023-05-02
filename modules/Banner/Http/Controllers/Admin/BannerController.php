@@ -48,5 +48,6 @@ class BannerController extends Controller
     public function destroy(Banner $banner)
     {
         $banner->delete();
+        return \success_delete('banner.index');
     }
 }
