@@ -94,7 +94,7 @@
 
         $(".deleteBtn").on("click", function() {
             var id = $(this).data('id');
-            $('#deleteForm').attr('action', `/dashboard/category/${id}`);
+            $('#deleteForm').attr('action', `/dashboard/banner/${id}`);
         });
     </script>
 @endsection
