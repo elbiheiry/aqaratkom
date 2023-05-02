@@ -167,7 +167,7 @@
                 </li>
             </ul>
         </li>
-        <li>
+        {{-- <li>
             <a href="javascript:;" @class([
                 'side-menu',
                 'side-menu--active' =>
@@ -214,7 +214,7 @@
                 <li>
 
             </ul>
-        </li>
+        </li> --}}
         <li>
             <a href="javascript:;" @class([
                 'side-menu',
@@ -223,12 +223,14 @@
                     request()->routeIs('dashboard.ad-report.*') ||
                     request()->routeIs('dashboard.ad.*') ||
                     request()->routeIs('dashboard.ad-filter.*') ||
+                    request()->routeIs('dashboard.ad-request.*') ||
                     request()->routeIs('dashboard.ad-requests.*'),
                 ' side-menu--open' =>
                     request()->routeIs('dashboard.ad-visit.*') ||
                     request()->routeIs('dashboard.ad-report.*') ||
                     request()->routeIs('dashboard.ad.*') ||
                     request()->routeIs('dashboard.ad-filter.*') ||
+                    request()->routeIs('dashboard.ad-request.*') ||
                     request()->routeIs('dashboard.ad-requests.*'),
             ])>
                 <div class="side-menu__icon">
@@ -247,6 +249,7 @@
                     request()->routeIs('dashboard.ad-report.*') ||
                     request()->routeIs('dashboard.ad.*') ||
                     request()->routeIs('dashboard.ad-filter.*') ||
+                    request()->routeIs('dashboard.ad-request.*') ||
                     request()->routeIs('dashboard.ad-requests.*'),
             ])>
 
@@ -266,6 +269,15 @@
                     ])>
                         <div class="side-menu__icon"> <i data-feather="map-pin"></i> </div>
                         <div class="side-menu__title"> {{ __('sidebar.ad-requests') }} </div>
+                    </a>
+                </li>
+                <li>
+                    <a href="{{ route('dashboard.ad-request.index') }}" @class([
+                        'side-menu',
+                        'side-menu--active' => request()->routeIs('dashboard.ad-request.*'),
+                    ])>
+                        <div class="side-menu__icon"> <i data-feather="map-pin"></i> </div>
+                        <div class="side-menu__title"> {{ __('sidebar.ad-request') }} </div>
                     </a>
                 </li>
                 <li>
@@ -306,6 +318,17 @@
                 <div class="side-menu__icon"> <i data-feather="box"></i> </div>
                 <div class="side-menu__title">
                     {{ __('sidebar.packages') }}
+                </div>
+            </a>
+        </li>
+        <li>
+            <a href="{{ route('dashboard.banner.index') }}" @class([
+                'side-menu',
+                'side-menu--active' => request()->routeIs('dashboard.banner.*'),
+            ])>
+                <div class="side-menu__icon"> <i data-feather="box"></i> </div>
+                <div class="side-menu__title">
+                    {{ __('sidebar.banners') }}
                 </div>
             </a>
         </li>

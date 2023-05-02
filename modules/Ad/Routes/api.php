@@ -33,3 +33,4 @@ Route::middleware('auth:sanctum')->prefix('user')->name('user.')->group(function
     Route::delete('ad/{ad}/media/{media}', [AdUserController::class, 'deleteMedia']);
     Route::post('ad/{ad}/refresh', [AdUSerController::class, 'refresh']);
 });
+Route::get('ad-search', [AdController::class, 'search'])->name('ad.search');

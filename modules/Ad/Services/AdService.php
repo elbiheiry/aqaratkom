@@ -109,6 +109,23 @@ class AdService
             ->thenReturn()
             ->orderByDesc('ads.accepted_at');
     }
+    public function search()
+    {
+        $query = Ad::select(['estate_id', 'uuid', 'ads.id', 'accepted_at'])
+            ->join('estates', 'estates.id', '=', 'ads.estate_id')
+            ->with([
+                'estate' => fn ($query) => $query->select(['id', 'area', 'title']),
+            ])
+            ->where('status', AdStatusEnum::APPROVED);
+        return app(Pipeline::class)
+            ->send($query)
+            ->through([
+                Search::class,
+            ])
+            ->thenReturn()
+            ->orderByDesc('ads.accepted_at');
+    }
+
     public  function getAdminAll()
     {
         return app(Pipeline::class)

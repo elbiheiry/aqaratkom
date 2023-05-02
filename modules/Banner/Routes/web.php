@@ -11,6 +11,11 @@
 |
 */
 
-Route::prefix('media')->group(function() {
-    Route::get('/', 'MediaController@index');
-});
+use Illuminate\Support\Facades\Route;
+use Modules\Banner\Http\Controllers\Admin\BannerController;
+
+Route::prefix('dashboard')->name('dashboard.')
+    ->middleware(['auth', 'role:admin'])
+    ->group(function () {
+        Route::resource('banner', BannerController::class)->except(['show', 'update', 'destroy']);
+    });

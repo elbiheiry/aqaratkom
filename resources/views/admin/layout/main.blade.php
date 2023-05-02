@@ -1,5 +1,7 @@
 @extends('admin.layout.base')
-
+@push('stylesStack')
+    <link href="https://cdn.jsdelivr.net/npm/tom-select@2.2.2/dist/css/tom-select.css" rel="stylesheet">
+@endpush
 @section('body')
 
     <body class="py-5">

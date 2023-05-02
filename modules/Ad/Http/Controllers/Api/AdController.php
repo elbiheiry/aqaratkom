@@ -23,6 +23,15 @@ class AdController extends Controller
     public function __construct(private AdService $adService)
     {
     }
+    public function search()
+    {
+        return $this->adService->search()->limit(50)->get()->map(function ($ad) {
+            return [
+                'id' => $ad->id,
+                'title' => $ad->estate->title
+            ];
+        });
+    }
     /**
      * Display a listing of the resource.
      * @return Renderable

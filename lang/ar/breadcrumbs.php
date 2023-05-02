@@ -32,4 +32,6 @@ return [
     'ad-filter-age' => 'فلتر عمر العقار',
     'seo' => 'SEO',
     'bot-question' => 'الاسئلة البوت',
+    'ad-request' => 'الاعلان بواسطة عقاراتكم',
+    'banner' => 'بانر',
 ];

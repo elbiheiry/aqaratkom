@@ -1,6 +1,6 @@
 <?php
 
-namespace Modules\Banner\Http\Controllers;
+namespace Modules\Banner\Http\Controllers\Admin;
 
 use Illuminate\Contracts\Support\Renderable;
 use Illuminate\Http\Request;
@@ -19,6 +19,12 @@ class BannerController extends Controller
 
     public function index()
     {
+        $banners = Banner::with('ad:estate_id,id', 'ad.estate:id,title')->latest()->paginate(15);
+        return view('banner::index', compact('banners'));
+    }
+    public function create()
+    {
+        return view('banner::create');
     }
     /**
      * Store a newly created resource in storage.
@@ -31,6 +37,7 @@ class BannerController extends Controller
             'url' => $request->file('image')->store('', ['disk' => 'banners']),
             'ad_id' => $request->ad_id
         ]);
+        return \success_add('banner.index');
     }
 
     /**
