@@ -131,6 +131,9 @@ class AdUserController extends Controller
     {
         \abort_if($ad->user_id != auth()->id(), 404);
         \abort_if($media->estate_id != $ad->estate_id, 404);
+        if (EstateMedia::where('estate_id', $media->estate_id) - 1 < 2) {
+            throw new AdMediaMustBeAddedException();
+        }
         $media->delete();
         return JsonResponseMessages::deleted();
     }
