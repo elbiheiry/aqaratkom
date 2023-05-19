@@ -176,9 +176,10 @@ if (!function_exists('get_owner_name')) {
     }
 }
 if (!function_exists('get_whatsapp_number')) {
-    function get_whatsapp_number(User $user)
+    function get_whatsapp_number($user)
     {
-
+        if (is_null($user))
+            return '';
         if (!auth('sanctum')->check())
             return ' ';
         // if ($user->type == 'customer' || $user->type == 'admin') {

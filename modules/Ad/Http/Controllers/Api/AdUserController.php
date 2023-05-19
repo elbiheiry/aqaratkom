@@ -112,6 +112,8 @@ class AdUserController extends Controller
     public function destroy(Ad $ad)
     {
         $this->adService->isAdOwner($ad);
+        $ad->visits()->delete();
+        $ad->reports()->delete();
         $ad->delete();
         return JsonResponseMessages::deleted();
     }
