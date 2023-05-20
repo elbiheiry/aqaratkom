@@ -44,9 +44,11 @@ return [
     'reports' => 'ابلاغ عن العقارات',
     'visits' => 'زيارات العقار',
     'ad-requests' => 'طلبات العقارات',
+    'ad-request' => 'الاعلان بواسطة عقاراتكم',
     'marketers' => 'مسوقين عقاريين',
     'companies' => 'شركات عقارية',
     'ad-filters' => 'فلاتر العقار',
     'seo' => 'SEO',
     'bot-question' => 'الاسئلة البوت',
+    'banners' => 'بانر',
 ];

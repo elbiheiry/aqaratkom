@@ -274,6 +274,9 @@ return [
         'details' => 'تفاصيل العقار',
         'price_of_meters' => 'سعر المتر',
         'question' => 'السؤال',
+        'units_number' => 'عدد الوحدات',
+        'notes' => 'ملاحظات',
+        'ad' => 'الاعلان',
     ],
 
 ];

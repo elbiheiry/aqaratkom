@@ -2,6 +2,7 @@
 
 namespace Modules\Auth\Services;
 
+use App\DataTransferObjects\QrcodeDto;
 use App\Exceptions\InvalidOtpException;
 use App\Exceptions\OldPasswordIsInvalidException;
 use App\Exceptions\UserCredentialsAreWrong;
@@ -46,6 +47,10 @@ class AuthService
             if ($request->get('type') == 'marketer') {
                 $request->merge([
                     'whatsapp_number' => $request->get('phone'),
+                    'qr_code' => \create_qr_code(new QrcodeDto(
+                        route('front.marketer.show', ['marketer' => $user->uuid]),
+                        'marketers'
+                    ))
                 ]);
                 MarketerProfileService::create($request, $user);
             }

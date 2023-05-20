@@ -1,6 +1,7 @@
 <?php
 
 use App\DataTransferObjects\FCMDTO;
+use App\DataTransferObjects\QrcodeDto;
 use App\Helpers\FCMHelper;
 use App\Helpers\PriceFormatter;
 use App\Http\Controllers\DarkModeController;
@@ -22,6 +23,7 @@ use Modules\Estate\Entities\EstateAttribute;
 use Modules\Neighborhood\Entities\Neighborhood;
 use Modules\SEO\Entities\SEO;
 use Modules\SEO\Services\SeoService;
+use Modules\Setting\Entities\Settings;
 use Modules\Setting\Services\SettingsService;
 
 /*
@@ -291,3 +293,37 @@ Route::get('/.well-known/apple-app-site-association', function () {
 Route::get('/', [FrontEndController::class, 'home'])->name('front.index');
 Route::get('/page/{page}', [FrontEndController::class, 'policy'])->name('front.policy');
 Route::view('landing-social', 'social');
+
+Route::get('update-marketers', function () {
+    $marketers = User::role('marketer')->get();
+    foreach ($marketers as $marketer) {
+        $marketer->marketerProfile()->update([
+            'qr_code' => create_qr_code(
+                new QrcodeDto(
+                    route('front.marketer.show', ['marketer' => $marketer->uuid]),
+                    'marketers'
+                )
+            )
+        ]);
+    }
+});
+
+Route::get('update-settings', function () {
+    Settings::create([
+        'key' => 'advertisement_commission',
+        'value' => 2.5,
+        'group' => 'advertisement',
+    ]);
+    Settings::create([
+        'key' => 'advertisement_rules',
+        'value' => json_encode([
+            'يتم ارسال فريق تصوير متخصص من قبل منصات عقارتكم لتصوير العقار وعرض جميع تفاصيل العقار',
+            'تصميم فيديو احترافي مع تسجيل صوتي لترويج العقار علي منصات السوشيال ميديا',
+            'أضافة صور العقار وتفاصيل علي العقار علي منصات السوشيال ميديا (تطبيق عقارتكم - الانستجرام - تويتر - سناب شات )',
+            'إطلاق حملات إعلانية ممولة للعقار علي جوجل ادز ومنصات التواصل الاجتماعي',
+            'الرد علي استفسارات العملاء بخصوص العقار من قبل فريق مبيعات عقارتكم',
+            'ارسال مندوب مع المشتري لمعاينة موقع العقار'
+        ]),
+        'group' => 'advertisement'
+    ]);
+});

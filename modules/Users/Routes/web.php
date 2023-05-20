@@ -61,3 +61,6 @@ Route::prefix('dashboard')->name('dashboard.')
 
 Route::get('company', [FrontCompaniesController::class, 'index'])->name('front.companies');
 Route::get('company/{company}', [FrontCompaniesController::class, 'show'])->name('front.companies.show');
+Route::get('marketer/{marketer}', function (User $marketer) {
+    abort_if(!$marketer->hasRole('marketer'), 404);
+})->name('front.marketer.show');

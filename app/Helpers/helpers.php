@@ -1,5 +1,6 @@
 <?php
 
+use App\DataTransferObjects\QrcodeDto;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\App;
 use Illuminate\Support\Facades\Session;
@@ -175,9 +176,10 @@ if (!function_exists('get_owner_name')) {
     }
 }
 if (!function_exists('get_whatsapp_number')) {
-    function get_whatsapp_number(User $user)
+    function get_whatsapp_number($user)
     {
-
+        if (is_null($user))
+            return '';
         if (!auth('sanctum')->check())
             return ' ';
         // if ($user->type == 'customer' || $user->type == 'admin') {
@@ -224,14 +226,14 @@ if (!function_exists('module_path')) {
 }
 
 if (!function_exists('create_qr_code')) {
-    function create_qr_code(string $id)
+
+    function create_qr_code(QrcodeDto $dto)
     {
         $image = QrCode::format('png')
             ->size(200)
-            ->generate(route('front.companies.show', ['company' => $id]));
-
+            ->generate($dto->route);
         $qrcode = Str::random(40) . '.png';
-        Storage::disk('companies')->put($qrcode, $image);
+        Storage::disk($dto->disk)->put($qrcode, $image);
         return $qrcode;
     }
 }

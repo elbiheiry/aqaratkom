@@ -4,6 +4,7 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 use Modules\Ad\Http\Controllers\Api\AdFilterController;
 use Modules\Ad\Http\Controllers\Api\AdController;
+use Modules\Ad\Http\Controllers\Api\AdRequestController;
 use Modules\Ad\Http\Controllers\Api\AdTypeController;
 use Modules\Ad\Http\Controllers\Api\AdUserController;
 
@@ -24,6 +25,7 @@ Route::get('ad-filters', AdFilterController::class);
 Route::post('ad/{ad}/report', [AdController::class, 'report']);
 Route::post('ad/{ad}/visit', [AdController::class, 'visit']);
 Route::get('ad-types', AdTypeController::class);
+Route::post('ad-request', AdRequestController::class)->middleware('auth:sanctum');
 Route::middleware('auth:sanctum')->prefix('user')->name('user.')->group(function () {
     Route::apiResource('ad', AdUserController::class);
     Route::post('ad/{ad}/active', [AdUserController::class, 'active']);
@@ -31,3 +33,4 @@ Route::middleware('auth:sanctum')->prefix('user')->name('user.')->group(function
     Route::delete('ad/{ad}/media/{media}', [AdUserController::class, 'deleteMedia']);
     Route::post('ad/{ad}/refresh', [AdUSerController::class, 'refresh']);
 });
+Route::get('ad-search', [AdController::class, 'search'])->name('ad.search');

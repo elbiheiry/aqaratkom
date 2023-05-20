@@ -1,0 +1,30 @@
+<?php
+
+namespace Modules\Auth\Transformers;
+
+use Illuminate\Http\Resources\Json\JsonResource;
+use Illuminate\Support\Facades\Storage;
+
+class MarketersResource extends JsonResource
+{
+    public static $wrap = null;
+
+    /**
+     * Transform the resource into an array.
+     *
+     * @param  \Illuminate\Http\Request
+     * @return array
+     */
+    public function toArray($request)
+    {
+        return [
+            'id' => $this->uuid,
+            'name' => $this->name,
+            'phone' => $this->phone,
+            'profile' => $this->formattedProfile,
+            'whatsapp_number' => $this->whatsapp_number ?? $this->phone,
+            'advertisement_number' => $this->advertisement_number,
+            'qr_code' => Storage::disk('marketers')->url($this->qr_code),
+        ];
+    }
+}

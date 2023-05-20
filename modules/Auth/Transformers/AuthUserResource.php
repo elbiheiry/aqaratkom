@@ -4,6 +4,7 @@ namespace Modules\Auth\Transformers;
 
 use Illuminate\Http\Resources\Json\JsonResource;
 use Illuminate\Support\Carbon;
+use Illuminate\Support\Facades\Storage;
 use Modules\Users\Transformers\CompanyShowResource;
 
 class AuthUserResource extends JsonResource
@@ -30,6 +31,7 @@ class AuthUserResource extends JsonResource
         ];
         if ($this->type == 'marketer') {
             $data['advertisement_number'] = $this->marketerProfile->advertisement_number;
+            $data['qr_code'] = Storage::disk('marketers')->url($this->marketerProfile->qr_code);
         }
         if ($this->type == 'company') {
             $data['company_profile'] = new CompanyShowResource($this->companyProfile);

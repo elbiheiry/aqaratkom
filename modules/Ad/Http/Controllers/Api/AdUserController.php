@@ -112,6 +112,8 @@ class AdUserController extends Controller
     public function destroy(Ad $ad)
     {
         $this->adService->isAdOwner($ad);
+        $ad->visits()->delete();
+        $ad->reports()->delete();
         $ad->delete();
         return JsonResponseMessages::deleted();
     }
@@ -131,6 +133,9 @@ class AdUserController extends Controller
     {
         \abort_if($ad->user_id != auth()->id(), 404);
         \abort_if($media->estate_id != $ad->estate_id, 404);
+        if (EstateMedia::where('estate_id', $media->estate_id)->count() - 1 < 2) {
+            throw new AdMediaMustBeAddedException();
+        }
         $media->delete();
         return JsonResponseMessages::deleted();
     }

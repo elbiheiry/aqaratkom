@@ -73,6 +73,26 @@ Route::get('/v1/app-settings', function () {
         'data' => $formattedSettings,
     ]);
 });
+Route::get('/v1/commission-settings', function () {
+    $formattedSettings = [];
+    $settings = SettingsService::getCommissionSettings();
+    foreach ($settings as $setting) {
+        if ($setting['key'] == 'advertisement_rules') {
+            $formattedSettings[$setting['key']] = json_decode($setting['value']);
+        } else
+            $formattedSettings[$setting['key']] = $setting['value'];
+    }
+    return response()->json([
+        'data' => $formattedSettings,
+    ]);
+});
+Route::get('/v1/ad-units', function () {
+    return response()->json([
+        'units' => [
+            '1', '2', '3', '4', '5', '6', '7', '8', '9', '10', '10+'
+        ]
+    ]);
+});
 // Route::get('/v1/indicators', function () {
 
 //     return response()->json([
