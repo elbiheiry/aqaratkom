@@ -22,9 +22,9 @@ class MarketersResource extends JsonResource
             'name' => $this->name,
             'phone' => $this->phone,
             'profile' => $this->formattedProfile,
-            'whatsapp_number' => $this->marketerProfile->whatsapp_number ?? $this->phone,
-            'advertisement_number' => $this->marketerProfile->advertisement_number,
-            'qr_code' => Storage::disk('marketers')->url($this->marketerProfile->qr_code),
+            'whatsapp_number' => $this->whatsapp_number ?? $this->phone,
+            'advertisement_number' => $this->advertisement_number,
+            'qr_code' => Storage::disk('marketers')->url($this->qr_code),
         ];
     }
 }
