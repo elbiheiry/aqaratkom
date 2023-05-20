@@ -17,7 +17,7 @@ class MarketersFilterRequest extends FormRequest
     public function rules()
     {
         return [
-            'search' => 'nullable|string|min:3|max:120',
+            'search' => 'nullable|string|min:1|max:120',
             'city' => 'nullable|numeric|exists:cities,id',
 
         ];
