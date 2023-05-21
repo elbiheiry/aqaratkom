@@ -20,6 +20,7 @@
                     <tr>
                         <th class="text-center whitespace-nowrap">{{ __('validation.attributes.name') }}</th>
                         <th class="text-center whitespace-nowrap">{{ __('validation.attributes.city') }}</th>
+                        <th class="text-center whitespace-nowrap">{{ __('validation.attributes.category') }}</th>
                         <th class="text-center whitespace-nowrap">{{ __('admin.actions') }}</th>
                     </tr>
                 </thead>
@@ -32,6 +33,9 @@
                             </td>
                             <td class="w-40">
                                 {{ $category->city->name }}
+                            </td>
+                            <td class="w-40">
+                                {{ $category->category->name }}
                             </td>
                             <td class="table-report__action w-56">
                                 <div class="flex justify-center items-center">
