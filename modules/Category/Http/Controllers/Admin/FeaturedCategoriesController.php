@@ -23,7 +23,8 @@ class FeaturedCategoriesController extends Controller
     public function index(CityFilterRequest $request)
     {
         $categories = app(Pipeline::class)
-            ->send(FeaturedCategory::select(['id', 'title']))
+            ->send(FeaturedCategory::select(['id', 'title', 'city_id', 'category_id'])
+                ->with(['city:name,id', 'category:name,id']))
             ->through([
                 Search::class,
             ])
