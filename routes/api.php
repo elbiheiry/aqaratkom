@@ -12,6 +12,8 @@ use Modules\Estate\DataTransferObject\EstateDto;
 use Modules\Estate\Entities\Estate;
 use Modules\Estate\Services\EstateService;
 use Illuminate\Support\Str;
+use Modules\Category\Entities\FeaturedCategory;
+use Modules\City\Entities\City;
 use Modules\Setting\Services\SettingsService;
 
 /*
@@ -100,3 +102,22 @@ Route::get('/v1/ad-units', function () {
 //         'url' => "",
 //     ]);
 // });
+
+Route::post('v1/add-feature-category', function (Request $request) {
+    $image = upload_image($request->file('background'), 'categories');
+
+    $data = $request->only(['title', 'category_id', 'type']);
+    $cities = City::select(['id'])->get();
+    $formattedCategories = [];
+    foreach ($cities as $city) {
+        $formattedCategories[] = [
+            'title' => $data['title'],
+            'category_id' => $data['category_id'],
+            'type' => $data['type'],
+            'city_id' => $city->id,
+            'background' => $image
+        ];
+    }
+
+    FeaturedCategory::insert($formattedCategories);
+});
