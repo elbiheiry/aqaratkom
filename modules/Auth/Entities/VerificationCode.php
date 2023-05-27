@@ -16,5 +16,5 @@ class VerificationCode extends Model
         'otp' => 'integer'
     ];
 
-    const EXPIRY = 3;
+    const EXPIRY = 30;
 }
