@@ -36,7 +36,7 @@ class CompaniesController extends Controller
     {
 
         $company->load(['user' => fn ($query) => $query->select(['id', 'name', 'phone', 'type', 'profile'])]);
-        $adService = new AdService();
+        // $adService = new AdService();
         // $ads = $adService->getUserAds($company->user_id, 'approved');
         $categories = CategoriesService::getAll();
         $filters = AdFilter::select(['name', 'group', 'values'])->get()->groupBy('group')->toArray();

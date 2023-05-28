@@ -12,8 +12,11 @@
 */
 
 use Illuminate\Support\Facades\Route;
+use Modules\Ad\Entities\AdFilter;
 use Modules\Auth\Entities\CompanyProfile;
 use Modules\Auth\Entities\User;
+use Modules\Category\Services\CategoriesService;
+use Modules\City\Services\CitiesService;
 use Modules\Users\Http\Controllers\Admin\AdminController;
 use Modules\Users\Http\Controllers\Admin\CompaniesController;
 use Modules\Users\Http\Controllers\Admin\CustomersController;
@@ -63,4 +66,9 @@ Route::get('company', [FrontCompaniesController::class, 'index'])->name('front.c
 Route::get('company/{company}', [FrontCompaniesController::class, 'show'])->name('front.companies.show');
 Route::get('marketer/{marketer}', function (User $marketer) {
     abort_if(!$marketer->hasRole('marketer'), 404);
+    $categories = CategoriesService::getAll();
+    $filters = AdFilter::select(['name', 'group', 'values'])->get()->groupBy('group')->toArray();
+    $cities = CitiesService::getAll();
+
+    return view('users::front.marketer-ads', \compact('marketer', 'categories', 'filters', 'cities'));
 })->name('front.marketer.show');
