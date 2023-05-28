@@ -54,7 +54,9 @@ Route::prefix('dashboard')->name('dashboard.')
             Route::post('send-message', [CustomersController::class, 'sendMessage'])->name('send-message');
             Route::get('/owner-export', [OwnersController::class, 'exportExcel'])->name('owner.export');
             Route::get('/customer-export', [CustomersController::class, 'exportExcel'])->name('customer.export');
+            Route::get('/customers-otps', [CustomersController::class, 'otps'])->name('customers-otps.index');
         });
+
         Route::post('user/{user}/toggle-block', function (User $user) {
             $user->is_blocked = !$user->is_blocked;
             $user->save();
