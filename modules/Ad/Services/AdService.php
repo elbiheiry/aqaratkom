@@ -25,6 +25,7 @@ use Modules\Estate\Filters\City;
 use Modules\Estate\Filters\CompanyFilter;
 use Modules\Estate\Filters\Furniture;
 use Modules\Estate\Filters\Map;
+use Modules\Estate\Filters\MarketerFilter;
 use Modules\Estate\Filters\Neighborhood;
 use Modules\Estate\Filters\Prices;
 use Modules\Estate\Filters\Type;
@@ -104,7 +105,8 @@ class AdService
                 Price::class,
                 Recent::class,
                 Map::class,
-                CompanyFilter::class
+                CompanyFilter::class,
+                MarketerFilter::class,
             ])
             ->thenReturn()
             ->orderByDesc('ads.accepted_at');
