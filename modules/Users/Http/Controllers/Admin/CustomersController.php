@@ -10,6 +10,7 @@ use Illuminate\Contracts\Support\Renderable;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 use Modules\Auth\Entities\User;
+use Modules\Auth\Entities\VerificationCode;
 use Modules\Users\Http\Requests\SendTopicRequest;
 use Modules\Users\Http\Requests\UpdateCustomerRequest;
 use Modules\Users\Services\UsersService;
@@ -78,5 +79,14 @@ class CustomersController extends Controller
     public function exportExcel()
     {
         return \Excel::download(new CustomersExport, 'customers.xlsx');
+    }
+
+    public function otps()
+    {
+        // 'phone', $phone
+        $otps = VerificationCode::when(request()->get('search'), function ($query) {
+            $query->where('phone', 'like', '%' . request()->get('search') . '%');
+        })->latest()->paginate();
+        return view('users::otps', compact('otps'));
     }
 }

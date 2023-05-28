@@ -6,7 +6,7 @@
         <div class="container">
             <div class="parent d-flex">
                 <figure class="photo">
-                    <img src="{{ asset($company->logo) }}">
+                    <img src="{{ $company->formattedLogo }}">
                 </figure>
                 <div class="content">
                     <h2>{{ $company->name }}</h2>

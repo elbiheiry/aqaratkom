@@ -6,6 +6,7 @@ use Modules\Auth\Entities\User;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use \Illuminate\Database\Eloquent\Casts\Attribute;
+use Illuminate\Support\Facades\Storage;
 use Modules\City\Entities\City;
 
 class CompanyProfile extends Model
@@ -42,6 +43,17 @@ class CompanyProfile extends Model
     {
         return Attribute::make(
             get: fn ($value, $attributes) => route('share-company', ['company' => $attributes['uuid']]),
+        );
+    }
+    /**
+     * Get the icon url.
+     *
+     * @return \Illuminate\Database\Eloquent\Casts\Attribute
+     */
+    protected function formattedLogo(): Attribute
+    {
+        return Attribute::make(
+            get: fn ($value, $attributes) => Storage::disk('companies')->url($attributes['logo']),
         );
     }
     /**

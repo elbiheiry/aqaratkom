@@ -51,4 +51,5 @@ return [
     'seo' => 'SEO',
     'bot-question' => 'الاسئلة البوت',
     'banners' => 'بانر',
+    'customers-otps' => 'اكواد التحقق للعملاء',
 ];
