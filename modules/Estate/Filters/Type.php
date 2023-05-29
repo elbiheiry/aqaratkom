@@ -16,7 +16,8 @@ class Type
         if (request()->get('type') != null && is_null(request()->get('ad_type'))) {
             $type = request()->get('type');
 
-            return $next($request)->where('ads.type', $type)->where('ads.ad_type_id', $dataTypes[$type]);
+            return $next($request)->where('ads.type', $type);
+            // ->where('ads.ad_type_id', $dataTypes[$type]);
         } else if (!is_null(request()->get('ad_type'))) {
             return $next($request)->where('ads.ad_type_id', request()->get('ad_type'));
         }
