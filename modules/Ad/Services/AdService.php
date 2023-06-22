@@ -2,6 +2,7 @@
 
 namespace Modules\Ad\Services;
 
+use App\Exceptions\AdIsAlreadyFeaturedException;
 use App\Exceptions\AdIsNotApprovedException;
 use App\Exceptions\AdIsNotClosedException;
 use App\Notifications\AdIsAcceptedNotification;
@@ -31,6 +32,8 @@ use Modules\Estate\Filters\Prices;
 use Modules\Estate\Filters\Type;
 use Modules\Estate\Services\EstateService;
 use Modules\Estate\Filters\Search;
+use Modules\Transaction\Entities\Transaction;
+use Illuminate\Support\Str;
 
 class AdService
 {
@@ -67,10 +70,17 @@ class AdService
         return $ad;
     }
 
+    public function createPaymentLink()
+    {
+    }
+    public function paymentCallback()
+    {
+    }
+
+
     public function getAll()
     {
-
-        $query = Ad::select(['estate_id', 'uuid', 'ads.type', 'views', 'accepted_at', 'price', 'user_id', 'is_dependable', 'ad_type_id'])
+        $query = Ad::select(['estate_id', 'uuid', 'ads.type', 'views', 'accepted_at', 'price', 'user_id', 'is_dependable', 'is_featured', 'ad_type_id'])
             ->join('estates', 'estates.id', '=', 'ads.estate_id')
             ->with([
                 'estate' => fn ($query) => $query->select(['id', 'city_id', 'category_id', 'area', 'title', 'address', 'lat', 'long', 'bedroom']),
@@ -154,7 +164,7 @@ class AdService
     {
         return app(Pipeline::class)
             ->send(
-                Ad::select(['estate_id', 'uuid', 'ads.type', 'views', 'accepted_at', 'price', 'status', 'ad_type_id'])
+                Ad::select(['estate_id', 'uuid', 'ads.type', 'views', 'accepted_at', 'price', 'is_dependable', 'is_featured', 'status', 'ad_type_id'])
                     ->join('estates', 'estates.id', '=', 'ads.estate_id')
                     ->with([
                         'estate' => fn ($query) => $query->select(['id', 'city_id', 'category_id', 'area', 'title', 'address', 'lat', 'long', 'bedroom']),
@@ -230,5 +240,24 @@ class AdService
         $this->updateStatus($ad, 'cancelled');
         $ad->owner->notify(new AdIsCancelledNotification($ad->owner->mobile_token));
         $ad->save();
+    }
+    public function isFeatured(Ad $ad)
+    {
+        if ($ad->is_featured && $ad->featured_expires_at->isFuture()) {
+            throw new AdIsAlreadyFeaturedException();
+        }
+    }
+    public function addFeature(Ad $ad)
+    {
+        return Transaction::create([
+            'user_id' => $ad->user_id,
+            'customer_name' => auth()->user()->name,
+            'customer_phone' => auth()->user()->phone,
+            'amount' => 50,
+            'transaction_id' => Str::random(10),
+            'uuid' => Str::uuid(),
+            'transactionable_id' => $ad->id,
+            'transactionable_type' => Ad::class,
+        ]);
     }
 }

@@ -1,6 +1,6 @@
 <?php
 
-namespace Modules\Transaction\Http\Controllers;
+namespace Modules\Transaction\Http\Controllers\Admin;
 
 use Illuminate\Contracts\Support\Renderable;
 use Illuminate\Http\Request;
