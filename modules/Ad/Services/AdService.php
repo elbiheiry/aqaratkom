@@ -89,7 +89,8 @@ class AdService
                 'estate.city' => fn ($query) => $query->select(['id', 'name']),
                 'owner' => fn ($query) => $query->select(['id', 'phone', 'name', 'phone', 'type']),
             ])
-            ->where('status', AdStatusEnum::APPROVED);
+            ->where('status', AdStatusEnum::APPROVED)
+            ->orderByDesc('ads.is_featured');
         if (request()->has('center') && request()->has('second_point')) {
             $center = request()->get('center');
             $lat = $center['lat'];
