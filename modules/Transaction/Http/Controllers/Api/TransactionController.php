@@ -14,6 +14,9 @@ class TransactionController extends Controller
     {
         $transaction = Transaction::find($request->get('id'));
         if ($transaction->transactionable_type == Ad::class) {
+            $transaction->update([
+                'status' => 'approved'
+            ]);
             $transaction->transactionable->is_featured = true;
             $transaction->transactionable->featured_at = now();
             $transaction->transactionable->featured_expires_at = now()->addDays(15);
