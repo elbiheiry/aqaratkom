@@ -7,6 +7,7 @@ use App\Helpers\JsonResponseMessages;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
 use Illuminate\Routing\Controller;
+use Illuminate\Support\Facades\DB;
 use Modules\Ad\DataTransferObject\AdDto;
 use Modules\Ad\Entities\Ad;
 use Modules\Ad\Enums\AdStatusEnum;
@@ -75,6 +76,17 @@ class AdUserController extends Controller
         return new UserAdShowResource($ad);
     }
 
+    public function addFeature(Ad $ad)
+    {
+        return  DB::transaction(function () use ($ad) {
+            $this->adService->isAdOwner($ad);
+            $this->adService->isFeatured($ad);
+            $transaction = $this->adService->addFeature($ad);
+            return response()->json([
+                'url' => route('transaction.callback', ['id' => $transaction->uuid,])
+            ]);
+        });
+    }
     /**
      * Update the specified resource in storage.
      * @param Request $request

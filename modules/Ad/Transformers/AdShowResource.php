@@ -25,6 +25,7 @@ class AdShowResource extends JsonResource
             'price'         => PriceFormatter::format($this->price),
             'price_of_meters' => $this->price_of_meters > 0 ? PriceFormatter::format($this->price_of_meters) : null,
             'is_dependable' => (bool)$this->is_dependable,
+            'is_featured' => (bool)$this->is_featured,
             'is_viewed'     => true,
             'is_favorite' => $this->is_favorite ?? false,
             'accepted_at'   => $this->formattedAcceptedDate,

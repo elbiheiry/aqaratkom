@@ -21,6 +21,7 @@ class AdsResource extends JsonResource
             'id' => $this->uuid,
             'price' => PriceFormatter::format($this->price),
             'type' => $this->type,
+            'is_featured' => (bool)$this->is_featured,
             'subtype'       => $this->subtype->name,
             'views' => $this->views,
             'accepted_at' => $this->formattedAcceptedDate,

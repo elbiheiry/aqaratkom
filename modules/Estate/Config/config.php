@@ -11,7 +11,7 @@ return [
         'estate.category'           => 'required|numeric|exists:categories,id',
         'estate.title'              => 'required|string|min:3|max:50',
         'estate.address'            => 'required|string|min:3|max:120',
-        'estate.description'        => 'required|string|min:3|max:200',
+        'estate.description'        => 'required|string|min:3|max:1000',
         'estate.area'               => 'required|numeric|min:1',
         'estate.lat'                => 'required|numeric|min:-180|max:180',
         'estate.long'               => 'required|numeric|min:-180|max:180',
@@ -21,7 +21,7 @@ return [
         'details.*.value'           => 'required',
     ],
     'media_validation_rule' => [
-        'media'                     => 'required|array|min:2|max:10',
+        'media'                     => 'required|array|min:2|max:15',
         'media.*'                   => 'required|string|uuid|exists:media,uuid',
     ],
     'update_media_validation_rule' => [
