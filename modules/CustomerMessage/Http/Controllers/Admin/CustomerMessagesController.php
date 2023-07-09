@@ -27,6 +27,6 @@ class CustomerMessagesController extends Controller
     public function destroy(CustomerMessage $customer_message)
     {
         $customer_message->delete();
-        return \success_delete('dashboard.customer-message.index');
+        return \success_delete('customer-message.index');
     }
 }
