@@ -22,7 +22,7 @@ class CustomerMessagesController extends Controller
                     ->orWhere('phone', 'like', "%$search%");
             })
             ->paginate(10);
-        return view('customermessage::admin.index', \compact('messages'));
+        return view('customer_message::admin.index', \compact('messages'));
     }
     public function destroy(CustomerMessage $customer_message)
     {
