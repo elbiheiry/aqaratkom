@@ -35,4 +35,5 @@ return [
     'ad-request' => 'الاعلان بواسطة عقاراتكم',
     'banner' => 'بانر',
     'customers-otps' => 'اكواد التحقق للعملاء',
+    'customer-message' => 'الشكاوي والاقتراحات',
 ];
