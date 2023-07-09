@@ -52,4 +52,5 @@ return [
     'bot-question' => 'الاسئلة البوت',
     'banners' => 'بانر',
     'customers-otps' => 'اكواد التحقق للعملاء',
+    'customer-messages' => "الشكاوي والاقتراحات"
 ];
