@@ -343,6 +343,17 @@
             </a>
         </li>
         <li>
+            <a href="{{ route('dashboard.customer-message.index') }}" @class([
+                'side-menu',
+                'side-menu--active' => request()->routeIs('dashboard.customer-message.*'),
+            ])>
+                <div class="side-menu__icon"> <i data-feather="box"></i> </div>
+                <div class="side-menu__title">
+                    {{ __('sidebar.customer-messages') }}
+                </div>
+            </a>
+        </li>
+        <li>
             <a href="{{ route('dashboard.bot-question.index') }}" @class([
                 'side-menu',
                 'side-menu--active' => request()->routeIs('dashboard.bot-question.*'),

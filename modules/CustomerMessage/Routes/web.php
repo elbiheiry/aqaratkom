@@ -10,3 +10,10 @@
 | contains the "web" middleware group. Now create something great!
 |
 */
+
+use Illuminate\Support\Facades\Route;
+use Modules\CustomerMessage\Http\Controllers\Admin\CustomerMessagesController;
+
+Route::prefix('dashboard')->name('dashboard.')->group(function () {
+    Route::resource('customer-message', CustomerMessagesController::class)->only(['index', 'destroy']);
+});
