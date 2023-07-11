@@ -10,7 +10,7 @@ class MarketerProfile extends Model
 {
     use HasFactory;
 
-    protected $fillable = ['whatsapp_number', 'advertisement_number', 'qr_code', 'city_id'];
+    protected $fillable = ['whatsapp_number', 'advertisement_number', 'qr_code', 'city_id', 'advertisement_type'];
 
     /**
      * Get the user that owns the marketer profile.

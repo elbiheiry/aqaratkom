@@ -81,6 +81,7 @@ class RegisterRequest extends FormRequest
                 'min:3',
                 'max:120',
             ],
+            'advertisement_type' => 'nullable|string|in:mediator,advertiser,marketer',
             'city_id' => [
                 'required_if:type,marketer',
                 'numeric',

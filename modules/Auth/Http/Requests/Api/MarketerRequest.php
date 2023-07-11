@@ -35,7 +35,7 @@ class MarketerRequest extends FormRequest
                 'min:3',
                 'max:120',
             ],
-
+            'advertisement_type' => 'nullable|string|in:mediator,advertiser,marketer'
         ];
     }
 
