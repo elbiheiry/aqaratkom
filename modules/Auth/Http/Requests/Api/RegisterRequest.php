@@ -83,7 +83,8 @@ class RegisterRequest extends FormRequest
             ],
             'advertisement_type' => 'nullable|string|in:mediator,advertiser,marketer',
             'city_id' => [
-                'required_if:type,marketer',
+                // 'required_if:type,marketer',
+                'nullable',
                 'numeric',
                 'exists:cities,id'
             ],
