@@ -13,6 +13,7 @@ use Modules\Auction\Entities\Auction;
 use Modules\Auction\Entities\Bid;
 use Modules\Auth\Entities\CompanyProfile;
 use Modules\Auth\Entities\MarketerProfile;
+use Modules\Category\Entities\Category;
 
 class DashboardController extends Controller
 {
@@ -32,6 +33,25 @@ class DashboardController extends Controller
             ->get()
             ->keyBy('ad_type')
             ->toArray();
+        $sellAds = Ad::join('estates', 'estates.id', '=', 'ads.estate_id')
+            ->status('approved')
+            ->where('ads.type', 'sell')
+            ->groupBy('category_id')
+            ->select([DB::raw('Count(ads.id) as ads_count'), 'category_id'])
+            ->get()
+            ->keyBy('category_id')
+            ->toArray();
+
+        $rentAds = Ad::join('estates', 'estates.id', '=', 'ads.estate_id')
+            ->status('approved')
+            ->where('ads.type', 'rent')
+            ->groupBy('category_id')
+            ->select([DB::raw('Count(ads.id) as ads_count'), 'category_id'])
+            ->get()
+            ->keyBy('category_id')
+            ->toArray();
+        $categories = Category::select(['id', 'name'])->get();
+
         if (!isset($adTypeCount['rent']))
             $adTypeCount['rent'] = ['ads_count' => 0];
 
@@ -68,6 +88,18 @@ class DashboardController extends Controller
             ->latest()
             ->limit(6)
             ->get();
-        return view('auth::admin.dashboard', compact('adsCount', 'auctionsCount', 'companies', 'marketers', 'adsCountType', 'totalAds', 'adTypeCount', 'latestAds'));
+        return view('auth::admin.dashboard', compact(
+            'adsCount',
+            'auctionsCount',
+            'companies',
+            'marketers',
+            'adsCountType',
+            'totalAds',
+            'adTypeCount',
+            'latestAds',
+            'sellAds',
+            'rentAds',
+            'categories',
+        ));
     }
 }
