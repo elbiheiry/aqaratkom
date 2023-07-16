@@ -137,6 +137,61 @@
                     </div>
                 </div>
             </div>
+            <div class="col-span-12 sm:col-span-8 lg:col-span-4 mt-8">
+                <div class="intro-y flex items-center h-10">
+                    <h2 class="text-lg font-medium truncate mr-5">
+                        انواع اعلانات البيع
+                    </h2>
+                </div>
+                <div class="intro-y box p-5 mt-5">
+                    <canvas class="mt-3" id="ad-type-sell" height="300"></canvas>
+                    <div class="mt-8">
+                        @foreach ($categories as $category)
+                            <div class="flex items-center">
+                                <div class="w-2 h-2 bg-secondary rounded-full mr-3"></div>
+                                <span class="truncate">{{ $category->name }}</span>
+                                @isset($sellAds[$category->id])
+                                    <span
+                                        class="font-medium xl:ml-auto">{{ round(($sellAds[$category->id]['ads_count'] / $adTypeCount['sell']['ads_count']) * 100) }}%</span>
+                                @else
+                                    <span class="font-medium xl:ml-auto">0%</span>
+                                @endisset
+
+                            </div>
+                        @endforeach
+
+
+                    </div>
+                </div>
+            </div>
+            <div class="col-span-12 sm:col-span-8 lg:col-span-4 mt-8">
+                <div class="intro-y flex items-center h-10">
+                    <h2 class="text-lg font-medium truncate mr-5">
+                        انواع اعلانات الايجار
+                    </h2>
+                </div>
+                <div class="intro-y box p-5 mt-5">
+                    <canvas class="mt-3" id="ad-type-rent" height="300"></canvas>
+                    <div class="mt-8">
+                        @foreach ($categories as $category)
+                            <div class="flex items-center">
+                                <div class="w-2 h-2 bg-secondary rounded-full mr-3"></div>
+
+                                <span class="truncate">{{ $category->name }}</span>
+                                @isset($rentAds[$category->id])
+                                    <span
+                                        class="font-medium xl:ml-auto">{{ round(($rentAds[$category->id]['ads_count'] / $adTypeCount['rent']['ads_count']) * 100) }}%</span>
+                                @else
+                                    <span class="font-medium xl:ml-auto">0%</span>
+                                @endisset
+
+                            </div>
+                        @endforeach
+
+
+                    </div>
+                </div>
+            </div>
             <!-- END: Weekly Top Seller -->
 
         </div>
@@ -206,6 +261,110 @@
                     hoverBackgroundColor: [
                         "#1E40AF",
                         "#F9802C",
+                    ],
+                    borderWidth: 5,
+                    borderColor: "#FFFFFF",
+                }, ],
+            },
+            options: {
+                legend: {
+                    display: false,
+                },
+            },
+        });
+        ctx = $("#ad-type-sell")[0].getContext("2d");
+        myPieChart = new Chart(ctx, {
+            type: "doughnut",
+            data: {
+                labels: [
+                    @foreach ($categories as $category)
+                        "{{ $category->name }}",
+                    @endforeach
+                ],
+                datasets: [{
+                    data: [
+                        @foreach ($categories as $category)
+                            @if (isset($sellAds[$category->id]))
+
+                                {{ $sellAds[$category->id]['ads_count'] }},
+                            @else
+                                0,
+                            @endif
+                        @endforeach
+                    ],
+                    backgroundColor: [
+                        "#1E40AF",
+                        "#F9802C",
+                        "#FAD12B",
+                        "#1E40AF",
+                        "#F9802C",
+                        "#FAD12B",
+                        "#1E40AF",
+                        "#F9802C",
+                        "#FAD12B",
+                    ],
+                    hoverBackgroundColor: [
+                        "#1E40AF",
+                        "#F9802C",
+                        "#FAD12B",
+                        "#1E40AF",
+                        "#F9802C",
+                        "#FAD12B",
+                        "#1E40AF",
+                        "#F9802C",
+                        "#FAD12B",
+                    ],
+                    borderWidth: 5,
+                    borderColor: "#FFFFFF",
+                }, ],
+            },
+            options: {
+                legend: {
+                    display: false,
+                },
+            },
+        });
+        ctx = $("#ad-type-rent")[0].getContext("2d");
+        myPieChart = new Chart(ctx, {
+            type: "doughnut",
+            data: {
+                labels: [
+                    @foreach ($categories as $category)
+                        "{{ $category->name }}",
+                    @endforeach
+                ],
+                datasets: [{
+                    data: [
+                        @foreach ($categories as $category)
+                            @if (isset($rentAds[$category->id]))
+
+                                {{ $rentAds[$category->id]['ads_count'] }},
+                            @else
+                                0,
+                            @endif
+                        @endforeach
+                    ],
+                    backgroundColor: [
+                        "#1E40AF",
+                        "#F9802C",
+                        "#FAD12B",
+                        "#1E40AF",
+                        "#F9802C",
+                        "#FAD12B",
+                        "#1E40AF",
+                        "#F9802C",
+                        "#FAD12B",
+                    ],
+                    hoverBackgroundColor: [
+                        "#1E40AF",
+                        "#F9802C",
+                        "#FAD12B",
+                        "#1E40AF",
+                        "#F9802C",
+                        "#FAD12B",
+                        "#1E40AF",
+                        "#F9802C",
+                        "#FAD12B",
                     ],
                     borderWidth: 5,
                     borderColor: "#FFFFFF",
