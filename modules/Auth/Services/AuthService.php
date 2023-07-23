@@ -111,7 +111,7 @@ class AuthService
     public static function generateOtp($phone)
     {
         $verificationCode = VerificationCode::where('phone', $phone)->latest()->first();
-        if ($verificationCode && now()->isBefore($verificationCode->expire_at)) {
+        if ($verificationCode && now()->diffInSeconds($verificationCode->expire_at) < 30) {
             $verificationCode->phone = $phone;
             return $verificationCode;
         }

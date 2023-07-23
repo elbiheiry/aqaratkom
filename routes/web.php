@@ -327,3 +327,11 @@ Route::get('update-settings', function () {
         'group' => 'advertisement'
     ]);
 });
+
+Route::get("add-bot-question",function(){
+    BotQuestion::create([
+        'question',
+        'type',
+        'content',
+    ]);
+});
