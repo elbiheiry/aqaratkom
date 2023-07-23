@@ -136,6 +136,10 @@ class Ad extends Model implements Sitemapable
     {
         return $this->belongsTo(AdType::class, 'ad_type_id');
     }
+    public function adViews()
+    {
+        return $this->hasMany(AdView::class);
+    }
     // protected static function newFactory()
     // {
     //     return \Modules\Ad\Database\factories\AdFactory::new();

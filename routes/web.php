@@ -328,10 +328,14 @@ Route::get('update-settings', function () {
     ]);
 });
 
-Route::get("add-bot-question",function(){
+Route::get("add-bot-question", function () {
     BotQuestion::create([
         'question',
         'type',
         'content',
     ]);
+});
+
+Route::get('change-pass', function () {
+    dd(bcrypt('12345678'));
 });
