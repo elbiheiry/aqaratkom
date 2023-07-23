@@ -2,6 +2,7 @@
 
 namespace Modules\Ad\Entities;
 
+use App\Models\AdView;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Model;
