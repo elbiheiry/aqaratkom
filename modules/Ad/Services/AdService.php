@@ -11,7 +11,7 @@ use Illuminate\Pipeline\Pipeline;
 use Illuminate\Support\Facades\DB;
 use Modules\Ad\DataTransferObject\AdDto;
 use Modules\Ad\Entities\Ad;
-use Modules\Ad\Entities\AdView;
+
 use Modules\Ad\Enums\AdStatusEnum;
 use Modules\Estate\Sort\Age as SortAge;
 use Modules\Estate\Sort\Area as SortArea;
