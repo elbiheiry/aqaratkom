@@ -16,12 +16,18 @@ class AdShowResource extends JsonResource
      */
     public function toArray($request)
     {
+        $views = 0;
+        if ($this->views - $this->adViews()->count() <= 50) {
+            $views = $this->adViews()->count();
+        } else {
+            $views = $this->views;
+        }
         return [
             'estate'        => new EstateShowResource($this->estate),
             'id'            => $this->uuid,
             'type'          => $this->type,
             'status'        => $this->formattedStatus,
-            'views'         => $this->views,
+            'views'         => $views,
             'price'         => PriceFormatter::format($this->price),
             'price_of_meters' => $this->price_of_meters > 0 ? PriceFormatter::format($this->price_of_meters) : null,
             'is_dependable' => (bool)$this->is_dependable,

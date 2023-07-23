@@ -4,12 +4,13 @@ namespace Modules\Ad\Http\Controllers\Api;
 
 use App\Helpers\FavoriteTrait;
 use App\Helpers\JsonResponseMessages;
+use App\Models\AdView;
 use Illuminate\Contracts\Support\Renderable;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\DB;
 use Modules\Ad\Entities\Ad;
-use Modules\Ad\Entities\AdView;
+
 use Modules\Ad\Http\Requests\AdReportRequest;
 use Modules\Ad\Http\Requests\Api\AdUserFilterRequest;
 use Modules\Ad\Http\Requests\Api\AdVisitRequest;
@@ -47,7 +48,16 @@ class AdController extends Controller
      */
     public function show(Ad $ad)
     {
-
+        $ip = request()->header('x-real-ip');
+        if ($ip) {
+            $adView = AdView::where('ad_id', $ad->id)->where('ip', $ip)->first();
+            if (!$adView) {
+                AdView::create([
+                    'ad_id' => $ad->id,
+                    'ip' => $ip
+                ]);
+            }
+        }
         $ad->views++;
         $ad->save();
         $this->adService->loadRelations($ad);
