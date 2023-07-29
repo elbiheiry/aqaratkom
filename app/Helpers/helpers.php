@@ -156,7 +156,7 @@ if (!function_exists('generate_uuid')) {
 if (!function_exists('get_contact_number')) {
     function get_contact_number(User $user)
     {
-        if (!auth('sanctum')->check())
+        if (!auth('sanctum')->check() && request()->is('api/*'))
             return ' ';
         // if ($user->type == 'customer' || $user->type == 'admin') {
         if ($user->type == 'admin') {
@@ -180,7 +180,7 @@ if (!function_exists('get_whatsapp_number')) {
     {
         if (is_null($user))
             return '';
-        if (!auth('sanctum')->check())
+        if (!auth('sanctum')->check() && request()->is('api/*'))
             return ' ';
         // if ($user->type == 'customer' || $user->type == 'admin') {
         if ($user->type == 'admin') {
