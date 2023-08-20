@@ -25,6 +25,7 @@ class MediaService
             'url' => $link,
             'type' => $this->getType($extension),
             'storage_location' => config('filesystems.location_storage'),
+            'is_converted' => true,
         ]);
     }
     private function getType(string $extension)
