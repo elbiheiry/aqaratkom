@@ -18,7 +18,9 @@ class MediaService
         $extension = $mediaDto->file->getClientOriginalExtension();
         if ($this->getType($extension) == 'image') {
             $img = \Image::make(public_path($link));
-            $img->insert(public_path('watermark.png'), 'bottom-right', 10, 10);
+            $watermark = \Image::make(public_path('watermark.png'));
+            $watermark->resize(230, 100);
+            $img->insert($watermark, 'bottom-right', 10, 10);
             $img->save(public_path($link));
         }
         return Media::create([
