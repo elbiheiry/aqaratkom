@@ -13,17 +13,7 @@ class LocalMediaService implements MediaManagementInterface
     {
         $link = Storage::disk($directoryName)->url($file->store('', ['disk' => $directoryName]));
         $storageLink = str_replace(config('app.url') . '/', '', $link);
-        $img = \Image::make(public_path($storageLink));
 
-
-
-        /* insert watermark at bottom-right corner with 10px offset */
-
-        $img->insert(public_path('watermark.png'), 'bottom-right', 10, 10);
-
-
-
-        $img->save(public_path($storageLink));
         return $storageLink;
     }
     public function delete(string $mediaUrl)
