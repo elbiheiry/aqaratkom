@@ -20,7 +20,7 @@ class MediaService
             $img = \Image::make(public_path($link));
             $watermark = \Image::make(public_path('watermark.png'));
             // $watermark->resize(230, 100);
-            $img->insert($watermark, 'bottom-right', 10, 10);
+            $img->insert($watermark, 'bottom', 10, 10);
             $img->save(public_path($link));
         }
         return Media::create([
