@@ -12,7 +12,9 @@ class LocalMediaService implements MediaManagementInterface
     public function store(UploadedFile $file, string $directoryName)
     {
         $link = Storage::disk($directoryName)->url($file->store('', ['disk' => $directoryName]));
-        return str_replace(config('app.url') . '/', '', $link);
+        $storageLink = str_replace(config('app.url') . '/', '', $link);
+
+        return $storageLink;
     }
     public function delete(string $mediaUrl)
     {

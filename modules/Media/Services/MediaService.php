@@ -16,6 +16,11 @@ class MediaService
     {
         $link = $this->mediaManagementService->store($mediaDto->file, $mediaDto->directory);
         $extension = $mediaDto->file->getClientOriginalExtension();
+        if ($this->getType($extension) == 'image') {
+            $img = \Image::make(public_path($link));
+            $img->insert(public_path('watermark.png'), 'bottom-right', 10, 10);
+            $img->save(public_path($link));
+        }
         return Media::create([
             'url' => $link,
             'type' => $this->getType($extension),
