@@ -16,18 +16,18 @@ class MediaService
     {
         $link = $this->mediaManagementService->store($mediaDto->file, $mediaDto->directory);
         $extension = $mediaDto->file->getClientOriginalExtension();
-        if ($this->getType($extension) == 'image') {
-            $img = \Image::make(public_path($link));
-            $watermark = \Image::make(public_path('watermark.png'));
-            // $watermark->resize(230, 100);
-            $img->insert($watermark, 'bottom', 10, 10);
-            $img->save(public_path($link));
-        }
+        // if ($this->getType($extension) == 'image') {
+        //     $img = \Image::make(public_path($link));
+        //     $watermark = \Image::make(public_path('watermark.png'));
+        //     // $watermark->resize(230, 100);
+        //     $img->insert($watermark, 'center', 10, 10);
+        //     $img->save(public_path($link));
+        // }
         return Media::create([
             'url' => $link,
             'type' => $this->getType($extension),
             'storage_location' => config('filesystems.location_storage'),
-            'is_converted' => true,
+            // 'is_converted' => true,
         ]);
     }
     private function getType(string $extension)
