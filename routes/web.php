@@ -10,6 +10,7 @@ use App\Notifications\AdIsAcceptedNotification;
 use App\Services\MsegatService;
 use Illuminate\Support\Arr;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\File;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Route;
 use Modules\Ad\Entities\AdType;
@@ -20,6 +21,7 @@ use Modules\Category\Entities\FeaturedCategory;
 use Modules\City\Entities\City;
 use Modules\Estate\Entities\Estate;
 use Modules\Estate\Entities\EstateAttribute;
+use Modules\Estate\Entities\EstateMedia;
 use Modules\Neighborhood\Entities\Neighborhood;
 use Modules\SEO\Entities\SEO;
 use Modules\SEO\Services\SeoService;
@@ -338,4 +340,18 @@ Route::get("add-bot-question", function () {
 
 Route::get('change-pass', function () {
     dd(bcrypt('12345678'));
+});
+Route::get('test-media', function () {
+    EstateMedia::query()->chunk(500, function ($media) {
+        $missingFiles = [];
+        foreach ($media as $m) {
+
+            if (!File::exists(\public_path($m->url))) {
+                $missingFiles[] = $m->url;
+            }
+        }
+        if (count($missingFiles)) {
+            File::append(storage_path('app/public/missing_files.txt'), implode("\n", $missingFiles));
+        }
+    });
 });

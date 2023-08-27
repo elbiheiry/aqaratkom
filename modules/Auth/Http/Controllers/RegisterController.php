@@ -26,7 +26,7 @@ class RegisterController extends Controller
      */
     public function store(RegisterRequest $request)
     {
-        Auth::login(AuthService::register($request->credentials()), true);
+        Auth::login(AuthService::register($request), true);
         if (\request()->get('type') == 'customer')
             return redirect()->route('front.index');
         else
