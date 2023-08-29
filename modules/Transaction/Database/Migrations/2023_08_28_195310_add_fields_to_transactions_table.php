@@ -15,15 +15,13 @@ return new class extends Migration
      */
     public function up()
     {
-        Schema::create('transactions', function (Blueprint $table) {
-            $table->id();
+        Schema::table('transactions', function (Blueprint $table) {
             $table->string('service_type');
             $table->json('init_data')->nullable();
             $table->json('response_data')->nullable();
             $table->json('inquiry_data')->nullable();
             $table->removeColumn('data');
             $table->unsignedTinyInteger('payment_method')->default(1);
-            $table->timestamps();
         });
     }
 
