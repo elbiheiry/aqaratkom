@@ -14,6 +14,7 @@ use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\File;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Route;
+use Modules\Ad\Entities\Ad;
 use Modules\Ad\Entities\AdType;
 use Modules\Auction\Entities\Auction;
 use Modules\Auth\Entities\User;
@@ -28,6 +29,8 @@ use Modules\SEO\Entities\SEO;
 use Modules\SEO\Services\SeoService;
 use Modules\Setting\Entities\Settings;
 use Modules\Setting\Services\SettingsService;
+use Modules\Transaction\DTO\PaymentDTO;
+use Modules\Transaction\Enums\PaymentTypeEnum;
 use Modules\Transaction\Services\PaymentService;
 
 /*
@@ -360,5 +363,13 @@ Route::get('test-media', function () {
 
 Route::get('test-payment', function () {
     $service = new PaymentService();
-    dd($service->initiate(100));
+    $dto = new PaymentDTO(
+        paymentType: PaymentTypeEnum::AdFeature,
+        customerName: 'test',
+        customerPhone: '+966555555555',
+        amount: 100,
+        model: Ad::first(),
+        paymentMethodId: 6,
+    );
+    dd($service->createLink($dto));
 });

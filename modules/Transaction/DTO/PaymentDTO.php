@@ -1,17 +1,19 @@
-<?php 
+<?php
 
 namespace Modules\Transaction\DTO;
 
-use Modules\Transaction\Enums\PaymentEnum;
+use Illuminate\Database\Eloquent\Model;
+use Modules\Transaction\Enums\PaymentTypeEnum;
 
-class PaymentDTO {
+class PaymentDTO
+{
     public function __construct(
-        public string $customer_name,
-        public string $customer_phone,
+        public string $customerName,
+        public string $customerPhone,
         public string $amount,
-        public PaymentEnum $payment_type,
-    )
-    {
-        
+        public PaymentTypeEnum $paymentType,
+        public int $paymentMethodId,
+        public Model $model,
+    ) {
     }
 }
