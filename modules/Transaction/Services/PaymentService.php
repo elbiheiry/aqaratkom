@@ -20,9 +20,10 @@ class PaymentService
     public function initiate(float $amount)
     {
         // dd($this->getToken());
-        return Http::post($this->getUrl() . '/v2/InitiatePayment', [
-            "InvoiceAmount" => $amount,
-            "CurrencyIso" => "SAR",
-        ])->json();
+        return Http::withToken($this->getToken())
+            ->post($this->getUrl() . '/v2/InitiatePayment', [
+                "InvoiceAmount" => $amount,
+                "CurrencyIso" => "SAR",
+            ])->json();
     }
 }
