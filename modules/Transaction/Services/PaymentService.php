@@ -2,7 +2,11 @@
 
 namespace Modules\Transaction\Services;
 
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Http;
+use Modules\Transaction\DTO\PaymentDTO;
+use Modules\Transaction\Entities\Transaction;
+use Illuminate\Support\Str;
 
 class PaymentService
 {
@@ -19,11 +23,72 @@ class PaymentService
     }
     public function initiate(float $amount)
     {
-        // dd($this->getToken());
-        return Http::withToken($this->getToken())
+        $response =  Http::withToken($this->getToken())
             ->post($this->getUrl() . '/v2/InitiatePayment', [
                 "InvoiceAmount" => $amount,
                 "CurrencyIso" => "SAR",
-            ])->json();
+            ]);
+        if (!$response->ok())
+            throw new \Exception('Error in initiating payment');
+        $response = $response->json();
+        if ($response['IsSuccess'] != true) {
+            throw new \Exception($response['Message']);
+        }
+        return \collect($response['Data']['PaymentMethods'])->filter(function ($item) {
+            return $item['PaymentCurrencyIso'] == 'SAR';
+        })->map(function ($item) {
+            return [
+                'id' => $item['PaymentMethodId'],
+                'name' => $item['PaymentMethodAr'],
+                'logo' => $item['ImageUrl'],
+            ];
+        })->toArray();
+    }
+    public function createLink(PaymentDTO $dto)
+    {
+        return DB::transaction(function () use ($dto) {
+            $transaction = Transaction::create([
+                'user_id' => auth()->id(),
+                'service_type' => $dto->paymentType,
+                'customer_name' => $dto->customerName,
+                'customer_phone' => $dto->customerPhone,
+                'amount' => $dto->amount,
+                'transaction_id' => Str::random(10),
+                'uuid' => Str::uuid(),
+                'transactionable_id' => $dto->model->id,
+                'transactionable_type' => \get_class($dto->model),
+            ]);
+            $response =  Http::withToken($this->getToken())
+                ->post($this->getUrl() . '/v2/CreatePaymentLink', [
+                    "CustomerName" => $dto->customerName,
+                    "InvoiceValue" => $dto->amount,
+                    "CurrencyIso" => "SAR",
+                    "PaymentMethodId" => $dto->paymentMethodId,
+                    "CallBackUrl" => route('success-payment'),
+                    "ErrorUrl" => route('failed-payment'),
+                    "Language" => "ar",
+                    "UserDefinedField" => $transaction->uuid,
+                    'MobileCountryCode' => '+966',
+                    "CustomerMobile" => \str_replace('+966', $dto->customerPhone, ''),
+                    "InvoiceItems" => [
+                        [
+                            "ItemName" => $dto->paymentType,
+                            "Quantity" => 1,
+                            "UnitPrice" => $dto->amount,
+                        ]
+                    ],
+                ]);
+            if (!$response->ok())
+                throw new \Exception('Error in initiating payment');
+            $response = $response->json();
+            if ($response['IsSuccess'] != true) {
+                throw new \Exception($response['Message']);
+            }
+            $transaction->update([
+                'init_data' => json_encode($response),
+                'transaction_id' => $response['Data']['InvoiceId'],
+            ]);
+            return $response['Data']['PaymentURL'];
+        });
     }
 }

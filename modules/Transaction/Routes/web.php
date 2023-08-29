@@ -11,6 +11,13 @@
 |
 */
 
-Route::prefix('transaction')->group(function() {
+use Illuminate\Support\Facades\Route;
+
+Route::prefix('transaction')->group(function () {
     Route::get('/', 'TransactionController@index');
 });
+
+Route::get('success-payment', function () {
+})->name('success-payment');
+Route::get('failed-payment', function () {
+})->name('failed-payment');
