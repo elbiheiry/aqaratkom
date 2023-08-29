@@ -8,6 +8,7 @@ use App\Http\Controllers\DarkModeController;
 use App\Http\Controllers\FrontEndController;
 use App\Notifications\AdIsAcceptedNotification;
 use App\Services\MsegatService;
+use Faker\Provider\ar_EG\Payment;
 use Illuminate\Support\Arr;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\File;
@@ -27,6 +28,7 @@ use Modules\SEO\Entities\SEO;
 use Modules\SEO\Services\SeoService;
 use Modules\Setting\Entities\Settings;
 use Modules\Setting\Services\SettingsService;
+use Modules\Transaction\Services\PaymentService;
 
 /*
 |--------------------------------------------------------------------------
@@ -354,4 +356,9 @@ Route::get('test-media', function () {
             File::append(storage_path('app/public/missing_files.txt'), implode("\n", $missingFiles));
         }
     });
+});
+
+Route::get('test-payment', function () {
+    $service = new PaymentService();
+    dd($service->initiate(100));
 });

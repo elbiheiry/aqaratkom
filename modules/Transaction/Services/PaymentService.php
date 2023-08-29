@@ -17,11 +17,12 @@ class PaymentService
     {
         return \config('transaction.mode') == 'sandbox' ? \config('transaction.sandbox.url') : \config('transaction.live.url');
     }
-    public function initiate()
+    public function initiate(float $amount)
     {
+
         return Http::post($this->getUrl() . '/v2/InitiatePayment', [
-            "InvoiceAmount",
-            "CurrencyIso",
+            "InvoiceAmount" => $amount,
+            "CurrencyIso" => "SAR",
         ])->json();
     }
 }
