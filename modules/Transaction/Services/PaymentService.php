@@ -59,7 +59,7 @@ class PaymentService
                 'transactionable_type' => \get_class($dto->model),
             ]);
             $response =  Http::withToken($this->getToken())
-                ->post($this->getUrl() . '/v2/CreatePaymentLink', [
+                ->post($this->getUrl() . '/v2/ExecutePayment', [
                     "CustomerName" => $dto->customerName,
                     "InvoiceValue" => $dto->amount,
                     "CurrencyIso" => "SAR",
@@ -78,6 +78,7 @@ class PaymentService
                         ]
                     ],
                 ]);
+
             if (!$response->ok())
                 throw new \Exception('Error in initiating payment');
             $response = $response->json();
