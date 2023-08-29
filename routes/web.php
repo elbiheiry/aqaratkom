@@ -369,7 +369,7 @@ Route::get('test-payment', function () {
         customerPhone: '+966555555555',
         amount: 100,
         model: Ad::first(),
-        paymentMethodId: 14,
+        paymentMethodId: 6,
     );
     dd($service->createLink($dto));
 });
