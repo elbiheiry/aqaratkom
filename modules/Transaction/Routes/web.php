@@ -18,6 +18,8 @@ Route::prefix('transaction')->group(function () {
 });
 
 Route::get('success-payment', function () {
+    dd(request()->all());
 })->name('success-payment');
 Route::get('failed-payment', function () {
+    dd(request()->all());
 })->name('failed-payment');
