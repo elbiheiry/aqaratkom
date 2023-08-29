@@ -28,6 +28,7 @@ class AdDto
             'owner_phone'       => $this->owner->phone,
             'type'              => $this->type,
             'estate_id'         => $this->estateID,
+            'is_request'        => request()->has('is_request') ? 1 : 0
         ];
         $categoryID = request()->get('estate')['category'];
         $isPriceMeters = DB::table('categories')

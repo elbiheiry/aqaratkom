@@ -38,6 +38,7 @@ class Ad extends Model implements Sitemapable
         'is_featured',
         'featured_at',
         'featured_expires_at',
+        'is_request'
     ];
     protected $casts = [
         'status' => AdStatusEnum::class,
