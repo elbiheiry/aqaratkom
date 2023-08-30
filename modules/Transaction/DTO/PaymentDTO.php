@@ -10,7 +10,7 @@ class PaymentDTO
     public function __construct(
         public string $customerName,
         public string $customerPhone,
-        public string $amount,
+        public float $amount,
         public PaymentTypeEnum $paymentType,
         public int $paymentMethodId,
         public Model $model,

@@ -363,6 +363,7 @@ Route::get('test-media', function () {
 
 Route::get('test-payment', function () {
     $service = new PaymentService();
+    // dd($service->initiate(100));
     $dto = new PaymentDTO(
         paymentType: PaymentTypeEnum::AdFeature,
         customerName: 'test',
