@@ -5,6 +5,7 @@ namespace Modules\Transaction\Entities;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Modules\Subscription\Enums\SubscriptionStatusEnum;
+use Modules\Transaction\Enums\PaymentTypeEnum;
 
 class Transaction extends Model
 {
@@ -27,6 +28,9 @@ class Transaction extends Model
         'transactionable_type',
     ];
 
+    protected $casts = [
+        'service_type' => PaymentTypeEnum::class,
+    ];
 
     public function user()
     {

@@ -7,6 +7,7 @@ use Illuminate\Support\Facades\Http;
 use Modules\Transaction\DTO\PaymentDTO;
 use Modules\Transaction\Entities\Transaction;
 use Illuminate\Support\Str;
+use Modules\Transaction\Services\Handlers\BasePaymentHandler;
 
 class PaymentService
 {
@@ -58,6 +59,7 @@ class PaymentService
                 'amount' => $dto->amount,
                 'transaction_id' => Str::random(10),
                 'uuid' => Str::uuid(),
+                'payment_method' => $dto->paymentMethodId,
                 'transactionable_id' => $dto->model->id,
                 'transactionable_type' => \get_class($dto->model),
             ]);
@@ -87,7 +89,7 @@ class PaymentService
                 ]);
 
             if (!$response->ok())
-                throw new \Exception('Error in initiating payment');
+                throw new \Exception('Error in executing payment');
             $response = $response->json();
             if ($response['IsSuccess'] != true) {
                 throw new \Exception($response['Message']);
@@ -96,8 +98,42 @@ class PaymentService
                 'init_data' => json_encode($response),
                 'transaction_id' => $response['Data']['InvoiceId'],
             ]);
-            // return $response['Data']['PaymentURL'];
-            return $response;
+            return $response['Data']['PaymentURL'];
+            // return $response;
         });
+    }
+    public function checkPayment(string $paymentID, string $id): bool
+    {
+        // GetPaymentStatus
+        $response =  Http::withToken($this->getToken())
+            ->withHeaders([
+                'Content-Type' => 'application/json',
+            ])->post($this->getUrl() . '/v2/ExecutePayment', [
+                "Key" => $paymentID,
+                "KeyType" => "PaymentId",
+            ]);
+        if (!$response->ok())
+            throw new \Exception('Error in executing payment');
+        $response = $response->json();
+        if ($response['IsSuccess'] != true) {
+            throw new \Exception($response['Message']);
+        }
+        $transaction = Transaction::where('uuid', $response['Data']['UserDefinedField'])->first();
+        if (!$transaction)
+            throw new \Exception('Transaction not found');
+        DB::transaction(function () use ($response, $transaction, $paymentID, $id) {
+            $transaction->update([
+                'status' => $response['Data']['InvoiceStatus'] == 'Paid' ? 'approved' : 'canceled',
+                'inquiry_data' => json_encode($response),
+                'response_data' => json_encode([
+                    'paymentId' => $paymentID,
+                    'Id' => $id,
+                ]),
+            ]);
+            $handler = BasePaymentHandler::make($transaction->service_type);
+            $handler->handle($transaction->transactionable);
+        });
+        //executing handler
+        return $response['Data']['InvoiceStatus'] == 'Paid';
     }
 }
