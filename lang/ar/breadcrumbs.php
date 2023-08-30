@@ -36,4 +36,5 @@ return [
     'banner' => 'بانر',
     'customers-otps' => 'اكواد التحقق للعملاء',
     'customer-message' => 'الشكاوي والاقتراحات',
+    'transaction' => 'المعاملات المالية',
 ];
