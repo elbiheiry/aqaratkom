@@ -34,18 +34,21 @@ class PaymentService
         if ($response['IsSuccess'] != true) {
             throw new \Exception($response['Message']);
         }
-        return \collect($response['Data']['PaymentMethods'])->filter(function ($item) {
-            return $item['PaymentCurrencyIso'] == 'SAR';
-        })->map(function ($item) {
-            return [
-                'id' => $item['PaymentMethodId'],
-                'name' => $item['PaymentMethodAr'],
-                'logo' => $item['ImageUrl'],
-            ];
-        })->toArray();
+
+        return
+            \collect($response['Data']['PaymentMethods'])->filter(function ($item) {
+                return $item['PaymentCurrencyIso'] == 'SAR';
+            })->map(function ($item) {
+                return [
+                    'id' => $item['PaymentMethodId'],
+                    'name' => $item['PaymentMethodAr'],
+                    'logo' => $item['ImageUrl'],
+                ];
+            })->toArray();
     }
     public function createLink(PaymentDTO $dto)
     {
+
         return DB::transaction(function () use ($dto) {
             $transaction = Transaction::create([
                 'user_id' => auth()->id(),
@@ -58,25 +61,29 @@ class PaymentService
                 'transactionable_id' => $dto->model->id,
                 'transactionable_type' => \get_class($dto->model),
             ]);
+
             $response =  Http::withToken($this->getToken())
+                ->withHeaders([
+                    'Content-Type' => 'application/json',
+                ])
                 ->post($this->getUrl() . '/v2/ExecutePayment', [
                     "CustomerName" => $dto->customerName,
-                    "InvoiceValue" => $dto->amount,
-                    "CurrencyIso" => "SAR",
+                    "InvoiceValue" => (float)$dto->amount,
+                    "DisplayCurrencyIso" => "SAR",
                     "PaymentMethodId" => $dto->paymentMethodId,
                     "CallBackUrl" => route('success-payment'),
                     "ErrorUrl" => route('failed-payment'),
-                    "Language" => "ar",
+                    "Language" => "AR",
                     "UserDefinedField" => $transaction->uuid,
                     'MobileCountryCode' => '+966',
                     "CustomerMobile" => \str_replace('+966', $dto->customerPhone, ''),
-                    "InvoiceItems" => [
-                        [
-                            "ItemName" => $dto->paymentType,
-                            "Quantity" => 1,
-                            "UnitPrice" => $dto->amount,
-                        ]
-                    ],
+                    // "InvoiceItems" => [
+                    //     [
+                    //         "ItemName" => $dto->paymentType,
+                    //         "Quantity" => (float)1,
+                    //         "UnitPrice" => $dto->amount,
+                    //     ]
+                    // ],
                 ]);
 
             if (!$response->ok())
@@ -89,7 +96,8 @@ class PaymentService
                 'init_data' => json_encode($response),
                 'transaction_id' => $response['Data']['InvoiceId'],
             ]);
-            return $response['Data']['PaymentURL'];
+            // return $response['Data']['PaymentURL'];
+            return $response;
         });
     }
 }
