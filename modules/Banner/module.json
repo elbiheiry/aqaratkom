@@ -1,11 +1,11 @@
 {
-    "name": "Media",
-    "alias": "media",
+    "name": "Banner",
+    "alias": "banner",
     "description": "",
     "keywords": [],
     "priority": 0,
     "providers": [
-        "Modules\\Media\\Providers\\MediaServiceProvider"
+        "Modules\\Banner\\Providers\\BannerServiceProvider"
     ],
     "files": []
 }

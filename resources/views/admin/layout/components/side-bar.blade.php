@@ -332,6 +332,17 @@
             </a>
         </li>
         <li>
+            <a href="{{ route('dashboard.transaction.index') }}" @class([
+                'side-menu',
+                'side-menu--active' => request()->routeIs('dashboard.transaction.*'),
+            ])>
+                <div class="side-menu__icon"> <i data-feather="box"></i> </div>
+                <div class="side-menu__title">
+                    {{ __('sidebar.transactions') }}
+                </div>
+            </a>
+        </li>
+        <li>
             <a href="{{ route('dashboard.banner.index') }}" @class([
                 'side-menu',
                 'side-menu--active' => request()->routeIs('dashboard.banner.*'),

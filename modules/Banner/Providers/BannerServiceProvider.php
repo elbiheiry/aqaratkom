@@ -28,7 +28,7 @@ class BannerServiceProvider extends ServiceProvider
     public function boot()
     {
         // $this->registerTranslations();
-        // $this->registerConfig();
+        $this->registerConfig();
         $this->registerViews();
         $this->loadMigrationsFrom(module_path($this->moduleName, '/Database/Migrations'));
     }

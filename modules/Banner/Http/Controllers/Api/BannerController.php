@@ -5,13 +5,13 @@ namespace Modules\Banner\Http\Controllers\Api;
 use Illuminate\Contracts\Support\Renderable;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
-use Modules\Media\DataTransferObject\MediaDto;
+use Modules\Banner\DataTransferObject\BannerDto;
 use Modules\Banner\Entities\Banner;
-use Modules\Media\Entities\Media;
-use Modules\Media\Http\Requests\StoreMediaRequest;
-use Modules\Media\Http\Resources\BannerResource;
-use Modules\Media\Http\Resources\MediaResource;
-use Modules\Media\Services\MediaService;
+
+use Modules\Banner\Http\Requests\StoreBannerRequest;
+use Modules\Banner\Http\Resources\BannerResource;
+
+use Modules\Banner\Services\BannerService;
 
 class BannerController extends Controller
 {
