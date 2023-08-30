@@ -27,4 +27,6 @@ Route::prefix('dashboard/settings/')
         Route::put('auction', 'updateAuction')->name('auction.update');
         Route::get('app', 'appSettings')->name('app.index');
         Route::put('app', 'updateApp')->name('app.update');
+        Route::get('ad-feature', 'adFeatureSettings')->name('ad-feature.index');
+        Route::put('ad-feature', 'updateAdFeature')->name('ad-feature.update');
     });

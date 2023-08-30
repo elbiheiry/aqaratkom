@@ -13,6 +13,7 @@ return [
     'settings-auction'      => 'اعدادات المزادات',
     'settings-contact-us'   => 'اعدادات التواصل',
     'settings-app'          => 'اعدادات التطبيق',
+    'settings-ad-feature'          => 'اعدادات الاعلان المميز',
     'bid-request'           => 'طلبات المزادات',
     'auction'               => 'المزادات',
     'media'                 => 'البوم',

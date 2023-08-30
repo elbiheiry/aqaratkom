@@ -415,12 +415,14 @@
                     request()->routeIs('dashboard.settings-apis.*') ||
                     request()->routeIs('dashboard.settings-app.*') ||
                     request()->routeIs('dashboard.settings-contact-us.*') ||
-                    request()->routeIs('dashboard.settings-auction.*'),
+                    request()->routeIs('dashboard.settings-auction.*') ||
+                    request()->routeIs('dashboard.settings-ad-feature.*'),
                 ' side-menu--open' =>
                     request()->routeIs('dashboard.settings-apis.*') ||
                     request()->routeIs('dashboard.settings-app.*') ||
                     request()->routeIs('dashboard.settings-contact-us.*') ||
-                    request()->routeIs('dashboard.settings-auction.*'),
+                    request()->routeIs('dashboard.settings-auction.*') ||
+                    request()->routeIs('dashboard.settings-ad-feature.*'),
             ])>
                 <div class="side-menu__icon">
                     <i data-feather="layout"></i>
@@ -437,7 +439,8 @@
                     request()->routeIs('dashboard.settings-apis.*') ||
                     request()->routeIs('dashboard.settings-app.*') ||
                     request()->routeIs('dashboard.settings-contact-us.*') ||
-                    request()->routeIs('dashboard.settings-auction.*'),
+                    request()->routeIs('dashboard.settings-auction.*') ||
+                    request()->routeIs('dashboard.settings-ad-feature.*'),
             ])>
 
                 <li>
@@ -475,6 +478,16 @@
                     ])>
                         <div class="side-menu__icon"> <i data-feather="settings"></i> </div>
                         <div class="side-menu__title"> {{ __('breadcrumbs.settings-app') }} </div>
+                    </a>
+                </li>
+                <li>
+                    <a href="{{ route('dashboard.settings-ad-feature.index') }}" @class([
+                        'side-menu',
+                        'side-menu--active' => request()->routeIs(
+                            'dashboard.settings-ad-feature.*'),
+                    ])>
+                        <div class="side-menu__icon"> <i data-feather="settings"></i> </div>
+                        <div class="side-menu__title"> {{ __('breadcrumbs.settings-ad-feature') }} </div>
                     </a>
                 </li>
             </ul>
