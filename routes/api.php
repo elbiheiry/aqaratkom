@@ -3,6 +3,7 @@
 use App\Http\Controllers\HomeController;
 use Illuminate\Http\Request;
 use Illuminate\Support\Arr;
+use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Route;
 use Illuminate\Support\Facades\Storage;
@@ -15,6 +16,7 @@ use Illuminate\Support\Str;
 use Modules\Category\Entities\FeaturedCategory;
 use Modules\City\Entities\City;
 use Modules\Setting\Services\SettingsService;
+use Modules\Transaction\Services\PaymentService;
 
 /*
 |--------------------------------------------------------------------------
@@ -93,6 +95,14 @@ Route::get('/v1/ad-units', function () {
         'units' => [
             '1', '2', '3', '4', '5', '6', '7', '8', '9', '10', '10+'
         ]
+    ]);
+});
+Route::get('/v1/get-payment-methods', function () {
+    return response()->json([
+        'methods' => Cache::remember('payment-methods', 36000, function () {
+            $service = new PaymentService();
+            return $service->initiate(10);
+        }),
     ]);
 });
 // Route::get('/v1/indicators', function () {
