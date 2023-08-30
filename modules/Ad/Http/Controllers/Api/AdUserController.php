@@ -11,6 +11,7 @@ use Illuminate\Support\Facades\DB;
 use Modules\Ad\DataTransferObject\AdDto;
 use Modules\Ad\Entities\Ad;
 use Modules\Ad\Enums\AdStatusEnum;
+use Modules\Ad\Http\Requests\AdFeatureRequest;
 use Modules\Ad\Http\Requests\Api\AdFilterRequest;
 use Modules\Ad\Http\Requests\Api\AdRequest;
 use Modules\Ad\Http\Requests\Api\AdUpdateRequest;
@@ -20,6 +21,10 @@ use Modules\Ad\Transformers\User\AdShowResource as UserAdShowResource;
 use Modules\Ad\Transformers\User\AdsResource;
 use Modules\Estate\DataTransferObject\EstateDto;
 use Modules\Estate\Entities\EstateMedia;
+use Modules\Setting\Services\SettingsService;
+use Modules\Transaction\DTO\PaymentDTO;
+use Modules\Transaction\Enums\PaymentTypeEnum;
+use Modules\Transaction\Services\PaymentService;
 
 class AdUserController extends Controller
 {
@@ -76,14 +81,24 @@ class AdUserController extends Controller
         return new UserAdShowResource($ad);
     }
 
-    public function addFeature(Ad $ad)
+    public function addFeature(AdFeatureRequest $request, Ad $ad)
     {
-        return  DB::transaction(function () use ($ad) {
+        return  DB::transaction(function () use ($ad, $request) {
             $this->adService->isAdOwner($ad);
             $this->adService->isFeatured($ad);
-            $transaction = $this->adService->addFeature($ad);
+            $paymentService = new PaymentService();
+            $paymentDto = new PaymentDTO(
+                auth()->user()->name,
+                auth()->user()->phone,
+                (float)SettingsService::getSingle('ad_feature', 'ad-feature-price')['value'],
+                PaymentTypeEnum::AdFeature,
+                $request->get('payment_method'),
+                $ad
+            );
+            $link = $paymentService->createLink($paymentDto);
+            // $transaction = $this->adService->addFeature($ad);
             return response()->json([
-                'url' => route('transaction.callback', ['id' => $transaction->uuid,])
+                'url' => $link
             ]);
         });
     }

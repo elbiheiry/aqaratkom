@@ -34,6 +34,7 @@ use Modules\Estate\Services\EstateService;
 use Modules\Estate\Filters\Search;
 use Modules\Transaction\Entities\Transaction;
 use Illuminate\Support\Str;
+use Modules\Setting\Services\SettingsService;
 
 class AdService
 {
@@ -68,13 +69,6 @@ class AdService
         });
         $this->loadRelations($ad);
         return $ad;
-    }
-
-    public function createPaymentLink()
-    {
-    }
-    public function paymentCallback()
-    {
     }
 
 
@@ -250,15 +244,11 @@ class AdService
     }
     public function addFeature(Ad $ad)
     {
-        return Transaction::create([
-            'user_id' => $ad->user_id,
-            'customer_name' => auth()->user()->name,
-            'customer_phone' => auth()->user()->phone,
-            'amount' => 50,
-            'transaction_id' => Str::random(10),
-            'uuid' => Str::uuid(),
-            'transactionable_id' => $ad->id,
-            'transactionable_type' => Ad::class,
+        $days = (int)SettingsService::getSingle('ad_feature', 'ad-feature-time')['value'];
+        $ad->update([
+            'is_featured' => true,
+            'featured_at' => now(),
+            'featured_expires_at' => now()->addDays($days)
         ]);
     }
 }

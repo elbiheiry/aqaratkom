@@ -31,6 +31,10 @@
                                         <input id="validation-form-1" type="file" name="{{ $key }}"
                                             class="form-control" placeholder="" accept="image/*">
                                         <img src="{{ asset($setting['value']) }}" width="100" height=100 />
+                                    @elseif($type == 'ad-feature')
+                                        <input id="validation-form-1" type="number" name="{{ $key }}"
+                                            class="form-control" placeholder="" min="0" required
+                                            value="{{ $setting['value'] }}">
                                     @else
                                         <input id="validation-form-1" type="text" name="{{ $key }}"
                                             class="form-control" placeholder="" minlength="3" maxlength="120" required
