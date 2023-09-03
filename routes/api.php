@@ -3,6 +3,7 @@
 use App\Http\Controllers\HomeController;
 use Illuminate\Http\Request;
 use Illuminate\Support\Arr;
+use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Route;
 use Illuminate\Support\Facades\Storage;
@@ -15,6 +16,7 @@ use Illuminate\Support\Str;
 use Modules\Category\Entities\FeaturedCategory;
 use Modules\City\Entities\City;
 use Modules\Setting\Services\SettingsService;
+use Modules\Transaction\Services\PaymentService;
 
 /*
 |--------------------------------------------------------------------------
@@ -30,35 +32,35 @@ use Modules\Setting\Services\SettingsService;
 Route::middleware('auth:sanctum')->get('/user', function (Request $request) {
     return $request->user();
 });
-Route::post('insert-users', function (Request $request) {
-    DB::transaction(function () use ($request) {
-        $users = $request->users;
-        foreach ($users as $usr) {
+// Route::post('insert-users', function (Request $request) {
+//     DB::transaction(function () use ($request) {
+//         $users = $request->users;
+//         foreach ($users as $usr) {
 
-            $user = User::create(Arr::only($usr, [
-                'name',
-                'email',
-                'phone',
-                'password',
-                'uuid',
-                'type'
-            ]));
-            if ($usr['type'] == 'marketer')
-                $user->marketerProfile->update($usr['profile']);
-            if ($usr['type'] == 'company') {
-                // $user->assignRole('company');
-                if ($usr['profile']['logo'] != '#') {
-                    $name = Str::uuid()->toString() . '.jpg';
-                    Storage::disk('companies')->put($name, file_get_contents("https://aqaratikom.com/" . $usr['profile']['logo']));
-                    $usr['profile']['logo'] = 'storage/companies/' . $name;
-                } else
-                    $usr['profile']['logo'] = 'default/companies/1.png';
+//             $user = User::create(Arr::only($usr, [
+//                 'name',
+//                 'email',
+//                 'phone',
+//                 'password',
+//                 'uuid',
+//                 'type'
+//             ]));
+//             if ($usr['type'] == 'marketer')
+//                 $user->marketerProfile->update($usr['profile']);
+//             if ($usr['type'] == 'company') {
+//                 // $user->assignRole('company');
+//                 if ($usr['profile']['logo'] != '#') {
+//                     $name = Str::uuid()->toString() . '.jpg';
+//                     Storage::disk('companies')->put($name, file_get_contents("https://aqaratikom.com/" . $usr['profile']['logo']));
+//                     $usr['profile']['logo'] = 'storage/companies/' . $name;
+//                 } else
+//                     $usr['profile']['logo'] = 'default/companies/1.png';
 
-                $user->companyProfile->update($usr['profile']);
-            }
-        }
-    });
-});
+//                 $user->companyProfile->update($usr['profile']);
+//             }
+//         }
+//     });
+// });
 
 Route::get('/v1/home', HomeController::class);
 Route::get('/v1/app-settings', function () {
@@ -95,6 +97,14 @@ Route::get('/v1/ad-units', function () {
         ]
     ]);
 });
+Route::get('/v1/get-payment-methods', function () {
+    return response()->json([
+        'methods' => Cache::remember('payment-methods', 36000, function () {
+            $service = new PaymentService();
+            return $service->initiate(10);
+        }),
+    ]);
+});
 // Route::get('/v1/indicators', function () {
 
 //     return response()->json([
@@ -103,21 +113,21 @@ Route::get('/v1/ad-units', function () {
 //     ]);
 // });
 
-Route::post('v1/add-feature-category', function (Request $request) {
-    $image = upload_image($request->file('background'), 'categories');
+// Route::post('v1/add-feature-category', function (Request $request) {
+//     $image = upload_image($request->file('background'), 'categories');
 
-    $data = $request->only(['title', 'category_id', 'type']);
-    $cities = City::select(['id'])->get();
-    $formattedCategories = [];
-    foreach ($cities as $city) {
-        $formattedCategories[] = [
-            'title' => $data['title'],
-            'category_id' => $data['category_id'],
-            'type' => $data['type'],
-            'city_id' => $city->id,
-            'background' => $image
-        ];
-    }
+//     $data = $request->only(['title', 'category_id', 'type']);
+//     $cities = City::select(['id'])->get();
+//     $formattedCategories = [];
+//     foreach ($cities as $city) {
+//         $formattedCategories[] = [
+//             'title' => $data['title'],
+//             'category_id' => $data['category_id'],
+//             'type' => $data['type'],
+//             'city_id' => $city->id,
+//             'background' => $image
+//         ];
+//     }
 
-    FeaturedCategory::insert($formattedCategories);
-});
+//     FeaturedCategory::insert($formattedCategories);
+// });

@@ -2,6 +2,9 @@
 
 use App\Providers\TelescopeServiceProvider;
 use Illuminate\Support\Facades\Facade;
+use Modules\Banner\Providers\BannerServiceProvider;
+use Modules\BotQuestion\Providers\BotQuestionServiceProvider;
+use Modules\CustomerMessage\Providers\CustomerMessageServiceProvider;
 use Modules\ModuleServiceProvider;
 
 return [
@@ -189,7 +192,7 @@ return [
          * Package Service Providers...
          */
         Spatie\Permission\PermissionServiceProvider::class,
-        ModuleServiceProvider::class,
+        // ModuleServiceProvider::class,
         Maatwebsite\Excel\ExcelServiceProvider::class,
         /*
          * Application Service Providers...
@@ -201,6 +204,9 @@ return [
         App\Providers\RouteServiceProvider::class,
         \Laravel\Telescope\TelescopeServiceProvider::class,
         TelescopeServiceProvider::class,
+        BannerServiceProvider::class,
+        CustomerMessageServiceProvider::class,
+        BotQuestionServiceProvider::class,
         Intervention\Image\ImageServiceProvider::class,
     ],
 

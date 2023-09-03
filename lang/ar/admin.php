@@ -188,4 +188,12 @@ return [
     'export' => 'تصدير',
     'is_bedroom' => 'تفعيل عدد الغرف',
     'send' => 'ارسال اشعار',
+    'payment_statuses' => [
+        'pending' => 'جاري المعالجة',
+        'approved' => 'مقبولة',
+        'canceled' => 'ملغاة',
+    ],
+    'service_types' => [
+        'ad_feature' => 'تمييز اعلان '
+    ]
 ];

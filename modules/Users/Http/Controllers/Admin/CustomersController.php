@@ -5,6 +5,7 @@ namespace Modules\Users\Http\Controllers\Admin;
 use App\DataTransferObjects\FCMDTO;
 use App\Exports\CustomersExport;
 use App\Helpers\FCMHelper;
+use App\Jobs\AddNotificationsToUsersJob;
 use App\Notifications\SendMessageUserNotification;
 use Illuminate\Contracts\Support\Renderable;
 use Illuminate\Http\Request;
@@ -61,12 +62,19 @@ class CustomersController extends Controller
     }
     public function sendTopic(SendTopicRequest $request)
     {
+        $title = $request->get('title');
+        $body = $request->get('description');
         $dto = new FCMDTO(
-            title: $request->get('title'),
-            body: $request->get('description'),
+            title: $title,
+            body: $body,
             topic: "topic",
         );
         FCMHelper::sendTopic($dto);
+        AddNotificationsToUsersJob::dispatch(new \Modules\Notification\DataTransferObjects\NotificationDto(
+            $title,
+            $body,
+            'Modules\Notification\Notifications\SendTopicNotification',
+        ))->onQueue('notifications');
         return redirect()->back();
     }
     public function sendMessage(Request $request)

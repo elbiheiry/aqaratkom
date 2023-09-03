@@ -13,6 +13,7 @@ return [
     'settings-auction'      => 'اعدادات المزادات',
     'settings-contact-us'   => 'اعدادات التواصل',
     'settings-app'          => 'اعدادات التطبيق',
+    'settings-ad-feature'          => 'اعدادات الاعلان المميز',
     'bid-request'           => 'طلبات المزادات',
     'auction'               => 'المزادات',
     'media'                 => 'البوم',
@@ -36,4 +37,5 @@ return [
     'banner' => 'بانر',
     'customers-otps' => 'اكواد التحقق للعملاء',
     'customer-message' => 'الشكاوي والاقتراحات',
+    'transaction' => 'المعاملات المالية',
 ];

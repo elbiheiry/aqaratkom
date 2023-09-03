@@ -2,9 +2,11 @@
 
 namespace Modules\Transaction\Entities;
 
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Modules\Subscription\Enums\SubscriptionStatusEnum;
+use Modules\Transaction\Enums\PaymentTypeEnum;
 
 class Transaction extends Model
 {
@@ -16,13 +18,20 @@ class Transaction extends Model
         'customer_phone',
         'amount',
         'status',
-        'data',
+        'service_type',
+        'init_data',
+        'response_data',
+        'inquiry_data',
+        'payment_method',
         'transaction_id',
         'uuid',
         'transactionable_id',
         'transactionable_type',
     ];
 
+    protected $casts = [
+        'service_type' => PaymentTypeEnum::class,
+    ];
 
     public function user()
     {
@@ -32,6 +41,18 @@ class Transaction extends Model
     public function transactionable()
     {
         return $this->morphTo();
+    }
+    public function scopeSearch(Builder $builder, ?string $search = null)
+    {
+        return $builder->when($search, fn ($q, $search) => $q->where('customer_name', 'like', "%$search%")->orWhere('customer_phone', 'like', "%$search%"));
+    }
+    public function scopeStatusFilter(Builder $builder, ?string $status = null)
+    {
+        return $builder->when($status, fn ($q, $status) => $q->where('status', $status));
+    }
+    public function scopeDateRange(Builder $builder, ?string $date = null)
+    {
+        return $builder->when($date, fn ($q, $date) => $q->whereBetween('created_at', explode(' to ', $date)));
     }
     public function getRouteKeyName()
     {

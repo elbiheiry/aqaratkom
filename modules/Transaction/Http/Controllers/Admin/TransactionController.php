@@ -5,6 +5,7 @@ namespace Modules\Transaction\Http\Controllers\Admin;
 use Illuminate\Contracts\Support\Renderable;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
+use Modules\Transaction\Entities\Transaction;
 
 class TransactionController extends Controller
 {
@@ -14,7 +15,15 @@ class TransactionController extends Controller
      */
     public function index()
     {
-        return view('transaction::index');
+        // dd(request()->all());
+        //filter by name , phone , date , status
+        $transactions = Transaction::query()
+            ->search(request()->get('search'))
+            ->statusFilter(request()->get('status'))
+            ->dateRange(request()->get('date'))
+            ->latest()
+            ->paginate(15);
+        return view('transaction::index', \compact('transactions'));
     }
 
     /**

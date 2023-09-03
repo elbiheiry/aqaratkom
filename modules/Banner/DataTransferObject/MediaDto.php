@@ -1,10 +1,10 @@
 <?php
 
-namespace Modules\Media\DataTransferObject;
+namespace Modules\Banner\DataTransferObject;
 
 use Illuminate\Http\UploadedFile;
 
-class MediaDto
+class BannerDto
 {
     public function __construct(
         public UploadedFile $file,

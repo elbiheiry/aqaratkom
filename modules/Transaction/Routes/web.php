@@ -11,6 +11,14 @@
 |
 */
 
-Route::prefix('transaction')->group(function() {
-    Route::get('/', 'TransactionController@index');
-});
+use Illuminate\Support\Facades\Route;
+use Modules\Transaction\Http\Controllers\Admin\TransactionController;
+
+Route::get('transaction', [TransactionController::class, 'index'])->middleware(['auth:sanctum', 'role:admin'])->name('dashboard.transaction.index');
+
+Route::get('success-payment', function () {
+    dd(request()->all());
+})->name('success-payment');
+Route::get('failed-payment', function () {
+    dd(request()->all());
+})->name('failed-payment');

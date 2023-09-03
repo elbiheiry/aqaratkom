@@ -8,11 +8,13 @@ use App\Http\Controllers\DarkModeController;
 use App\Http\Controllers\FrontEndController;
 use App\Notifications\AdIsAcceptedNotification;
 use App\Services\MsegatService;
+use Faker\Provider\ar_EG\Payment;
 use Illuminate\Support\Arr;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\File;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Route;
+use Modules\Ad\Entities\Ad;
 use Modules\Ad\Entities\AdType;
 use Modules\Auction\Entities\Auction;
 use Modules\Auth\Entities\User;
@@ -27,6 +29,9 @@ use Modules\SEO\Entities\SEO;
 use Modules\SEO\Services\SeoService;
 use Modules\Setting\Entities\Settings;
 use Modules\Setting\Services\SettingsService;
+use Modules\Transaction\DTO\PaymentDTO;
+use Modules\Transaction\Enums\PaymentTypeEnum;
+use Modules\Transaction\Services\PaymentService;
 
 /*
 |--------------------------------------------------------------------------
@@ -354,4 +359,32 @@ Route::get('test-media', function () {
             File::append(storage_path('app/public/missing_files.txt'), implode("\n", $missingFiles));
         }
     });
+});
+
+Route::get('test-payment', function () {
+    $service = new PaymentService();
+    // dd($service->initiate(100));
+    $dto = new PaymentDTO(
+        paymentType: PaymentTypeEnum::AdFeature,
+        customerName: 'test',
+        customerPhone: '+966555555555',
+        amount: 100,
+        model: Ad::first(),
+        paymentMethodId: 6,
+    );
+    dd($service->createLink($dto));
+});
+Route::get('insert-settings', function () {
+    Settings::insert([
+        [
+            'key' => "ad-feature-price",
+            'value' => "100",
+            'group' => "ad_feature",
+        ],
+        [
+            'key' => "ad-feature-time",
+            'value' => "10",
+            'group' => "ad_feature",
+        ],
+    ]);
 });

@@ -9,6 +9,7 @@ use Illuminate\Support\Facades\Cache;
 use Modules\Setting\Entities\Settings;
 use Modules\Setting\Http\Requests\UpdateApiRequest;
 use Modules\Setting\DataTransferObjects\SettingsCollectionDTO;
+use Modules\Setting\Http\Requests\UpdateAdFeatureRequest;
 use Modules\Setting\Http\Requests\UpdateAppSettingRequest;
 use Modules\Setting\Http\Requests\UpdateAuctionRequest;
 use Modules\Setting\Http\Requests\UpdateContactUsRequest;
@@ -84,5 +85,17 @@ class SettingController extends Controller
         $settingsCollection = SettingsCollectionDTO::fromArray($data);
         $this->settingsService->update('app', $settingsCollection);
         return \success_update('settings-app.index');
+    }
+    public function adFeatureSettings()
+    {
+        $settings = $this->settingsService->get('ad_feature');
+        $type = "ad-feature";
+        return view('setting::update', compact('settings', 'type'));
+    }
+    public function updateAdFeature(UpdateAdFeatureRequest $request)
+    {
+        $settingsCollection = SettingsCollectionDTO::fromArray($request->validated());
+        $this->settingsService->update('ad_feature', $settingsCollection);
+        return \success_update('settings-ad-feature.index');
     }
 }
