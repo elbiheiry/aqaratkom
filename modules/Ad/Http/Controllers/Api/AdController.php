@@ -39,7 +39,7 @@ class AdController extends Controller
      */
     public function index(AdUserFilterRequest $request)
     {
-        return AdsResource::collection($this->adService->getAll()->paginate(600));
+        return AdsResource::collection($this->adService->getAll()->paginate(800));
     }
     /**
      * Show the specified resource.

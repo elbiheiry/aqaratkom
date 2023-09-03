@@ -70,8 +70,8 @@
                                 <a href="{{ route('front.policy', ['page' => 'privacy-policy']) }}">سياسية الخصوصية</a>
                             </li>
                             <li>
-                                <a href="{{ route('front.policy', ['page' => 'auction-policy']) }}">شروط واحكام
-                                    المزادات</a>
+                                <a href="{{ route('front.policy', ['page' => 'property-rights-policy']) }}"> حقوق
+                                    الملكيه </a>
                             </li>
                         </ul>
                     </div>
