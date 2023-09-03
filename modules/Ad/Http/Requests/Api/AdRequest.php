@@ -15,7 +15,7 @@ class AdRequest extends FormRequest
      */
     public function rules()
     {
-        $rules = [
+        return [
             ...config('estate.validation_rules'),
             'estate.neighborhood'       => [
                 'required', 'numeric',
@@ -35,15 +35,6 @@ class AdRequest extends FormRequest
             'type'              => 'required|string|in:rent,sell',
             'type_id'           => 'required|numeric|exists:ad_types,id'
         ];
-
-        if ($this->is_request == 1) {
-            $rules = array_map(function ($array){
-                unset($array['media_validation_rule']);
-                return $array;
-            } , $rules);
-        }
-
-        return $rules;
     }
 
     /**
