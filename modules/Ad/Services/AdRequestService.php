@@ -252,14 +252,14 @@ class AdRequestService
         $ad->save();
     }
     
-    public function isFeatured(Ad $ad)
+    public function isFeatured(AdRequest $ad)
     {
         if ($ad->is_featured && $ad->featured_expires_at->isFuture()) {
             throw new AdIsAlreadyFeaturedException();
         }
     }
 
-    public function addFeature(Ad $ad)
+    public function addFeature(AdRequest $ad)
     {
         return Transaction::create([
             'user_id' => $ad->user_id,
