@@ -60,25 +60,14 @@ class AdRequestController extends Controller
         $cities = City::select(['id', 'name'])->get();
         $ads = $this->adService->getAdminAll()->paginate(15)->withQueryString();
 
-        return view('ad::ads.index', compact('ads', 'categories', 'cities'));
+        return view('ad::requests.index', compact('ads', 'categories', 'cities'));
     }
 
     public function show(AdRequest $ad)
     {
         $this->adService->loadRelations($ad);
         $ad->details = EstateService::formatDetails($ad->estate);
-        return view('ad::ads.show', compact('ad'));
-    }
-    /**
-     * Display a listing of the resource.
-     * @return Renderable
-     */
-    public function requests(AdFilterRequest $request)
-    {
-        $categories = Category::select(['id', 'name'])->get();
-        $cities = City::select(['id', 'name'])->get();
-        $ads = $this->adService->getAdminAll()->status('pending')->paginate(15)->withQueryString();
-        return view('ad::ads-request', compact('ads', 'categories', 'cities'));
+        return view('ad::requests.show', compact('ad'));
     }
 
     /**
@@ -90,7 +79,7 @@ class AdRequestController extends Controller
         $coordinate = new CoordinateDto(latName: "estate[lat]", longName: "estate[long]");
         $categories = Category::select(['id', 'name', 'is_building'])->get();
         $cities = City::select(['id', 'name'])->get();
-        return view('ad::ads.create', compact('cities', 'categories', 'coordinate'));
+        return view('ad::requests.create', compact('cities', 'categories', 'coordinate'));
     }
 
     /**
@@ -113,7 +102,7 @@ class AdRequestController extends Controller
         $adDto = new AdRequestDto($request->get('type'), $request->get('price'), auth()->user());
         $ad = $this->adService->createOrUpdate($adDto, $estateDto);
         $this->adService->accept($ad);
-        return \success_add('ad.index');
+        return \success_add('ad-request.index');
     }
     /**
      * Show the form for editing the specified resource.
@@ -139,7 +128,7 @@ class AdRequestController extends Controller
         $categories = Category::select(['id', 'name', 'is_building'])->get();
         $cities = City::select(['id', 'name'])->get();
         $model = $ad;
-        return view('ad::ads.edit', compact('cities', 'categories', 'model', 'coordinate'));
+        return view('ad::requests.edit', compact('cities', 'categories', 'model', 'coordinate'));
     }
 
     /**
@@ -159,7 +148,7 @@ class AdRequestController extends Controller
         );
         $this->adService->createOrUpdate($adDto, $estateDto, $ad);
         // $this->adService->accept($ad);
-        return success_update('ad.index');
+        return success_update('ad-request.index');
     }
 
     /**
@@ -171,18 +160,18 @@ class AdRequestController extends Controller
     {
 
         $ad->delete();
-        return \success_delete('ad.index');
+        return \success_delete('ad-request.index');
     }
 
     public function accept(AdRequest $ad)
     {
         $this->adService->accept($ad);
-        return success_update('ad.index');
+        return success_update('ad-request.index');
     }
     
     public function cancel(AdRequest $ad)
     {
         $this->adService->cancel($ad);
-        return success_update('ad.index');
+        return success_update('ad-request.index');
     }
 }
