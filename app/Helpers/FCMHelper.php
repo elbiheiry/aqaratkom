@@ -3,6 +3,7 @@
 namespace App\Helpers;
 
 use App\DataTransferObjects\FCMDTO;
+use App\Jobs\AddNotificationsToUsersJob;
 use Google\Client as GClient;
 use Google\Service\FirebaseCloudMessaging;
 use Google_Exception;
@@ -63,6 +64,11 @@ class FCMHelper
     public static function sendTopic(FCMDTO $dto)
     {
         $oauthToken = static::configureClient();
+        AddNotificationsToUsersJob::dispatch(new \Modules\Notification\DataTransferObjects\NotificationDto(
+            $dto->getData()['title'],
+            $dto->getData()['body'],
+            'Modules\Notification\Notifications\SendTopicNotification',
+        ))->onQueue('notifications');
         return Http::acceptJson()->withHeaders([
             'Authorization' => 'Bearer ' . $oauthToken
         ])->post(BASE_URL, [

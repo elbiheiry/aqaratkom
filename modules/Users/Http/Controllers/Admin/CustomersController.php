@@ -70,11 +70,7 @@ class CustomersController extends Controller
             topic: "topic",
         );
         FCMHelper::sendTopic($dto);
-        AddNotificationsToUsersJob::dispatch(new \Modules\Notification\DataTransferObjects\NotificationDto(
-            $title,
-            $body,
-            'Modules\Notification\Notifications\SendTopicNotification',
-        ))->onQueue('notifications');
+
         return redirect()->back();
     }
     public function sendMessage(Request $request)
