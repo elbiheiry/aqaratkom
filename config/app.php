@@ -2,6 +2,9 @@
 
 use App\Providers\TelescopeServiceProvider;
 use Illuminate\Support\Facades\Facade;
+use Modules\Banner\Providers\BannerServiceProvider;
+use Modules\BotQuestion\Providers\BotQuestionServiceProvider;
+use Modules\CustomerMessage\Providers\CustomerMessageServiceProvider;
 use Modules\ModuleServiceProvider;
 
 return [
@@ -201,6 +204,9 @@ return [
         App\Providers\RouteServiceProvider::class,
         \Laravel\Telescope\TelescopeServiceProvider::class,
         TelescopeServiceProvider::class,
+        BannerServiceProvider::class,
+        CustomerMessageServiceProvider::class,
+        BotQuestionServiceProvider::class,
         Intervention\Image\ImageServiceProvider::class,
     ],
 

@@ -7,11 +7,10 @@ use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 use Modules\Banner\Entities\Banner;
 use Modules\Banner\Http\Requests\StoreBannerRequest;
-use Modules\Media\DataTransferObject\MediaDto;
-use Modules\Media\Entities\Media;
-use Modules\Media\Http\Requests\StoreMediaRequest;
-use Modules\Media\Http\Resources\MediaResource;
-use Modules\Media\Services\MediaService;
+use Modules\Banner\DataTransferObject\BannerDto;
+
+use Modules\Banner\Http\Resources\BannerResource;
+use Modules\Banner\Services\BannerService;
 
 class BannerController extends Controller
 {
