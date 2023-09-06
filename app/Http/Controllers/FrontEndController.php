@@ -2,10 +2,12 @@
 
 namespace App\Http\Controllers;
 
+use App\Http\Requests\SuggestionsRequest;
 use Illuminate\Http\Request;
 use Modules\Ad\Services\AdService;
 use Modules\Category\Entities\Category;
 use Modules\Category\Services\CategoriesService;
+use Modules\CustomerMessage\Entities\CustomerMessage;
 use Modules\Page\Entities\Page;
 
 class FrontEndController extends Controller
@@ -26,5 +28,14 @@ class FrontEndController extends Controller
     {
 
         return view('front-end.policy', \compact('page'));
+    }
+    public function showSuggestionsForm()
+    {
+        return view('suggestions');
+    }
+    public function storeSuggestions(SuggestionsRequest $request)
+    {
+        CustomerMessage::create($request->validated());
+        return redirect()->back()->with('message', __('messages.suggesions_created'));
     }
 }

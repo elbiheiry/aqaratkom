@@ -388,3 +388,6 @@ Route::get('insert-settings', function () {
         ],
     ]);
 });
+
+Route::get('suggestions', [FrontEndController::class, 'showSuggestionsForm'])->name('suggestions.show');
+Route::post('suggestions', [FrontEndController::class, 'storeSuggestions'])->name('suggestions.store');
