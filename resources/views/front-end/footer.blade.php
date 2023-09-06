@@ -73,6 +73,9 @@
                                 <a href="{{ route('front.policy', ['page' => 'property-rights-policy']) }}"> حقوق
                                     الملكيه </a>
                             </li>
+                            <li>
+                                <a href="{{ route('suggestions.show') }}"> الشكاوي والمقترحات</a>
+                            </li>
                         </ul>
                     </div>
                 </div>
