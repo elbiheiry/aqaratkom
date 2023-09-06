@@ -10,20 +10,20 @@ use Modules\Ad\Entities\AdRequest;
 use Modules\Ad\Http\Requests\Api\AdStoreRequest;
 use Modules\Ad\Services\AdRequestService;
 use Modules\Ad\Services\AdTypesService;
-use Modules\Ad\Transformers\User\AdRequestShowResource;
-use Modules\Ad\Transformers\User\AdsRequestResource;
+use Modules\Ad\Transformers\AdRequestShowResource;
+use Modules\Ad\Transformers\AdRequestsResource;
 
 class AdRequestController extends Controller
 {
-    public function __construct(private AdRequestService $adService)
+    public function __construct(private AdRequestService $requestService)
     {
     }
     public function search()
     {
-        return $this->adService->search()->limit(50)->get()->map(function ($ad) {
+        return $this->requestService->search()->limit(50)->get()->map(function ($request) {
             return [
-                'id' => $ad->id,
-                'title' => $ad->estate->title
+                'id' => $request->id,
+                'title' => $request->estate->title
             ];
         });
     }
@@ -34,18 +34,18 @@ class AdRequestController extends Controller
      */
     public function index()
     {
-        return AdsRequestResource::collection($this->adService->getAll()->paginate(300));
+        return AdRequestsResource::collection($this->requestService->getAll()->paginate(300));
     }
-    
+
     /**
      * Show the specified resource.
      * @param int $id
      * @return Renderable
      */
-    public function show(AdRequest $ad)
-    {        
-        $this->adService->loadRelations($ad);
+    public function show(AdRequest $request)
+    {
+        $this->requestService->loadRelations($request);
 
-        return new AdRequestShowResource($ad);
+        return new AdRequestShowResource($request);
     }
 }

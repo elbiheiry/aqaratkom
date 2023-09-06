@@ -117,13 +117,13 @@ class AdRequestService
                 Price::class,
                 Recent::class,
                 Map::class,
-                CompanyFilter::class,
-                MarketerFilter::class,
+                // CompanyFilter::class,
+                // MarketerFilter::class,
             ])
             ->thenReturn()
             ->orderByDesc('ad_requests.accepted_at');
     }
-    
+
     public function search()
     {
         $query = AdRequest::select(['estate_id', 'uuid', 'ad_requests.id', 'accepted_at'])
@@ -159,7 +159,7 @@ class AdRequestService
             ->thenReturn()
             ->orderBy('ad_requests.created_at', 'DESC');
     }
-    
+
     public function updateStatus(AdRequest $ad, string $status)
     {
         $ad->update(['status' => $status]);
@@ -213,7 +213,7 @@ class AdRequestService
     {
         $ad->load($this->getRelations());
     }
-    
+
     public function unactive(AdRequest $ad)
     {
         if ($ad->status != AdStatusEnum::APPROVED) {
@@ -229,12 +229,12 @@ class AdRequestService
         }
         $this->updateStatus($ad, 'approved');
     }
-    
+
     public function isAdOwner(AdRequest $ad)
     {
         \abort_if($ad->user_id != auth()->id(), 404);
     }
-    
+
     public function accept(AdRequest $ad)
     {
         $this->updateStatus($ad, 'approved');
@@ -244,14 +244,14 @@ class AdRequestService
             $ad->owner->notify(new AdIsAcceptedNotification($ad->owner->mobile_token));
         $ad->save();
     }
-    
+
     public function cancel(AdRequest $ad)
     {
         $this->updateStatus($ad, 'cancelled');
         $ad->owner->notify(new AdIsCancelledNotification($ad->owner->mobile_token));
         $ad->save();
     }
-    
+
     public function isFeatured(AdRequest $ad)
     {
         if ($ad->is_featured && $ad->featured_expires_at->isFuture()) {

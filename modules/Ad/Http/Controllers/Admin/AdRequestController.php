@@ -47,7 +47,7 @@ class AdRequestController extends Controller
      * page for pending ads
      */
     public function __construct(
-        private AdRequestService $adService,
+        private AdRequestService $requestService,
     ) {
     }
     /**
@@ -58,16 +58,16 @@ class AdRequestController extends Controller
     {
         $categories = Category::select(['id', 'name'])->get();
         $cities = City::select(['id', 'name'])->get();
-        $ads = $this->adService->getAdminAll()->paginate(15)->withQueryString();
+        $ads = $this->requestService->getAdminAll()->paginate(15)->withQueryString();
 
         return view('ad::requests.index', compact('ads', 'categories', 'cities'));
     }
 
-    public function show(AdRequest $ad)
+    public function show(AdRequest $request)
     {
-        $this->adService->loadRelations($ad);
-        $ad->details = EstateService::formatDetails($ad->estate);
-        return view('ad::requests.show', compact('ad'));
+        $this->requestService->loadRelations($request);
+        $request->details = EstateService::formatDetails($request->estate);
+        return view('ad::requests.show', compact('request'));
     }
 
     /**
@@ -99,9 +99,9 @@ class AdRequestController extends Controller
             $request->get('details') ?? [],
             $media,
         );
-        $adDto = new AdRequestDto($request->get('type'), $request->get('price'), auth()->user());
-        $ad = $this->adService->createOrUpdate($adDto, $estateDto);
-        $this->adService->accept($ad);
+        $requestDto = new AdRequestDto($request->get('type'), $request->get('price'), auth()->user());
+        $request = $this->requestService->createOrUpdate($requestDto, $estateDto);
+        $this->requestService->accept($request);
         return \success_add('ad-request.index');
     }
     /**
@@ -109,9 +109,9 @@ class AdRequestController extends Controller
      * @param int $id
      * @return Renderable
      */
-    public function edit(AdRequest $ad)
+    public function edit(AdRequest $request)
     {
-        $ad->load([
+        $request->load([
             'estate',
             'estate.category',
             'estate.details' => fn ($query) => $query->select(['estate_id', 'estate_attribute_id', 'estate_attribute_value_id', 'value']),
@@ -122,12 +122,12 @@ class AdRequestController extends Controller
         $coordinate = new CoordinateDto(
             latName: "estate[lat]",
             longName: "estate[long]",
-            lat: $ad->estate->lat,
-            long: $ad->estate->long,
+            lat: $request->estate->lat,
+            long: $request->estate->long,
         );
         $categories = Category::select(['id', 'name', 'is_building'])->get();
         $cities = City::select(['id', 'name'])->get();
-        $model = $ad;
+        $model = $request;
         return view('ad::requests.edit', compact('cities', 'categories', 'model', 'coordinate'));
     }
 
@@ -137,17 +137,18 @@ class AdRequestController extends Controller
      * @param int $id
      * @return Renderable
      */
-    public function update(AdRequestRequest $request, AdRequest $ad)
+    public function update(AdRequestRequest $updateRequest, AdRequest $request)
     {
 
-        $adDto = new AdRequestDto($request->get('type'), $request->get('price'), $ad->owner);
+        $requestDto = new AdRequestDto($updateRequest->get('type'), $updateRequest->get('price'), $request->owner);
         $estateDto = new EstateDto(
-            $request->get('estate'),
-            $request->get('details') ?? [],
-            $request->get('media') ?? []
+            $updateRequest->get('estate'),
+            $updateRequest->get('details') ?? [],
+            $updateRequest->get('media') ?? []
         );
-        $this->adService->createOrUpdate($adDto, $estateDto, $ad);
-        // $this->adService->accept($ad);
+        $adRequest = $request;
+        $this->requestService->createOrUpdate($requestDto, $estateDto, $request);
+        // $this->requestService->accept($request);
         return success_update('ad-request.index');
     }
 
@@ -156,22 +157,22 @@ class AdRequestController extends Controller
      * @param int $id
      * @return Renderable
      */
-    public function destroy(AdRequest $ad)
+    public function destroy(AdRequest $request)
     {
 
-        $ad->delete();
+        $request->delete();
         return \success_delete('ad-request.index');
     }
 
-    public function accept(AdRequest $ad)
+    public function accept(AdRequest $request)
     {
-        $this->adService->accept($ad);
+        $this->requestService->accept($request);
         return success_update('ad-request.index');
     }
-    
-    public function cancel(AdRequest $ad)
+
+    public function cancel(AdRequest $request)
     {
-        $this->adService->cancel($ad);
+        $this->requestService->cancel($request);
         return success_update('ad-request.index');
     }
 }

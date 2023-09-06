@@ -17,8 +17,8 @@ use Modules\Estate\DataTransferObject\EstateDto;
 
 class AdRequestUserController extends Controller
 {
-    
-    public function __construct(private AdRequestService $adService)
+
+    public function __construct(private AdRequestService $requestService)
     {
     }
     /**
@@ -29,7 +29,7 @@ class AdRequestUserController extends Controller
     {
 
         return AdRequestShowResource::collection(
-            $this->adService
+            $this->requestService
                 ->getUserAds(auth()->id(), $request->get('status'))
         );
     }
@@ -41,18 +41,18 @@ class AdRequestUserController extends Controller
      */
     public function store(AdRequestRequest $request)
     {
-        \abort_if(auth()->user()->type == 'customer', 422, __('messages.user_is_not_allowed_to_add_ad'));
+        // \abort_if(auth()->user()->type != 'customer', 422, __('messages.user_is_not_allowed_to_add_ad'));
         $adDto = new AdRequestDto(
             $request->get('type'),
             $request->get('price'),
             auth()->user(),
         );
         $estateDto = new EstateDto(
-            [...$request->get('estate'), 'type' => 'ad'],
+            [...$request->get('estate'), 'type' => 'ad_request'],
             $request->get('details') ?? [],
-            $request->get('media'),
+            [],
         );
-        $ad = $this->adService->createOrUpdate($adDto, $estateDto);
+        $ad = $this->requestService->createOrUpdate($adDto, $estateDto);
         return new AdRequestShowResource($ad);
     }
 
@@ -61,22 +61,22 @@ class AdRequestUserController extends Controller
      * @param int $id
      * @return Renderable
      */
-    public function show(AdRequest $ad)
+    public function show(AdRequest $ad_request)
     {
-        $this->adService->isAdOwner($ad);
-        $ad->load([
-            ...$this->adService->getRelations(),
+        $this->requestService->isAdOwner($ad_request);
+        $ad_request->load([
+            ...$this->requestService->getRelations(),
             'estate.details.attribute.values' => fn ($query) => $query->select(['id', 'estate_attribute_id', 'value'])
         ]);
-        return new AdRequestShowResource($ad);
+        return new AdRequestShowResource($ad_request);
     }
 
-    public function addFeature(AdRequest $ad)
+    public function addFeature(AdRequest $ad_request)
     {
-        return  DB::transaction(function () use ($ad) {
-            $this->adService->isAdOwner($ad);
-            $this->adService->isFeatured($ad);
-            $transaction = $this->adService->addFeature($ad);
+        return  DB::transaction(function () use ($ad_request) {
+            $this->requestService->isAdOwner($ad_request);
+            $this->requestService->isFeatured($ad_request);
+            $transaction = $this->requestService->addFeature($ad_request);
             return response()->json([
                 'url' => route('transaction.callback', ['id' => $transaction->uuid,])
             ]);
@@ -88,9 +88,9 @@ class AdRequestUserController extends Controller
      * @param int $id
      * @return Renderable
      */
-    public function update(AdRequestRequest $request, AdRequest $ad)
+    public function update(AdRequestRequest $request, AdRequest $ad_request)
     {
-        \abort_if($ad->user_id != auth()->id(), 404);
+        \abort_if($ad_request->user_id != auth()->id(), 404);
         // estate media =>10 | deleted_media = 10 | new media =2
         // $estateMediaCount = EstateMedia::where('estate_id', $ad->estate_id)->count();
         // $newMediaCount = count($request->get('media') ?? []);
@@ -105,9 +105,9 @@ class AdRequestUserController extends Controller
         $estateDto = new EstateDto(
             [...$request->get('estate'), 'type' => 'ad'],
             $request->get('details') ?? [],
-            $request->get('media') ?? []
+            []
         );
-        $ad = $this->adService->createOrUpdate($adDto, $estateDto, $ad);
+        $ad = $this->requestService->createOrUpdate($adDto, $estateDto, $ad_request);
         return new AdRequestShowResource($ad);
     }
 
@@ -116,33 +116,32 @@ class AdRequestUserController extends Controller
      * @param int $id
      * @return Renderable
      */
-    public function destroy(AdRequest $ad)
+    public function destroy(AdRequest $ad_request)
     {
-        $this->adService->isAdOwner($ad);
-        $ad->visits()->delete();
-        $ad->reports()->delete();
-        $ad->delete();
+        $this->requestService->isAdOwner($ad_request);
+
+        $ad_request->delete();
         return JsonResponseMessages::deleted();
     }
-    
-    public function active(AdRequest $ad)
-    {
-        $this->adService->isAdOwner($ad);
-        $this->adService->active($ad);
-        return JsonResponseMessages::updated();
-    }
-    
-    public function unactive(AdRequest $ad)
-    {
-        $this->adService->isAdOwner($ad);
-        $this->adService->unactive($ad);
-        return JsonResponseMessages::updated();
-    }
-    
-    public function refresh(AdRequest $ad)
-    {
-        if ($ad->status == 'approved')
-            $ad->update(['accepted_at' => now()->toDateTimeString()]);
-        return JsonResponseMessages::updated();
-    }
+
+    // public function active(AdRequest $ad_request)
+    // {
+    //     $this->requestService->isAdOwner($ad_request);
+    //     $this->requestService->active($ad_request);
+    //     return JsonResponseMessages::updated();
+    // }
+
+    // public function unactive(AdRequest $ad_request)
+    // {
+    //     $this->requestService->isAdOwner($ad_request);
+    //     $this->requestService->unactive($ad_request);
+    //     return JsonResponseMessages::updated();
+    // }
+
+    // public function refresh(AdRequest $ad_request)
+    // {
+    //     if ($ad_request->status == 'approved')
+    //         $ad_request->update(['accepted_at' => now()->toDateTimeString()]);
+    //     return JsonResponseMessages::updated();
+    // }
 }

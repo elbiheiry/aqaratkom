@@ -3,8 +3,7 @@
 @section('content')
     <div class="grid grid-cols-12 gap-6 mt-5">
         <div class="intro-y col-span-12 flex flex-wrap sm:flex-nowrap items-center mt-2">
-            <a href="{{ route('dashboard.ad.create') }}"
-                class="btn btn-primary shadow-md mr-2">{{ __('admin.add', ['attribute' => '']) }}</a>
+
             <div class="w-full sm:w-auto mt-3 sm:mt-0 sm:ml-auto md:ml-0">
                 <div class="w-56 relative text-slate-500">
                     <input id="search" type="text" class="form-control w-56 box pr-10" value="{{ request()->search }}"
@@ -89,18 +88,12 @@
                             </td>
                             <td class="table-report__action w-56">
                                 <div class="flex justify-start items-center">
-                                    {{-- 
-                                    <a class="flex items-center mr-3"
-                                        href="{{ route('dashboard.media.index', $ad->estate->id) }}"
-                                        title="{{ __('validation.attributes.media') }}">
-                                        <i data-feather="film" class="w-4 h-4 mr-1"></i>
 
-                                    </a> --}}
-                                    <a class="flex items-center mr-3"
+                                    {{-- <a class="flex items-center mr-3"
                                         href="{{ route('dashboard.ad-request.edit', $ad->uuid) }}"
                                         title="{{ __('admin.update', ['attribute' => '']) }}">
                                         <i data-feather="check-square" class="w-4 h-4 mr-1"></i>
-                                    </a>
+                                    </a> --}}
                                     <a class="deleteBtn flex items-center text-danger mr-3" href="javascript:;"
                                         data-tw-toggle="modal" data-tw-target="#delete-confirmation-modal"
                                         data-id="{{ $ad->uuid }}"
@@ -133,15 +126,14 @@
                     @endforeach
                 </tbody>
             </table>
-            <div id="delete-confirmation-modal" class="modal" tabindex="-1" aria-hidden="true"
-                style="padding-left: 0px;">
+            <div id="delete-confirmation-modal" class="modal" tabindex="-1" aria-hidden="true" style="padding-left: 0px;">
                 <div class="modal-dialog">
                     <div class="modal-content">
                         <div class="modal-body p-0">
                             <div class="p-5 text-center">
-                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24"
-                                    viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
-                                    stroke-linecap="round" stroke-linejoin="round"
+                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+                                    fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
+                                    stroke-linejoin="round"
                                     class="feather feather-x-circle w-16 h-16 text-danger mx-auto mt-3">
                                     <circle cx="12" cy="12" r="10"></circle>
                                     <line x1="15" y1="9" x2="9" y2="15"></line>
@@ -184,7 +176,7 @@
             $('#city').val(' ');
             $('#category').val(' ');
             $('#type').val(' ');
-            location.href = '{{ route('dashboard.ad.index') }}';
+            location.href = '{{ route('dashboard.ad-request.index') }}';
         }
 
         function search() {
