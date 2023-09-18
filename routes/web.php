@@ -8,6 +8,7 @@ use App\Http\Controllers\DarkModeController;
 use App\Http\Controllers\FrontEndController;
 use App\Notifications\AdIsAcceptedNotification;
 use App\Services\MsegatService;
+use App\Services\NafathService;
 use Faker\Provider\ar_EG\Payment;
 use Illuminate\Support\Arr;
 use Illuminate\Support\Facades\DB;
@@ -391,3 +392,7 @@ Route::get('insert-settings', function () {
 
 Route::get('suggestions', [FrontEndController::class, 'showSuggestionsForm'])->name('suggestions.show');
 Route::post('suggestions', [FrontEndController::class, 'storeSuggestions'])->name('suggestions.store');
+
+Route::get('nafath', function () {
+    dd(NafathService::createRequest(request()->national_id));
+});

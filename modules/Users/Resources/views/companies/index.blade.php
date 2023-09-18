@@ -35,7 +35,8 @@
                                 <div class="flex">
                                     <div class="w-10 h-10 image-fit zoom-in">
                                         <img alt="logo" class="tooltip rounded-full"
-                                            src="{{ asset($company->companyProfile->logo) }}" title="{{ $company->name }}">
+                                            src="{{ asset($company->companyProfile->formatted_logo) }}"
+                                            title="{{ $company->name }}">
                                     </div>
                                 </div>
                             </td>
