@@ -13,6 +13,7 @@ use Modules\Ad\Enums\AdTypeEnum;
 use Modules\Auth\Entities\User;
 use Modules\Estate\Entities\Estate;
 use Illuminate\Support\Str;
+use Modules\Ad\Enums\AdAdvertiser;
 use Spatie\Sitemap\Contracts\Sitemapable;
 
 use Spatie\Sitemap\Tags\Url;
@@ -38,10 +39,15 @@ class Ad extends Model implements Sitemapable
         'is_featured',
         'featured_at',
         'featured_expires_at',
-        'is_request'
+        'is_request',
+        'is_licensed',
+        'instrument_number',
+        'advertiser_relation'
     ];
+    
     protected $casts = [
         'status' => AdStatusEnum::class,
+        'advertiser_relation' => AdAdvertiser::class,
         'type'  => AdTypeEnum::class,
         'accepted_at' => 'immutable_datetime'
     ];
