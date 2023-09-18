@@ -35,6 +35,10 @@
                                         <input id="validation-form-1" type="number" name="{{ $key }}"
                                             class="form-control" placeholder="" min="0" required
                                             value="{{ $setting['value'] }}">
+                                    @elseif($type == 'ad-license')
+                                        <input id="validation-form-1" type="number" name="{{ $key }}"
+                                            class="form-control" placeholder="" min="0" required
+                                            value="{{ $setting['value'] }}">
                                     @else
                                         <input id="validation-form-1" type="text" name="{{ $key }}"
                                             class="form-control" placeholder="" minlength="3" maxlength="120" required

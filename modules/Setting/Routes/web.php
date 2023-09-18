@@ -29,4 +29,6 @@ Route::prefix('dashboard/settings/')
         Route::put('app', 'updateApp')->name('app.update');
         Route::get('ad-feature', 'adFeatureSettings')->name('ad-feature.index');
         Route::put('ad-feature', 'updateAdFeature')->name('ad-feature.update');
+        Route::get('ad-license', 'adLicenseSettings')->name('ad-license.index');
+        Route::put('ad-license', 'updateAdLicense')->name('ad-license.update');
     });
