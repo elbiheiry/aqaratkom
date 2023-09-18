@@ -257,7 +257,8 @@
                     request()->routeIs('dashboard.ad-report.*') ||
                     request()->routeIs('dashboard.ad.*') ||
                     request()->routeIs('dashboard.ad-filter.*') ||
-                    request()->routeIs('dashboard.ad-request.*'),
+                    request()->routeIs('dashboard.ad-request.*') ||
+                    request()->routeIs('dashboard.ad-marketing.*'),
             ])>
 
                 <li>
@@ -267,6 +268,15 @@
                     ])>
                         <div class="side-menu__icon"> <i data-feather="map-pin"></i> </div>
                         <div class="side-menu__title"> {{ __('sidebar.estates') }} </div>
+                    </a>
+                </li>
+                <li>
+                    <a href="{{ route('dashboard.ad-marketing.index') }}" @class([
+                        'side-menu',
+                        'side-menu--active' => request()->routeIs('dashboard.ad-marketing.*'),
+                    ])>
+                        <div class="side-menu__icon"> <i data-feather="map-pin"></i> </div>
+                        <div class="side-menu__title"> {{ __('sidebar.ad-marketing') }} </div>
                     </a>
                 </li>
                 <li>

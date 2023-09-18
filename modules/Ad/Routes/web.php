@@ -15,6 +15,7 @@
 use Illuminate\Support\Facades\Route;
 use Modules\Ad\Http\Controllers\Admin\AdController;
 use Modules\Ad\Http\Controllers\Admin\AdFilterController;
+use Modules\Ad\Http\Controllers\Admin\AdMarketingController;
 use Modules\Ad\Http\Controllers\Admin\AdReportController;
 use Modules\Ad\Http\Controllers\Admin\AdRequestController;
 use Modules\Ad\Http\Controllers\Admin\AdVisitController;
@@ -26,6 +27,11 @@ Route::prefix('dashboard')->name('dashboard.')
     ->middleware(['auth', 'role:admin', 'permission:manage-ads'])
     ->group(function () {
         Route::resource('ad', AdController::class);
+        // Route::resource('ad-market', AdMarketingController::class);
+        //ad marketing routes
+        Route::get('/ad-marketing' , [AdMarketingController::class , 'index'])->name('ad-marketing.index');
+        Route::get('/ad-marketing/create' , [AdMarketingController::class , 'create'])->name('ad-marketing.create');
+        Route::post('/ad-marketing/store' , [AdMarketingController::class , 'store'])->name('ad-marketing.store');
         // Route::get('ad-requests', [AdController::class, 'requests'])->name('ad-requests.index');
         Route::resource('ad-visit', AdVisitController::class)->only(['index', 'destroy'])
             ->parameter('ad-visit', 'visit');

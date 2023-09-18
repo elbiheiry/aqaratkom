@@ -21,9 +21,11 @@ use Modules\Ad\Transformers\AdsResource;
 class AdController extends Controller
 {
     use FavoriteTrait;
+    
     public function __construct(private AdService $adService)
     {
     }
+
     public function search()
     {
         return $this->adService->search()->limit(50)->get()->map(function ($ad) {
@@ -33,14 +35,26 @@ class AdController extends Controller
             ];
         });
     }
+    
     /**
-     * Display a listing of the resource.
+     * Display a listing of ads
      * @return Renderable
      */
     public function index(AdUserFilterRequest $request)
     {
         return AdsResource::collection($this->adService->getAll()->paginate(800));
     }
+
+
+    /**
+     * Display a listing of ad marketing
+     * @return Renderable
+     */
+    public function AdMarketing(AdUserFilterRequest $request)
+    {
+        return AdsResource::collection($this->adService->getAllAdMarketing()->paginate(800));
+    }
+
     /**
      * Show the specified resource.
      * @param int $id
@@ -64,11 +78,13 @@ class AdController extends Controller
         $ad->is_favorite = $this->addIsFavorite($ad->id, Ad::class);
         return new AdShowResource($ad);
     }
+
     public function visit(AdVisitRequest $request, Ad $ad)
     {
         $ad->visits()->create($request->validated());
         return JsonResponseMessages::created();
     }
+
     public function report(AdReportRequest $request, Ad $ad)
     {
         $ad->reports()->create($request->validated());

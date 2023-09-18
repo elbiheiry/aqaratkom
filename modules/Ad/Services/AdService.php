@@ -71,6 +71,38 @@ class AdService
         return $ad;
     }
 
+    public function createOrUpdateAdMarket(AdDto $adDto, EstateDto $estateDto, ?Ad $ad = null): ?Ad
+    {
+        DB::transaction(function () use (&$ad, $estateDto, $adDto) {
+            $estateService = new EstateService();
+            if (is_null($ad)) {
+                $estate = $estateService->createOrUpdate($estateDto);
+                $adDto->setEstateID($estate->id);
+                $ad = Ad::create(
+                    [
+                        // 'is_dependable' => true,
+                        'accepted_at' => now(),
+                        'status' => 'approved',
+                        'is_request' => 1,
+                        ...$adDto->toArray()
+                    ]
+                );
+                // $ad->status = 'pending';
+                $ad->views = 0;
+                // $ad->accepted_at = null;
+            } else {
+                $estate = $estateService->createOrUpdate($estateDto, $ad->estate);
+                $adDto->setEstateID($estate->id);
+                $ad->update([
+                    ...$adDto->toArray(),
+                    // 'status' => 'pending',
+                    // 'accepted_at' => null,
+                ]);
+            }
+        });
+        $this->loadRelations($ad);
+        return $ad;
+    }
 
     public function getAll()
     {
@@ -84,6 +116,7 @@ class AdService
                 'owner' => fn ($query) => $query->select(['id', 'phone', 'name', 'phone', 'type']),
             ])
             ->where('status', AdStatusEnum::APPROVED)
+            ->where('is_request' , 0)
             ->orderByDesc('ads.is_featured');
         if (request()->has('center') && request()->has('second_point')) {
             $center = request()->get('center');
@@ -116,6 +149,57 @@ class AdService
             ->thenReturn()
             ->orderByDesc('ads.accepted_at');
     }
+
+    /**
+     * return ad marketing requests
+     *
+     */
+    public function getAllAdMarketing()
+    {
+        $query = Ad::select(['estate_id', 'uuid', 'ads.type', 'views', 'accepted_at', 'price', 'user_id', 'is_dependable', 'is_featured', 'ad_type_id'])
+            ->join('estates', 'estates.id', '=', 'ads.estate_id')
+            ->with([
+                'estate' => fn ($query) => $query->select(['id', 'city_id', 'category_id', 'area', 'title', 'address', 'lat', 'long', 'bedroom']),
+                'estate.images' => fn ($query) => $query->select(['estate_id', 'url', 'storage_location', 'type']),
+                'estate.category' => fn ($query) => $query->select(['id', 'name']),
+                'estate.city' => fn ($query) => $query->select(['id', 'name']),
+                'owner' => fn ($query) => $query->select(['id', 'phone', 'name', 'phone', 'type']),
+            ])
+            ->where('status', AdStatusEnum::APPROVED)
+            ->where('is_request' , 1)
+            ->orderByDesc('ads.is_featured');
+        if (request()->has('center') && request()->has('second_point')) {
+            $center = request()->get('center');
+            $lat = $center['lat'];
+            $long = $center['long'];
+            $query->selectRaw("ACOS(SIN(RADIANS(lat))*SIN(RADIANS($lat))+COS(RADIANS(lat))*COS(RADIANS($lat))*COS(RADIANS(estates.long)-RADIANS($long)))*6380 as distance")
+                ->orderBy('distance');
+        }
+        return app(Pipeline::class)
+            ->send($query)
+            ->through([
+                Age::class,
+                Area::class,
+                Bedroom::class,
+                Category::class,
+                City::class,
+                Furniture::class,
+                Neighborhood::class,
+                Prices::class,
+                Type::class,
+                Search::class,
+                SortAge::class,
+                SortArea::class,
+                Price::class,
+                Recent::class,
+                Map::class,
+                CompanyFilter::class,
+                MarketerFilter::class,
+            ])
+            ->thenReturn()
+            ->orderByDesc('ads.accepted_at');
+    }
+
     public function search()
     {
         $query = Ad::select(['estate_id', 'uuid', 'ads.id', 'accepted_at'])
@@ -138,6 +222,7 @@ class AdService
         return app(Pipeline::class)
             ->send(Ad::select(['estate_id', 'uuid', 'ads.type', 'views', 'accepted_at', 'price', 'status', 'owner_name', 'owner_phone'])
                 ->join('estates', 'estates.id', '=', 'ads.estate_id')
+                ->where('is_request' , 0)
                 ->with([
                     'estate' => fn ($query) => $query->select(['id',  'title', 'city_id', 'category_id']),
                     'estate.city' => fn ($query) => $query->select(['id', 'name']),
@@ -151,6 +236,27 @@ class AdService
             ->thenReturn()
             ->orderBy('ads.created_at', 'DESC');
     }
+
+    public  function getAdminAllMarketing()
+    {
+        return app(Pipeline::class)
+            ->send(Ad::select(['estate_id', 'uuid', 'ads.type', 'views', 'accepted_at', 'price', 'status', 'owner_name', 'owner_phone'])
+                ->join('estates', 'estates.id', '=', 'ads.estate_id')
+                ->where('is_request' , 1)
+                ->with([
+                    'estate' => fn ($query) => $query->select(['id',  'title', 'city_id', 'category_id']),
+                    'estate.city' => fn ($query) => $query->select(['id', 'name']),
+                    'estate.category' => fn ($query) => $query->select(['id', 'name'])
+                ]))
+            ->through([
+                City::class,
+                Search::class,
+                Type::class,
+            ])
+            ->thenReturn()
+            ->orderBy('ads.created_at', 'DESC');
+    }
+
     public function updateStatus(Ad $ad, string $status)
     {
         $ad->update(['status' => $status]);
@@ -168,6 +274,38 @@ class AdService
                         'estate.city' => fn ($query) => $query->select(['id', 'name']),
                         'subtype:id,name'
                     ])
+                    ->where('is_request' , 0)
+                    ->where('user_id', $userID)
+                    ->status($status)
+                    ->orderByDesc('ads.id')
+            )
+            ->through([
+                Age::class,
+                Area::class,
+                Bedroom::class,
+                Category::class,
+                Furniture::class,
+                Prices::class,
+                Type::class,
+            ])
+            ->thenReturn()
+            ->paginate(15);
+    }
+
+    public function getUserAdMarketing(int $userID, string $status)
+    {
+        return app(Pipeline::class)
+            ->send(
+                Ad::select(['estate_id', 'uuid', 'ads.type', 'views', 'accepted_at', 'price', 'is_dependable', 'is_featured', 'status', 'ad_type_id'])
+                    ->join('estates', 'estates.id', '=', 'ads.estate_id')
+                    ->with([
+                        'estate' => fn ($query) => $query->select(['id', 'city_id', 'category_id', 'area', 'title', 'address', 'lat', 'long', 'bedroom']),
+                        'estate.media' => fn ($query) => $query->select(['estate_id', 'url', 'storage_location', 'type']),
+                        'estate.category' => fn ($query) => $query->select(['id', 'name']),
+                        'estate.city' => fn ($query) => $query->select(['id', 'name']),
+                        'subtype:id,name'
+                    ])
+                    ->where('is_request' , 1)
                     ->where('user_id', $userID)
                     ->status($status)
                     ->orderByDesc('ads.id')
