@@ -12,10 +12,12 @@
 */
 
 use Illuminate\Support\Facades\Route;
+use Modules\Package\Http\Controllers\Admin\AdFeaturePackageController;
 use Modules\Package\Http\Controllers\Admin\PackageController;
 
 Route::prefix('dashboard')->name('dashboard.')
     ->middleware(['auth', 'role:admin', 'permission:manage-packages'])
     ->group(function () {
         Route::resource('package', PackageController::class)->except('show');
+        Route::resource('ad-feature-package', AdFeaturePackageController::class)->parameter('ad-feature-package', 'package')->except('show');
     });

@@ -10,6 +10,7 @@ use Modules\Setting\Entities\Settings;
 use Modules\Setting\Http\Requests\UpdateApiRequest;
 use Modules\Setting\DataTransferObjects\SettingsCollectionDTO;
 use Modules\Setting\Http\Requests\UpdateAdFeatureRequest;
+use Modules\Setting\Http\Requests\UpdateAdLicenseRequest;
 use Modules\Setting\Http\Requests\UpdateAppSettingRequest;
 use Modules\Setting\Http\Requests\UpdateAuctionRequest;
 use Modules\Setting\Http\Requests\UpdateContactUsRequest;
@@ -97,5 +98,17 @@ class SettingController extends Controller
         $settingsCollection = SettingsCollectionDTO::fromArray($request->validated());
         $this->settingsService->update('ad_feature', $settingsCollection);
         return \success_update('settings-ad-feature.index');
+    }
+    public function adLicenseSettings()
+    {
+        $settings = $this->settingsService->get('ad_license');
+        $type = "ad-license";
+        return view('setting::update', compact('settings', 'type'));
+    }
+    public function updateAdLicense(UpdateAdLicenseRequest $request)
+    {
+        $settingsCollection = SettingsCollectionDTO::fromArray($request->validated());
+        $this->settingsService->update('ad_license', $settingsCollection);
+        return \success_update('settings-ad-license.index');
     }
 }

@@ -377,15 +377,20 @@ Route::get('test-payment', function () {
 });
 Route::get('insert-settings', function () {
     Settings::insert([
+        // [
+        //     'key' => "ad-feature-price",
+        //     'value' => "100",
+        //     'group' => "ad_feature",
+        // ],
+        // [
+        //     'key' => "ad-feature-time",
+        //     'value' => "10",
+        //     'group' => "ad_feature",
+        // ],
         [
-            'key' => "ad-feature-price",
-            'value' => "100",
-            'group' => "ad_feature",
-        ],
-        [
-            'key' => "ad-feature-time",
-            'value' => "10",
-            'group' => "ad_feature",
+            'key' => "ad-license-price",
+            'value' => "50",
+            'group' => "ad_license",
         ],
     ]);
 });

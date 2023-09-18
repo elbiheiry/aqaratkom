@@ -332,6 +332,17 @@
             </a>
         </li>
         <li>
+            <a href="{{ route('dashboard.ad-feature-package.index') }}" @class([
+                'side-menu',
+                'side-menu--active' => request()->routeIs('dashboard.ad-feature-package.*'),
+            ])>
+                <div class="side-menu__icon"> <i data-feather="box"></i> </div>
+                <div class="side-menu__title">
+                    {{ __('sidebar.ad-feature-package') }}
+                </div>
+            </a>
+        </li>
+        <li>
             <a href="{{ route('dashboard.transaction.index') }}" @class([
                 'side-menu',
                 'side-menu--active' => request()->routeIs('dashboard.transaction.*'),
@@ -440,7 +451,7 @@
                     request()->routeIs('dashboard.settings-app.*') ||
                     request()->routeIs('dashboard.settings-contact-us.*') ||
                     request()->routeIs('dashboard.settings-auction.*') ||
-                    request()->routeIs('dashboard.settings-ad-feature.*'),
+                    request()->routeIs('dashboard.settings-ad-license.*'),
             ])>
 
                 <li>
@@ -481,13 +492,13 @@
                     </a>
                 </li>
                 <li>
-                    <a href="{{ route('dashboard.settings-ad-feature.index') }}" @class([
+                    <a href="{{ route('dashboard.settings-ad-license.index') }}" @class([
                         'side-menu',
                         'side-menu--active' => request()->routeIs(
-                            'dashboard.settings-ad-feature.*'),
+                            'dashboard.settings-ad-license.*'),
                     ])>
                         <div class="side-menu__icon"> <i data-feather="settings"></i> </div>
-                        <div class="side-menu__title"> {{ __('breadcrumbs.settings-ad-feature') }} </div>
+                        <div class="side-menu__title"> {{ __('breadcrumbs.settings-ad-license') }} </div>
                     </a>
                 </li>
             </ul>
