@@ -15,7 +15,7 @@ return new class extends Migration
     {
         Schema::table('packages', function (Blueprint $table) {
 
-            $table->string('user_type'); //customer, marketer , company
+            $table->string('user_type'); //owner, marketer , company
 
         });
     }

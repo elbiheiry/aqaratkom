@@ -17,7 +17,8 @@ return new class extends Migration
             $table->id();
             $table->foreignId('package_id')->constrained('packages')->cascadeOnDelete();
             $table->string('title');
-            $table->string('value');
+            $table->json('value');
+            $table->string('type');
             $table->timestamps();
         });
     }
