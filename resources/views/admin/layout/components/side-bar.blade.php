@@ -321,27 +321,62 @@
             </ul>
         </li>
         <li>
-            <a href="{{ route('dashboard.package.index') }}" @class([
+            <a href="javascript:;" @class([
                 'side-menu',
-                'side-menu--active' => request()->routeIs('dashboard.package.*'),
+                'side-menu--active' =>
+                    request()->routeIs('dashboard.package.*') ||
+                    request()->routeIs('dashboard.owner-package.*'),
+                ' side-menu--open' =>
+                    request()->routeIs('dashboard.package.*') ||
+                    request()->routeIs('dashboard.owner-package.*'),
             ])>
-                <div class="side-menu__icon"> <i data-feather="box"></i> </div>
+                <div class="side-menu__icon">
+                    <i data-feather="map-pin"></i>
+                </div>
                 <div class="side-menu__title">
                     {{ __('sidebar.packages') }}
+                    <div class="side-menu__sub-icon ">
+                        <i data-feather="chevron-down"></i>
+                    </div>
                 </div>
             </a>
-        </li>
-        <li>
-            <a href="{{ route('dashboard.ad-feature-package.index') }}" @class([
-                'side-menu',
-                'side-menu--active' => request()->routeIs('dashboard.ad-feature-package.*'),
+            <ul @class([
+                'side-menu__sub-open' =>
+                    request()->routeIs('dashboard.package.*') ||
+                    request()->routeIs('dashboard.owner-package.*'),
             ])>
-                <div class="side-menu__icon"> <i data-feather="box"></i> </div>
-                <div class="side-menu__title">
-                    {{ __('sidebar.ad-feature-package') }}
-                </div>
-            </a>
+
+                <li>
+                    <a href="{{ route('dashboard.package.index') }}" @class([
+                        'side-menu',
+                        'side-menu--active' => request()->routeIs('dashboard.package.*'),
+                    ])>
+                        <div class="side-menu__icon"> <i data-feather="map-pin"></i> </div>
+                        <div class="side-menu__title"> {{ __('sidebar.packages') }} </div>
+                    </a>
+                </li>
+                <li>
+                    <a href="{{ route('dashboard.owner-package.index') }}" @class([
+                        'side-menu',
+                        'side-menu--active' => request()->routeIs('dashboard.owner-package.*'),
+                    ])>
+                        <div class="side-menu__icon"> <i data-feather="map-pin"></i> </div>
+                        <div class="side-menu__title"> {{ __('sidebar.owner-packages') }} </div>
+                    </a>
+                </li>
+                <li>
+                    <a href="{{ route('dashboard.ad-feature-package.index') }}" @class([
+                        'side-menu',
+                        'side-menu--active' => request()->routeIs('dashboard.ad-feature-package.*'),
+                    ])>
+                        <div class="side-menu__icon"> <i data-feather="map-pin"></i> </div>
+                        <div class="side-menu__title"> {{ __('sidebar.ad-feature-package') }} </div>
+                    </a>
+                </li>
+
+            </ul>
         </li>
+
         <li>
             <a href="{{ route('dashboard.transaction.index') }}" @class([
                 'side-menu',
