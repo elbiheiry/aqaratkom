@@ -2,6 +2,7 @@
 
 namespace Modules\Subscription\Entities;
 
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Modules\Subscription\Enums\SubscriptionStatusEnum;
@@ -24,5 +25,13 @@ class Subscription extends Model
     public function package()
     {
         return $this->belongsTo(Package::class);
+    }
+    public function scopeStatus(Builder $query, string $status)
+    {
+        return $query->where('status', $status);
+    }
+    public function features()
+    {
+        return $this->hasMany(SubscriptionFeature::class);
     }
 }

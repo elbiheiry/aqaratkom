@@ -364,7 +364,7 @@ Route::get('test-media', function () {
 
 Route::get('test-payment', function () {
     $service = new PaymentService();
-    // dd($service->initiate(100));
+    dd($service->initiate(100));
     $dto = new PaymentDTO(
         paymentType: PaymentTypeEnum::AdFeature,
         customerName: 'test',
@@ -401,3 +401,7 @@ Route::post('suggestions', [FrontEndController::class, 'storeSuggestions'])->nam
 Route::get('nafath', function () {
     dd(NafathService::createRequest(request()->national_id));
 });
+
+Route::get('payment', function () {
+    return '';
+})->name('payment');

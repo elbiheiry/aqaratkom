@@ -33,6 +33,8 @@ class Transaction extends Model
         'subtotal_before_discount',
         'subtotal_after_discount',
         'vat',
+        'paid_package_id',
+        'paid_package_type',
     ];
 
     protected $casts = [
