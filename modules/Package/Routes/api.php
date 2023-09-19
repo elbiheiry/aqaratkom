@@ -17,3 +17,4 @@ use Modules\Package\Http\Controllers\Api\PackageController;
 
 Route::get('packages', PackageController::class);
 Route::get('ad-feature-packages', \Modules\Package\Http\Controllers\Api\AdFeaturePackageController::class);
+Route::get('owner-packages', \Modules\Package\Http\Controllers\Api\CustomerPackageController::class);
