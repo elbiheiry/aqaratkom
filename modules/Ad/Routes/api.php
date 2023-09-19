@@ -4,6 +4,7 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 use Modules\Ad\Http\Controllers\Api\AdFilterController;
 use Modules\Ad\Http\Controllers\Api\AdController;
+use Modules\Ad\Http\Controllers\Api\AdMarketingUserController;
 use Modules\Ad\Http\Controllers\Api\AdRequestController;
 use Modules\Ad\Http\Controllers\Api\AdRequestUserController;
 use Modules\Ad\Http\Controllers\Api\AdTypeController;
@@ -25,7 +26,7 @@ Route::post('ad-request', [AdRequestController::class, 'index']);
 
 Route::get('ad/{ad}', [AdController::class, 'show']);
 Route::post('ad', [AdController::class, 'index']);
-
+Route::post('ad-marketing', [AdController::class, 'AdMarketing']);
 
 
 Route::get('ad-filters', AdFilterController::class);
@@ -34,6 +35,7 @@ Route::post('ad/{ad}/visit', [AdController::class, 'visit']);
 Route::get('ad-types', AdTypeController::class);
 Route::middleware('auth:sanctum')->prefix('user')->name('user.')->group(function () {
     Route::apiResource('ad', AdUserController::class);
+    Route::apiResource('ad-market', AdMarketingUserController::class);
     Route::post('ad/{ad}/active', [AdUserController::class, 'active']);
     Route::post('ad/{ad}/unactive', [AdUserController::class, 'unactive']);
     Route::delete('ad/{ad}/media/{media}', [AdUserController::class, 'deleteMedia']);
