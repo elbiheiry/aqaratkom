@@ -51,26 +51,46 @@ class PaymentService
     {
 
         return DB::transaction(function () use ($dto) {
+
             $transaction = Transaction::create([
                 'user_id' => auth()->id(),
                 'service_type' => $dto->paymentType,
                 'customer_name' => $dto->customerName,
                 'customer_phone' => $dto->customerPhone,
-                'amount' => $dto->amount,
+                'amount' => $dto->paymentAmountDTO->calculateTotal(),
                 'transaction_id' => Str::random(10),
                 'uuid' => Str::uuid(),
                 'payment_method' => $dto->paymentMethodId,
                 'transactionable_id' => $dto->model->id,
                 'transactionable_type' => \get_class($dto->model),
-            ]);
+                'coupon_id' => $dto->paymentAmountDTO->coupon?->id,
+                'coupon_code' => $dto->paymentAmountDTO->coupon?->code,
+                'coupon_discount' => $dto->paymentAmountDTO->calculateDiscount(),
+                'subtotal_before_discount' => $dto->paymentAmountDTO->amount,
+                'subtotal_after_discount' => $dto->paymentAmountDTO->calculateAfterDiscount(),
+                'vat' => $dto->paymentAmountDTO->calculateVat(),
 
+            ]);
+            if ($dto->paidPackage) {
+                $transaction->update([
+                    'paid_package_id' => $dto->paidPackage->id,
+                    'paid_package_type' => get_class($dto->paidPackage),
+                ]);
+            }
+            if ($transaction->amount == 0) {
+                $transaction->update([
+                    'status' => 'approved',
+                ]);
+                $handler = BasePaymentHandler::make($transaction->service_type);
+                $handler->handle($transaction);
+            }
             $response =  Http::withToken($this->getToken())
                 ->withHeaders([
                     'Content-Type' => 'application/json',
                 ])
                 ->post($this->getUrl() . '/v2/ExecutePayment', [
                     "CustomerName" => $dto->customerName,
-                    "InvoiceValue" => (float)$dto->amount,
+                    "InvoiceValue" => (float)$dto->paymentAmountDTO->calculateTotal(),
                     "DisplayCurrencyIso" => "SAR",
                     "PaymentMethodId" => $dto->paymentMethodId,
                     "CallBackUrl" => route('success-payment'),
