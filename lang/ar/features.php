@@ -1,0 +1,24 @@
+<?php
+
+
+return [
+    'ad_feature_count' => 'عدد الاعلانات المميزة',
+    'ad_feature_ads_count' => 'عدد الايام للاعلانات المميزة',
+    'marketing_request_by_aqaratikom' => 'طلبات تسويق من قبل عقارتكم',
+    'marketing_request_by_marketer' => 'طلبات تسويق من قبل المسوقين',
+    'ads_count' => 'عدد الاعلانات العادية',
+    'ad_request_count' => 'عدد طلبات العقار',
+    'contact_marketers_count' => 'عدد التواصل مع المسوقين',
+    'formatting' => [
+        'ad_feature' => 'عدد الاعلانات المميزة :ads اعلان لمدة :days يوم',
+        'marketing_ad_by_aqaratikom' => 'عدد طلبات التسويق بواسطة عقاراتكم :count طلب',
+        'marketing_ad_by_marketer' => 'عدد طلبات التسويق للمسوقين :count طلب',
+        'normal_ads' => 'عدد الاعلانات العادية :count اعلان',
+        'ad_request' => 'عدد طلبات العقار :count طلب',
+        'contact_marketers' => 'التواصل مع المسوقين :count مسوق',
+    ],
+];
+
+/**
+ *
+ */

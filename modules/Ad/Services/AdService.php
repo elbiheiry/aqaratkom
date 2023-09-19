@@ -242,13 +242,15 @@ class AdService
             throw new AdIsAlreadyFeaturedException();
         }
     }
-    public function addFeature(Ad $ad)
+    public function addFeature(Ad $ad, int $days)
     {
-        $days = (int)SettingsService::getSingle('ad_feature', 'ad-feature-time')['value'];
         $ad->update([
             'is_featured' => true,
             'featured_at' => now(),
             'featured_expires_at' => now()->addDays($days)
         ]);
+    }
+    public function addLicense(Ad $ad)
+    {
     }
 }

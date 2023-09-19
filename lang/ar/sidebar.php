@@ -28,6 +28,7 @@ return [
     'roles' => 'الادوار',
     'role' => 'الادوار',
     'packages' => 'الباقات',
+    'owner-packages' => 'باقات ملاك العقار',
     'general_settings' => 'اعدادات النظام',
     'app_settings' => 'اعدادات التطبيق',
     'sms_settings' => 'اعدادات بوابة الرسائل ',
@@ -54,4 +55,5 @@ return [
     'customers-otps' => 'اكواد التحقق للعملاء',
     'customer-messages' => "الشكاوي والاقتراحات",
     'transactions' => 'المعاملات المالية',
+    'ad-feature-package' => 'باقات الاعلان المميز',
 ];

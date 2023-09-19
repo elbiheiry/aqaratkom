@@ -14,6 +14,7 @@ return [
     'settings-contact-us'   => 'اعدادات التواصل',
     'settings-app'          => 'اعدادات التطبيق',
     'settings-ad-feature'          => 'اعدادات الاعلان المميز',
+    'settings-ad-license'          => 'اعدادات ترخيص الاعلان ',
     'bid-request'           => 'طلبات المزادات',
     'auction'               => 'المزادات',
     'media'                 => 'البوم',
@@ -23,6 +24,7 @@ return [
     'bid'                   => 'مزايدة',
     'ad-requests'           => 'طلبات العقار',
     'package'               => 'باقات',
+    'owner-package'               => 'باقات ملاك العقار',
     'customer'              => 'عملاء',
     'owner'              => 'ملاك العقار',
     'marketer'              => 'مسوق عقاري',
@@ -38,4 +40,5 @@ return [
     'customers-otps' => 'اكواد التحقق للعملاء',
     'customer-message' => 'الشكاوي والاقتراحات',
     'transaction' => 'المعاملات المالية',
+    'ad-feature-package' => 'باقات الاعلان المميز',
 ];
