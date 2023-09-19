@@ -16,7 +16,7 @@ class OwnerPackageRequest extends FormRequest
         return [
             'title'     => 'required|string|min:3|max:120',
             'price'     => 'required|numeric|min:1',
-            'months'    => 'required|numeric|min:3|max:12',
+            'months'    => 'required|numeric|min:1|max:12',
             "ad_feature" => 'required|numeric|min:1',
             "ad_feature_ads_count" => 'required|numeric|min:1',
             "marketing_ad_by_aqaratikom" => 'required|numeric|min:1',

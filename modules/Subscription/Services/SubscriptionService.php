@@ -12,6 +12,11 @@ use Modules\Subscription\Enums\SubscriptionStatusEnum;
 use Modules\Subscription\Http\Requests\StoreSubscriptionRequest;
 use Illuminate\Support\Str;
 use Modules\Package\Entities\Package;
+use Modules\Subscription\Http\Requests\SubscriptionRequest;
+use Modules\Transaction\DTO\PaymentAmountDTO;
+use Modules\Transaction\DTO\PaymentDTO;
+use Modules\Transaction\Enums\PaymentTypeEnum;
+use Modules\Transaction\Services\PaymentService;
 
 class SubscriptionService
 {
@@ -77,6 +82,43 @@ class SubscriptionService
                 'start_at' => now()->toDateString(),
                 'end_at' => now()->addMonths($package->months)->toDateString(),
             ]);
+        });
+    }
+    public function createOwner(SubscriptionRequest $request)
+    {
+        $package = Package::find($request->get('package'));
+        $amountDto = new PaymentAmountDTO($package->price, $request->coupon);
+        $paymentDto = new PaymentDTO(
+            auth()->user()->name,
+            auth()->user()->phone,
+            PaymentTypeEnum::Subscription,
+            $request->payment_method,
+            auth()->user(),
+            $amountDto,
+            $package
+        );
+        $service = new PaymentService();
+        return $service->createLink($paymentDto);
+    }
+    public function getActiveSubscription()
+    {
+        return Subscription::query()->with(['features'])->where('user_id', auth()->id())->status('approved')->first();
+    }
+    public static function formatFeatures($features)
+    {
+        // dd($features);
+        return $features->map(function ($feature) {
+            $data =
+                [
+                    'title' => $feature->feature_title,
+                    'start_count' => \get_arabic_number($feature->start_count),
+                    'used_count' => \get_arabic_number($feature->start_count - $feature->remaining_count),
+                    'remaining_count' => \get_arabic_number($feature->remaining_count),
+                    'days' => '-'
+                ];
+            if ($feature->feature_type->value == 'ad_feature')
+                $data['days'] = \get_arabic_number($feature->feature_value['days']);
+            return $data;
         });
     }
 }

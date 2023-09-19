@@ -2,6 +2,7 @@
 
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
+use Modules\Subscription\Http\Controllers\Api\OwnerSubscriptionController;
 use Modules\Subscription\Http\Controllers\Api\SubscriptionController;
 
 /*
@@ -16,3 +17,4 @@ use Modules\Subscription\Http\Controllers\Api\SubscriptionController;
 */
 
 Route::apiResource('subscription', SubscriptionController::class);
+Route::apiResource('owner-subscription', OwnerSubscriptionController::class)->only(['index', 'store']);

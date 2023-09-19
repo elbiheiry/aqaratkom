@@ -20,7 +20,7 @@ return new class extends Migration
             $table->foreignId('user_id')->nullable()->constrained()->nullOnDelete();
             $table->string('customer_name');
             $table->string('customer_phone');
-            $table->unsignedInteger('amount');
+            $table->float('amount');
             $table->enum('status', ['pending', 'approved', 'canceled'])->default('pending');
             $table->json('data')->nullable();
             $table->string('transaction_id');

@@ -6,7 +6,7 @@ use Modules\Coupon\Entities\Coupon;
 
 class PaymentAmountDTO
 {
-    public Coupon $coupon;
+    public ?Coupon $coupon = null;
     public function __construct(
         public float $amount,
         ?string $couponCode = null,
@@ -16,6 +16,7 @@ class PaymentAmountDTO
     }
     public function calculateVat()
     {
+
         return $this->calculateAfterDiscount() * 0.15;
     }
     public function calculateAfterDiscount()
