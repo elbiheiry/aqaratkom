@@ -88,6 +88,9 @@ class AdService
             if (is_null($ad)) {
                 $estate = $estateService->createOrUpdate($estateDto);
                 $adDto->setEstateID($estate->id);
+                $activeSubscription = SubscriptionService::getActiveSubscription();
+                $feature = $activeSubscription->getFeature(PackageFeatureTypeEnum::MarketingAdByMarketer);
+                $handler = new IncrementFeatureUsageHandler();
                 $ad = Ad::create(
                     [
                         // 'is_dependable' => true,
@@ -99,6 +102,7 @@ class AdService
                 );
                 // $ad->status = 'pending';
                 $ad->views = 0;
+                $handler->handle($feature, $ad);
                 // $ad->accepted_at = null;
             } else {
                 $estate = $estateService->createOrUpdate($estateDto, $ad->estate);

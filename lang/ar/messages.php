@@ -75,4 +75,5 @@ return [
     'package_feature_is_expired' => 'عدد مرات استخدام هذه الميزة انتهت',
     'ad_is_featured' => 'تم تمييز الاعلان بنجاح',
     'package_is_required_or_ad_feature_paying' => 'يجب اختيار باقة او دفع مبلغ لتمييز الاعلان',
+    'you_are_not_marketer' => 'لا يمكن مشاهدة طلبات التسويق'
 ];
