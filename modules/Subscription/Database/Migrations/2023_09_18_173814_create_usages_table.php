@@ -21,7 +21,7 @@ return new class extends Migration
             $table->string('user_phone');
             $table->boolean('from_package')->default(false); //used feature from package or single
             $table->string('title');
-            $table->text('description')->nullable();
+            // $table->text('description')->nullable();
             $table->morphs('usable'); //the model that implemented on it
             $table->timestamps();
         });

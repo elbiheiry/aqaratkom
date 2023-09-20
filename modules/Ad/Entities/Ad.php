@@ -13,11 +13,12 @@ use Modules\Ad\Enums\AdTypeEnum;
 use Modules\Auth\Entities\User;
 use Modules\Estate\Entities\Estate;
 use Illuminate\Support\Str;
+use Modules\Package\Enums\PackageFeatureTypeEnum;
 use Spatie\Sitemap\Contracts\Sitemapable;
 
 use Spatie\Sitemap\Tags\Url;
 
-class Ad extends Model implements Sitemapable
+class Ad extends Model implements Sitemapable, \Modules\Subscription\Contracts\IUsable
 {
     use HasFactory;
 
@@ -141,6 +142,8 @@ class Ad extends Model implements Sitemapable
     {
         return $this->hasMany(AdView::class);
     }
+
+
     // protected static function newFactory()
     // {
     //     return \Modules\Ad\Database\factories\AdFactory::new();
