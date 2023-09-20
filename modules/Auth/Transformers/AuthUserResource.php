@@ -5,6 +5,8 @@ namespace Modules\Auth\Transformers;
 use Illuminate\Http\Resources\Json\JsonResource;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\Storage;
+use Modules\Subscription\Services\SubscriptionService;
+use Modules\Subscription\Transformers\SubscriptionShowResource;
 use Modules\Users\Transformers\CompanyShowResource;
 
 class AuthUserResource extends JsonResource
@@ -19,6 +21,7 @@ class AuthUserResource extends JsonResource
      */
     public function toArray($request)
     {
+        $activeSubscription = SubscriptionService::getActiveSubscription();
         $data =  [
             'id' => $this->uuid,
             'name' => $this->name,
@@ -28,6 +31,8 @@ class AuthUserResource extends JsonResource
             'created_at' => $this->formattedSince,
             'token' => $this->createToken('access token')->plainTextToken,
             'type' => $this->type,
+            'is_subscribed' => $activeSubscription ? true : false,
+            'subscription' => $activeSubscription ? new SubscriptionShowResource($activeSubscription) : null,
         ];
         if ($this->type == 'marketer') {
             $data['advertisement_number'] = $this->marketerProfile->advertisement_number;
