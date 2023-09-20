@@ -21,7 +21,7 @@ use Modules\Ad\Transformers\AdsResource;
 class AdController extends Controller
 {
     use FavoriteTrait;
-    
+
     public function __construct(private AdService $adService)
     {
     }
@@ -35,7 +35,7 @@ class AdController extends Controller
             ];
         });
     }
-    
+
     /**
      * Display a listing of ads
      * @return Renderable
@@ -52,7 +52,8 @@ class AdController extends Controller
      */
     public function AdMarketing(AdUserFilterRequest $request)
     {
-        return AdsResource::collection($this->adService->getAllAdMarketing()->paginate(800));
+        \abort_if(auth()->user()->type != 'marketer', 422, __('messages.you_are_not_marketer'));
+        return AdsResource::collection($this->adService->getAllAdMarketing()->paginate(100));
     }
 
     /**
