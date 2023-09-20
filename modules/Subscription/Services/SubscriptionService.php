@@ -3,6 +3,7 @@
 namespace Modules\Subscription\Services;
 
 use App\DataTransferObjects\QrcodeDto;
+use App\Exceptions\NoActiveSubscriptionException;
 use Exception;
 use Illuminate\Support\Facades\DB;
 use Modules\Auth\Entities\User;
@@ -100,9 +101,16 @@ class SubscriptionService
         $service = new PaymentService();
         return $service->createLink($paymentDto);
     }
-    public static function getActiveSubscription()
+    public static function getActiveSubscription(): Subscription|null
     {
-        return Subscription::query()->with(['features'])->where('user_id', auth()->id())->status('approved')->first();
+        return  Subscription::query()->with(['features'])->where('user_id', auth()->id())->status('approved')->first();
+    }
+    public static function checkHasActiveSubscription()
+    {
+        $subscription = static::getActiveSubscription();
+        if (is_null($subscription)) {
+            throw new NoActiveSubscriptionException();
+        }
     }
     public static function formatFeatures($features)
     {
@@ -114,7 +122,8 @@ class SubscriptionService
                     'start_count' => \get_arabic_number($feature->start_count),
                     'used_count' => \get_arabic_number($feature->start_count - $feature->remaining_count),
                     'remaining_count' => \get_arabic_number($feature->remaining_count),
-                    'days' => '-'
+                    'days' => '-',
+                    'not_formatted_remaining' => (int)$feature->remaining_count,
                 ];
             if ($feature->feature_type->value == 'ad_feature')
                 $data['days'] = \get_arabic_number($feature->feature_value['days']);
