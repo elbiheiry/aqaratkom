@@ -17,6 +17,14 @@ return [
         'ad_request' => 'عدد طلبات العقار :count طلب',
         'contact_marketers' => 'التواصل مع المسوقين :count مسوق',
     ],
+    'usage' => [
+        'ad_feature' => 'تمييز اعلان :ad اعلان لمدة ',
+        'marketing_ad_by_aqaratikom' => 'طلب تسويق بواسطة عقاراتكم',
+        'marketing_ad_by_marketer' => 'طلب تسويق بواسطة مسوق',
+        'normal_ads' => 'اضافة اعلان عادي',
+        'ad_request' => 'طلب عقار جديد',
+        'contact_marketers' => 'التواصل مع مسوق',
+    ],
 ];
 
 /**
