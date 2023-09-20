@@ -22,7 +22,7 @@ use Spatie\Sitemap\Contracts\Sitemapable;
 
 use Spatie\Sitemap\Tags\Url;
 
-class Ad extends Model implements Sitemapable, \Modules\Subscription\Contracts\IUsable
+class Ad extends Model implements Sitemapable
 {
     use HasFactory;
 
@@ -48,14 +48,12 @@ class Ad extends Model implements Sitemapable, \Modules\Subscription\Contracts\I
         'instrument_number',
         'advertiser_relation'
     ];
-    
     protected $casts = [
         'status' => AdStatusEnum::class,
         'advertiser_relation' => AdAdvertiser::class,
         'type'  => AdTypeEnum::class,
         'accepted_at' => 'immutable_datetime'
     ];
-    
     public static function boot()
     {
         parent::boot();
