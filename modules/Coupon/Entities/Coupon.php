@@ -9,10 +9,15 @@ class Coupon extends Model
 {
     use HasFactory;
 
-    protected $fillable = [];
+    protected $fillable = [
+        'name' , 'code' , 'type' ,
+        'value' , 'max_use' , 'current_usage' ,
+        'expire_at' , 'is_active',
+        'start_at'
+    ];
     
-    protected static function newFactory()
-    {
-        return \Modules\Coupon\Database\factories\CouponFactory::new();
-    }
+    // protected static function newFactory()
+    // {
+    //     return \Modules\Coupon\Database\factories\CouponFactory::new();
+    // }
 }
