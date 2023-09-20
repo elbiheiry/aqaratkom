@@ -2,7 +2,6 @@
 
 namespace Modules\Subscription\Services\Features;
 
-use App\Exceptions\NoActiveSubscriptionException;
 use App\Exceptions\PackageFeatureIsExpired;
 use HasActiveSubscription;
 use Modules\Subscription\Contracts\IActiveSubscription;
@@ -16,14 +15,12 @@ use Modules\Subscription\Services\SubscriptionService;
 use Modules\Subscription\Services\UsageService;
 use Modules\Subscription\Traits\HasActiveSubscription as TraitsHasActiveSubscription;
 
-class AdFeatureHandler implements IFeatureHandler, IActiveSubscription
+class AdFeatureHandler
 {
-    use TraitsHasActiveSubscription;
     //add is from package or not
     public function handle(SubscriptionFeature $feature, ?Model $implemented = null)
     {
         return DB::transaction(function () use ($feature, $implemented) {
-            $this->check();
             //check on available remaining count
             if ($feature->remaining_count <= 0) {
                 throw new PackageFeatureIsExpired();

@@ -5,6 +5,7 @@ namespace Modules\Subscription\Entities;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Modules\Package\Enums\PackageFeatureTypeEnum;
 use Modules\Subscription\Enums\SubscriptionStatusEnum;
 
 class Subscription extends Model
@@ -33,5 +34,11 @@ class Subscription extends Model
     public function features()
     {
         return $this->hasMany(SubscriptionFeature::class);
+    }
+    public function getFeature(PackageFeatureTypeEnum $type)
+    {
+        return $this->features->filter(function ($feature) use ($type) {
+            return $feature->feature_type == $type;
+        })->first();
     }
 }

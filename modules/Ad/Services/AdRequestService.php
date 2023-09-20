@@ -36,6 +36,9 @@ use Modules\Transaction\Entities\Transaction;
 use Illuminate\Support\Str;
 use Modules\Ad\DataTransferObject\AdRequestDto;
 use Modules\Ad\Entities\AdRequest;
+use Modules\Package\Enums\PackageFeatureTypeEnum;
+use Modules\Subscription\Services\Features\IncrementFeatureUsageHandler;
+use Modules\Subscription\Services\SubscriptionService;
 
 class AdRequestService
 {
@@ -45,6 +48,11 @@ class AdRequestService
         DB::transaction(function () use (&$ad, $estateDto, $adDto) {
             $estateService = new EstateService();
             if (is_null($ad)) {
+                SubscriptionService::checkHasActiveSubscription();
+                $activeSubscription = SubscriptionService::getActiveSubscription();
+                $feature = $activeSubscription->getFeature(PackageFeatureTypeEnum::AdRequest);
+                $handler = new IncrementFeatureUsageHandler();
+
                 $estate = $estateService->createOrUpdate($estateDto);
                 $adDto->setEstateID($estate->id);
                 $ad = AdRequest::create(
@@ -57,6 +65,7 @@ class AdRequestService
                 );
                 // $ad->status = 'pending';
                 $ad->views = 0;
+                $handler->handle($feature, $ad);
                 // $ad->accepted_at = null;
             } else {
                 $estate = $estateService->createOrUpdate($estateDto, $ad->estate);
