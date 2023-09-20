@@ -2,11 +2,13 @@
 
 namespace Modules\Ad\Http\Requests\Api;
 
+use Illuminate\Validation\Rule;
+use Modules\Estate\Entities\EstateAttribute;
 use Illuminate\Foundation\Http\FormRequest;
 
 class AdStoreRequest extends FormRequest
 {
-    /**
+        /**
      * Get the validation rules that apply to the request.
      *
      * @return array
@@ -14,17 +16,23 @@ class AdStoreRequest extends FormRequest
     public function rules()
     {
         return [
-            'name' => 'required|string|min:3|max:120',
-            'phone' =>
-            [
-                'required',
-                'string',
-                'regex:' . config('regex_validation.phone'),
+            ...config('estate.validation_rules'),
+            'estate.neighborhood'       => [
+                'required', 'numeric',
+                Rule::exists('neighborhoods', 'id')->where(function ($query) {
+                    return $query
+                        ->where('city_id', request()->get('estate')['city']);
+                })
             ],
-            'city_id'       => 'required|integer|exists:cities,id',
-            'category_id'   => 'required|integer|exists:categories,id',
-            'notes'         => 'nullable|string|max:500',
-            'units_number'  => 'required|string|min:1|max:3'
+            'details'                   => [
+                Rule::requiredIf(function () {
+                    $status = EstateAttribute::where('category_id', request()->get('estate')['category'])->count() != 0;
+                    return $status;
+                }), 'array',
+            ],
+            'price'             => 'required|numeric|min:1',
+            'type'              => 'required|string|in:rent,sell',
+            'type_id'           => 'required|numeric|exists:ad_types,id'
         ];
     }
 
@@ -36,5 +44,19 @@ class AdStoreRequest extends FormRequest
     public function authorize()
     {
         return true;
+    }
+
+    public function prepareForValidation()
+    {
+        if ($this->type === 'sell' && is_null($this->type_id)) {
+            $this->merge([
+                'type_id' => 1
+            ]);
+        }
+        if ($this->type == 'rent' && is_null($this->type_id)) {
+            $this->merge([
+                'type_id' => 4
+            ]);
+        }
     }
 }

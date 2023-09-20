@@ -233,15 +233,13 @@
                     request()->routeIs('dashboard.ad-report.*') ||
                     request()->routeIs('dashboard.ad.*') ||
                     request()->routeIs('dashboard.ad-filter.*') ||
-                    request()->routeIs('dashboard.ad-request.*') ||
-                    request()->routeIs('dashboard.ad-requests.*'),
+                    request()->routeIs('dashboard.ad-request.*'),
                 ' side-menu--open' =>
                     request()->routeIs('dashboard.ad-visit.*') ||
                     request()->routeIs('dashboard.ad-report.*') ||
                     request()->routeIs('dashboard.ad.*') ||
                     request()->routeIs('dashboard.ad-filter.*') ||
-                    request()->routeIs('dashboard.ad-request.*') ||
-                    request()->routeIs('dashboard.ad-requests.*'),
+                    request()->routeIs('dashboard.ad-request.*'),
             ])>
                 <div class="side-menu__icon">
                     <i data-feather="map-pin"></i>
@@ -260,7 +258,7 @@
                     request()->routeIs('dashboard.ad.*') ||
                     request()->routeIs('dashboard.ad-filter.*') ||
                     request()->routeIs('dashboard.ad-request.*') ||
-                    request()->routeIs('dashboard.ad-requests.*'),
+                    request()->routeIs('dashboard.ad-marketing.*'),
             ])>
 
                 <li>
@@ -273,12 +271,12 @@
                     </a>
                 </li>
                 <li>
-                    <a href="{{ route('dashboard.ad-requests.index') }}" @class([
+                    <a href="{{ route('dashboard.ad-marketing.index') }}" @class([
                         'side-menu',
-                        'side-menu--active' => request()->routeIs('dashboard.ad-requests.*'),
+                        'side-menu--active' => request()->routeIs('dashboard.ad-marketing.*'),
                     ])>
                         <div class="side-menu__icon"> <i data-feather="map-pin"></i> </div>
-                        <div class="side-menu__title"> {{ __('sidebar.ad-requests') }} </div>
+                        <div class="side-menu__title"> {{ __('sidebar.ad-marketing') }} </div>
                     </a>
                 </li>
                 <li>

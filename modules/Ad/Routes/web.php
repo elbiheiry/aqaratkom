@@ -15,9 +15,11 @@
 use Illuminate\Support\Facades\Route;
 use Modules\Ad\Http\Controllers\Admin\AdController;
 use Modules\Ad\Http\Controllers\Admin\AdFilterController;
+use Modules\Ad\Http\Controllers\Admin\AdMarketingController;
 use Modules\Ad\Http\Controllers\Admin\AdReportController;
 use Modules\Ad\Http\Controllers\Admin\AdRequestController;
 use Modules\Ad\Http\Controllers\Admin\AdVisitController;
+use Modules\Ad\Http\Controllers\Front\AdRequestController as FrontAdRequestController;
 use Modules\Ad\Http\Controllers\Front\AdsUserController;
 use Modules\Ad\Http\Controllers\Front\AdsController;
 
@@ -25,10 +27,15 @@ Route::prefix('dashboard')->name('dashboard.')
     ->middleware(['auth', 'role:admin', 'permission:manage-ads'])
     ->group(function () {
         Route::resource('ad', AdController::class);
-        Route::get('ad-requests', [AdController::class, 'requests'])->name('ad-requests.index');
+        // Route::resource('ad-market', AdMarketingController::class);
+        //ad marketing routes
+        Route::get('/ad-marketing' , [AdMarketingController::class , 'index'])->name('ad-marketing.index');
+        Route::get('/ad-marketing/create' , [AdMarketingController::class , 'create'])->name('ad-marketing.create');
+        Route::post('/ad-marketing/store' , [AdMarketingController::class , 'store'])->name('ad-marketing.store');
+        // Route::get('ad-requests', [AdController::class, 'requests'])->name('ad-requests.index');
         Route::resource('ad-visit', AdVisitController::class)->only(['index', 'destroy'])
             ->parameter('ad-visit', 'visit');
-        Route::resource('ad-request', AdRequestController::class)->only(['index', 'destroy'])
+        Route::resource('ad-request', AdRequestController::class)
             ->parameter('ad-request', 'request');
         Route::resource('ad-report', AdReportController::class)->only(['index', 'destroy'])
             ->parameter('ad-report', 'report');
@@ -38,10 +45,19 @@ Route::prefix('dashboard')->name('dashboard.')
             ->parameter('ad-filter', 'filter');
         Route::put('ad/{ad}/accept', [AdController::class, 'accept'])->name('ad.accept');
         Route::put('ad/{ad}/cancel', [AdController::class, 'cancel'])->name('ad.cancel');
+
+        Route::put('ad-request/{ad}/accept', [AdRequestController::class, 'accept'])->name('ad_request.accept');
+        Route::put('ad-request/{ad}/cancel', [AdRequestController::class, 'cancel'])->name('ad_request.cancel');
+
     });
 
 Route::get('aqar', [AdsController::class, 'index'])->name('front.aqar.index');
 Route::get('aqar/{ad}', [AdsController::class, 'show'])->name('front.aqar.show');
+
+//ad-request-front
+Route::get('aqar/requests', [FrontAdRequestController::class, 'index'])->name('front.aqar.requests.index');
+Route::get('aqar/requests/{ad}', [FrontAdRequestController::class, 'show'])->name('front.aqar.requests.show');
+
 Route::name('front.')->group(function () {
     Route::get('user/ad-ajax', [AdsUserController::class, 'ajax'])->name('user.ad.ajax')->middleware(['auth']);
     Route::post('user/ad/{ad}/refresh', [AdsUserController::class, 'refresh'])->name('user.ad.refresh')->middleware(['auth']);

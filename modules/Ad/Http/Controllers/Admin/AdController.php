@@ -32,6 +32,7 @@ class AdController extends Controller
         private AdService $adService,
     ) {
     }
+
     /**
      * Display a listing of the resource.
      * @return Renderable
@@ -50,6 +51,7 @@ class AdController extends Controller
         $ad->details = EstateService::formatDetails($ad->estate);
         return view('ad::ads.show', compact('ad'));
     }
+    
     /**
      * Display a listing of the resource.
      * @return Renderable
@@ -96,6 +98,7 @@ class AdController extends Controller
         $this->adService->accept($ad);
         return \success_add('ad.index');
     }
+
     /**
      * Show the form for editing the specified resource.
      * @param int $id
@@ -154,11 +157,13 @@ class AdController extends Controller
         $ad->delete();
         return \success_delete('ad.index');
     }
+    
     public function accept(Ad $ad)
     {
         $this->adService->accept($ad);
         return success_update('ad.index');
     }
+
     public function cancel(Ad $ad)
     {
         $this->adService->cancel($ad);
