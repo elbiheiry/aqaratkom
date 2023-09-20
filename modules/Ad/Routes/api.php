@@ -41,7 +41,7 @@ Route::middleware('auth:sanctum')->prefix('user')->name('user.')->group(function
     Route::delete('ad/{ad}/media/{media}', [AdUserController::class, 'deleteMedia']);
     Route::post('ad/{ad}/refresh', [AdUSerController::class, 'refresh']);
     Route::post('ad/{ad}/feature', [AdUSerController::class, 'addFeature']);
-
+    Route::post('ad/{ad}/buy-ad-feature', [AdUSerController::class, 'buyAdFeature']);
     Route::apiResource('ad-request', AdRequestUserController::class);
     // Route::post('ad-request/{ad_request}/active', [AdRequestUserController::class, 'active']);
     // Route::post('ad-request/{ad_request}/unactive', [AdRequestUserController::class, 'unactive']);

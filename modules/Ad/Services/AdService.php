@@ -8,6 +8,7 @@ use App\Exceptions\AdIsNotClosedException;
 use App\Notifications\AdIsAcceptedNotification;
 use App\Notifications\AdIsCancelledNotification;
 use Illuminate\Pipeline\Pipeline;
+use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\DB;
 use Modules\Ad\DataTransferObject\AdDto;
 use Modules\Ad\Entities\Ad;
@@ -106,7 +107,7 @@ class AdService
 
     public function getAll()
     {
-        $query = Ad::select(['estate_id', 'uuid', 'ads.type', 'views', 'accepted_at', 'price', 'user_id', 'is_dependable', 'is_featured', 'ad_type_id' , 'instrument_number' , 'advertiser_relation'])
+        $query = Ad::select(['estate_id', 'uuid', 'ads.type', 'views', 'accepted_at', 'price', 'user_id', 'is_dependable', 'is_featured', 'ad_type_id', 'instrument_number', 'advertiser_relation'])
             ->join('estates', 'estates.id', '=', 'ads.estate_id')
             ->with([
                 'estate' => fn ($query) => $query->select(['id', 'city_id', 'category_id', 'area', 'title', 'address', 'lat', 'long', 'bedroom']),
@@ -116,7 +117,7 @@ class AdService
                 'owner' => fn ($query) => $query->select(['id', 'phone', 'name', 'phone', 'type']),
             ])
             ->where('status', AdStatusEnum::APPROVED)
-            ->where('is_request' , 0)
+            ->where('is_request', 0)
             ->orderByDesc('ads.is_featured');
         if (request()->has('center') && request()->has('second_point')) {
             $center = request()->get('center');
@@ -156,7 +157,7 @@ class AdService
      */
     public function getAllAdMarketing()
     {
-        $query = Ad::select(['estate_id', 'uuid', 'ads.type', 'views', 'accepted_at', 'price', 'user_id', 'is_dependable', 'is_featured', 'ad_type_id' , 'instrument_number' , 'advertiser_relation'])
+        $query = Ad::select(['estate_id', 'uuid', 'ads.type', 'views', 'accepted_at', 'price', 'user_id', 'is_dependable', 'is_featured', 'ad_type_id', 'instrument_number', 'advertiser_relation'])
             ->join('estates', 'estates.id', '=', 'ads.estate_id')
             ->with([
                 'estate' => fn ($query) => $query->select(['id', 'city_id', 'category_id', 'area', 'title', 'address', 'lat', 'long', 'bedroom']),
@@ -166,7 +167,7 @@ class AdService
                 'owner' => fn ($query) => $query->select(['id', 'phone', 'name', 'phone', 'type']),
             ])
             ->where('status', AdStatusEnum::APPROVED)
-            ->where('is_request' , 1)
+            ->where('is_request', 1)
             ->orderByDesc('ads.is_featured');
         if (request()->has('center') && request()->has('second_point')) {
             $center = request()->get('center');
@@ -220,9 +221,9 @@ class AdService
     public  function getAdminAll()
     {
         return app(Pipeline::class)
-            ->send(Ad::select(['estate_id', 'uuid', 'ads.type', 'views', 'accepted_at', 'price', 'status', 'owner_name', 'owner_phone' , 'instrument_number' , 'advertiser_relation'])
+            ->send(Ad::select(['estate_id', 'uuid', 'ads.type', 'views', 'accepted_at', 'price', 'status', 'owner_name', 'owner_phone', 'instrument_number', 'advertiser_relation'])
                 ->join('estates', 'estates.id', '=', 'ads.estate_id')
-                ->where('is_request' , 0)
+                ->where('is_request', 0)
                 ->with([
                     'estate' => fn ($query) => $query->select(['id',  'title', 'city_id', 'category_id']),
                     'estate.city' => fn ($query) => $query->select(['id', 'name']),
@@ -240,9 +241,9 @@ class AdService
     public  function getAdminAllMarketing()
     {
         return app(Pipeline::class)
-            ->send(Ad::select(['estate_id', 'uuid', 'ads.type', 'views', 'accepted_at', 'price', 'status', 'owner_name', 'owner_phone' , 'instrument_number' , 'advertiser_relation'])
+            ->send(Ad::select(['estate_id', 'uuid', 'ads.type', 'views', 'accepted_at', 'price', 'status', 'owner_name', 'owner_phone', 'instrument_number', 'advertiser_relation'])
                 ->join('estates', 'estates.id', '=', 'ads.estate_id')
-                ->where('is_request' , 1)
+                ->where('is_request', 1)
                 ->with([
                     'estate' => fn ($query) => $query->select(['id',  'title', 'city_id', 'category_id']),
                     'estate.city' => fn ($query) => $query->select(['id', 'name']),
@@ -265,7 +266,7 @@ class AdService
     {
         return app(Pipeline::class)
             ->send(
-                Ad::select(['estate_id', 'uuid', 'ads.type', 'views', 'accepted_at', 'price', 'is_dependable', 'is_featured', 'status', 'ad_type_id' , 'instrument_number' , 'advertiser_relation'])
+                Ad::select(['estate_id', 'uuid', 'ads.type', 'views', 'accepted_at', 'price', 'is_dependable', 'is_featured', 'status', 'ad_type_id', 'instrument_number', 'advertiser_relation'])
                     ->join('estates', 'estates.id', '=', 'ads.estate_id')
                     ->with([
                         'estate' => fn ($query) => $query->select(['id', 'city_id', 'category_id', 'area', 'title', 'address', 'lat', 'long', 'bedroom']),
@@ -274,7 +275,7 @@ class AdService
                         'estate.city' => fn ($query) => $query->select(['id', 'name']),
                         'subtype:id,name'
                     ])
-                    ->where('is_request' , 0)
+                    ->where('is_request', 0)
                     ->where('user_id', $userID)
                     ->status($status)
                     ->orderByDesc('ads.id')
@@ -296,7 +297,7 @@ class AdService
     {
         return app(Pipeline::class)
             ->send(
-                Ad::select(['estate_id', 'uuid', 'ads.type', 'views', 'accepted_at', 'price', 'is_dependable', 'is_featured', 'status', 'ad_type_id' , 'instrument_number' , 'advertiser_relation'])
+                Ad::select(['estate_id', 'uuid', 'ads.type', 'views', 'accepted_at', 'price', 'is_dependable', 'is_featured', 'status', 'ad_type_id', 'instrument_number', 'advertiser_relation'])
                     ->join('estates', 'estates.id', '=', 'ads.estate_id')
                     ->with([
                         'estate' => fn ($query) => $query->select(['id', 'city_id', 'category_id', 'area', 'title', 'address', 'lat', 'long', 'bedroom']),
@@ -305,7 +306,7 @@ class AdService
                         'estate.city' => fn ($query) => $query->select(['id', 'name']),
                         'subtype:id,name'
                     ])
-                    ->where('is_request' , 1)
+                    ->where('is_request', 1)
                     ->where('user_id', $userID)
                     ->status($status)
                     ->orderByDesc('ads.id')
@@ -382,11 +383,16 @@ class AdService
     }
     public function addFeature(Ad $ad, int $days)
     {
-        $ad->update([
-            'is_featured' => true,
-            'featured_at' => now(),
-            'featured_expires_at' => now()->addDays($days)
-        ]);
+        if ($ad->is_featured) {
+            $ad->update([
+                'featured_expires_at' => Carbon::parse($ad->featured_expires_at)->addDays($days),
+            ]);
+        } else
+            $ad->update([
+                'is_featured' => true,
+                'featured_at' => now(),
+                'featured_expires_at' => now()->addDays($days),
+            ]);
     }
     public function addLicense(Ad $ad)
     {

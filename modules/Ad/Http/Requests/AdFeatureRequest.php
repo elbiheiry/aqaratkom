@@ -14,7 +14,9 @@ class AdFeatureRequest extends FormRequest
     public function rules()
     {
         return [
-            'payment_method' => 'required|numeric|in:',
+            'payment_method' => 'required|numeric',
+            'package' => 'required|numeric|min:1',
+            'coupon' => 'nullable|string|min:3|max:120',
         ];
     }
 
