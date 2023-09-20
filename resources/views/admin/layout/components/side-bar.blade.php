@@ -375,6 +375,18 @@
             </ul>
         </li>
 
+
+        <li>
+            <a href="{{ route('dashboard.coupon.index') }}" @class([
+                'side-menu',
+                'side-menu--active' => request()->routeIs('dashboard.coupon.*'),
+            ])>
+                <div class="side-menu__icon"> <i data-feather="box"></i> </div>
+                <div class="side-menu__title">
+                    {{ __('breadcrumbs.coupon') }}
+                </div>
+            </a>
+        </li>
         <li>
             <a href="{{ route('dashboard.transaction.index') }}" @class([
                 'side-menu',

@@ -13,14 +13,23 @@ class CouponRequest extends FormRequest
      */
     public function rules()
     {
-        return [
+        $rules = [
             'name' => ['required' , 'string' , 'max:255'],
-            'code' => ['required' , 'unique:coupons,code'],
             'type' => ['required'],
             'value' => ['required' , 'numeric'],
             'max_use' => ['required' , 'numeric'],
-            'start_at' => ['required' , 'date']
+            'start_at' => ['required' , 'date'],
+            'expires_at' =>['required' , 'date' , 'after:start_at']
         ];
+
+        if ($this->routeIs('dashboard.coupon.store')) {
+            $rules['code'] = ['required' , 'unique:coupons,code'];
+        }else{
+            $coupon = $this->coupon;
+            $rules['code'] = ['required' , 'unique:coupons,code,'.$coupon->id];
+        }
+
+        return $rules;
     }
 
     /**

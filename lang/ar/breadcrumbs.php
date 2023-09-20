@@ -41,4 +41,6 @@ return [
     'customer-message' => 'الشكاوي والاقتراحات',
     'transaction' => 'المعاملات المالية',
     'ad-feature-package' => 'باقات الاعلان المميز',
+    'coupon' => 'الكوبونات',
+    'ad-marketing' => 'طلبات التسويق'
 ];

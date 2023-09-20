@@ -11,6 +11,11 @@
 |
 */
 
-Route::prefix('coupon')->group(function() {
-    Route::get('/', 'CouponController@index');
-});
+use Illuminate\Support\Facades\Route;
+use Modules\Coupon\Http\Controllers\AdminCouponController;
+
+Route::prefix('dashboard')->name('dashboard.')
+    ->middleware(['auth', 'role:admin', 'permission:manage-coupon'])
+    ->group(function () {
+        Route::resource('coupon', AdminCouponController::class)->except('show');
+    });
