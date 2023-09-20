@@ -1,6 +1,6 @@
 <?php
 
-namespace Modules\Subscription\Contracts\Features;
+namespace Modules\Subscription\Contracts;
 
 use Illuminate\Database\Eloquent\Model;
 use Modules\Package\Enums\PackageFeatureTypeEnum;

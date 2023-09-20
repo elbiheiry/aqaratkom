@@ -5,42 +5,36 @@ namespace Modules\Subscription\Services\Features;
 use App\Exceptions\NoActiveSubscriptionException;
 use App\Exceptions\PackageFeatureIsExpired;
 use HasActiveSubscription;
-use IActiveSubscription;
+use Modules\Subscription\Contracts\IActiveSubscription;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\DB;
-use Modules\Subscription\Contracts\Features\IFeatureHandler;
+use Modules\Ad\Services\AdService;
+use Modules\Subscription\Contracts\IFeatureHandler;
 use Modules\Subscription\Entities\SubscriptionFeature;
 use Modules\Subscription\Services\SubscriptionService;
 use Modules\Subscription\Services\UsageService;
+use Modules\Subscription\Traits\HasActiveSubscription as TraitsHasActiveSubscription;
 
 class AdFeatureHandler implements IFeatureHandler, IActiveSubscription
 {
-    use HasActiveSubscription;
+    use TraitsHasActiveSubscription;
     //add is from package or not
     public function handle(SubscriptionFeature $feature, ?Model $implemented = null)
     {
-        DB::transaction(function () use ($feature, $implemented) {
+        return DB::transaction(function () use ($feature, $implemented) {
             $this->check();
             //check on available remaining count
             if ($feature->remaining_count <= 0) {
                 throw new PackageFeatureIsExpired();
             }
-            $ad = $implemented;
+            $adService = new AdService();
+            $adService->addFeature($implemented, $feature->feature_value['days']);
 
-            if ($ad->is_featured) {
-                $ad->update([
-                    'featured_expires_at' => Carbon::parse($ad->featured_expires_at)->addDays($feature->feature_value['days']),
-                ]);
-            } else
-                $ad->update([
-                    'is_featured' => true,
-                    'featured_at' => now(),
-                    'featured_expires_at' => now()->addDays($feature->feature_value['days']),
-                ]);
             $feature->remaining_count--;
             $feature->save();
-            UsageService::create($feature->feature_type, $ad, true);
+            UsageService::create($feature->feature_type, $implemented, true);
+            return true;
         });
     }
 }

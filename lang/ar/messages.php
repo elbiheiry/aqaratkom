@@ -73,4 +73,6 @@ return [
     'suggesions_created' => 'شكرا لتواصلكم معنا، سنقوم بالتواصل معكم قريبا.',
     'subscription_is_not_active' => 'لا يوجد اشتراك فعال في الوقت الحالي',
     'package_feature_is_expired' => 'عدد مرات استخدام هذه الميزة انتهت',
+    'ad_is_featured' => 'تم تمييز الاعلان بنجاح',
+    'package_is_required_or_ad_feature_paying' => 'يجب اختيار باقة او دفع مبلغ لتمييز الاعلان',
 ];

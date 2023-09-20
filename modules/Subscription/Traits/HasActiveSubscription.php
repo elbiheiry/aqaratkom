@@ -1,5 +1,7 @@
 <?php
 
+namespace Modules\Subscription\Traits;
+
 use App\Exceptions\NoActiveSubscriptionException;
 use Modules\Subscription\Services\SubscriptionService;
 

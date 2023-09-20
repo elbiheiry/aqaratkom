@@ -21,10 +21,15 @@ use Modules\Ad\Transformers\User\AdShowResource as UserAdShowResource;
 use Modules\Ad\Transformers\User\AdsResource;
 use Modules\Estate\DataTransferObject\EstateDto;
 use Modules\Estate\Entities\EstateMedia;
+use Modules\Package\Entities\AdFeaturePackage;
 use Modules\Setting\Services\SettingsService;
+use Modules\Subscription\Services\Features\AdFeatureHandler;
+use Modules\Subscription\Services\SubscriptionService;
+use Modules\Transaction\DTO\PaymentAmountDTO;
 use Modules\Transaction\DTO\PaymentDTO;
 use Modules\Transaction\Enums\PaymentTypeEnum;
 use Modules\Transaction\Services\PaymentService;
+use Nette\Utils\Json;
 
 class AdUserController extends Controller
 {
@@ -81,25 +86,45 @@ class AdUserController extends Controller
         return new UserAdShowResource($ad);
     }
 
-    public function addFeature(AdFeatureRequest $request, Ad $ad)
+    public function addFeature(Ad $ad)
     {
-        return  DB::transaction(function () use ($ad, $request) {
+        return  DB::transaction(function () use ($ad) {
             $this->adService->isAdOwner($ad);
-            $this->adService->isFeatured($ad);
+            // $this->adService->isFeatured($ad);
+            $activeSubscription = SubscriptionService::getActiveSubscription();
+            if (is_null($activeSubscription)) {
+
+                // $paymentService = new PaymentService();
+                // $amountDto = new PaymentAmountDTO($request->get('price'), $request->get('coupon'));
+                return response()->json([
+                    'is_featured' => false,
+                    'message' => __('messages.package_is_required_or_ad_feature_paying'),
+                ]);
+            } else {
+                //feature ad from package feature through subscription
+                $adFeatureService = new AdFeatureHandler();
+                $adFeatureService->handle($activeSubscription->features->first(), $ad);
+                return JsonResponseMessages::featuredSuccessfully();
+            }
+        });
+    }
+    public function buyAdFeature(AdFeatureRequest $request, Ad $ad)
+    {
+        return  DB::transaction(function () use ($request, $ad) {
+            $this->adService->isAdOwner($ad);
             $paymentService = new PaymentService();
+            $package = AdFeaturePackage::find($request->get('package'));
+            $amountDto = new PaymentAmountDTO($package->price, $request->get('coupon'));
             $paymentDto = new PaymentDTO(
                 auth()->user()->name,
                 auth()->user()->phone,
-                (float)SettingsService::getSingle('ad_feature', 'ad-feature-price')['value'],
                 PaymentTypeEnum::AdFeature,
-                $request->get('payment_method'),
-                $ad
+                $request->payment_method,
+                $ad,
+                $amountDto,
+                $package
             );
-            $link = $paymentService->createLink($paymentDto);
-            // $transaction = $this->adService->addFeature($ad);
-            return response()->json([
-                'url' => $link
-            ]);
+            return $paymentService->createLink($paymentDto);
         });
     }
     /**

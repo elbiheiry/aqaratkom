@@ -15,6 +15,9 @@ class PackageFeatureIsExpired extends Exception
 
     public function render()
     {
-        return response(["message" => __('messages.package_feature_is_expired')], Response::HTTP_BAD_REQUEST);
+        return response([
+            "message" => __('messages.package_feature_is_expired'),
+            'is_expired' => true,
+        ], Response::HTTP_BAD_REQUEST);
     }
 }
