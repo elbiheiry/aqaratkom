@@ -2,6 +2,7 @@
 
 namespace Modules\Transaction\Http\Controllers\Admin;
 
+use App\Exports\TransactionsExport;
 use Illuminate\Contracts\Support\Renderable;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
@@ -84,5 +85,13 @@ class TransactionController extends Controller
     public function destroy($id)
     {
         //
+    }
+    public function exportExcel()
+    {
+        return (new TransactionsExport(
+            request()->get('search'),
+            request()->get('status'),
+            request()->get('date'),
+        ))->download('transactions_' . now()->toDateString() . '.xlsx');
     }
 }

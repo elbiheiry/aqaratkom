@@ -16,6 +16,7 @@ use Modules\Transaction\Http\Controllers\Admin\TransactionController;
 use Modules\Transaction\Services\PaymentService;
 
 Route::get('transaction', [TransactionController::class, 'index'])->middleware(['auth:sanctum', 'role:admin'])->name('dashboard.transaction.index');
+Route::get('transaction-export', [TransactionController::class, 'exportExcel'])->middleware(['auth:sanctum', 'role:admin'])->name('dashboard.transaction.export-excel');
 
 Route::get('success-payment', function () {
     $service = new PaymentService();

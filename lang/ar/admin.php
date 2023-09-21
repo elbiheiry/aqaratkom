@@ -194,6 +194,8 @@ return [
         'canceled' => 'ملغاة',
     ],
     'service_types' => [
-        'ad_feature' => 'تمييز اعلان '
+        'ad_feature' => 'تمييز اعلان ',
+        'advertising_license' => 'ترخيص اعلان',
+        'subscription' => 'اشتراك في باقة ',
     ]
 ];
