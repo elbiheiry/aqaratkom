@@ -1,0 +1,44 @@
+<?php
+
+namespace Modules\Coupon\Http\Requests;
+
+use Illuminate\Foundation\Http\FormRequest;
+
+class CouponRequest extends FormRequest
+{
+    /**
+     * Get the validation rules that apply to the request.
+     *
+     * @return array
+     */
+    public function rules()
+    {
+        $rules = [
+            'name' => ['required' , 'string' , 'max:255'],
+            'type' => ['required'],
+            'value' => ['required' , 'numeric'],
+            'max_use' => ['required' , 'numeric'],
+            'start_at' => ['required' , 'date'],
+            'expires_at' =>['required' , 'date' , 'after:start_at']
+        ];
+
+        if ($this->routeIs('dashboard.coupon.store')) {
+            $rules['code'] = ['required' , 'unique:coupons,code'];
+        }else{
+            $coupon = $this->coupon;
+            $rules['code'] = ['required' , 'unique:coupons,code,'.$coupon->id];
+        }
+
+        return $rules;
+    }
+
+    /**
+     * Determine if the user is authorized to make this request.
+     *
+     * @return bool
+     */
+    public function authorize()
+    {
+        return true;
+    }
+}
