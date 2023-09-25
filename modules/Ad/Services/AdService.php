@@ -88,6 +88,7 @@ class AdService
             if (is_null($ad)) {
                 $estate = $estateService->createOrUpdate($estateDto);
                 $adDto->setEstateID($estate->id);
+                SubscriptionService::checkHasActiveSubscription();
                 $activeSubscription = SubscriptionService::getActiveSubscription();
                 $feature = $activeSubscription->getFeature(PackageFeatureTypeEnum::MarketingAdByMarketer);
                 $handler = new IncrementFeatureUsageHandler();

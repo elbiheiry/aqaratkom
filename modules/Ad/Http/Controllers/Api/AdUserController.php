@@ -90,6 +90,7 @@ class AdUserController extends Controller
     {
         return  DB::transaction(function () use ($ad) {
             $this->adService->isAdOwner($ad);
+            SubscriptionService::checkHasActiveSubscription();
             // $this->adService->isFeatured($ad);
             $activeSubscription = SubscriptionService::getActiveSubscription();
             if (is_null($activeSubscription)) {
