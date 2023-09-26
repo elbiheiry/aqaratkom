@@ -16,7 +16,7 @@
                         enctype="multipart/form-data">
                         @csrf
                         @method('PUT')
-                        {{--  --}}
+
                         @foreach ($settings as $key => $setting)
                             <tr class="intro-x">
                                 <td class="w-40">
