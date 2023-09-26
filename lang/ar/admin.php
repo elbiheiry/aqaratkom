@@ -129,6 +129,7 @@ return [
     'users' => [
         'admin' => 'مشرف',
         'customer' => 'عميل',
+        'owner' => 'مالك عقار',
         'marketer' => 'مسوق',
         'company' => 'شركة',
         'admins' => 'مشرفين',

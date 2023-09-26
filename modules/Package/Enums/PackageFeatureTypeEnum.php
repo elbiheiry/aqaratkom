@@ -11,4 +11,5 @@ enum PackageFeatureTypeEnum: string
     case NormalAds = 'normal_ads'; // اعلان عادي مرخص
     case AdRequest = 'ad_request';
     case ContactMarketers = 'contact_marketers';
+    case ContactMarketingRequests = 'marketing_requests';
 }

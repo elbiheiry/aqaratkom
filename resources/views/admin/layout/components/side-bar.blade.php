@@ -323,10 +323,12 @@
                 'side-menu',
                 'side-menu--active' =>
                     request()->routeIs('dashboard.package.*') ||
-                    request()->routeIs('dashboard.owner-package.*'),
+                    request()->routeIs('dashboard.owner-package.*') ||
+                    request()->routeIs('dashboard.marketer-package.*'),
                 ' side-menu--open' =>
                     request()->routeIs('dashboard.package.*') ||
-                    request()->routeIs('dashboard.owner-package.*'),
+                    request()->routeIs('dashboard.owner-package.*') ||
+                    request()->routeIs('dashboard.marketer-package.*'),
             ])>
                 <div class="side-menu__icon">
                     <i data-feather="map-pin"></i>
@@ -341,7 +343,8 @@
             <ul @class([
                 'side-menu__sub-open' =>
                     request()->routeIs('dashboard.package.*') ||
-                    request()->routeIs('dashboard.owner-package.*'),
+                    request()->routeIs('dashboard.owner-package.*') ||
+                    request()->routeIs('dashboard.marketer-package.*'),
             ])>
 
                 <li>
@@ -360,6 +363,15 @@
                     ])>
                         <div class="side-menu__icon"> <i data-feather="map-pin"></i> </div>
                         <div class="side-menu__title"> {{ __('sidebar.owner-packages') }} </div>
+                    </a>
+                </li>
+                <li>
+                    <a href="{{ route('dashboard.marketer-package.index') }}" @class([
+                        'side-menu',
+                        'side-menu--active' => request()->routeIs('dashboard.marketer-package.*'),
+                    ])>
+                        <div class="side-menu__icon"> <i data-feather="map-pin"></i> </div>
+                        <div class="side-menu__title"> {{ __('sidebar.marketer-packages') }} </div>
                     </a>
                 </li>
                 <li>
@@ -460,12 +472,14 @@
                     request()->routeIs('dashboard.settings-app.*') ||
                     request()->routeIs('dashboard.settings-contact-us.*') ||
                     request()->routeIs('dashboard.settings-auction.*') ||
+                    request()->routeIs('dashboard.settings-free-package.*') ||
                     request()->routeIs('dashboard.settings-ad-feature.*'),
                 ' side-menu--open' =>
                     request()->routeIs('dashboard.settings-apis.*') ||
                     request()->routeIs('dashboard.settings-app.*') ||
                     request()->routeIs('dashboard.settings-contact-us.*') ||
                     request()->routeIs('dashboard.settings-auction.*') ||
+                    request()->routeIs('dashboard.settings-free-package.*') ||
                     request()->routeIs('dashboard.settings-ad-feature.*'),
             ])>
                 <div class="side-menu__icon">
@@ -484,6 +498,7 @@
                     request()->routeIs('dashboard.settings-app.*') ||
                     request()->routeIs('dashboard.settings-contact-us.*') ||
                     request()->routeIs('dashboard.settings-auction.*') ||
+                    request()->routeIs('dashboard.settings-free-package.*') ||
                     request()->routeIs('dashboard.settings-ad-license.*'),
             ])>
 
@@ -532,6 +547,16 @@
                     ])>
                         <div class="side-menu__icon"> <i data-feather="settings"></i> </div>
                         <div class="side-menu__title"> {{ __('breadcrumbs.settings-ad-license') }} </div>
+                    </a>
+                </li>
+                <li>
+                    <a href="{{ route('dashboard.settings-free-package.index') }}" @class([
+                        'side-menu',
+                        'side-menu--active' => request()->routeIs(
+                            'dashboard.settings-free-package.*'),
+                    ])>
+                        <div class="side-menu__icon"> <i data-feather="settings"></i> </div>
+                        <div class="side-menu__title"> {{ __('breadcrumbs.settings-free-package') }} </div>
                     </a>
                 </li>
             </ul>
