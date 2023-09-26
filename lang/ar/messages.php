@@ -77,5 +77,6 @@ return [
     'package_is_required_or_ad_feature_paying' => 'يجب اختيار باقة او دفع مبلغ لتمييز الاعلان',
     'you_are_not_marketer' => 'لا يمكن مشاهدة طلبات التسويق',
     'coupon_not_active' => 'هذا الكوبون لم يعد صالح للإستخدام',
-    'coupon_expired' => 'إنتهت صلاحية إستخدام هذا الكوبون'
+    'coupon_expired' => 'إنتهت صلاحية إستخدام هذا الكوبون',
+    'coupon_not_found' => 'هذا الكوبون غير موجود',
 ];

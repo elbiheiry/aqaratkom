@@ -15,10 +15,5 @@ use Modules\Coupon\Http\Controllers\CouponController;
 |
 */
 
-Route::middleware('auth:sanctum')->prefix('coupon')->name('coupon.')->group(function () {
-    Route::post('apply', [CouponController::class, 'apply']);
-    // Route::post('ad-request/{ad_request}/active', [AdRequestUserController::class, 'active']);
-    // Route::post('ad-request/{ad_request}/unactive', [AdRequestUserController::class, 'unactive']);
-    // Route::post('ad-request/{ad_request}/refresh', [AdRequestUserController::class, 'refresh']);
-    // Route::post('ad-request/{ad_request}/feature', [AdRequestUserController::class, 'addFeature']);
-});
+
+Route::post('coupon/apply', [CouponController::class, 'apply'])->middleware('auth:sanctum');
