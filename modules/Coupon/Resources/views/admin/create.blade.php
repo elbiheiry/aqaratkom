@@ -19,8 +19,8 @@
                         {{ __('admin.add', ['attribute' => '']) }}
                     </button>
                 </div>
+            </form> <!-- END: Validation Form -->
         </div>
-        </form> <!-- END: Validation Form -->
         <!-- BEGIN: Failed Notification Content -->
         <div id="failed-notification-content" class="toastify-content hidden flex"> <i class="text-danger"
                 data-feather="x-circle"></i>

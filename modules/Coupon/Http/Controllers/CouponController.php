@@ -2,78 +2,31 @@
 
 namespace Modules\Coupon\Http\Controllers;
 
+use Carbon\Carbon;
 use Illuminate\Contracts\Support\Renderable;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
+use Illuminate\Support\Facades\Validator;
+use Modules\Coupon\Entities\Coupon;
 
 class CouponController extends Controller
 {
-    /**
-     * Display a listing of the resource.
-     * @return Renderable
-     */
-    public function index()
+    public function apply(Request $request)
     {
-        return view('coupon::index');
-    }
+        Validator::make($request->all() , [
+            'coupon' => ['required' , 'exists:coupon,code']
+        ]);
 
-    /**
-     * Show the form for creating a new resource.
-     * @return Renderable
-     */
-    public function create()
-    {
-        return view('coupon::create');
-    }
+        $coupon = Coupon::where('code' , $request->coupon)->first();
 
-    /**
-     * Store a newly created resource in storage.
-     * @param Request $request
-     * @return Renderable
-     */
-    public function store(Request $request)
-    {
-        //
-    }
+        \abort_if($coupon->is_active == 0, 422, __('messages.coupon_not_active'));
 
-    /**
-     * Show the specified resource.
-     * @param int $id
-     * @return Renderable
-     */
-    public function show($id)
-    {
-        return view('coupon::show');
-    }
+        $now = Carbon::now();
+        \abort_if(!$now->between($coupon->start_at , $coupon->expire_at), 422, __('messages.coupon_expired'));
 
-    /**
-     * Show the form for editing the specified resource.
-     * @param int $id
-     * @return Renderable
-     */
-    public function edit($id)
-    {
-        return view('coupon::edit');
-    }
+        \abort_if(($coupon->max_use >= $coupon->current_usage) && ($coupon->current_usage != 0), 422, __('messages.coupon_expired'));
 
-    /**
-     * Update the specified resource in storage.
-     * @param Request $request
-     * @param int $id
-     * @return Renderable
-     */
-    public function update(Request $request, $id)
-    {
-        //
-    }
-
-    /**
-     * Remove the specified resource from storage.
-     * @param int $id
-     * @return Renderable
-     */
-    public function destroy($id)
-    {
-        //
+        //if coupone is valid 
+        return true;
     }
 }
