@@ -129,6 +129,7 @@ class SubscriptionService
                     'used_count' => \get_arabic_number($feature->start_count - $feature->remaining_count),
                     'remaining_count' => \get_arabic_number($feature->remaining_count),
                     'days' => '-',
+                    'type' => $feature->feature_type->value,
                     'not_formatted_remaining' => (int)$feature->remaining_count,
                 ];
             if ($feature->feature_type->value == 'ad_feature')
