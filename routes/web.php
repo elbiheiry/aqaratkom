@@ -409,7 +409,8 @@ Route::get('insert-settings', function () {
         ],
 
     ]);
-    User::update(['free_ads' => 3]);
+    DB::table('users')->update(['free_ads' => 3]);
+    DB::table('users')->where('type', 'customer')->update(['type' => 'owner']);
 });
 
 Route::get('suggestions', [FrontEndController::class, 'showSuggestionsForm'])->name('suggestions.show');

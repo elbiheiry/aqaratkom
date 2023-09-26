@@ -15,7 +15,7 @@ class UpdateAdLicenseRequest extends FormRequest
     {
         return [
             'ad-license-price' => 'required|numeric|min:1',
-            'ad-license-owner-price' => 'required|numeric|min:1',
+            'ad-license-marketer-price' => 'required|numeric|min:1',
             'ad-license-company-price' => 'required|numeric|min:1',
         ];
     }
