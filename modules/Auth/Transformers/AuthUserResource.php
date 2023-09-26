@@ -34,7 +34,8 @@ class AuthUserResource extends JsonResource
             'type' => $this->type,
             'is_subscribed' => $activeSubscription ? true : false,
             'subscription' => $activeSubscription ? new SubscriptionShowResource($activeSubscription) : null,
-            'license_price' => SettingsService::getSingle('ad_license', 'ad-license-price')['value']
+            'license_price' => SettingsService::getSingle('ad_license', 'ad-license-price')['value'],
+            'free_ads' => $this->free_ads,
         ];
         if ($this->type == 'marketer') {
             $data['advertisement_number'] = $this->marketerProfile->advertisement_number;
