@@ -19,6 +19,8 @@ use Modules\Ad\Services\AdService;
 use Modules\Ad\Transformers\AdShowResource;
 use Modules\Ad\Transformers\User\AdShowResource as UserAdShowResource;
 use Modules\Ad\Transformers\User\AdsResource;
+use Modules\Coupon\Entities\Coupon;
+use Modules\Coupon\Services\CouponService;
 use Modules\Estate\DataTransferObject\EstateDto;
 use Modules\Estate\Entities\EstateMedia;
 use Modules\Package\Entities\AdFeaturePackage;
@@ -115,6 +117,10 @@ class AdUserController extends Controller
             $this->adService->isAdOwner($ad);
             $paymentService = new PaymentService();
             $package = AdFeaturePackage::find($request->get('package'));
+            if ($request->has('coupon')) {
+                $coupon = Coupon::where('code', $request->coupon)->first();
+                CouponService::validate($coupon);
+            }
             $amountDto = new PaymentAmountDTO($package->price, $request->get('coupon'));
             $paymentDto = new PaymentDTO(
                 auth()->user()->name,

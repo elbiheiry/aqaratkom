@@ -12,6 +12,8 @@ use Modules\Subscription\Entities\Subscription;
 use Modules\Subscription\Enums\SubscriptionStatusEnum;
 use Modules\Subscription\Http\Requests\StoreSubscriptionRequest;
 use Illuminate\Support\Str;
+use Modules\Coupon\Entities\Coupon;
+use Modules\Coupon\Services\CouponService;
 use Modules\Package\Entities\Package;
 use Modules\Subscription\Http\Requests\SubscriptionRequest;
 use Modules\Transaction\DTO\PaymentAmountDTO;
@@ -88,6 +90,10 @@ class SubscriptionService
     public function createOwner(SubscriptionRequest $request)
     {
         $package = Package::find($request->get('package'));
+        if ($request->has('coupon')) {
+            $coupon = Coupon::where('code', $request->coupon)->first();
+            CouponService::validate($coupon);
+        }
         $amountDto = new PaymentAmountDTO($package->price, $request->coupon);
         $paymentDto = new PaymentDTO(
             auth()->user()->name,
