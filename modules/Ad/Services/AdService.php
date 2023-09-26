@@ -53,9 +53,6 @@ class AdService
                     auth()->user()->save();
                 } else {
                     subscriptionService::checkHasActiveSubscription();
-                    $activeSubscription = SubscriptionService::getActiveSubscription();
-                    $feature = $activeSubscription->getFeature(PackageFeatureTypeEnum::NormalAds);
-                    $handler = new IncrementFeatureUsageHandler();
                 }
                 $estate = $estateService->createOrUpdate($estateDto);
                 $adDto->setEstateID($estate->id);
@@ -69,7 +66,12 @@ class AdService
                 );
                 // $ad->status = 'pending';
                 $ad->views = 0;
-                $handler->handle($feature, $ad);
+                if (auth()->user()->free_ads == 0) {
+                    $activeSubscription = SubscriptionService::getActiveSubscription();
+                    $feature = $activeSubscription->getFeature(PackageFeatureTypeEnum::NormalAds);
+                    $handler = new IncrementFeatureUsageHandler();
+                    $handler->handle($feature, $ad);
+                }
                 // $ad->accepted_at = null;
             } else {
                 $estate = $estateService->createOrUpdate($estateDto, $ad->estate);
