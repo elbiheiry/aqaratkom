@@ -51,7 +51,14 @@ class PaymentService
     {
 
         return DB::transaction(function () use ($dto) {
-
+            $coupon = $dto->paymentAmountDTO->coupon;
+            if ($coupon) {
+                $coupon->current_usage++;
+                if ($coupon->current_usage == $coupon->max_usage) {
+                    $coupon->is_active = false;
+                }
+                $coupon->save();
+            }
             $transaction = Transaction::create($dto->toArray());
             if ($dto->paidPackage) {
                 $transaction->update([
