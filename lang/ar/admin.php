@@ -198,5 +198,10 @@ return [
         'ad_feature' => 'تمييز اعلان ',
         'advertising_license' => 'ترخيص اعلان',
         'subscription' => 'اشتراك في باقة ',
-    ]
+    ],
+    'isLicensed' => 'حالة التفعيل',
+    'licensed' => 'مفعل',
+    'not_licensed' => 'غير مفعل',
+    'licenceNumber' => 'رقم الرخصة',
+    'advertiserId' => 'رقم المعلن'
 ];

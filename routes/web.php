@@ -9,6 +9,7 @@ use App\Http\Controllers\FrontEndController;
 use App\Notifications\AdIsAcceptedNotification;
 use App\Services\MsegatService;
 use App\Services\NafathService;
+use App\Services\TakamolatService;
 use Faker\Provider\ar_EG\Payment;
 use Illuminate\Support\Arr;
 use Illuminate\Support\Facades\DB;
@@ -418,6 +419,12 @@ Route::post('suggestions', [FrontEndController::class, 'storeSuggestions'])->nam
 
 Route::get('nafath', function () {
     dd(NafathService::createRequest(request()->national_id));
+});
+
+Route::get('takamolat', function () {
+    // dd(TakamolatService::createRequest(request()->licenceNumber , request()->advertiserId));
+
+    return true;
 });
 
 Route::get('payment', function () {
