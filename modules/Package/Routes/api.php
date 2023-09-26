@@ -15,6 +15,9 @@ use Modules\Package\Http\Controllers\Api\PackageController;
 |
 */
 
-Route::get('packages', PackageController::class);
-Route::get('ad-feature-packages', \Modules\Package\Http\Controllers\Api\AdFeaturePackageController::class);
-Route::get('owner-packages', \Modules\Package\Http\Controllers\Api\CustomerPackageController::class);
+Route::middleware('auth:sanctum')->group(function () {
+    Route::get('packages', [PackageController::class, 'index']);
+    Route::get('ad-feature-packages', \Modules\Package\Http\Controllers\Api\AdFeaturePackageController::class);
+});
+Route::get('all-packages', [PackageController::class, 'getAll']);
+// Route::get('owner-packages', \Modules\Package\Http\Controllers\Api\CustomerPackageController::class);
