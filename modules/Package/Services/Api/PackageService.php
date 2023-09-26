@@ -5,15 +5,15 @@ namespace Modules\Package\Services\Api;
 use Illuminate\Support\Facades\Cache;
 use Modules\Package\Entities\Package;
 
-class OwnerPackageService
+class PackageService
 {
     public function __construct()
     {
     }
-    public static function getAll()
+    public static function getAll(string $type)
     {
-        return Cache::rememberForever('owner-packages', function () {
-            return Package::type('owner')->with(['features'])->get();
+        return Cache::rememberForever($type . '-packages', function () use ($type) {
+            return Package::type($type)->with(['features'])->get();
         });
     }
     public static function formatFeatures($features)

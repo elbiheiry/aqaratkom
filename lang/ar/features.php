@@ -9,6 +9,8 @@ return [
     'ads_count' => 'عدد الاعلانات العادية',
     'ad_request_count' => 'عدد طلبات العقار',
     'contact_marketers_count' => 'عدد التواصل مع المسوقين',
+    'marketing_requests' => 'التواصل مع طلب تسويق',
+
     'formatting' => [
         'ad_feature' => 'عدد الاعلانات المميزة :ads اعلان لمدة :days يوم',
         'marketing_ad_by_aqaratikom' => 'عدد طلبات التسويق بواسطة عقاراتكم :count طلب',
@@ -16,6 +18,7 @@ return [
         'normal_ads' => 'عدد الاعلانات العادية :count اعلان',
         'ad_request' => 'عدد طلبات العقار :count طلب',
         'contact_marketers' => 'التواصل مع المسوقين :count مسوق',
+        'marketing_requests' => 'التواصل مع طلبات التسويق :count طلب',
     ],
     'usage' => [
         'ad_feature' => 'تمييز اعلان :ad اعلان لمدة ',
@@ -24,6 +27,7 @@ return [
         'normal_ads' => 'اضافة اعلان عادي',
         'ad_request' => 'طلب عقار جديد',
         'contact_marketers' => 'التواصل مع مسوق',
+        'marketing_requests' => 'التواصل مع طلب تسويق',
     ],
 ];
 

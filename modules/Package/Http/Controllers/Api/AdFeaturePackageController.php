@@ -11,6 +11,6 @@ class AdFeaturePackageController extends Controller
 {
     public function __invoke()
     {
-        return AdFeaturePackageResource::collection(\Modules\Package\Entities\AdFeaturePackage::all());
+        return AdFeaturePackageResource::collection(\Modules\Package\Entities\AdFeaturePackage::type(auth()->user()->type)->get());
     }
 }

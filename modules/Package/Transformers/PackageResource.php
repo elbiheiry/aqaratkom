@@ -3,9 +3,9 @@
 namespace Modules\Package\Transformers;
 
 use Illuminate\Http\Resources\Json\JsonResource;
-use Modules\Package\Services\Api\OwnerPackageService;
+use Modules\Package\Services\Api\PackageService;
 
-class OwnerPackageResource extends JsonResource
+class PackageResource extends JsonResource
 {
     /**
      * Transform the resource into an array.
@@ -20,7 +20,7 @@ class OwnerPackageResource extends JsonResource
             'title' => $this->title,
             'price' => $this->price,
             'months' => $this->months,
-            'features' => OwnerPackageService::formatFeatures($this->features),
+            'features' => PackageService::formatFeatures($this->features),
         ];
     }
 }
