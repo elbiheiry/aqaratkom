@@ -14,6 +14,7 @@ use Modules\Setting\Http\Requests\UpdateAdLicenseRequest;
 use Modules\Setting\Http\Requests\UpdateAppSettingRequest;
 use Modules\Setting\Http\Requests\UpdateAuctionRequest;
 use Modules\Setting\Http\Requests\UpdateContactUsRequest;
+use Modules\Setting\Http\Requests\UpdateFreePackageRequest;
 use Modules\Setting\Services\SettingsService;
 
 class SettingController extends Controller
@@ -109,6 +110,18 @@ class SettingController extends Controller
     {
         $settingsCollection = SettingsCollectionDTO::fromArray($request->validated());
         $this->settingsService->update('ad_license', $settingsCollection);
+        return \success_update('settings-ad-license.index');
+    }
+    public function freePackageSettings()
+    {
+        $settings = $this->settingsService->get('free_package');
+        $type = "free-package";
+        return view('setting::update', compact('settings', 'type'));
+    }
+    public function updateFreePackage(UpdateFreePackageRequest $request)
+    {
+        $settingsCollection = SettingsCollectionDTO::fromArray($request->validated());
+        $this->settingsService->update('free_package', $settingsCollection);
         return \success_update('settings-ad-license.index');
     }
 }

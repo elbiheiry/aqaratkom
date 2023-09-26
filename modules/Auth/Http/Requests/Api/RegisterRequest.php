@@ -4,6 +4,7 @@ namespace Modules\Auth\Http\Requests\Api;
 
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Validation\Rule;
 use Illuminate\Validation\Rules\Password;
 
 class RegisterRequest extends FormRequest
@@ -83,7 +84,9 @@ class RegisterRequest extends FormRequest
             ],
             'advertisement_type' => 'nullable|string|in:mediator,advertiser,marketer',
             'city_id' => [
-                // 'required_if:type,marketer',
+                Rule::requiredIf(function () {
+                    return $this->type == 'marketer' || $this->type == 'company';
+                }),
                 'nullable',
                 'numeric',
                 'exists:cities,id'

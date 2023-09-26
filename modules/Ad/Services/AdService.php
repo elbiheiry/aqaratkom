@@ -48,11 +48,15 @@ class AdService
         DB::transaction(function () use (&$ad, $estateDto, $adDto) {
             $estateService = new EstateService();
             if (is_null($ad)) {
-                subscriptionService::checkHasActiveSubscription();
-                $activeSubscription = SubscriptionService::getActiveSubscription();
-                $feature = $activeSubscription->getFeature(PackageFeatureTypeEnum::NormalAds);
-                $handler = new IncrementFeatureUsageHandler();
-
+                if (auth()->user()->free_ads) {
+                    auth()->user()->free_ads--;
+                    auth()->user()->save();
+                } else {
+                    subscriptionService::checkHasActiveSubscription();
+                    $activeSubscription = SubscriptionService::getActiveSubscription();
+                    $feature = $activeSubscription->getFeature(PackageFeatureTypeEnum::NormalAds);
+                    $handler = new IncrementFeatureUsageHandler();
+                }
                 $estate = $estateService->createOrUpdate($estateDto);
                 $adDto->setEstateID($estate->id);
                 $ad = Ad::create(
@@ -86,11 +90,12 @@ class AdService
         DB::transaction(function () use (&$ad, $estateDto, $adDto) {
             $estateService = new EstateService();
             if (is_null($ad)) {
-                $estate = $estateService->createOrUpdate($estateDto);
-                $adDto->setEstateID($estate->id);
+                SubscriptionService::checkHasActiveSubscription();
                 $activeSubscription = SubscriptionService::getActiveSubscription();
                 $feature = $activeSubscription->getFeature(PackageFeatureTypeEnum::MarketingAdByMarketer);
                 $handler = new IncrementFeatureUsageHandler();
+                $estate = $estateService->createOrUpdate($estateDto);
+                $adDto->setEstateID($estate->id);
                 $ad = Ad::create(
                     [
                         // 'is_dependable' => true,

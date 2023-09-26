@@ -31,4 +31,6 @@ Route::prefix('dashboard/settings/')
         Route::put('ad-feature', 'updateAdFeature')->name('ad-feature.update');
         Route::get('ad-license', 'adLicenseSettings')->name('ad-license.index');
         Route::put('ad-license', 'updateAdLicense')->name('ad-license.update');
+        Route::get('free-package', 'freePackageSettings')->name('free-package.index');
+        Route::put('free-package', 'updateFreePackage')->name('free-package.update');
     });

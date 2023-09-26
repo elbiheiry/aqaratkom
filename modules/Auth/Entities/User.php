@@ -41,7 +41,8 @@ class User extends Authenticatable
         'uuid',
         'type',
         'mobile_token',
-        'profile'
+        'profile',
+        'free_ads'
     ];
 
     /**

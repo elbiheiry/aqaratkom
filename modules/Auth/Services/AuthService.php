@@ -20,6 +20,7 @@ use Modules\Auth\DataTransferObjects\ChangeProfileImageDTO;
 use Modules\Auth\Entities\ChangePhoneOTP;
 use Modules\Auth\Entities\VerificationCode;
 use Modules\Auth\Http\Requests\Api\RegisterRequest;
+use Modules\Setting\Services\SettingsService;
 
 class AuthService
 {
@@ -34,6 +35,7 @@ class AuthService
         self::verifyOtp($request->get('phone'), $request->get('otp'));
         $request->merge([
             'password' => Hash::make($request->get('password')),
+            'free_ads' => SettingsService::getSingle('free_package', 'ads-count')['value'],
         ]);
         return DB::transaction(function () use ($request) {
             $data = $request->all();

@@ -392,7 +392,24 @@ Route::get('insert-settings', function () {
             'value' => "50",
             'group' => "ad_license",
         ],
+        [
+            'key' => "ad-license-marketer-price",
+            'value' => "50",
+            'group' => "ad_license",
+        ],
+        [
+            'key' => "ad-license-company-price",
+            'value' => "50",
+            'group' => "ad_license",
+        ],
+        [
+            'key' => "ads-count",
+            'value' => "3",
+            'group' => "free_package",
+        ],
+
     ]);
+    User::update(['free_ads' => 3]);
 });
 
 Route::get('suggestions', [FrontEndController::class, 'showSuggestionsForm'])->name('suggestions.show');

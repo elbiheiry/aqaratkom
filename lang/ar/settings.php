@@ -19,5 +19,8 @@ return [
     'image' => 'صورة تسجيل الدخول',
     'ad-feature-price' => 'سعر الاعلان المميز',
     'ad-feature-time' => 'عدد ايام الاعلان المميز',
-    'ad-license-price' => 'سعر ترخيص الاعلان ',
+    'ad-license-price' => ' سعر ترخيص الاعلان للمالك',
+    'ad-license-marketer-price' => 'سعر ترخيص الاعلان للمسوق',
+    'ad-license-company-price' => 'سعر ترخيص الاعلان للشركة',
+    'ads-count' => 'عدد الاعلانات المجانية',
 ];
