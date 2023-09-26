@@ -81,13 +81,7 @@ class MarketerPackageService
                     'count' => $features['marketing_ad_by_aqaratikom'],
                 ],
             ],
-            [
-                'title' => __('features.marketing_request_by_marketer'),
-                'type' => PackageFeatureTypeEnum::MarketingAdByMarketer->value,
-                'value' => [
-                    'count' => $features['marketing_ad_by_marketer'],
-                ],
-            ],
+
             [
                 'title' => __('features.ads_count'),
                 'type' => PackageFeatureTypeEnum::NormalAds->value,
@@ -95,21 +89,15 @@ class MarketerPackageService
                     'count' => $features['normal_ads'],
                 ],
             ],
-            [
-                'title' => __('features.ad_request_count'),
-                'type' => PackageFeatureTypeEnum::AdRequest->value,
-                'value' => [
-                    'count' => $features['ad_request'],
-                ],
-            ],
+
             [
                 'title' => __('features.contact_marketers_count'),
-                'type' => PackageFeatureTypeEnum::ContactMarketers->value,
+                'type' => PackageFeatureTypeEnum::ContactMarketingRequests->value,
                 'value' => [
-                    'count' => $features['contact_marketers'],
+                    'count' => $features['marketing_requests'],
                 ],
             ],
         ]);
-        cache()->forget('owner-packages');
+        cache()->forget('marketer-packages');
     }
 }
