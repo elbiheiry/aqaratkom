@@ -6,6 +6,7 @@ use App\Helpers\FCMHelper;
 use App\Helpers\PriceFormatter;
 use App\Http\Controllers\DarkModeController;
 use App\Http\Controllers\FrontEndController;
+use App\Models\Nafath;
 use App\Notifications\AdIsAcceptedNotification;
 use App\Services\MsegatService;
 use App\Services\NafathService;
@@ -423,3 +424,7 @@ Route::get('nafath', function () {
 Route::get('payment', function () {
     return '';
 })->name('payment');
+
+Route::any('nafath-callback', function () {
+    Nafath::create(['data' => json_encode(request()->all())]);
+});
