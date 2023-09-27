@@ -27,6 +27,7 @@ class AdsResource extends JsonResource
             'accepted_at' => $this->formattedAcceptedDate,
             'link' => $this->shareLink,
             'estate' => new EstateResource($this->estate),
+            'is_license_request' => (bool) $this->is_license_request
         ];
     }
 }

@@ -39,7 +39,7 @@ class AdUserController extends Controller
     {
     }
     /**
-     * Display a listing of the resource.
+     * Display a listing of the resource  where not licensed request 
      * @return Response
      */
     public function index(AdFilterRequest $request)
@@ -47,7 +47,20 @@ class AdUserController extends Controller
 
         return AdsResource::collection(
             $this->adService
-                ->getUserAds(auth()->id(), $request->get('status'))
+                ->getUserAds(auth()->id(), $request->get('status') , 0)
+        );
+    }
+
+    /**
+     * Display a listing of the resource where is licensed request 
+     * @return Response
+     */
+    public function AdLicenseRequest(AdFilterRequest $request)
+    {
+
+        return AdsResource::collection(
+            $this->adService
+                ->getUserAds(auth()->id(), $request->get('status') , 1)
         );
     }
 
@@ -69,7 +82,8 @@ class AdUserController extends Controller
             $request->get('details') ?? [],
             $request->get('media'),
         );
-        $ad = $this->adService->createOrUpdate($adDto, $estateDto);
+        
+        $ad = $this->adService->createOrUpdate($adDto, $estateDto , $request->is_licence_request);
         return new AdShowResource($ad);
     }
 
@@ -79,6 +93,21 @@ class AdUserController extends Controller
      * @return Renderable
      */
     public function show(Ad $ad)
+    {
+        $this->adService->isAdOwner($ad);
+        $ad->load([
+            ...$this->adService->getRelations(),
+            'estate.details.attribute.values' => fn ($query) => $query->select(['id', 'estate_attribute_id', 'value'])
+        ]);
+        return new UserAdShowResource($ad);
+    }
+
+    /**
+     * Show the specified resource.
+     * @param int $id
+     * @return Renderable
+     */
+    public function showAdLicenseRequest(Ad $ad)
     {
         $this->adService->isAdOwner($ad);
         $ad->load([
@@ -203,5 +232,14 @@ class AdUserController extends Controller
         // if ($ad->status == 'approved')
         $ad->update(['accepted_at' => now()->toDateTimeString()]);
         return JsonResponseMessages::updated();
+    }
+
+    public function cancelAdLicenceRequest(Ad $ad)
+    {
+        $this->adService->isAdOwner($ad);
+        $ad->visits()->delete();
+        $ad->reports()->delete();
+        $ad->delete();
+        return JsonResponseMessages::deleted();
     }
 }
