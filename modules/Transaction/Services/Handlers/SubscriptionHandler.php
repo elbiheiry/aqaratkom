@@ -19,6 +19,9 @@ class SubscriptionHandler implements IPaymentHandler
             $package = $transaction->paidPackage;
             $activeSubscription  = SubscriptionService::getActiveSubscription();
             if ($activeSubscription) {
+                $activeSubscription->update([
+                    'status' => 'expired',
+                ]);
             }
             $subscription = $user->subscriptions()->create([
                 'package_id' => $package->id,
