@@ -5,6 +5,7 @@ use Illuminate\Support\Facades\Route;
 use Modules\Ad\Http\Controllers\Api\AdFilterController;
 use Modules\Ad\Http\Controllers\Api\AdController;
 use Modules\Ad\Http\Controllers\Api\AdLicenseController;
+use Modules\Ad\Http\Controllers\Api\AdMarketingController;
 use Modules\Ad\Http\Controllers\Api\AdMarketingUserController;
 use Modules\Ad\Http\Controllers\Api\AdRequestController;
 use Modules\Ad\Http\Controllers\Api\AdRequestUserController;
@@ -27,7 +28,9 @@ Route::post('ad-request', [AdRequestController::class, 'index']);
 
 Route::get('ad/{ad}', [AdController::class, 'show']);
 Route::post('ad', [AdController::class, 'index']);
-Route::post('ad-marketing', [AdController::class, 'AdMarketing'])->middleware('auth:sanctum');
+
+Route::post('ad-marketing', [AdMarketingController::class, 'index'])->middleware('auth:sanctum');
+Route::get('ad-marketing/{ad}/contact', [AdMarketingController::class, 'contact'])->middleware('auth:sanctum');
 
 
 Route::get('ad-filters', AdFilterController::class);
