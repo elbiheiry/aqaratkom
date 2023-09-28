@@ -50,7 +50,7 @@ class AdDto
     public function uniqueKeys(): array
     {
         return [
-            'user_id' => $this->ownerID,
+            'user_id' => $this->owner->id,
             'estate_id' => $this->estateID,
         ];
     }
