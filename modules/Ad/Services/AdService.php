@@ -35,17 +35,23 @@ use Modules\Estate\Services\EstateService;
 use Modules\Estate\Filters\Search;
 use Modules\Transaction\Entities\Transaction;
 use Illuminate\Support\Str;
+use Modules\Coupon\Entities\Coupon;
+use Modules\Coupon\Services\CouponService;
 use Modules\Package\Enums\PackageFeatureTypeEnum;
 use Modules\Setting\Services\SettingsService;
 use Modules\Subscription\Services\Features\IncrementFeatureUsageHandler;
 use Modules\Subscription\Services\SubscriptionService;
+use Modules\Transaction\DTO\PaymentAmountDTO;
+use Modules\Transaction\DTO\PaymentDTO;
+use Modules\Transaction\Enums\PaymentTypeEnum;
+use Modules\Transaction\Services\PaymentService;
 
 class AdService
 {
 
-    public function createOrUpdate(AdDto $adDto, EstateDto $estateDto, ?Ad $ad = null , $is_license_request = null): ?Ad
+    public function createOrUpdate(AdDto $adDto, EstateDto $estateDto, ?Ad $ad = null): ?Ad
     {
-        DB::transaction(function () use (&$ad, $estateDto, $adDto , $is_license_request) {
+        DB::transaction(function () use (&$ad, $estateDto, $adDto) {
             $estateService = new EstateService();
             if (is_null($ad)) {
                 if (auth()->user()->free_ads) {
@@ -53,9 +59,6 @@ class AdService
                     auth()->user()->save();
                 } else {
                     subscriptionService::checkHasActiveSubscription();
-                    $activeSubscription = SubscriptionService::getActiveSubscription();
-                    $feature = $activeSubscription->getFeature(PackageFeatureTypeEnum::NormalAds);
-                    $handler = new IncrementFeatureUsageHandler();
                 }
                 $estate = $estateService->createOrUpdate($estateDto);
                 $adDto->setEstateID($estate->id);
@@ -64,13 +67,18 @@ class AdService
                         // 'is_dependable' => true,
                         'accepted_at' => now(),
                         'status' => 'approved',
-                        'is_license_request' => $is_license_request == true ? 1 : 0,
+                        // 'is_license_request' => $is_license_request == true ? 1 : 0,
                         ...$adDto->toArray()
                     ]
                 );
                 // $ad->status = 'pending';
                 $ad->views = 0;
-                $handler->handle($feature, $ad);
+                if (auth()->user()->free_ads == 0) {
+                    $activeSubscription = SubscriptionService::getActiveSubscription();
+                    $feature = $activeSubscription->getFeature(PackageFeatureTypeEnum::NormalAds);
+                    $handler = new IncrementFeatureUsageHandler();
+                    $handler->handle($feature, $ad);
+                }
                 // $ad->accepted_at = null;
             } else {
                 $estate = $estateService->createOrUpdate($estateDto, $ad->estate);
@@ -82,6 +90,91 @@ class AdService
                 ]);
             }
         });
+        $this->loadRelations($ad);
+        return $ad;
+    }
+    public function createOrUpdateAdLicense(AdDto $adDto, EstateDto $estateDto, ?Ad $ad = null): ?Ad
+    {
+        $paymentData =  DB::transaction(function () use (&$ad, $estateDto, $adDto) {
+            $estateService = new EstateService();
+            if (is_null($ad)) {
+                //if doesn't have we will make payment link for that
+                $status = 'approved';
+                $activeSubscription = SubscriptionService::getActiveSubscription();
+                if (is_null($activeSubscription)) {
+                    $status = 'pending';
+                } else {
+                    $feature = $activeSubscription->getFeature(PackageFeatureTypeEnum::MarketingAdByAqaratikom);
+                    $handler = new IncrementFeatureUsageHandler();
+                    $handler->handle($feature, $ad);
+                }
+
+                $estate = $estateService->createOrUpdate($estateDto);
+                $adDto->setEstateID($estate->id);
+                $ad = Ad::create(
+                    [
+                        // 'is_dependable' => true,
+                        'accepted_at' => now(),
+                        'status' => $status,
+                        'is_license_request' => true,
+                        ...$adDto->toArray()
+                    ]
+                );
+                // $ad->status = 'pending';
+                $ad->views = 0;
+                if ($status == 'pending') {
+                    request()->validate([
+                        'payment_method' => 'required|numeric',
+                        'coupon' => 'nullable|string|min:3|max:255',
+                    ]);
+                    $paymentService = new PaymentService();
+                    $userType = auth()->user()->type;
+                    $licensePriceKey = match ($userType) {
+                        'user' => 'ad-license-price',
+                        'marketer' => 'ad-license-marketer-price',
+                        'company' => 'ad-license-company-price',
+                    };
+                    $price = floatval(SettingsService::getSingle('ad_license', $licensePriceKey)['value']);
+                    if (request()->has('coupon')) {
+                        $coupon = Coupon::where('code', request()->coupon)->first();
+                        CouponService::validate($coupon);
+                    }
+                    $amountDto = new PaymentAmountDTO($price, request()->get('coupon'));
+                    $paymentDto = new PaymentDTO(
+                        auth()->user()->name,
+                        auth()->user()->phone,
+                        PaymentTypeEnum::AdvertisingLicense,
+                        request()->payment_method,
+                        $ad,
+                        $amountDto,
+                    );
+                    return [
+                        'url' => $paymentService->createLink($paymentDto),
+                        'required_payment' => true,
+                    ];
+                }
+                return [
+                    'url' => '',
+                    'required_payment' => false,
+                ];
+                // $ad->accepted_at = null;
+            } else {
+                $estate = $estateService->createOrUpdate($estateDto, $ad->estate);
+                $adDto->setEstateID($estate->id);
+                $ad->update([
+                    ...$adDto->toArray(),
+                    // 'status' => 'pending',
+                    // 'accepted_at' => null,
+                ]);
+                return [
+                    'url' => '',
+                    'required_payment' => false,
+                ];
+            }
+        });
+        if ($paymentData['required_payment']) {
+            return $paymentData;
+        }
         $this->loadRelations($ad);
         return $ad;
     }
@@ -213,8 +306,8 @@ class AdService
                 Price::class,
                 Recent::class,
                 Map::class,
-                CompanyFilter::class,
-                MarketerFilter::class,
+                // CompanyFilter::class,
+                // MarketerFilter::class,
             ])
             ->thenReturn()
             ->orderByDesc('ads.accepted_at');
@@ -240,7 +333,7 @@ class AdService
     public  function getAdminAll()
     {
         return app(Pipeline::class)
-            ->send(Ad::select(['estate_id', 'uuid', 'ads.type', 'views', 'accepted_at', 'price', 'status', 'owner_name', 'owner_phone', 'instrument_number', 'advertiser_relation' , 'is_licensed'])
+            ->send(Ad::select(['estate_id', 'uuid', 'ads.type', 'views', 'accepted_at', 'price', 'status', 'owner_name', 'owner_phone', 'instrument_number', 'advertiser_relation', 'is_licensed'])
                 ->join('estates', 'estates.id', '=', 'ads.estate_id')
                 ->where('is_request', 0)
                 ->with([
@@ -281,7 +374,7 @@ class AdService
     {
         $ad->update(['status' => $status]);
     }
-    public function getUserAds(int $userID, string $status , bool $is_license_request)
+    public function getUserAds(int $userID, string $status, bool $is_license_request)
     {
         return app(Pipeline::class)
             ->send(
@@ -294,7 +387,7 @@ class AdService
                         'estate.city' => fn ($query) => $query->select(['id', 'name']),
                         'subtype:id,name'
                     ])
-                    ->where('is_license_request' , $is_license_request)
+                    ->where('is_license_request', $is_license_request)
                     ->where('is_request', 0)
                     ->where('user_id', $userID)
                     ->status($status)
@@ -413,8 +506,5 @@ class AdService
                 'featured_at' => now(),
                 'featured_expires_at' => now()->addDays($days),
             ]);
-    }
-    public function addLicense(Ad $ad)
-    {
     }
 }

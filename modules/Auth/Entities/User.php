@@ -44,6 +44,7 @@ class User extends Authenticatable
         'profile',
         'free_ads',
         'is_featured'
+        'is_authorized'
     ];
 
     /**

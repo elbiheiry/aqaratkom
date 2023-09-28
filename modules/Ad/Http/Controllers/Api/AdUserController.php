@@ -3,6 +3,7 @@
 namespace Modules\Ad\Http\Controllers\Api;
 
 use App\Exceptions\AdMediaMustBeAddedException;
+use App\Exceptions\AdRefreshIsImmutableException;
 use App\Helpers\JsonResponseMessages;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
@@ -39,7 +40,7 @@ class AdUserController extends Controller
     {
     }
     /**
-     * Display a listing of the resource  where not licensed request 
+     * Display a listing of the resource  where not licensed request
      * @return Response
      */
     public function index(AdFilterRequest $request)
@@ -47,12 +48,12 @@ class AdUserController extends Controller
 
         return AdsResource::collection(
             $this->adService
-                ->getUserAds(auth()->id(), $request->get('status') , 0)
+                ->getUserAds(auth()->id(), $request->get('status'), 0)
         );
     }
 
     /**
-     * Display a listing of the resource where is licensed request 
+     * Display a listing of the resource where is licensed request
      * @return Response
      */
     public function AdLicenseRequest(AdFilterRequest $request)
@@ -60,7 +61,7 @@ class AdUserController extends Controller
 
         return AdsResource::collection(
             $this->adService
-                ->getUserAds(auth()->id(), $request->get('status') , 1)
+                ->getUserAds(auth()->id(), $request->get('status'), 1)
         );
     }
 
@@ -71,6 +72,7 @@ class AdUserController extends Controller
      */
     public function store(AdRequest $request)
     {
+
         // \abort_if(auth()->user()->type == 'customer', 422, __('messages.user_is_not_allowed_to_add_ad'));
         $adDto = new AdDto(
             $request->get('type'),
@@ -82,8 +84,8 @@ class AdUserController extends Controller
             $request->get('details') ?? [],
             $request->get('media'),
         );
-        
-        $ad = $this->adService->createOrUpdate($adDto, $estateDto , $request->is_licence_request);
+
+        $ad = $this->adService->createOrUpdate($adDto, $estateDto, $request->is_licence_request);
         return new AdShowResource($ad);
     }
 
@@ -229,9 +231,15 @@ class AdUserController extends Controller
     }
     public function refresh(Ad $ad)
     {
-        // if ($ad->status == 'approved')
-        $ad->update(['accepted_at' => now()->toDateTimeString()]);
-        return JsonResponseMessages::updated();
+
+        if (now()->subDays(7)->isAfter($ad->accepted_at)) {
+
+            // if ($ad->status == 'approved')
+            $ad->update(['accepted_at' => now()->toDateTimeString()]);
+            return JsonResponseMessages::updated();
+        } else {
+            throw new AdRefreshIsImmutableException();
+        }
     }
 
     public function cancelAdLicenceRequest(Ad $ad)

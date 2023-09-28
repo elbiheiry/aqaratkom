@@ -23,6 +23,8 @@ class AuthUserResource extends JsonResource
     public function toArray($request)
     {
         $activeSubscription = SubscriptionService::getActiveSubscription();
+
+
         $data =  [
             'id' => $this->uuid,
             'name' => $this->name,
@@ -36,6 +38,7 @@ class AuthUserResource extends JsonResource
             'subscription' => $activeSubscription ? new SubscriptionShowResource($activeSubscription) : null,
             'license_price' => SettingsService::getSingle('ad_license', 'ad-license-price')['value'],
             'free_ads' => $this->free_ads,
+            'is_authorized' => $this->is_authorized,
         ];
         if ($this->type == 'marketer') {
             $data['advertisement_number'] = $this->marketerProfile->advertisement_number;

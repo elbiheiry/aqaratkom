@@ -28,6 +28,8 @@ class AdShowResource extends JsonResource
                 'is_featured' => (bool)$this->is_featured,
                 'accepted_at'   => $this->formattedAcceptedDate,
                 'subtype'       => $this->subtype,
+                'instrument_number' => $this->instrument_number,
+                'advertiser_relation' => $this->advertiser_relation,
                 'is_license_request' => (bool) $this->is_license_request
             ];
     }
