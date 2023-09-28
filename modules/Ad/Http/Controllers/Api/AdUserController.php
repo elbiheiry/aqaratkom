@@ -72,6 +72,7 @@ class AdUserController extends Controller
      */
     public function store(AdRequest $request)
     {
+
         // \abort_if(auth()->user()->type == 'customer', 422, __('messages.user_is_not_allowed_to_add_ad'));
         $adDto = new AdDto(
             $request->get('type'),

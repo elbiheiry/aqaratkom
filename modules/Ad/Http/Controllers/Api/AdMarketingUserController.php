@@ -3,11 +3,13 @@
 namespace Modules\Ad\Http\Controllers\Api;
 
 use App\Exceptions\AdMediaMustBeAddedException;
+use App\Helpers\JsonResponseMessages;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
 use Illuminate\Routing\Controller;
 use Modules\Ad\DataTransferObject\AdDto;
 use Modules\Ad\Entities\Ad;
+use Modules\Ad\Http\Requests\AdMarketingLicenseRequest;
 use Modules\Ad\Http\Requests\Api\AdFilterRequest;
 use Modules\Ad\Http\Requests\Api\AdRequest;
 use Modules\Ad\Http\Requests\Api\AdUpdateRequest;
@@ -85,5 +87,17 @@ class AdMarketingUserController extends Controller
         );
         $ad = $this->adService->createOrUpdateAdMarket($adDto, $estateDto, $ad);
         return new AdShowResource($ad);
+    }
+    public function addLicenseNumber(AdMarketingLicenseRequest $request, Ad $ad)
+    {
+        //validate with api of ministry of housing
+        \abort_if($ad->user_id != auth()->id(), 404);
+        abort_if(!$ad->is_request, 422, __('messages.is_not_marketing_request'));
+        $ad->update([
+            'license_number' => $request->get('license_number'),
+            'is_licensed' => true,
+            'is_request' => false,
+        ]);
+        return JsonResponseMessages::updated();
     }
 }

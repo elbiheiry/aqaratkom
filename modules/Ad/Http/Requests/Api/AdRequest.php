@@ -35,8 +35,11 @@ class AdRequest extends FormRequest
             'type'              => 'required|string|in:rent,sell',
             'type_id'           => 'required|numeric|exists:ad_types,id',
             'is_license_request' => 'required|boolean',
-            'instrument_number' => 'required|string|min:3|max:255',
-            'advertiser_relation' => 'required|string|in:owner,agent,marketer'
+            'instrument_number' => 'required|numeric',
+            'advertiser_relation' => 'required|string|in:owner,agent,marketer',
+            'license_number' => [Rule::requiredIf(function () {
+                return !request()->get('is_license_request');
+            }), 'numeric'],
         ];
     }
 
