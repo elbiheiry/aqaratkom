@@ -34,6 +34,8 @@ class AdUpdateRequest extends FormRequest
                 }), 'array',
             ],
             'price' => 'required|numeric|min:1',
+            'instrument_number' => 'required|string|min:3|max:255',
+            'advertiser_relation' => 'required|string|in:owner,agent,marketer'
         ];
     }
 

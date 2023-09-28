@@ -34,7 +34,9 @@ class AdRequest extends FormRequest
             'price'             => 'required|numeric|min:1',
             'type'              => 'required|string|in:rent,sell',
             'type_id'           => 'required|numeric|exists:ad_types,id',
-            'is_license_request' => 'boolean'
+            'is_license_request' => 'required|boolean',
+            'instrument_number' => 'required|string|min:3|max:255',
+            'advertiser_relation' => 'required|string|in:owner,agent,marketer'
         ];
     }
 
