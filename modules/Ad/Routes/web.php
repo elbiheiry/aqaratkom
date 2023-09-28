@@ -46,6 +46,9 @@ Route::prefix('dashboard')->name('dashboard.')
         Route::put('ad/{ad}/accept', [AdController::class, 'accept'])->name('ad.accept');
         Route::put('ad/{ad}/cancel', [AdController::class, 'cancel'])->name('ad.cancel');
 
+        Route::get('ad/{ad}/verify', [AdController::class, 'verify'])->name('ad.verify');
+        Route::put('ad/{ad}/verifyAd', [AdController::class, 'verifyAd'])->name('ad.verifyAd');
+
         Route::put('ad-request/{ad}/accept', [AdRequestController::class, 'accept'])->name('ad_request.accept');
         Route::put('ad-request/{ad}/cancel', [AdRequestController::class, 'cancel'])->name('ad_request.cancel');
 

@@ -27,7 +27,8 @@ class AdShowResource extends JsonResource
                 'is_dependable' => (bool)$this->is_dependable,
                 'is_featured' => (bool)$this->is_featured,
                 'accepted_at'   => $this->formattedAcceptedDate,
-                'subtype'       => $this->subtype
+                'subtype'       => $this->subtype,
+                'is_license_request' => (bool) $this->is_license_request
             ];
     }
 }

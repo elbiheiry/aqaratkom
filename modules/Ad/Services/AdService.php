@@ -43,9 +43,9 @@ use Modules\Subscription\Services\SubscriptionService;
 class AdService
 {
 
-    public function createOrUpdate(AdDto $adDto, EstateDto $estateDto, ?Ad $ad = null): ?Ad
+    public function createOrUpdate(AdDto $adDto, EstateDto $estateDto, ?Ad $ad = null , $is_license_request = null): ?Ad
     {
-        DB::transaction(function () use (&$ad, $estateDto, $adDto) {
+        DB::transaction(function () use (&$ad, $estateDto, $adDto , $is_license_request) {
             $estateService = new EstateService();
             if (is_null($ad)) {
                 if (auth()->user()->free_ads) {
@@ -61,6 +61,7 @@ class AdService
                         // 'is_dependable' => true,
                         'accepted_at' => now(),
                         'status' => 'approved',
+                        'is_license_request' => $is_license_request == true ? 1 : 0,
                         ...$adDto->toArray()
                     ]
                 );
@@ -241,7 +242,7 @@ class AdService
     public  function getAdminAll()
     {
         return app(Pipeline::class)
-            ->send(Ad::select(['estate_id', 'uuid', 'ads.type', 'views', 'accepted_at', 'price', 'status', 'owner_name', 'owner_phone', 'instrument_number', 'advertiser_relation'])
+            ->send(Ad::select(['estate_id', 'uuid', 'ads.type', 'views', 'accepted_at', 'price', 'status', 'owner_name', 'owner_phone', 'instrument_number', 'advertiser_relation' , 'is_licensed'])
                 ->join('estates', 'estates.id', '=', 'ads.estate_id')
                 ->where('is_request', 0)
                 ->with([
@@ -282,7 +283,7 @@ class AdService
     {
         $ad->update(['status' => $status]);
     }
-    public function getUserAds(int $userID, string $status)
+    public function getUserAds(int $userID, string $status , bool $is_license_request)
     {
         return app(Pipeline::class)
             ->send(
@@ -295,6 +296,7 @@ class AdService
                         'estate.city' => fn ($query) => $query->select(['id', 'name']),
                         'subtype:id,name'
                     ])
+                    ->where('is_license_request' , $is_license_request)
                     ->where('is_request', 0)
                     ->where('user_id', $userID)
                     ->status($status)

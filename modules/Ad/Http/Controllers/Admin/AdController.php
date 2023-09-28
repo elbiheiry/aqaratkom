@@ -3,14 +3,17 @@
 namespace Modules\Ad\Http\Controllers\Admin;
 
 use App\DataTransferObjects\CoordinateDto;
+use App\Services\TakamolatService;
 use Illuminate\Contracts\Support\Renderable;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
+use Illuminate\Support\Facades\Validator;
 use Modules\Ad\DataTransferObject\AdDto;
 use Modules\Ad\Entities\Ad;
 use Modules\Ad\Http\Requests\AdFilterRequest;
 use Modules\Ad\Http\Requests\AdStoreRequest;
 use Modules\Ad\Http\Requests\AdUpdateRequest;
+use Modules\Ad\Http\Requests\AdVerifyRequest;
 use Modules\Ad\Services\AdService;
 use Modules\Category\Entities\Category;
 use Modules\City\Entities\City;
@@ -127,6 +130,17 @@ class AdController extends Controller
     }
 
     /**
+     * Show the form for editing the specified resource.
+     * @param int $id
+     * @return Renderable
+     */
+    public function verify(Ad $ad)
+    {
+        $model = $ad;
+        return view('ad::ads.verify', compact('model'));
+    }
+
+    /**
      * Update the specified resource in storage.
      * @param Request $request
      * @param int $id
@@ -167,6 +181,22 @@ class AdController extends Controller
     public function cancel(Ad $ad)
     {
         $this->adService->cancel($ad);
+        return success_update('ad.index');
+    }
+
+    public function verifyAd(AdVerifyRequest $request , Ad $ad)
+    {
+        //to be used after credentials is added
+        // $service = TakamolatService::createRequest($request->licenceNumber , $request->advertiserId);
+
+        $service = true;
+
+        if ($service) {
+            $ad->update([
+                'is_licensed' => 1
+            ]);
+        }
+
         return success_update('ad.index');
     }
 }

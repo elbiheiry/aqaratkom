@@ -33,7 +33,8 @@ class AdRequest extends FormRequest
             ...config('estate.media_validation_rule'),
             'price'             => 'required|numeric|min:1',
             'type'              => 'required|string|in:rent,sell',
-            'type_id'           => 'required|numeric|exists:ad_types,id'
+            'type_id'           => 'required|numeric|exists:ad_types,id',
+            'is_license_request' => 'boolean'
         ];
     }
 
