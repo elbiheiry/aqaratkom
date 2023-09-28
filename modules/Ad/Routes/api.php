@@ -36,16 +36,17 @@ Route::get('ad-types', AdTypeController::class);
 Route::middleware('auth:sanctum')->prefix('user')->name('user.')->group(function () {
     Route::apiResource('ad', AdUserController::class);
     Route::apiResource('ad-market', AdMarketingUserController::class)->parameter('ad-market', 'ad');
+    Route::post('ad-market/{ad}/add-license-number', [AdMarketingUserController::class, 'addLicenseNumber']);
     Route::post('ad/{ad}/active', [AdUserController::class, 'active']);
     Route::post('ad/{ad}/unactive', [AdUserController::class, 'unactive']);
     Route::delete('ad/{ad}/media/{media}', [AdUserController::class, 'deleteMedia']);
     Route::post('ad/{ad}/refresh', [AdUSerController::class, 'refresh']);
     Route::post('ad/{ad}/feature', [AdUSerController::class, 'addFeature']);
 
-    Route::get('/license-ad-request' , [AdUserContoller::class , 'AdLicenseRequest']);
-    Route::get('/license-ad-request/{ad}/show' , [AdUserContoller::class , 'showAdLicenseRequest']);
-    Route::delete('/license-ad-request/{ad}/cancel' , [AdUserContoller::class , 'cancelAdLicenceRequest']);
-    
+    Route::get('/license-ad-request', [AdUserContoller::class, 'AdLicenseRequest']);
+    Route::get('/license-ad-request/{ad}/show', [AdUserContoller::class, 'showAdLicenseRequest']);
+    Route::delete('/license-ad-request/{ad}/cancel', [AdUserContoller::class, 'cancelAdLicenceRequest']);
+
     Route::post('ad/{ad}/buy-ad-feature', [AdUSerController::class, 'buyAdFeature']);
     Route::apiResource('ad-request', AdRequestUserController::class);
     // Route::post('ad-request/{ad_request}/active', [AdRequestUserController::class, 'active']);

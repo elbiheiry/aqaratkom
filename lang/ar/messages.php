@@ -79,4 +79,6 @@ return [
     'coupon_not_active' => 'هذا الكوبون لم يعد صالح للإستخدام',
     'coupon_expired' => 'إنتهت صلاحية إستخدام هذا الكوبون',
     'coupon_not_found' => 'هذا الكوبون غير موجود',
+    'ad_refresh_cannot_be_done' => 'لا يمكن تحديث هذا الاعلان لم يمضي سبعة ايام من اخر تحديث',
+    'is_not_marketing_request' => 'هذا الاعلان ليس طلب تسويق',
 ];

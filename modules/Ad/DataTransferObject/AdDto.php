@@ -27,7 +27,10 @@ class AdDto
             'owner_name'        => $this->owner->name,
             'owner_phone'       => $this->owner->phone,
             'type'              => $this->type,
-            'estate_id'         => $this->estateID
+            'estate_id'         => $this->estateID,
+            "instrument_number" => request()->get('instrument_number'),
+            "advertiser_relation" => request()->get('advertiser_relation'),
+            'license_number' => request()->get('license_number'),
         ];
         $categoryID = request()->get('estate')['category'];
         $isPriceMeters = DB::table('categories')

@@ -215,8 +215,8 @@ class AdService
                 Price::class,
                 Recent::class,
                 Map::class,
-                CompanyFilter::class,
-                MarketerFilter::class,
+                // CompanyFilter::class,
+                // MarketerFilter::class,
             ])
             ->thenReturn()
             ->orderByDesc('ads.accepted_at');
