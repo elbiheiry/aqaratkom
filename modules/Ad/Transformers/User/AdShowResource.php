@@ -30,7 +30,9 @@ class AdShowResource extends JsonResource
                 'subtype'       => $this->subtype,
                 'instrument_number' => $this->instrument_number,
                 'advertiser_relation' => $this->advertiser_relation,
-                'is_license_request' => (bool) $this->is_license_request
+                'is_license_request' => (bool) $this->is_license_request,
+                'license_number' => $this->license_number,
+                'license_request_status' => is_null($this->license_number) ? 'pending' : 'accepted',
             ];
     }
 }
