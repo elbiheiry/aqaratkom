@@ -2,6 +2,7 @@
 
 namespace Modules\Subscription\Http\Controllers\Api;
 
+use App\Helpers\JsonResponseMessages;
 use Illuminate\Contracts\Support\Renderable;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
@@ -37,5 +38,10 @@ class OwnerSubscriptionController extends Controller
     public function store(SubscriptionRequest $request)
     {
         return $this->service->createOwner($request);
+    }
+    public function cancel()
+    {
+        $this->service->cancel();
+        return JsonResponseMessages::deleted();
     }
 }

@@ -18,3 +18,4 @@ use Modules\Subscription\Http\Controllers\Api\SubscriptionController;
 
 Route::apiResource('subscription', SubscriptionController::class);
 Route::apiResource('owner-subscription', OwnerSubscriptionController::class)->only(['index', 'store']);
+Route::post('owner-subscription/cancel', [OwnerSubscriptionController::class, 'cancel']);

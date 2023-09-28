@@ -8,6 +8,7 @@ use App\Exceptions\OldPasswordIsInvalidException;
 use App\Exceptions\UserCredentialsAreWrong;
 use App\Exceptions\UserIsBlocked;
 use App\Services\MsegatService;
+use App\Services\NafathService;
 use Modules\Auth\Entities\User;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
@@ -232,5 +233,10 @@ class AuthService
         }
         $verificationCode->user()->update(['phone' => $phone]);
         $verificationCode->delete();
+    }
+    public static function verifyAccount(string $nationalNumber)
+    {
+        //    NafathService::createRequest($nationalNumber);
+        auth()->user()->update(['is_authorized' => true]);
     }
 }
