@@ -11,8 +11,13 @@ class AdLicensingHandler implements IPaymentHandler
 {
     public function handle(Transaction $transaction)
     {
-        $transaction->transactionable->update([
-            'status' => 'approved',
-        ]);
+        if ($transaction->status == 'approved')
+            $transaction->transactionable->update([
+                'status' => 'approved',
+            ]);
+        else
+            $transaction->transactionable->update([
+                'status' => 'cancelled',
+            ]);
     }
 }
