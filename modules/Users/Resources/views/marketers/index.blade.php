@@ -23,6 +23,8 @@
                         {{-- <th class="text-center whitespace-nowrap">{{ __('validation.attributes.whatsapp') }}</th> --}}
                         <th class="text-center whitespace-nowrap">{{ __('validation.attributes.advertisement_number') }}
                         </th>
+                        <th class="text-center whitespace-nowrap">
+                            {{ __('validation.attributes.is_featured') }}</th>
                         <th class="text-center whitespace-nowrap">{{ __('admin.block_status.main') }}</th>
                         <th class="text-center whitespace-nowrap">{{ __('admin.actions') }}</th>
                     </tr>
@@ -63,11 +65,29 @@
                             </td>
                             <td class="w-40">
                                 <div class="flex items-center justify-center">
+                                    {{ $marketer->is_featured == 0 ? __('admin.not_featured') : __('admin.featured') }}
+                                </div>
+                            </td>
+                            <td class="w-40">
+                                <div class="flex items-center justify-center">
                                     {{ __('admin.block_status')[$marketer->is_blocked] }}
                                 </div>
                             </td>
                             <td class="table-report__action w-56">
                                 <div class="flex justify-center items-center">
+                                    @if ($marketer->is_featured == 0)
+                                        <a class="flex items-center mr-3" title=" "
+                                            href="{{ route('dashboard.marketer.featured', $marketer->uuid) }}"> <i
+                                                data-feather="thumbs-down" class="w-4 h-4 mr-1"></i>
+                                            {{ __('admin.toggle_featured') }}
+                                        </a>
+                                    @else
+                                        <a class="flex items-center mr-3" title=" {{ __('admin.toggle_featured') }}"
+                                            href="{{ route('dashboard.marketer.featured', $marketer->uuid) }}"> <i
+                                                data-feather="thumbs-up" class="w-4 h-4 mr-1"></i>
+                                            {{ __('admin.toggle_featured') }}
+                                        </a>
+                                    @endif
                                     <a class="flex items-center mr-3"
                                         href="{{ route('dashboard.marketer.edit', $marketer->uuid) }}"> <i
                                             data-feather="check-square" class="w-4 h-4 mr-1"></i>
@@ -79,15 +99,15 @@
                                         <i data-feather="trash-2" class="w-4 h-4 mr-1"></i>
                                         {{ __('admin.delete', ['attribute' => '']) }}
                                     </a>
-                                    <a class="blockBtn flex items-center @if(!$marketer->is_blocked) text-danger @else text-success @endif" href="javascript:;"
-                                        data-tw-toggle="modal" data-tw-target="#block-confirmation-modal"
-                                        data-id="{{ $marketer->uuid }}">
-                                        @if(!$marketer->is_blocked)
-                                        <i data-feather="slash" class="w-4 h-4 mr-1"></i>
-                                        {{ __('admin.block', ['attribute' => '']) }}
+                                    <a class="blockBtn flex items-center @if (!$marketer->is_blocked) text-danger @else text-success @endif"
+                                        href="javascript:;" data-tw-toggle="modal"
+                                        data-tw-target="#block-confirmation-modal" data-id="{{ $marketer->uuid }}">
+                                        @if (!$marketer->is_blocked)
+                                            <i data-feather="slash" class="w-4 h-4 mr-1"></i>
+                                            {{ __('admin.block', ['attribute' => '']) }}
                                         @else
-                                        <i data-feather="check" class="w-4 h-4 mr-1"></i>
-                                        {{ __('admin.unblock', ['attribute' => '']) }}
+                                            <i data-feather="check" class="w-4 h-4 mr-1"></i>
+                                            {{ __('admin.unblock', ['attribute' => '']) }}
                                         @endif
                                     </a>
                                 </div>

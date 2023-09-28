@@ -28,6 +28,7 @@ class CompanyShowResource extends JsonResource
             'phone' => $this->user->phone,
             'link' => $this->shareLink,
             'qr_code' => Storage::disk('companies')->url($this->qr_code),
+            'is_featured' => (bool) $this->user->is_featured
         ];
     }
 }

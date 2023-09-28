@@ -19,6 +19,7 @@ class CompaniesResource extends JsonResource
             'id' => $this->uuid,
             'name' => $this->user?->name ?? $this->name,
             'logo' => Storage::disk('companies')->url($this->logo),
+            'is_featured' => (bool) $this->user?->is_featured
         ];
     }
 }

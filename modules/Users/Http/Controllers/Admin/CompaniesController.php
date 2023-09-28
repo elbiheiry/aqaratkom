@@ -70,4 +70,27 @@ class CompaniesController extends Controller
         $user->delete();
         return \success_delete('company.index');
     }
+
+    /**
+     * switch user to is featured only for companies and marketers
+     *
+     * @param User $user
+     * @return void
+     */
+    public function setIsFeatured(User $user)
+    {
+        abort_if(!auth()->user()->hasRole('admin') , 404);
+
+        if ($user->is_featured == 0) {
+            $user->update([
+                'is_featured' => 1
+            ]);
+        }else{
+            $user->update([
+                'is_featured' => 0
+            ]);
+        }
+
+        return success_update('company.index');
+    }
 }

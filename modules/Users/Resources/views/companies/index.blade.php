@@ -24,6 +24,8 @@
                         <th class="text-center whitespace-nowrap">{{ __('validation.attributes.city') }}</th>
                         <th class="text-center whitespace-nowrap">
                             {{ __('validation.attributes.commercial_register_number') }}</th>
+                        <th class="text-center whitespace-nowrap">
+                            {{ __('validation.attributes.is_featured') }}</th>
                         <th class="text-center whitespace-nowrap">{{ __('admin.block_status.main') }}</th>
                         <th class="text-center whitespace-nowrap">{{ __('admin.actions') }}</th>
                     </tr>
@@ -70,11 +72,27 @@
                             </td>
                             <td class="w-40">
                                 <div class="flex items-center justify-center">
+                                    {{ $company->is_featured == 0 ? __('admin.not_featured') : __('admin.featured') }}
+                                </div>
+                            </td>
+                            <td class="w-40">
+                                <div class="flex items-center justify-center">
                                     {{ __('admin.block_status')[$company->is_blocked] }}
                                 </div>
                             </td>
                             <td class="table-report__action w-56">
                                 <div class="flex justify-center items-center">
+                                    @if ($company->is_featured == 0)
+                                        <a class="flex items-center mr-3" title=" {{ __('admin.toggle_featured') }}"
+                                            href="{{ route('dashboard.company.featured', $company->uuid) }}"> <i
+                                                data-feather="thumbs-down" class="w-4 h-4 mr-1"></i>
+                                        </a>
+                                    @else
+                                        <a class="flex items-center mr-3" title=" {{ __('admin.toggle_featured') }}"
+                                            href="{{ route('dashboard.company.featured', $company->uuid) }}"> <i
+                                                data-feather="thumbs-up" class="w-4 h-4 mr-1"></i>
+                                        </a>
+                                    @endif
                                     <a class="flex items-center mr-3"
                                         title=" {{ __('admin.update', ['attribute' => '']) }}"
                                         href="{{ route('dashboard.company.edit', $company->uuid) }}"> <i
