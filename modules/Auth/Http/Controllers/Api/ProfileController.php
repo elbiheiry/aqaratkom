@@ -15,6 +15,7 @@ use Modules\Auth\Http\Requests\Api\UpdateProfileImageRequest;
 use Modules\Auth\Http\Requests\Api\UpdateProfileRequest;
 use Modules\Auth\Http\Requests\Api\ChangePhoneRequest;
 use Modules\Auth\Http\Requests\Api\VerifyNewPhoneRequest;
+use Modules\Auth\Http\Requests\VerifyAccountRequest;
 use Modules\Auth\Services\AuthService;
 
 class ProfileController extends Controller
@@ -59,6 +60,11 @@ class ProfileController extends Controller
     public function verifyNewNumber(VerifyNewPhoneRequest $request)
     {
         AuthService::verifyNewNumber($request->phone, $request->code);
+        return JsonResponseMessages::updated();
+    }
+    public function verifyAccount(VerifyAccountRequest $request)
+    {
+        AuthService::verifyAccount($request->national_number);
         return JsonResponseMessages::updated();
     }
 }
