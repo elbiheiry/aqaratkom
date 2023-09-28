@@ -23,6 +23,8 @@ class AuthUserResource extends JsonResource
     public function toArray($request)
     {
         $activeSubscription = SubscriptionService::getActiveSubscription();
+
+
         $data =  [
             'id' => $this->uuid,
             'name' => $this->name,

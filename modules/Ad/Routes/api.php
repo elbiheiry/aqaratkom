@@ -4,6 +4,7 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 use Modules\Ad\Http\Controllers\Api\AdFilterController;
 use Modules\Ad\Http\Controllers\Api\AdController;
+use Modules\Ad\Http\Controllers\Api\AdLicenseController;
 use Modules\Ad\Http\Controllers\Api\AdMarketingUserController;
 use Modules\Ad\Http\Controllers\Api\AdRequestController;
 use Modules\Ad\Http\Controllers\Api\AdRequestUserController;
@@ -43,9 +44,11 @@ Route::middleware('auth:sanctum')->prefix('user')->name('user.')->group(function
     Route::post('ad/{ad}/refresh', [AdUSerController::class, 'refresh']);
     Route::post('ad/{ad}/feature', [AdUSerController::class, 'addFeature']);
 
-    Route::get('/license-ad-request', [AdUserContoller::class, 'AdLicenseRequest']);
-    Route::get('/license-ad-request/{ad}/show', [AdUserContoller::class, 'showAdLicenseRequest']);
-    Route::delete('/license-ad-request/{ad}/cancel', [AdUserContoller::class, 'cancelAdLicenceRequest']);
+    Route::get('/license-ad-request', [AdLicenseController::class, 'index']);
+    Route::post('/license-ad-request', [AdLicenseController::class, 'store']);
+    Route::get('/license-ad-request/{ad}', [AdLicenseController::class, 'show']);
+    Route::put('/license-ad-request/{ad}', [AdLicenseController::class, 'update']);
+    Route::post('/license-ad-request/{ad}/cancel', [AdLicenseController::class, 'cancel']);
 
     Route::post('ad/{ad}/buy-ad-feature', [AdUSerController::class, 'buyAdFeature']);
     Route::apiResource('ad-request', AdRequestUserController::class);
