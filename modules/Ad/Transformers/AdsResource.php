@@ -17,7 +17,8 @@ class AdsResource extends JsonResource
      */
     public function toArray($request)
     {
-        return [
+        // is_request
+        $data = [
             'id' => $this->uuid,
             'is_dependable' => (bool)$this->is_dependable,
             'is_featured' => (bool)$this->is_featured,
@@ -26,9 +27,20 @@ class AdsResource extends JsonResource
             'views' => $this->views,
             'accepted_at' => $this->formattedAcceptedDate,
             'link' => $this->shareLink,
+            'is_marketing_request' => $this->is_request,
             'estate' => new EstateResource($this->estate),
-            'owner_name'    => is_null($this->owner) ? $this->owner_name : \get_owner_name($this->owner),
-            'phone'         => is_null($this->owner) ? $this->owner_phone : get_contact_number($this->owner),
         ];
+        if ($this->is_request) {
+            $data = \array_merge($data, [
+                'owner_name'    => '',
+                'phone'         => '',
+            ]);
+        } else {
+            $data = \array_merge($data, [
+                'owner_name'    => is_null($this->owner) ? $this->owner_name : \get_owner_name($this->owner),
+                'phone'         => is_null($this->owner) ? $this->owner_phone : get_contact_number($this->owner),
+            ]);
+        }
+        return $data;
     }
 }
