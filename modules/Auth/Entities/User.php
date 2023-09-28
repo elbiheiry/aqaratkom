@@ -43,7 +43,7 @@ class User extends Authenticatable
         'mobile_token',
         'profile',
         'free_ads',
-        'is_featured'
+        'is_featured',
         'is_authorized'
     ];
 
