@@ -137,4 +137,12 @@ class SubscriptionService
             return $data;
         });
     }
+    public function cancel()
+    {
+        static::checkHasActiveSubscription();
+        $subscription = static::getActiveSubscription();
+        $subscription->update([
+            'status' => 'canceled',
+        ]);
+    }
 }
