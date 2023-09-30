@@ -83,4 +83,5 @@ return [
     'ad_refresh_cannot_be_done' => 'لا يمكن تحديث هذا الاعلان لم يمضي سبعة ايام من اخر تحديث',
     'is_not_marketing_request' => 'هذا الاعلان ليس طلب تسويق',
     'package_not_found' => 'هذه الباقة غير موجودة',
+    'package_feature_not_found' => 'هذه الميزة غير موجودة',
 ];

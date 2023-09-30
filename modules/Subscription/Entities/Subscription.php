@@ -37,8 +37,11 @@ class Subscription extends Model
     }
     public function getFeature(PackageFeatureTypeEnum $type)
     {
-        return $this->features->filter(function ($feature) use ($type) {
+        $feature = $this->features->filter(function ($feature) use ($type) {
             return $feature->feature_type == $type;
         })->first();
+        if (is_null($feature))
+            throw new \App\Exceptions\PackageFeatureIsNotFound();
+        return $feature;
     }
 }
