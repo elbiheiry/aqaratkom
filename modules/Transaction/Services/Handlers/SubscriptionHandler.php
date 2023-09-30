@@ -15,6 +15,8 @@ class SubscriptionHandler implements IPaymentHandler
     public function handle(Transaction $transaction)
     {
         DB::transaction(function () use ($transaction) {
+            if ($transaction->status != "approved")
+                return;
             $user = $transaction->transactionable;
             $package = $transaction->paidPackage;
             $activeSubscription  = SubscriptionService::getActiveSubscription();

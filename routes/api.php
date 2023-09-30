@@ -131,3 +131,23 @@ Route::get('/v1/get-payment-methods', function () {
 
 //     FeaturedCategory::insert($formattedCategories);
 // });
+
+Route::get('/v1/ad-relations', function () {
+    return response()->json([
+        'data' => [
+            [
+                'type' => 'owner',
+                'name' => 'مالك',
+            ],
+            [
+                'type' => 'agent',
+                'name' => 'وكيل',
+            ],
+            [
+                'type' => 'marketer',
+                'name' => 'مسوق',
+            ],
+
+        ]
+    ]);
+});
