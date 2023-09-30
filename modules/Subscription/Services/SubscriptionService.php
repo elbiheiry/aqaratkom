@@ -90,6 +90,7 @@ class SubscriptionService
     public function createOwner(SubscriptionRequest $request)
     {
         $package = Package::find($request->get('package'));
+        abort_if($package->user_type != auth()->user()->type, 422, __('messages.package_not_found'));
         if ($request->has('coupon')) {
             $coupon = Coupon::where('code', $request->coupon)->first();
             CouponService::validate($coupon);

@@ -82,4 +82,5 @@ return [
     'user_not_allowed' => 'هذا المستخدم لا يمكنه تنفيذ هذه الوظيفة',
     'ad_refresh_cannot_be_done' => 'لا يمكن تحديث هذا الاعلان لم يمضي سبعة ايام من اخر تحديث',
     'is_not_marketing_request' => 'هذا الاعلان ليس طلب تسويق',
+    'package_not_found' => 'هذه الباقة غير موجودة',
 ];

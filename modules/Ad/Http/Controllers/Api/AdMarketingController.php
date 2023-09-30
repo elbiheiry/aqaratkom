@@ -47,6 +47,7 @@ class AdMarketingController extends Controller
         if (!is_null($customerContact)) {
             return new CustomerContactResource($customerContact);
         }
+        \abort_if(auth()->user()->type != 'marketer', 422, __('messages.you_are_not_marketer'));
         return DB::transaction(function () use ($ad) {
             SubscriptionService::checkHasActiveSubscription();
             $activeSubscription = SubscriptionService::getActiveSubscription();
