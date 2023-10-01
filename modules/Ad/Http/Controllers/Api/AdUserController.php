@@ -86,7 +86,7 @@ class AdUserController extends Controller
             $request->get('media'),
         );
 
-        $ad = $this->adService->createOrUpdate($adDto, $estateDto, $request->is_licence_request);
+        $ad = $this->adService->createOrUpdate($adDto, $estateDto);
         return new AdShowResource($ad);
     }
 
