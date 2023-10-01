@@ -24,6 +24,7 @@ class AdMarketingUserController extends Controller
 {
     public function __construct(private AdService $adService)
     {
+        $this->middleware('not_authorized')->only(['store']);
     }
     /**
      * Display a listing of the resource.
