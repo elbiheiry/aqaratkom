@@ -19,6 +19,7 @@ use Modules\Ad\Http\Requests\Api\AdRequest;
 use Modules\Ad\Http\Requests\Api\AdUpdateRequest;
 use Modules\Ad\Services\AdService;
 use Modules\Ad\Transformers\AdShowResource;
+use Modules\Ad\Transformers\User\AdLicenseShowResource;
 use Modules\Ad\Transformers\User\AdShowResource as UserAdShowResource;
 use Modules\Ad\Transformers\User\AdsResource;
 use Modules\Coupon\Entities\Coupon;
@@ -90,7 +91,7 @@ class AdLicenseController extends Controller
             ...$this->adService->getRelations(),
             'estate.details.attribute.values' => fn ($query) => $query->select(['id', 'estate_attribute_id', 'value'])
         ]);
-        return new UserAdShowResource($ad);
+        return new AdLicenseShowResource($ad);
     }
 
 
