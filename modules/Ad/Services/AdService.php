@@ -374,7 +374,7 @@ class AdService
     {
         $ad->update(['status' => $status]);
     }
-    public function getUserAds(int $userID, string $status, bool $is_license_request)
+    public function getUserAds(int $userID, string $status, bool $is_license_request = false)
     {
         return app(Pipeline::class)
             ->send(
