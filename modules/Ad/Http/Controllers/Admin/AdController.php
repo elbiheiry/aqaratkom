@@ -54,7 +54,7 @@ class AdController extends Controller
         $ad->details = EstateService::formatDetails($ad->estate);
         return view('ad::ads.show', compact('ad'));
     }
-    
+
     /**
      * Display a listing of the resource.
      * @return Renderable
@@ -171,7 +171,7 @@ class AdController extends Controller
         $ad->delete();
         return \success_delete('ad.index');
     }
-    
+
     public function accept(Ad $ad)
     {
         $this->adService->accept($ad);
@@ -184,7 +184,7 @@ class AdController extends Controller
         return success_update('ad.index');
     }
 
-    public function verifyAd(AdVerifyRequest $request , Ad $ad)
+    public function verifyAd(AdVerifyRequest $request, Ad $ad)
     {
         //to be used after credentials is added
         // $service = TakamolatService::createRequest($request->licenceNumber , $request->advertiserId);
@@ -193,7 +193,8 @@ class AdController extends Controller
 
         if ($service) {
             $ad->update([
-                'is_licensed' => 1
+                'is_licensed' => 1,
+                'license_number' => $request->licenceNumber,
             ]);
         }
 

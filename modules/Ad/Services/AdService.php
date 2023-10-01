@@ -98,6 +98,7 @@ class AdService
         $paymentData =  DB::transaction(function () use (&$ad, $estateDto, $adDto) {
             $estateService = new EstateService();
             if (is_null($ad)) {
+                $feature = null;
                 //if doesn't have we will make payment link for that
                 $status = 'approved';
                 $activeSubscription = SubscriptionService::getActiveSubscription();
@@ -105,8 +106,6 @@ class AdService
                     $status = 'pending';
                 } else {
                     $feature = $activeSubscription->getFeature(PackageFeatureTypeEnum::MarketingAdByAqaratikom);
-                    $handler = new IncrementFeatureUsageHandler();
-                    $handler->handle($feature, $ad);
                 }
 
                 $estate = $estateService->createOrUpdate($estateDto);
@@ -120,6 +119,10 @@ class AdService
                         ...$adDto->toArray()
                     ]
                 );
+                if (!is_null($feature)) {
+                    $handler = new IncrementFeatureUsageHandler();
+                    $handler->handle($feature, $ad);
+                }
                 // $ad->status = 'pending';
                 $ad->views = 0;
                 if ($status == 'pending') {
@@ -219,7 +222,7 @@ class AdService
 
     public function getAll()
     {
-        $query = Ad::select(['estate_id', 'uuid', 'ads.type', 'views', 'accepted_at', 'price', 'user_id', 'is_dependable', 'is_featured', 'ad_type_id', 'instrument_number', 'advertiser_relation'])
+        $query = Ad::select(['estate_id', 'uuid', 'ads.type', 'views', 'accepted_at', 'price', 'user_id', 'is_dependable', 'is_featured', 'ad_type_id', 'instrument_number', 'advertiser_relation', 'is_marketing_request'])
             ->join('estates', 'estates.id', '=', 'ads.estate_id')
             ->with([
                 'estate' => fn ($query) => $query->select(['id', 'city_id', 'category_id', 'area', 'title', 'address', 'lat', 'long', 'bedroom']),
@@ -230,6 +233,7 @@ class AdService
             ])
             ->where('status', AdStatusEnum::APPROVED)
             ->where('is_request', 0)
+            // ->where('is_licensed', true)
             ->orderByDesc('ads.is_featured');
         if (request()->has('center') && request()->has('second_point')) {
             $center = request()->get('center');

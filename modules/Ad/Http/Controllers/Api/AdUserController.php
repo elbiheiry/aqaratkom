@@ -38,6 +38,7 @@ class AdUserController extends Controller
 {
     public function __construct(private AdService $adService)
     {
+        $this->middleware('not_authorized')->only(['store']);
     }
     /**
      * Display a listing of the resource  where not licensed request
@@ -85,7 +86,7 @@ class AdUserController extends Controller
             $request->get('media'),
         );
 
-        $ad = $this->adService->createOrUpdate($adDto, $estateDto, $request->is_licence_request);
+        $ad = $this->adService->createOrUpdate($adDto, $estateDto);
         return new AdShowResource($ad);
     }
 

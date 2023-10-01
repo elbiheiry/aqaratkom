@@ -38,6 +38,7 @@ class AdLicenseController extends Controller
 {
     public function __construct(private AdService $adService)
     {
+        $this->middleware('not_authorized')->only(['store']);
     }
     /**
      * Display a listing of the resource  where not licensed request

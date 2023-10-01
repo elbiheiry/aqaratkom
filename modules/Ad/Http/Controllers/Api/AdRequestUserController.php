@@ -20,6 +20,7 @@ class AdRequestUserController extends Controller
 
     public function __construct(private AdRequestService $requestService)
     {
+        $this->middleware('not_authorized')->only(['store']);
     }
     /**
      * Display a listing of the resource.
