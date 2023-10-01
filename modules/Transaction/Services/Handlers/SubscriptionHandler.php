@@ -19,7 +19,7 @@ class SubscriptionHandler implements IPaymentHandler
                 return;
             $user = $transaction->transactionable;
             $package = $transaction->paidPackage;
-            $activeSubscription  = SubscriptionService::getActiveSubscription();
+            $activeSubscription  = SubscriptionService::getActiveSubscription($transaction->user_id);
             if ($activeSubscription) {
                 $activeSubscription->update([
                     'status' => 'expired',
