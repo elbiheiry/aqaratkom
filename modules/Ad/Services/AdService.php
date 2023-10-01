@@ -409,7 +409,23 @@ class AdService
             ->thenReturn()
             ->paginate(15);
     }
-
+    public function getUserLicenseAds(int $userID, string $status)
+    {
+        return Ad::select(['estate_id', 'uuid', 'ads.type', 'views', 'accepted_at', 'price', 'is_dependable', 'is_featured', 'status', 'ad_type_id', 'instrument_number', 'advertiser_relation'])
+            ->join('estates', 'estates.id', '=', 'ads.estate_id')
+            ->with([
+                'estate' => fn ($query) => $query->select(['id', 'city_id', 'category_id', 'area', 'title', 'address', 'lat', 'long', 'bedroom']),
+                'estate.media' => fn ($query) => $query->select(['estate_id', 'url', 'storage_location', 'type']),
+                'estate.category' => fn ($query) => $query->select(['id', 'name']),
+                'estate.city' => fn ($query) => $query->select(['id', 'name']),
+                'subtype:id,name'
+            ])
+            ->where('is_license_request', true)
+            ->where('is_request', 0)
+            ->where('user_id', $userID)
+            ->licenseStatus($status)
+            ->orderByDesc('ads.id')->paginate(15);
+    }
     public function getUserAdMarketing(int $userID, string $status)
     {
         return app(Pipeline::class)
