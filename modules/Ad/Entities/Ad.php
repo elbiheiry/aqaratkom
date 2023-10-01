@@ -154,6 +154,13 @@ class Ad extends Model implements Sitemapable
         return $this->hasMany(AdView::class);
     }
 
+    public function scopeLicenseStatus(Builder $builder, string $status)
+    {
+        if ($status == 'pending') {
+            return $builder->whereNull('license_number');
+        }
+        return $builder->whereNotNull('license_number');
+    }
 
     // protected static function newFactory()
     // {

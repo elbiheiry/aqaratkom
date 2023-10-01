@@ -14,6 +14,7 @@ use Modules\Ad\Entities\Ad;
 use Modules\Ad\Enums\AdStatusEnum;
 use Modules\Ad\Http\Requests\AdFeatureRequest;
 use Modules\Ad\Http\Requests\Api\AdFilterRequest;
+use Modules\Ad\Http\Requests\Api\AdLicenseRequest;
 use Modules\Ad\Http\Requests\Api\AdRequest;
 use Modules\Ad\Http\Requests\Api\AdUpdateRequest;
 use Modules\Ad\Services\AdService;
@@ -44,13 +45,13 @@ class AdLicenseController extends Controller
      * Display a listing of the resource  where not licensed request
      * @return Response
      */
-    public function index(AdFilterRequest $request)
+    public function index(AdLicenseRequest $request)
     {
 
         return
             AdsResource::collection(
                 $this->adService
-                    ->getUserAds(auth()->id(), $request->get('status'), 1)
+                    ->getUserLicenseAds(auth()->id(), $request->get('status'), 1)
             );
     }
 
