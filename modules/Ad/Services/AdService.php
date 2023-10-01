@@ -232,7 +232,17 @@ class AdService
                 'owner' => fn ($query) => $query->select(['id', 'phone', 'name', 'phone', 'type']),
             ])
             ->where('status', AdStatusEnum::APPROVED)
-            ->where('is_request', 0)
+
+            ->where(function ($query) {
+                $query->where(function ($query) {
+                    $query->where('is_request', 0)
+                        ->where('is_licensed', false);
+                })->orWhere(function ($query) {
+                    $query->where('is_request', 0)
+                        ->where('is_licensed', true)
+                        ->whereNotNull('license_number');
+                });
+            })
             // ->where('is_licensed', true)
             ->orderByDesc('ads.is_featured');
         if (request()->has('center') && request()->has('second_point')) {
