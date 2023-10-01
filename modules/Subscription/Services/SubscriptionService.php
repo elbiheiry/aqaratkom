@@ -108,9 +108,11 @@ class SubscriptionService
         $service = new PaymentService();
         return $service->createLink($paymentDto);
     }
-    public static function getActiveSubscription(): Subscription|null
+    public static function getActiveSubscription(?int $userID = null): Subscription|null
     {
-        return  Subscription::query()->with(['features'])->where('user_id', auth()->id())->status('approved')->first();
+        if (is_null($userID))
+            $userID = \auth()->id();
+        return  Subscription::query()->with(['features'])->where('user_id', $userID)->status('approved')->first();
     }
     public static function checkHasActiveSubscription()
     {
