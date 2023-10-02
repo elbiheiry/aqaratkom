@@ -235,8 +235,8 @@ class AdUserController extends Controller
 
         if (now()->subDays(7)->isAfter($ad->accepted_at)) {
 
-            // if ($ad->status == 'approved')
-            $ad->update(['accepted_at' => now()->toDateTimeString()]);
+            if ($ad->status->value == 'approved')
+                $ad->update(['accepted_at' => now()->toDateTimeString()]);
             return JsonResponseMessages::updated();
         } else {
             throw new AdRefreshIsImmutableException();
