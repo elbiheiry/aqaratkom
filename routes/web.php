@@ -418,9 +418,7 @@ Route::get('insert-settings', function () {
 Route::get('suggestions', [FrontEndController::class, 'showSuggestionsForm'])->name('suggestions.show');
 Route::post('suggestions', [FrontEndController::class, 'storeSuggestions'])->name('suggestions.store');
 
-Route::get('nafath', function () {
-    dd(NafathService::createRequest(request()->national_id));
-});
+
 
 Route::get('takamolat', function () {
     // dd(TakamolatService::createRequest(request()->licenceNumber , request()->advertiserId));
@@ -433,5 +431,8 @@ Route::get('payment', function () {
 })->name('payment');
 
 Route::any('nafath-callback', function () {
-    Nafath::create(['data' => json_encode(request()->all())]);
+
+    if (is_null(request()->get('requestId')) || is_null(request()->get('transId')))
+        return;
+    NafathService::checkStatus(request()->get('requestId'), request()->get('transId'));
 });
