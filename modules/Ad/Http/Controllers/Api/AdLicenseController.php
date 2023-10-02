@@ -76,9 +76,45 @@ class AdLicenseController extends Controller
             $request->get('media'),
         );
 
-        return  $this->adService->createOrUpdateAdLicense($adDto, $estateDto);
+        $ad = $this->adService->createOrUpdateAdLicense($adDto, $estateDto);
+        return response()->json([
+            'id' => $ad->uuid,
+            'require_payment' => $ad->status == 'pending',
+        ]);
     }
 
+    public function payFees(Ad $ad)
+    {
+        $this->adService->isAdOwner($ad);
+        \abort_if($ad->status != 'pending', 404);
+
+        request()->validate([
+            'payment_method' => 'required|numeric',
+            'coupon' => 'nullable|string|min:3|max:255',
+        ]);
+        $paymentService = new PaymentService();
+        $userType = auth()->user()->type;
+        $licensePriceKey = match ($userType) {
+            'user' => 'ad-license-price',
+            'marketer' => 'ad-license-marketer-price',
+            'company' => 'ad-license-company-price',
+        };
+        $price = floatval(SettingsService::getSingle('ad_license', $licensePriceKey)['value']);
+        if (request()->has('coupon')) {
+            $coupon = Coupon::where('code', request()->coupon)->first();
+            CouponService::validate($coupon);
+        }
+        $amountDto = new PaymentAmountDTO($price, request()->get('coupon'));
+        $paymentDto = new PaymentDTO(
+            auth()->user()->name,
+            auth()->user()->phone,
+            PaymentTypeEnum::AdvertisingLicense,
+            request()->payment_method,
+            $ad,
+            $amountDto,
+        );
+        return $paymentService->createLink($paymentDto);
+    }
     /**
      * Show the specified resource.
      * @param int $id

@@ -125,41 +125,42 @@ class AdService
                 }
                 // $ad->status = 'pending';
                 $ad->views = 0;
-                if ($status == 'pending') {
-                    request()->validate([
-                        'payment_method' => 'required|numeric',
-                        'coupon' => 'nullable|string|min:3|max:255',
-                    ]);
-                    $paymentService = new PaymentService();
-                    $userType = auth()->user()->type;
-                    $licensePriceKey = match ($userType) {
-                        'user' => 'ad-license-price',
-                        'marketer' => 'ad-license-marketer-price',
-                        'company' => 'ad-license-company-price',
-                    };
-                    $price = floatval(SettingsService::getSingle('ad_license', $licensePriceKey)['value']);
-                    if (request()->has('coupon')) {
-                        $coupon = Coupon::where('code', request()->coupon)->first();
-                        CouponService::validate($coupon);
-                    }
-                    $amountDto = new PaymentAmountDTO($price, request()->get('coupon'));
-                    $paymentDto = new PaymentDTO(
-                        auth()->user()->name,
-                        auth()->user()->phone,
-                        PaymentTypeEnum::AdvertisingLicense,
-                        request()->payment_method,
-                        $ad,
-                        $amountDto,
-                    );
-                    return [
-                        'url' => $paymentService->createLink($paymentDto),
-                        'required_payment' => true,
-                    ];
-                }
-                return [
-                    'url' => '',
-                    'required_payment' => false,
-                ];
+                return $ad;
+                // if ($status == 'pending') {
+                //     request()->validate([
+                //         'payment_method' => 'required|numeric',
+                //         'coupon' => 'nullable|string|min:3|max:255',
+                //     ]);
+                //     $paymentService = new PaymentService();
+                //     $userType = auth()->user()->type;
+                //     $licensePriceKey = match ($userType) {
+                //         'user' => 'ad-license-price',
+                //         'marketer' => 'ad-license-marketer-price',
+                //         'company' => 'ad-license-company-price',
+                //     };
+                //     $price = floatval(SettingsService::getSingle('ad_license', $licensePriceKey)['value']);
+                //     if (request()->has('coupon')) {
+                //         $coupon = Coupon::where('code', request()->coupon)->first();
+                //         CouponService::validate($coupon);
+                //     }
+                //     $amountDto = new PaymentAmountDTO($price, request()->get('coupon'));
+                //     $paymentDto = new PaymentDTO(
+                //         auth()->user()->name,
+                //         auth()->user()->phone,
+                //         PaymentTypeEnum::AdvertisingLicense,
+                //         request()->payment_method,
+                //         $ad,
+                //         $amountDto,
+                //     );
+                //     return [
+                //         'url' => $paymentService->createLink($paymentDto),
+                //         'required_payment' => true,
+                //     ];
+                // }
+                // return [
+                //     'url' => '',
+                //     'required_payment' => false,
+                // ];
                 // $ad->accepted_at = null;
             } else {
                 $estate = $estateService->createOrUpdate($estateDto, $ad->estate);
@@ -169,15 +170,10 @@ class AdService
                     // 'status' => 'pending',
                     // 'accepted_at' => null,
                 ]);
-                return [
-                    'url' => '',
-                    'required_payment' => false,
-                ];
+                return $ad;
             }
         });
-        if ($paymentData['required_payment']) {
-            return $paymentData;
-        }
+
         $this->loadRelations($ad);
         return $ad;
     }
