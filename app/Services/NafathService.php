@@ -5,6 +5,7 @@ namespace App\Services;
 use App\Models\Nafath;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Str;
+use Modules\Auth\Entities\User;
 
 class NafathService
 {
@@ -17,6 +18,7 @@ class NafathService
             "requestId" => $requestID,
             "nationalId" => $nationalID,
             'data' => json_encode([]),
+            'user_id' => auth()->id(),
         ]);
 
         $response = Http::withHeaders([
@@ -41,6 +43,28 @@ class NafathService
                 'data' => json_encode($response->json()),
             ]);
             return response()->json(['message' => __('messages.something_happened')], 422);
+        }
+        return response()->json(['message' => __('messages.something_happened')], 422);
+    }
+    public static function checkStatus(string $requestId, string $transID)
+    {
+        $nafath = Nafath::query()->where('requestId', $requestId)->where('transId', $transID)->first();
+
+        if (is_null($nafath)) {
+            return response()->json(['message' => __('messages.something_happened')], 422);
+        }
+        $response = Http::withHeaders([
+            'APP-ID' => config('nafath.id'),
+            'APP-KEY' => config('nafath.secret'),
+        ])->post('https://nafath.api.elm.sa/stg/api/v1/mfa/request/status', [
+            "nationalId" => $nafath->nationalId,
+            "transId" => $transID,
+            "random" => $nafath->random
+        ]);
+        if ($response->successful()) {
+            if ($response->json()['status'] == 'COMPLETED')
+                User::query()->where('id', $nafath->user_id)->update(['is_authorized' => true]);
+            return;
         }
         return response()->json(['message' => __('messages.something_happened')], 422);
     }
