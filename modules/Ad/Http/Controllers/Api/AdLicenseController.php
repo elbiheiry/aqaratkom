@@ -79,14 +79,14 @@ class AdLicenseController extends Controller
         $ad = $this->adService->createOrUpdateAdLicense($adDto, $estateDto);
         return response()->json([
             'id' => $ad->uuid,
-            'require_payment' => $ad->status == 'pending',
+            'require_payment' => $ad->status->value == 'pending',
         ]);
     }
 
     public function payFees(Ad $ad)
     {
         $this->adService->isAdOwner($ad);
-        \abort_if($ad->status != 'pending', 404);
+        \abort_if($ad->status->value->value != 'pending', 404);
 
         request()->validate([
             'payment_method' => 'required|numeric',
