@@ -95,7 +95,7 @@ class AdService
     }
     public function createOrUpdateAdLicense(AdDto $adDto, EstateDto $estateDto, ?Ad $ad = null): ?Ad
     {
-        $paymentData =  DB::transaction(function () use (&$ad, $estateDto, $adDto) {
+        $ad =  DB::transaction(function () use (&$ad, $estateDto, $adDto) {
             $estateService = new EstateService();
             if (is_null($ad)) {
                 $feature = null;

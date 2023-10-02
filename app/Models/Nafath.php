@@ -8,5 +8,11 @@ use Illuminate\Database\Eloquent\Model;
 class Nafath extends Model
 {
     use HasFactory;
-    protected $fillable = ['data'];
+    protected $fillable = [
+        'data',
+        "requestId",
+        "transId",
+        "random",
+        "nationalId",
+    ];
 }
