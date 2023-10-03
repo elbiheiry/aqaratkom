@@ -107,8 +107,6 @@ class AdService
                     $status = 'pending';
                 } else {
                     $feature = $activeSubscription->getFeature(PackageFeatureTypeEnum::MarketingAdByAqaratikom);
-                    if (is_null($feature))
-                        $status = 'pending';
                 }
 
                 $estate = $estateService->createOrUpdate($estateDto);
@@ -124,7 +122,12 @@ class AdService
                 );
                 if (!is_null($feature)) {
                     $handler = new IncrementFeatureUsageHandler();
-                    $handler->handle($feature, $ad);
+                    try {
+
+                        $handler->handle($feature, $ad);
+                    } catch (Exception $e) {
+                        $ad->update(['status' => 'pending']);
+                    }
                 }
                 // $ad->status = 'pending';
                 $ad->views = 0;
