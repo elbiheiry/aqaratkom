@@ -86,7 +86,7 @@ class AdLicenseController extends Controller
     public function payFees(Ad $ad)
     {
         $this->adService->isAdOwner($ad);
-        \abort_if($ad->status->value->value != 'pending', 404);
+        \abort_if($ad->status->value != 'pending', 404);
 
         request()->validate([
             'payment_method' => 'required|numeric',
