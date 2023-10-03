@@ -40,7 +40,7 @@ class Subscription extends Model
         $feature = $this->features->filter(function ($feature) use ($type) {
             return $feature->feature_type == $type;
         })->first();
-        if (is_null($feature) && $type != PackageFeatureTypeEnum::MarketingAdByAqaratikom)
+        if (is_null($feature))
             throw new \App\Exceptions\PackageFeatureIsNotFound();
         return $feature;
     }
