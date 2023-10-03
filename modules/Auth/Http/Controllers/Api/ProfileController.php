@@ -64,7 +64,7 @@ class ProfileController extends Controller
     }
     public function verifyAccount(VerifyAccountRequest $request)
     {
-        AuthService::verifyAccount($request->national_number);
-        return JsonResponseMessages::updated();
+        return AuthService::verifyAccount($request->national_number);
+        // return JsonResponseMessages::updated();
     }
 }
