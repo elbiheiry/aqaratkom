@@ -7,6 +7,7 @@ use App\Exceptions\AdIsNotApprovedException;
 use App\Exceptions\AdIsNotClosedException;
 use App\Notifications\AdIsAcceptedNotification;
 use App\Notifications\AdIsCancelledNotification;
+use Exception;
 use Illuminate\Pipeline\Pipeline;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\DB;
@@ -105,7 +106,12 @@ class AdService
                 if (is_null($activeSubscription)) {
                     $status = 'pending';
                 } else {
-                    $feature = $activeSubscription->getFeature(PackageFeatureTypeEnum::MarketingAdByAqaratikom);
+                    try {
+
+                        $feature = $activeSubscription->getFeature(PackageFeatureTypeEnum::MarketingAdByAqaratikom);
+                    } catch (Exception $e) {
+                        $status = 'pending';
+                    }
                 }
 
                 $estate = $estateService->createOrUpdate($estateDto);
