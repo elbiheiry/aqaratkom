@@ -54,10 +54,7 @@ class AdService
         DB::transaction(function () use (&$ad, $estateDto, $adDto) {
             $estateService = new EstateService();
             if (is_null($ad)) {
-                if (auth()->user()->free_ads) {
-                    auth()->user()->free_ads--;
-                    auth()->user()->save();
-                } else {
+                if (auth()->user()->free_ads == 0) {
                     subscriptionService::checkHasActiveSubscription();
                 }
                 $estate = $estateService->createOrUpdate($estateDto);
@@ -78,6 +75,9 @@ class AdService
                     $feature = $activeSubscription->getFeature(PackageFeatureTypeEnum::NormalAds);
                     $handler = new IncrementFeatureUsageHandler();
                     $handler->handle($feature, $ad);
+                } else {
+                    auth()->user()->free_ads--;
+                    auth()->user()->save();
                 }
                 // $ad->accepted_at = null;
             } else {
