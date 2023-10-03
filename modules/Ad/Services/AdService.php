@@ -430,6 +430,7 @@ class AdService
             ->where('is_request', 0)
             ->where('user_id', $userID)
             ->licenseStatus($status)
+            ->status('approved')
             ->orderByDesc('ads.id')->paginate(15);
     }
     public function getUserAdMarketing(int $userID, string $status)
