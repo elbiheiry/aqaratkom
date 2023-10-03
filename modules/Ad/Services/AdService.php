@@ -279,7 +279,7 @@ class AdService
      */
     public function getAllAdMarketing()
     {
-        $query = Ad::select(['estate_id', 'uuid', 'ads.type', 'views', 'accepted_at', 'price', 'user_id', 'is_dependable', 'is_featured', 'ad_type_id', 'instrument_number', 'advertiser_relation'])
+        $query = Ad::select(['estate_id', 'uuid', 'ads.type', 'views', 'accepted_at', 'price', 'user_id', 'is_dependable', 'is_featured', 'ad_type_id', 'instrument_number', 'advertiser_relation', 'is_request'])
             ->join('estates', 'estates.id', '=', 'ads.estate_id')
             ->with([
                 'estate' => fn ($query) => $query->select(['id', 'city_id', 'category_id', 'area', 'title', 'address', 'lat', 'long', 'bedroom']),
@@ -363,7 +363,7 @@ class AdService
     public  function getAdminAllMarketing()
     {
         return app(Pipeline::class)
-            ->send(Ad::select(['estate_id', 'uuid', 'ads.type', 'views', 'accepted_at', 'price', 'status', 'owner_name', 'owner_phone', 'instrument_number', 'advertiser_relation'])
+            ->send(Ad::select(['estate_id', 'uuid', 'ads.type', 'views', 'accepted_at', 'price', 'status', 'owner_name', 'owner_phone', 'instrument_number', 'advertiser_relation', 'is_request'])
                 ->join('estates', 'estates.id', '=', 'ads.estate_id')
                 ->where('is_request', 1)
                 ->with([
@@ -388,7 +388,7 @@ class AdService
     {
         return app(Pipeline::class)
             ->send(
-                Ad::select(['estate_id', 'uuid', 'ads.type', 'views', 'accepted_at', 'price', 'is_dependable', 'is_featured', 'status', 'ad_type_id', 'instrument_number', 'advertiser_relation'])
+                Ad::select(['estate_id', 'uuid', 'ads.type', 'views', 'accepted_at', 'price', 'is_dependable', 'is_featured', 'status', 'ad_type_id', 'instrument_number', 'advertiser_relation', 'is_license_request', 'license_number'])
                     ->join('estates', 'estates.id', '=', 'ads.estate_id')
                     ->with([
                         'estate' => fn ($query) => $query->select(['id', 'city_id', 'category_id', 'area', 'title', 'address', 'lat', 'long', 'bedroom']),
@@ -417,7 +417,7 @@ class AdService
     }
     public function getUserLicenseAds(int $userID, string $status)
     {
-        return Ad::select(['estate_id', 'uuid', 'ads.type', 'views', 'accepted_at', 'price', 'is_dependable', 'is_featured', 'status', 'ad_type_id', 'instrument_number', 'advertiser_relation'])
+        return Ad::select(['estate_id', 'uuid', 'ads.type', 'views', 'accepted_at', 'price', 'is_dependable', 'is_featured', 'status', 'ad_type_id', 'instrument_number', 'advertiser_relation', 'is_license_request', 'license_number'])
             ->join('estates', 'estates.id', '=', 'ads.estate_id')
             ->with([
                 'estate' => fn ($query) => $query->select(['id', 'city_id', 'category_id', 'area', 'title', 'address', 'lat', 'long', 'bedroom']),
@@ -436,7 +436,7 @@ class AdService
     {
         return app(Pipeline::class)
             ->send(
-                Ad::select(['estate_id', 'uuid', 'ads.type', 'views', 'accepted_at', 'price', 'is_dependable', 'is_featured', 'status', 'ad_type_id', 'instrument_number', 'advertiser_relation'])
+                Ad::select(['estate_id', 'uuid', 'ads.type', 'views', 'accepted_at', 'price', 'is_dependable', 'is_featured', 'status', 'ad_type_id', 'instrument_number', 'advertiser_relation', 'is_license_request', 'license_number'])
                     ->join('estates', 'estates.id', '=', 'ads.estate_id')
                     ->with([
                         'estate' => fn ($query) => $query->select(['id', 'city_id', 'category_id', 'area', 'title', 'address', 'lat', 'long', 'bedroom']),
