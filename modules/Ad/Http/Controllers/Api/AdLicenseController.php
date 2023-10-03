@@ -95,7 +95,7 @@ class AdLicenseController extends Controller
         $paymentService = new PaymentService();
         $userType = auth()->user()->type;
         $licensePriceKey = match ($userType) {
-            'user' => 'ad-license-price',
+            'owner' => 'ad-license-price',
             'marketer' => 'ad-license-marketer-price',
             'company' => 'ad-license-company-price',
         };
