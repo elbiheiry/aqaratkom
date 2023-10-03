@@ -48,7 +48,7 @@ class NafathService
     }
     public static function checkStatus(string $requestId, string $transID)
     {
-        $nafath = Nafath::query()->where('requestId', $requestId)->where('transId', $transID)->first();
+        $nafath = Nafath::query()->where('requestId', $requestId)->where('transId', $transID)->latest('id')->first();
 
         if (is_null($nafath)) {
             return response()->json(['message' => __('messages.something_happened')], 422);

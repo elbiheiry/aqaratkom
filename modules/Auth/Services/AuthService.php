@@ -236,7 +236,7 @@ class AuthService
     }
     public static function verifyAccount(string $nationalNumber)
     {
-        //    NafathService::createRequest($nationalNumber);
+        NafathService::createRequest($nationalNumber);
         auth()->user()->update(['is_authorized' => true]);
     }
 }
