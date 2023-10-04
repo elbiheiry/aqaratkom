@@ -292,10 +292,12 @@ return [
             'percentage' => 'نسبة مئوية',
             'amount' => 'قيمة'
         ],
-        
+
         'vat' => 'الضريبة',
         'discount' => 'الخصم',
-        'subtotal' => 'المجموع الفرعي'
+        'subtotal' => 'المجموع الفرعي',
+        'license_number' => 'رقم الرخصة',
+        'instrument_number' => 'رقم الصك'
     ],
 
 ];

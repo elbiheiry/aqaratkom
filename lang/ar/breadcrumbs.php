@@ -44,5 +44,6 @@ return [
     'transaction' => 'المعاملات المالية',
     'ad-feature-package' => 'باقات الاعلان المميز',
     'coupon' => 'الكوبونات',
-    'ad-marketing' => 'طلبات التسويق'
+    'ad-marketing' => 'طلبات التسويق',
+    'ad-license-requests' => 'طلبات ترخيص الاعلانات',
 ];

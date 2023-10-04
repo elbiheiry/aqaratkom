@@ -129,16 +129,7 @@ class AdController extends Controller
         return view('ad::ads.edit', compact('cities', 'categories', 'model', 'coordinate'));
     }
 
-    /**
-     * Show the form for editing the specified resource.
-     * @param int $id
-     * @return Renderable
-     */
-    public function verify(Ad $ad)
-    {
-        $model = $ad;
-        return view('ad::ads.verify', compact('model'));
-    }
+
 
     /**
      * Update the specified resource in storage.
@@ -181,23 +172,6 @@ class AdController extends Controller
     public function cancel(Ad $ad)
     {
         $this->adService->cancel($ad);
-        return success_update('ad.index');
-    }
-
-    public function verifyAd(AdVerifyRequest $request, Ad $ad)
-    {
-        //to be used after credentials is added
-        // $service = TakamolatService::createRequest($request->licenceNumber , $request->advertiserId);
-
-        $service = true;
-
-        if ($service) {
-            $ad->update([
-                'is_licensed' => 1,
-                'license_number' => $request->licenceNumber,
-            ]);
-        }
-
         return success_update('ad.index');
     }
 }

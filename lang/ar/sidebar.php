@@ -59,4 +59,5 @@ return [
     'customer-messages' => "الشكاوي والاقتراحات",
     'transactions' => 'المعاملات المالية',
     'ad-feature-package' => 'باقات الاعلان المميز',
+    'ad-license-requests' => 'طلبات ترخيص الاعلانات',
 ];

@@ -233,12 +233,14 @@
                     request()->routeIs('dashboard.ad-report.*') ||
                     request()->routeIs('dashboard.ad.*') ||
                     request()->routeIs('dashboard.ad-filter.*') ||
+                    request()->routeIs('dashboard.ad-license-requests.*') ||
                     request()->routeIs('dashboard.ad-request.*'),
                 ' side-menu--open' =>
                     request()->routeIs('dashboard.ad-visit.*') ||
                     request()->routeIs('dashboard.ad-report.*') ||
                     request()->routeIs('dashboard.ad.*') ||
                     request()->routeIs('dashboard.ad-filter.*') ||
+                    request()->routeIs('dashboard.ad-license-requests.*') ||
                     request()->routeIs('dashboard.ad-request.*'),
             ])>
                 <div class="side-menu__icon">
@@ -258,6 +260,7 @@
                     request()->routeIs('dashboard.ad.*') ||
                     request()->routeIs('dashboard.ad-filter.*') ||
                     request()->routeIs('dashboard.ad-request.*') ||
+                    request()->routeIs('dashboard.ad-license-requests.*') ||
                     request()->routeIs('dashboard.ad-marketing.*'),
             ])>
 
@@ -277,6 +280,17 @@
                     ])>
                         <div class="side-menu__icon"> <i data-feather="map-pin"></i> </div>
                         <div class="side-menu__title"> {{ __('sidebar.ad-marketing') }} </div>
+                    </a>
+                </li>
+                <li>
+
+                    <a href="{{ route('dashboard.ad-license-requests.index') }}" @class([
+                        'side-menu',
+                        'side-menu--active' => request()->routeIs(
+                            'dashboard.ad-license-requests.*'),
+                    ])>
+                        <div class="side-menu__icon"> <i data-feather="map-pin"></i> </div>
+                        <div class="side-menu__title"> {{ __('sidebar.ad-license-requests') }} </div>
                     </a>
                 </li>
                 <li>
