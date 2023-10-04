@@ -62,7 +62,7 @@
                         <th class="text-center whitespace-nowrap">{{ __('validation.attributes.category') }}</th>
                         <th class="text-center whitespace-nowrap">{{ __('validation.attributes.city') }}</th>
                         <th class="text-center whitespace-nowrap">{{ __('admin.isLicensed') }}</th>
-                        <th class="text-center whitespace-nowrap">{{ __('admin.license_number') }}</th>
+                        <th class="text-center whitespace-nowrap">{{ __('validation.attributes.license_number') }}</th>
                         <th class="text-center whitespace-nowrap">{{ __('admin.status') }}</th>
                         <th class="text-center whitespace-nowrap">{{ __('admin.actions') }}</th>
                     </tr>
