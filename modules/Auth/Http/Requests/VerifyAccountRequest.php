@@ -14,7 +14,7 @@ class VerifyAccountRequest extends FormRequest
     public function rules()
     {
         return [
-            'national_number' => 'required|numeric',
+            'national_number' => 'required|digits:10|unique:users,nationality_id',
         ];
     }
 

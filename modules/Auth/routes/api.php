@@ -24,6 +24,7 @@ use Modules\Auth\Transformers\AuthUserResource;
 Route::group(['middleware' => 'guest'], function () {
     Route::post('/register', RegisteredUserController::class);
     Route::post('/login', [AuthenticatedTokenController::class, 'store']);
+    Route::post('/nafath-login', [AuthenticatedTokenController::class, 'loginByNafath']);
     Route::post('/forgot-password', ForgotPasswordController::class);
     Route::post('/reset-password', ResetPasswordController::class);
     Route::post('/generate-otp', GenerateOtpController::class);

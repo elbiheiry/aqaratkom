@@ -8,6 +8,7 @@ use Illuminate\Http\Response;
 use App\Http\Controllers\Controller;
 use Modules\Auth\Services\AuthService;
 use Modules\Auth\Http\Requests\Api\LoginRequest;
+use Modules\Auth\Http\Requests\Api\NafathLoginRequest;
 use Modules\Auth\Transformers\AuthUserResource;
 
 class AuthenticatedTokenController extends Controller
@@ -36,5 +37,9 @@ class AuthenticatedTokenController extends Controller
     {
         auth()->user()->delete();
         return JsonResponseMessages::deleted();
+    }
+    public function loginByNafath(NafathLoginRequest $request)
+    {
+        return AuthService::loginByNafath($request);
     }
 }
