@@ -3,6 +3,7 @@
 namespace App\Services;
 
 use App\Models\Nafath;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Str;
 use Modules\Auth\Entities\User;
@@ -10,7 +11,7 @@ use Modules\Auth\Entities\User;
 class NafathService
 {
 
-    public static function createRequest(string $nationalID)
+    public static function createRequest(string $nationalID, string $type = 'verify', ?string $mobileToken = null)
     {
 
         $requestID = Str::uuid()->toString();
@@ -19,6 +20,8 @@ class NafathService
             "nationalId" => $nationalID,
             'data' => json_encode([]),
             'user_id' => auth()->id(),
+            'type' => $type,
+            'mobile_token' => $mobileToken,
         ]);
 
         $response = Http::withHeaders([
@@ -61,11 +64,19 @@ class NafathService
             "transId" => $transID,
             "random" => $nafath->random
         ]);
-        if ($response->successful()) {
-            if ($response->json()['status'] == 'COMPLETED')
-                User::query()->where('id', $nafath->user_id)->update(['is_authorized' => true]);
+        if (!$response->successful()) {
             return;
         }
-        return response()->json(['message' => __('messages.something_happened')], 422);
+        if ($response->json()['status'] != 'COMPLETED')
+            return;
+        if ($nafath->type == 'verify') {
+
+            User::query()->where('id', $nafath->user_id)->update(['is_authorized' => true]);
+            return;
+        }
+        $user = Auth::loginUsingId($nafath->user_id);
+        $token = $user->createToken('access token')->plainTextToken;
+        //send fcm notification by mobile token
+        // return response()->json(['message' => __('messages.something_happened')], 422);
     }
 }

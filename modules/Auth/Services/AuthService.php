@@ -20,6 +20,7 @@ use Modules\Auth\DataTransferObjects\ChangeProfileDTO;
 use Modules\Auth\DataTransferObjects\ChangeProfileImageDTO;
 use Modules\Auth\Entities\ChangePhoneOTP;
 use Modules\Auth\Entities\VerificationCode;
+use Modules\Auth\Http\Requests\Api\NafathLoginRequest;
 use Modules\Auth\Http\Requests\Api\RegisterRequest;
 use Modules\Setting\Services\SettingsService;
 
@@ -238,5 +239,9 @@ class AuthService
     {
         return NafathService::createRequest($nationalNumber);
         // auth()->user()->update(['is_authorized' => true]);
+    }
+    public static function loginByNafath(NafathLoginRequest $request)
+    {
+        return NafathService::createRequest($request->national_number, 'login', $request->mobile_token);
     }
 }

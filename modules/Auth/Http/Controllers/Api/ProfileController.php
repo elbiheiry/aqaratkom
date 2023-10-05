@@ -64,6 +64,7 @@ class ProfileController extends Controller
     }
     public function verifyAccount(VerifyAccountRequest $request)
     {
+        auth()->user()->update(['nationality_id' => $request->national_number]);
         return AuthService::verifyAccount($request->national_number);
         // return JsonResponseMessages::updated();
     }

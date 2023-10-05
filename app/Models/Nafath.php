@@ -14,6 +14,8 @@ class Nafath extends Model
         "transId",
         "random",
         "nationalId",
-        'user_id'
+        'user_id',
+        'type',
+        'mobile_token',
     ];
 }
