@@ -61,7 +61,10 @@ Route::middleware('auth:sanctum')->get('/user', function (Request $request) {
 //         }
 //     });
 // });
-
+Route::get('/v1/change-verification', function () {
+    auth()->user()->is_authorized = !auth()->user()->is_authorized;
+    auth()->user()->save();
+})->middleware('auth:sanctum');
 Route::get('/v1/home', HomeController::class);
 Route::get('/v1/app-settings', function () {
 
