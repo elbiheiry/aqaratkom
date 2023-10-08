@@ -30,6 +30,7 @@ return [
     'packages' => 'الباقات',
     'owner-packages' => 'باقات ملاك العقار',
     'marketer-packages' =>  'باقات المسوقين',
+    'company-packages' => 'باقات الشركات',
     'general_settings' => 'اعدادات النظام',
     'app_settings' => 'اعدادات التطبيق',
     'sms_settings' => 'اعدادات بوابة الرسائل ',
