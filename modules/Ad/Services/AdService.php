@@ -73,7 +73,10 @@ class AdService
                 $ad->views = 0;
                 if (auth()->user()->free_ads == 0) {
                     $activeSubscription = SubscriptionService::getActiveSubscription();
-                    $feature = $activeSubscription->getFeature(PackageFeatureTypeEnum::NormalAds);
+                    if (auth()->user()->type != 'company')
+                        $feature = $activeSubscription->getFeature(PackageFeatureTypeEnum::NormalAds);
+                    else
+                        $feature = $activeSubscription->getFeature(PackageFeatureTypeEnum::UnlimitedNormalAds);
                     $handler = new IncrementFeatureUsageHandler();
                     $handler->handle($feature, $ad);
                 } else {
