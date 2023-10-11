@@ -77,7 +77,24 @@ class RegisterRequest extends FormRequest
                 'max:2048',
             ],
             'advertisement_number' => [
-                'required_if:type,marketer',
+                // 'required_if:type,marketer',
+                Rule::requiredIf(function () {
+                    return $this->type == 'marketer' || $this->type == 'company';
+                }),
+                Rule::when(function () {
+                    return $this->type == 'marketer';
+                }, function () {
+                    return [
+                        'regex:/^(11)\d{8,20}$/'
+                    ];
+                }),
+                Rule::when(function () {
+                    return $this->type == 'company';
+                }, function () {
+                    return [
+                        'regex:/^(12)\d{8,20}$/'
+                    ];
+                }),
                 'string',
                 'min:3',
                 'max:120',
