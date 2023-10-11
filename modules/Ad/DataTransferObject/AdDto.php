@@ -32,7 +32,7 @@ class AdDto
             "advertiser_relation" => request()->get('advertiser_relation'),
             'license_number' => request()->get('license_number'),
         ];
-        if (\strpos(\request()->url(), 'license-ad-request') === false) {
+        if (\strpos(\request()->url(), 'license-ad-request') !== false || \strpos(\request()->url(), 'ad-market') !== false) {
             $date['license_number'] = null;
         }
         $categoryID = request()->get('estate')['category'];
