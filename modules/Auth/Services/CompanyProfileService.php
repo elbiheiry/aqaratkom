@@ -19,7 +19,7 @@ class CompanyProfileService
             $uuid
                 = Str::uuid();
             $data = $request->merge([
-                'commercial_register_number' => '####',
+                'commercial_register_number' => $request->get('advertisement_number'),
 
                 'uuid' => $uuid,
                 'whatsapp_number' => $user->phone,
