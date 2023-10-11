@@ -109,7 +109,10 @@ class AdService
                 if (is_null($activeSubscription)) {
                     $status = 'pending';
                 } else {
-                    $feature = $activeSubscription->getFeature(PackageFeatureTypeEnum::MarketingAdByAqaratikom);
+                    if (auth()->user()->type == 'company')
+                        $feature = null;
+                    else
+                        $feature = $activeSubscription->getFeature(PackageFeatureTypeEnum::MarketingAdByAqaratikom);
                 }
 
                 $estate = $estateService->createOrUpdate($estateDto);
