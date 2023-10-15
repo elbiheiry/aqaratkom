@@ -204,4 +204,8 @@ class User extends Authenticatable
             get: fn ($value, $attributes) => Carbon::parse($attributes['created_at'])->diffForHumans(),
         );
     }
+    public function ads()
+    {
+        return $this->hasMany(Ad::class);
+    }
 }
