@@ -47,4 +47,5 @@ return [
     'coupon' => 'الكوبونات',
     'ad-marketing' => 'طلبات التسويق',
     'ad-license-requests' => 'طلبات ترخيص الاعلانات',
+    'mortgage' => 'التمويل العقاري',
 ];

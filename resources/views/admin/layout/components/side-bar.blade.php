@@ -333,6 +333,19 @@
             </ul>
         </li>
         <li>
+            <a href="{{ route('dashboard.mortgage.index') }}" @class([
+                'side-menu',
+                'side-menu--active' => request()->routeIs('dashboard.mortgage.*'),
+            ])>
+                <div class="side-menu__icon">
+                    <i data-feather="box"></i>
+                </div>
+                <div class="side-menu__title">
+                    {{ __('breadcrumbs.mortgage') }}
+                </div>
+            </a>
+        </li>
+        <li>
             <a href="javascript:;" @class([
                 'side-menu',
                 'side-menu--active' =>
