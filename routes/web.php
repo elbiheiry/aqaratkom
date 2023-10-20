@@ -436,3 +436,14 @@ Route::any('nafath-callback', function () {
         return;
     NafathService::checkStatus(request()->get('requestId'), request()->get('transId'));
 });
+
+Route::get('insert-permission', function () {
+    DB::table('permissions')->insert([
+        [
+            'name' => 'manage-mortgages',
+            'guard_name' => 'web',
+            'created_at' => now(),
+            'updated_at' => now(),
+        ],
+    ]);
+});

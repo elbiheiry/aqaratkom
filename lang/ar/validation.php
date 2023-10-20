@@ -297,7 +297,12 @@ return [
         'discount' => 'الخصم',
         'subtotal' => 'المجموع الفرعي',
         'license_number' => 'رقم الرخصة',
-        'instrument_number' => 'رقم الصك'
+        'instrument_number' => 'رقم الصك',
+        'bank' => 'البنك',
+        'group' => 'القطاع',
+        'salary' => 'الراتب',
+        'area' => 'المنطقة',
+        'nationality' => 'الهوية',
     ],
 
 ];

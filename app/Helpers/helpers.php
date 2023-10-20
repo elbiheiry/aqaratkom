@@ -244,3 +244,17 @@ if (!function_exists('create_qr_code')) {
         return $qrcode;
     }
 }
+if (!function_exists('format_mortgages_features')) {
+    function format_mortgages_features($data)
+    {
+
+        $features = [];
+        foreach ($data as $key => $value) {
+            $features[] = [
+                'id' => $key,
+                'name' => $value
+            ];
+        }
+        return $features;
+    }
+}

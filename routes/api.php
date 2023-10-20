@@ -108,6 +108,16 @@ Route::get('/v1/get-payment-methods', function () {
         }),
     ]);
 });
+Route::get('/v1/get-mortgages-features', function () {
+    return response()->json([
+        'age' => format_mortgages_features(__('mortgage.age')),
+        'bank' => format_mortgages_features(__('mortgage.bank')),
+        'group' => format_mortgages_features(__('mortgage.group')),
+        'salary' => format_mortgages_features(__('mortgage.salary')),
+        'area' => format_mortgages_features(__('mortgage.area')),
+
+    ]);
+});
 // Route::get('/v1/indicators', function () {
 
 //     return response()->json([
