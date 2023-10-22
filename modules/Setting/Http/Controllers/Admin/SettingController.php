@@ -84,6 +84,10 @@ class SettingController extends Controller
             $data['image'] = \upload_image($request->file('image'), 'banners');
         else
             $data['image'] = SettingsService::getSingle('app', 'image')['value'];
+        if ($request->has('app_popup'))
+            $data['app_popup'] = \upload_image($request->file('app_popup'), 'banners');
+        else
+            $data['app_popup'] = SettingsService::getSingle('app', 'app_popup')['value'];
         $settingsCollection = SettingsCollectionDTO::fromArray($data);
         $this->settingsService->update('app', $settingsCollection);
         return \success_update('settings-app.index');

@@ -31,6 +31,10 @@
                                         <input id="validation-form-1" type="file" name="{{ $key }}"
                                             class="form-control" placeholder="" accept="image/*">
                                         <img src="{{ asset($setting['value']) }}" width="100" height=100 />
+                                    @elseif($key == 'app_popup')
+                                        <input id="validation-form-1" type="file" name="{{ $key }}"
+                                            class="form-control" placeholder="" accept="image/*">
+                                        <img src="{{ asset($setting['value']) }}" width="100" height=100 />
                                     @elseif($type == 'ad-feature')
                                         <input id="validation-form-1" type="number" name="{{ $key }}"
                                             class="form-control" placeholder="" min="0" required

@@ -23,4 +23,5 @@ return [
     'ad-license-marketer-price' => 'سعر ترخيص الاعلان للمسوق',
     'ad-license-company-price' => 'سعر ترخيص الاعلان للشركة',
     'ads-count' => 'عدد الاعلانات المجانية',
+    'app_popup' => 'اعلان التطبيق',
 ];
