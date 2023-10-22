@@ -16,6 +16,7 @@ class UpdateAppSettingRequest extends FormRequest
         return [
             'app_store'  => 'required|string|url|max:220',
             'google_play'  => 'required|string|url|max:220',
+            'app_popup_link'  => 'nullable|string|url|max:220',
             'image'  => 'sometimes|file|image|max:10240',
             'app_popup'  => 'sometimes|file|image|max:10240',
             'app_version' => 'required|string|min:3|max:10'

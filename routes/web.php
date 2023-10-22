@@ -450,9 +450,20 @@ Route::get('insert-permission', function () {
 });
 
 Route::get('/insert-new-settings', function () {
-    Settings::insert([
-        'key' => "app_popup",
-        'value' => "default/popup.png",
-        'group' => "app",
-    ],);
+    Settings::insert(
+        [
+            'key' => "app_popup",
+            'value' => "default/popup.png",
+            'group' => "app",
+        ],
+    );
+});
+Route::get('/insert-new-settings1', function () {
+    Settings::insert(
+        [
+            'key' => "app_popup_link",
+            'value' => "",
+            'group' => "app",
+        ],
+    );
 });
