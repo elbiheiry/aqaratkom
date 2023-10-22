@@ -12,6 +12,7 @@ use App\Services\MsegatService;
 use App\Services\NafathService;
 use App\Services\TakamolatService;
 use Faker\Provider\ar_EG\Payment;
+use Google\Service\Calendar\Setting;
 use Illuminate\Support\Arr;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\File;
@@ -446,4 +447,12 @@ Route::get('insert-permission', function () {
             'updated_at' => now(),
         ],
     ]);
+});
+
+Route::get('/insert-new-settings', function () {
+    Settings::insert([
+        'key' => "app_popup",
+        'value' => "default/popup.png",
+        'group' => "app",
+    ],);
 });
