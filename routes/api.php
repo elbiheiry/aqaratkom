@@ -71,7 +71,7 @@ Route::get('/v1/app-settings', function () {
     $formattedSettings = [];
     $settings = SettingsService::getAppSettings();
     foreach ($settings as $setting) {
-        if ($setting['key'] == 'image')
+        if ($setting['key'] == 'image' || $setting['key'] == 'app_popup')
             $formattedSettings[$setting['key']] = asset($setting['value']);
         else
             $formattedSettings[$setting['key']] = $setting['value'];
