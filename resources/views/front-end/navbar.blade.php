@@ -28,20 +28,23 @@
 
                         <li class="nav-item">
                             <a class="nav-link {{ request()->routeIs('front.companies') ? 'active' : '' }}"
-                                href="{{ route('front.companies') }}">الشركات العقارية</a>
+                                href="{{ route('front.companies') }}">البحث</a>
                         </li>
-                        <li class="nav-item">
-                            <a class="nav-link" href="{{ route('front.auction.index') }}">
-                                <span>جديد</span>
-                                منصة المزادات
-                            </a>
-                        </li>
+
                         <li class="nav-item">
                             <a class="nav-link" href="{{ route('suggestions.show') }}">المساعدة</a>
                         </li>
                     </ul>
                     <div class="actions">
                         <ul class="d-flex">
+                            <li class="download">
+                                <a href="#" class="link-style-small">
+                                    <span>
+                                        <i class="fa-solid fa-download"></i>
+                                        حمل التطبيق
+                                    </span>
+                                </a>
+                            </li>
                             <li class="add">
                                 <a href="{{ route('front.ad.create') }}" class="link-style-small">
                                     <span>
@@ -51,32 +54,32 @@
                                 </a>
                             </li>
                             @guest
-                                <li class="login">
-                                    <a href="{{ route('front.login') }}" class="link-style-small">
-                                        <span>
-                                            <i class="fa-regular fa-user"></i>
-                                            تسجيل الدخول
-                                        </span>
-                                    </a>
-                                </li>
+                            <li class="login">
+                                <a href="{{ route('front.login') }}" class="link-style-small">
+                                    <span>
+                                        <i class="fa-regular fa-user"></i>
+                                        تسجيل الدخول
+                                    </span>
+                                </a>
+                            </li>
                             @endguest
                             @auth
-                                <li class="dropdown">
-                                    <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button"
-                                        data-bs-toggle="dropdown" aria-expanded="false">
-                                        <img src="{{ auth()->user()->formatted_profile }}" class="profile-img-nav">
-                                        {{ auth()->user()->name }}
-                                        <i class="fa-solid fa-angle-down"></i>
-                                    </a>
-                                    <ul class="dropdown-menu" aria-labelledby="navbarDropdown" style="height: auto">
-                                        <li><a class="dropdown-item" href="{{ route('front.profile.ads') }}">لوحة
-                                                التحكم</a>
-                                        </li>
-                                        <li>
-                                            <a class="dropdown-item" href="{{ route('logout') }}">تسجيل خروج</a>
-                                        </li>
-                                    </ul>
-                                </li>
+                            <li class="dropdown">
+                                <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button"
+                                    data-bs-toggle="dropdown" aria-expanded="false">
+                                    <img src="{{ auth()->user()->formatted_profile }}" class="profile-img-nav">
+                                    {{ auth()->user()->name }}
+                                    <i class="fa-solid fa-angle-down"></i>
+                                </a>
+                                <ul class="dropdown-menu" aria-labelledby="navbarDropdown" style="height: auto">
+                                    <li><a class="dropdown-item" href="{{ route('front.profile.ads') }}">لوحة
+                                            التحكم</a>
+                                    </li>
+                                    <li>
+                                        <a class="dropdown-item" href="{{ route('logout') }}">تسجيل خروج</a>
+                                    </li>
+                                </ul>
+                            </li>
                             @endauth
                         </ul>
                     </div>
