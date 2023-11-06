@@ -31,19 +31,46 @@
                                 href="{{ route('front.companies') }}">البحث</a>
                         </li>
 
-                        <li class="nav-item">
-                            <a class="nav-link" href="{{ route('suggestions.show') }}">المساعدة</a>
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle help-toggle" href="#" id="navbarDropdown" role="button"
+                                data-bs-toggle="dropdown" aria-expanded="false">
+                                المساعدة
+                            </a>
+                            <ul class="dropdown-menu help" aria-labelledby="navbarDropdown">
+                                <li>
+                                    <p>للاستعلامات والاستفسارات</p>
+                                    <a href="tel:9200412547">
+                                        9200412547
+                                        &nbsp;
+                                        <img src="images/icons/phone-call (4).svg">
+                                    </a>
+                                </li>
+                            </ul>
                         </li>
                     </ul>
                     <div class="actions">
                         <ul class="d-flex">
-                            <li class="download">
-                                <a href="#" class="link-style-small">
+                            <li class="download dropdown">
+                                <a href="#" class="link-style-small dropdown-toggle" id="navbarDropdown" role="button"
+                                    data-bs-toggle="dropdown" aria-expanded="false">
                                     <span>
                                         <i class="fa-solid fa-download"></i>
                                         حمل التطبيق
                                     </span>
                                 </a>
+                                <ul class="dropdown-menu download-app" aria-labelledby="navbarDropdown">
+                                    <li>
+                                        <p>متوفر علي المتاجر</p>
+                                        <ul>
+                                            <li>
+                                                <a href="#"><img src="images/PlayStore.svg"></a>
+                                            </li>
+                                            <li>
+                                                <a href="#"><img src="images/AppStore.svg"></a>
+                                            </li>
+                                        </ul>
+                                    </li>
+                                </ul>
                             </li>
                             <li class="add">
                                 <a href="{{ route('front.ad.create') }}" class="link-style-small">
