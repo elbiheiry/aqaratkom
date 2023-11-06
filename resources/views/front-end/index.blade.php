@@ -120,7 +120,7 @@
       </a>
       </div>
       <div class="col-md-6">
-        <a href="#">
+      <a href="#" data-bs-toggle="modal" data-bs-target="#marketRequest">
           <div class="service hvr-reveal">
           <div class="parent">
             <div class="right">
@@ -139,6 +139,23 @@
         </div>
       </a>
       </div>
+             <!-- Modal -->
+             <div class="modal fade" id="marketRequest" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+          <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+              <div class="modal-header modal-header-marketing">
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close">
+                  <i class="fa-solid fa-xmark"></i>
+                </button>
+              </div>
+              <div class="modal-body modal-marcketing text-center">
+                <img src="images/Layer_x0020_1.svg">
+                <h2>عذرا</h2>
+                <p>هذه الخدمة متاحة للمسوقين العقارين والشركات العقارية</p>
+              </div>
+            </div>
+          </div>
+        </div>
       <div class="col-md-6">
         <a href="#">
           <div class="service hvr-reveal">

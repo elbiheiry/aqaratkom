@@ -4069,3 +4069,35 @@ text-align: center;
 .navbar .actions .download a:hover{
 color: #fff !important;
 }
+/* marketing modal */
+.modal-marcketing {
+  padding-bottom: 20px;
+}
+
+.modal-marcketing h2 {
+  font-size: 23px;
+  padding-top: 15px;
+}
+
+.modal-marcketing p {
+  color: #707070;
+  font-size: 16px;
+  padding: 10px 0px;
+}
+
+.modal-header-marketing .btn-close {
+  display: block;
+  background: none;
+  width: 31px;
+  height: 31px;
+  border-radius: 50%;
+  background-color: #989898;
+  opacity: 1;
+  margin-top: 10px;
+  margin-left: 10px;
+}
+
+.modal-header-marketing .svg-inline--fa {
+  color: #fff;
+  font-size: 20px;
+}
