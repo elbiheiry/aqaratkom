@@ -27,61 +27,71 @@
         </div>
     </section>
     <footer>
-        <!--start of top-footer -->
-        <div class="top-footer">
-            <div class="container">
-                <div class="parent d-flex">
-                    <div class="social">
-                        <ul class="d-flex">
-                            <li>
-                                <a href="{{ $settings['contact-us']['twitter']['value'] }}">
-                                    <i class="fa-brands fa-twitter"></i>
-                                </a>
-                            </li>
-                            <li>
-                                <a href="{{ $settings['contact-us']['facebook']['value'] }}">
-                                    <i class="fa-brands fa-facebook-f"></i>
-                                </a>
-                            </li>
-                            <li>
-                                <a href="{{ $settings['contact-us']['instagram']['value'] }}">
-                                    <i class="fa-brands fa-instagram"></i>
-                                </a>
-                            </li>
-                            <li>
-                                <a href="{{ $settings['contact-us']['linkedin']['value'] }}">
-                                    <i class="fa-brands fa-linkedin-in"></i>
-                                </a>
-                            </li>
-                            <li class="marouf">
-                                <a href="https://maroof.sa/231111" target="_blank">
-                                    <img src="{{ asset('front-end/images/gold-logo.png') }}" />
-                                </a>
-                            </li>
-                        </ul>
-                    </div>
-                    <div class="pages">
-                        <ul class="d-flex">
-                            <li>
-                                <a href="{{ route('front.policy', ['page' => 'terms-conditions']) }}">شروط الإعلان علي
-                                    الموقع</a>
-                            </li>
-                            <li>
-                                <a href="{{ route('front.policy', ['page' => 'privacy-policy']) }}">سياسية الخصوصية</a>
-                            </li>
-                            <li>
-                                <a href="{{ route('front.policy', ['page' => 'property-rights-policy']) }}"> حقوق
-                                    الملكيه </a>
-                            </li>
-                            <li>
-                                <a href="{{ route('suggestions.show') }}"> الشكاوي والمقترحات</a>
-                            </li>
-                        </ul>
-                    </div>
-                </div>
+  <!--start of footer -->
+  <footer>
+    <!--start of top-footer -->
+    <div class="top-footer">
+      <div class="container">
+        <div class="row">
+          <div class="col-md-3">
+            <div class="log-footer">
+              <div class="logo">
+                <img src="images/logo-footer.svg">
+              </div>
+              <div class="headquater">
+                <img src="images/rega-optimized.png">
+                <p>مرخصة من الهيئة العامة للعقار</p>
+              </div>
             </div>
+          </div>
+          <div class="col-md-3">
+            <div class="links">
+              <h2>روابط سريعة</h2>
+              <ul>
+                <li><a href="#">عقارات للبيع</a></li>
+                <li><a href="#">عقارات للإيجار</a></li>
+                <li><a href="#">الشركات العقارية</a></li>
+                <li><a href="#">المسوقين العقارين</a></li>
+                <li><a href="#">الباقات والإشتراكات</a></li>
+              </ul>
+            </div>
+          </div>
+          <div class="col-md-3">
+            <div class="links">
+              <h2>روابط مهمة</h2>
+              <ul>
+                <li><a href="#">من نحن</a></li>
+                <li><a href="#">الشكاوي والمقترحات</a></li>
+                <li><a href="#">سياسة الخصوصية</a></li>
+                <li><a href="#">حقوق الملكية</a></li>
+                <li><a href="#">الشروط والأحكام</a></li>
+              </ul>
+            </div>
+          </div>
+          <div class="col-md-3">
+            <div class="social">
+              <h2>تابعنا علي</h2>
+              <ul class="d-flex">
+                <li><a href="#"><i class="fa-brands fa-twitter"></i></a></li>
+                <li><a href="#"><i class="fa-brands fa-facebook-f"></i></a></li>
+                <li><a href="#"><i class="fa-brands fa-instagram"></i></a></li>
+                <li><a href="#"><i class="fa-brands fa-linkedin-in"></i></a></li>
+              </ul>
+              <div class="number">
+                <h3>الرقم الموحد</h3>
+                <p>
+                  <a href="tel:9200412547">
+                  <i class="fa-solid fa-phone-volume"></i>
+                  <span>9200412547</span>
+                  </a>
+                </p>
+              </div>
+            </div>
+          </div>
         </div>
-        <!-- end of top-footer -->
+      </div>
+    </div>
+    <!-- end of top-footer -->
         <!--start of bottom-footer -->
         <div class="bottom-footer">
             <h2>جميع الحقوق محفوظة لعقارتكم @2022</h2>
