@@ -20,6 +20,6 @@ class MarketerProfileService
             ->join('marketer_profiles', 'marketer_profiles.user_id', '=', 'users.id')
             ->when($request->get('search'), fn ($q) => $q->where('name', 'like', "%{$request->get('search')}%"))
             ->when($request->get('city'), fn ($q) => $q->where('city_id', $request->get('city')))
-            ->paginate();
+            ->paginate(16);
     }
 }

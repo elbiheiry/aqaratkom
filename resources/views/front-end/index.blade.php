@@ -24,45 +24,160 @@
         </div>
         <!-- end search-aqar -->
     </div>
-    <!--start of categories -->
-    <section class="categories">
+    <section class="featured-services">
         <div class="container">
             <div class="the-title">
                 <div class="first">
                     <h2>
-                        <img style="padding-left: 5px;" src="{{ asset('front-end/images/icons/deal.png') }}" />
-                        للبيع والإيجار
+                        <img style="padding-left: 5px;" src="{{ asset('front-end/images/group-icon.svg') }}" />
+                        خدمات عقاراتكم المميزة
                     </h2>
-                    <p>احصل علي عقارك بكل سهولة في منصة عقارتكم</p>
-                </div>
-                <div class="second">
-                    <a href="{{ route('front.aqar.index') }}" class="link-style-small">
-                        <span>عرض الكل</span>
-                    </a>
+                    <p>جاهزون لتلبية احتياجاتك بخدماتنا المميزة</p>
                 </div>
             </div>
             <div class="row">
-                @foreach ($categories as $category)
-                    <div class="col-lg-4 col-md-6 single"
-                        href="{{ route('front.aqar.index', ['category_array[]' => $category->id, 'type' => 'rent']) }}">
-                        <div class="cat">
-                            <img src="{{ $category->formatted_background }}" class="photo " />
-                            <div class="content">
-                                <a
-                                    href="{{ route('front.aqar.index', ['category_array[]' => $category->id, 'type' => 'rent']) }}">
-                                    <img src="{{ $category->formatted_url }}" class="category-icon" />
-                                    <span>{{ $category->name }}</span>
-                                </a>
+                <div class="col-md-6">
+                    <a href="{{ route('front.aqar.index') }}?type=sell">
+                        <div class="service">
+                            <div class="parent">
+                                <div class="right">
+                                    <div class="photo">
+                                        <img src="{{ asset('front-end/images/services/Group 44323.svg') }}">
+                                    </div>
+                                    <div class="content">
+                                        <h2>عقارات للبيع</h2>
+                                        <p>هل تبحث عن عقار للبيع</p>
+                                    </div>
+                                </div>
+                                <div class="left">
+                                    <div class="icon"><i class="fa-solid fa-chevron-left"></i></div>
+                                </div>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+                <div class="col-md-6">
+                    <a href="{{ route('front.companies') }}">
+                        <div class="service">
+                            <div class="parent">
+                                <div class="right">
+                                    <div class="photo">
+                                        <img src="{{ asset('front-end/images/services/Group 44205.svg') }}">
+                                    </div>
+                                    <div class="content">
+                                        <h2>الشركات العقارية</h2>
+                                        <p>البحث عن الشركات العقارية في مدينتك</p>
+                                    </div>
+                                </div>
+                                <div class="left">
+                                    <div class="icon"><i class="fa-solid fa-chevron-left"></i></div>
+                                </div>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+                <div class="col-md-6">
+                    <a href="{{ route('front.aqar.index') }}?type=rent">
+                        <div class="service">
+                            <div class="parent">
+                                <div class="right">
+                                    <div class="photo">
+                                        <img src="{{ asset('front-end/images/services/Group 44324.svg') }}">
+                                    </div>
+                                    <div class="content">
+                                        <h2>عقارات للإيجار</h2>
+                                        <p>هل تبحث عن عقار للإيجار</p>
+                                    </div>
+                                </div>
+                                <div class="left">
+                                    <div class="icon"><i class="fa-solid fa-chevron-left"></i></div>
+                                </div>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+                <div class="col-md-6">
+                    <a href="{{ route('front.marketers') }}">
+                        <div class="service">
+                            <div class="parent">
+                                <div class="right">
+                                    <div class="photo">
+                                        <img src="{{ asset('front-end/images/services/Group 44325.svg') }}">
+                                    </div>
+                                    <div class="content">
+                                        <h2>المسوقون العقاريون</h2>
+                                        <p>البحث عن المسوقون العقاريون في مدينتك</p>
+                                    </div>
+                                </div>
+                                <div class="left">
+                                    <div class="icon"><i class="fa-solid fa-chevron-left"></i></div>
+                                </div>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+                <div class="col-md-6">
+                    <a href="#" data-bs-toggle="modal" data-bs-target="#marketRequest">
+                        <div class="service">
+                            <div class="parent">
+                                <div class="right">
+                                    <div class="photo">
+                                        <img src="{{ asset('front-end/images/services/Group 44325.svg') }}">
+                                    </div>
+                                    <div class="content">
+                                        <h2>طلبات التسويق</h2>
+                                        <p>طلبات التسويق الخاصة بملاك العقارات</p>
+                                    </div>
+                                </div>
+                                <div class="left">
+                                    <div class="icon"><i class="fa-solid fa-chevron-left"></i></div>
+                                </div>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+                <!-- Modal -->
+                <div class="modal fade" id="marketRequest" tabindex="-1" aria-labelledby="exampleModalLabel"
+                    aria-hidden="true">
+                    <div class="modal-dialog modal-dialog-centered">
+                        <div class="modal-content">
+                            <div class="modal-header modal-header-marketing">
+                                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close">
+                                    <i class="fa-solid fa-xmark"></i>
+                                </button>
+                            </div>
+                            <div class="modal-body modal-marcketing text-center">
+                                <img src="{{ asset('front-end/images/Layer_x0020_1.svg') }}">
+                                <h2>عذرا</h2>
+                                <p>هذه الخدمة متاحة للمسوقين العقارين والشركات العقارية</p>
                             </div>
                         </div>
                     </div>
-                @endforeach
-
-
+                </div>
+                <div class="col-md-6">
+                    <a href="Real-Estate-Finance.html">
+                        <div class="service">
+                            <div class="parent">
+                                <div class="right">
+                                    <div class="photo">
+                                        <img src="{{ asset('front-end/images/services/Group 44325.svg') }}">
+                                    </div>
+                                    <div class="content">
+                                        <h2>التمويل العقاري</h2>
+                                        <p>قدم طلبك الأن للحصول علي تمويل عقاري</p>
+                                    </div>
+                                </div>
+                                <div class="left">
+                                    <div class="icon"><i class="fa-solid fa-chevron-left"></i></div>
+                                </div>
+                            </div>
+                        </div>
+                    </a>
+                </div>
             </div>
         </div>
     </section>
-    <!-- end of categories -->
+    <!-- end of featured-services  -->
     <!--start of add-aqar -->
     <section class="add-aqar">
         <div class="container">
@@ -94,9 +209,9 @@
                 <div class="first">
                     <h2>
                         <img style="padding-left: 5px;" src="{{ asset('front-end/images/icons/placeholder.png') }}" />
-                        العقارات المضافة حديثا
+                        العقارات المميزة
                     </h2>
-                    <p>تصفح أفضل العقارات المضافة حديثا علي منصة عقارتكم</p>
+                    <p>تصفح أفضل العقارات المميزة علي منصة عقارتكم</p>
                 </div>
                 <div class="second">
                     <a href="{{ route('front.aqar.index') }}" class="link-style-small">
@@ -106,66 +221,65 @@
             </div>
             <div class="row">
                 @foreach ($latestAds as $ad)
-                    <div class="col-lg-4 col-md-6">
-                        <div class="feat hvr-reveal">
-                            <figure class="photo hover-effect">
-                                <a href="{{ route('front.aqar.show', ['ad' => $ad->uuid]) }}">
-                                    @if (!is_null($ad->estate->images->first()))
+                    <div class="col-lg-4 col-md-6" data-sal-duration="700" data-sal="slide-up">
+                        <div class="feat">
+                            <div class="parent d-flex">
+                                <div class="photo">
+                                    <a href="{{ route('front.aqar.show', ['ad' => $ad->uuid]) }}">
                                         <img src="{{ asset($ad->estate->images->first()->url) }}" class="photo" />
-                                    @endif
-                                </a>
-                            </figure>
-                            <div class="info">
-                                <ul>
-                                    <li>
-                                        <div class="first">
-                                            <p>{{ $ad->estate->title }}</p>
+                                    </a>
+                                    <div class="d-flex">
+                                        <div class="verify">
+                                            <span>نشط</span>
                                         </div>
-                                        <div class="second">
-                                            <i class="fa-regular fa-eye"></i>
-                                            <span>{{ $ad->views }}</span>
+                                        <div class="verify">
+                                            <span>مرخص</span>
                                         </div>
-                                    </li>
-                                    <li>
-                                        <div class="first">
-                                            <p>
-                                                <img src="{{ asset('front-end/images/icons/place.png') }}" />
-                                                <span>
-                                                    {{ $ad->estate->address }}
-                                                </span>
-                                            </p>
+                                    </div>
+                                </div>
+                                <div class="info">
+                                    <p class="title">
+                                        <a href="{{ route('front.aqar.show', ['ad' => $ad->uuid]) }}">
+                                            {{ $ad->estate->title }}
+                                        </a>
+                                    </p>
+                                    <p class="sub-title">{{ $ad->estate->address }}</p>
+                                    <div class="row">
+                                        <div class="col-md-6">
+                                            <div class="amount">
+                                                {{ __('admin.ad_type')[$ad->type->value] }}
+                                            </div>
                                         </div>
-                                        <div class="second">
-                                            <h2>{{ $ad->price }} ريال</h2>
+                                        <div class="col-md-6">
+                                            <div class="amount">
+                                                <span>{{ $ad->formattedAcceptedDate }}</span>
+                                            </div>
                                         </div>
-                                    </li>
-                                    <li>
-                                        <div class="first">
-                                            <img src="{{ asset('front-end/images/icons/plans.png') }}" />
-
-                                            <span>{{ $ad->estate->area }} متر</span>
+                                        <div class="col-md-6">
+                                            <div class="amount">
+                                                <span>{{ ceil($ad->price / $ad->estate->area) }}</span>
+                                            </div>
                                         </div>
-                                        <div class="second">
-                                            <img src="{{ asset('front-end/images/icons/plans.png') }}" />
-
-                                            <span>{{ $ad->estate->bedroom }} غرف</span>
+                                        <div class="col-md-6">
+                                            <div class="amount">
+                                                <span>{{ $ad->estate->area }} متر</span>
+                                            </div>
                                         </div>
-                                        <div class="second">
-                                            <img src="{{ asset('front-end/images/icons/time.png') }}" />
-
-                                            <span>{{ $ad->formattedAcceptedDate }}</span>
+                                        <div class="col-md-12">
+                                            <div class="price">
+                                                <p>{{ $ad->price }} ريال</p>
+                                            </div>
                                         </div>
-                                    </li>
-                                </ul>
-                                <a href="{{ route('front.aqar.show', ['ad' => $ad->uuid]) }}" class="watch-details">
-                                    مشاهدة تفاصيل الإعلان
-                                    <i class="fa-solid fa-arrow-left"></i>
-                                </a>
+                                    </div>
+                                    <a href="{{ route('front.aqar.show', ['ad' => $ad->uuid]) }}" class="watch-details">
+                                        مشاهدة تفاصيل الإعلان
+                                        <i class="fa-solid fa-arrow-left"></i>
+                                    </a>
+                                </div>
                             </div>
                         </div>
                     </div>
                 @endforeach
-
             </div>
         </div>
     </section>
