@@ -34,18 +34,9 @@ use Modules\Estate\Filters\Prices;
 use Modules\Estate\Filters\Type;
 use Modules\Estate\Services\EstateService;
 use Modules\Estate\Filters\Search;
-use Modules\Transaction\Entities\Transaction;
-use Illuminate\Support\Str;
-use Modules\Coupon\Entities\Coupon;
-use Modules\Coupon\Services\CouponService;
 use Modules\Package\Enums\PackageFeatureTypeEnum;
-use Modules\Setting\Services\SettingsService;
 use Modules\Subscription\Services\Features\IncrementFeatureUsageHandler;
 use Modules\Subscription\Services\SubscriptionService;
-use Modules\Transaction\DTO\PaymentAmountDTO;
-use Modules\Transaction\DTO\PaymentDTO;
-use Modules\Transaction\Enums\PaymentTypeEnum;
-use Modules\Transaction\Services\PaymentService;
 
 class AdService
 {

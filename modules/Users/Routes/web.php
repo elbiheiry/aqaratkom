@@ -24,6 +24,7 @@ use Modules\Users\Http\Controllers\Admin\OwnersController;
 use Modules\Users\Http\Controllers\Admin\MarketersController;
 use Modules\Users\Http\Controllers\Admin\RolesController;
 use Modules\Users\Http\Controllers\Front\CompaniesController as FrontCompaniesController;
+use Modules\Users\Http\Controllers\Front\MarketersController as FrontMarketersController;
 
 Route::get('share-company/{company}', function (CompanyProfile $company) {
 })->name('share-company');
@@ -68,6 +69,9 @@ Route::prefix('dashboard')->name('dashboard.')
 
 Route::get('company', [FrontCompaniesController::class, 'index'])->name('front.companies');
 Route::get('company/{company}', [FrontCompaniesController::class, 'show'])->name('front.companies.show');
+
+Route::get('/marketers' , [FrontMarketersController::class , 'index'])->name('front.marketers');
+
 Route::get('marketer/{marketer}', function (User $marketer) {
     abort_if(!$marketer->hasRole('marketer'), 404);
     $categories = CategoriesService::getAll();

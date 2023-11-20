@@ -24,11 +24,13 @@ class AdsResource extends JsonResource
             'is_featured' => (bool)$this->is_featured,
             'price' => PriceFormatter::format($this->price),
             'type' => $this->type,
+            'type_text' => __('admin.ad_type')[$this->type->value],
             'views' => $this->views,
             'accepted_at' => $this->formattedAcceptedDate,
             'link' => $this->shareLink,
             'is_marketing_request' => $this->is_request,
             'estate' => new EstateResource($this->estate),
+            'meter_price' => ceil($this->price / $this->estate->area)
         ];
         if ($this->is_request) {
             $data = \array_merge($data, [
