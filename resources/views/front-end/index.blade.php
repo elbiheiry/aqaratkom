@@ -155,7 +155,7 @@
                     </div>
                 </div>
                 <div class="col-md-6">
-                    <a href="Real-Estate-Finance.html">
+                    <a href="{{ route('front.mortgage.showForm') }}">
                         <div class="service">
                             <div class="parent">
                                 <div class="right">
