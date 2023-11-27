@@ -59,8 +59,7 @@
                                     </div>
                                 </div>
                             </a>
-                            <a href="{{ route('front.marketer.show', ['marketer' => $marketer->uuid]) }}"
-                                class="ad">إعلان مميز</a>
+                            <a href="#" class="ad"> مميز</a>
 
                         </div>
                     </div>
