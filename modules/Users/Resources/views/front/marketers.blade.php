@@ -46,9 +46,11 @@
                                                 </div>
                                             </li>
                                             <li>
-                                                <div class="title">
-                                                    <img src="{{ asset('front-end/images/compainies/check.png') }}">
-                                                </div>
+                                                @if ($marketer->is_authorized)
+                                                    <div class="title">
+                                                        <img src="{{ asset('front-end/images/compainies/check.png') }}">
+                                                    </div>
+                                                @endif
                                                 <div class="content">
                                                     <p>{{ $marketer->is_authorized ? 'موثق' : 'غير موثق' }}</p>
                                                 </div>

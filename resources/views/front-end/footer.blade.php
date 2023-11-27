@@ -46,10 +46,10 @@
                     <div class="links">
                         <h2>روابط سريعة</h2>
                         <ul>
-                            <li><a href="#">عقارات للبيع</a></li>
-                            <li><a href="#">عقارات للإيجار</a></li>
-                            <li><a href="#">الشركات العقارية</a></li>
-                            <li><a href="#">المسوقين العقارين</a></li>
+                            <li><a href="{{ route('front.aqar.index') }}?type=sell">عقارات للبيع</a></li>
+                            <li><a href="{{ route('front.aqar.index') }}?type=rent">عقارات للإيجار</a></li>
+                            <li><a href="{{ route('front.companies') }}">الشركات العقارية</a></li>
+                            <li><a href="{{ route('front.marketers') }}">المسوقين العقارين</a></li>
                             <li><a href="#">الباقات والإشتراكات</a></li>
                         </ul>
                     </div>
@@ -58,11 +58,11 @@
                     <div class="links">
                         <h2>روابط مهمة</h2>
                         <ul>
-                            <li><a href="#">من نحن</a></li>
+                            <li><a href="{{ url('/page/about') }}">من نحن</a></li>
                             <li><a href="{{ route('suggestions.show') }}">الشكاوي والمقترحات</a></li>
-                            <li><a href="#">سياسة الخصوصية</a></li>
-                            <li><a href="#">حقوق الملكية</a></li>
-                            <li><a href="#">الشروط والأحكام</a></li>
+                            <li><a href="{{ url('/page/privacy-policy') }}">سياسة الخصوصية</a></li>
+                            <li><a href="{{ url('/page/property-rights-policy') }}">حقوق الملكية</a></li>
+                            <li><a href="{{ url('/page/terms-conditions') }}">الشروط والأحكام</a></li>
                         </ul>
                     </div>
                 </div>
@@ -70,17 +70,21 @@
                     <div class="social">
                         <h2>تابعنا علي</h2>
                         <ul class="d-flex">
-                            <li><a href="#"><i class="fa-brands fa-twitter"></i></a></li>
-                            <li><a href="#"><i class="fa-brands fa-facebook-f"></i></a></li>
-                            <li><a href="#"><i class="fa-brands fa-instagram"></i></a></li>
-                            <li><a href="#"><i class="fa-brands fa-linkedin-in"></i></a></li>
+                            <li><a href="{{ $settings['contact-us']['twitter']['value'] }}"><i
+                                        class="fa-brands fa-twitter"></i></a></li>
+                            <li><a href="{{ $settings['contact-us']['facebook']['value'] }}"><i
+                                        class="fa-brands fa-facebook-f"></i></a></li>
+                            <li><a href="{{ $settings['contact-us']['instagram']['value'] }}"><i
+                                        class="fa-brands fa-instagram"></i></a></li>
+                            <li><a href="{{ $settings['contact-us']['linkedin']['value'] }}"><i
+                                        class="fa-brands fa-linkedin-in"></i></a></li>
                         </ul>
                         <div class="number">
                             <h3>الرقم الموحد</h3>
                             <p>
-                                <a href="tel:9200412547">
+                                <a href="tel:{{ $settings['contact-us']['phone']['value'] }}">
                                     <i class="fa-solid fa-phone-volume"></i>
-                                    <span>9200412547</span>
+                                    <span>{{ $settings['contact-us']['phone']['value'] }}</span>
                                 </a>
                             </p>
                         </div>
@@ -92,7 +96,7 @@
     <!-- end of top-footer -->
     <!--start of bottom-footer -->
     <div class="bottom-footer">
-        <h2>جميع الحقوق محفوظة لعقارتكم @2022</h2>
+        <h2>جميع الحقوق محفوظة لعقارتكم @ {{ now()->format('Y') }}</h2>
     </div>
 </footer>
 <!-- end of bottom-footer -->
