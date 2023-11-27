@@ -160,7 +160,7 @@
                             <div class="parent">
                                 <div class="right">
                                     <div class="photo">
-                                        <img src="{{ asset('front-end/images/services/mortgage.svg') }}">
+                                        <img src="{{ asset('front-end/images/mortgage.svg') }}">
                                     </div>
                                     <div class="content">
                                         <h2>التمويل العقاري</h2>
