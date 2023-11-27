@@ -28,14 +28,16 @@
                 </div>
                 <div class="info">
                     <ul class="addresses d-flex">
-                        @if ($marketer->advertisement_number)
-                            <li>
-                                <p class="p1">رخصة فال</p>
-                                <p class="p2">{{ $marketer->advertisement_number }}</p>
-                            </li>
-                        @endif
                         <li>
-                            <img src="{{ asset('front-end/images/compainies/check.png') }}">
+                            <p class="p1">رخصة فال</p>
+                            @if ($marketer->advertisement_number)
+                                <p class="p2">{{ $marketer->advertisement_number }}</p>
+                            @endif
+                        </li>
+                        <li>
+                            @if ($marketer->is_authorized)
+                                <img src="{{ asset('front-end/images/compainies/check.png') }}">
+                            @endif
                             <p>{{ $marketer->is_authorized ? 'موثق' : 'غير موثق' }}</p>
                         </li>
                         <li>
@@ -81,13 +83,15 @@
                                         <li class="d-flex">
 
                                             <img src="{{ asset('front-end/images/Group 44200.png') }}">
-                                            <a href="#">
+                                            <a href="{{ \Storage::disk('marketers')->url($marketer->marketerProfile->qr_code) }}"
+                                                download="{{ $marketer->name }}.png" title="{{ $marketer->name }}">
                                                 تحميل الباركود
                                             </a>
                                         </li>
                                         <li class="d-flex">
                                             <img src="{{ asset('front-end/images/Group 44202.png') }}">
-                                            <a href="#">
+                                            <a href="{{ \Storage::disk('marketers')->url($marketer->marketerProfile->qr_code) }}"
+                                                target="_blank">
                                                 مشاركة الباركود
                                             </a>
                                         </li>

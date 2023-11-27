@@ -28,7 +28,7 @@
 
                         <li class="nav-item">
                             <a class="nav-link {{ request()->routeIs('front.companies') ? 'active' : '' }}"
-                                href="{{ route('front.companies') }}">البحث</a>
+                                href="{{ route('front.aqar.index') }}?type=sell">البحث</a>
                         </li>
 
                         <li class="nav-item dropdown">
@@ -39,10 +39,10 @@
                             <ul class="dropdown-menu help" aria-labelledby="navbarDropdown">
                                 <li>
                                     <p>للاستعلامات والاستفسارات</p>
-                                    <a href="tel:9200412547">
-                                        9200412547
+                                    <a href="tel:{{ $settings['contact-us']['phone']['value'] }}">
+                                        {{ $settings['contact-us']['phone']['value'] }}
                                         &nbsp;
-                                        <img src="images/icons/phone-call (4).svg">
+                                        <img src="{{ asset('front-end/images/icons/phone-call (4).svg') }}">
                                     </a>
                                 </li>
                             </ul>
@@ -63,10 +63,12 @@
                                         <p>متوفر علي المتاجر</p>
                                         <ul>
                                             <li>
-                                                <a href="#"><img src="images/PlayStore.svg"></a>
+                                                <a href="{{ $settings['app']['google_play']['value'] }}"><img
+                                                        src="{{ asset('front-end/images/PlayStore.svg') }}"></a>
                                             </li>
                                             <li>
-                                                <a href="#"><img src="images/AppStore.svg"></a>
+                                                <a href="{{ $settings['app']['app_store']['value'] }}"><img
+                                                        src="{{ asset('front-end/images/AppStore.svg') }}"></a>
                                             </li>
                                         </ul>
                                     </li>

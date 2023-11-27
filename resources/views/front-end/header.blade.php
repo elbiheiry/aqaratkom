@@ -47,5 +47,6 @@
       <meta name="theme-color" content="#262F6A">
       @stack('custom-head')
       <title>{{ $seos['title']['value'] }}</title>
+      <link rel="stylesheet" href="{{ asset('front-end/css/lib.css') }}" />
       @stack('custom-style')
   </head>

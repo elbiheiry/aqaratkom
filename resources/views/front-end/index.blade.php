@@ -155,7 +155,7 @@
                     </div>
                 </div>
                 <div class="col-md-6">
-                    <a href="Real-Estate-Finance.html">
+                    <a href="{{ route('front.mortgage.showForm') }}">
                         <div class="service">
                             <div class="parent">
                                 <div class="right">
@@ -247,22 +247,27 @@
                                     <div class="row">
                                         <div class="col-md-6">
                                             <div class="amount">
-                                                {{ __('admin.ad_type')[$ad->type->value] }}
+                                                <span><img src="{{ asset('front-end/images/menu (3).png') }}">
+                                                    {{ $ad->estate->category->name }}</span>
                                             </div>
                                         </div>
                                         <div class="col-md-6">
                                             <div class="amount">
-                                                <span>{{ $ad->formattedAcceptedDate }}</span>
+                                                <span><img
+                                                        src="{{ asset('front-end/images/Group 539.png') }}">{{ $ad->formattedAcceptedDate }}</span>
                                             </div>
                                         </div>
                                         <div class="col-md-6">
                                             <div class="amount">
-                                                <span>{{ ceil($ad->price / $ad->estate->area) }}</span>
+                                                <span><img
+                                                        src="{{ asset('front-end/images/Group 44848.svg') }}">{{ ceil($ad->price / $ad->estate->area) }}</span>
                                             </div>
                                         </div>
                                         <div class="col-md-6">
                                             <div class="amount">
-                                                <span>{{ $ad->estate->area }} متر</span>
+                                                <span><img
+                                                        src="{{ asset('front-end/images/Group 44464.svg') }}">{{ $ad->estate->area }}
+                                                    متر</span>
                                             </div>
                                         </div>
                                         <div class="col-md-12">
@@ -271,12 +276,14 @@
                                             </div>
                                         </div>
                                     </div>
-                                    <a href="{{ route('front.aqar.show', ['ad' => $ad->uuid]) }}" class="watch-details">
-                                        مشاهدة تفاصيل الإعلان
-                                        <i class="fa-solid fa-arrow-left"></i>
-                                    </a>
                                 </div>
+
+
                             </div>
+                            <a href="{{ route('front.aqar.show', ['ad' => $ad->uuid]) }}" class="watch-details">
+                                مشاهدة تفاصيل الإعلان
+                                <i class="fa-solid fa-arrow-left"></i>
+                            </a>
                         </div>
                     </div>
                 @endforeach

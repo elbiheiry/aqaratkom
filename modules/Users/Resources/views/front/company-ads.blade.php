@@ -59,13 +59,15 @@
                                         <li class="d-flex">
 
                                             <img src="{{ asset('front-end/images/Group 44200.png') }}">
-                                            <a href="#">
+                                            <a href="{{ \Storage::disk('companies')->url($company->qr_code) }}"
+                                                download="{{ $company->name }}.png" title="{{ $company->name }}">
                                                 تحميل الباركود
                                             </a>
                                         </li>
                                         <li class="d-flex">
                                             <img src="{{ asset('front-end/images/Group 44202.png') }}">
-                                            <a href="#">
+                                            <a href="{{ \Storage::disk('companies')->url($company->qr_code) }}"
+                                                target="_blank">
                                                 مشاركة الباركود
                                             </a>
                                         </li>
@@ -83,15 +85,17 @@
                 </div>
                 <div class="col-md-3">
                     <ul class="addresses">
-                        @if ($company->commercial_register_number)
-                            <li>
-                                <p class="p1">رخصة فال</p>
-                                <p class="p2">{{ $company->commercial_register_number }}</p>
-
-                            </li>
-                        @endif
                         <li>
-                            <img src="{{ asset('front-end/images/compainies/check.png') }}">
+                            <p class="p1">رخصة فال</p>
+                            @if ($company->commercial_register_number)
+                                <p class="p2">{{ $company->commercial_register_number }}</p>
+                            @endif
+
+                        </li>
+                        <li>
+                            @if ($company->user->is_authorized)
+                                <img src="{{ asset('front-end/images/compainies/check.png') }}">
+                            @endif
                             <p>{{ $company->user->is_authorized ? 'موثق' : 'غير موثق' }}</p>
                         </li>
                         <li>

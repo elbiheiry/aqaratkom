@@ -27,16 +27,17 @@
                                     <div class="info">
                                         <h2>{{ $company->user->name }}</h2>
                                         <ul class="d-flex">
-                                            @if ($company->commercial_register_number)
-                                                <li>
-                                                    <div class="title">
-                                                        <p>رخصة فال</p>
-                                                    </div>
-                                                    <div class="content">
+
+                                            <li>
+                                                <div class="title">
+                                                    <p>رخصة فال</p>
+                                                </div>
+                                                <div class="content">
+                                                    @if ($company->commercial_register_number)
                                                         <p>{{ $company->commercial_register_number }}</p>
-                                                    </div>
-                                                </li>
-                                            @endif
+                                                    @endif
+                                                </div>
+                                            </li>
 
                                             <li>
                                                 <div class="title">
@@ -58,9 +59,9 @@
                                     </div>
                                 </div>
                             </a>
-                            <a href="{{ route('front.companies.show', ['company' => $company->uuid]) }}?type=sell"
-                                class="ad">إعلان مميز</a>
-
+                            @if ($company->user->is_featured)
+                                <a href="#" class="ad"> مميز</a>
+                            @endif
                         </div>
                     </div>
                 @endforeach

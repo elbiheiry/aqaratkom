@@ -30,22 +30,25 @@
                                     <div class="row">
                                         <div class="col-md-6">
                                             <div class="amount">
-                                                <span>${ad.type_text}</span>
+                                                <span><img src="{{ asset('front-end/images/menu (3).png') }}">${ad.type_text}</span>
                                             </div>
                                         </div>
                                         <div class="col-md-6">
                                             <div class="amount">
-                                                <span>${ad.accepted_at}</span>
+                                                <span><img
+                                                        src="{{ asset('front-end/images/Group 539.png') }}">${ad.accepted_at}</span>
                                             </div>
                                         </div>
                                         <div class="col-md-6">
                                             <div class="amount">
-                                                <span>${ad.meter_price}</span>
+                                                <span><img
+                                                        src="{{ asset('front-end/images/Group 44848.svg') }}">${ad.meter_price}</span>
                                             </div>
                                         </div>
                                         <div class="col-md-6">
                                             <div class="amount">
-                                                <span>${ad.estate.area} متر</span>
+                                                <span><img
+                                                        src="{{ asset('front-end/images/Group 44464.svg') }}">${ad.estate.area} متر</span>
                                             </div>
                                         </div>
                                         <div class="col-md-12">

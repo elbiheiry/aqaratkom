@@ -46,9 +46,11 @@
                                                 </div>
                                             </li>
                                             <li>
-                                                <div class="title">
-                                                    <img src="{{ asset('front-end/images/compainies/check.png') }}">
-                                                </div>
+                                                @if ($marketer->is_authorized)
+                                                    <div class="title">
+                                                        <img src="{{ asset('front-end/images/compainies/check.png') }}">
+                                                    </div>
+                                                @endif
                                                 <div class="content">
                                                     <p>{{ $marketer->is_authorized ? 'موثق' : 'غير موثق' }}</p>
                                                 </div>
@@ -57,8 +59,7 @@
                                     </div>
                                 </div>
                             </a>
-                            <a href="{{ route('front.marketer.show', ['marketer' => $marketer->uuid]) }}"
-                                class="ad">إعلان مميز</a>
+                            <a href="#" class="ad"> مميز</a>
 
                         </div>
                     </div>
