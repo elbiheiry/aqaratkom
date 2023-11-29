@@ -116,7 +116,7 @@
                         </div>
                     </a>
                 </div>
-                <div class="col-md-6">
+                {{-- <div class="col-md-6">
                     <a href="#" data-bs-toggle="modal" data-bs-target="#marketRequest">
                         <div class="service">
                             <div class="parent">
@@ -135,9 +135,9 @@
                             </div>
                         </div>
                     </a>
-                </div>
+                </div> --}}
                 <!-- Modal -->
-                <div class="modal fade" id="marketRequest" tabindex="-1" aria-labelledby="exampleModalLabel"
+                {{-- <div class="modal fade" id="marketRequest" tabindex="-1" aria-labelledby="exampleModalLabel"
                     aria-hidden="true">
                     <div class="modal-dialog modal-dialog-centered">
                         <div class="modal-content">
@@ -153,8 +153,8 @@
                             </div>
                         </div>
                     </div>
-                </div>
-                <div class="col-md-6">
+                </div> --}}
+                {{-- <div class="col-md-6">
                     <a href="{{ route('front.mortgage.showForm') }}">
                         <div class="service">
                             <div class="parent">
@@ -173,7 +173,7 @@
                             </div>
                         </div>
                     </a>
-                </div>
+                </div> --}}
             </div>
         </div>
     </section>
@@ -228,7 +228,7 @@
                                     <a href="{{ route('front.aqar.show', ['ad' => $ad->uuid]) }}">
                                         <img src="{{ asset($ad->estate->images->first()->url) }}" class="photo" />
                                     </a>
-                                    <div class="d-flex">
+                                    <div class="d-none">
                                         <div class="verify">
                                             <span>نشط</span>
                                         </div>

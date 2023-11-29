@@ -32,9 +32,9 @@
                                                     <div class="title">
                                                         <p>رخصة فال</p>
                                                     </div>
-                                                    <div class="content">
+                                                    {{-- <div class="content">
                                                         <p>{{ $marketer->advertisement_number }}</p>
-                                                    </div>
+                                                    </div> --}}
                                                 </li>
                                             @endif
                                             <li>
@@ -45,22 +45,23 @@
                                                     <p>{{ $marketer->ads()->count() }}</p>
                                                 </div>
                                             </li>
-                                            <li>
+                                            <li class="d-none">
                                                 @if ($marketer->is_authorized)
                                                     <div class="title">
                                                         <img src="{{ asset('front-end/images/compainies/check.png') }}">
                                                     </div>
                                                 @endif
-                                                <div class="content">
+                                                {{-- <div class="content">
                                                     <p>{{ $marketer->is_authorized ? 'موثق' : 'غير موثق' }}</p>
-                                                </div>
+                                                </div> --}}
                                             </li>
                                         </ul>
                                     </div>
                                 </div>
                             </a>
-                            <a href="#" class="ad"> مميز</a>
-
+                            @if ($marketer->is_featured)
+                                <a href="#" class="ad"> مميز</a>
+                            @endif
                         </div>
                     </div>
                 @endforeach

@@ -55,7 +55,7 @@
                             @endforeach
                         </div>
                     </div>
-                    <ul class="d-flex features">
+                    {{-- <ul class="d-flex features">
                         <li>
                             <img src="{{ asset('front-end/images/icons/true.png') }}">
                             <span>معتمد</span>
@@ -75,7 +75,7 @@
                             <img src="{{ asset('front-end/images/icons/area.png') }}">
                             <span>{{ 'AUC' . str_pad($auction->id, 2, 0, STR_PAD_LEFT) }}</span>
                         </li>
-                    </ul>
+                    </ul> --}}
                     <div class="description">
                         <p class="title">{{ $auction->estate->title }}</p>
                         <p class="content">

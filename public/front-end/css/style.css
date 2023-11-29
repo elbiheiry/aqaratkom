@@ -4374,6 +4374,7 @@ input[type="email"] {
 }
 
 .marketer-profile .parent .name img {
+    max-width: 8rem;
   border-radius: 50%;
   display: table;
   margin: auto;
