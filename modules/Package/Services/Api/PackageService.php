@@ -12,9 +12,9 @@ class PackageService
     }
     public static function getAll(string $type)
     {
-        return Cache::rememberForever($type . '-packages', function () use ($type) {
+        // return Cache::rememberForever($type . '-packages', function () use ($type) {
             return Package::type($type)->with(['features'])->get();
-        });
+        // });
     }
     public static function formatFeatures($features)
     {
