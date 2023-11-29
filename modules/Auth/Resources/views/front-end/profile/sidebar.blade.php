@@ -14,25 +14,36 @@
                             <li class="nav-item" role="presentation">
                                 <a class="nav-link {{ request()->routeIs('front.profile.ads') ? 'active' : '' }}"
                                     href="{{ route('front.profile.ads') }}">
-                                    <img src="{{ asset('front-end/images/profile/Path 2658.png
-') }}">
+                                    <img src="{{ asset('front-end/images/profile/Path 2658.png') }}">
                                     إعلاناتي
                                 </a>
                             </li>
                             <li class="nav-item" role="presentation">
                                 <a class="nav-link {{ request()->routeIs('front.profile.bids') ? 'active' : '' }}"
                                     href="{{ route('front.profile.bids') }}">
-                                    <img src="{{ asset('front-end/images/profile/Group 11061.png
-') }}">
+                                    <img src="{{ asset('front-end/images/profile/Group 11061.png') }}">
                                     مزايداتي
                                 </a>
                             </li>
                             <li class="nav-item" role="presentation">
                                 <a class="nav-link {{ request()->routeIs('front.favorites') ? 'active' : '' }}"
                                     id="pills-fav-tab" href="{{ route('front.favorites') }}">
-                                    <img src="{{ asset('front-end/images/profile/heart (1).png
-') }}">
+                                    <img src="{{ asset('front-end/images/profile/heart (1).png') }}">
                                     المفضلة
+                                </a>
+                            </li>
+                            <li class="nav-item" role="presentation">
+                                <a class="nav-link {{ request()->routeIs('front.profile.subscribtion.show') ? 'active' : '' }}"
+                                    href="{{ route('front.profile.subscribtion.show') }}">
+                                    <img src="{{ asset('front-end/images/icons/package.png') }}">
+                                    باقاتي واشتراكاتي
+                                </a>
+                            </li>
+                            <li class="nav-item" role="presentation">
+                                <a class="nav-link {{ request()->routeIs('front.profile.packages') ? 'active' : '' }}"
+                                    href="{{ route('front.profile.packages') }}">
+                                    <img src="{{ asset('front-end/images/icons/Group 44610.svg') }}">
+                                    الباقات والإشتراكات
                                 </a>
                             </li>
                             @if (auth()->user()->type == 'company')

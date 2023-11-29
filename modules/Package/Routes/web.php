@@ -17,6 +17,7 @@ use Modules\Package\Http\Controllers\Admin\CompanyPackageController;
 use Modules\Package\Http\Controllers\Admin\CustomerPackageController;
 use Modules\Package\Http\Controllers\Admin\MarketerPackageController;
 use Modules\Package\Http\Controllers\Admin\PackageController;
+use Modules\Package\Http\Controllers\Front\PackageController as FrontPackageController;
 
 Route::prefix('dashboard')->name('dashboard.')
     ->middleware(['auth', 'role:admin', 'permission:manage-packages'])
@@ -33,3 +34,12 @@ Route::prefix('dashboard')->name('dashboard.')
             ->except('show');
         Route::resource('ad-feature-package', AdFeaturePackageController::class)->parameter('ad-feature-package', 'package')->except('show');
     });
+
+
+Route::group(['middleware' => 'auth'], function () {
+    Route::name('front.')->prefix('profile/')->group(function () {
+        Route::get('packages', [FrontPackageController::class, 'index'])->name('profile.packages');
+        Route::get('/subscription' , [FrontPackageController::class, 'show'])->name('profile.subscribtion.show');
+        Route::get('/cancel-subscription' , [FrontPackageController::class, 'cancel'])->name('profile.subscribtion.cancel');
+    });
+});
