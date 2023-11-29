@@ -37,9 +37,9 @@ class AdRequest extends FormRequest
             // 'is_license_request' => 'required|boolean',
             'instrument_number' => 'required|numeric',
             'advertiser_relation' => 'required|string|in:owner,agent,marketer',
-            'license_number' => [Rule::requiredIf(function () {
-                return \in_array('ad', \request()->segments()) !== false;
-            }), 'numeric'],
+            // 'license_number' => [Rule::requiredIf(function () {
+            //     return \in_array('ad', \request()->segments()) !== false;
+            // }), 'numeric'],
         ];
     }
 

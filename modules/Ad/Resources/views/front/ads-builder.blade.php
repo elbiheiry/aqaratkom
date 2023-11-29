@@ -11,7 +11,7 @@
                                     <a href="${ad.link}">
                                         <img src="${ad.estate.media[0].url}" class="photo" />
                                     </a>
-                                        <div class="d-flex">
+                                        <div class="d-none">
                                         <div class="verify">
                                             <span>نشط</span>
                                         </div>

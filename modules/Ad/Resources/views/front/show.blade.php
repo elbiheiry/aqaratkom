@@ -55,7 +55,7 @@
                     </div>
                     <input type="hidden" id="lat" value="{{ $ad->estate->lat }}" />
                     <input type="hidden" id="long" value="{{ $ad->estate->long }}" />
-                    <ul class="d-flex features">
+                    {{-- <ul class="d-flex features">
                         <li>
                             <img src="{{ asset('front-end/images/icons/true.png') }}">
                             <span>معتمد</span>
@@ -63,7 +63,7 @@
                         <li>
                             <span>تمت المشاهدة</span>
                         </li>
-                    </ul>
+                    </ul> --}}
                     <div class="description">
                         <p class="title">{{ $ad->estate->title }}</p>
                         <p class="content">
@@ -260,7 +260,7 @@
                                     <a href="{{ route('front.aqar.show', ['ad' => $nearbyAd->uuid]) }}">
                                         <img src="{{ asset($nearbyAd->estate->media->first()->url) }}">
                                     </a>
-                                    <div class="d-flex">
+                                    <div class="d-none">
                                         <div class="verify">
                                             <span>نشط</span>
                                         </div>

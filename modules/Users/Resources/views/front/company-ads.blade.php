@@ -87,16 +87,16 @@
                     <ul class="addresses">
                         <li>
                             <p class="p1">رخصة فال</p>
-                            @if ($company->commercial_register_number)
+                            {{-- @if ($company->commercial_register_number)
                                 <p class="p2">{{ $company->commercial_register_number }}</p>
-                            @endif
+                            @endif --}}
 
                         </li>
-                        <li>
+                        <li class="d-none">
                             @if ($company->user->is_authorized)
                                 <img src="{{ asset('front-end/images/compainies/check.png') }}">
                             @endif
-                            <p>{{ $company->user->is_authorized ? 'موثق' : 'غير موثق' }}</p>
+                            {{-- <p>{{ $company->user->is_authorized ? 'موثق' : 'غير موثق' }}</p> --}}
                         </li>
                         <li>
                             <img src="{{ asset('front-end/images/compainies/megaphone.png') }}">

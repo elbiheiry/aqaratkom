@@ -1,4 +1,3 @@
-
 const loadMazadCarousel = () => {
     $(".mzadSingle").owlCarousel({
         autoplay: false,
@@ -70,6 +69,9 @@ $(document).ready(function () {
         placeholder: "الرياض",
     });
     $("#city-select").select2({
+        placeholder: "الرياض",
+    });
+    $("#advertiser_relation-select").select2({
         placeholder: "الرياض",
     });
     $("#city-input").select2({
