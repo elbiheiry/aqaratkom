@@ -262,7 +262,47 @@
                                                 </div>
                                             </div>
                                         </div>
-
+                                        <div class="col-md-6">
+                                            <div class="first">
+                                                <label>رقم الصك</label>
+                                                <input id="validation-form-1" type="number" name="instrument_number"
+                                                    class="form-control required-field" placeholder="" min="1"
+                                                    data-title="رقم الصك" style="padding-left: 12%;"
+                                                    value="{{ isset($model) ? $model->instrument_number : old('instrument_number') }}"
+                                                    max="10000000000000000000" required>
+                                                <div class="invalid-feedback">
+                                                    @error('instrument_number')
+                                                        {{ $errors->first('instrument_number') }}
+                                                    @enderror
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <div class="first">
+                                                <label for="advertiser_relation-select" class="form-label">علاقة
+                                                    المعلن</label>
+                                                <select data-placeholder="اختر" name="advertiser_relation"
+                                                    class="tom-select w-full required-field"
+                                                    id="advertiser_relation-select" style="width:100%"
+                                                    data-title="علاقة المعلن">
+                                                    <option value=""></option>
+                                                    <option value="owner"
+                                                        {{ isset($model) ? ($model->advertiser_relation == 'owner' ? 'selected' : '') : '' }}>
+                                                        مالك</option>
+                                                    <option value="agent"
+                                                        {{ isset($model) ? ($model->advertiser_relation == 'agent' ? 'selected' : '') : '' }}>
+                                                        وكيل</option>
+                                                    <option value="marketer"
+                                                        {{ isset($model) ? ($model->advertiser_relation == 'marketer' ? 'selected' : '') : '' }}>
+                                                        مسوق</option>
+                                                </select>
+                                                <div class="invalid-feedback">
+                                                    @error('advertiser_relation')
+                                                        {{ $errors->first('advertiser_relation') }}
+                                                    @enderror
+                                                </div>
+                                            </div>
+                                        </div>
 
                                         <input type="hidden" name="is_building" id="is_building" />
                                     </div>
