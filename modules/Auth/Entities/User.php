@@ -127,6 +127,7 @@ class User extends Authenticatable
      */
     public function marketerProfile()
     {
+        str_replace(' ', '-', $this->name);
         return $this->hasOne(MarketerProfile::class, 'user_id');
     }
 

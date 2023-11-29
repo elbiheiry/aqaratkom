@@ -39,7 +39,7 @@
                                                 @enderror
                                             </div>
                                         </div>
-                                        <div class="first">
+                                        {{-- <div class="first">
                                             <label>المدينة</label>
                                             <br />
                                             <select class="js-states" id="city-input" name="city_id" style="width:100%">
@@ -56,9 +56,9 @@
                                                     {{ $errors->first('city') }}
                                                 @enderror
                                             </div>
-                                        </div>
+                                        </div> --}}
                                         <div class="first">
-                                            <label for="segal">رقم السجل التجاري</label>
+                                            <label for="segal">رخصة فال</label>
                                             <input type="text" value="5122223525" id="register-number-input"
                                                 name="commercial_register_number" class="form-control"
                                                 value="{{ $company->commercial_register_number }}">
@@ -86,7 +86,7 @@
                                     </div>
                                     <div class="col-md-6">
                                         <figure class="photo">
-                                            <img src="{{ asset($company->logo) }}">
+                                            <img src="{{ asset('storage/companies/' . $company->logo) }}">
                                         </figure>
                                     </div>
                                     <div class="col-md-12">

@@ -224,7 +224,7 @@
                             </li>
                             @if (auth()->user()->type == 'company')
                                 <li class="nav-item" role="presentation">
-                                    <a class="nav-link {{ request()->routeIs('front.change-data.show') ? 'active' : '' }}"
+                                    <a class="nav-link {{ request()->routeIs('front.company-profile.show') ? 'active' : '' }}"
                                         id="pills-fav-tab" href="{{ route('front.company-profile.show') }}">
                                         <img src="{{ asset('front-end/images/icons/user.png') }}">
                                         بيانات الشركة
