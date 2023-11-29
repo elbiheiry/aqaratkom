@@ -3891,9 +3891,9 @@ a:hover {
     margin-top: 30px;
 }
 
-.invalid-feedback {
+/* .invalid-feedback {
     position: absolute;
-}
+} */
 
 .form-control.is-invalid {
     background-image: none;
@@ -5215,4 +5215,11 @@ input[type="email"] {
 }
 .nafath-login p {
     font-size: 1.1rem;
+}
+
+.advertisal_img{
+    position: absolute;
+  bottom: 27px;
+  right: 15px;
+  width: 20px;
 }
