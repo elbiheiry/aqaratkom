@@ -243,7 +243,7 @@
                                                 <input id="validation-form-1" type="number" name="instrument_number"
                                                     class="form-control required-field" placeholder="" min="1"
                                                     data-title="رقم الصك" style="padding-left: 12%;"
-                                                    value="{{ isset($model) ? $model->estate->area : old('instrument_number') }}"
+                                                    value="{{ isset($model) ? $model->instrument_number : old('instrument_number') }}"
                                                     max="10000000000000000000" required>
                                                 <div class="invalid-feedback">
                                                     @error('instrument_number')

@@ -45,7 +45,7 @@ Route::group(['middleware' => 'auth:sanctum'], function () {
         Route::post('profile-image', 'updateProfileImage');
         Route::post('profile', 'updateProfile');
         Route::post('phone', 'updatePhone');
-        Route::post('verify-account', 'verifyAccount');
+        Route::post('verify-account', 'verifyAccount')->name('verify-account');
     });
 
     Route::post('/ping', fn () => response('ping'));

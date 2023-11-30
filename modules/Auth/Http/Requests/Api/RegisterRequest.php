@@ -79,7 +79,8 @@ class RegisterRequest extends FormRequest
             'advertisement_number' => [
                 // 'required_if:type,marketer',
                 Rule::requiredIf(function () {
-                    return $this->type == 'marketer' || $this->type == 'company';
+                    return $this->type == 'marketer' ;
+                    // || $this->type == 'company';
                 }),
                 Rule::when(function () {
                     return $this->type == 'marketer';
@@ -100,14 +101,14 @@ class RegisterRequest extends FormRequest
                 'max:120',
             ],
             'advertisement_type' => 'nullable|string|in:mediator,advertiser,marketer',
-            'city_id' => [
-                Rule::requiredIf(function () {
-                    return $this->type == 'marketer' || $this->type == 'company';
-                }),
-                'nullable',
-                'numeric',
-                'exists:cities,id'
-            ],
+            // 'city_id' => [
+            //     Rule::requiredIf(function () {
+            //         return $this->type == 'marketer' || $this->type == 'company';
+            //     }),
+            //     'nullable',
+            //     'numeric',
+            //     'exists:cities,id'
+            // ],
             // 'whatsapp_number' => [
             //     'required_if:type,marketer,company',
             //     'string',

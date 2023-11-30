@@ -2,6 +2,10 @@
 
 namespace App\Services;
 
+use App\DataTransferObjects\FCMDTO;
+use App\Events\LoginEvent;
+use App\Events\VerifyEvent;
+use App\Helpers\FCMHelper;
 use App\Models\Nafath;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Http;
@@ -15,13 +19,23 @@ class NafathService
     {
 
         $requestID = Str::uuid()->toString();
+        if ($type == 'verify')
+            $userID = auth()->id();
+        else {
+            $user = User::query()->where('nationality_id', $nationalID)->first();
+            if (is_null($user)) {
+                return response()->json(['message' => __('messages.something_happened')], 422);
+            }
+            $userID = $user->id;
+        }
         $nafath = Nafath::create([
             "requestId" => $requestID,
             "nationalId" => $nationalID,
             'data' => json_encode([]),
-            'user_id' => auth()->id(),
+            'user_id' => $userID,
             'type' => $type,
             'mobile_token' => $mobileToken,
+            'source' => request()->get('source', 'mobile'),
         ]);
 
         $response = Http::withHeaders([
@@ -70,12 +84,35 @@ class NafathService
         if ($response->json()['status'] != 'COMPLETED')
             return;
         if ($nafath->type == 'verify') {
-
-            User::query()->where('id', $nafath->user_id)->update(['is_authorized' => true]);
+            $user = User::query()->where('id', $nafath->user_id)->first();
+            $user->update(['is_authorized' => true]);
+            if ($nafath->source == 'web')
+                event(new VerifyEvent($nafath->user_id));
+            if ($nafath->source == 'mobile') {
+                $dto = new FCMDTO('تم تفعيل حسابك بنجاح', 'تم تفعيل حسابك بنجاح',  $nafath->mobile_token);
+                $dto->addData('type', 'verify')
+                    ->isHidden();
+                FCMHelper::sendMessage($dto);
+            }
             return;
         }
-        $user = Auth::loginUsingId($nafath->user_id);
-        $token = $user->createToken('access token')->plainTextToken;
+        if ($nafath->type == 'login') {
+            $user = Auth::loginUsingId($nafath->user_id);
+            if ($nafath->source == 'mobile') {
+
+                $token = $user->createToken('access token')->plainTextToken;
+                $dto = new FCMDTO('تم دخول حسابك بنجاح', 'تم دخول حسابك بنجاح',  $nafath->mobile_token);
+                $dto->addData('type', 'login')
+                    ->addData('token', $token)
+                    ->isHidden();
+                FCMHelper::sendMessage($dto);
+            }
+            if ($nafath->source == 'web') {
+                $randString = Str::random(10);
+                $user->update(['one_time_login' => $randString]);
+                event(new LoginEvent($nafath->nationalId, $randString));
+            }
+        }
         //send fcm notification by mobile token
         // return response()->json(['message' => __('messages.something_happened')], 422);
     }

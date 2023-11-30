@@ -14,8 +14,8 @@ class NafathLoginRequest extends FormRequest
     public function rules()
     {
         return [
-            'national_number' => 'required|digits:10|unique:users,nationality_id',
-            'mobile_token' => 'required|string|min:3|max:255',
+            'national_number' => 'required|digits:10|exists:users,nationality_id',
+            'mobile_token' => 'nullable|string|min:3|max:255',
         ];
     }
 

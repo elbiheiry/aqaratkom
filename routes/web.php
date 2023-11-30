@@ -2,10 +2,12 @@
 
 use App\DataTransferObjects\FCMDTO;
 use App\DataTransferObjects\QrcodeDto;
+use App\Events\VerifyEvent;
 use App\Helpers\FCMHelper;
 use App\Helpers\PriceFormatter;
 use App\Http\Controllers\DarkModeController;
 use App\Http\Controllers\FrontEndController;
+use App\Http\Controllers\LoginNafathController;
 use App\Models\Nafath;
 use App\Notifications\AdIsAcceptedNotification;
 use App\Services\MsegatService;
@@ -467,3 +469,9 @@ Route::get('/insert-new-settings1', function () {
         ],
     );
 });
+
+Route::get('test-fcm', function () {
+    event(new VerifyEvent(2));
+});
+
+Route::get('login-nafath', LoginNafathController::class)->name('nafath-login');
