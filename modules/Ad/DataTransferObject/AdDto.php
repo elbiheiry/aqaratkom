@@ -28,7 +28,13 @@ class AdDto
             'owner_phone'       => $this->owner->phone,
             'type'              => $this->type,
             'estate_id'         => $this->estateID,
+            "instrument_number" => request()->get('instrument_number'),
+            "advertiser_relation" => request()->get('advertiser_relation'),
+            'license_number' => request()->get('license_number'),
         ];
+        if (\strpos(\request()->url(), 'license-ad-request') !== false || \strpos(\request()->url(), 'ad-market') !== false) {
+            $date['license_number'] = null;
+        }
         $categoryID = request()->get('estate')['category'];
         $isPriceMeters = DB::table('categories')
             ->where('id', $categoryID)
@@ -47,7 +53,7 @@ class AdDto
     public function uniqueKeys(): array
     {
         return [
-            'user_id' => $this->ownerID,
+            'user_id' => $this->owner->id,
             'estate_id' => $this->estateID,
         ];
     }

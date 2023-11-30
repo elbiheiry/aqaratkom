@@ -6,9 +6,13 @@ use App\Helpers\FCMHelper;
 use App\Helpers\PriceFormatter;
 use App\Http\Controllers\DarkModeController;
 use App\Http\Controllers\FrontEndController;
+use App\Models\Nafath;
 use App\Notifications\AdIsAcceptedNotification;
 use App\Services\MsegatService;
+use App\Services\NafathService;
+use App\Services\TakamolatService;
 use Faker\Provider\ar_EG\Payment;
+use Google\Service\Calendar\Setting;
 use Illuminate\Support\Arr;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\File;
@@ -363,7 +367,7 @@ Route::get('test-media', function () {
 
 Route::get('test-payment', function () {
     $service = new PaymentService();
-    // dd($service->initiate(100));
+    dd($service->initiate(100));
     $dto = new PaymentDTO(
         paymentType: PaymentTypeEnum::AdFeature,
         customerName: 'test',
@@ -376,18 +380,90 @@ Route::get('test-payment', function () {
 });
 Route::get('insert-settings', function () {
     Settings::insert([
+        // [
+        //     'key' => "ad-feature-price",
+        //     'value' => "100",
+        //     'group' => "ad_feature",
+        // ],
+        // [
+        //     'key' => "ad-feature-time",
+        //     'value' => "10",
+        //     'group' => "ad_feature",
+        // ],
         [
-            'key' => "ad-feature-price",
-            'value' => "100",
-            'group' => "ad_feature",
+            'key' => "ad-license-price",
+            'value' => "50",
+            'group' => "ad_license",
         ],
         [
-            'key' => "ad-feature-time",
-            'value' => "10",
-            'group' => "ad_feature",
+            'key' => "ad-license-marketer-price",
+            'value' => "50",
+            'group' => "ad_license",
         ],
+        [
+            'key' => "ad-license-company-price",
+            'value' => "50",
+            'group' => "ad_license",
+        ],
+        [
+            'key' => "ads-count",
+            'value' => "3",
+            'group' => "free_package",
+        ],
+
     ]);
+    DB::table('users')->update(['free_ads' => 3]);
+    DB::table('users')->where('type', 'customer')->update(['type' => 'owner']);
 });
 
 Route::get('suggestions', [FrontEndController::class, 'showSuggestionsForm'])->name('suggestions.show');
 Route::post('suggestions', [FrontEndController::class, 'storeSuggestions'])->name('suggestions.store');
+
+
+
+Route::get('takamolat', function () {
+    // dd(TakamolatService::createRequest(request()->licenceNumber , request()->advertiserId));
+
+    return true;
+});
+
+Route::get('payment', function () {
+    return '';
+})->name('payment');
+
+Route::any('nafath-callback', function () {
+
+    if (is_null(request()->get('requestId')) || is_null(request()->get('transId')))
+        return;
+    NafathService::checkStatus(request()->get('requestId'), request()->get('transId'));
+});
+
+Route::get('insert-permission', function () {
+    DB::table('permissions')->insert([
+        [
+            'name' => 'manage-mortgages',
+            'guard_name' => 'web',
+            'created_at' => now(),
+            'updated_at' => now(),
+        ],
+    ]);
+});
+
+Route::get('/insert-new-settings', function () {
+    Settings::insert(
+        [
+            'key' => "app_popup",
+            'value' => "default/popup.png",
+            'group' => "app",
+        ],
+    );
+});
+Route::get('/insert-new-settings1', function () {
+    Settings::insert(
+        [
+            'key' => "app_popup_link",
+            'value' => "",
+            'group' => "app",
+        ],
+    );
+});

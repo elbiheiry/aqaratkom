@@ -278,7 +278,31 @@ return [
         'notes' => 'ملاحظات',
         'ad' => 'الاعلان',
         'service_type' => 'نوع الخدمة',
-        'status' => 'الحالة'
+        'status' => 'الحالة',
+        'days' => 'عدد الايام',
+        'ad_feature_ads_count' => 'عدد الايام للاعلانات المميزة',
+        'coupon' => [
+            'code' => 'الكود',
+            'name' => 'الإسم',
+            'type' => 'النوع',
+            'value' => 'القيمة',
+            'max_use' => 'أقصي حد للإستخدام',
+            'start_at' => 'يبدأ في',
+            'expire_at' => 'ينتهي في',
+            'percentage' => 'نسبة مئوية',
+            'amount' => 'قيمة'
+        ],
+
+        'vat' => 'الضريبة',
+        'discount' => 'الخصم',
+        'subtotal' => 'المجموع الفرعي',
+        'license_number' => 'رقم الرخصة',
+        'instrument_number' => 'رقم الصك',
+        'bank' => 'البنك',
+        'group' => 'القطاع',
+        'salary' => 'الراتب',
+        'area' => 'المنطقة',
+        'nationality' => 'الهوية',
     ],
 
 ];

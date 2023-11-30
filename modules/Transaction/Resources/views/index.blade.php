@@ -34,7 +34,14 @@
 
             <button onclick="search()" class="btn btn-primary shadow-md mr-2">{{ __('admin.search') }}</button>
             <button onclick="reset()" class="btn btn-danger shadow-md mr-2">{{ __('admin.clear') }}</button>
+            <div class="w-full sm:w-auto mt-3 sm:mt-0 sm:ml-auto md:ml-0 mr-2">
+                <a class=" flex items-center btn btn-primary"
+                    href="{{ route('dashboard.transaction.export-excel', \request()->all()) }}">
 
+                    {{ __('admin.export') }}
+                </a>
+            </div>
+            {{--  --}}
         </div>
         <!-- BEGIN: Data List -->
         <div class="intro-y col-span-12 overflow-auto lg:overflow-visible">
@@ -44,6 +51,9 @@
 
                         <th class="text-center whitespace-nowrap">{{ __('validation.attributes.name') }}</th>
                         <th class="text-center whitespace-nowrap">{{ __('validation.attributes.phone') }}</th>
+                        <th class="text-center whitespace-nowrap">{{ __('validation.attributes.subtotal') }}</th>
+                        <th class="text-center whitespace-nowrap">{{ __('validation.attributes.vat') }}</th>
+                        <th class="text-center whitespace-nowrap">{{ __('validation.attributes.discount') }}</th>
                         <th class="text-center whitespace-nowrap">{{ __('validation.attributes.price') }}</th>
                         <th class="text-center whitespace-nowrap">{{ __('validation.attributes.status') }}</th>
                         <th class="text-center whitespace-nowrap">{{ __('validation.attributes.service_type') }}</th>
@@ -62,16 +72,29 @@
                                     class="font-medium whitespace-nowrap">{{ $transaction->customer_phone }}</a>
                             </td>
                             <td class="w-40">
+                                <a href=""
+                                    class="font-medium whitespace-nowrap">{{ $transaction->subtotal_before_discount }}</a>
+                            </td>
+                            <td class="w-40">
+                                <a href="" class="font-medium whitespace-nowrap">{{ $transaction->vat }}</a>
+                            </td>
+                            <td class="w-40">
+                                <a href=""
+                                    class="font-medium whitespace-nowrap">{{ $transaction->coupon_discount }}</a>
+                            </td>
+                            <td class="w-40">
                                 <a href="" class="font-medium whitespace-nowrap">{{ $transaction->amount }}</a>
                             </td>
+
                             <td class="w-40">
                                 <a href=""
                                     class="font-medium whitespace-nowrap">{{ __('admin.payment_statuses')[$transaction->status] }}</a>
                             </td>
 
                             <td class="w-40">
-                                <a href=""
-                                    class="font-medium whitespace-nowrap">{{ __('admin.service_types')[$transaction->service_type->value] }}</a>
+                                <a href="" class="font-medium whitespace-nowrap">
+                                    {{ __('admin.service_types')[$transaction->service_type->value] }}
+                                </a>
                             </td>
                         </tr>
                     @endforeach

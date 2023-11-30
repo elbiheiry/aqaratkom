@@ -41,7 +41,11 @@ class User extends Authenticatable
         'uuid',
         'type',
         'mobile_token',
-        'profile'
+        'profile',
+        'free_ads',
+        'is_featured',
+        'is_authorized',
+        'nationality_id'
     ];
 
     /**
@@ -199,5 +203,9 @@ class User extends Authenticatable
         return Attribute::make(
             get: fn ($value, $attributes) => Carbon::parse($attributes['created_at'])->diffForHumans(),
         );
+    }
+    public function ads()
+    {
+        return $this->hasMany(Ad::class);
     }
 }

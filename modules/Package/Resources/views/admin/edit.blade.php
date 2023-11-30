@@ -11,8 +11,7 @@
 
         <div class="intro-y col-span-12 lg:col-span-6">
             <!-- BEGIN: Validation Form -->
-            <form id="admin-form" action="{{ route('dashboard.package.update', ['package' => $package->id]) }}"
-                method="POST">
+            <form id="admin-form" action="{{ route('dashboard.package.update', ['package' => $package->id]) }}" method="POST">
                 @method('PUT')
                 @csrf
                 @include('package::admin.form')

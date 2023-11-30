@@ -24,6 +24,7 @@ use Modules\Users\Http\Controllers\Admin\OwnersController;
 use Modules\Users\Http\Controllers\Admin\MarketersController;
 use Modules\Users\Http\Controllers\Admin\RolesController;
 use Modules\Users\Http\Controllers\Front\CompaniesController as FrontCompaniesController;
+use Modules\Users\Http\Controllers\Front\MarketersController as FrontMarketersController;
 
 Route::get('share-company/{company}', function (CompanyProfile $company) {
 })->name('share-company');
@@ -47,9 +48,11 @@ Route::prefix('dashboard')->name('dashboard.')
             Route::resource('marketer', MarketersController::class)
                 ->parameter('marketer', 'user')
                 ->except(['create', 'store', 'show']);
+            Route::get('marketer/{user}/featured' , [MarketersController::class , 'setIsFeatured'])->name('marketer.featured');
             Route::resource('company', CompaniesController::class)
                 ->parameter('company', 'user')
                 ->except(['create', 'store', 'show']);
+            Route::get('company/{user}/featured' , [CompaniesController::class , 'setIsFeatured'])->name('company.featured');
             Route::post('send-topic', [OwnersController::class, 'sendTopic'])->name('send-topic');
             Route::post('send-message', [CustomersController::class, 'sendMessage'])->name('send-message');
             Route::get('/owner-export', [OwnersController::class, 'exportExcel'])->name('owner.export');
@@ -66,6 +69,9 @@ Route::prefix('dashboard')->name('dashboard.')
 
 Route::get('company', [FrontCompaniesController::class, 'index'])->name('front.companies');
 Route::get('company/{company}', [FrontCompaniesController::class, 'show'])->name('front.companies.show');
+
+Route::get('/marketers' , [FrontMarketersController::class , 'index'])->name('front.marketers');
+
 Route::get('marketer/{marketer}', function (User $marketer) {
     abort_if(!$marketer->hasRole('marketer'), 404);
     $categories = CategoriesService::getAll();

@@ -2,8 +2,10 @@
 
 namespace Modules\Subscription\Entities;
 
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Modules\Package\Enums\PackageFeatureTypeEnum;
 use Modules\Subscription\Enums\SubscriptionStatusEnum;
 
 class Subscription extends Model
@@ -24,5 +26,22 @@ class Subscription extends Model
     public function package()
     {
         return $this->belongsTo(Package::class);
+    }
+    public function scopeStatus(Builder $query, string $status)
+    {
+        return $query->where('status', $status);
+    }
+    public function features()
+    {
+        return $this->hasMany(SubscriptionFeature::class);
+    }
+    public function getFeature(PackageFeatureTypeEnum $type)
+    {
+        $feature = $this->features->filter(function ($feature) use ($type) {
+            return $feature->feature_type == $type;
+        })->first();
+        if (is_null($feature))
+            throw new \App\Exceptions\PackageFeatureIsNotFound();
+        return $feature;
     }
 }

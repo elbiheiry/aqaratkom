@@ -4,67 +4,68 @@
         const adsHtml = ads
             .map((ad) => {
                 return `
-                                                    <div class="col-md-6" id="favorite-${ad.uuid}">
-                                        <div class="feat">
-                                            <div class="photo">
-                                                <a href="${ad.link}">
-                                                <img src="${ad.estate.media[0].url}" class="photo" />
-                                                 </a>
+                    <div class="col-lg-6 col-md-6" id="favorite-${ad.uuid}" data-sal-duration="700" data-sal="slide-up">
+                        <div class="feat">
+                            <div class="parent d-flex">
+                                <div class="photo">
+                                    <a href="${ad.link}">
+                                        <img src="${ad.estate.media[0].url}" class="photo" />
+                                    </a>
+                                        <div class="d-none">
+                                        <div class="verify">
+                                            <span>نشط</span>
+                                        </div>
+                                        <div class="verify">
+                                            <span>مرخص</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="info">
+                                    <p class="title">
+                                        <a href="${ad.link}">
+                                            ${ad.estate.title}
+                                        </a>
+                                    </p>
+                                    <p class="sub-title">${ad.estate.address}</p>
+                                    <div class="row">
+                                        <div class="col-md-6">
+                                            <div class="amount">
+                                                <span><img src="{{ asset('front-end/images/menu (3).png') }}">${ad.type_text}</span>
                                             </div>
-                                            <div class="info">
-                                                <ul>
-                                                    <li>
-                                                        <div class="first">
-                                                            <p>${ad.estate.title}</p>
-                                                        </div>
-                                                        <div class="second">
-                                                            <i class="fa-regular fa-eye"></i>
-                                                            <span> ${ad.views}</span>
-                                                        </div>
-                                                    </li>
-                                                    <li>
-                                                        <div class="first">
-                                                        <p>
-                                                            <img
-                                                                src=" {{ asset('front-end/images/icons/place.png') }}" />
-                                                            <span>
-                                                                 ${ad.estate.address}
-                                                            </span>
-                                                            </p>
-                                                        </div>
-                                                        <div class="second">
-                                                            <h2> ${ad.price} ريال</h2>
-                                                        </div>
-                                                    </li>
-                                                    <li>
-                                                        <div class="first">
-                                                            <img
-                                                                src=" {{ asset('front-end/images/icons/plans.png') }}" />
-
-                                                            <span> ${ad.estate.area}  متر</span>
-                                                        </div>
-                                                        <div class="second">
-                                                            <img
-                                                                src=" {{ asset('front-end/images/icons/plans.png') }}" />
-
-                                                            <span> ${ad.estate.bedroom} غرف</span>
-                                                        </div>
-                                                        <div class="second">
-                                                            <img
-                                                                src=" {{ asset('front-end/images/icons/time.png') }}" />
-
-                                                            <span> ${ad.accepted_at}</span>
-                                                        </div>
-                                                    </li>
-                                                </ul>
-                                                <a href="${ad.link}"
-                                                    class="watch-details">
-                                                    مشاهدة تفاصيل الإعلان
-                                                    <i class="fa-solid fa-arrow-left"></i>
-                                                </a>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <div class="amount">
+                                                <span><img
+                                                        src="{{ asset('front-end/images/Group 539.png') }}">${ad.accepted_at}</span>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <div class="amount">
+                                                <span><img
+                                                        src="{{ asset('front-end/images/Group 44848.svg') }}">${ad.meter_price}</span>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <div class="amount">
+                                                <span><img
+                                                        src="{{ asset('front-end/images/Group 44464.svg') }}">${ad.estate.area} متر</span>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-12">
+                                            <div class="price">
+                                                <p>${ad.price} ريال</p>
                                             </div>
                                         </div>
                                     </div>
+                                </div>
+                            </div>
+                            <a href="${ad.link}"
+                                class="watch-details">
+                                مشاهدة تفاصيل الإعلان
+                                <i class="fa-solid fa-arrow-left"></i>
+                            </a>
+                        </div>
+                    </div>
                 `;
             })
             .join("");

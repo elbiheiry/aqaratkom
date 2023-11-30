@@ -1,40 +1,104 @@
 @extends('front-end.main')
 
 @section('content')
-    <!-- start of company-profile -->
-    <section class="company-profile">
+    <section class="breadcramp">
         <div class="container">
-            <div class="parent d-flex">
-                <figure class="photo">
+            <ul class="d-flex">
+                <li>
+                    <a href="{{ route('front.index') }}">الرئسية</a>
+                </li>
+                <span>></span>
+                &nbsp;
+                <li>
+                    <a href="{{ route('front.marketers') }}">المسوقون العقاريون</a>
+                </li>
+                <span>></span>
+                &nbsp;
+                <li>{{ $marketer->name }}</li>
+            </ul>
+        </div>
+    </section>
+    <!-- start of company-profile -->
+    <section class="company-profile marketer-profile">
+        <div class="container">
+            <div class="parent">
+                <div class="name">
                     <img src="{{ $marketer->formattedProfile }}">
-                </figure>
-                <div class="content">
                     <h2>{{ $marketer->name }}</h2>
-
-                    <ul class="d-flex">
+                </div>
+                <div class="info">
+                    <ul class="addresses d-flex">
                         <li>
-                            <a href="tel:{{ $marketer->phone }}" target="_blank">
-                                <i class="fa-solid fa-phone-volume"></i>
-                                اتصل بنا
+                            <p class="p1">رخصة فال</p>
+                            {{-- @if ($marketer->advertisement_number)
+                                <p class="p2">{{ $marketer->advertisement_number }}</p>
+                            @endif --}}
+                        </li>
+                        <li class="d-none">
+                            @if ($marketer->is_authorized)
+                                <img src="{{ asset('front-end/images/compainies/check.png') }}">
+                            @endif
+                            <p>{{ $marketer->is_authorized ? 'موثق' : 'غير موثق' }}</p>
+                        </li>
+                        <li>
+                            <img src="{{ asset('front-end/images/compainies/megaphone.png') }}">
+                            <p>{{ $marketer->ads()->count() }}</p>
+                        </li>
+
+                    </ul>
+                    <ul class="d-flex links-contact">
+                        <li>
+                            <a href="tel:{{ $marketer->phone }}">
+                                <img src="{{ asset('front-end/images/compainies/phone.png') }}">
+                                <span>اتصل بنا</span>
                             </a>
                         </li>
-                        @if ($marketer->marketerProfile->whatsapp_number)
-                            <li>
+                        <li>
+                            @if ($marketer->marketerProfile->whatsapp_number)
                                 <a href=" https://wa.me/{{ \str_replace('+', '', $marketer->marketerProfile->whatsapp_number) }}"
                                     target="_blank">
-                                    <i class="fa-brands fa-whatsapp"></i>
-                                    واتساب
+                                    <img src="{{ asset('front-end/images/compainies/check.png') }}">
+                                    <span>واتساب</span>
                                 </a>
-                            </li>
-                        @else
-                            <li>
+                            @else
                                 <a href=" https://wa.me/{{ \str_replace('+', '', $marketer->phone) }}" target="_blank">
-                                    <i class="fa-brands fa-whatsapp"></i>
-                                    واتساب
+                                    <img src="{{ asset('front-end/images/compainies/check.png') }}">
+                                    <span>واتساب</span>
                                 </a>
-                            </li>
-                        @endif
+                            @endif
+                        </li>
+                        <li class="barcode dropdown">
+                            <a href="#" class="dropdown-toggle" id="navbarDropdown" role="button"
+                                data-bs-toggle="dropdown" aria-expanded="false">
+                                <img src="{{ asset('front-end/images/compainies/qrcode (1).png') }}">
+                                <span>باركود</span>
+                            </a>
+                            <ul class="dropdown-menu barcodeDown" aria-labelledby="navbarDropdown">
+                                <li>
+                                    <div class="photo">
+                                        <img
+                                            src="{{ \Storage::disk('marketers')->url($marketer->marketerProfile->qr_code) }}">
+                                    </div>
+                                    <ul class="barcodeLinks">
+                                        <li class="d-flex">
 
+                                            <img src="{{ asset('front-end/images/Group 44200.png') }}">
+                                            <a href="{{ \Storage::disk('marketers')->url($marketer->marketerProfile->qr_code) }}"
+                                                download="{{ $marketer->name }}.png" title="{{ $marketer->name }}">
+                                                تحميل الباركود
+                                            </a>
+                                        </li>
+                                        <li class="d-flex">
+                                            <img src="{{ asset('front-end/images/Group 44202.png') }}">
+                                            <a href="{{ \Storage::disk('marketers')->url($marketer->marketerProfile->qr_code) }}"
+                                                target="_blank">
+                                                مشاركة الباركود
+                                            </a>
+                                        </li>
+                                    </ul>
+                                </li>
+                            </ul>
+                        </li>
                     </ul>
                 </div>
             </div>
@@ -48,8 +112,8 @@
             <div class="row">
                 @include('ad::front.filter-sidebar')
                 <div class="col-md-8">
-                    <div class="featured-aqars pagination" id="result-ads">
-                        <div class="row" style="width:100%">
+                    <div class="featured-aqars " id="result-ads">
+                        <div class="row">
                             {{-- @foreach ($ads as $ad)
                                 @include('ad::front.ad-component')
                             @endforeach --}}

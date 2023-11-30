@@ -129,6 +129,7 @@ return [
     'users' => [
         'admin' => 'مشرف',
         'customer' => 'عميل',
+        'owner' => 'مالك عقار',
         'marketer' => 'مسوق',
         'company' => 'شركة',
         'admins' => 'مشرفين',
@@ -194,6 +195,13 @@ return [
         'canceled' => 'ملغاة',
     ],
     'service_types' => [
-        'ad_feature' => 'تمييز اعلان '
-    ]
+        'ad_feature' => 'تمييز اعلان ',
+        'advertising_license' => 'ترخيص اعلان',
+        'subscription' => 'اشتراك في باقة ',
+    ],
+    'isLicensed' => 'حالة التفعيل',
+    'licensed' => 'مفعل',
+    'not_licensed' => 'غير مفعل',
+    'licenceNumber' => 'رقم الرخصة',
+    'advertiserId' => 'رقم المعلن'
 ];

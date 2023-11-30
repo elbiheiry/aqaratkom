@@ -14,10 +14,10 @@ class CompaniesService
     public function getAll()
     {
         return app(Pipeline::class)
-            ->send(CompanyProfile::select(['company_profiles.uuid', 'user_id', 'logo'])
+            ->send(CompanyProfile::select(['company_profiles.uuid', 'user_id', 'logo', 'commercial_register_number'])
                 ->join('users', 'users.id', '=', 'company_profiles.user_id')
                 ->with([
-                    'user' => fn ($query) => $query->select(['id', 'users.name']),
+                    'user' => fn ($query) => $query->select(['id', 'users.name', 'is_authorized', 'is_featured']),
                 ]))
             ->through([
                 City::class,

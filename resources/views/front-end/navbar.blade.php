@@ -6,7 +6,7 @@
         </div>
         <!--end of top-header -->
         <!--start of navbar -->
-        <nav class="navbar navbar-expand-lg navbar-light shadow-navbar" id="nav">
+        <nav class="navbar navbar-expand-lg navbar-light shadow-navbar">
             <div class="container">
                 <a class="navbar-brand" href="{{ route('front.index') }}"><img class="logo-img"
                         src="{{ asset('logo.png') }}" /></a>
@@ -28,20 +28,52 @@
 
                         <li class="nav-item">
                             <a class="nav-link {{ request()->routeIs('front.companies') ? 'active' : '' }}"
-                                href="{{ route('front.companies') }}">الشركات العقارية</a>
+                                href="{{ route('front.aqar.index') }}?type=sell">البحث</a>
                         </li>
-                        <li class="nav-item">
-                            <a class="nav-link" href="{{ route('front.auction.index') }}">
-                                <span>جديد</span>
-                                منصة المزادات
+
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle help-toggle" href="#" id="navbarDropdown"
+                                role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                المساعدة
                             </a>
-                        </li>
-                        <li class="nav-item">
-                            <a class="nav-link" href="{{ route('suggestions.show') }}">المساعدة</a>
+                            <ul class="dropdown-menu help" aria-labelledby="navbarDropdown">
+                                <li>
+                                    <p>للاستعلامات والاستفسارات</p>
+                                    <a href="tel:{{ $settings['contact-us']['phone']['value'] }}">
+                                        {{ $settings['contact-us']['phone']['value'] }}
+                                        &nbsp;
+                                        <img src="{{ asset('front-end/images/icons/phone-call (4).svg') }}">
+                                    </a>
+                                </li>
+                            </ul>
                         </li>
                     </ul>
                     <div class="actions">
                         <ul class="d-flex">
+                            <li class="download dropdown">
+                                <a href="#" class="link-style-small dropdown-toggle" id="navbarDropdown"
+                                    role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                    <span>
+                                        <i class="fa-solid fa-download"></i>
+                                        حمل التطبيق
+                                    </span>
+                                </a>
+                                <ul class="dropdown-menu download-app" aria-labelledby="navbarDropdown">
+                                    <li>
+                                        <p>متوفر علي المتاجر</p>
+                                        <ul>
+                                            <li>
+                                                <a href="{{ $settings['app']['google_play']['value'] }}"><img
+                                                        src="{{ asset('front-end/images/PlayStore.svg') }}"></a>
+                                            </li>
+                                            <li>
+                                                <a href="{{ $settings['app']['app_store']['value'] }}"><img
+                                                        src="{{ asset('front-end/images/AppStore.svg') }}"></a>
+                                            </li>
+                                        </ul>
+                                    </li>
+                                </ul>
+                            </li>
                             <li class="add">
                                 <a href="{{ route('front.ad.create') }}" class="link-style-small">
                                     <span>

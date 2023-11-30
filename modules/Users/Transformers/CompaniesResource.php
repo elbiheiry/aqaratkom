@@ -19,6 +19,10 @@ class CompaniesResource extends JsonResource
             'id' => $this->uuid,
             'name' => $this->user?->name ?? $this->name,
             'logo' => Storage::disk('companies')->url($this->logo),
+            'is_featured' => (bool) $this->user?->is_featured ?? false,
+            'advertisement_number' => $this->commercial_register_number,
+            'is_authorized' => (bool) $this->user?->is_authorized ?? false,
+            'ads_count' => $this->user?->ads()->count() ?? 0,
         ];
     }
 }

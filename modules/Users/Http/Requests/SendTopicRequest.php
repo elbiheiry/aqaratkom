@@ -15,7 +15,7 @@ class SendTopicRequest extends FormRequest
     {
         return [
             'title' => 'required|string|min:3|max:120',
-            'description' => 'required|string|min:3|max:2000',
+            'description' => 'required|string|min:3|max:300',
         ];
     }
 

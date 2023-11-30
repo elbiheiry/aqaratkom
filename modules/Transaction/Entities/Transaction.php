@@ -27,6 +27,14 @@ class Transaction extends Model
         'uuid',
         'transactionable_id',
         'transactionable_type',
+        'coupon_id',
+        'coupon_code',
+        'coupon_discount',
+        'subtotal_before_discount',
+        'subtotal_after_discount',
+        'vat',
+        'paid_package_id',
+        'paid_package_type',
     ];
 
     protected $casts = [
@@ -57,5 +65,9 @@ class Transaction extends Model
     public function getRouteKeyName()
     {
         return 'uuid';
+    }
+    public function paidPackage()
+    {
+        return $this->morphTo('paid_package', 'paid_package_type', 'paid_package_id');
     }
 }

@@ -8,6 +8,7 @@ use App\Exceptions\OldPasswordIsInvalidException;
 use App\Exceptions\UserCredentialsAreWrong;
 use App\Exceptions\UserIsBlocked;
 use App\Services\MsegatService;
+use App\Services\NafathService;
 use Modules\Auth\Entities\User;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
@@ -19,7 +20,9 @@ use Modules\Auth\DataTransferObjects\ChangeProfileDTO;
 use Modules\Auth\DataTransferObjects\ChangeProfileImageDTO;
 use Modules\Auth\Entities\ChangePhoneOTP;
 use Modules\Auth\Entities\VerificationCode;
+use Modules\Auth\Http\Requests\Api\NafathLoginRequest;
 use Modules\Auth\Http\Requests\Api\RegisterRequest;
+use Modules\Setting\Services\SettingsService;
 
 class AuthService
 {
@@ -34,6 +37,7 @@ class AuthService
         self::verifyOtp($request->get('phone'), $request->get('otp'));
         $request->merge([
             'password' => Hash::make($request->get('password')),
+            'free_ads' => SettingsService::getSingle('free_package', 'ads-count')['value'],
         ]);
         return DB::transaction(function () use ($request) {
             $data = $request->all();
@@ -143,7 +147,7 @@ class AuthService
             ->where([
                 ['phone', $phone],
                 ['otp', $otp]
-            ])->first();
+            ])->latest('id')->first();
 
         if (!isset($verificationCode) || now()->isAfter($verificationCode->expire_at)) {
             throw new InvalidOtpException();
@@ -230,5 +234,14 @@ class AuthService
         }
         $verificationCode->user()->update(['phone' => $phone]);
         $verificationCode->delete();
+    }
+    public static function verifyAccount(string $nationalNumber)
+    {
+        return NafathService::createRequest($nationalNumber);
+        // auth()->user()->update(['is_authorized' => true]);
+    }
+    public static function loginByNafath(NafathLoginRequest $request)
+    {
+        return NafathService::createRequest($request->national_number, 'login', $request->mobile_token);
     }
 }

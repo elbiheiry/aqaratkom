@@ -10,9 +10,11 @@ use Modules\Setting\Entities\Settings;
 use Modules\Setting\Http\Requests\UpdateApiRequest;
 use Modules\Setting\DataTransferObjects\SettingsCollectionDTO;
 use Modules\Setting\Http\Requests\UpdateAdFeatureRequest;
+use Modules\Setting\Http\Requests\UpdateAdLicenseRequest;
 use Modules\Setting\Http\Requests\UpdateAppSettingRequest;
 use Modules\Setting\Http\Requests\UpdateAuctionRequest;
 use Modules\Setting\Http\Requests\UpdateContactUsRequest;
+use Modules\Setting\Http\Requests\UpdateFreePackageRequest;
 use Modules\Setting\Services\SettingsService;
 
 class SettingController extends Controller
@@ -82,6 +84,10 @@ class SettingController extends Controller
             $data['image'] = \upload_image($request->file('image'), 'banners');
         else
             $data['image'] = SettingsService::getSingle('app', 'image')['value'];
+        if ($request->has('app_popup'))
+            $data['app_popup'] = \upload_image($request->file('app_popup'), 'banners');
+        else
+            $data['app_popup'] = SettingsService::getSingle('app', 'app_popup')['value'];
         $settingsCollection = SettingsCollectionDTO::fromArray($data);
         $this->settingsService->update('app', $settingsCollection);
         return \success_update('settings-app.index');
@@ -97,5 +103,29 @@ class SettingController extends Controller
         $settingsCollection = SettingsCollectionDTO::fromArray($request->validated());
         $this->settingsService->update('ad_feature', $settingsCollection);
         return \success_update('settings-ad-feature.index');
+    }
+    public function adLicenseSettings()
+    {
+        $settings = $this->settingsService->get('ad_license');
+        $type = "ad-license";
+        return view('setting::update', compact('settings', 'type'));
+    }
+    public function updateAdLicense(UpdateAdLicenseRequest $request)
+    {
+        $settingsCollection = SettingsCollectionDTO::fromArray($request->validated());
+        $this->settingsService->update('ad_license', $settingsCollection);
+        return \success_update('settings-ad-license.index');
+    }
+    public function freePackageSettings()
+    {
+        $settings = $this->settingsService->get('free_package');
+        $type = "free-package";
+        return view('setting::update', compact('settings', 'type'));
+    }
+    public function updateFreePackage(UpdateFreePackageRequest $request)
+    {
+        $settingsCollection = SettingsCollectionDTO::fromArray($request->validated());
+        $this->settingsService->update('free_package', $settingsCollection);
+        return \success_update('settings-ad-license.index');
     }
 }

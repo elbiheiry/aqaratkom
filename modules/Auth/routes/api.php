@@ -24,6 +24,7 @@ use Modules\Auth\Transformers\AuthUserResource;
 Route::group(['middleware' => 'guest'], function () {
     Route::post('/register', RegisteredUserController::class);
     Route::post('/login', [AuthenticatedTokenController::class, 'store']);
+    Route::post('/nafath-login', [AuthenticatedTokenController::class, 'loginByNafath']);
     Route::post('/forgot-password', ForgotPasswordController::class);
     Route::post('/reset-password', ResetPasswordController::class);
     Route::post('/generate-otp', GenerateOtpController::class);
@@ -44,6 +45,7 @@ Route::group(['middleware' => 'auth:sanctum'], function () {
         Route::post('profile-image', 'updateProfileImage');
         Route::post('profile', 'updateProfile');
         Route::post('phone', 'updatePhone');
+        Route::post('verify-account', 'verifyAccount');
     });
 
     Route::post('/ping', fn () => response('ping'));

@@ -13,6 +13,7 @@ return [
         'manage-pages' => 'ادارة الصفحات',
         'manage-slides' => 'ادارة البانر',
         'manage-subscriptions' => 'ادارة الاشتراكات',
-        'manage-settings' => 'ادارة اعدادات النظام'
+        'manage-settings' => 'ادارة اعدادات النظام',
+        'manage-mortgages' => 'ادارة التمويل العقاري',
     ]
 ];

@@ -3,14 +3,17 @@
 namespace Modules\Ad\Http\Controllers\Admin;
 
 use App\DataTransferObjects\CoordinateDto;
+use App\Services\TakamolatService;
 use Illuminate\Contracts\Support\Renderable;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
+use Illuminate\Support\Facades\Validator;
 use Modules\Ad\DataTransferObject\AdDto;
 use Modules\Ad\Entities\Ad;
 use Modules\Ad\Http\Requests\AdFilterRequest;
 use Modules\Ad\Http\Requests\AdStoreRequest;
 use Modules\Ad\Http\Requests\AdUpdateRequest;
+use Modules\Ad\Http\Requests\AdVerifyRequest;
 use Modules\Ad\Services\AdService;
 use Modules\Category\Entities\Category;
 use Modules\City\Entities\City;
@@ -32,6 +35,7 @@ class AdController extends Controller
         private AdService $adService,
     ) {
     }
+
     /**
      * Display a listing of the resource.
      * @return Renderable
@@ -50,6 +54,7 @@ class AdController extends Controller
         $ad->details = EstateService::formatDetails($ad->estate);
         return view('ad::ads.show', compact('ad'));
     }
+
     /**
      * Display a listing of the resource.
      * @return Renderable
@@ -96,6 +101,7 @@ class AdController extends Controller
         $this->adService->accept($ad);
         return \success_add('ad.index');
     }
+
     /**
      * Show the form for editing the specified resource.
      * @param int $id
@@ -122,6 +128,8 @@ class AdController extends Controller
         $model = $ad;
         return view('ad::ads.edit', compact('cities', 'categories', 'model', 'coordinate'));
     }
+
+
 
     /**
      * Update the specified resource in storage.
@@ -154,11 +162,13 @@ class AdController extends Controller
         $ad->delete();
         return \success_delete('ad.index');
     }
+
     public function accept(Ad $ad)
     {
         $this->adService->accept($ad);
         return success_update('ad.index');
     }
+
     public function cancel(Ad $ad)
     {
         $this->adService->cancel($ad);

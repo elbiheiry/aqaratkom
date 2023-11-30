@@ -119,7 +119,9 @@ if (!function_exists('arabic_date')) {
 if (!function_exists('get_arabic_number')) {
     function get_arabic_number($number)
     {
-        return [
+        $result = '';
+        $array = str_split($number);
+        $numbers = [
             "0" => "٠",
             "1" => "١",
             "2" => "٢",
@@ -130,9 +132,14 @@ if (!function_exists('get_arabic_number')) {
             "7" => "٧",
             "8" => "٨",
             "9" => "٩",
-        ][$number];
+        ];
+        foreach ($array as $value) {
+            $result .= $numbers[$value];
+        }
+        return $result;
     }
 }
+
 if (!function_exists('generate_coordination')) {
     function generate_coordination(float $min, float $max, int $places = 6)
     {
@@ -235,5 +242,19 @@ if (!function_exists('create_qr_code')) {
         $qrcode = Str::random(40) . '.png';
         Storage::disk($dto->disk)->put($qrcode, $image);
         return $qrcode;
+    }
+}
+if (!function_exists('format_mortgages_features')) {
+    function format_mortgages_features($data)
+    {
+
+        $features = [];
+        foreach ($data as $key => $value) {
+            $features[] = [
+                'id' => $key,
+                'name' => $value
+            ];
+        }
+        return $features;
     }
 }

@@ -19,5 +19,7 @@
     "Notification": true,
     "Package": true,
     "Transaction": true,
-    "SEO": true
+    "SEO": true,
+    "Coupon": true,
+    "Mortgage": true
 }

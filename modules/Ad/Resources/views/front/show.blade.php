@@ -55,7 +55,7 @@
                     </div>
                     <input type="hidden" id="lat" value="{{ $ad->estate->lat }}" />
                     <input type="hidden" id="long" value="{{ $ad->estate->long }}" />
-                    <ul class="d-flex features">
+                    {{-- <ul class="d-flex features">
                         <li>
                             <img src="{{ asset('front-end/images/icons/true.png') }}">
                             <span>معتمد</span>
@@ -63,7 +63,7 @@
                         <li>
                             <span>تمت المشاهدة</span>
                         </li>
-                    </ul>
+                    </ul> --}}
                     <div class="description">
                         <p class="title">{{ $ad->estate->title }}</p>
                         <p class="content">
@@ -121,10 +121,12 @@
                             <li>{{ $ad->formattedStatus }}</li>
                             <li>
                                 <img src="{{ asset('front-end/images/newIcons/view.png') }} " />
-                                {{ $ad->views }}</li>
+                                {{ $ad->views }}
+                            </li>
                             <li>
-                                  <img src="{{ asset('front-end/images/newIcons/Group 546.png') }} " />
-                                {{ $ad->estate->category->name }}</li>
+                                <img src="{{ asset('front-end/images/newIcons/Group 546.png') }} " />
+                                {{ $ad->estate->category->name }}
+                            </li>
                             @if ($ad->is_furniture)
                                 <li>مفروشه</li>
                             @else
@@ -250,63 +252,78 @@
             <div class="row">
                 @foreach ($nearbyAds as $nearbyAd)
                     <div class="col-lg-4 col-md-6" data-sal-duration="700" data-sal="slide-up">
-                        <div class="feat hvr-reveal">
-                            <figure class="photo hover-effect">
-                                <a href="{{ route('front.aqar.show', ['ad' => $nearbyAd->uuid]) }}">
-                                    <img src="{{ asset($nearbyAd->estate->media->first()->url) }}"
-                                        style="height: 250px;" />
-                                </a>
-                            </figure>
-                            <div class="info">
-                                <ul>
-                                    <li>
-                                        <div class="first">
-                                            <p>{{ $nearbyAd->estate->title }}</p>
-                                        </div>
-                                        <div class="second">
-                                            <i class="fa-regular fa-eye"></i>
-                                            <span>{{ $nearbyAd->views }}</span>
-                                        </div>
-                                    </li>
-                                    <li>
-                                        <div class="first">
-                                            <p>
-                                                <img src="{{ asset('front-end/images/icons/place.png') }}" />
-                                                <span>
-                                                    {{ $nearbyAd->estate->address }}
-                                                </span>
-                                            </p>
-                                        </div>
-                                        <div class="second">
-                                            <h2>{{ \number_format($nearbyAd->price) }} ريال</h2>
-                                        </div>
-                                    </li>
-                                    <li>
-                                        <div class="first">
-                                            <img src="{{ asset('front-end/images/icons/plans.png') }}" />
+                        <div class="feat">
 
-                                            <span>{{ $nearbyAd->estate->area }} متر</span>
-                                        </div>
-                                        @if ($nearbyAd->estate->bedroom)
-                                            <div class="second">
-                                                <img src="{{ asset('front-end/images/icons/plans.png') }}" />
+                            <div class="parent d-flex">
 
-                                                <span>{{ $nearbyAd->estate->bedroom }}</span>
+                                <div class="photo">
+                                    <a href="{{ route('front.aqar.show', ['ad' => $nearbyAd->uuid]) }}">
+                                        <img src="{{ asset($nearbyAd->estate->media->first()->url) }}">
+                                    </a>
+                                    <div class="d-none">
+                                        <div class="verify">
+                                            <span>نشط</span>
+                                        </div>
+                                        <div class="verify">
+                                            <span>مرخص</span>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="info">
+                                    <p class="title">
+                                        <a href="{{ route('front.aqar.show', ['ad' => $nearbyAd->uuid]) }}">
+                                            {{ $nearbyAd->estate->title }}
+                                        </a>
+                                    </p>
+                                    <p class="sub-title">
+                                        {{ $nearbyAd->estate->address }}
+                                    </p>
+                                    <div class="row">
+                                        <div class="col-md-6">
+                                            <div class="amount">
+                                                <span><img
+                                                        src="{{ asset('front-end/images/menu (3).png') }}">{{ $nearbyAd->estate->category->name }}</span>
                                             </div>
-                                        @endif
-                                        <div class="second">
-                                            <img src="{{ asset('front-end/images/icons/time.png') }}" />
-
-                                            <span>{{ $nearbyAd->formattedAcceptedDate }}</span>
                                         </div>
-                                    </li>
-                                </ul>
-                                <a href="{{ route('front.aqar.show', ['ad' => $nearbyAd->uuid]) }}"
-                                    class="watch-details">
-                                    مشاهدة تفاصيل الإعلان
-                                    <i class="fa-solid fa-arrow-left"></i>
-                                </a>
+                                        <div class="col-md-6">
+                                            <div class="amount">
+                                                <span><img
+                                                        src="{{ asset('front-end/images/Group 539.png') }}">{{ $nearbyAd->formattedAcceptedDate }}</span>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <div class="amount">
+                                                <span>
+                                                    <img src="{{ asset('front-end/images/Group 541.svg') }}">
+                                                    {{ $nearbyAd->views }}
+                                                </span>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <div class="amount">
+                                                <span>
+                                                    <img src="{{ asset('front-end/images/Group 44464.svg') }}">
+                                                    {{ $nearbyAd->estate->area }} متر
+                                                </span>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-12">
+                                            <div class="price">
+                                                <p> {{ \number_format($nearbyAd->price) }} ريال</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
                             </div>
+
+
+
+                            <a href="{{ route('front.aqar.show', ['ad' => $nearbyAd->uuid]) }}" class="watch-details">
+                                مشاهدة تفاصيل الإعلان
+                                <i class="fa-solid fa-arrow-left"></i>
+                            </a>
+
                         </div>
                     </div>
                 @endforeach

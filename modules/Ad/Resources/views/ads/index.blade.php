@@ -61,6 +61,7 @@
                         <th class="text-center whitespace-nowrap">{{ __('validation.attributes.price') }}</th>
                         <th class="text-center whitespace-nowrap">{{ __('validation.attributes.category') }}</th>
                         <th class="text-center whitespace-nowrap">{{ __('validation.attributes.city') }}</th>
+                        <th class="text-center whitespace-nowrap">{{ __('admin.isLicensed') }}</th>
                         <th class="text-center whitespace-nowrap">{{ __('admin.status') }}</th>
                         <th class="text-center whitespace-nowrap">{{ __('admin.actions') }}</th>
                     </tr>
@@ -85,6 +86,9 @@
                                 {{ $ad->estate->city->name }}
                             </td>
                             <td class="w-40">
+                                {{ $ad->is_licensed == 1 ? __('admin.licensed') : __('admin.not_licensed') }}
+                            </td>
+                            <td class="w-40">
                                 {{ __('admin.approved_statuses')[$ad->status->value] }}
                             </td>
                             <td class="table-report__action w-56">
@@ -100,6 +104,14 @@
                                         title="{{ __('admin.update', ['attribute' => '']) }}">
                                         <i data-feather="check-square" class="w-4 h-4 mr-1"></i>
                                     </a>
+                                    @if ($ad->is_licensed == 0)
+                                        <a class="flex items-center mr-3"
+                                            href="{{ route('dashboard.ad.verify', $ad->uuid) }}"
+                                            title="{{ __('admin.isLicensed', ['attribute' => '']) }}">
+                                            <i data-feather="lock" class="w-4 h-4 mr-1"></i>
+                                        </a>
+                                    @endif
+
                                     <a class="deleteBtn flex items-center text-danger mr-3" href="javascript:;"
                                         data-tw-toggle="modal" data-tw-target="#delete-confirmation-modal"
                                         data-id="{{ $ad->uuid }}"

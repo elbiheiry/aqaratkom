@@ -233,15 +233,15 @@
                     request()->routeIs('dashboard.ad-report.*') ||
                     request()->routeIs('dashboard.ad.*') ||
                     request()->routeIs('dashboard.ad-filter.*') ||
-                    request()->routeIs('dashboard.ad-request.*') ||
-                    request()->routeIs('dashboard.ad-requests.*'),
+                    request()->routeIs('dashboard.ad-license-requests.*') ||
+                    request()->routeIs('dashboard.ad-request.*'),
                 ' side-menu--open' =>
                     request()->routeIs('dashboard.ad-visit.*') ||
                     request()->routeIs('dashboard.ad-report.*') ||
                     request()->routeIs('dashboard.ad.*') ||
                     request()->routeIs('dashboard.ad-filter.*') ||
-                    request()->routeIs('dashboard.ad-request.*') ||
-                    request()->routeIs('dashboard.ad-requests.*'),
+                    request()->routeIs('dashboard.ad-license-requests.*') ||
+                    request()->routeIs('dashboard.ad-request.*'),
             ])>
                 <div class="side-menu__icon">
                     <i data-feather="map-pin"></i>
@@ -260,7 +260,8 @@
                     request()->routeIs('dashboard.ad.*') ||
                     request()->routeIs('dashboard.ad-filter.*') ||
                     request()->routeIs('dashboard.ad-request.*') ||
-                    request()->routeIs('dashboard.ad-requests.*'),
+                    request()->routeIs('dashboard.ad-license-requests.*') ||
+                    request()->routeIs('dashboard.ad-marketing.*'),
             ])>
 
                 <li>
@@ -273,12 +274,23 @@
                     </a>
                 </li>
                 <li>
-                    <a href="{{ route('dashboard.ad-requests.index') }}" @class([
+                    <a href="{{ route('dashboard.ad-marketing.index') }}" @class([
                         'side-menu',
-                        'side-menu--active' => request()->routeIs('dashboard.ad-requests.*'),
+                        'side-menu--active' => request()->routeIs('dashboard.ad-marketing.*'),
                     ])>
                         <div class="side-menu__icon"> <i data-feather="map-pin"></i> </div>
-                        <div class="side-menu__title"> {{ __('sidebar.ad-requests') }} </div>
+                        <div class="side-menu__title"> {{ __('sidebar.ad-marketing') }} </div>
+                    </a>
+                </li>
+                <li>
+
+                    <a href="{{ route('dashboard.ad-license-requests.index') }}" @class([
+                        'side-menu',
+                        'side-menu--active' => request()->routeIs(
+                            'dashboard.ad-license-requests.*'),
+                    ])>
+                        <div class="side-menu__icon"> <i data-feather="map-pin"></i> </div>
+                        <div class="side-menu__title"> {{ __('sidebar.ad-license-requests') }} </div>
                     </a>
                 </li>
                 <li>
@@ -321,13 +333,108 @@
             </ul>
         </li>
         <li>
-            <a href="{{ route('dashboard.package.index') }}" @class([
+            <a href="{{ route('dashboard.mortgage.index') }}" @class([
                 'side-menu',
-                'side-menu--active' => request()->routeIs('dashboard.package.*'),
+                'side-menu--active' => request()->routeIs('dashboard.mortgage.*'),
+            ])>
+                <div class="side-menu__icon">
+                    <i data-feather="box"></i>
+                </div>
+                <div class="side-menu__title">
+                    {{ __('breadcrumbs.mortgage') }}
+                </div>
+            </a>
+        </li>
+        <li>
+            <a href="javascript:;" @class([
+                'side-menu',
+                'side-menu--active' =>
+                    request()->routeIs('dashboard.package.*') ||
+                    request()->routeIs('dashboard.owner-package.*') ||
+                    request()->routeIs('dashboard.company-package.*') ||
+                    request()->routeIs('dashboard.marketer-package.*'),
+                ' side-menu--open' =>
+                    request()->routeIs('dashboard.package.*') ||
+                    request()->routeIs('dashboard.owner-package.*') ||
+                    request()->routeIs('dashboard.company-package.*') ||
+                    request()->routeIs('dashboard.marketer-package.*'),
+            ])>
+                <div class="side-menu__icon">
+                    <i data-feather="map-pin"></i>
+                </div>
+                <div class="side-menu__title">
+                    {{ __('sidebar.packages') }}
+                    <div class="side-menu__sub-icon ">
+                        <i data-feather="chevron-down"></i>
+                    </div>
+                </div>
+            </a>
+            <ul @class([
+                'side-menu__sub-open' =>
+                    request()->routeIs('dashboard.package.*') ||
+                    request()->routeIs('dashboard.owner-package.*') ||
+                    request()->routeIs('dashboard.company-package.*') ||
+                    request()->routeIs('dashboard.marketer-package.*'),
+            ])>
+
+                {{-- <li>
+                    <a href="{{ route('dashboard.package.index') }}" @class([
+                        'side-menu',
+                        'side-menu--active' => request()->routeIs('dashboard.package.*'),
+                    ])>
+                        <div class="side-menu__icon"> <i data-feather="map-pin"></i> </div>
+                        <div class="side-menu__title"> {{ __('sidebar.packages') }} </div>
+                    </a>
+                </li> --}}
+                <li>
+                    <a href="{{ route('dashboard.owner-package.index') }}" @class([
+                        'side-menu',
+                        'side-menu--active' => request()->routeIs('dashboard.owner-package.*'),
+                    ])>
+                        <div class="side-menu__icon"> <i data-feather="map-pin"></i> </div>
+                        <div class="side-menu__title"> {{ __('sidebar.owner-packages') }} </div>
+                    </a>
+                </li>
+                <li>
+                    <a href="{{ route('dashboard.marketer-package.index') }}" @class([
+                        'side-menu',
+                        'side-menu--active' => request()->routeIs('dashboard.marketer-package.*'),
+                    ])>
+                        <div class="side-menu__icon"> <i data-feather="map-pin"></i> </div>
+                        <div class="side-menu__title"> {{ __('sidebar.marketer-packages') }} </div>
+                    </a>
+                </li>
+                <li>
+                    <a href="{{ route('dashboard.company-package.index') }}" @class([
+                        'side-menu',
+                        'side-menu--active' => request()->routeIs('dashboard.company-package.*'),
+                    ])>
+                        <div class="side-menu__icon"> <i data-feather="map-pin"></i> </div>
+                        <div class="side-menu__title"> {{ __('sidebar.company-packages') }} </div>
+                    </a>
+                </li>
+                <li>
+                    <a href="{{ route('dashboard.ad-feature-package.index') }}" @class([
+                        'side-menu',
+                        'side-menu--active' => request()->routeIs('dashboard.ad-feature-package.*'),
+                    ])>
+                        <div class="side-menu__icon"> <i data-feather="map-pin"></i> </div>
+                        <div class="side-menu__title"> {{ __('sidebar.ad-feature-package') }} </div>
+                    </a>
+                </li>
+
+            </ul>
+        </li>
+
+
+        <li>
+            <a href="{{ route('dashboard.coupon.index') }}" @class([
+                'side-menu',
+                'side-menu--active' => request()->routeIs('dashboard.coupon.*'),
             ])>
                 <div class="side-menu__icon"> <i data-feather="box"></i> </div>
                 <div class="side-menu__title">
-                    {{ __('sidebar.packages') }}
+                    {{ __('breadcrumbs.coupon') }}
                 </div>
             </a>
         </li>
@@ -416,12 +523,14 @@
                     request()->routeIs('dashboard.settings-app.*') ||
                     request()->routeIs('dashboard.settings-contact-us.*') ||
                     request()->routeIs('dashboard.settings-auction.*') ||
+                    request()->routeIs('dashboard.settings-free-package.*') ||
                     request()->routeIs('dashboard.settings-ad-feature.*'),
                 ' side-menu--open' =>
                     request()->routeIs('dashboard.settings-apis.*') ||
                     request()->routeIs('dashboard.settings-app.*') ||
                     request()->routeIs('dashboard.settings-contact-us.*') ||
                     request()->routeIs('dashboard.settings-auction.*') ||
+                    request()->routeIs('dashboard.settings-free-package.*') ||
                     request()->routeIs('dashboard.settings-ad-feature.*'),
             ])>
                 <div class="side-menu__icon">
@@ -440,7 +549,8 @@
                     request()->routeIs('dashboard.settings-app.*') ||
                     request()->routeIs('dashboard.settings-contact-us.*') ||
                     request()->routeIs('dashboard.settings-auction.*') ||
-                    request()->routeIs('dashboard.settings-ad-feature.*'),
+                    request()->routeIs('dashboard.settings-free-package.*') ||
+                    request()->routeIs('dashboard.settings-ad-license.*'),
             ])>
 
                 <li>
@@ -481,13 +591,23 @@
                     </a>
                 </li>
                 <li>
-                    <a href="{{ route('dashboard.settings-ad-feature.index') }}" @class([
+                    <a href="{{ route('dashboard.settings-ad-license.index') }}" @class([
                         'side-menu',
                         'side-menu--active' => request()->routeIs(
-                            'dashboard.settings-ad-feature.*'),
+                            'dashboard.settings-ad-license.*'),
                     ])>
                         <div class="side-menu__icon"> <i data-feather="settings"></i> </div>
-                        <div class="side-menu__title"> {{ __('breadcrumbs.settings-ad-feature') }} </div>
+                        <div class="side-menu__title"> {{ __('breadcrumbs.settings-ad-license') }} </div>
+                    </a>
+                </li>
+                <li>
+                    <a href="{{ route('dashboard.settings-free-package.index') }}" @class([
+                        'side-menu',
+                        'side-menu--active' => request()->routeIs(
+                            'dashboard.settings-free-package.*'),
+                    ])>
+                        <div class="side-menu__icon"> <i data-feather="settings"></i> </div>
+                        <div class="side-menu__title"> {{ __('breadcrumbs.settings-free-package') }} </div>
                     </a>
                 </li>
             </ul>

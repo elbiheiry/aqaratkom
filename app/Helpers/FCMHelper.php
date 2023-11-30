@@ -65,8 +65,8 @@ class FCMHelper
     {
         $oauthToken = static::configureClient();
         AddNotificationsToUsersJob::dispatch(new \Modules\Notification\DataTransferObjects\NotificationDto(
-            $dto->getData()['title'],
-            $dto->getData()['body'],
+            $dto->getNotification()['title'],
+            $dto->getNotification()['body'],
             'Modules\Notification\Notifications\SendTopicNotification',
         ))->onQueue('notifications');
         return Http::acceptJson()->withHeaders([

@@ -3,6 +3,7 @@
 namespace Modules\Subscription\Services;
 
 use App\DataTransferObjects\QrcodeDto;
+use App\Exceptions\NoActiveSubscriptionException;
 use Exception;
 use Illuminate\Support\Facades\DB;
 use Modules\Auth\Entities\User;
@@ -11,7 +12,14 @@ use Modules\Subscription\Entities\Subscription;
 use Modules\Subscription\Enums\SubscriptionStatusEnum;
 use Modules\Subscription\Http\Requests\StoreSubscriptionRequest;
 use Illuminate\Support\Str;
+use Modules\Coupon\Entities\Coupon;
+use Modules\Coupon\Services\CouponService;
 use Modules\Package\Entities\Package;
+use Modules\Subscription\Http\Requests\SubscriptionRequest;
+use Modules\Transaction\DTO\PaymentAmountDTO;
+use Modules\Transaction\DTO\PaymentDTO;
+use Modules\Transaction\Enums\PaymentTypeEnum;
+use Modules\Transaction\Services\PaymentService;
 
 class SubscriptionService
 {
@@ -78,5 +86,68 @@ class SubscriptionService
                 'end_at' => now()->addMonths($package->months)->toDateString(),
             ]);
         });
+    }
+    public function createOwner(SubscriptionRequest $request)
+    {
+        $package = Package::find($request->get('package'));
+        abort_if($package->user_type != auth()->user()->type, 422, __('messages.package_not_found'));
+        if ($request->has('coupon')) {
+            $coupon = Coupon::where('code', $request->coupon)->first();
+            CouponService::validate($coupon);
+        }
+        $amountDto = new PaymentAmountDTO($package->price, $request->coupon);
+        $paymentDto = new PaymentDTO(
+            auth()->user()->name,
+            auth()->user()->phone,
+            PaymentTypeEnum::Subscription,
+            $request->payment_method,
+            auth()->user(),
+            $amountDto,
+            $package
+        );
+        $service = new PaymentService();
+        return $service->createLink($paymentDto);
+    }
+    
+    public static function getActiveSubscription(?int $userID = null): Subscription|null
+    {
+        if (is_null($userID))
+            $userID = \auth()->id();
+        return  Subscription::query()->with(['features'])->where('user_id', $userID)->status('approved')->first();
+    }
+    
+    public static function checkHasActiveSubscription()
+    {
+        $subscription = static::getActiveSubscription();
+        if (is_null($subscription)) {
+            throw new NoActiveSubscriptionException();
+        }
+    }
+    public static function formatFeatures($features)
+    {
+        // dd($features);
+        return $features->map(function ($feature) {
+            $data =
+                [
+                    'title' => $feature->feature_title,
+                    'start_count' => \get_arabic_number($feature->start_count),
+                    'used_count' => \get_arabic_number($feature->start_count - $feature->remaining_count),
+                    'remaining_count' => \get_arabic_number($feature->remaining_count),
+                    'days' => '-',
+                    'type' => $feature->feature_type->value,
+                    'not_formatted_remaining' => (int)$feature->remaining_count,
+                ];
+            if ($feature->feature_type->value == 'ad_feature')
+                $data['days'] = \get_arabic_number($feature->feature_value['days']);
+            return $data;
+        });
+    }
+    public function cancel()
+    {
+        static::checkHasActiveSubscription();
+        $subscription = static::getActiveSubscription();
+        $subscription->update([
+            'status' => 'canceled',
+        ]);
     }
 }

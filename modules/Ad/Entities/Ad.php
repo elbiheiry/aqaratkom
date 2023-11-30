@@ -13,6 +13,11 @@ use Modules\Ad\Enums\AdTypeEnum;
 use Modules\Auth\Entities\User;
 use Modules\Estate\Entities\Estate;
 use Illuminate\Support\Str;
+
+use Modules\Package\Enums\PackageFeatureTypeEnum;
+
+use Modules\Ad\Enums\AdAdvertiser;
+
 use Spatie\Sitemap\Contracts\Sitemapable;
 
 use Spatie\Sitemap\Tags\Url;
@@ -38,9 +43,17 @@ class Ad extends Model implements Sitemapable
         'is_featured',
         'featured_at',
         'featured_expires_at',
+        'is_request',
+        'is_licensed',
+        'instrument_number',
+        'advertiser_relation',
+        'is_license_request',
+        'license_number',
+        'license_cost'
     ];
     protected $casts = [
         'status' => AdStatusEnum::class,
+        'advertiser_relation' => AdAdvertiser::class,
         'type'  => AdTypeEnum::class,
         'accepted_at' => 'immutable_datetime'
     ];
@@ -141,6 +154,15 @@ class Ad extends Model implements Sitemapable
     {
         return $this->hasMany(AdView::class);
     }
+
+    public function scopeLicenseStatus(Builder $builder, string $status)
+    {
+        if ($status == 'pending') {
+            return $builder->whereNull('license_number');
+        }
+        return $builder->whereNotNull('license_number');
+    }
+
     // protected static function newFactory()
     // {
     //     return \Modules\Ad\Database\factories\AdFactory::new();

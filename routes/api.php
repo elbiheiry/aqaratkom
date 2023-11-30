@@ -61,14 +61,17 @@ Route::middleware('auth:sanctum')->get('/user', function (Request $request) {
 //         }
 //     });
 // });
-
+Route::get('/v1/change-verification', function () {
+    auth()->user()->is_authorized = !auth()->user()->is_authorized;
+    auth()->user()->save();
+})->middleware('auth:sanctum');
 Route::get('/v1/home', HomeController::class);
 Route::get('/v1/app-settings', function () {
 
     $formattedSettings = [];
     $settings = SettingsService::getAppSettings();
     foreach ($settings as $setting) {
-        if ($setting['key'] == 'image')
+        if ($setting['key'] == 'image' || $setting['key'] == 'app_popup')
             $formattedSettings[$setting['key']] = asset($setting['value']);
         else
             $formattedSettings[$setting['key']] = $setting['value'];
@@ -105,6 +108,16 @@ Route::get('/v1/get-payment-methods', function () {
         }),
     ]);
 });
+Route::get('/v1/get-mortgages-features', function () {
+    return response()->json([
+        'age' => format_mortgages_features(__('mortgage.age')),
+        'bank' => format_mortgages_features(__('mortgage.bank')),
+        'group' => format_mortgages_features(__('mortgage.group')),
+        'salary' => format_mortgages_features(__('mortgage.salary')),
+        'area' => format_mortgages_features(__('mortgage.area')),
+
+    ]);
+});
 // Route::get('/v1/indicators', function () {
 
 //     return response()->json([
@@ -131,3 +144,23 @@ Route::get('/v1/get-payment-methods', function () {
 
 //     FeaturedCategory::insert($formattedCategories);
 // });
+
+Route::get('/v1/ad-relations', function () {
+    return response()->json([
+        'data' => [
+            [
+                'type' => 'owner',
+                'name' => 'مالك',
+            ],
+            [
+                'type' => 'agent',
+                'name' => 'وكيل',
+            ],
+            [
+                'type' => 'marketer',
+                'name' => 'مسوق',
+            ],
+
+        ]
+    ]);
+});

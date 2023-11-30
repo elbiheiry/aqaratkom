@@ -47,46 +47,44 @@ class PaymentService
                 ];
             })->toArray();
     }
-    public function createLink(PaymentDTO $dto)
+    public function createLink(PaymentDTO $dto): array
     {
 
         return DB::transaction(function () use ($dto) {
-            $transaction = Transaction::create([
-                'user_id' => auth()->id(),
-                'service_type' => $dto->paymentType,
-                'customer_name' => $dto->customerName,
-                'customer_phone' => $dto->customerPhone,
-                'amount' => $dto->amount,
-                'transaction_id' => Str::random(10),
-                'uuid' => Str::uuid(),
-                'payment_method' => $dto->paymentMethodId,
-                'transactionable_id' => $dto->model->id,
-                'transactionable_type' => \get_class($dto->model),
-            ]);
-
+            $coupon = $dto->paymentAmountDTO->coupon;
+            if ($coupon) {
+                $coupon->current_usage++;
+                if ($coupon->current_usage == $coupon->max_usage) {
+                    $coupon->is_active = false;
+                }
+                $coupon->save();
+            }
+            $transaction = Transaction::create($dto->toArray());
+            if ($dto->paidPackage) {
+                $transaction->update([
+                    'paid_package_id' => $dto->paidPackage->id,
+                    'paid_package_type' => get_class($dto->paidPackage),
+                ]);
+            }
+            if ($transaction->amount == 0) {
+                $transaction->update([
+                    'status' => 'approved',
+                ]);
+                $handler = BasePaymentHandler::make($transaction->service_type);
+                $handler->handle($transaction);
+                return [
+                    'paid' => true,
+                    'link' => '',
+                ];
+            }
             $response =  Http::withToken($this->getToken())
                 ->withHeaders([
                     'Content-Type' => 'application/json',
                 ])
-                ->post($this->getUrl() . '/v2/ExecutePayment', [
-                    "CustomerName" => $dto->customerName,
-                    "InvoiceValue" => (float)$dto->amount,
-                    "DisplayCurrencyIso" => "SAR",
-                    "PaymentMethodId" => $dto->paymentMethodId,
-                    "CallBackUrl" => route('success-payment'),
-                    "ErrorUrl" => route('failed-payment'),
-                    "Language" => "AR",
-                    "UserDefinedField" => $transaction->uuid,
-                    'MobileCountryCode' => '+966',
-                    "CustomerMobile" => \str_replace('+966', $dto->customerPhone, ''),
-                    // "InvoiceItems" => [
-                    //     [
-                    //         "ItemName" => $dto->paymentType,
-                    //         "Quantity" => (float)1,
-                    //         "UnitPrice" => $dto->amount,
-                    //     ]
-                    // ],
-                ]);
+                ->post(
+                    $this->getUrl() . 'v2/ExecutePayment',
+                    $this->preparePayment($dto, $transaction->uuid)
+                );
 
             if (!$response->ok())
                 throw new \Exception('Error in executing payment');
@@ -98,7 +96,10 @@ class PaymentService
                 'init_data' => json_encode($response),
                 'transaction_id' => $response['Data']['InvoiceId'],
             ]);
-            return $response['Data']['PaymentURL'];
+            return [
+                'paid' => false,
+                'link' => $response['Data']['PaymentURL'],
+            ];
             // return $response;
         });
     }
@@ -108,10 +109,11 @@ class PaymentService
         $response =  Http::withToken($this->getToken())
             ->withHeaders([
                 'Content-Type' => 'application/json',
-            ])->post($this->getUrl() . '/v2/ExecutePayment', [
+            ])->post($this->getUrl() . 'v2/getPaymentStatus', [
                 "Key" => $paymentID,
                 "KeyType" => "PaymentId",
             ]);
+
         if (!$response->ok())
             throw new \Exception('Error in executing payment');
         $response = $response->json();
@@ -121,19 +123,47 @@ class PaymentService
         $transaction = Transaction::where('uuid', $response['Data']['UserDefinedField'])->first();
         if (!$transaction)
             throw new \Exception('Transaction not found');
-        DB::transaction(function () use ($response, $transaction, $paymentID, $id) {
+        $isPaid = $response['Data']['InvoiceStatus'] == 'Paid';
+        DB::transaction(function () use ($response, $transaction, $paymentID, $id, $isPaid) {
             $transaction->update([
-                'status' => $response['Data']['InvoiceStatus'] == 'Paid' ? 'approved' : 'canceled',
+                'status' => $isPaid ? 'approved' : 'canceled',
                 'inquiry_data' => json_encode($response),
                 'response_data' => json_encode([
                     'paymentId' => $paymentID,
                     'Id' => $id,
                 ]),
             ]);
-            $handler = BasePaymentHandler::make($transaction->service_type);
-            $handler->handle($transaction->transactionable);
+            if ($isPaid) {
+
+                $handler = BasePaymentHandler::make($transaction->service_type);
+                $handler->handle($transaction);
+            }
         });
         //executing handler
-        return $response['Data']['InvoiceStatus'] == 'Paid';
+        return $isPaid;
+    }
+    public function preparePayment(PaymentDTO $dto, string $uuid)
+    {
+        return [
+
+            "CustomerName" => $dto->customerName,
+            "InvoiceValue" => (float)$dto->paymentAmountDTO->calculateTotal(),
+            "DisplayCurrencyIso" => "SAR",
+            "PaymentMethodId" => $dto->paymentMethodId,
+            "CallBackUrl" => route('success-payment'),
+            "ErrorUrl" => route('failed-payment'),
+            "Language" => "AR",
+            "UserDefinedField" => $uuid,
+            'MobileCountryCode' => '+966',
+            "CustomerMobile" => \str_replace('+966', $dto->customerPhone, ''),
+            // "InvoiceItems" => [
+            //     [
+            //         "ItemName" => $dto->paymentType,
+            //         "Quantity" => (float)1,
+            //         "UnitPrice" => $dto->amount,
+            //     ]
+            // ],
+
+        ];
     }
 }
