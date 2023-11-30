@@ -37,7 +37,8 @@ class AuthService
         self::verifyOtp($request->get('phone'), $request->get('otp'));
         $request->merge([
             'password' => Hash::make($request->get('password')),
-            'free_ads' => SettingsService::getSingle('free_package', 'ads-count')['value'],
+            // 'free_ads' => SettingsService::getSingle('free_package', 'ads-count')['value'],
+            'free_ads' => 0,
         ]);
         return DB::transaction(function () use ($request) {
             $data = $request->all();
