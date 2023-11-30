@@ -56,6 +56,10 @@
                             <input type="submit" value="تسجيل الدخول" class="form-control" />
                         </div>
                     </form>
+                    <a class="nafath-login" href="#" data-bs-toggle="modal" data-bs-target="#certified">
+                        <img src="{{ asset('front-end/images/IAM.png') }}" />
+                        <p>تسجيل الدخول عن طريق بوابة النفاذ الوطني الموحد</p>
+                    </a>
                     <p class="haveAccount">
                         ليس لديك حساب ؟
                         <a href="{{ route('front.register') }}">انشاء حساب جديد</a>
@@ -68,4 +72,47 @@
             </div>
         </div>
     </section>
+    <div class="modal fade" id="certified" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header modal-header-marketing header-certified" id="modal-head-verify">
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close">
+                        <svg class="svg-inline--fa fa-xmark" aria-hidden="true" focusable="false" data-prefix="fas"
+                            data-icon="xmark" role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"
+                            data-fa-i2svg="">
+                            <path fill="currentColor"
+                                d="M310.6 150.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0L160 210.7 54.6 105.4c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3L114.7 256 9.4 361.4c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0L160 301.3 265.4 406.6c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L205.3 256 310.6 150.6z">
+                            </path>
+                        </svg><!-- <i class="fa-solid fa-xmark"></i> Font Awesome fontawesome.com -->
+                    </button>
+                    <h2 class="text-center">الدخول بواسطة نفاذ</h2>
+                </div>
+                <div class="modal-body modal-marcketing modal-cerified text-center" id="modal-body-verify">
+                    <p>الرجاء ادخال رقم الهوية</p>
+                    <input type="number" placeholder="10xxxxxxxx" class="form-control" id="verify-nationality">
+                    <p id="error-verification" class="d-none">برجاء ادخال رقم هوية صحيح</p>
+
+                    <button type="submit" onclick="loginUser()">توثيق</button>
+                </div>
+                {{-- <input type="hidden" value="{{ auth()->user()->createToken('access token')->plainTextToken }}" --}}
+                {{-- id="user-token"> --}}
+                {{-- <input type="hidden" value="{{ auth()->id() }}" id="user-id"> --}}
+                <div id="verify-section" class="d-none modal-body modal-marcketing modal-cerified text-center">
+                    <h3 class="verify-title">رقم الطلب</h3>
+                    <p class="verify-message">فضلنا قم بإختيار رقم الطلب الظاهر لديك في تطبيق النفاذ
+                        الوطني</p>
+                    <div class="verify-number" id="verify-number">
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
 @endsection
+
+@push('custom-script')
+    <script src="https://js.pusher.com/8.2.0/pusher.min.js"></script>
+    <script src="{{ asset('front-end/js/login-user.js') }}">
+        // Enable pusher logging - don't include this in production
+    </script>
+@endpush

@@ -42,6 +42,10 @@ class ProfileController extends Controller
             $changeProfileImageDto = new ChangeProfileImageDTO($request->file('image'), auth()->user()->profile);
             AuthService::changeProfileImage($changeProfileImageDto);
         }
+        if (auth()->user()->type == 'marketer') {
+            $marketer = auth()->user()->marketerProfile;
+            $marketer->update($request->except(['_token', 'image']));
+        }
         return \redirect_response('success', __('messages.success_update'), 'front.change-data.show');
     }
     public function showChangePasswordForm()

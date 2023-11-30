@@ -58,6 +58,39 @@
                                             </div>
                                         @enderror
                                     </div>
+
+                                    @if (auth()->user()->type == 'marketer')
+                                        <div class="first">
+                                            <label for="whatsapp_number">رقم الواتساب</label>
+                                            <input type="tel" placeholder="521365478"
+                                                value="{{ old('whatsapp_number') ?? str_replace('+966', '', auth()->user()->marketerProfile->whatsapp_number) }}"
+                                                id="whatsapp_number" name="whatsapp_number"
+                                                class="form-control @error('phone') is-invalid @enderror" />
+                                            <i class="fa-solid fa-phone-volume"></i>
+                                            <p class="country">
+                                                +966
+                                                <img src="{{ asset('front-end/images/flag.png') }}" />
+                                            </p>
+                                            @error('whatsapp_number')
+                                                <div class="invalid-feedback">
+                                                    {{ $errors->first('whatsapp_number') }}
+                                                </div>
+                                            @enderror
+                                        </div>
+                                        <div class="first">
+                                            <label for="advertisement_number">رخصة فال</label>
+                                            <input type="tel" placeholder="10XXXX"
+                                                value="{{ old('advertisement_number') ?? auth()->user()->marketerProfile->advertisement_number }}"
+                                                id="advertisement_number" name="advertisement_number"
+                                                class="form-control @error('phone') is-invalid @enderror" />
+                                            <i class="fa-regular fa-file-lines"></i>
+                                            @error('advertisement_number')
+                                                <div class="invalid-feedback">
+                                                    {{ $errors->first('advertisement_number') }}
+                                                </div>
+                                            @enderror
+                                        </div>
+                                    @endif
                                 </div>
 
                                 <div class="col-md-6">

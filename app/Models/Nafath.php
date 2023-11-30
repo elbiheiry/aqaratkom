@@ -17,5 +17,6 @@ class Nafath extends Model
         'user_id',
         'type',
         'mobile_token',
+        'source'
     ];
 }
