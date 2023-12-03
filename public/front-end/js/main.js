@@ -266,8 +266,8 @@ var locations = [
 //     );
 // }
 
-function myFunction() {
-    let pass = document.getElementById("inputpass");
+function myFunction(id) {
+    let pass = document.getElementById(id);
     if (pass.type === "password") {
         pass.type = "text";
     } else {
@@ -275,8 +275,8 @@ function myFunction() {
     }
 }
 
-function myFunction2() {
-    let c = document.getElementById("confirmpass");
+function myFunction2(id) {
+    let c = document.getElementById(id);
     if (c.type === "password") {
         c.type = "text";
     } else {
