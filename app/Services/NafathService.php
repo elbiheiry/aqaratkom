@@ -37,11 +37,11 @@ class NafathService
             'mobile_token' => $mobileToken,
             'source' => request()->get('source', 'mobile'),
         ]);
-
+        $link = config('nafath.mode') == 'stg' ? 'https://nafath.api.elm.sa/stg/' : 'https://nafath.api.elm.sa/';
         $response = Http::withHeaders([
             'APP-ID' => config('nafath.id'),
             'APP-KEY' => config('nafath.secret'),
-        ])->post('https://nafath.api.elm.sa/stg/api/v1/mfa/request?local=ar&requestId=' . $requestID, [
+        ])->post($link . 'api/v1/mfa/request?local=ar&requestId=' . $requestID, [
             "nationalId" => $nationalID,
             "service" => "RecipientApprovalWithoutBio",
         ]);
@@ -70,10 +70,11 @@ class NafathService
         if (is_null($nafath)) {
             return response()->json(['message' => __('messages.something_happened')], 422);
         }
+        $link = config('nafath.mode') == 'stg' ? 'https://nafath.api.elm.sa/stg/' : 'https://nafath.api.elm.sa/';
         $response = Http::withHeaders([
             'APP-ID' => config('nafath.id'),
             'APP-KEY' => config('nafath.secret'),
-        ])->post('https://nafath.api.elm.sa/stg/api/v1/mfa/request/status', [
+        ])->post($link . 'api/v1/mfa/request/status', [
             "nationalId" => $nafath->nationalId,
             "transId" => $transID,
             "random" => $nafath->random
