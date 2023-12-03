@@ -13,7 +13,8 @@ const KEYBOARDS = {
 function handleInput(e) {
     const input = e.target;
     const nextInput = input.nextElementSibling;
-    if (getCode().length == 5) {
+
+    if (getCode().length == 5 || getCode().length == 6) {
         console.log("test");
         submitButton.disabled = false;
     } else submitButton.disabled = true;
