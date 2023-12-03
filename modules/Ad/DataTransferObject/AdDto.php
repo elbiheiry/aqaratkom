@@ -29,7 +29,7 @@ class AdDto
             'type'              => $this->type,
             'estate_id'         => $this->estateID,
             "instrument_number" => request()->get('instrument_number'),
-            "advertiser_relation" => request()->get('advertiser_relation'),
+            "advertiser_relation" => request()->get('advertiser_relation', 'owner'),
             'license_number' => request()->get('license_number'),
         ];
         if (\strpos(\request()->url(), 'license-ad-request') !== false || \strpos(\request()->url(), 'ad-market') !== false) {
