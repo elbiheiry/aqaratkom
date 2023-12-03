@@ -155,7 +155,7 @@
                                     <div class="modal-body modal-marcketing modal-cerified text-center"
                                         id="modal-body-verify">
                                         <p>الرجاء ادخال رقم الهوية</p>
-                                        <input type="number" placeholder="10xxxxxxxx" class="form-control"
+                                        <input type="text" placeholder="10xxxxxxxx" class="form-control"
                                             id="verify-nationality">
                                         <p id="error-verification" class="d-none">برجاء ادخال رقم هوية صحيح</p>
 
