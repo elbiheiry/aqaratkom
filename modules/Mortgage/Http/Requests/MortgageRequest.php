@@ -26,7 +26,7 @@ class MortgageRequest extends FormRequest
             [
                 'required',
                 'string',
-                'regex:/^(5|05)([0-9]{8})$/',
+                'regex:' . \config('regex_validation.phone'),
             ],
             'gender' => 'required|string|in:male,female',
             'age' => 'required|numeric|min:0|max:' . (count(__('mortgage.age')) - 1),
