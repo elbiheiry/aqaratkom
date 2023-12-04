@@ -105,6 +105,7 @@ class NafathService
                 $dto = new FCMDTO('تم دخول حسابك بنجاح', 'تم دخول حسابك بنجاح',  $nafath->mobile_token);
                 $dto->addData('type', 'login')
                     ->addData('token', $token)
+                    ->addData('user_type', $user->type)
                     ->isHidden();
                 FCMHelper::sendMessage($dto);
             }
