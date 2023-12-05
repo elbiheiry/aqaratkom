@@ -45,7 +45,8 @@ class User extends Authenticatable
         'free_ads',
         'is_featured',
         'is_authorized',
-        'nationality_id'
+        'nationality_id',
+        'one_time_login',
     ];
 
     /**
