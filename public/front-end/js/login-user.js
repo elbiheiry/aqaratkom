@@ -41,6 +41,7 @@ function loginUser() {
 
                 var channel = pusher.subscribe("LoginChannel");
                 channel.bind("LoginEvent", function (data) {
+                    console.log(data);
                     if (data.user == nationalityID) {
                         window.location.href =
                             "/login-nafath?user=" +
