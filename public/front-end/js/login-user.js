@@ -7,6 +7,7 @@ function loginUser() {
             .classList.remove("d-none");
         return;
     }
+    document.getElementById("nafath-btn").disabled = true;
     fetch("/api/v1/auth/nafath-login", {
         method: "POST",
         headers: {
@@ -20,6 +21,7 @@ function loginUser() {
     })
         .then((res) => res.json())
         .then((data) => {
+            document.getElementById("nafath-btn").disabled = false;
             console.log(data);
             if (data.random) {
                 document

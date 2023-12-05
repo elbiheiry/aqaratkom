@@ -92,7 +92,7 @@
                     <input type="text" placeholder="10xxxxxxxx" class="form-control" id="verify-nationality">
                     <p id="error-verification" class="d-none">برجاء ادخال رقم هوية صحيح</p>
 
-                    <button type="submit" onclick="loginUser()">تسجيل دخول</button>
+                    <button type="submit" onclick="loginUser()" id="nafath-btn">تسجيل دخول</button>
                 </div>
                 {{-- <input type="hidden" value="{{ auth()->user()->createToken('access token')->plainTextToken }}" --}}
                 {{-- id="user-token"> --}}
