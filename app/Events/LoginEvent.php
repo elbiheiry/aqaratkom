@@ -33,7 +33,7 @@ class LoginEvent implements ShouldBroadcast
      */
     public function broadcastOn()
     {
-        return new Channel('LoginNafath');
+        return new Channel('LoginChannel');
     }
 
     public function broadcastAs()
