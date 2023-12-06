@@ -49,7 +49,7 @@ function loginUser() {
                             "/login-nafath?user=" +
                             nationalityID +
                             "&random=" +
-                            data.random;
+                            data.token;
                     }
                 });
                 //listen on event to hide the popup and show the success message
