@@ -8,7 +8,7 @@
                     <p class="sub-title">
                         لتسجيل حساب جديد يرجي تعبئة البيانات التالية
                     </p>
-                    <form method="post" action="{{ route('front.login.store') }}">
+                    <form method="post" class="login-form" action="{{ route('front.login.store') }}">
                         @csrf
                         <div class="first">
                             <label for="phone">رقم الجوال</label>
@@ -19,11 +19,11 @@
                                 +966
                                 <img src="{{ asset('front-end/images/flag.png') }}" />
                             </p>
-                            @error('phone')
-                                <div class="invalid-feedback">
+                            <div class="invalid-feedback">
+                                @error('phone')
                                     {{ $errors->first('phone') }}
-                                </div>
-                            @enderror
+                                @enderror
+                            </div>
 
 
                         </div>
@@ -35,11 +35,11 @@
                             <div class="showEl" onclick="myFunction()">
                                 <i class="fa-regular fa-eye-slash"></i>
                             </div>
-                            @error('password')
-                                <div class="invalid-feedback">
+                            <div class="invalid-feedback">
+                                @error('password')
                                     {{ $errors->first('password') }}
-                                </div>
-                            @enderror
+                                @enderror
+                            </div>
                         </div>
                         <div class="d-flex justify-content-between">
                             <div class="form-check">
@@ -92,7 +92,7 @@
                     <input type="text" placeholder="10xxxxxxxx" class="form-control" id="verify-nationality">
                     <p id="error-verification" class="d-none">برجاء ادخال رقم هوية صحيح</p>
 
-                    <button type="submit" onclick="loginUser()">تسجيل دخول</button>
+                    <button type="submit" onclick="loginUser()" id="nafath-btn">تسجيل دخول</button>
                 </div>
                 {{-- <input type="hidden" value="{{ auth()->user()->createToken('access token')->plainTextToken }}" --}}
                 {{-- id="user-token"> --}}
