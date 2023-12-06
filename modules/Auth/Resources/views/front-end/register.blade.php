@@ -534,6 +534,7 @@
                 element.value = phoneInput.value
             });
         }
+        let currentTab = "customer";
         const submitForm = () => {
 
             let currentForm = document.querySelector(`#${currentTab}-form`);
