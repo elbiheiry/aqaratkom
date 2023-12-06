@@ -1029,14 +1029,33 @@ datalist {
     margin-bottom: 20px;
 }
 
-.register .svg-inline--fa {
+.login-form .svg-inline--fa,
+.register .first .svg-inline--fa {
     position: absolute;
-    bottom: 27px;
+    bottom: 3rem;
+    right: 15px;
+    color: var(--primary-color);
+    font-size: 16px;
+}
+#phone-form .svg-inline--fa,
+#company-form .fa-phone-volume,
+#marketer-form .fa-phone-volume,
+#customer-form .fa-phone-volume {
+    position: absolute;
+    bottom: 2rem;
     right: 15px;
     color: var(--primary-color);
     font-size: 16px;
 }
 
+.login-form .invalid-feedback,
+.phone-form .invalid-feedback,
+#company-form .invalid-feedback,
+#marketer-form .invalid-feedback,
+#customer-form .invalid-feedback {
+    display: block !important;
+    height: 1rem;
+}
 .register .parent .fill-data .first .mice {
     position: absolute;
     bottom: 27px;
@@ -1120,12 +1139,23 @@ datalist {
     padding-right: 10px;
 }
 
+.login-form .first .country,
 .register .first .country {
     position: absolute;
     left: 30px;
     color: #000;
     font-size: 19px;
-    bottom: 10px;
+    bottom: 2rem;
+}
+#phone-form .first .country,
+#company-form .first .country,
+#marketer-form .first .country,
+#customer-form .first .country {
+    position: absolute;
+    left: 30px;
+    color: #000;
+    font-size: 19px;
+    bottom: 1rem;
 }
 
 .register .first .country img {
@@ -5217,9 +5247,9 @@ input[type="email"] {
     font-size: 1.1rem;
 }
 
-.advertisal_img{
+.advertisal_img {
     position: absolute;
-  bottom: 27px;
-  right: 15px;
-  width: 20px;
+    bottom: 3rem;
+    right: 15px;
+    width: 20px;
 }
