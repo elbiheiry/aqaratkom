@@ -102,7 +102,7 @@ class NafathService
             if ($nafath->source == 'mobile') {
                 $token = $user->createToken('access token')->plainTextToken;
                 $dto = new FCMDTO('تم دخول حسابك بنجاح', 'تم دخول حسابك بنجاح',  $nafath->mobile_token);
-                $dto->addData('type', 'login')
+                $dto->addData('login', 'login')
                     ->addData('token', $token)
                     ->addData('user_type', $user->type)
                     ->isHidden();
