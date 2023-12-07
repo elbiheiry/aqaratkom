@@ -3,6 +3,7 @@
 namespace Modules\Auth\Http\Requests;
 
 use Illuminate\Foundation\Http\FormRequest;
+use Illuminate\Validation\Rule;
 
 class VerifyAccountRequest extends FormRequest
 {
@@ -14,7 +15,7 @@ class VerifyAccountRequest extends FormRequest
     public function rules()
     {
         return [
-            'national_number' => 'required|digits:10|unique:users,nationality_id',
+            'national_number' => ['required', 'digits:10', Rule::unique('users', 'nationality_id')->ignore(auth()->id())],
         ];
     }
 
