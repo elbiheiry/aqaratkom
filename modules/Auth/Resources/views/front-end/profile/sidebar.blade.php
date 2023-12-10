@@ -185,21 +185,20 @@
                                     إعلاناتي
                                 </a>
                             </li>
-                            {{-- <li class="nav-item" role="presentation">
-                                <button class="nav-link" id="pills-market-tab" data-bs-toggle="pill"
-                                    data-bs-target="#pills-market" type="button" role="tab"
-                                    aria-controls="pills-market" aria-selected="false">
+                            <li class="nav-item" role="presentation">
+                                <a href="{{ route('front.profile.marketRequest') }}"
+                                    class="nav-link {{ request()->routeIs('front.profile.marketRequest') ? 'active' : '' }}">
                                     <img src="{{ asset('front-end/images/icons/market.svg') }}">
                                     طلبات التسويق
-                                </button>
-                            </li> --}}
-                            {{-- <li class="nav-item" role="presentation">
-                                <a href="#"
-                                    class="nav-link {{ request()->routeIs('front.profile.ads') ? 'active' : '' }}">
+                                </a>
+                            </li>
+                            <li class="nav-item" role="presentation">
+                                <a href="{{ route('front.profile.licenceRequest') }}"
+                                    class="nav-link {{ request()->routeIs('front.profile.licenceRequest') ? 'active' : '' }}">
                                     <img src="{{ asset('front-end/images/icons/Group 44609.svg') }}">
                                     طلبات الترخيص بواسطة عقارتكم
                                 </a>
-                            </li> --}}
+                            </li>
                             <li class="nav-item" role="presentation">
                                 <a class="nav-link {{ request()->routeIs('front.favorites') ? 'active' : '' }}"
                                     id="pills-fav-tab" href="{{ route('front.favorites') }}">

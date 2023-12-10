@@ -26,6 +26,14 @@ class ProfileController extends Controller
     {
         return view('auth::front-end.profile.my-ads');
     }
+    public function marketRequest()
+    {
+        return view('auth::front-end.profile.market-requests');
+    }
+    public function licenceRequest()
+    {
+        return view('auth::front-end.profile.licence-requests');
+    }
     public function bids()
     {
         return view('auth::front-end.profile.my-bids');

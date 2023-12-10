@@ -64,6 +64,8 @@ Route::get('aqar/requests/{ad}', [FrontAdRequestController::class, 'show'])->nam
 
 Route::name('front.')->group(function () {
     Route::get('user/ad-ajax', [AdsUserController::class, 'ajax'])->name('user.ad.ajax')->middleware(['auth']);
+    Route::get('user/ad-marketing-ajax', [AdsUserController::class, 'AdMarketing'])->name('user.ad.marketing')->middleware(['auth']);
+    Route::get('user/ad-licence-ajax', [AdsUserController::class, 'AdLicence'])->name('user.ad.licence')->middleware(['auth']);
     Route::post('user/ad/{ad}/refresh', [AdsUserController::class, 'refresh'])->name('user.ad.refresh')->middleware(['auth']);
     Route::post('user/ad/{ad}/active', [AdsUserController::class, 'active'])->name('user.ad.active')->middleware(['auth']);
     Route::post('user/ad/{ad}/unactive', [AdsUserController::class, 'unactive'])->name('user.ad.unactive')->middleware(['auth']);
