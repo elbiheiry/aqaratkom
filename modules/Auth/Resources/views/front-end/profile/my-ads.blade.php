@@ -31,151 +31,44 @@
 
                             <div class="addAdsData">
                                 <ul class="nav nav-pills" id="pills-tab" role="tablist">
-                                    <li class="nav-item" role="presentation">
+                                    {{-- <li class="nav-item" role="presentation">
                                         <button class="nav-link active" id="pills-review-tab" data-bs-toggle="pill"
                                             data-bs-target="#pills-review" type="button" role="tab"
                                             aria-controls="pills-review" aria-selected="true"
                                             onclick="currentTab('pending')">
                                             قيد المراجعة
                                         </button>
-                                    </li>
+                                    </li> --}}
                                     <li class="nav-item" role="presentation">
-                                        <button class="nav-link" id="pills-accept-tab" data-bs-toggle="pill"
+                                        <button class="nav-link active" id="pills-accept-tab" data-bs-toggle="pill"
                                             data-bs-target="#pills-accept" type="button" role="tab"
                                             aria-controls="pills-accept" aria-selected="false"
                                             onclick="currentTab('approved')">
-                                            المقبولة
+                                            الإعلانات المفعلة
                                         </button>
                                     </li>
-                                    <li class="nav-item" role="presentation">
+                                    {{-- <li class="nav-item" role="presentation">
                                         <button class="nav-link" id="pills-refused-tab" data-bs-toggle="pill"
                                             data-bs-target="#pills-refused" type="button" role="tab"
                                             aria-controls="pills-refused" aria-selected="false"
-                                            onclick="currentTab('cancelled')">
-                                            المرفوضه
+                                            onclick="currentTab('closed')">
+                                            الاعلانات الغير مفعله
                                         </button>
-                                    </li>
+                                    </li> --}}
                                     <li class="nav-item" role="presentation">
                                         <button class="nav-link" id="pills-closed-tab" data-bs-toggle="pill"
                                             data-bs-target="#pills-closed" type="button" role="tab"
                                             aria-controls="pills-closed" aria-selected="false"
                                             onclick="currentTab('closed')">
-                                            المغلقة
+                                            الاعلانات الغير مفعله
                                         </button>
                                     </li>
                                 </ul>
                                 <div class="tab-content" id="pills-tabContent">
-                                    <div class="tab-pane fade show active" id="pills-review" role="tabpanel"
-                                        aria-labelledby="pills-review-tab">
-                                        <div class="ads-filter" id="pending-ads">
-                                            <div class="row">
 
-                                            </div>
-                                            <div id="loader" class="skeleton-loader">
-                                                <div class="skeleton-card">
-                                                    <div class="all">
-                                                        <div class="parent d-flex">
-                                                            <figure class="photo">
-                                                                <a href="#">
-                                                                    <img src="">
-                                                                </a>
-                                                            </figure>
-                                                            <div class="info">
-                                                                <p class="title">
-                                                                    <a href="#">
-
-                                                                    </a>
-                                                                </p>
-                                                                <p class="sub-title">
-                                                                </p>
-                                                                <div class="row">
-                                                                    <div class="col-md-6">
-                                                                        <div class="amount">
-                                                                            <span></span>
-                                                                        </div>
-                                                                    </div>
-                                                                    <div class="col-md-6">
-                                                                        <div class="amount">
-                                                                            <span></span>
-                                                                        </div>
-                                                                    </div>
-                                                                    <div class="col-md-6">
-                                                                        <div class="amount">
-                                                                            <span></span>
-                                                                        </div>
-                                                                    </div>
-                                                                    <div class="col-md-6">
-                                                                        <div class="amount">
-                                                                            <span></span>
-                                                                        </div>
-                                                                    </div>
-                                                                    <div class="col-md-12">
-                                                                        <div class="price">
-                                                                            <p></p>
-                                                                        </div>
-                                                                    </div>
-                                                                </div>
-                                                            </div>
-                                                        </div>
-                                                        <button>تحديث</button>
-                                                    </div>
-                                                </div>
-
-                                                <div class="skeleton-card">
-                                                    <div class="all">
-                                                        <div class="parent d-flex">
-                                                            <figure class="photo">
-                                                                <a href="#">
-                                                                    <img src="">
-                                                                </a>
-                                                            </figure>
-                                                            <div class="info">
-                                                                <p class="title">
-                                                                    <a href="#">
-
-                                                                    </a>
-                                                                </p>
-                                                                <p class="sub-title">
-                                                                </p>
-                                                                <div class="row">
-                                                                    <div class="col-md-6">
-                                                                        <div class="amount">
-                                                                            <span></span>
-                                                                        </div>
-                                                                    </div>
-                                                                    <div class="col-md-6">
-                                                                        <div class="amount">
-                                                                            <span></span>
-                                                                        </div>
-                                                                    </div>
-                                                                    <div class="col-md-6">
-                                                                        <div class="amount">
-                                                                            <span></span>
-                                                                        </div>
-                                                                    </div>
-                                                                    <div class="col-md-6">
-                                                                        <div class="amount">
-                                                                            <span></span>
-                                                                        </div>
-                                                                    </div>
-                                                                    <div class="col-md-12">
-                                                                        <div class="price">
-                                                                            <p></p>
-                                                                        </div>
-                                                                    </div>
-                                                                </div>
-                                                            </div>
-                                                        </div>
-                                                        <button>تحديث</button>
-                                                    </div>
-                                                </div>
-
-                                            </div>
-                                        </div>
-                                    </div>
-                                    <div class="tab-pane fade" id="pills-accept" role="tabpanel"
+                                    <div class="tab-pane fade show active" id="pills-accept" role="tabpanel"
                                         aria-labelledby="pills-accept-tab">
-                                        <div class="ads-filter" id="approved-ads">
+                                        <div class="featured-aqars" id="approved-ads">
                                             <div class="row">
 
                                             </div>
@@ -225,7 +118,7 @@
                                                                 </div>
                                                             </div>
                                                         </div>
-                                                        <button>تحديث</button>
+
                                                     </div>
                                                 </div>
 
@@ -274,124 +167,17 @@
                                                                 </div>
                                                             </div>
                                                         </div>
-                                                        <button>تحديث</button>
+
                                                     </div>
                                                 </div>
 
                                             </div>
                                         </div>
                                     </div>
-                                    <div class="tab-pane fade" id="pills-refused" role="tabpanel"
-                                        aria-labelledby="pills-refused-tab">
-                                        <div class="ads-filter" id="cancelled-ads">
-                                            <div class="row">
 
-                                            </div>
-                                            <div id="loader" class="skeleton-loader">
-                                                <div class="skeleton-card">
-                                                    <div class="all">
-                                                        <div class="parent d-flex">
-                                                            <figure class="photo">
-                                                                <a href="#">
-                                                                    <img src="">
-                                                                </a>
-                                                            </figure>
-                                                            <div class="info">
-                                                                <p class="title">
-                                                                    <a href="#">
-
-                                                                    </a>
-                                                                </p>
-                                                                <p class="sub-title">
-                                                                </p>
-                                                                <div class="row">
-                                                                    <div class="col-md-6">
-                                                                        <div class="amount">
-                                                                            <span></span>
-                                                                        </div>
-                                                                    </div>
-                                                                    <div class="col-md-6">
-                                                                        <div class="amount">
-                                                                            <span></span>
-                                                                        </div>
-                                                                    </div>
-                                                                    <div class="col-md-6">
-                                                                        <div class="amount">
-                                                                            <span></span>
-                                                                        </div>
-                                                                    </div>
-                                                                    <div class="col-md-6">
-                                                                        <div class="amount">
-                                                                            <span></span>
-                                                                        </div>
-                                                                    </div>
-                                                                    <div class="col-md-12">
-                                                                        <div class="price">
-                                                                            <p></p>
-                                                                        </div>
-                                                                    </div>
-                                                                </div>
-                                                            </div>
-                                                        </div>
-                                                        <button>تحديث</button>
-                                                    </div>
-                                                </div>
-
-                                                <div class="skeleton-card">
-                                                    <div class="all">
-                                                        <div class="parent d-flex">
-                                                            <figure class="photo">
-                                                                <a href="#">
-                                                                    <img src="">
-                                                                </a>
-                                                            </figure>
-                                                            <div class="info">
-                                                                <p class="title">
-                                                                    <a href="#">
-
-                                                                    </a>
-                                                                </p>
-                                                                <p class="sub-title">
-                                                                </p>
-                                                                <div class="row">
-                                                                    <div class="col-md-6">
-                                                                        <div class="amount">
-                                                                            <span></span>
-                                                                        </div>
-                                                                    </div>
-                                                                    <div class="col-md-6">
-                                                                        <div class="amount">
-                                                                            <span></span>
-                                                                        </div>
-                                                                    </div>
-                                                                    <div class="col-md-6">
-                                                                        <div class="amount">
-                                                                            <span></span>
-                                                                        </div>
-                                                                    </div>
-                                                                    <div class="col-md-6">
-                                                                        <div class="amount">
-                                                                            <span></span>
-                                                                        </div>
-                                                                    </div>
-                                                                    <div class="col-md-12">
-                                                                        <div class="price">
-                                                                            <p></p>
-                                                                        </div>
-                                                                    </div>
-                                                                </div>
-                                                            </div>
-                                                        </div>
-                                                        <button>تحديث</button>
-                                                    </div>
-                                                </div>
-
-                                            </div>
-                                        </div>
-                                    </div>
                                     <div class="tab-pane fade" id="pills-closed" role="tabpanel"
                                         aria-labelledby="pills-closed-tab">
-                                        <div class="ads-filter" id="closed-ads">
+                                        <div class="featured-aqars" id="closed-ads">
                                             <div class="row">
 
                                             </div>
@@ -441,7 +227,7 @@
                                                                 </div>
                                                             </div>
                                                         </div>
-                                                        <button>تحديث</button>
+
                                                     </div>
                                                 </div>
 
@@ -490,7 +276,7 @@
                                                                 </div>
                                                             </div>
                                                         </div>
-                                                        <button>تحديث</button>
+
                                                     </div>
                                                 </div>
 
@@ -507,6 +293,67 @@
         </div>
 
     </section>
+    <!-- Modal ad-highlight -->
+    <div class="modal fade" id="highlight" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header modal-header-marketing header-highlight">
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close">
+                        <i class="fa-solid fa-xmark"></i>
+                    </button>
+                    <h2 class="text-center">تميز اللأعلان</h2>
+                </div>
+                <div class="modal-body modal-marcketing modal-hightlight">
+                    <div class="form-check">
+                        <input class="form-check-input" type="radio" name="flexRadioDefault" id="flexRadioDefault1">
+                        <label class="form-check-label" for="flexRadioDefault1">
+                            <div class="parent d-flex">
+                                <div class="title">
+                                    <h2>إعلان مميز لمدة 7 يوم</h2>
+                                </div>
+                                <div class="price">
+                                    <p>99 &nbsp; ر.س</p>
+                                </div>
+                            </div>
+                        </label>
+                    </div>
+                    <div class="form-check">
+                        <input class="form-check-input" type="radio" name="flexRadioDefault" id="flexRadioDefault2">
+                        <label class="form-check-label" for="flexRadioDefault2">
+                            <div class="parent d-flex">
+                                <div class="title">
+                                    <h2>إعلان مميز لمدة 15 يوم</h2>
+                                </div>
+                                <div class="price">
+                                    <p>175 &nbsp; ر.س</p>
+
+                                </div>
+                            </div>
+                        </label>
+                    </div>
+                    <div class="form-check">
+                        <input class="form-check-input" type="radio" name="flexRadioDefault" id="flexRadioDefault3">
+                        <label class="form-check-label" for="flexRadioDefault3">
+                            <div class="parent d-flex">
+                                <div class="title">
+                                    <h2>إعلان مميز لمدة 30 يوم</h2>
+                                </div>
+                                <div class="price">
+                                    <p>270 &nbsp; ر.س</p>
+
+                                </div>
+                            </div>
+                        </label>
+                    </div>
+                    <p class="words">
+                        للإشتراك في باقات عقاراتكم المميزة
+                        <a href="#">إضغط هنا</a>
+                    </p>
+                    <button type="submit">إتمام الدفع</button>
+                </div>
+            </div>
+        </div>
+    </div>
 @endsection
 
 
@@ -519,23 +366,11 @@
             `<div class="d-flex justify-content-center load-container"><button class="load-btn" onclick="getAds()">اظهر المزيد</button></div>`
         //    pending,approved,cancelled,closed
         const data = {
-            pending: {
-                currentPage: 1,
-                container: document.querySelector('#pending-ads .row'),
-                hasMorePages: false,
-                skeletonLoader: document.querySelector('#pending-ads .skeleton-loader'),
-            },
             approved: {
                 currentPage: 1,
                 container: document.querySelector('#approved-ads .row'),
                 hasMorePages: false,
                 skeletonLoader: document.querySelector('#approved-ads .skeleton-loader'),
-            },
-            cancelled: {
-                currentPage: 1,
-                container: document.querySelector('#cancelled-ads .row'),
-                hasMorePages: false,
-                skeletonLoader: document.querySelector('#cancelled-ads .skeleton-loader'),
             },
             closed: {
                 currentPage: 1,
