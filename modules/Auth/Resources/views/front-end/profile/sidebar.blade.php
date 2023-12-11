@@ -186,15 +186,17 @@
                                 </a>
                             </li>
                             <li class="nav-item" role="presentation">
-                                <a class="nav-link {{ request()->routeIs('front.user.ad.marketing') ? 'active' : '' }}"
-                                    href="{{ route('front.user.ad.marketing') }}">
+
+                                <a href="{{ route('front.profile.marketRequest') }}"
+                                    class="nav-link {{ request()->routeIs('front.profile.marketRequest') ? 'active' : '' }}">
                                     <img src="{{ asset('front-end/images/icons/market.svg') }}">
                                     طلبات التسويق
                                 </a>
                             </li>
                             <li class="nav-item" role="presentation">
-                                <a href="{{ route('front.user.ad.licence') }}"
-                                    class="nav-link {{ request()->routeIs('front.user.ad.licence') ? 'active' : '' }}">
+
+                                <a href="{{ route('front.profile.licenceRequest') }}"
+                                    class="nav-link {{ request()->routeIs('front.profile.licenceRequest') ? 'active' : '' }}">
                                     <img src="{{ asset('front-end/images/icons/Group 44609.svg') }}">
                                     طلبات الترخيص بواسطة عقارتكم
                                 </a>
