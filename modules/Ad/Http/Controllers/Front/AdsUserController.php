@@ -36,6 +36,24 @@ class AdsUserController extends Controller
             'has_more' => $ads->hasMorePages(),
         ]);
     }
+    public function AdMarketing(AdFilterRequest $request)
+    {
+        $ads = $this->adService->getUserAdMarketing(auth()->id(), $request->get('status'));
+
+        return response()->json([
+            'data' =>  view('ad::front.user.ads-container', compact('ads'))->render(),
+            'has_more' => $ads->hasMorePages(),
+        ]);
+    }
+    public function AdLicence(AdFilterRequest $request)
+    {
+        $ads = $this->adService->getUserLicenseAds(auth()->id(), $request->get('status'));
+
+        return response()->json([
+            'data' =>  view('ad::front.user.ads-container', compact('ads'))->render(),
+            'has_more' => $ads->hasMorePages(),
+        ]);
+    }
     /**
      * Display a listing of the resource.
      * @return Renderable

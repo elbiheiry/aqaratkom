@@ -13,7 +13,7 @@ use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\DB;
 use Modules\Ad\DataTransferObject\AdDto;
 use Modules\Ad\Entities\Ad;
-
+use Modules\Ad\Entities\AdRequest;
 use Modules\Ad\Enums\AdStatusEnum;
 use Modules\Estate\Sort\Age as SortAge;
 use Modules\Estate\Sort\Area as SortArea;
@@ -439,6 +439,7 @@ class AdService
             ->thenReturn()
             ->paginate(15);
     }
+    
     public function getUserLicenseAds(int $userID, string $status)
     {
         return Ad::select(['estate_id', 'uuid', 'ads.type', 'views', 'accepted_at', 'price', 'is_dependable', 'is_featured', 'status', 'ad_type_id', 'instrument_number', 'advertiser_relation', 'is_license_request', 'license_number'])
