@@ -16,6 +16,8 @@ class TakamolatService
             "X-IBM-Client-Secret" => \config('takamolat.client_secret'),
         ])
             ->get($link . '/v1/brokerage/AdvertisementValidator?adLicenseNumber=' . $licenceNumber . '&advertiserId=' . $advertiserId . '&idType=' . $idType)->json();
+        \dump($response);
+        dd($response->json());
         if ($response->successful()) {
             $data = $response->json();
         }

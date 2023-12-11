@@ -475,3 +475,6 @@ Route::get('test-fcm', function () {
 });
 
 Route::get('login-nafath', LoginNafathController::class)->name('nafath-login');
+Route::get('test-takamalot', function () {
+    TakamolatService::createRequest('7100000031', '1034758704', 1);
+});
