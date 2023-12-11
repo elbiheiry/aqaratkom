@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\HomeController;
+use App\Http\Controllers\TakamolatController;
 use Illuminate\Http\Request;
 use Illuminate\Support\Arr;
 use Illuminate\Support\Facades\Cache;
@@ -164,3 +165,5 @@ Route::get('/v1/ad-relations', function () {
         ]
     ]);
 });
+
+Route::post('/v1/check-estate', TakamolatController::class);
