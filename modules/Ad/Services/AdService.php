@@ -56,6 +56,9 @@ class AdService
                         // 'is_dependable' => true,
                         'accepted_at' => now(),
                         'status' => 'approved',
+                        'license_number' => request()->get('license_number'),
+                        'is_licensed' => true,
+                        'is_request' => false,
                         // 'is_license_request' => $is_license_request == true ? 1 : 0,
                         ...$adDto->toArray()
                     ]
@@ -439,7 +442,7 @@ class AdService
             ->thenReturn()
             ->paginate(15);
     }
-    
+
     public function getUserLicenseAds(int $userID, string $status)
     {
         return Ad::select(['estate_id', 'uuid', 'ads.type', 'views', 'accepted_at', 'price', 'is_dependable', 'is_featured', 'status', 'ad_type_id', 'instrument_number', 'advertiser_relation', 'is_license_request', 'license_number'])

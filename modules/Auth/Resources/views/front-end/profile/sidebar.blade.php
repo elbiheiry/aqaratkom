@@ -186,6 +186,7 @@
                                 </a>
                             </li>
                             <li class="nav-item" role="presentation">
+
                                 <a href="{{ route('front.profile.marketRequest') }}"
                                     class="nav-link {{ request()->routeIs('front.profile.marketRequest') ? 'active' : '' }}">
                                     <img src="{{ asset('front-end/images/icons/market.svg') }}">
@@ -193,6 +194,7 @@
                                 </a>
                             </li>
                             <li class="nav-item" role="presentation">
+
                                 <a href="{{ route('front.profile.licenceRequest') }}"
                                     class="nav-link {{ request()->routeIs('front.profile.licenceRequest') ? 'active' : '' }}">
                                     <img src="{{ asset('front-end/images/icons/Group 44609.svg') }}">
