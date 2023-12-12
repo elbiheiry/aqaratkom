@@ -23,6 +23,7 @@ use Modules\Ad\Http\Controllers\Admin\AdVisitController;
 use Modules\Ad\Http\Controllers\Front\AdRequestController as FrontAdRequestController;
 use Modules\Ad\Http\Controllers\Front\AdsUserController;
 use Modules\Ad\Http\Controllers\Front\AdsController;
+use Modules\Ad\Http\Controllers\Front\CheckLicenseController;
 
 Route::prefix('dashboard')->name('dashboard.')
     ->middleware(['auth', 'role:admin', 'permission:manage-ads'])
@@ -63,6 +64,8 @@ Route::get('aqar/requests', [FrontAdRequestController::class, 'index'])->name('f
 Route::get('aqar/requests/{ad}', [FrontAdRequestController::class, 'show'])->name('front.aqar.requests.show');
 
 Route::name('front.')->group(function () {
+    Route::get('user/check-license', [CheckLicenseController::class, 'showForm'])->name('user.check-license.show-form');
+    Route::post('user/check-license', [CheckLicenseController::class, 'showForm'])->name('user.check-license.store');
     Route::get('user/ad-ajax', [AdsUserController::class, 'ajax'])->name('user.ad.ajax')->middleware(['auth']);
     Route::get('user/ad-marketing-ajax', [AdsUserController::class, 'AdMarketing'])->name('user.ad.marketing')->middleware(['auth']);
     Route::get('user/ad-licence-ajax', [AdsUserController::class, 'AdLicence'])->name('user.ad.licence')->middleware(['auth']);
