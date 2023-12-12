@@ -31,7 +31,7 @@ class CheckLicenseController extends Controller
             $request->nationality_number,
             $request->nationality_type == 'marketer' ? 1 : 2
         );
-
+        dd($result);
         if ($result['success']) {
             session([
                 'license_number' => $request->license_number
