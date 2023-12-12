@@ -69,7 +69,8 @@ class AdsUserController extends Controller
      */
     public function create()
     {
-
+        if (!session()->has('license_number'))
+            return redirect()->route('front.user.check-license.show-form');
         $categories = Category::select(['id', 'name', 'is_building', 'is_price_per_meter'])->get();
         $cities = City::select(['id', 'name'])->get();
         return view('ad::front.create', compact('cities', 'categories'));
@@ -83,6 +84,8 @@ class AdsUserController extends Controller
      */
     public function store(AdStoreRequest $request)
     {
+        if (!session()->has('license_number'))
+            return redirect()->route('front.user.check-license.show-form');
         $media = [];
         foreach ($request->file('media') as $file) {
             $mediaDto = new MediaDto($file, 'media');
@@ -93,6 +96,10 @@ class AdsUserController extends Controller
             $request->get('details') ?? [],
             $media,
         );
+        $request->merge([
+            'license_number' => session('license_number')
+        ]);
+        session()->forget('license_number');
         $adDto = new AdDto($request->get('type'), $request->get('price'), auth()->user());
         $ad = $this->adService->createOrUpdate($adDto, $estateDto);
         return \redirect()->route('front.aqar.show', $ad->uuid);
