@@ -26,18 +26,21 @@ class CheckLicenseController extends Controller
      */
     public function store(AdMarketingLicenseRequest $request)
     {
-        $result = TakamolatService::createRequest(
-            $request->license_number,
-            $request->nationality_number,
-            $request->nationality_type == 'marketer' ? 1 : 2
-        );
-
-        if ($result['success']) {
-            session([
-                'license_number' => $request->license_number
-            ]);
-        } else {
-            return redirect()->back()->with('fail', $result['message']);
+        try {
+            $result = TakamolatService::createRequest(
+                $request->license_number,
+                $request->nationality_number,
+                $request->nationality_type == 'marketer' ? 1 : 2
+            );
+            if ($result['success']) {
+                session([
+                    'license_number' => $request->license_number
+                ]);
+            } else {
+                return redirect()->back()->with('fail', $result['message']);
+            }
+        } catch (\Throwable $th) {
+            return redirect()->back()->with('fail', __('messages.something_happened'));
         }
     }
 }

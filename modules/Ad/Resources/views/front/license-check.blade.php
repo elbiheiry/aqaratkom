@@ -21,12 +21,13 @@
     </section>
 
     <section class="addLicence">
-        @if (session('fail'))
-            <div class="alert alert-danger" role="alert">
-                {{ session('fail') }}
-            </div>
-        @endif
+
         <div class="container">
+            @if (session('fail'))
+                <div class="alert alert-danger" role="alert">
+                    {{ session('fail') }}
+                </div>
+            @endif
             <div class="row">
                 <div class="col-md-6 offset-md-3">
                     <div class="licence">
