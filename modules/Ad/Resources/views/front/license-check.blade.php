@@ -61,7 +61,8 @@
                                         <div class="first">
                                             <label>رقم هوية المعلن</label>
                                             <input type="number" name="nationality_number" class="form-control"
-                                                placeholder="الرجاء كتابة رقم الهوية" required>
+                                                placeholder="الرجاء كتابة رقم الهوية" required min="0"
+                                                pattern="[0-9]{10}">
                                             <div class="invalid-feedback">
                                                 @error('nationality_number')
                                                     {{ $errors->first('nationality_number') }}
@@ -72,7 +73,7 @@
                                         <div class="first">
                                             <label>رقم ترخيص الإعلان</label>
                                             <input type="number" name="license_number" class="form-control"
-                                                placeholder="الرجاء كتابة الرقم" required>
+                                                placeholder="الرجاء كتابة الرقم" required pattern="[0-9]{10}">
                                             <div class="invalid-feedback">
                                                 @error('license_number')
                                                     {{ $errors->first('license_number') }}
@@ -90,7 +91,7 @@
                                         <div class="first">
                                             <label>رقم رخصة المنشاة</label>
                                             <input type="number" name="nationality_number" class="form-control"
-                                                placeholder="رقم رخصة المنشاة" required>
+                                                placeholder="رقم رخصة المنشاة" required pattern="[0-9]{10}">
                                             <div class="invalid-feedback">
                                                 @error('nationality_number')
                                                     {{ $errors->first('nationality_number') }}
@@ -100,7 +101,7 @@
                                         <div class="first">
                                             <label>رقم ترخيص الإعلان</label>
                                             <input type="number" name="license_number" class="form-control"
-                                                placeholder="الرجاء كتابة الرقم" required>
+                                                placeholder="الرجاء كتابة الرقم" required pattern="[0-9]{10}">
                                             <div class="invalid-feedback">
                                                 @error('license_number')
                                                     {{ $errors->first('license_number') }}
