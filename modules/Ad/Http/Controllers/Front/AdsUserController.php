@@ -99,6 +99,7 @@ class AdsUserController extends Controller
         $request->merge([
             'license_number' => session('license_number')
         ]);
+        session()->forget('license_number');
         $adDto = new AdDto($request->get('type'), $request->get('price'), auth()->user());
         $ad = $this->adService->createOrUpdate($adDto, $estateDto);
         return \redirect()->route('front.aqar.show', $ad->uuid);
