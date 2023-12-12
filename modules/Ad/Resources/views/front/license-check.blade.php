@@ -6,7 +6,7 @@
         <div class="container">
             <ul class="d-flex">
                 <li>
-                    <a href="index.html">الرئسية</a>
+                    <a href="{{ route('front.index') }}">الرئسية</a>
                 </li>
                 <span>></span>
                 &nbsp;
@@ -60,12 +60,23 @@
                                         <div class="first">
                                             <label>رقم هوية المعلن</label>
                                             <input type="number" name="nationality_number" class="form-control"
-                                                placeholder="الرجاء كتابة رقم الهوية">
+                                                placeholder="الرجاء كتابة رقم الهوية" required>
+                                            <div class="invalid-feedback">
+                                                @error('nationality_number')
+                                                    {{ $errors->first('nationality_number') }}
+                                                @enderror
+                                            </div>
+
                                         </div>
                                         <div class="first">
                                             <label>رقم ترخيص الإعلان</label>
                                             <input type="number" name="license_number" class="form-control"
-                                                placeholder="الرجاء كتابة الرقم">
+                                                placeholder="الرجاء كتابة الرقم" required>
+                                            <div class="invalid-feedback">
+                                                @error('license_number')
+                                                    {{ $errors->first('license_number') }}
+                                                @enderror
+                                            </div>
                                         </div>
                                         @csrf
                                         <input type="hidden" name="nationality_type" value="marketer" />
@@ -78,12 +89,22 @@
                                         <div class="first">
                                             <label>رقم رخصة المنشاة</label>
                                             <input type="number" name="nationality_number" class="form-control"
-                                                placeholder="رقم رخصة المنشاة">
+                                                placeholder="رقم رخصة المنشاة" required>
+                                            <div class="invalid-feedback">
+                                                @error('nationality_number')
+                                                    {{ $errors->first('nationality_number') }}
+                                                @enderror
+                                            </div>
                                         </div>
                                         <div class="first">
                                             <label>رقم ترخيص الإعلان</label>
                                             <input type="number" name="license_number" class="form-control"
-                                                placeholder="الرجاء كتابة الرقم">
+                                                placeholder="الرجاء كتابة الرقم" required>
+                                            <div class="invalid-feedback">
+                                                @error('license_number')
+                                                    {{ $errors->first('license_number') }}
+                                                @enderror
+                                            </div>
                                         </div>
                                         <input type="hidden" name="nationality_type" value="company" />
                                         <button type="submit" class="continue">استمرار</button>
