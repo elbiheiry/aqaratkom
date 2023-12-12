@@ -36,6 +36,7 @@ class CheckLicenseController extends Controller
                 session([
                     'license_number' => $request->license_number
                 ]);
+                return \redirect()->to(route('front.ad.create'));
             } else {
                 return redirect()->back()->with('fail', $result['message']);
             }
