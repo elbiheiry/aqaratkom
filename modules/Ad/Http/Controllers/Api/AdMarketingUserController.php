@@ -4,6 +4,7 @@ namespace Modules\Ad\Http\Controllers\Api;
 
 use App\Exceptions\AdMediaMustBeAddedException;
 use App\Helpers\JsonResponseMessages;
+use App\Services\TakamolatService;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
 use Illuminate\Routing\Controller;
@@ -94,11 +95,23 @@ class AdMarketingUserController extends Controller
         //validate with api of ministry of housing
         \abort_if($ad->user_id != auth()->id(), 404);
         abort_if(!$ad->is_request, 422, __('messages.is_not_marketing_request'));
-        $ad->update([
-            'license_number' => $request->get('license_number'),
-            'is_licensed' => true,
-            'is_request' => false,
-        ]);
-        return JsonResponseMessages::updated();
+
+        $result = TakamolatService::createRequest(
+            $request->license_number,
+            $request->nationality_number,
+            $request->nationality_type == 'marketer' ? 1 : 2
+        );
+        if ($result['success']) {
+            $ad->update([
+                'license_number' => $request->get('license_number'),
+                'is_licensed' => true,
+                'is_request' => false,
+            ]);
+            return JsonResponseMessages::updated();
+        } else {
+            return \response()->json([
+                'message' => $result['message']
+            ]);
+        }
     }
 }
