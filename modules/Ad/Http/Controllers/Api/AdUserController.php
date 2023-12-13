@@ -74,16 +74,16 @@ class AdUserController extends Controller
      */
     public function store(AdRequest $request)
     {
-        $result = TakamolatService::createRequest(
-            $request->license_number,
-            $request->nationality_number,
-            $request->nationality_type == 'marketer' ? 1 : 2
-        );
-        if (!$result['success']) {
-            return \response()->json([
-                'message' => $result['message']
-            ]);
-        }
+        // $result = TakamolatService::createRequest(
+        //     $request->license_number,
+        //     $request->nationality_number,
+        //     $request->nationality_type == 'marketer' ? 1 : 2
+        // );
+        // if (!$result['success']) {
+        //     return \response()->json([
+        //         'message' => $result['message']
+        //     ]);
+        // }
         // \abort_if(auth()->user()->type == 'customer', 422, __('messages.user_is_not_allowed_to_add_ad'));
         $adDto = new AdDto(
             $request->get('type'),

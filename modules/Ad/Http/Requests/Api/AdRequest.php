@@ -37,9 +37,9 @@ class AdRequest extends FormRequest
             // 'is_license_request' => 'required|boolean',
             'instrument_number' => 'nullable|numeric',
             'advertiser_relation' => 'nullable|string|in:owner,agent,marketer',
-            'license_number' => 'required|numeric|min:0',
-            'nationality_type' => 'required|in:marketer,company',
-            'nationality_number' => 'required|numeric|min:0',
+            // 'license_number' => 'required|numeric|min:0',
+            // 'nationality_type' => 'required|in:marketer,company',
+            // 'nationality_number' => 'required|numeric|min:0',
             // 'license_number' => [Rule::requiredIf(function () {
             //     return \in_array('ad', \request()->segments()) !== false;
             // }), 'numeric'],
