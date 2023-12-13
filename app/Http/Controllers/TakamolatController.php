@@ -16,10 +16,11 @@ class TakamolatController extends Controller
      */
     public function __invoke(EstateCheckRequest $request)
     {
+
         $response = TakamolatService::createRequest(
-            $request->ad_license_number,
-            $request->national_id,
-            $request->id_type == 'marketer' ? 1 : 2
+            $request->license_number,
+            $request->nationality_number,
+            $request->nationality_type == 'marketer' ? 1 : 2
         );
         if ($response) {
             return response()->json($response);

@@ -24,9 +24,9 @@ class EstateCheckRequest extends FormRequest
     public function rules()
     {
         return [
-            'ad_license_number' => 'required|digits:10',
-            'national_id' => 'required|digits:10',
-            'id_type' => 'required|in:1,2',
+            'license_number' => 'required|digits:10',
+            'nationality_number' => 'required|digits:10',
+            'nationality_type' => 'required|in:1,2',
         ];
     }
 }
