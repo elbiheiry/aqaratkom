@@ -22,12 +22,12 @@ class TakamolatController extends Controller
             $request->nationality_number,
             $request->nationality_type == 'marketer' ? 1 : 2
         );
-        if ($response) {
+        if (!is_null($response)) {
             return response()->json($response);
         }
         return response()->json([
             'success' => false,
             'message' => 'حدث خطأ ما',
-        ]);
+        ], 400);
     }
 }
