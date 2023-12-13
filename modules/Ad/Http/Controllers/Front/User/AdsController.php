@@ -70,11 +70,10 @@ class AdsController extends Controller
      */
     public function create()
     {
-        ValidationService::validateAddingAds();
+        ValidationService::validateStep('licensed-ad');
         //check on package , count of ads free and type of user
+        ValidationService::validateAddingAds();
         ValidationService::hasLicenseNumber();
-        // if (!session()->has('license_number'))
-        //     return redirect()->route('front.user.check-license.show-form');
         $categories = Category::select(['id', 'name', 'is_building', 'is_price_per_meter'])->get();
         $cities = City::select(['id', 'name'])->get();
         return view('ad::front.create', compact('cities', 'categories'));
@@ -88,10 +87,10 @@ class AdsController extends Controller
      */
     public function store(AdStoreRequest $request)
     {
-        if (!session()->has('ad_type') && session('ad_type') != 'licensed-ad')
-            return redirect()->route('front.user.ad-steps.show-form');
-        if (!session()->has('license_number'))
-            return redirect()->route('front.user.check-license.show-form');
+        ValidationService::validateStep('licensed-ad');
+        //check on package , count of ads free and type of user
+        ValidationService::validateAddingAds();
+        ValidationService::hasLicenseNumber();
         $media = [];
         foreach ($request->file('media') as $file) {
             $mediaDto = new MediaDto($file, 'media');

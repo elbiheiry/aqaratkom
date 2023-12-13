@@ -25,6 +25,8 @@ use Modules\Ad\Http\Controllers\Front\User\AdsController as UserAdsController;
 use Modules\Ad\Http\Controllers\Front\AdsController;
 use Modules\Ad\Http\Controllers\Front\AdStepController;
 use Modules\Ad\Http\Controllers\Front\CheckLicenseController;
+use Modules\Ad\Http\Controllers\Front\User\AdLicenseController;
+use Modules\Ad\Http\Controllers\Front\User\AdMarketingController as UserAdMarketingController;
 
 Route::prefix('dashboard')->name('dashboard.')
     ->middleware(['auth', 'role:admin', 'permission:manage-ads'])
@@ -78,4 +80,6 @@ Route::name('front.')->group(function () {
     Route::delete('user/media/{media}', [UserAdsController::class, 'destroyMedia'])->name('user.ad.media.destroy')->middleware(['auth']);
     Route::get('user/ad-steps', [AdStepController::class, "showForm"])->name('user.ad-steps.show-form')->middleware(['auth']);
     Route::post('user/ad-steps', [AdStepController::class, "redirect"])->name('user.ad-steps.redirect')->middleware(['auth']);
+    Route::resource('ad-marketing', UserAdMarketingController::class)->only(['create', 'store'])->middleware(['auth']);
+    Route::resource('license-request', AdLicenseController::class)->only(['create', 'store'])->middleware(['auth']);
 });

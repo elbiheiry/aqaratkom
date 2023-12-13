@@ -15,6 +15,8 @@ use Modules\Ad\DataTransferObject\AdDto;
 use Modules\Ad\Entities\Ad;
 use Modules\Ad\Entities\AdRequest;
 use Modules\Ad\Enums\AdStatusEnum;
+use Modules\Coupon\Entities\Coupon;
+use Modules\Coupon\Services\CouponService;
 use Modules\Estate\Sort\Age as SortAge;
 use Modules\Estate\Sort\Area as SortArea;
 use Modules\Estate\Sort\Price;
@@ -35,8 +37,13 @@ use Modules\Estate\Filters\Type;
 use Modules\Estate\Services\EstateService;
 use Modules\Estate\Filters\Search;
 use Modules\Package\Enums\PackageFeatureTypeEnum;
+use Modules\Setting\Services\SettingsService;
 use Modules\Subscription\Services\Features\IncrementFeatureUsageHandler;
 use Modules\Subscription\Services\SubscriptionService;
+use Modules\Transaction\DTO\PaymentAmountDTO;
+use Modules\Transaction\DTO\PaymentDTO;
+use Modules\Transaction\Enums\PaymentTypeEnum;
+use Modules\Transaction\Services\PaymentService;
 
 class AdService
 {
@@ -132,42 +139,6 @@ class AdService
                 // $ad->status = 'pending';
                 $ad->views = 0;
                 return $ad;
-                // if ($status == 'pending') {
-                //     request()->validate([
-                //         'payment_method' => 'required|numeric',
-                //         'coupon' => 'nullable|string|min:3|max:255',
-                //     ]);
-                //     $paymentService = new PaymentService();
-                //     $userType = auth()->user()->type;
-                //     $licensePriceKey = match ($userType) {
-                //         'user' => 'ad-license-price',
-                //         'marketer' => 'ad-license-marketer-price',
-                //         'company' => 'ad-license-company-price',
-                //     };
-                //     $price = floatval(SettingsService::getSingle('ad_license', $licensePriceKey)['value']);
-                //     if (request()->has('coupon')) {
-                //         $coupon = Coupon::where('code', request()->coupon)->first();
-                //         CouponService::validate($coupon);
-                //     }
-                //     $amountDto = new PaymentAmountDTO($price, request()->get('coupon'));
-                //     $paymentDto = new PaymentDTO(
-                //         auth()->user()->name,
-                //         auth()->user()->phone,
-                //         PaymentTypeEnum::AdvertisingLicense,
-                //         request()->payment_method,
-                //         $ad,
-                //         $amountDto,
-                //     );
-                //     return [
-                //         'url' => $paymentService->createLink($paymentDto),
-                //         'required_payment' => true,
-                //     ];
-                // }
-                // return [
-                //     'url' => '',
-                //     'required_payment' => false,
-                // ];
-                // $ad->accepted_at = null;
             } else {
                 $estate = $estateService->createOrUpdate($estateDto, $ad->estate);
                 $adDto->setEstateID($estate->id);
@@ -561,5 +532,37 @@ class AdService
                 'featured_at' => now(),
                 'featured_expires_at' => now()->addDays($days),
             ]);
+    }
+    public function payFees(Ad $ad)
+    {
+        $this->isAdOwner($ad);
+        \abort_if($ad->status->value != 'pending', 404);
+
+        request()->validate([
+            'payment_method' => 'required|numeric',
+            'coupon' => 'nullable|string|min:3|max:255',
+        ]);
+        $paymentService = new PaymentService();
+        $userType = auth()->user()->type;
+        $licensePriceKey = match ($userType) {
+            'owner' => 'ad-license-price',
+            'marketer' => 'ad-license-marketer-price',
+            'company' => 'ad-license-company-price',
+        };
+        $price = floatval(SettingsService::getSingle('ad_license', $licensePriceKey)['value']);
+        if (request()->has('coupon')) {
+            $coupon = Coupon::where('code', request()->coupon)->first();
+            CouponService::validate($coupon);
+        }
+        $amountDto = new PaymentAmountDTO($price, request()->get('coupon'));
+        $paymentDto = new PaymentDTO(
+            auth()->user()->name,
+            auth()->user()->phone,
+            PaymentTypeEnum::AdvertisingLicense,
+            request()->payment_method,
+            $ad,
+            $amountDto,
+        );
+        return $paymentService->createLink($paymentDto);
     }
 }

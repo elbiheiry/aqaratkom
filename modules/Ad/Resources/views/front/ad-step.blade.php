@@ -45,7 +45,7 @@
                             <label class="form-check-label" for="flexRadioDefault2">
                                 <div class="parent d-flex">
                                     <div class="photo">
-                                        <img src="{{ asset('front-end/images/Group 44648.svg') }}">
+                                        <img src="{{ asset('front-end/images/Group 44733.png') }}">
                                     </div>
                                     <div class="info">
                                         <h2>اضافة اعلان (مع إصدار ترخيص)</h2>
@@ -61,7 +61,7 @@
                                 <label class="form-check-label" for="flexRadioDefault3">
                                     <div class="parent d-flex">
                                         <div class="photo">
-                                            <img src="{{ asset('front-end/images/Group 44648.svg') }}">
+                                            <img src="{{ asset('front-end/images/Group 44732.png') }}">
                                         </div>
                                         <div class="info">
                                             <h2>اضافة طلب تسويق</h2>

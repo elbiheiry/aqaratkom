@@ -22,11 +22,11 @@ class AdStepController extends Controller
         }
         if ($step == 2) {
             \session(['ad_type' => 'marketing-ad']);
-            return \redirect()->to(route('front.ad.create'));
+            return \redirect()->to(route('front.ad-marketing.create'));
         }
         if ($step == 3) {
-            \session(['ad_type' => 'estate-ad']);
-            return \redirect()->to(route('front.ad.create'));
+            \session(['ad_type' => 'license-request']);
+            return \redirect()->to(route('front.license-request.create'));
         }
         return redirect()->back();
     }

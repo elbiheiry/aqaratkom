@@ -2,6 +2,7 @@
 
 namespace Modules\Ad\Services;
 
+use App\Exceptions\NoChosenStepException;
 use App\Exceptions\NoLicenseNumberProvidedException;
 use Modules\Subscription\Services\SubscriptionService;
 
@@ -19,5 +20,11 @@ class ValidationService
     {
         if (!session()->has('license_number'))
             throw new NoLicenseNumberProvidedException();
+    }
+    public static function validateStep(string $key)
+    {
+        if (!session()->has('ad_type') || session('ad_type') != $key) {
+            throw new NoChosenStepException();
+        }
     }
 }
