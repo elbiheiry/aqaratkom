@@ -39,7 +39,7 @@ Route::prefix('dashboard')->name('dashboard.')
 Route::group(['middleware' => 'auth'], function () {
     Route::name('front.')->prefix('profile/')->group(function () {
         Route::get('packages', [FrontPackageController::class, 'index'])->name('profile.packages');
-        Route::get('/subscription' , [FrontPackageController::class, 'show'])->name('profile.subscribtion.show');
-        Route::get('/cancel-subscription' , [FrontPackageController::class, 'cancel'])->name('profile.subscribtion.cancel');
+        Route::get('/subscription', [FrontPackageController::class, 'show'])->name('profile.subscription.show');
+        Route::get('/cancel-subscription', [FrontPackageController::class, 'cancel'])->name('profile.subscription.cancel');
     });
 });

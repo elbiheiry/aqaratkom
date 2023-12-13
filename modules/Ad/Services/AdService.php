@@ -46,9 +46,9 @@ class AdService
         DB::transaction(function () use (&$ad, $estateDto, $adDto) {
             $estateService = new EstateService();
             if (is_null($ad)) {
-                // if (auth()->user()->free_ads == 0) {
-                //     subscriptionService::checkHasActiveSubscription();
-                // }
+                if (auth()->user()->free_ads == 0) {
+                    subscriptionService::checkHasActiveSubscription();
+                }
                 $estate = $estateService->createOrUpdate($estateDto);
                 $adDto->setEstateID($estate->id);
                 $ad = Ad::create(
@@ -65,18 +65,18 @@ class AdService
                 );
                 // $ad->status = 'pending';
                 $ad->views = 0;
-                // if (auth()->user()->free_ads == 0) {
-                //     $activeSubscription = SubscriptionService::getActiveSubscription();
-                //     if (auth()->user()->type != 'company')
-                //         $feature = $activeSubscription->getFeature(PackageFeatureTypeEnum::NormalAds);
-                //     else
-                //         $feature = $activeSubscription->getFeature(PackageFeatureTypeEnum::UnlimitedNormalAds);
-                //     $handler = new IncrementFeatureUsageHandler();
-                //     $handler->handle($feature, $ad);
-                // } else {
-                //     auth()->user()->free_ads--;
-                //     auth()->user()->save();
-                // }
+                if (auth()->user()->free_ads == 0) {
+                    $activeSubscription = SubscriptionService::getActiveSubscription();
+                    if (auth()->user()->type != 'company')
+                        $feature = $activeSubscription->getFeature(PackageFeatureTypeEnum::NormalAds);
+                    else
+                        $feature = $activeSubscription->getFeature(PackageFeatureTypeEnum::UnlimitedNormalAds);
+                    $handler = new IncrementFeatureUsageHandler();
+                    $handler->handle($feature, $ad);
+                } else {
+                    auth()->user()->free_ads--;
+                    auth()->user()->save();
+                }
                 // $ad->accepted_at = null;
             } else {
                 $estate = $estateService->createOrUpdate($estateDto, $ad->estate);

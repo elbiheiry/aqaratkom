@@ -86,4 +86,5 @@ return [
     'package_feature_not_found' => 'هذه الميزة غير موجودة',
     'you_are_not_authorized' => 'هذا الحساب غير موثق في الوقت الحالي',
     'mortgage_is_received' => 'تم استلام طلب التمويل بنجاح',
+    'no_license_number_provided' => 'لم يتم التحقق من رخصة الاعلان'
 ];
