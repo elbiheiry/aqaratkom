@@ -108,6 +108,7 @@
                                                 @enderror
                                             </div>
                                         </div>
+                                        @csrf
                                         <input type="hidden" name="nationality_type" value="company" />
                                         <button type="submit" class="continue">استمرار</button>
                                     </form>
