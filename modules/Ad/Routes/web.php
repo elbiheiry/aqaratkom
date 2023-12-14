@@ -64,8 +64,8 @@ Route::get('aqar/requests', [FrontAdRequestController::class, 'index'])->name('f
 Route::get('aqar/requests/{ad}', [FrontAdRequestController::class, 'show'])->name('front.aqar.requests.show');
 
 Route::name('front.')->group(function () {
-    Route::get('user/check-license', [CheckLicenseController::class, 'showForm'])->name('user.check-license.show-form');
-    Route::post('user/check-license', [CheckLicenseController::class, 'store'])->name('user.check-license.store');
+    Route::get('user/check-license', [CheckLicenseController::class, 'showForm'])->name('user.check-license.show-form')->middleware(['auth']);
+    Route::post('user/check-license', [CheckLicenseController::class, 'store'])->name('user.check-license.store')->middleware(['auth']);
     Route::get('user/ad-ajax', [AdsUserController::class, 'ajax'])->name('user.ad.ajax')->middleware(['auth']);
     Route::get('user/ad-marketing-ajax', [AdsUserController::class, 'AdMarketing'])->name('user.ad.marketing')->middleware(['auth']);
     Route::get('user/ad-licence-ajax', [AdsUserController::class, 'AdLicence'])->name('user.ad.licence')->middleware(['auth']);
