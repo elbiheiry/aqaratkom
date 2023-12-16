@@ -304,50 +304,25 @@
                     <h2 class="text-center">تميز اللأعلان</h2>
                 </div>
                 <div class="modal-body modal-marcketing modal-hightlight">
-                    <div class="form-check">
-                        <input class="form-check-input" type="radio" name="flexRadioDefault" id="flexRadioDefault1">
-                        <label class="form-check-label" for="flexRadioDefault1">
-                            <div class="parent d-flex">
-                                <div class="title">
-                                    <h2>إعلان مميز لمدة 7 يوم</h2>
+                    @foreach ($packages as $package)
+                        <div class="form-check">
+                            <input class="form-check-input" type="radio" name="flexRadioDefault" name="package_id"
+                                id="flexRadioDefault1" value="{{ $package->id }}">
+                            <label class="form-check-label" for="flexRadioDefault1">
+                                <div class="parent d-flex">
+                                    <div class="title">
+                                        <h2>{{ $package->title }}</h2>
+                                    </div>
+                                    <div class="price">
+                                        <p>{{ $package->price }} &nbsp; ر.س</p>
+                                    </div>
                                 </div>
-                                <div class="price">
-                                    <p>99 &nbsp; ر.س</p>
-                                </div>
-                            </div>
-                        </label>
-                    </div>
-                    <div class="form-check">
-                        <input class="form-check-input" type="radio" name="flexRadioDefault" id="flexRadioDefault2">
-                        <label class="form-check-label" for="flexRadioDefault2">
-                            <div class="parent d-flex">
-                                <div class="title">
-                                    <h2>إعلان مميز لمدة 15 يوم</h2>
-                                </div>
-                                <div class="price">
-                                    <p>175 &nbsp; ر.س</p>
-
-                                </div>
-                            </div>
-                        </label>
-                    </div>
-                    <div class="form-check">
-                        <input class="form-check-input" type="radio" name="flexRadioDefault" id="flexRadioDefault3">
-                        <label class="form-check-label" for="flexRadioDefault3">
-                            <div class="parent d-flex">
-                                <div class="title">
-                                    <h2>إعلان مميز لمدة 30 يوم</h2>
-                                </div>
-                                <div class="price">
-                                    <p>270 &nbsp; ر.س</p>
-
-                                </div>
-                            </div>
-                        </label>
-                    </div>
+                            </label>
+                        </div>
+                    @endforeach
                     <p class="words">
                         للإشتراك في باقات عقاراتكم المميزة
-                        <a href="#">إضغط هنا</a>
+                        <a href="{{ route('front.profile.packages') }}">إضغط هنا</a>
                     </p>
                     <button type="submit">إتمام الدفع</button>
                 </div>

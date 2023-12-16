@@ -45,14 +45,26 @@
 
                 <div class="ad-feat">
                     @if (request()->is('user/ad-licence-ajax'))
-                        <a href="order-rivision.html">
+                        <a href="{{ route('front.profile.licenceRequestState', ['ad' => $ad->uuid]) }}">
                             <img src="{{ asset('front-end/images/medal.svg') }}">
                             تفاصيل الطلب </a>
-                    @else
-                        <a href="#" data-bs-toggle="modal" data-bs-target="#highlight">
+                    @elseif (request()->is('user/ad-marketing-ajax'))
+                        <a href="{{ route('front.user.check-license.show-form') }}">
                             <img src="{{ asset('front-end/images/medal.svg') }}">
-                            تميز الإعلان
-                        </a>
+                            إضافة الترخيص </a>
+                    @else
+                        @if ($ad->is_featured)
+                            <a href="javascript:;">
+                                <img src="{{ asset('front-end/images/medal.svg') }}">
+                                إعلان مميز
+                            </a>
+                        @else
+                            <a href="#" data-bs-toggle="modal" data-bs-target="#highlight">
+                                <img src="{{ asset('front-end/images/medal.svg') }}">
+                                تميز الإعلان
+                            </a>
+                        @endif
+
                     @endif
                 </div>
 
