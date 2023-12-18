@@ -26,7 +26,7 @@ class TakamolatController extends Controller
         }
         return response()->json([
             'success' => false,
-            'message' => 'حدث خطأ ما',
+            'message' => __('messages.license_is_not_found'),
         ], 400);
     }
 }

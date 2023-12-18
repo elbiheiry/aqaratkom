@@ -3,6 +3,7 @@
 namespace Modules\Auth\Http\Requests\Api;
 
 use Illuminate\Foundation\Http\FormRequest;
+use Illuminate\Validation\Rule;
 
 class NafathLoginRequest extends FormRequest
 {
@@ -15,7 +16,11 @@ class NafathLoginRequest extends FormRequest
     {
         return [
             'national_number' => 'required|digits:10|exists:users,nationality_id',
-            'mobile_token' => 'nullable|string|min:3|max:255',
+            'mobile_token' => [
+                Rule::requiredIf(function () {
+                    return $this->get('source') != 'web';
+                }), 'string', 'min:3', 'max:255'
+            ],
         ];
     }
 
