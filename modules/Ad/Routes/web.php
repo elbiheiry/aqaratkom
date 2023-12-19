@@ -25,6 +25,7 @@ use Modules\Ad\Http\Controllers\Front\User\AdsController as UserAdsController;
 use Modules\Ad\Http\Controllers\Front\AdsController;
 use Modules\Ad\Http\Controllers\Front\AdStepController;
 use Modules\Ad\Http\Controllers\Front\CheckLicenseController;
+use Modules\Ad\Http\Controllers\Front\User\AddAdLicenseController;
 use Modules\Ad\Http\Controllers\Front\User\AdLicenseController;
 use Modules\Ad\Http\Controllers\Front\User\AdMarketingController as UserAdMarketingController;
 
@@ -83,5 +84,6 @@ Route::name('front.')->group(function () {
     Route::post('user/ad-steps', [AdStepController::class, "redirect"])->name('user.ad-steps.redirect')->middleware(['auth']);
     Route::resource('ad-marketing', UserAdMarketingController::class)->only(['create', 'store'])->middleware(['auth']);
     Route::resource('license-request', AdLicenseController::class)->only(['create', 'store'])->middleware(['auth']);
-
+    Route::get('/user/{ad}/add-license-number', [AddAdLicenseController::class, 'showForm'])->name('user.ad.add-license-number')->middleware(['auth']);
+    Route::post('/user/{ad}/add-license-number', [AddAdLicenseController::class, 'store'])->name('user.ad.add-license-number.store')->middleware(['auth']);
 });
