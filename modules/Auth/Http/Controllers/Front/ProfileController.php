@@ -5,6 +5,7 @@ namespace Modules\Auth\Http\Controllers\Front;
 use Illuminate\Contracts\Support\Renderable;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
+use Modules\Ad\Entities\Ad;
 use Modules\Auth\DataTransferObjects\ChangePasswordDTO;
 use Modules\Auth\DataTransferObjects\ChangeProfileDTO;
 use Modules\Auth\DataTransferObjects\ChangeProfileImageDTO;
@@ -15,6 +16,7 @@ use Modules\Auth\Http\Requests\Front\UpdateCompanyProfileRequest;
 use Modules\Auth\Http\Requests\Front\UpdateProfileRequest;
 use Modules\Auth\Services\AuthService;
 use Modules\City\Entities\City;
+use Modules\Package\Entities\AdFeaturePackage;
 
 class ProfileController extends Controller
 {
@@ -24,7 +26,8 @@ class ProfileController extends Controller
      */
     public function ads()
     {
-        return view('auth::front-end.profile.my-ads');
+        $packages = AdFeaturePackage::all()->where('type' , 'owner');
+        return view('auth::front-end.profile.my-ads' , compact('packages'));
     }
     public function marketRequest()
     {
@@ -33,6 +36,10 @@ class ProfileController extends Controller
     public function licenceRequest()
     {
         return view('auth::front-end.profile.licence-requests');
+    }
+    public function licenceRequestState(Ad $ad)
+    {
+        return view('auth::front-end.profile.licence-request-state' , ['ad' => $ad]);
     }
     public function bids()
     {

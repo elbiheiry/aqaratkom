@@ -185,7 +185,7 @@
                                     إعلاناتي
                                 </a>
                             </li>
-                            {{-- <li class="nav-item" role="presentation">
+                            <li class="nav-item" role="presentation">
 
                                 <a href="{{ route('front.profile.marketRequest') }}"
                                     class="nav-link {{ request()->routeIs('front.profile.marketRequest') ? 'active' : '' }}">
@@ -196,11 +196,11 @@
                             <li class="nav-item" role="presentation">
 
                                 <a href="{{ route('front.profile.licenceRequest') }}"
-                                    class="nav-link {{ request()->routeIs('front.profile.licenceRequest') ? 'active' : '' }}">
+                                    class="nav-link {{ request()->routeIs('front.profile.licenceRequest') || request()->routeIs('front.profile.licenceRequestState') ? 'active' : '' }}">
                                     <img src="{{ asset('front-end/images/icons/Group 44609.svg') }}">
                                     طلبات الترخيص بواسطة عقارتكم
                                 </a>
-                            </li> --}}
+                            </li>
                             <li class="nav-item" role="presentation">
                                 <a class="nav-link {{ request()->routeIs('front.favorites') ? 'active' : '' }}"
                                     id="pills-fav-tab" href="{{ route('front.favorites') }}">
@@ -208,21 +208,21 @@
                                     المفضلة
                                 </a>
                             </li>
-                            {{-- <li class="nav-item" role="presentation">
+                            <li class="nav-item" role="presentation">
                                 <a class="nav-link {{ request()->routeIs('front.profile.subscribtion.show') ? 'active' : '' }}"
                                     href="{{ route('front.profile.subscribtion.show') }}">
                                     <img src="{{ asset('front-end/images/icons/package.png') }}">
                                     باقاتي واشتراكاتي
                                 </a>
-                            </li> --}}
-                            {{-- <li class="nav-item" role="presentation">
+                            </li>
+                            <li class="nav-item" role="presentation">
                                 <a class="nav-link {{ request()->routeIs('front.profile.packages') ? 'active' : '' }}"
                                     href="{{ route('front.profile.packages') }}">
                                     <img src="{{ asset('front-end/images/icons/Group 44610.svg') }}">
 
                                     الباقات والإشتراكات
                                 </a>
-                            </li> --}}
+                            </li>
                             @if (auth()->user()->type == 'company')
                                 <li class="nav-item" role="presentation">
                                     <a class="nav-link {{ request()->routeIs('front.company-profile.show') ? 'active' : '' }}"
