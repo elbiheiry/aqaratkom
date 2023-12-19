@@ -360,7 +360,7 @@
 @push('custom-script')
     <script src="{{ asset('front-end/js/clipboard.js') }}"></script>
     <script>
-        let tab = 'pending';
+        let tab = 'approved';
         let currentPage = 1;
         const btnLoadMore =
             `<div class="d-flex justify-content-center load-container"><button class="load-btn" onclick="getAds()">اظهر المزيد</button></div>`

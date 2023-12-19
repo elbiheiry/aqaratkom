@@ -72,7 +72,7 @@ Route::name('front.')->group(function () {
     Route::get('user/check-license', [CheckLicenseController::class, 'showForm'])->name('user.check-license.show-form');
     Route::post('user/check-license', [CheckLicenseController::class, 'store'])->name('user.check-license.store');
     Route::get('user/ad-ajax', [UserAdsController::class, 'ajax'])->name('user.ad.ajax')->middleware(['auth']);
-    Route::get('user/ad-marketing-ajax', [UserAdsController::class, 'AdMarketing'])->name('user.ad.marketing')->middleware(['auth']);
+    Route::get('user/ad-marketing-ajax', [UserAdMarketingController::class, 'ajax'])->name('user.ad.marketing')->middleware(['auth']);
     Route::get('user/ad-licence-ajax', [UserAdsController::class, 'AdLicence'])->name('user.ad.licence')->middleware(['auth']);
     Route::post('user/ad/{ad}/refresh', [UserAdsController::class, 'refresh'])->name('user.ad.refresh')->middleware(['auth']);
     Route::post('user/ad/{ad}/active', [UserAdsController::class, 'active'])->name('user.ad.active')->middleware(['auth']);
