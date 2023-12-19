@@ -471,7 +471,12 @@ Route::get('/insert-new-settings1', function () {
 });
 
 Route::get('test-fcm', function () {
-    event(new VerifyEvent(2));
+    $dto = new FCMDTO('تم دخول حسابك بنجاح', 'تم دخول حسابك بنجاح',  'd89IftoPTt-5QVpI9IZyi_:APA91bHZKXDx7_-pfOSV29UesCjmgt5jWOTXz8ATvwqtBUC-qUFTvNlcOHjBQHzEK3qvAXoMWUowSvY9PNDprijsJMiZexTDVEZKhE5cO7RfeNoJdL1XnwQqNN07Ku12LUPcD01gr2Mq');
+    $dto->addData('login', 'login')
+        ->addData('token', '49848|a77X75xsYMu7Er8ICtmku9zDh48mTcV2TO7bKV88')
+        ->addData('user_type', 'marketer')
+        ->isHidden();
+    dd(FCMHelper::sendMessage($dto));
 });
 
 Route::get('login-nafath', LoginNafathController::class)->name('nafath-login');

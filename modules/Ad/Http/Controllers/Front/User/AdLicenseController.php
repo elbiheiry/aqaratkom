@@ -15,6 +15,7 @@ use Modules\Estate\DataTransferObject\EstateDto;
 use Modules\Media\DataTransferObject\MediaDto;
 use Modules\Media\Services\MediaService;
 use Modules\Subscription\Services\SubscriptionService;
+use Modules\Ad\Http\Requests\Api\AdFilterRequest;
 
 class AdLicenseController extends Controller
 {
@@ -23,30 +24,13 @@ class AdLicenseController extends Controller
         private AdService $adService,
     ) {
     }
+
     public function ajax(AdFilterRequest $request)
-    {
-        $ads = $this->adService->getUserAds(auth()->id(), $request->get('status'));
-
-        return response()->json([
-            'data' =>  view('ad::front.user.ads-container', compact('ads'))->render(),
-            'has_more' => $ads->hasMorePages(),
-        ]);
-    }
-    public function AdMarketing(AdFilterRequest $request)
-    {
-        $ads = $this->adService->getUserAdMarketing(auth()->id(), $request->get('status'));
-
-        return response()->json([
-            'data' =>  view('ad::front.user.ads-container', compact('ads'))->render(),
-            'has_more' => $ads->hasMorePages(),
-        ]);
-    }
-    public function AdLicence(AdFilterRequest $request)
     {
         $ads = $this->adService->getUserLicenseAds(auth()->id(), $request->get('status'));
 
         return response()->json([
-            'data' =>  view('ad::front.user.ads-container', compact('ads'))->render(),
+            'data' =>  view('ad::front.license-requests.container', compact('ads'))->render(),
             'has_more' => $ads->hasMorePages(),
         ]);
     }
