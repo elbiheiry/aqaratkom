@@ -26,7 +26,9 @@ class EstateCheckRequest extends FormRequest
         return [
             'license_number' => 'required|digits:10',
             'nationality_number' => 'required|digits:10',
+
             'nationality_type' => 'required|string|in:marketer,company',
+
         ];
     }
 }

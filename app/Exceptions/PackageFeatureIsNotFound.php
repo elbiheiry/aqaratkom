@@ -15,9 +15,13 @@ class PackageFeatureIsNotFound extends Exception
 
     public function render()
     {
-        return response([
-            "message" => __('messages.package_feature_not_found'),
-            'is_expired' => true,
-        ], Response::HTTP_BAD_REQUEST);
+        if (request()->is('api/*')) {
+
+            return response([
+                "message" => __('messages.package_feature_not_found'),
+                'is_expired' => true,
+            ], Response::HTTP_BAD_REQUEST);
+        }
+        return redirect()->route('front.profile.subscription.show');
     }
 }

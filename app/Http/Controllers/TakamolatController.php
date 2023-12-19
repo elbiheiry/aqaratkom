@@ -16,6 +16,7 @@ class TakamolatController extends Controller
      */
     public function __invoke(EstateCheckRequest $request)
     {
+
         $response = TakamolatService::createRequest(
             $request->license_number,
             $request->nationality_number,
@@ -26,6 +27,7 @@ class TakamolatController extends Controller
         }
         return response()->json([
             'success' => false,
+
             'message' => __('messages.license_is_not_found'),
         ], 400);
     }

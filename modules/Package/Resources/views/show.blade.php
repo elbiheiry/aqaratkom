@@ -145,7 +145,7 @@
                         <ul class="d-flex">
                             <li><button>إلغاء</button></li>
                             <li><button style="background-color: #F44336;"
-                                    onclick="window.location.href='{{ route('front.profile.subscribtion.cancel') }}'">قبول</button>
+                                    onclick="window.location.href='{{ route('front.profile.subscription.cancel') }}'">قبول</button>
                             </li>
                         </ul>
                     </div>

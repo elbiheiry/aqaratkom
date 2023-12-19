@@ -85,35 +85,7 @@ class AdLicenseController extends Controller
 
     public function payFees(Ad $ad)
     {
-        $this->adService->isAdOwner($ad);
-        \abort_if($ad->status->value != 'pending', 404);
-
-        request()->validate([
-            'payment_method' => 'required|numeric',
-            'coupon' => 'nullable|string|min:3|max:255',
-        ]);
-        $paymentService = new PaymentService();
-        $userType = auth()->user()->type;
-        $licensePriceKey = match ($userType) {
-            'owner' => 'ad-license-price',
-            'marketer' => 'ad-license-marketer-price',
-            'company' => 'ad-license-company-price',
-        };
-        $price = floatval(SettingsService::getSingle('ad_license', $licensePriceKey)['value']);
-        if (request()->has('coupon')) {
-            $coupon = Coupon::where('code', request()->coupon)->first();
-            CouponService::validate($coupon);
-        }
-        $amountDto = new PaymentAmountDTO($price, request()->get('coupon'));
-        $paymentDto = new PaymentDTO(
-            auth()->user()->name,
-            auth()->user()->phone,
-            PaymentTypeEnum::AdvertisingLicense,
-            request()->payment_method,
-            $ad,
-            $amountDto,
-        );
-        return $paymentService->createLink($paymentDto);
+        return $this->adService->payFees($ad);
     }
     /**
      * Show the specified resource.

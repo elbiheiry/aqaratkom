@@ -33,8 +33,8 @@
                                 </a>
                             </li>
                             <li class="nav-item" role="presentation">
-                                <a class="nav-link {{ request()->routeIs('front.profile.subscribtion.show') ? 'active' : '' }}"
-                                    href="{{ route('front.profile.subscribtion.show') }}">
+                                <a class="nav-link {{ request()->routeIs('front.profile.subscription.show') ? 'active' : '' }}"
+                                    href="{{ route('front.profile.subscription.show') }}">
                                     <img src="{{ asset('front-end/images/icons/package.png') }}">
                                     باقاتي واشتراكاتي
                                 </a>
@@ -209,8 +209,8 @@
                                 </a>
                             </li>
                             <li class="nav-item" role="presentation">
-                                <a class="nav-link {{ request()->routeIs('front.profile.subscribtion.show') ? 'active' : '' }}"
-                                    href="{{ route('front.profile.subscribtion.show') }}">
+                                <a class="nav-link {{ request()->routeIs('front.profile.subscription.show') ? 'active' : '' }}"
+                                    href="{{ route('front.profile.subscription.show') }}">
                                     <img src="{{ asset('front-end/images/icons/package.png') }}">
                                     باقاتي واشتراكاتي
                                 </a>

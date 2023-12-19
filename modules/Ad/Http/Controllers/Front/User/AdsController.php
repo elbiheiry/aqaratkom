@@ -1,6 +1,6 @@
 <?php
 
-namespace Modules\Ad\Http\Controllers\Front;
+namespace Modules\Ad\Http\Controllers\Front\User;
 
 use App\DataTransferObjects\CoordinateDto;
 use App\Helpers\JsonResponseMessages;
@@ -13,6 +13,7 @@ use Modules\Ad\Http\Requests\AdStoreRequest;
 use Modules\Ad\Http\Requests\AdUpdateRequest;
 use Modules\Ad\Http\Requests\Api\AdFilterRequest;
 use Modules\Ad\Services\AdService;
+use Modules\Ad\Services\ValidationService;
 use Modules\Category\Entities\Category;
 use Modules\City\Entities\City;
 use Modules\Estate\DataTransferObject\EstateDto;
@@ -20,7 +21,7 @@ use Modules\Estate\Entities\EstateMedia;
 use Modules\Media\DataTransferObject\MediaDto;
 use Modules\Media\Services\MediaService;
 
-class AdsUserController extends Controller
+class AdsController extends Controller
 {
     public function __construct(
         private MediaService $mediaService,
@@ -69,8 +70,10 @@ class AdsUserController extends Controller
      */
     public function create()
     {
-        if (!session()->has('license_number'))
-            return redirect()->route('front.user.check-license.show-form');
+        ValidationService::validateStep('licensed-ad');
+        //check on package , count of ads free and type of user
+        ValidationService::validateAddingAds();
+        ValidationService::hasLicenseNumber();
         $categories = Category::select(['id', 'name', 'is_building', 'is_price_per_meter'])->get();
         $cities = City::select(['id', 'name'])->get();
         return view('ad::front.create', compact('cities', 'categories'));
@@ -84,8 +87,10 @@ class AdsUserController extends Controller
      */
     public function store(AdStoreRequest $request)
     {
-        if (!session()->has('license_number'))
-            return redirect()->route('front.user.check-license.show-form');
+        ValidationService::validateStep('licensed-ad');
+        //check on package , count of ads free and type of user
+        ValidationService::validateAddingAds();
+        ValidationService::hasLicenseNumber();
         $media = [];
         foreach ($request->file('media') as $file) {
             $mediaDto = new MediaDto($file, 'media');

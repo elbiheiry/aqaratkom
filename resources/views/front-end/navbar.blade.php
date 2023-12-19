@@ -75,7 +75,7 @@
                                 </ul>
                             </li>
                             <li class="add">
-                                <a href="{{ route('front.user.check-license.show-form') }}" class="link-style-small">
+                                <a href="{{ route('front.user.ad-steps.show-form') }}" class="link-style-small">
                                     <span>
                                         <i class="fa-solid fa-house-chimney"></i>
                                         إضافة عقار
