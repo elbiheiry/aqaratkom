@@ -67,6 +67,7 @@ Route::get('aqar/requests', [FrontAdRequestController::class, 'index'])->name('f
 Route::get('aqar/requests/{ad}', [FrontAdRequestController::class, 'show'])->name('front.aqar.requests.show');
 
 Route::name('front.')->group(function () {
+
     Route::get('user/check-license', [CheckLicenseController::class, 'showForm'])->name('user.check-license.show-form');
     Route::post('user/check-license', [CheckLicenseController::class, 'store'])->name('user.check-license.store');
     Route::get('user/ad-ajax', [UserAdsController::class, 'ajax'])->name('user.ad.ajax')->middleware(['auth']);
@@ -82,4 +83,5 @@ Route::name('front.')->group(function () {
     Route::post('user/ad-steps', [AdStepController::class, "redirect"])->name('user.ad-steps.redirect')->middleware(['auth']);
     Route::resource('ad-marketing', UserAdMarketingController::class)->only(['create', 'store'])->middleware(['auth']);
     Route::resource('license-request', AdLicenseController::class)->only(['create', 'store'])->middleware(['auth']);
+
 });

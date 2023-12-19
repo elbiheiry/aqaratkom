@@ -196,7 +196,7 @@
                             <li class="nav-item" role="presentation">
 
                                 <a href="{{ route('front.profile.licenceRequest') }}"
-                                    class="nav-link {{ request()->routeIs('front.profile.licenceRequest') ? 'active' : '' }}">
+                                    class="nav-link {{ request()->routeIs('front.profile.licenceRequest') || request()->routeIs('front.profile.licenceRequestState') ? 'active' : '' }}">
                                     <img src="{{ asset('front-end/images/icons/Group 44609.svg') }}">
                                     طلبات الترخيص بواسطة عقارتكم
                                 </a>

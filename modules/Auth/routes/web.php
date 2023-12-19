@@ -49,6 +49,7 @@ Route::group(['middleware' => 'auth'], function () {
         Route::get('ads', [ProfileController::class, 'ads'])->name('profile.ads');
         Route::get('marketing-requests', [ProfileController::class, 'marketRequest'])->name('profile.marketRequest');
         Route::get('licence-requests', [ProfileController::class, 'licenceRequest'])->name('profile.licenceRequest');
+        Route::get('licence-requests/{ad}', [ProfileController::class, 'licenceRequestState'])->name('profile.licenceRequestState');
         Route::get('bids', [ProfileController::class, 'bids'])->name('profile.bids');
         Route::get('change-data', [ProfileController::class, 'showChangeDataForm'])->name('change-data.show');
         Route::post('change-data', [ProfileController::class, 'updateProfile'])->name('change-data.update');
