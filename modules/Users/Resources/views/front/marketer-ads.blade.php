@@ -30,9 +30,9 @@
                     <ul class="addresses d-flex">
                         <li>
                             <p class="p1">رخصة فال</p>
-                            {{-- @if ($marketer->advertisement_number)
+                            @if ($marketer->advertisement_number)
                                 <p class="p2">{{ $marketer->advertisement_number }}</p>
-                            @endif --}}
+                            @endif
                         </li>
                         <li class="d-none">
                             @if ($marketer->is_authorized)

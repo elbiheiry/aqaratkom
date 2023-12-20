@@ -87,9 +87,9 @@
                     <ul class="addresses">
                         <li>
                             <p class="p1">رخصة فال</p>
-                            {{-- @if ($company->commercial_register_number)
+                            @if ($company->commercial_register_number)
                                 <p class="p2">{{ $company->commercial_register_number }}</p>
-                            @endif --}}
+                            @endif
 
                         </li>
                         <li class="d-none">

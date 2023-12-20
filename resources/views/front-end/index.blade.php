@@ -116,8 +116,13 @@
                         </div>
                     </a>
                 </div>
-                {{-- <div class="col-md-6">
-                    <a href="#" data-bs-toggle="modal" data-bs-target="#marketRequest">
+                @auth
+                    <div class="col-md-6">
+                        @if (auth()->user()->type != 'marketer')
+                            <a href="#" data-bs-toggle="modal" data-bs-target="#marketRequest">
+                            @else
+                                <a href="#">
+                        @endif
                         <div class="service">
                             <div class="parent">
                                 <div class="right">
@@ -134,10 +139,12 @@
                                 </div>
                             </div>
                         </div>
-                    </a>
-                </div> --}}
+                        </a>
+
+                    </div>
+                @endauth
                 <!-- Modal -->
-                {{-- <div class="modal fade" id="marketRequest" tabindex="-1" aria-labelledby="exampleModalLabel"
+                <div class="modal fade" id="marketRequest" tabindex="-1" aria-labelledby="exampleModalLabel"
                     aria-hidden="true">
                     <div class="modal-dialog modal-dialog-centered">
                         <div class="modal-content">
@@ -153,8 +160,8 @@
                             </div>
                         </div>
                     </div>
-                </div> --}}
-                {{-- <div class="col-md-6">
+                </div>
+                <div class="col-md-6">
                     <a href="{{ route('front.mortgage.showForm') }}">
                         <div class="service">
                             <div class="parent">
@@ -173,7 +180,7 @@
                             </div>
                         </div>
                     </a>
-                </div> --}}
+                </div>
             </div>
         </div>
     </section>
@@ -228,13 +235,21 @@
                                     <a href="{{ route('front.aqar.show', ['ad' => $ad->uuid]) }}">
                                         <img src="{{ asset($ad->estate->images->first()->url) }}" class="photo" />
                                     </a>
-                                    <div class="d-none">
-                                        <div class="verify">
-                                            <span>نشط</span>
+                                    <div class="d-flex">
+
+                                        <div class="verify ">
+                                            <span> نشط</span>
                                         </div>
-                                        <div class="verify">
-                                            <span>مرخص</span>
-                                        </div>
+
+                                        @if ($ad->is_licensed)
+                                            <div class="verify">
+                                                <span>مرخص</span>
+                                            </div>
+                                        @else
+                                            <div class="verify unactive">
+                                                <span>غير مرخص</span>
+                                            </div>
+                                        @endif
                                     </div>
                                 </div>
                                 <div class="info">
@@ -293,7 +308,34 @@
     <!--end of featured-aqars -->
 
     <!--start of download app -->
-
+    <section class="add-aqar downloadNow" style="margin-top:4rem">
+        <div class="container">
+            <div class="the-title">
+                <div class="first">
+                    <h2>
+                        حمل التطبيق الآن
+                    </h2>
+                    <p>
+                        اضغط على الرابط لتحميل تطبيق عقارتكم للهواتف الذكية وتصفح آلاف
+                        العقارات المعتمدة من منصة عقارتكم
+                    </p>
+                    <ul class="d-flex">
+                        <li>
+                            <a href="{{ $settings['app']['google_play']['value'] }}"><img
+                                    src="{{ asset('front-end/images/app/PlayStore.png') }}" /></a>
+                        </li>
+                        <li>
+                            <a href="{{ $settings['app']['app_store']['value'] }}" class="hvr-bounce-in"><img
+                                    src="{{ asset('front-end/images/app/AppStore.png') }}" /></a>
+                        </li>
+                    </ul>
+                </div>
+                <div class="second">
+                    <img src="{{ asset('front-end/images/app/mobile.png') }}" />
+                </div>
+            </div>
+        </div>
+    </section>
     <!--end of download app -->
 @endsection
 @push('custom-script')

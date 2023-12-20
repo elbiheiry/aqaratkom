@@ -16,7 +16,7 @@
         <div class="container">
             <ul class="d-flex">
                 <li>
-                    <a href="#">الرئسية</a>
+                    <a href="{{ route('front,index') }}">الرئسية</a>
                 </li>
                 >
 
@@ -260,13 +260,25 @@
                                     <a href="{{ route('front.aqar.show', ['ad' => $nearbyAd->uuid]) }}">
                                         <img src="{{ asset($nearbyAd->estate->media->first()->url) }}">
                                     </a>
-                                    <div class="d-none">
-                                        <div class="verify">
-                                            <span>نشط</span>
-                                        </div>
-                                        <div class="verify">
-                                            <span>مرخص</span>
-                                        </div>
+                                    <div class="d-flex">
+                                        @if ($nearbyAd->status->value == 'approved')
+                                            <div class="verify">
+                                                <span>نشط</span>
+                                            </div>
+                                        @else
+                                            <div class="verify unactive">
+                                                <span>غير نشط</span>
+                                            </div>
+                                        @endif
+                                        @if ($nearbyAd->is_licensed)
+                                            <div class="verify">
+                                                <span>مرخص</span>
+                                            </div>
+                                        @else
+                                            <div class="verify unactive">
+                                                <span>غير مرخص</span>
+                                            </div>
+                                        @endif
                                     </div>
                                 </div>
 
