@@ -303,28 +303,34 @@
                     </button>
                     <h2 class="text-center">تميز اللأعلان</h2>
                 </div>
+
                 <div class="modal-body modal-marcketing modal-hightlight">
-                    @foreach ($packages as $package)
-                        <div class="form-check">
-                            <input class="form-check-input" type="radio" name="flexRadioDefault" name="package_id"
-                                id="flexRadioDefault1" value="{{ $package->id }}">
-                            <label class="form-check-label" for="flexRadioDefault1">
-                                <div class="parent d-flex">
-                                    <div class="title">
-                                        <h2>{{ $package->title }}</h2>
+                    <form action="{{ route('front.user.ad.show-feature-form') }}" method="get">
+                        @csrf
+                        <input type="hidden" name="ad" value="" id="feature_ad_id" />
+                        @foreach ($packages as $key => $package)
+                            <div class="form-check">
+                                <input class="form-check-input" type="radio"
+                                    @if ($key == 0) checked @endif name="package" id="flexRadioDefault1"
+                                    value="{{ $package->id }}">
+                                <label class="form-check-label" for="flexRadioDefault1">
+                                    <div class="parent d-flex">
+                                        <div class="title">
+                                            <h2>{{ $package->title }}</h2>
+                                        </div>
+                                        <div class="price">
+                                            <p>{{ $package->price }} &nbsp; ر.س</p>
+                                        </div>
                                     </div>
-                                    <div class="price">
-                                        <p>{{ $package->price }} &nbsp; ر.س</p>
-                                    </div>
-                                </div>
-                            </label>
-                        </div>
-                    @endforeach
-                    <p class="words">
-                        للإشتراك في باقات عقاراتكم المميزة
-                        <a href="{{ route('front.profile.packages') }}">إضغط هنا</a>
-                    </p>
-                    <button type="submit">إتمام الدفع</button>
+                                </label>
+                            </div>
+                        @endforeach
+                        <p class="words">
+                            للإشتراك في باقات عقاراتكم المميزة
+                            <a href="{{ route('front.profile.packages') }}">إضغط هنا</a>
+                        </p>
+                        <button type="submit">إتمام الدفع</button>
+                    </form>
                 </div>
             </div>
         </div>
@@ -505,6 +511,27 @@
             }).catch((error) => {
                 console.log(error);
             });
+        }
+        const addFeature = (adId) => {
+            axios.get(`/user/ad/${adId}/add-feature`).then((response) => {
+                if (response.is_featured) {
+                    resetAds();
+                    swal("تم تمييز بنجاح", "تم تمييز الاعلان بنجاح", "success");
+                    getAds();
+                } else {
+                    swal("لم يتم تمييز", "لم يتم تمييز الاعلان  ", "error");
+                }
+                // alert('تم حذف الاعلان بنجاح');
+            }).catch((error) => {
+                console.log(error);
+            });
+        }
+
+        const myModal = new bootstrap.Modal('#highlight');
+        const featureAdId = document.querySelector('#feature_ad_id');
+        const showAdFeatureForm = (adId) => {
+            myModal.show();
+            featureAdId.value = adId;
         }
         const activeAd = (adId) => {
             axios.post(`/user/ad/${adId}/active`).then((response) => {

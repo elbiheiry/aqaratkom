@@ -36,10 +36,17 @@
                             إعلان مميز
                         </a>
                     @else
-                        <a href="#" data-bs-toggle="modal" data-bs-target="#highlight">
-                            <img src="{{ asset('front-end/images/medal.svg') }}">
-                            تميز الإعلان
-                        </a>
+                        @if ($haveToPay)
+                            <a href="javascript:;" onclick="showAdFeatureForm('{{ $ad->uuid }}')">
+                                <img src="{{ asset('front-end/images/medal.svg') }}">
+                                تميز الإعلان
+                            </a>
+                        @else
+                            <a href="javascript:;" onclick="addFeature('{{ $ad->uuid }}')">
+                                <img src="{{ asset('front-end/images/medal.svg') }}">
+                                تميز الإعلان
+                            </a>
+                        @endif
                     @endif
                 </div>
 

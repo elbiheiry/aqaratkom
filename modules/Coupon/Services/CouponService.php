@@ -18,6 +18,6 @@ class CouponService
         $now = Carbon::now();
         \abort_if(!$now->between($coupon->start_at, $coupon->expire_at), 422, __('messages.coupon_expired'));
 
-        \abort_if(($coupon->max_use >= $coupon->current_usage) && ($coupon->current_usage != 0), 422, __('messages.coupon_expired'));
+        \abort_if(($coupon->max_use <= $coupon->current_usage) && ($coupon->current_usage != 0), 422, __('messages.coupon_expired'));
     }
 }

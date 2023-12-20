@@ -30,11 +30,12 @@ class TakamolatService
                     'message' => $data['Body']['result']['message'],
                 ];
         }
+        // error
         if ($response->status() == 400) {
             $data = $response->json();
             return [
                 'success' => false,
-                'message' => $data['Body']['Body']['message'],
+                'message' => $data['Body']['error']['message'],
             ];
         }
         return null;

@@ -26,8 +26,8 @@ class ProfileController extends Controller
      */
     public function ads()
     {
-        $packages = AdFeaturePackage::all()->where('type' , 'owner');
-        return view('auth::front-end.profile.my-ads' , compact('packages'));
+        $packages = AdFeaturePackage::query()->where('type', auth()->user()->type)->get();
+        return view('auth::front-end.profile.my-ads', compact('packages'));
     }
     public function marketRequest()
     {
@@ -39,7 +39,7 @@ class ProfileController extends Controller
     }
     public function licenceRequestState(Ad $ad)
     {
-        return view('auth::front-end.profile.licence-request-state' , ['ad' => $ad]);
+        return view('auth::front-end.profile.licence-request-state', ['ad' => $ad]);
     }
     public function bids()
     {

@@ -86,4 +86,7 @@ Route::name('front.')->group(function () {
     Route::resource('license-request', AdLicenseController::class)->only(['create', 'store'])->middleware(['auth']);
     Route::get('/user/{ad}/add-license-number', [AddAdLicenseController::class, 'showForm'])->name('user.ad.add-license-number')->middleware(['auth']);
     Route::post('/user/{ad}/add-license-number', [AddAdLicenseController::class, 'store'])->name('user.ad.add-license-number.store')->middleware(['auth']);
+    Route::get('/user/ad/{ad}/add-feature', [UserAdsController::class, 'addFeature'])->name('user.ad.add-feature')->middleware(['auth']);
+    Route::get('/user/show-ad-feature', [UserAdsController::class, 'showFeatureForm'])->name('user.ad.show-feature-form')->middleware(['auth']);
+    Route::post('/user/ad/{ad}/buy-ad-feature', [UserAdsController::class, 'buyAdFeature'])->name('user.ad.buy-feature')->middleware(['auth']);
 });
