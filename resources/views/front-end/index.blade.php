@@ -121,7 +121,7 @@
                         @if (auth()->user()->type != 'marketer')
                             <a href="#" data-bs-toggle="modal" data-bs-target="#marketRequest">
                             @else
-                                <a href="#">
+                                <a href="{{ route('front.marketing-requests.index') }}">
                         @endif
                         <div class="service">
                             <div class="parent">

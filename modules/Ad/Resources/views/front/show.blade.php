@@ -237,10 +237,10 @@
             <div class="the-title">
                 <div class="first">
                     <h2>
-                        <img style="padding-left: 5px;" src="{{ asset('front-end/images/icons/placeholder.png') }}" />
+                        {{-- <img style="padding-left: 5px;" src="{{ asset('front-end/images/icons/placeholder.png') }}" /> --}}
                         العقارات المجاورة
                     </h2>
-                    <p>
+                    <p class="d-inline">
                         عقارات بالقرب من هذا العقار
                     </p>
                 </div>

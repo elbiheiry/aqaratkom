@@ -34,11 +34,11 @@
                                 <p class="p2">{{ $marketer->advertisement_number }}</p>
                             @endif
                         </li>
-                        <li class="d-none">
+                        <li class="">
                             @if ($marketer->is_authorized)
                                 <img src="{{ asset('front-end/images/compainies/check.png') }}">
+                                <p>موثق</p>
                             @endif
-                            <p>{{ $marketer->is_authorized ? 'موثق' : 'غير موثق' }}</p>
                         </li>
                         <li>
                             <img src="{{ asset('front-end/images/compainies/megaphone.png') }}">

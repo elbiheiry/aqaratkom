@@ -11,13 +11,14 @@
                                     <a href="${ad.link}">
                                         <img src="${ad.estate.media[0].url}" class="photo" />
                                     </a>
-                                        <div class="d-none">
+                                        <div class="d-flex">
                                         <div class="verify">
                                             <span>نشط</span>
-                                        </div>
-                                        <div class="verify">
-                                            <span>مرخص</span>
-                                        </div>
+                                        </div>` +
+                    `
+                                        <div class="verify ${ad.is_licensed?'':'unactive'}">
+                                            <span>${ad.is_licensed?'مرخص':'غير مرخص'}</span>
+                                        </div>` + `
                                     </div>
                                 </div>
                                 <div class="info">

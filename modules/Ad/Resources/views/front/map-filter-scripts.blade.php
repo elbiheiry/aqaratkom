@@ -19,7 +19,12 @@
             return response.json(); // parses JSON response into native JavaScript objects
         }
         const getAds = (isMap = true) => {
-            postData('/api/v1/ad', {
+            @if (request()->routeIs('front.marketing-requests.index'))
+                let url = '/api/v1/ad-marketing';
+            @else
+                let url = '/api/v1/ad';
+            @endif
+            postData(url, {
                 ...getSearchParams(),
                 page: currentPage
             }).then((response) => {

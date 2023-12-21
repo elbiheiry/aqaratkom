@@ -95,8 +95,8 @@
                         <li class="d-none">
                             @if ($company->user->is_authorized)
                                 <img src="{{ asset('front-end/images/compainies/check.png') }}">
+                                <p>موثق</p>
                             @endif
-                            {{-- <p>{{ $company->user->is_authorized ? 'موثق' : 'غير موثق' }}</p> --}}
                         </li>
                         <li>
                             <img src="{{ asset('front-end/images/compainies/megaphone.png') }}">

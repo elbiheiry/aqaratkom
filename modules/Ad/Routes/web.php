@@ -13,6 +13,7 @@
 
 
 use Illuminate\Support\Facades\Route;
+use Modules\Ad\Http\Controllers\AdMarketingController as ControllersAdMarketingController;
 use Modules\Ad\Http\Controllers\Admin\AdController;
 use Modules\Ad\Http\Controllers\Admin\AdFilterController;
 use Modules\Ad\Http\Controllers\Admin\AdLicenseRequestsController;
@@ -61,6 +62,7 @@ Route::prefix('dashboard')->name('dashboard.')
     });
 
 Route::get('aqar', [AdsController::class, 'index'])->name('front.aqar.index');
+Route::get('marketing-requests', [ControllersAdMarketingController::class, 'index'])->name('front.marketing-requests.index')->middleware(['auth']);
 Route::get('aqar/{ad}', [AdsController::class, 'show'])->name('front.aqar.show');
 
 //ad-request-front
