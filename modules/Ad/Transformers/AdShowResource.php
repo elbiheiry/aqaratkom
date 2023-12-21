@@ -42,6 +42,7 @@ class AdShowResource extends JsonResource
             'subtype'       => $this->subtype->name,
             'is_request'    => (bool) $this->is_request,
             'instrument_number' => $this->instrument_number,
+            'license_number' => $this->license_number ?? "",
             'advertiser_relation' => $this->advertiser_relation
         ];
     }

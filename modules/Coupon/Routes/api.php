@@ -16,4 +16,5 @@ use Modules\Coupon\Http\Controllers\CouponController;
 */
 
 
-Route::post('coupon/apply', [CouponController::class, 'apply'])->middleware('auth:sanctum');
+Route::post('coupon/apply', [CouponController::class, 'apply']);
+// ->middleware('auth:sanctum');

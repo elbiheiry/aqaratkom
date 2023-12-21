@@ -1,34 +1,3 @@
-@if (!request()->is('profile/*'))
-    <section class="add-aqar downloadNow" style="margin-top:4rem">
-        <div class="container">
-            <div class="the-title">
-                <div class="first">
-                    <h2>
-                        حمل التطبيق الآن
-                    </h2>
-                    <p>
-                        اضغط على الرابط لتحميل تطبيق عقارتكم للهواتف الذكية وتصفح آلاف
-                        العقارات المعتمدة من منصة عقارتكم
-                    </p>
-                    <ul class="d-flex">
-                        <li>
-                            <a href="{{ $settings['app']['google_play']['value'] }}"><img
-                                    src="{{ asset('front-end/images/app/PlayStore.png') }}" /></a>
-                        </li>
-                        <li>
-                            <a href="{{ $settings['app']['app_store']['value'] }}" class="hvr-bounce-in"><img
-                                    src="{{ asset('front-end/images/app/AppStore.png') }}" /></a>
-                        </li>
-                    </ul>
-                </div>
-                <div class="second">
-                    <img src="{{ asset('front-end/images/app/mobile.png') }}" />
-                </div>
-            </div>
-        </div>
-    </section>
-@endif
-
 <footer>
     <!--start of top-footer -->
     <div class="top-footer">

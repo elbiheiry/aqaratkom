@@ -8,51 +8,45 @@
                     <img src="{{ asset($ad->estate->media->first()->url) }}">
                 </a>
 
-                @if (request()->is('user/ad-licence-ajax'))
-                    <div class="ad-feat adLicend">
-
-                        @if ($ad->is_licensed)
-                            <div class="verify">
-                                <span>مرخص</span>
-                            </div>
-                        @else
-                            <a href="#">
-                                إعلانك قيد الترخيص </a>
-                        @endif
-                    </div>
-                @else
-                    <div class="d-flex">
-                        @if ($ad->status->value == 'approved')
-                            <div class="verify">
-                                <span>نشط</span>
-                            </div>
-                        @else
-                            <div class="verify unactive">
-                                <span>غير نشط</span>
-                            </div>
-                        @endif
-                        @if ($ad->is_licensed)
-                            <div class="verify">
-                                <span>مرخص</span>
-                            </div>
-                        @else
-                            <div class="verify unactive">
-                                <span>غير مرخص</span>
-                            </div>
-                        @endif
-                    </div>
-                @endif
+                <div class="d-flex">
+                    @if ($ad->status->value == 'approved')
+                        <div class="verify">
+                            <span>نشط</span>
+                        </div>
+                    @else
+                        <div class="verify unactive">
+                            <span>غير نشط</span>
+                        </div>
+                    @endif
+                    @if ($ad->is_licensed)
+                        <div class="verify">
+                            <span>مرخص</span>
+                        </div>
+                    @else
+                        <div class="verify unactive">
+                            <span>غير مرخص</span>
+                        </div>
+                    @endif
+                </div>
 
                 <div class="ad-feat">
-                    @if (request()->is('user/ad-licence-ajax'))
-                        <a href="order-rivision.html">
+                    @if ($ad->is_featured)
+                        <a href="javascript:;">
                             <img src="{{ asset('front-end/images/medal.svg') }}">
-                            تفاصيل الطلب </a>
-                    @else
-                        <a href="#" data-bs-toggle="modal" data-bs-target="#highlight">
-                            <img src="{{ asset('front-end/images/medal.svg') }}">
-                            تميز الإعلان
+                            إعلان مميز
                         </a>
+                    @else
+                        @if ($haveToPay)
+                            <a href="javascript:;" onclick="showAdFeatureForm('{{ $ad->uuid }}')">
+                                <img src="{{ asset('front-end/images/medal.svg') }}">
+                                تميز الإعلان
+                            </a>
+                        @else
+                            <a href="javascript:;" onclick="addFeature('{{ $ad->uuid }}')">
+                                <img src="{{ asset('front-end/images/medal.svg') }}">
+                                تميز الإعلان
+                            </a>
+                        @endif
                     @endif
                 </div>
 
@@ -115,11 +109,17 @@
                                                 onclick="refresh('{{ $ad->uuid }}')">تحديث
                                                 الاعلان</a></li>
                                     @endif
-                                    <li><a class="dropdown-item"
+                                    <li>
+                                        <a class="dropdown-item"
                                             href="{{ route('front.ad.edit', ['ad' => $ad->uuid]) }}">تعديل الاعلان</a>
                                     </li>
                                     <li><a class="dropdown-item" href="javascript:;"
                                             onclick="deleteAd('{{ $ad->uuid }}')">حذف الاعلان</a></li>
+                                    @if ($ad->is_licensed == 0)
+                                        <li><a class="dropdown-item"
+                                                href="{{ route('front.user.ad.add-license-number', ['ad' => $ad->uuid]) }}">
+                                                اضافة ترخيص الاعلان </a></li>
+                                    @endif
                                     @if ($ad->status->value == 'approved')
                                         <li>
                                             <a class="dropdown-item" href="javascript:;"
@@ -130,7 +130,15 @@
                                             <a class="dropdown-item" href="javascript:;"
                                                 onclick="unactiveAd('{{ $ad->uuid }}')">إلغاء تنشيط الإعلان</a>
                                         </li>
+                                    @else
+                                        <li>
+                                            <a class="dropdown-item" href="javascript:;"
+                                                onclick="activeAd('{{ $ad->uuid }}')">تنشيط الإعلان</a>
+                                        </li>
                                     @endif
+                                    {{--
+
+                                        checkLicense --}}
                                 </ul>
                             </div>
                         </div>
