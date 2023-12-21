@@ -16,7 +16,7 @@
         <div class="container">
             <ul class="d-flex">
                 <li>
-                    <a href="{{ route('front,index') }}">الرئسية</a>
+                    <a href="{{ route('front.index') }}">الرئسية</a>
                 </li>
                 >
 
