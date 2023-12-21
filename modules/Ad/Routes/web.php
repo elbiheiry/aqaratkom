@@ -13,6 +13,7 @@
 
 
 use Illuminate\Support\Facades\Route;
+use Modules\Ad\Http\Controllers\AdMarketingController as ControllersAdMarketingController;
 use Modules\Ad\Http\Controllers\Admin\AdController;
 use Modules\Ad\Http\Controllers\Admin\AdFilterController;
 use Modules\Ad\Http\Controllers\Admin\AdLicenseRequestsController;
@@ -25,6 +26,7 @@ use Modules\Ad\Http\Controllers\Front\User\AdsController as UserAdsController;
 use Modules\Ad\Http\Controllers\Front\AdsController;
 use Modules\Ad\Http\Controllers\Front\AdStepController;
 use Modules\Ad\Http\Controllers\Front\CheckLicenseController;
+use Modules\Ad\Http\Controllers\Front\User\AddAdLicenseController;
 use Modules\Ad\Http\Controllers\Front\User\AdLicenseController;
 use Modules\Ad\Http\Controllers\Front\User\AdMarketingController as UserAdMarketingController;
 
@@ -60,6 +62,7 @@ Route::prefix('dashboard')->name('dashboard.')
     });
 
 Route::get('aqar', [AdsController::class, 'index'])->name('front.aqar.index');
+Route::get('marketing-requests', [ControllersAdMarketingController::class, 'index'])->name('front.marketing-requests.index')->middleware(['auth']);
 Route::get('aqar/{ad}', [AdsController::class, 'show'])->name('front.aqar.show');
 
 //ad-request-front
@@ -71,8 +74,8 @@ Route::name('front.')->group(function () {
     Route::get('user/check-license', [CheckLicenseController::class, 'showForm'])->name('user.check-license.show-form');
     Route::post('user/check-license', [CheckLicenseController::class, 'store'])->name('user.check-license.store');
     Route::get('user/ad-ajax', [UserAdsController::class, 'ajax'])->name('user.ad.ajax')->middleware(['auth']);
-    Route::get('user/ad-marketing-ajax', [UserAdsController::class, 'AdMarketing'])->name('user.ad.marketing')->middleware(['auth']);
-    Route::get('user/ad-licence-ajax', [UserAdsController::class, 'AdLicence'])->name('user.ad.licence')->middleware(['auth']);
+    Route::get('user/ad-marketing-ajax', [UserAdMarketingController::class, 'ajax'])->name('user.ad.marketing')->middleware(['auth']);
+    Route::get('user/ad-licence-ajax', [AdLicenseController::class, 'ajax'])->name('user.ad.licence')->middleware(['auth']);
     Route::post('user/ad/{ad}/refresh', [UserAdsController::class, 'refresh'])->name('user.ad.refresh')->middleware(['auth']);
     Route::post('user/ad/{ad}/active', [UserAdsController::class, 'active'])->name('user.ad.active')->middleware(['auth']);
     Route::post('user/ad/{ad}/unactive', [UserAdsController::class, 'unactive'])->name('user.ad.unactive')->middleware(['auth']);
@@ -83,5 +86,9 @@ Route::name('front.')->group(function () {
     Route::post('user/ad-steps', [AdStepController::class, "redirect"])->name('user.ad-steps.redirect')->middleware(['auth']);
     Route::resource('ad-marketing', UserAdMarketingController::class)->only(['create', 'store'])->middleware(['auth']);
     Route::resource('license-request', AdLicenseController::class)->only(['create', 'store'])->middleware(['auth']);
-
+    Route::get('/user/{ad}/add-license-number', [AddAdLicenseController::class, 'showForm'])->name('user.ad.add-license-number')->middleware(['auth']);
+    Route::post('/user/{ad}/add-license-number', [AddAdLicenseController::class, 'store'])->name('user.ad.add-license-number.store')->middleware(['auth']);
+    Route::get('/user/ad/{ad}/add-feature', [UserAdsController::class, 'addFeature'])->name('user.ad.add-feature')->middleware(['auth']);
+    Route::get('/user/show-ad-feature', [UserAdsController::class, 'showFeatureForm'])->name('user.ad.show-feature-form')->middleware(['auth']);
+    Route::post('/user/ad/{ad}/buy-ad-feature', [UserAdsController::class, 'buyAdFeature'])->name('user.ad.buy-feature')->middleware(['auth']);
 });

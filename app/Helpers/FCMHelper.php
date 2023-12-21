@@ -51,6 +51,7 @@ class FCMHelper
     {
 
         $oauthToken = static::configureClient();
+
         return Http::acceptJson()->withHeaders([
             'Authorization' => 'Bearer ' . $oauthToken
         ])->post(\BASE_URL, [

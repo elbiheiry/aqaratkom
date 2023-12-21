@@ -30,7 +30,8 @@ class AdsResource extends JsonResource
             'link' => $this->shareLink,
             'is_marketing_request' => $this->is_request,
             'estate' => new EstateResource($this->estate),
-            'meter_price' => ceil($this->price / $this->estate->area)
+            'meter_price' => ceil($this->price / $this->estate->area),
+            'is_licensed' => (bool)$this->is_licensed,
         ];
         if ($this->is_request) {
             $data = \array_merge($data, [

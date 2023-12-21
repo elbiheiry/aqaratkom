@@ -32,9 +32,9 @@
                                                     <div class="title">
                                                         <p>رخصة فال</p>
                                                     </div>
-                                                    {{-- <div class="content">
+                                                    <div class="content">
                                                         <p>{{ $marketer->advertisement_number }}</p>
-                                                    </div> --}}
+                                                    </div>
                                                 </li>
                                             @endif
                                             <li>
@@ -45,15 +45,15 @@
                                                     <p>{{ $marketer->ads()->count() }}</p>
                                                 </div>
                                             </li>
-                                            <li class="d-none">
+                                            <li class="">
                                                 @if ($marketer->is_authorized)
                                                     <div class="title">
                                                         <img src="{{ asset('front-end/images/compainies/check.png') }}">
                                                     </div>
+                                                    <div class="content">
+                                                        <p>موثق </p>
+                                                    </div>
                                                 @endif
-                                                {{-- <div class="content">
-                                                    <p>{{ $marketer->is_authorized ? 'موثق' : 'غير موثق' }}</p>
-                                                </div> --}}
                                             </li>
                                         </ul>
                                     </div>

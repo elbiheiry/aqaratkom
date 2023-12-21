@@ -5,16 +5,26 @@ namespace Modules\Ad\Http\Controllers;
 use Illuminate\Contracts\Support\Renderable;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
+use Modules\Ad\Entities\Ad;
+use Modules\Ad\Entities\AdFilter;
+use Modules\Ad\Http\Requests\Front\AdFilterRequest;
+use Modules\Ad\Services\AdService;
+use Modules\Category\Services\CategoriesService;
+use Modules\City\Services\CitiesService;
+use Modules\Favorite\Services\FavoriteAdService;
 
 class AdMarketingController extends Controller
 {
-    /**
-     * Display a listing of the resource.
-     * @return Renderable
-     */
-    public function index()
+    public function index(AdFilterRequest $request)
     {
-        return view('ad::index');
+        if (auth('sanctum')->user()->type != 'marketer') {
+            return redirect()->route('front.aqar.index');
+        }
+        $adService = new AdService;
+        $categories = CategoriesService::getAll();
+        $filters = AdFilter::select(['name', 'group', 'values'])->get()->groupBy('group')->toArray();
+        $cities = CitiesService::getAll();
+        return view('ad::front.marketing-requests', \compact('categories', 'filters', 'cities'));
     }
 
     /**

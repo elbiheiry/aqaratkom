@@ -28,11 +28,11 @@ class AdsController extends Controller
      */
     public function index(AdFilterRequest $request)
     {
-        $ads = $this->adService->getAll()->paginate(50);
+
         $categories = CategoriesService::getAll();
         $filters = AdFilter::select(['name', 'group', 'values'])->get()->groupBy('group')->toArray();
         $cities = CitiesService::getAll();
-        return view('ad::front.index', \compact('ads', 'categories', 'filters', 'cities'));
+        return view('ad::front.index', \compact('categories', 'filters', 'cities'));
     }
     /**
      * Show the specified resource.

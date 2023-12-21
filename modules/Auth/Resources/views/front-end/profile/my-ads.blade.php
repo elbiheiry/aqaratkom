@@ -303,28 +303,133 @@
                     </button>
                     <h2 class="text-center">تميز اللأعلان</h2>
                 </div>
+
                 <div class="modal-body modal-marcketing modal-hightlight">
-                    @foreach ($packages as $package)
-                        <div class="form-check">
-                            <input class="form-check-input" type="radio" name="flexRadioDefault" name="package_id"
-                                id="flexRadioDefault1" value="{{ $package->id }}">
-                            <label class="form-check-label" for="flexRadioDefault1">
-                                <div class="parent d-flex">
-                                    <div class="title">
-                                        <h2>{{ $package->title }}</h2>
+                    <form action="{{ route('front.user.ad.show-feature-form') }}" method="get">
+                        @csrf
+                        <input type="hidden" name="ad" value="" id="feature_ad_id" />
+                        @foreach ($packages as $key => $package)
+                            <div class="form-check">
+                                <input class="form-check-input" type="radio"
+                                    @if ($key == 0) checked @endif name="package" id="flexRadioDefault1"
+                                    value="{{ $package->id }}">
+                                <label class="form-check-label" for="flexRadioDefault1">
+                                    <div class="parent d-flex">
+                                        <div class="title">
+                                            <h2>{{ $package->title }}</h2>
+                                        </div>
+                                        <div class="price">
+                                            <p>{{ $package->price }} &nbsp; ر.س</p>
+                                        </div>
                                     </div>
-                                    <div class="price">
-                                        <p>{{ $package->price }} &nbsp; ر.س</p>
+                                </label>
+                            </div>
+                        @endforeach
+                        <p class="words">
+                            للإشتراك في باقات عقاراتكم المميزة
+                            <a href="{{ route('front.profile.packages') }}">إضغط هنا</a>
+                        </p>
+                        <button type="submit">إتمام الدفع</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="modal fade addLicence" id="checkLicense" tabindex="-1" aria-labelledby="checkLicense"
+        aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered p-0">
+            <div class="modal-content">
+                <div class="modal-header modal-header-marketing header-highlight p-0">
+                    <div class="row">
+                        <div class="col-md-12">
+                            <div class="licence">
+                                <h2 class="title text-center">
+                                    بناء على نظام الوساطة العقارية لايمكن الاعلان في المنصات
+                                    العقارية الا بوجود رخصة اعلان
+                                </h2>
+                                <div class="identity">
+                                    <input type="hidden" id="ad_id_license" value="">
+                                    <h2 class="text-center">نوع الهوية</h2>
+                                    <ul class="nav nav-pills mb-3" id="pills-tab" role="tablist">
+                                        <li class="nav-item" role="presentation">
+                                            <button class="nav-link active" id="pills-home-tab" data-bs-toggle="pill"
+                                                data-bs-target="#pills-home" type="button" role="tab"
+                                                aria-controls="pills-home" aria-selected="true">
+                                                هوية وطنية
+                                            </button>
+                                        </li>
+                                        <li class="nav-item" role="presentation">
+                                            <button class="nav-link" id="pills-building-tab" data-bs-toggle="pill"
+                                                data-bs-target="#pills-building" type="button" role="tab"
+                                                aria-controls="pills-building" aria-selected="false">
+                                                منشأة
+                                            </button>
+                                        </li>
+                                    </ul>
+                                    <div class="tab-content" id="pills-tabContent">
+                                        <div class="tab-pane fade show active" id="pills-home" role="tabpanel"
+                                            aria-labelledby="pills-home-tab">
+                                            <form onsubmit="event.preventDefault();checkLicenseNumber('pills-home')">
+                                                <div class="first">
+                                                    <label>رقم هوية المعلن</label>
+                                                    <input type="text" name="nationality_number" class="form-control"
+                                                        placeholder="الرجاء كتابة رقم الهوية" required min="0"
+                                                        pattern="[0-9]{10}">
+                                                    <div class="invalid-feedback">
+                                                        @error('nationality_number')
+                                                            {{ $errors->first('nationality_number') }}
+                                                        @enderror
+                                                    </div>
+
+                                                </div>
+                                                <div class="first">
+                                                    <label>رقم ترخيص الإعلان</label>
+                                                    <input type="text" name="license_number" class="form-control"
+                                                        placeholder="الرجاء كتابة الرقم" required pattern="[0-9]{10}">
+                                                    <div class="invalid-feedback">
+                                                        @error('license_number')
+                                                            {{ $errors->first('license_number') }}
+                                                        @enderror
+                                                    </div>
+                                                </div>
+
+                                                <input type="hidden" name="nationality_type" value="marketer" />
+                                                <button type="submit" class="continue">استمرار</button>
+                                            </form>
+                                        </div>
+                                        <div class="tab-pane fade" id="pills-building" role="tabpanel"
+                                            aria-labelledby="pills-building-tab">
+                                            <form onsubmit="event.preventDefault();checkLicenseNumber('pills-building')">
+                                                <div class="first">
+                                                    <label>رقم رخصة المنشاة</label>
+                                                    <input type="text" name="nationality_number" class="form-control"
+                                                        placeholder="رقم رخصة المنشاة" required pattern="[0-9]{10}">
+                                                    <div class="invalid-feedback">
+                                                        @error('nationality_number')
+                                                            {{ $errors->first('nationality_number') }}
+                                                        @enderror
+                                                    </div>
+                                                </div>
+                                                <div class="first">
+                                                    <label>رقم ترخيص الإعلان</label>
+                                                    <input type="text" name="license_number" class="form-control"
+                                                        placeholder="الرجاء كتابة الرقم" required pattern="[0-9]{10}">
+                                                    <div class="invalid-feedback">
+                                                        @error('license_number')
+                                                            {{ $errors->first('license_number') }}
+                                                        @enderror
+                                                    </div>
+                                                </div>
+
+                                                <input type="hidden" name="nationality_type" value="company" />
+                                                <button type="submit" class="continue">استمرار</button>
+                                            </form>
+                                        </div>
                                     </div>
                                 </div>
-                            </label>
+                            </div>
                         </div>
-                    @endforeach
-                    <p class="words">
-                        للإشتراك في باقات عقاراتكم المميزة
-                        <a href="{{ route('front.profile.packages') }}">إضغط هنا</a>
-                    </p>
-                    <button type="submit">إتمام الدفع</button>
+                    </div>
                 </div>
             </div>
         </div>
@@ -335,7 +440,7 @@
 @push('custom-script')
     <script src="{{ asset('front-end/js/clipboard.js') }}"></script>
     <script>
-        let tab = 'pending';
+        let tab = 'approved';
         let currentPage = 1;
         const btnLoadMore =
             `<div class="d-flex justify-content-center load-container"><button class="load-btn" onclick="getAds()">اظهر المزيد</button></div>`
@@ -407,6 +512,27 @@
                 console.log(error);
             });
         }
+        const addFeature = (adId) => {
+            axios.get(`/user/ad/${adId}/add-feature`).then((response) => {
+                if (response.is_featured) {
+                    resetAds();
+                    swal("تم تمييز بنجاح", "تم تمييز الاعلان بنجاح", "success");
+                    getAds();
+                } else {
+                    swal("لم يتم تمييز", "لم يتم تمييز الاعلان  ", "error");
+                }
+                // alert('تم حذف الاعلان بنجاح');
+            }).catch((error) => {
+                console.log(error);
+            });
+        }
+
+        const myModal = new bootstrap.Modal('#highlight');
+        const featureAdId = document.querySelector('#feature_ad_id');
+        const showAdFeatureForm = (adId) => {
+            myModal.show();
+            featureAdId.value = adId;
+        }
         const activeAd = (adId) => {
             axios.post(`/user/ad/${adId}/active`).then((response) => {
                 resetAds();
@@ -433,6 +559,27 @@
             data[activeTab].currentPage = 1;
             data[activeTab].container.innerHTML = '';
             data[activeTab].container.hasMorePages = false;
+        }
+        const checkLicenseNumber = (type, ad) => {
+            let licenseNumber = document.querySelector(`#${type} input[name="license_number"]`).value;
+            let nationalityNumber = document.querySelector(`#${type} input[name="nationality_number"]`).value;
+            console.log(licenseNumber, nationalityNumber);
+            if (licenseNumber.length < 10 || nationalityNumber.length < 10)
+                return;
+            //
+            axios.post(`/api/v1/user/ad-market/${ad}/add-license-number`, {
+                "license_number": licenseNumber,
+                "nationality_number": nationalityNumber,
+                "nationality_type": type == 'pills-home' ? 'marketer' : 'company'
+            }).then((response) => {
+                console.log(response);
+                return;
+                swal("تم التحديث بنجاح", "تم تعطيل الاعلان بنجاح", "success");
+                // alert('تم حذف الاعلان بنجاح');
+                getAds();
+            }).catch((error) => {
+                console.log(error);
+            });
         }
         getAds();
     </script>

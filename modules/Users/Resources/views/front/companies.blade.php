@@ -32,11 +32,11 @@
                                                 <div class="title">
                                                     <p>رخصة فال</p>
                                                 </div>
-                                                {{-- <div class="content">
+                                                <div class="content">
                                                     @if ($company->commercial_register_number)
                                                         <p>{{ $company->commercial_register_number }}</p>
                                                     @endif
-                                                </div> --}}
+                                                </div>
                                             </li>
 
                                             <li>
@@ -48,12 +48,14 @@
                                                 </div>
                                             </li>
                                             <li>
-                                                <div class="title">
-                                                    <img src="{{ asset('front-end/images/compainies/check.png') }}">
-                                                </div>
-                                                <div class="content">
-                                                    {{-- <p>{{ $company->user->is_authorized ? 'موثق' : 'غير موثق' }}</p> --}}
-                                                </div>
+                                                @if ($company->user->is_authorized)
+                                                    <div class="title">
+                                                        <img src="{{ asset('front-end/images/compainies/check.png') }}">
+                                                    </div>
+                                                    <div class="content">
+                                                        <p> موثق</p>
+                                                    </div>
+                                                @endif
                                             </li>
                                         </ul>
                                     </div>
