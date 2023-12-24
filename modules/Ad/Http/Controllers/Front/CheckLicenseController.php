@@ -38,7 +38,7 @@ class CheckLicenseController extends Controller
                 ]);
                 return \redirect()->to(route('front.ad.create'));
             } else {
-                return redirect()->back()->with('fail', $result['message']);
+                return redirect()->back()->with('fail', __('messages.license_is_not_found'));
             }
         } catch (\Throwable $th) {
             return redirect()->back()->with('fail', __('messages.something_happened'));
