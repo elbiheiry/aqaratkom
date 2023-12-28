@@ -1216,28 +1216,19 @@ datalist {
     border-radius: 25px;
 }
 
-.select2-container--default
-    .select2-selection--single
-    .select2-selection__arrow
-    b {
+.select2-container--default .select2-selection--single .select2-selection__arrow b {
     position: relative !important;
     border: 0px !important;
 }
 
-.select2-container--default
-    .select2-selection--single
-    .select2-selection__arrow
-    b::before {
+.select2-container--default .select2-selection--single .select2-selection__arrow b::before {
     position: absolute;
     display: inline-block;
     font-family: "Font Awesome 6 Free";
     content: "\f078";
 }
 
-.select2-container--default.select2-container--open
-    .select2-selection--single
-    .select2-selection__arrow
-    b::before {
+.select2-container--default.select2-container--open .select2-selection--single .select2-selection__arrow b::before {
     position: absolute;
     display: inline-block;
     font-family: "Font Awesome 6 Free";
@@ -1253,8 +1244,7 @@ datalist {
     color: #000;
 }
 
-.select2-container--default
-    .select2-results__option--highlighted[aria-selected] {
+.select2-container--default .select2-results__option--highlighted[aria-selected] {
     background-color: #ebebeb;
     color: #000;
 }
@@ -1323,6 +1313,7 @@ datalist {
     text-align: center;
     padding-top: 15px;
     padding-bottom: 15px;
+    position: relative;
 }
 
 .filteration .search-filter .title p {
@@ -2161,13 +2152,7 @@ datalist {
     }
 }
 
-.wizard-section
-    .wizard-fieldset
-    .my_account
-    .right-account
-    .tax
-    ul
-    li:last-of-type {
+.wizard-section .wizard-fieldset .my_account .right-account .tax ul li:last-of-type {
     border-bottom: 0px;
 }
 
@@ -3170,11 +3155,7 @@ datalist {
     position: relative;
 }
 
-.upFilter
-    .select2-container--default
-    .select2-selection--single
-    .select2-selection__arrow
-    b::before {
+.upFilter .select2-container--default .select2-selection--single .select2-selection__arrow b::before {
     display: none;
 }
 
@@ -5252,4 +5233,11 @@ input[type="email"] {
     bottom: 3rem;
     right: 15px;
     width: 20px;
+}
+.filteration .search-filter .title .svg-inline--fa {
+    color: #fff;
+    font-size: 20px;
+    position: absolute;
+    left: 10px;
+    display: none;
 }
