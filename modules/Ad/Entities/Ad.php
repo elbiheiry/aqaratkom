@@ -49,7 +49,8 @@ class Ad extends Model implements Sitemapable
         'advertiser_relation',
         'is_license_request',
         'license_number',
-        'license_cost'
+        'license_cost',
+        'nationality_id'
     ];
     protected $casts = [
         'status' => AdStatusEnum::class,
