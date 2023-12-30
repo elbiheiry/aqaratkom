@@ -43,6 +43,7 @@ class AuthUserResource extends JsonResource
             'license_price' => 0,
             'free_ads' => $this->free_ads,
             'is_authorized' => $this->is_authorized,
+            'unread_notifications' => $this->unreadNotifications()->count(),
         ];
         if ($this->type == 'marketer') {
             $data['advertisement_number'] = $this->marketerProfile->advertisement_number;
