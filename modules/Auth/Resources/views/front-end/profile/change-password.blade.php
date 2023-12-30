@@ -42,7 +42,7 @@
                                             class="form-control @error('old_password')
                                                  is-invalid
                                             @enderror" />
-                                        <i class="fa-solid fa-lock"></i>
+                                        <i class="fa-solid fa-lock" style="bottom:2rem !important"></i>
                                         @error('old_password')
                                             <div class="invalid-feedback">
                                                 {{ $errors->first('old_password') }}
@@ -55,9 +55,9 @@
                                             class="form-control @error('password')
                                                 is-invalid
                                             @enderror" />
-                                        <i class="fa-solid fa-lock"></i>
+                                        <i class="fa-solid fa-lock" style="bottom:2rem !important"></i>
                                         <div class="showEl" onclick="myFunction()">
-                                            <i class="fa-regular fa-eye-slash"></i>
+                                            <i class="fa-regular fa-eye-slash" style="bottom:2rem !important"></i>
                                         </div>
                                         @error('password')
                                             <div class="invalid-feedback">
@@ -72,9 +72,9 @@
                                             class="form-control @error('password_confirmation')
                                                  is-invalid
                                             @enderror" />
-                                        <i class="fa-solid fa-lock"></i>
+                                        <i class="fa-solid fa-lock" style="bottom:2rem !important"></i>
                                         <div class="showEl" onclick="myFunction2()">
-                                            <i class="fa-regular fa-eye-slash"></i>
+                                            <i class="fa-regular fa-eye-slash" style="bottom:2rem !important"></i>
                                         </div>
                                         @error('password_confirmation')
                                             <div class="invalid-feedback">

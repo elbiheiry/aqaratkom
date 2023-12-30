@@ -36,8 +36,8 @@
                                         <label for="phone">رقم الجوال</label>
                                         <input type="tel" placeholder="521365478" id="phone" name="phone"
                                             class="form-control  @error('phone') is-invalid @enderror" />
-                                        <i class="fa-solid fa-phone-volume"></i>
-                                        <p class="country">
+                                        <i class="fa-solid fa-phone-volume" style="bottom: 2rem !important"></i>
+                                        <p class="country" style="bottom:1rem !important">
                                             +966
                                             <img src="{{ asset('front-end/images/flag.png') }}" />
                                         </p>
