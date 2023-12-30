@@ -419,6 +419,7 @@ Route::get('insert-settings', function () {
     DB::table('users')->where('type', 'customer')->update(['type' => 'owner']);
 });
 
+Route::view('delete-user', 'front-end.delete-user')->name('delete-user.show');
 Route::get('suggestions', [FrontEndController::class, 'showSuggestionsForm'])->name('suggestions.show');
 Route::post('suggestions', [FrontEndController::class, 'storeSuggestions'])->name('suggestions.store');
 
