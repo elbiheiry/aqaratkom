@@ -64,6 +64,7 @@ class AdService
                         'accepted_at' => now(),
                         'status' => 'approved',
                         'license_number' => request()->get('license_number'),
+                        'nationality_id' => request()->get('nationality_id'),
                         'is_licensed' => true,
                         'is_request' => false,
                         // 'is_license_request' => $is_license_request == true ? 1 : 0,
