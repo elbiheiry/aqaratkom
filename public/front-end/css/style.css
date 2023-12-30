@@ -776,7 +776,8 @@ datalist {
 .featured-aqars .feat .parent .info .amount {
     border-radius: 5px;
     height: 22px;
-    text-align: center;
+    /* text-align: center; */
+    padding-right: 0.5rem;
     background-color: rgba(255, 136, 27, 0.09);
     line-height: 22px;
     margin-bottom: 10px;

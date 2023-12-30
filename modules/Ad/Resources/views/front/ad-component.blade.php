@@ -1,68 +1,68 @@
-                                    <div class="col-md-6" id="favorite-{{ $ad->uuid }}">
-                                        <div class="feat hvr-reveal">
-                                            <div class="photo ">
-                                                {{-- <a href="{{ route('front.aqar.show', ['ad' => $ad->uuid]) }}"> --}}
-                                                <img src="{{ asset($ad->estate->media->first()->url) }}" class="photo" />
-                                                @if (isset($isFavorite) && $isFavorite)
-                                                    <button class="heart"
-                                                        onclick="toggleFavorite('{{ $ad->uuid }}','ad',true)">
-                                                        <i class="fa-solid fa-xmark"></i>
-                                                    </button>
-                                                @endif
-                                                {{-- </a> --}}
-                                            </div>
-                                            <div class="info hover-effect">
-                                                <ul>
-                                                    <li>
-                                                        <div class="first">
-                                                            <p>{{ $ad->estate->title }}</p>
-                                                        </div>
-                                                        <div class="second">
-                                                            <i class="fa-regular fa-eye"></i>
-                                                            <span>{{ $ad->views }}</span>
-                                                        </div>
-                                                    </li>
-                                                    <li>
-                                                        <div class="first">
-                                                            <p>
-                                                                <img
-                                                                    src="{{ asset('front-end/images/icons/place.png') }}" />
-                                                                <span>
+<div class="col-md-6" id="favorite-{{ $ad->uuid }}" data-sal-duration="700" data-sal="slide-up">
+    <div class="feat">
+        <div class="parent d-flex">
+            <div class="photo">
+                <div>
+                    @if (isset($isFavorite) && $isFavorite)
+                        <button class="heart" onclick="toggleFavorite('{{ $ad->uuid }}','ad',true)">
+                            <i class="fa-solid fa-xmark"></i>
+                        </button>
+                    @endif
+                    <img src="{{ asset($ad->estate->media->first()->url) }}" class="photo" />
+                </div>
+                <div class="d-flex">
+                    <div class="verify">
+                        <span>نشط</span>
+                    </div>
 
-                                                                    {{ $ad->estate->address }}
-                                                                </span>
-                                                            </p>
-                                                        </div>
-                                                        <div class="second">
-                                                            <h2>{{ \number_format($ad->price) }} ريال</h2>
-                                                        </div>
-                                                    </li>
-                                                    <li>
-                                                        <div class="first">
-                                                            <img
-                                                                src="{{ asset('front-end/images/icons/plans.png') }}" />
+                    <div class="verify {{ $ad->is_licensed ? '' : 'unactive' }}">
+                        <span>{{ $ad->is_licensed ? 'مرخص' : 'غير مرخص' }}</span>
+                    </div>
+                </div>
+            </div>
+            <div class="info">
+                <p class="title">
 
-                                                            <span>{{ $ad->estate->area }} متر</span>
-                                                        </div>
-                                                        <div class="second">
-                                                            <img
-                                                                src="{{ asset('front-end/images/icons/plans.png') }}" />
+                    {{ $ad->estate->title }}
 
-                                                            <span>{{ $ad->estate->bedroom }} غرف</span>
-                                                        </div>
-                                                        <div class="second">
-                                                            <img
-                                                                src="{{ asset('front-end/images/icons/time.png') }}" />
-
-                                                            <span>{{ $ad->formattedAcceptedDate }}</span>
-                                                        </div>
-                                                    </li>
-                                                </ul>
-                                                <a href="{{ route('front.aqar.show', ['ad' => $ad->uuid]) }}"
-                                                    class="watch-details">
-                                                    مشاهدة تفاصيل الإعلان
-                                                    <i class="fa-solid fa-arrow-left"></i>
-                                                </a>
-                                            </div>
-                                        </div>
-                                    </div>
+                </p>
+                <p class="sub-title"> {{ $ad->estate->address }}</p>
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="amount">
+                            <span><img
+                                    src="{{ asset('front-end/images/menu (3).png') }}">{{ $ad->estate->category->name }}</span>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="amount">
+                            <span><img
+                                    src="{{ asset('front-end/images/Group 539.png') }}">{{ $ad->accepted_at->format('Y-m-d') }}</span>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="amount">
+                            <span><img
+                                    src="{{ asset('front-end/images/Group 44848.svg') }}">{{ $ad->views }}</span>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="amount">
+                            <span><img src="{{ asset('front-end/images/Group 44464.svg') }}">{{ $ad->estate->area }}
+                                متر</span>
+                        </div>
+                    </div>
+                    <div class="col-md-12">
+                        <div class="price">
+                            <p> {{ $ad->price }} ريال</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <a href="{{ route('front.aqar.show', ['ad' => $ad->uuid]) }}" class="watch-details">
+            مشاهدة تفاصيل الإعلان
+            <i class="fa-solid fa-arrow-left"></i>
+        </a>
+    </div>
+</div>
