@@ -203,5 +203,13 @@ return [
     'licensed' => 'مفعل',
     'not_licensed' => 'غير مفعل',
     'licenceNumber' => 'رقم الرخصة',
-    'advertiserId' => 'رقم المعلن'
+    'advertiserId' => 'رقم المعلن',
+    'licensedAdsCount' => 'عدد الإعلانات المرخصة',
+    'licensedRequestCount' => 'عدد طلبات الترخيص',
+    'AdMarketingCount' => 'عدد طلبات التسويق',
+    'NumberOfSubscribtions' => 'عدد المشتركين في الباقات',
+    'profits' => 'الأرباح',
+    'is_authorized' => 'مفعل',
+    'not_authorized' => 'غير مفعل ',
+    'show' => 'عرض :attribute'
 ];

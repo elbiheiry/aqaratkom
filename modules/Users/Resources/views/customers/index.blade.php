@@ -31,37 +31,42 @@
             <table class="table table-report -mt-2">
                 <thead>
                     <tr>
-                        <th class="text-center whitespace-nowrap">{{ __('validation.attributes.image') }}</th>
+                        <th class="text-center whitespace-nowrap">{{ __('validation.attributes.id') }}</th>
                         <th class="text-center whitespace-nowrap">{{ __('validation.attributes.name') }}</th>
-                        <th class="text-center whitespace-nowrap">{{ __('validation.attributes.email') }}</th>
                         <th class="text-center whitespace-nowrap">{{ __('validation.attributes.phone') }}</th>
+                        <th class="text-center whitespace-nowrap">{{ __('validation.attributes.email') }}</th>
+                        <th class="text-center whitespace-nowrap">{{ __('validation.attributes.status') }}</th>
                         <th class="text-center whitespace-nowrap">{{ __('admin.block_status.main') }}</th>
                         <th class="text-center whitespace-nowrap">{{ __('admin.actions') }}</th>
                     </tr>
                 </thead>
                 <tbody class="text-center">
-                    @foreach ($customers as $customer)
+                    @foreach ($customers as $index => $customer)
                         <tr class="intro-x">
-                            <td class="w-20">
-                                <div class="flex">
-                                    <div class="w-10 h-10 image-fit zoom-in">
-                                        <img alt="logo" class="tooltip rounded-full"
-                                            src="{{ $customer->formattedProfile }}" title="Uploaded at 13 August 2021">
-                                    </div>
-                                </div>
+                            <td class="w-40">
+                                <a href="{{ route('dashboard.customer.show', $customer->uuid) }}"
+                                    class="font-medium whitespace-nowrap"
+                                    style="word-break: break-all;">{{ $index + 1 }}</a>
                             </td>
                             <td class="w-40">
-                                <a href="" class="font-medium whitespace-nowrap"
+                                <a href="{{ route('dashboard.customer.show', $customer->uuid) }}"
+                                    class="font-medium whitespace-nowrap"
                                     style="word-break: break-all;">{{ $customer->name }}</a>
+                            </td>
+                            <td class="w-40">
+                                <div class="flex items-center justify-center">
+                                    {{ $customer->phone }}
+                                </div>
                             </td>
                             <td class="w-40">
                                 <div class="flex items-center justify-center">
                                     {{ $customer->email }}
                                 </div>
                             </td>
+
                             <td class="w-40">
                                 <div class="flex items-center justify-center">
-                                    {{ $customer->phone }}
+                                    {{ $customer->is_authorized ? __('admin.is_authorized') : __('admin.not_authorized') }}
                                 </div>
                             </td>
                             <td class="w-40">
@@ -71,7 +76,12 @@
                             </td>
                             <td class="table-report__action w-56">
                                 <div class="flex justify-center items-center">
-                                    <a class="flex items-center mr-3"
+                                    <a class="btn btn-warning "
+                                        href="{{ route('dashboard.customer.show', $customer->uuid) }}"
+                                        title="{{ __('admin.show', ['attribute' => __('admin.users.customer')]) }}">
+                                        <i data-feather="eye" class="w-4 h-4 mr-1"></i>
+                                    </a>
+                                    {{-- <a class="flex items-center mr-3"
                                         href="{{ route('dashboard.customer.edit', $customer->uuid) }}"> <i
                                             data-feather="check-square" class="w-4 h-4 mr-1"></i>
                                         {{ __('admin.update', ['attribute' => '']) }}
@@ -97,7 +107,7 @@
                                             <i data-feather="check" class="w-4 h-4 mr-1"></i>
                                             {{ __('admin.unblock', ['attribute' => '']) }}
                                         @endif
-                                    </a>
+                                    </a> --}}
                                 </div>
                             </td>
                         </tr>
@@ -141,8 +151,7 @@
                     </div>
                 </div>
             </div>
-            <div id="block-confirmation-modal" class="modal" tabindex="-1" aria-hidden="true"
-                style="padding-left: 0px;">
+            <div id="block-confirmation-modal" class="modal" tabindex="-1" aria-hidden="true" style="padding-left: 0px;">
                 <div class="modal-dialog">
                     <div class="modal-content">
                         <div class="modal-body p-0">

@@ -44,7 +44,7 @@ Route::prefix('dashboard')->name('dashboard.')
                 ->except(['create', 'store', 'show']);
             Route::resource('customer', CustomersController::class)
                 ->parameter('customer', 'user')
-                ->except(['create', 'store', 'show']);
+                ->except(['create', 'store']);
             Route::resource('marketer', MarketersController::class)
                 ->parameter('marketer', 'user')
                 ->except(['create', 'store', 'show']);

@@ -8,6 +8,7 @@ use Modules\Auth\Entities\User;
 use Modules\Estate\Filters\Search;
 use Modules\Users\Filters\EmailSearch;
 use Modules\Users\Filters\PhoneSearch;
+use Modules\Users\Filters\Search as FiltersSearch;
 use Spatie\Permission\Models\Role;
 
 class UsersService
@@ -23,7 +24,7 @@ class UsersService
             ->through([
                 EmailSearch::class,
                 PhoneSearch::class,
-                Search::class,
+                FiltersSearch::class,
             ])
             ->thenReturn()
             ->latest();
