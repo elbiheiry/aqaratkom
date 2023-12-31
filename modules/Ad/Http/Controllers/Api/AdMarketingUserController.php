@@ -94,7 +94,7 @@ class AdMarketingUserController extends Controller
     {
         //validate with api of ministry of housing
         \abort_if($ad->user_id != auth()->id(), 404);
-        abort_if(!$ad->is_request, 422, __('messages.is_not_marketing_request'));
+        // abort_if(!$ad->is_request, 422, __('messages.is_not_marketing_request'));
 
         $result = TakamolatService::createRequest(
             $request->license_number,

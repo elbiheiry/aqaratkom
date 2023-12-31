@@ -37,7 +37,7 @@ class AdRequest extends FormRequest
             // 'is_license_request' => 'required|boolean',
             'instrument_number' => 'nullable|numeric',
             'advertiser_relation' => 'nullable|string|in:owner,agent,marketer',
-            'nationality_id' => 'nullable|string|min:10|max:15',
+            'nationality_number' => 'nullable|string|min:10|max:15',
             // 'license_number' => 'required|numeric|min:0',
             // 'nationality_type' => 'required|in:marketer,company',
             // 'nationality_number' => 'required|numeric|min:0',
