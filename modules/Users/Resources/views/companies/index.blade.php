@@ -21,7 +21,7 @@
                         {{-- <th class="text-center whitespace-nowrap">{{ __('validation.attributes.email') }}</th> --}}
                         <th class="text-center whitespace-nowrap">{{ __('validation.attributes.phone') }}</th>
                         {{-- <th class="text-center whitespace-nowrap">{{ __('validation.attributes.whatsapp') }}</th> --}}
-                        <th class="text-center whitespace-nowrap">{{ __('validation.attributes.city') }}</th>
+                        {{-- <th class="text-center whitespace-nowrap">{{ __('validation.attributes.city') }}</th> --}}
                         <th class="text-center whitespace-nowrap">
                             {{ __('validation.attributes.commercial_register_number') }}</th>
                         <th class="text-center whitespace-nowrap">
@@ -60,11 +60,11 @@
                                     {{ $company->companyProfile->whatsapp_number }}
                                 </div>
                             </td> --}}
-                            <td class="w-40">
+                            {{-- <td class="w-40">
                                 <div class="flex items-center justify-center">
                                     {{ $company->companyProfile->city->name }}
                                 </div>
-                            </td>
+                            </td> --}}
                             <td class="w-40">
                                 <div class="flex items-center justify-center">
                                     {{ $company->companyProfile->commercial_register_number }}
