@@ -209,6 +209,7 @@ return [
     'AdMarketingCount' => 'عدد طلبات التسويق',
     'NumberOfSubscribtions' => 'عدد المشتركين في الباقات',
     'profits' => 'الأرباح',
+    'authorize_status' => 'حالة الحساب',
     'is_authorized' => 'مفعل',
     'not_authorized' => 'غير مفعل ',
     'show' => 'عرض :attribute'
