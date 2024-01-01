@@ -153,7 +153,10 @@ class User extends Authenticatable
      */
     public function activeSubscription()
     {
-        return $this->subscriptions()->whereStatus('approved')->latest()->first();
+        return $this->subscriptions()->whereStatus('approved')
+            ->whereDate('start_at', '>=', now()->format('Y-m-d'))
+            ->whereDate('end_at', '<=', now()->format('Y-m-d'))
+            ->latest()->first();
     }
 
     /**
