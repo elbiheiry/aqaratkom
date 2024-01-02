@@ -6,8 +6,10 @@ use App\DataTransferObjects\CoordinateDto;
 use Illuminate\Contracts\Support\Renderable;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
+use Modules\Ad\Services\AdService;
 use Modules\Auth\Entities\User;
 use Modules\City\Entities\City;
+use Modules\Transaction\Entities\Transaction;
 use Modules\Users\Http\Requests\UpdateCompanyRequest;
 use Modules\Users\Services\UsersService;
 
@@ -23,6 +25,51 @@ class CompaniesController extends Controller
         $companies = $usersService->getCompanies();
         return view('users::companies.index', compact('companies'));
     }
+
+    /**
+     * Show the form for editing the specified resource.
+     * @param int $id
+     * @return Renderable
+     */
+    public function show(User $user)
+    {
+        $compact = [
+            'user' => $user
+        ];
+        
+        if (request()->has('ad-status')) {
+            $adService = new AdService();
+
+            $ad_status = request()->get('ad-status');
+
+            if ($ad_status == 'licensed') {
+                $ads = $adService->getUserAds($user->id , 'pending' , false);
+            }elseif ($ad_status == 'market') {
+                $ads = $adService->getUserAdMarketing($user->id , 'pending');
+            }elseif ($ad_status == 'request') {
+                $ads = $adService->getUserLicenseAds($user->id , 'pending');
+            }elseif ($ad_status == 'featured') {
+                $ads = $adService->getFeaturedUserAds($user->id);
+            }
+
+            $compact['ads'] = $ads;
+        }
+
+        if (request()->has('status')) {
+            $status = request()->get('status');
+
+            if ($status == 'packages') {
+                $subscription = $user->activeSubscription();
+                $compact['subscription'] = $subscription;
+            }else{
+                $transactions = Transaction::where('user_id' , $user->id)->paginate(10);
+                $compact['transactions'] = $transactions;
+            }
+        }
+        
+        return view('users::companies.show', $compact);
+    }
+
     /**
      * Show the form for editing the specified resource.
      * @param int $id

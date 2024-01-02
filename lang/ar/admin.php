@@ -212,5 +212,11 @@ return [
     'authorize_status' => 'حالة الحساب',
     'is_authorized' => 'مفعل',
     'not_authorized' => 'غير مفعل ',
-    'show' => 'عرض :attribute'
+    'show' => 'عرض :attribute',
+    'licensedAds' => 'الإعلانات المرخصة',
+    'marketingRequests' => 'طلبات التسويق',
+    'licensingRequest' => 'طلبات الترخيص بواسطة عقاراتكم',
+    'featuredAds' => 'الإعلانات المميزة',
+    'packages' => 'الباقات والإشتراكات',
+    'payments' => 'المدفوعات والفواتير'
 ];

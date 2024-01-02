@@ -74,15 +74,6 @@
                 </li>
 
                 <li>
-                    <a href="{{ route('dashboard.customers-otps.index') }}" @class([
-                        'side-menu',
-                        'side-menu--active' => request()->routeIs('dashboard.customers-otps.index'),
-                    ])>
-                        <div class="side-menu__icon"> <i data-feather="user"></i> </div>
-                        <div class="side-menu__title"> {{ __('sidebar.customers-otps') }} </div>
-                    </a>
-                </li>
-                <li>
                     <a href="{{ route('dashboard.marketer.index') }}" @class([
                         'side-menu',
                         'side-menu--active' => request()->routeIs('dashboard.marketer.index'),
@@ -100,6 +91,16 @@
                         <div class="side-menu__title"> {{ __('sidebar.companies') }} </div>
                     </a>
                 </li>
+                <li>
+                    <a href="{{ route('dashboard.customers-otps.index') }}" @class([
+                        'side-menu',
+                        'side-menu--active' => request()->routeIs('dashboard.customers-otps.index'),
+                    ])>
+                        <div class="side-menu__icon"> <i data-feather="user"></i> </div>
+                        <div class="side-menu__title"> {{ __('sidebar.customers-otps') }} </div>
+                    </a>
+                </li>
+
                 <li>
                     <a href="{{ route('dashboard.admin.index') }}" @class([
                         'side-menu',
