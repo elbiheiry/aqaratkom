@@ -9,7 +9,11 @@ use App\Helpers\FCMHelper;
 use Illuminate\Contracts\Support\Renderable;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
+use Modules\Ad\Services\AdService;
 use Modules\Auth\Entities\User;
+use Modules\Package\Services\Admin\OwnerPackageService;
+use Modules\Package\Services\Api\PackageService;
+use Modules\Transaction\Entities\Transaction;
 use Modules\Users\Http\Requests\SendTopicRequest;
 use Modules\Users\Http\Requests\UpdateCustomerRequest;
 use Modules\Users\Services\UsersService;
@@ -26,6 +30,50 @@ class OwnersController extends Controller
         $customers = $usersService->getOwners();
         return view('users::owners.index', compact('customers'));
     }
+
+    /**
+     * Show the form for editing the specified resource.
+     * @param int $id
+     * @return Renderable
+     */
+    public function show(User $user)
+    {
+        $compact = [
+            'user' => $user
+        ];
+        
+        if (request()->has('ad-status')) {
+            $adService = new AdService();
+
+            $ad_status = request()->get('ad-status');
+
+            if ($ad_status == 'licensed') {
+                $ads = $adService->getUserAds($user->id , 'pending' , false);
+            }elseif ($ad_status == 'request') {
+                $ads = $adService->getUserLicenseAds($user->id , 'pending');
+            }elseif ($ad_status == 'featured') {
+                $ads = $adService->getFeaturedUserAds($user->id);
+            }
+
+            $compact['ads'] = $ads;
+        }
+
+        if (request()->has('status')) {
+            $status = request()->get('status');
+
+            if ($status == 'packages') {
+                $subscription = $user->activeSubscription();
+                $compact['subscription'] = $subscription;
+            }else{
+                $transactions = Transaction::where('user_id' , $user->id)->paginate(10);
+                $compact['transactions'] = $transactions;
+            }
+        }
+        
+        return view('users::owners.show', $compact);
+    }
+    
+
     /**
      * Show the form for editing the specified resource.
      * @param int $id

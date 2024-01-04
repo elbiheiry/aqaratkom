@@ -28,7 +28,7 @@ return [
     'owner-package'               => 'باقات ملاك العقار',
     'marketer-package'               => 'باقات المسوقين',
     'company-package'               => 'باقات الشركات',
-    'customer'              => 'عملاء',
+    'customer'              => 'الباحث عن عقار',
     'owner'              => 'ملاك العقار',
     'marketer'              => 'مسوق عقاري',
     'company'               => 'شركة عقارية',

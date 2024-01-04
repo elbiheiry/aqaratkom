@@ -137,8 +137,7 @@
                             fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
                             stroke-linejoin="round" icon-name="lock" data-lucide="lock"
                             class="lucide lucide-lock w-4 h-4 ml-2">
-                            <rect x="3" y="11" width="18" height="11" rx="2"
-                                ry="2"></rect>
+                            <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
                             <path d="M7 11V7a5 5 0 0110 0v4"></path>
                         </svg> {{ __('admin.change_password') }} </a>
                 </li>
@@ -153,8 +152,7 @@
                                 width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
                                 stroke-width="2" stroke-linecap="round" stroke-linejoin="round" icon-name="toggle-right"
                                 data-lucide="toggle-right" class="lucide lucide-toggle-right w-4 h-4 ml-2">
-                                <rect x="1" y="5" width="22" height="14" rx="7"
-                                    ry="7"></rect>
+                                <rect x="1" y="5" width="22" height="14" rx="7" ry="7"></rect>
                                 <circle cx="16" cy="12" r="3"></circle>
                             </svg>{{ __('admin.logout') }}</button>
                     </form>

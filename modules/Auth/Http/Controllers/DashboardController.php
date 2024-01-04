@@ -9,16 +9,39 @@ use Illuminate\Support\Facades\DB;
 use Modules\Ad\Entities\Ad;
 use Modules\Ad\Entities\AdReport;
 use Modules\Ad\Entities\AdVisit;
+use Modules\Ad\Enums\AdStatusEnum;
 use Modules\Auction\Entities\Auction;
 use Modules\Auction\Entities\Bid;
 use Modules\Auth\Entities\CompanyProfile;
 use Modules\Auth\Entities\MarketerProfile;
+use Modules\Auth\Entities\User;
 use Modules\Category\Entities\Category;
+use Modules\Subscription\Entities\Subscription;
 
 class DashboardController extends Controller
 {
     public function __invoke()
     {
+        $customers = User::where('type' , 'customer')->count();
+        $owners = User::where('type' , 'owner')->count();
+        $marketers = User::where('type' , 'marketer')->count();
+        $companies = User::where('type' , 'company')->count();
+
+        $licensedAdsCount = Ad::where('is_licensed' , 1)->count();
+        $licensedRequestCount = Ad::where('is_request', 0)->where('is_license_request', true)->count();
+        $AdMarketingCount = Ad::where('is_request', 1)->where('status', AdStatusEnum::APPROVED)->count();
+
+        $NumberOfSubscribtions = User::whereHas('subscriptions' , function ($query) {
+            $query->where('status' , 'approved');
+        })->count();
+
+        $subscriptions = Subscription::with('package')->where('status' , 'approved')->get();
+        $profits = 0;
+
+        foreach ($subscriptions as $key => $subscription) {
+            $profits += $subscription->package->price;    
+        }
+
         $adsCount = Ad::status('approved')->count(['id']);
         $adsCountType = Ad::select(['users.type as user_type', DB::raw('Count(ads.id) as ads_count')])
             ->join('users', 'users.id', '=', 'ads.user_id')
@@ -27,6 +50,7 @@ class DashboardController extends Controller
             ->get()
             ->keyBy('user_type')
             ->toArray();
+            
         $adTypeCount = Ad::select(['type as ad_type', DB::raw('Count(id) as ads_count')])
             ->status('approved')
             ->groupBy('type')
@@ -100,6 +124,15 @@ class DashboardController extends Controller
             'sellAds',
             'rentAds',
             'categories',
+            'customers',
+            'owners',
+            'marketers',
+            'companies',
+            'licensedAdsCount',
+            'licensedRequestCount',
+            'AdMarketingCount',
+            'NumberOfSubscribtions',
+            'profits'
         ));
     }
 }

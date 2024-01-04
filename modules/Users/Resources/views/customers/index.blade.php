@@ -13,6 +13,28 @@
 
             </div>
             <div class="w-full sm:w-auto mt-3 sm:mt-0 sm:ml-auto md:ml-0 mr-2">
+                <div class="w-56 relative text-slate-500">
+                    {{-- <input id="search" type="text" class="form-control w-56 box pr-10" value="{{ request()->search }}"
+                        placeholder="{{ __('admin.search') }}"> --}}
+                    <select class="form-control " name="status" id="status_input">
+                        <option>{{ __('admin.select', ['attribute' => __('admin.active_status.main')]) }}</option>
+                        <option value="0">{{ __('admin.active_status.0') }}</option>
+                        <option value="1">{{ __('admin.active_status.1') }}</option>
+                    </select>
+                </div>
+            </div>
+            <div class="w-full sm:w-auto mt-3 sm:mt-0 sm:ml-auto md:ml-0 mr-2">
+                <div class="w-56 relative text-slate-500">
+                    {{-- <input id="search" type="text" class="form-control w-56 box pr-10" value="{{ request()->search }}"
+                        placeholder="{{ __('admin.search') }}"> --}}
+                    <select class="form-control " name="account" id="account_input">
+                        <option>{{ __('admin.select', ['attribute' => __('admin.authorize_status')]) }}</option>
+                        <option value="1">{{ __('admin.is_authorized') }}</option>
+                        <option value="0">{{ __('admin.not_authorized') }}</option>
+                    </select>
+                </div>
+            </div>
+            <div class="w-full sm:w-auto mt-3 sm:mt-0 sm:ml-auto md:ml-0 mr-2">
                 <a class=" flex items-center btn btn-primary" href="javascript:;" data-tw-toggle="modal"
                     data-tw-target="#send-message-modal">
 
@@ -31,37 +53,42 @@
             <table class="table table-report -mt-2">
                 <thead>
                     <tr>
-                        <th class="text-center whitespace-nowrap">{{ __('validation.attributes.image') }}</th>
+                        <th class="text-center whitespace-nowrap">{{ __('validation.attributes.id') }}</th>
                         <th class="text-center whitespace-nowrap">{{ __('validation.attributes.name') }}</th>
-                        <th class="text-center whitespace-nowrap">{{ __('validation.attributes.email') }}</th>
                         <th class="text-center whitespace-nowrap">{{ __('validation.attributes.phone') }}</th>
+                        <th class="text-center whitespace-nowrap">{{ __('validation.attributes.email') }}</th>
+                        <th class="text-center whitespace-nowrap">{{ __('validation.attributes.status') }}</th>
                         <th class="text-center whitespace-nowrap">{{ __('admin.block_status.main') }}</th>
                         <th class="text-center whitespace-nowrap">{{ __('admin.actions') }}</th>
                     </tr>
                 </thead>
                 <tbody class="text-center">
-                    @foreach ($customers as $customer)
+                    @foreach ($customers as $index => $customer)
                         <tr class="intro-x">
-                            <td class="w-20">
-                                <div class="flex">
-                                    <div class="w-10 h-10 image-fit zoom-in">
-                                        <img alt="logo" class="tooltip rounded-full"
-                                            src="{{ $customer->formattedProfile }}" title="Uploaded at 13 August 2021">
-                                    </div>
-                                </div>
+                            <td class="w-40">
+                                <a href="{{ route('dashboard.customer.show', $customer->uuid) }}"
+                                    class="font-medium whitespace-nowrap"
+                                    style="word-break: break-all;">{{ $index + 1 }}</a>
                             </td>
                             <td class="w-40">
-                                <a href="" class="font-medium whitespace-nowrap"
+                                <a href="{{ route('dashboard.customer.show', $customer->uuid) }}"
+                                    class="font-medium whitespace-nowrap"
                                     style="word-break: break-all;">{{ $customer->name }}</a>
+                            </td>
+                            <td class="w-40">
+                                <div class="flex items-center justify-center">
+                                    {{ $customer->phone }}
+                                </div>
                             </td>
                             <td class="w-40">
                                 <div class="flex items-center justify-center">
                                     {{ $customer->email }}
                                 </div>
                             </td>
+
                             <td class="w-40">
                                 <div class="flex items-center justify-center">
-                                    {{ $customer->phone }}
+                                    {{ $customer->is_authorized == 1 ? __('admin.is_authorized') : __('admin.not_authorized') }}
                                 </div>
                             </td>
                             <td class="w-40">
@@ -71,7 +98,12 @@
                             </td>
                             <td class="table-report__action w-56">
                                 <div class="flex justify-center items-center">
-                                    <a class="flex items-center mr-3"
+                                    <a class="btn btn-warning "
+                                        href="{{ route('dashboard.customer.show', $customer->uuid) }}"
+                                        title="{{ __('admin.show', ['attribute' => __('admin.users.customer')]) }}">
+                                        <i data-feather="eye" class="w-4 h-4 mr-1"></i>
+                                    </a>
+                                    {{-- <a class="flex items-center mr-3"
                                         href="{{ route('dashboard.customer.edit', $customer->uuid) }}"> <i
                                             data-feather="check-square" class="w-4 h-4 mr-1"></i>
                                         {{ __('admin.update', ['attribute' => '']) }}
@@ -97,7 +129,7 @@
                                             <i data-feather="check" class="w-4 h-4 mr-1"></i>
                                             {{ __('admin.unblock', ['attribute' => '']) }}
                                         @endif
-                                    </a>
+                                    </a> --}}
                                 </div>
                             </td>
                         </tr>
@@ -191,7 +223,8 @@
                                             placeholder="John Legend" minlength="3" maxlength="120"
                                             value="{{ old('title') }}" required>
                                         @error('title')
-                                            <div class="pristine-error text-danger mt-2">{{ $errors->first('title') }}</div>
+                                            <div class="pristine-error text-danger mt-2">{{ $errors->first('title') }}
+                                            </div>
                                         @enderror
                                     </div>
                                     <div class="input-form">
@@ -203,7 +236,8 @@
                                         <textarea id="validation-form-1" type="text" name="description" class="form-control" placeholder="John Legend"
                                             minlength="3" maxlength="2000" value="{{ old('description') }}" required rows="5"></textarea>
                                         @error('description')
-                                            <div class="pristine-error text-danger mt-2">{{ $errors->first('description') }}
+                                            <div class="pristine-error text-danger mt-2">
+                                                {{ $errors->first('description') }}
                                             </div>
                                         @enderror
                                     </div>
@@ -235,7 +269,8 @@
                                             placeholder="John Legend" minlength="3" maxlength="120"
                                             value="{{ old('title') }}" required>
                                         @error('title')
-                                            <div class="pristine-error text-danger mt-2">{{ $errors->first('title') }}</div>
+                                            <div class="pristine-error text-danger mt-2">{{ $errors->first('title') }}
+                                            </div>
                                         @enderror
                                     </div>
                                     <input type="hidden" name="user_id" value="" id="customer-id-message">
@@ -248,7 +283,8 @@
                                         <textarea id="validation-form-1" type="text" name="description" class="form-control" placeholder="John Legend"
                                             minlength="3" maxlength="2000" value="{{ old('description') }}" required rows="5"></textarea>
                                         @error('description')
-                                            <div class="pristine-error text-danger mt-2">{{ $errors->first('description') }}
+                                            <div class="pristine-error text-danger mt-2">
+                                                {{ $errors->first('description') }}
                                             </div>
                                         @enderror
                                     </div>
@@ -273,6 +309,15 @@
                 location.href = '?search=' + $('#search').val();
             }
         });
+
+        $('#status_input').on('change', function() {
+            location.href = '?status=' + $('#status_input').val();
+        });
+
+        $('#account_input').on('change', function() {
+            location.href = '?account=' + $('#account_input').val();
+        });
+
         $(".sendMessageBtn").on("click", function() {
             var customerID = $(this).data('id');
             $('#customer-id-message').val(customerID);

@@ -5,7 +5,9 @@ namespace Modules\Users\Http\Controllers\Admin;
 use Illuminate\Contracts\Support\Renderable;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
+use Modules\Ad\Services\AdService;
 use Modules\Auth\Entities\User;
+use Modules\Transaction\Entities\Transaction;
 use Modules\Users\Http\Requests\UpdateMarketerRequest;
 use Modules\Users\Services\UsersService;
 
@@ -21,6 +23,51 @@ class MarketersController extends Controller
         $marketers = $usersService->getMarketers();
         return view('users::marketers.index', compact('marketers'));
     }
+
+    /**
+     * Show the form for editing the specified resource.
+     * @param int $id
+     * @return Renderable
+     */
+    public function show(User $user)
+    {
+        $compact = [
+            'user' => $user
+        ];
+        
+        if (request()->has('ad-status')) {
+            $adService = new AdService();
+
+            $ad_status = request()->get('ad-status');
+
+            if ($ad_status == 'licensed') {
+                $ads = $adService->getUserAds($user->id , 'pending' , false);
+            }elseif ($ad_status == 'market') {
+                $ads = $adService->getUserAdMarketing($user->id , 'pending');
+            }elseif ($ad_status == 'request') {
+                $ads = $adService->getUserLicenseAds($user->id , 'pending');
+            }elseif ($ad_status == 'featured') {
+                $ads = $adService->getFeaturedUserAds($user->id);
+            }
+
+            $compact['ads'] = $ads;
+        }
+
+        if (request()->has('status')) {
+            $status = request()->get('status');
+
+            if ($status == 'packages') {
+                $subscription = $user->activeSubscription();
+                $compact['subscription'] = $subscription;
+            }else{
+                $transactions = Transaction::where('user_id' , $user->id)->paginate(10);
+                $compact['transactions'] = $transactions;
+            }
+        }
+        
+        return view('users::marketers.show', $compact);
+    }
+    
     /**
      * Show the form for editing the specified resource.
      * @param int $id
