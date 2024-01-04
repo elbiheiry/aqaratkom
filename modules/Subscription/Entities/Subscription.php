@@ -5,6 +5,8 @@ namespace Modules\Subscription\Entities;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Modules\Auth\Entities\User;
+use Modules\Package\Entities\Package;
 use Modules\Package\Enums\PackageFeatureTypeEnum;
 use Modules\Subscription\Enums\SubscriptionStatusEnum;
 

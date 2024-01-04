@@ -26,8 +26,20 @@ class CustomersController extends Controller
     {
         $usersService = new UsersService();
         $customers = $usersService->getCustomers();
+
         return view('users::customers.index', compact('customers'));
     }
+
+    /**
+     * Show the form for editing the specified resource.
+     * @param int $id
+     * @return Renderable
+     */
+    public function show(User $user)
+    {
+        return view('users::customers.show', compact('user'));
+    }
+    
     /**
      * Show the form for editing the specified resource.
      * @param int $id

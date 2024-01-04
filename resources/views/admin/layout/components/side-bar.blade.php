@@ -55,15 +55,6 @@
             ])>
 
                 <li>
-                    <a href="{{ route('dashboard.owner.index') }}" @class([
-                        'side-menu',
-                        'side-menu--active' => request()->routeIs('dashboard.owner.index'),
-                    ])>
-                        <div class="side-menu__icon"> <i data-feather="user"></i> </div>
-                        <div class="side-menu__title"> {{ __('sidebar.owners') }} </div>
-                    </a>
-                </li>
-                <li>
                     <a href="{{ route('dashboard.customer.index') }}" @class([
                         'side-menu',
                         'side-menu--active' => request()->routeIs('dashboard.customer.index'),
@@ -73,14 +64,15 @@
                     </a>
                 </li>
                 <li>
-                    <a href="{{ route('dashboard.customers-otps.index') }}" @class([
+                    <a href="{{ route('dashboard.owner.index') }}" @class([
                         'side-menu',
-                        'side-menu--active' => request()->routeIs('dashboard.customers-otps.index'),
+                        'side-menu--active' => request()->routeIs('dashboard.owner.index'),
                     ])>
                         <div class="side-menu__icon"> <i data-feather="user"></i> </div>
-                        <div class="side-menu__title"> {{ __('sidebar.customers-otps') }} </div>
+                        <div class="side-menu__title"> {{ __('sidebar.owners') }} </div>
                     </a>
                 </li>
+
                 <li>
                     <a href="{{ route('dashboard.marketer.index') }}" @class([
                         'side-menu',
@@ -99,6 +91,16 @@
                         <div class="side-menu__title"> {{ __('sidebar.companies') }} </div>
                     </a>
                 </li>
+                <li>
+                    <a href="{{ route('dashboard.customers-otps.index') }}" @class([
+                        'side-menu',
+                        'side-menu--active' => request()->routeIs('dashboard.customers-otps.index'),
+                    ])>
+                        <div class="side-menu__icon"> <i data-feather="user"></i> </div>
+                        <div class="side-menu__title"> {{ __('sidebar.customers-otps') }} </div>
+                    </a>
+                </li>
+
                 <li>
                     <a href="{{ route('dashboard.admin.index') }}" @class([
                         'side-menu',

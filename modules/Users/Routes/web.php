@@ -41,17 +41,17 @@ Route::prefix('dashboard')->name('dashboard.')
         Route::middleware('permission:manage-users')->group(function () {
             Route::resource('owner', OwnersController::class)
                 ->parameter('owner', 'user')
-                ->except(['create', 'store', 'show']);
+                ->except(['create', 'store']);
             Route::resource('customer', CustomersController::class)
                 ->parameter('customer', 'user')
-                ->except(['create', 'store', 'show']);
+                ->except(['create', 'store']);
             Route::resource('marketer', MarketersController::class)
                 ->parameter('marketer', 'user')
-                ->except(['create', 'store', 'show']);
+                ->except(['create', 'store']);
             Route::get('marketer/{user}/featured' , [MarketersController::class , 'setIsFeatured'])->name('marketer.featured');
             Route::resource('company', CompaniesController::class)
                 ->parameter('company', 'user')
-                ->except(['create', 'store', 'show']);
+                ->except(['create', 'store']);
             Route::get('company/{user}/featured' , [CompaniesController::class , 'setIsFeatured'])->name('company.featured');
             Route::post('send-topic', [OwnersController::class, 'sendTopic'])->name('send-topic');
             Route::post('send-message', [CustomersController::class, 'sendMessage'])->name('send-message');

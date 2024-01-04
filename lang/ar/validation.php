@@ -303,6 +303,8 @@ return [
         'salary' => 'الراتب',
         'area' => 'المنطقة',
         'nationality' => 'الهوية',
+        'identityNumber' => 'رقم الهوية',
+        'joinDate' => 'تاريخ الإنضمام'
     ],
 
 ];

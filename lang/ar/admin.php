@@ -203,5 +203,20 @@ return [
     'licensed' => 'مفعل',
     'not_licensed' => 'غير مفعل',
     'licenceNumber' => 'رقم الرخصة',
-    'advertiserId' => 'رقم المعلن'
+    'advertiserId' => 'رقم المعلن',
+    'licensedAdsCount' => 'عدد الإعلانات المرخصة',
+    'licensedRequestCount' => 'عدد طلبات الترخيص',
+    'AdMarketingCount' => 'عدد طلبات التسويق',
+    'NumberOfSubscribtions' => 'عدد المشتركين في الباقات',
+    'profits' => 'الأرباح',
+    'authorize_status' => 'حالة الحساب',
+    'is_authorized' => 'مفعل',
+    'not_authorized' => 'غير مفعل ',
+    'show' => 'عرض :attribute',
+    'licensedAds' => 'الإعلانات المرخصة',
+    'marketingRequests' => 'طلبات التسويق',
+    'licensingRequest' => 'طلبات الترخيص بواسطة عقاراتكم',
+    'featuredAds' => 'الإعلانات المميزة',
+    'packages' => 'الباقات والإشتراكات',
+    'payments' => 'المدفوعات والفواتير'
 ];

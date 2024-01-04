@@ -13,6 +13,12 @@ class OwnerPackageService
     {
         return Package::type('owner')->paginate();
     }
+
+    public function getUserPackage($userId)
+    {
+        return Package::type('owner')->paginate();
+    }
+
     public function getAttributes()
     {
         return
