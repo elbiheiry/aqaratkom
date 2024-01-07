@@ -58,8 +58,6 @@
                         <th class="text-center whitespace-nowrap">{{ __('validation.attributes.phone') }}</th>
                         <th class="text-center whitespace-nowrap">{{ __('validation.attributes.email') }}</th>
                         <th class="text-center whitespace-nowrap">{{ __('validation.attributes.status') }}</th>
-                        {{-- <th class="text-center whitespace-nowrap">{{ __('validation.attributes.whatsapp') }}</th> --}}
-                        {{-- <th class="text-center whitespace-nowrap">{{ __('validation.attributes.city') }}</th> --}}
                         <th class="text-center whitespace-nowrap">
                             {{ __('validation.attributes.commercial_register_number') }}</th>
                         <th class="text-center whitespace-nowrap">
@@ -83,17 +81,8 @@
                             </td>
 
                             <td class="w-40">
-                            {{-- <td class="w-40">
-                                <div class="flex items-center justify-center">
-                                    {{ $company->companyProfile->whatsapp_number }}
-                                </div>
-                            </td> --}}
-                            {{-- <td class="w-40">
-
-                                <div class="flex items-center justify-center">
-                                    {{ $company->phone }}
-                                </div>
-                            </td> --}}
+                                {{ $company->phone }}
+                            </td>
                             <td class="w-40">
                                 <div class="flex items-center justify-center">
                                     {{ $company->email }}
@@ -104,6 +93,15 @@
                                     {{ $company->is_authorized == 1 ? __('admin.is_authorized') : __('admin.not_authorized') }}
                                 </div>
                             </td>
+                            <td class="w-40">
+                                <div class="flex items-center justify-center">
+                                    {{ $company->companyProfile->commercial_register_number }}
+                                </div>
+                            </td>
+                            <td class="w-40">
+                                <div class="flex items-center justify-center">
+                                    {{ __('admin.featured_status')[$company->is_featured] }}
+                                </div>
                             <td class="w-40">
                                 <div class="flex items-center justify-center">
                                     {{ __('admin.block_status')[$company->is_blocked] }}

@@ -117,13 +117,13 @@
                     </a>
                 </div>
                 @auth
-                    <div class="col-md-6">
+                    {{--  <div class="col-md-6">
                         @if (auth()->user()->type != 'marketer')
                             <a href="#" data-bs-toggle="modal" data-bs-target="#marketRequest">
                             @else
                                 <a href="{{ route('front.marketing-requests.index') }}">
                         @endif
-                        <div class="service">
+                         <div class="service">
                             <div class="parent">
                                 <div class="right">
                                     <div class="photo">
@@ -141,7 +141,7 @@
                         </div>
                         </a>
 
-                    </div>
+                    </div> --}}
                 @endauth
                 <!-- Modal -->
                 <div class="modal fade" id="marketRequest" tabindex="-1" aria-labelledby="exampleModalLabel"

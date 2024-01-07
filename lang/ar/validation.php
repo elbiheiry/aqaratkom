@@ -304,7 +304,10 @@ return [
         'area' => 'المنطقة',
         'nationality' => 'الهوية',
         'identityNumber' => 'رقم الهوية',
-        'joinDate' => 'تاريخ الإنضمام'
+        'joinDate' => 'تاريخ الإنضمام',
+        'advertiser_relation' => 'علاقة المعلن',
+        'nationality_number' => 'رقم الهوية',
+        'nationality_type' => 'نوع الهوية',
     ],
 
 ];

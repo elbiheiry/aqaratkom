@@ -100,12 +100,15 @@ class AdsController extends Controller
             $request->get('details') ?? [],
             $media,
         );
-        $request->merge([
-            'license_number' => session('license_number')
-        ]);
-        session()->forget('license_number');
         $adDto = new AdDto($request->get('type'), $request->get('price'), auth()->user());
+        $adDto->setLicenseNumber(session('license_number'))
+            ->setAdvertiserRelation($request->get('advertiser_relation', 'owner'))
+            ->setInstrumentNumber($request->instrument_number)
+            ->setCategoryID($request->estate['category'])
+            ->setArea($request->area)
+            ->setAdTypeID($request->type_id);
         $ad = $this->adService->createOrUpdate($adDto, $estateDto);
+        session()->forget('license_number');
         return \redirect()->route('front.aqar.show', $ad->uuid);
     }
 
