@@ -161,8 +161,10 @@ if (!function_exists('generate_uuid')) {
     }
 }
 if (!function_exists('get_contact_number')) {
-    function get_contact_number(User $user)
+    function get_contact_number(?User $user = null)
     {
+        if (is_null($user))
+            return ' ';
         if (!auth('sanctum')->check() && request()->is('api/*'))
             return ' ';
         // if ($user->type == 'customer' || $user->type == 'admin') {
