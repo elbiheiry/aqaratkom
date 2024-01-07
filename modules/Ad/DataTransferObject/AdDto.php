@@ -10,7 +10,7 @@ class AdDto
     private int $estateID;
     private string $instrumentNumber;
     private string $advertiserRelation;
-    private string $licenseNumber;
+    private ?string $licenseNumber = null;
     private int $categoryID;
     private ?float $area;
     private int $adTypeID;

@@ -258,7 +258,7 @@ class AdService
         return app(Pipeline::class)
             ->send(Ad::select(['estate_id', 'uuid', 'ads.type', 'views', 'accepted_at', 'price', 'status', 'owner_name', 'owner_phone', 'instrument_number', 'license_number', 'advertiser_relation', 'is_licensed'])
                 ->join('estates', 'estates.id', '=', 'ads.estate_id')
-                ->where('is_request', 0)
+                // ->where('is_request', 0)
                 ->where('is_license_request', true)
                 ->with([
                     'estate' => fn ($query) => $query->select(['id',  'title', 'city_id', 'category_id']),
