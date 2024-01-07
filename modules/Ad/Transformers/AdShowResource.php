@@ -25,6 +25,7 @@ class AdShowResource extends JsonResource
         return [
             'estate'        => new EstateShowResource($this->estate),
             'id'            => $this->uuid,
+            'ad_id'         => $this->id,
             'type'          => $this->type,
             'status'        => $this->formattedStatus,
             'views'         => $views,
@@ -43,7 +44,8 @@ class AdShowResource extends JsonResource
             'is_request'    => (bool) $this->is_request,
             'instrument_number' => $this->instrument_number,
             'license_number' => $this->license_number ?? "",
-            'advertiser_relation' => $this->advertiser_relation
+            'advertiser_relation' => $this->advertiser_relation,
+            'is_licensed' => (bool) $this->is_licensed,
         ];
     }
 }
