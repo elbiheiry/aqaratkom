@@ -97,6 +97,18 @@ class AdController extends Controller
             $media,
         );
         $adDto = new AdDto($request->get('type'), $request->get('price'), auth()->user());
+        /**
+         * request()->get('instrument_number')
+         * request()->get('advertiser_relation', 'owner')
+         * request()->get('license_number')
+         */
+        // $adDto->setLicenseNumber($request->get('license_number'))
+        //     ->setAdvertiserRelation($request->get('advertiser_relation', 'owner'))
+        //     ->setInstrumentNumber($request->get('instrument_number'))
+        //     ->setCategoryID($request->get('category_id'))
+        //     ->setArea($request->get('area'))
+        //     ->setAdTypeID($request->get('ad_type_id'));
+
         $ad = $this->adService->createOrUpdate($adDto, $estateDto);
         $this->adService->accept($ad);
         return \success_add('ad.index');
