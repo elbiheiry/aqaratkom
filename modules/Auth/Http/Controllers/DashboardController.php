@@ -33,7 +33,7 @@ class DashboardController extends Controller
 
         $NumberOfSubscribtions = Subscription::query()
             ->where('status', 'approved')
-            ->where('end_date', '>', now())
+            ->where('end_at', '>', now())
             ->count();
 
         $profits = DB::table('transactions')->where('status', 'approved')->sum('subtotal_after_discount');
