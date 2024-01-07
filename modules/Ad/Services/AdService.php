@@ -17,6 +17,7 @@ use Modules\Ad\Entities\Ad;
 use Modules\Ad\Entities\AdRequest;
 use Modules\Ad\Enums\AdStatusEnum;
 use Modules\Ad\Traits\BaseUserAdQuery;
+use Modules\Ad\Traits\FeaturedUserAds;
 use Modules\Coupon\Entities\Coupon;
 use Modules\Coupon\Services\CouponService;
 use Modules\Estate\Sort\Age as SortAge;
