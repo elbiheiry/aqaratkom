@@ -31,10 +31,10 @@ class OwnerPackageService
                     'title' => __('features.marketing_request_by_aqaratikom'),
                     'type' => PackageFeatureTypeEnum::MarketingAdByAqaratikom->value,
                 ],
-                [
-                    'title' => __('features.marketing_request_by_marketer'),
-                    'type' => PackageFeatureTypeEnum::MarketingAdByMarketer->value,
-                ],
+                // [
+                //     'title' => __('features.marketing_request_by_marketer'),
+                //     'type' => PackageFeatureTypeEnum::MarketingAdByMarketer->value,
+                // ],
                 [
                     'title' => __('features.ads_count'),
                     'type' => PackageFeatureTypeEnum::NormalAds->value,
@@ -43,10 +43,10 @@ class OwnerPackageService
                     'title' => __('features.ad_request_count'),
                     'type' => PackageFeatureTypeEnum::AdRequest->value,
                 ],
-                [
-                    'title' => __('features.contact_marketers_count'),
-                    'type' => PackageFeatureTypeEnum::ContactMarketers->value,
-                ],
+                // [
+                //     'title' => __('features.contact_marketers_count'),
+                //     'type' => PackageFeatureTypeEnum::ContactMarketers->value,
+                // ],
             ];
     }
     public function create(array $data)
@@ -93,13 +93,13 @@ class OwnerPackageService
                     'count' => $features['marketing_ad_by_aqaratikom'],
                 ],
             ],
-            [
-                'title' => __('features.marketing_request_by_marketer'),
-                'type' => PackageFeatureTypeEnum::MarketingAdByMarketer->value,
-                'value' => [
-                    'count' => $features['marketing_ad_by_marketer'],
-                ],
-            ],
+            // [
+            //     'title' => __('features.marketing_request_by_marketer'),
+            //     'type' => PackageFeatureTypeEnum::MarketingAdByMarketer->value,
+            //     'value' => [
+            //         'count' => $features['marketing_ad_by_marketer'],
+            //     ],
+            // ],
             [
                 'title' => __('features.ads_count'),
                 'type' => PackageFeatureTypeEnum::NormalAds->value,
@@ -114,13 +114,13 @@ class OwnerPackageService
                     'count' => $features['ad_request'],
                 ],
             ],
-            [
-                'title' => __('features.contact_marketers_count'),
-                'type' => PackageFeatureTypeEnum::ContactMarketers->value,
-                'value' => [
-                    'count' => $features['contact_marketers'],
-                ],
-            ],
+            // [
+            //     'title' => __('features.contact_marketers_count'),
+            //     'type' => PackageFeatureTypeEnum::ContactMarketers->value,
+            //     'value' => [
+            //         'count' => $features['contact_marketers'],
+            //     ],
+            // ],
         ]);
         cache()->forget('owner-packages');
     }

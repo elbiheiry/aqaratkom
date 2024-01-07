@@ -43,6 +43,8 @@
                             {{ __('admin.users.owner') }}</option>
                         <option value="marketer" {{ $package->type ?? old('type') == 'marketer' ? 'selected' : '' }}>
                             {{ __('admin.users.marketer') }}</option>
+                        <option value="company" {{ $package->type ?? old('type') == 'company' ? 'selected' : '' }}>
+                            {{ __('admin.users.company') }}</option>
                     </select>
                     @error('type')
                         <div class="pristine-error text-danger mt-2">{{ $errors->first('type') }}</div>
