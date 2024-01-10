@@ -81,7 +81,7 @@ class AdLicenseController extends Controller
             ->setInstrumentNumber($request->instrument_number)
             ->setCategoryID($request->estate['category'])
             ->setArea($request->area)
-            ->setAdTypeID($request->type_id)
+            // ->setAdTypeID($request->type_id)
             ->setNationalityNumber($request->nationality_number);
 
         $ad = $this->licenseService->createOrUpdate($adDto, $estateDto);

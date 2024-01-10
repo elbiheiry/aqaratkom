@@ -95,7 +95,7 @@ class AdUserController extends Controller
             ->setInstrumentNumber($request->instrument_number)
             ->setCategoryID($request->estate['category'])
             ->setArea($request->area)
-            ->setAdTypeID($request->type_id)
+            // ->setAdTypeID($request->type_id)
             ->setNationalityNumber($request->nationality_number);
         $estateDto = new EstateDto(
             [...$request->get('estate'), 'type' => 'ad'],

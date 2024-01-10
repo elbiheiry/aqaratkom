@@ -75,8 +75,8 @@ class AdLicenseController extends Controller
             ->setAdvertiserRelation($request->get('advertiser_relation', 'owner'))
             ->setInstrumentNumber($request->get('instrument_number'))
             ->setCategoryID($request->get('category_id'))
-            ->setArea($request->get('area'))
-            ->setAdTypeID($request->get('ad_type_id'));
+            ->setArea($request->get('area'));
+        // ->setAdTypeID($request->get('ad_type_id'));
         $ad = $this->adLicenseService->createOrUpdate($adDto, $estateDto);
         if ($ad->status->value == 'pending') {
             //pay fees
