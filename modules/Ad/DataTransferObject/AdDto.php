@@ -34,7 +34,7 @@ class AdDto
             'owner_name'        => $this->owner->name,
             'owner_phone'       => $this->owner->phone,
             'type'              => $this->type,
-            'ad_type_id'        => $this->adTypeID,
+            // 'ad_type_id'        => $this->adTypeID,
             'estate_id'         => $this->estateID,
             "instrument_number" => $this->instrumentNumber,
             "advertiser_relation" => $this->advertiserRelation,
