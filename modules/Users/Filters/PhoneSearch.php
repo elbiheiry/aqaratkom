@@ -11,7 +11,7 @@ class PhoneSearch
     {
         if (request()->has('search')) {
             $search = request()->get('search');
-            return $next($request)->orWhere('phone', 'like', "%$search%");
+            return $next($request)->orWhere('phone', 'like', "%".$search."%");
         }
         return $next($request);
     }

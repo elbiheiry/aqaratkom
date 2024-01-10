@@ -96,6 +96,12 @@
         </ul>
         <ul class="nav nav-link-tabs flex-col sm:flex-row justify-center lg:justify-start text-center" role="tablist">
             <li class="nav-item" role="presentation">
+                <a href="{{ route('dashboard.owner.show', ['user' => $user->uuid]) }}?ad-status=not-licensed"
+                    class="nav-link py-4 {{ request()->get('ad-status') == 'not-licensed' ? 'active' : '' }}">
+                    {{ __('admin.notLicensedAds') }}
+                </a>
+            </li>
+            <li class="nav-item" role="presentation">
                 <a href="{{ route('dashboard.owner.show', ['user' => $user->uuid]) }}?ad-status=licensed"
                     class="nav-link py-4 {{ request()->get('ad-status') == 'licensed' ? 'active' : '' }}">
                     {{ __('admin.licensedAds') }}
@@ -130,9 +136,13 @@
                 <thead>
                     <tr>
                         <th class="text-center whitespace-nowrap">{{ __('validation.attributes.id') }}</th>
+                        <th class="text-center whitespace-nowrap">{{ __('admin.created_at') }}</th>
                         <th class="text-center whitespace-nowrap">{{ __('validation.attributes.title') }}</th>
                         <th class="text-center whitespace-nowrap">{{ __('admin.ad_type.main') }}</th>
-                        <th class="text-center whitespace-nowrap">{{ __('admin.created_at') }}</th>
+                        @if (request()->get('ad-status') == 'not-licensed')
+                            <th class="text-center whitespace-nowrap">{{ __('admin.city') }}</th>
+                            <th class="text-center whitespace-nowrap">{{ __('admin.publisher') }}</th>
+                        @endif
                         <th class="text-center whitespace-nowrap">{{ __('admin.isLicensed') }}</th>
                         <th class="text-center whitespace-nowrap">{{ __('admin.status') }}</th>
                         <th class="text-center whitespace-nowrap">{{ __('admin.actions') }}</th>
@@ -146,14 +156,22 @@
                                 {{ $index + 1 }}
                             </td>
                             <td class="w-40">
-                                {{ $ad->estate->title }}
+                                {{ $ad->accepted_at->format('d-m-Y h:i') }}
+                            </td>
+                            <td class="w-40">
+                                {{ request()->get('ad-status') == 'not-licensed' ? $ad->estate->address : $ad->estate->title }}
                             </td>
                             <td class="w-40">
                                 {{ __('admin.ad_type')[$ad->type->value] }}
                             </td>
-                            <td class="w-40">
-                                {{ $ad->accepted_at->format('d-m-Y h:i') }}
-                            </td>
+                            @if (request()->get('ad-status') == 'not-licensed')
+                                <td class="w-40">
+                                    {{ $ad->estate->city->name }}
+                                </td>
+                                <td class="w-40">
+                                    {{ $ad->owner_name }}
+                                </td>
+                            @endif
                             <td class="w-40">
                                 {{ $ad->is_licensed == 1 ? __('admin.licensed') : __('admin.not_licensed') }}
                             </td>
