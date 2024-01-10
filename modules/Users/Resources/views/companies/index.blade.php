@@ -58,6 +58,13 @@
                         <th class="text-center whitespace-nowrap">{{ __('validation.attributes.phone') }}</th>
                         <th class="text-center whitespace-nowrap">{{ __('validation.attributes.email') }}</th>
                         <th class="text-center whitespace-nowrap">{{ __('admin.license_status') }}</th>
+                        <th class="text-center whitespace-nowrap">{{ __('validation.attributes.status') }}</th>
+                        {{-- <th class="text-center whitespace-nowrap">{{ __('validation.attributes.whatsapp') }}</th> --}}
+                        {{-- <th class="text-center whitespace-nowrap">{{ __('validation.attributes.city') }}</th> --}}
+                        <th class="text-center whitespace-nowrap">
+                            {{ __('validation.attributes.commercial_register_number') }}</th>
+                        <th class="text-center whitespace-nowrap">
+                            {{ __('validation.attributes.is_featured') }}</th>
                         <th class="text-center whitespace-nowrap">{{ __('admin.block_status.main') }}</th>
                         <th class="text-center whitespace-nowrap">{{ __('admin.actions') }}</th>
                     </tr>
@@ -75,11 +82,19 @@
                                     class="font-medium whitespace-nowrap"
                                     style="word-break: break-all;">{{ $company->name }}</a>
                             </td>
+
                             <td class="w-40">
+                                {{-- <td class="w-40">
+                                <div class="flex items-center justify-center">
+                                    {{ $company->companyProfile->whatsapp_number }}
+                                </div>
+                            </td> --}}
+                                {{-- <td class="w-40">
+
                                 <div class="flex items-center justify-center">
                                     {{ $company->phone }}
                                 </div>
-                            </td>
+                            </td> --}}
                             <td class="w-40">
                                 <div class="flex items-center justify-center">
                                     {{ $company->email }}
