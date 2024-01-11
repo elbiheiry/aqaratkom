@@ -134,6 +134,8 @@ class AdService
                 });
             })
             // ->where('is_licensed', true)
+
+            ->orderByDesc('ads.is_licensed')
             ->orderByDesc('ads.is_featured');
         if (request()->has('center') && request()->has('second_point')) {
             $center = request()->get('center');
