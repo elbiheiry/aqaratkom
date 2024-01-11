@@ -18,8 +18,8 @@
                         placeholder="{{ __('admin.search') }}"> --}}
                     <select class="form-control " name="status" id="status_input">
                         <option>{{ __('admin.select', ['attribute' => __('admin.active_status.main')]) }}</option>
-                        <option value="0">{{ __('admin.active_status.0') }}</option>
-                        <option value="1">{{ __('admin.active_status.1') }}</option>
+                        <option value="1">{{ __('admin.licensed') }}</option>
+                        <option value="0">{{ __('admin.not_licensed') }}</option>
                     </select>
                 </div>
             </div>
@@ -57,7 +57,7 @@
                         <th class="text-center whitespace-nowrap">{{ __('validation.attributes.name') }}</th>
                         <th class="text-center whitespace-nowrap">{{ __('validation.attributes.phone') }}</th>
                         <th class="text-center whitespace-nowrap">{{ __('validation.attributes.email') }}</th>
-                        <th class="text-center whitespace-nowrap">{{ __('validation.attributes.status') }}</th>
+                        <th class="text-center whitespace-nowrap">{{ __('admin.license_status') }}</th>
                         <th class="text-center whitespace-nowrap">{{ __('admin.block_status.main') }}</th>
                         <th class="text-center whitespace-nowrap">{{ __('admin.actions') }}</th>
                     </tr>

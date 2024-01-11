@@ -5,13 +5,12 @@ namespace Modules\Users\Services;
 
 use Illuminate\Pipeline\Pipeline;
 use Modules\Auth\Entities\User;
-use Modules\Estate\Filters\Search;
 use Modules\Users\Filters\AccountSearch;
 use Modules\Users\Filters\BlockSearch;
 use Modules\Users\Filters\EmailSearch;
 use Modules\Users\Filters\IDSearch;
 use Modules\Users\Filters\PhoneSearch;
-use Modules\Users\Filters\Search as FiltersSearch;
+use Modules\Users\Filters\Search;
 use Spatie\Permission\Models\Role;
 
 class UsersService
@@ -25,10 +24,10 @@ class UsersService
         return app(Pipeline::class)
             ->send($this->prepareQuery($roleName))
             ->through([
-                EmailSearch::class,
-                PhoneSearch::class,
-                FiltersSearch::class,
-                IDSearch::class,
+                Search::class,
+                // EmailSearch::class,
+                // PhoneSearch::class,
+                // IDSearch::class,
                 AccountSearch::class,
                 BlockSearch::class
             ])
