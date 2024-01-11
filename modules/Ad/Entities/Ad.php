@@ -164,6 +164,14 @@ class Ad extends Model implements Sitemapable
         return $builder->whereNotNull('license_number');
     }
 
+    public function scopeOwner(Builder $builder, int $userID)
+    {
+        return $builder->where('user_id', $userID);
+    }
+    public function scopeNormalAd(Builder $builder)
+    {
+        return $builder->where('is_request', 0);
+    }
     // protected static function newFactory()
     // {
     //     return \Modules\Ad\Database\factories\AdFactory::new();

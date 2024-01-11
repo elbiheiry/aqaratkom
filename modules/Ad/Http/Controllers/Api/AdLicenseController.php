@@ -17,6 +17,7 @@ use Modules\Ad\Http\Requests\Api\AdFilterRequest;
 use Modules\Ad\Http\Requests\Api\AdLicenseRequest;
 use Modules\Ad\Http\Requests\Api\AdRequest;
 use Modules\Ad\Http\Requests\Api\AdUpdateRequest;
+use Modules\Ad\Services\AdLicenseService;
 use Modules\Ad\Services\AdService;
 use Modules\Ad\Transformers\AdShowResource;
 use Modules\Ad\Transformers\User\AdLicenseShowResource;
@@ -38,7 +39,7 @@ use Nette\Utils\Json;
 
 class AdLicenseController extends Controller
 {
-    public function __construct(private AdService $adService)
+    public function __construct(private AdService $adService, private AdLicenseService $licenseService)
     {
         $this->middleware('not_authorized')->only(['store']);
     }
@@ -75,8 +76,15 @@ class AdLicenseController extends Controller
             $request->get('details') ?? [],
             $request->get('media'),
         );
+        $adDto
+            ->setAdvertiserRelation($request->get('advertiser_relation', 'owner'))
+            ->setInstrumentNumber($request->instrument_number)
+            ->setCategoryID($request->estate['category'])
+            ->setArea($request->area)
+            // ->setAdTypeID($request->type_id)
+            ->setNationalityNumber($request->nationality_number);
 
-        $ad = $this->adService->createOrUpdateAdLicense($adDto, $estateDto);
+        $ad = $this->licenseService->createOrUpdate($adDto, $estateDto);
         return response()->json([
             'id' => $ad->uuid,
             'require_payment' => $ad->status->value == 'pending',
@@ -128,7 +136,7 @@ class AdLicenseController extends Controller
             $request->get('details') ?? [],
             $request->get('media') ?? []
         );
-        $ad = $this->adService->createOrUpdateAdLicense($adDto, $estateDto, $ad);
+        $ad = $this->licenseService->createOrUpdate($adDto, $estateDto, $ad);
         return new AdShowResource($ad);
     }
 

@@ -223,4 +223,8 @@ return [
     'payments' => 'المدفوعات والفواتير',
     'license_status' => 'حالة التوثيق',
     'publisher' => 'الناشر (إسم المستخدم)'
+    'featured_status' => [
+        'غير مميز',
+        'مميز'
+    ]
 ];
