@@ -136,7 +136,8 @@ return [
         'customers' => 'عملاء',
         'marketers' => 'مسوقين',
         'companies' => 'شركات'
-    ], 'neighborhood' => 'حي',
+    ],
+    'neighborhood' => 'حي',
     'is_building' => 'هل هو بناء',
     'attributes' => 'تفاصيل',
     'attribute_type' => [
@@ -210,15 +211,18 @@ return [
     'NumberOfSubscribtions' => 'عدد المشتركين في الباقات',
     'profits' => 'الأرباح',
     'authorize_status' => 'حالة الحساب',
-    'is_authorized' => 'مفعل',
-    'not_authorized' => 'غير مفعل ',
+    'is_authorized' => 'موثق',
+    'not_authorized' => 'غير موثق ',
     'show' => 'عرض :attribute',
     'licensedAds' => 'الإعلانات المرخصة',
+    'notLicensedAds' => 'الإعلانات غير المرخصة',
     'marketingRequests' => 'طلبات التسويق',
     'licensingRequest' => 'طلبات الترخيص بواسطة عقاراتكم',
     'featuredAds' => 'الإعلانات المميزة',
     'packages' => 'الباقات والإشتراكات',
     'payments' => 'المدفوعات والفواتير',
+    'license_status' => 'حالة التوثيق',
+    'publisher' => 'الناشر (إسم المستخدم)'
     'featured_status' => [
         'غير مميز',
         'مميز'

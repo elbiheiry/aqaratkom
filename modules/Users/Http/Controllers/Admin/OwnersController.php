@@ -48,9 +48,11 @@ class OwnersController extends Controller
             $ad_status = request()->get('ad-status');
 
             if ($ad_status == 'licensed') {
-                $ads = $adService->getUserAds($user->id , 'pending' , false);
+                $ads = $adService->getUserLicenseAds($user->id , '');
+            }elseif ($ad_status == 'not-licensed') {
+                $ads = $adService->getUserUnlicensedAds($user->id);
             }elseif ($ad_status == 'request') {
-                $ads = $adService->getUserLicenseAds($user->id , 'pending');
+                $ads = $adService->getUserAds($user->id , '' , true);
             }elseif ($ad_status == 'featured') {
                 $ads = $adService->getFeaturedUserAds($user->id);
             }

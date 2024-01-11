@@ -11,7 +11,7 @@ class EmailSearch
     {
         if (request()->has('search')) {
             $search = request()->get('search');
-            return $next($request)->orWhere('email', 'like', "%$search%");
+            return $next($request)->orWhere('email', 'like',"%".$search."%");
         }
         return $next($request);
     }

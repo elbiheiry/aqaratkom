@@ -1,32 +1,25 @@
 @extends('admin.layout.main')
-
 @section('content')
     <div class="grid grid-cols-12 gap-6 mt-5">
         <div class="intro-y col-span-12 flex flex-wrap sm:flex-nowrap items-center mt-2">
             <div class="w-full sm:w-auto mt-3 sm:mt-0 sm:ml-auto md:ml-0">
                 <div class="w-56 relative text-slate-500">
-                    <input id="search" type="text" class="form-control w-56 box pr-10" value="{{ request()->search }}"
-                        placeholder="{{ __('admin.search') }}">
+                    <input id="search" type="text" name="search" class="form-control w-56 box pr-10"
+                        value="{{ request()->search }}" placeholder="{{ __('admin.search') }}">
                     <i class="w-4 h-4 absolute my-auto inset-y-0 mr-3 right-0" data-feather="search"></i>
-
                 </div>
-
             </div>
             <div class="w-full sm:w-auto mt-3 sm:mt-0 sm:ml-auto md:ml-0 mr-2">
                 <div class="w-56 relative text-slate-500">
-                    {{-- <input id="search" type="text" class="form-control w-56 box pr-10" value="{{ request()->search }}"
-                        placeholder="{{ __('admin.search') }}"> --}}
                     <select class="form-control " name="status" id="status_input">
                         <option>{{ __('admin.select', ['attribute' => __('admin.active_status.main')]) }}</option>
-                        <option value="0">{{ __('admin.active_status.0') }}</option>
-                        <option value="1">{{ __('admin.active_status.1') }}</option>
+                        <option value="1">{{ __('admin.licensed') }}</option>
+                        <option value="0">{{ __('admin.not_licensed') }}</option>
                     </select>
                 </div>
             </div>
             <div class="w-full sm:w-auto mt-3 sm:mt-0 sm:ml-auto md:ml-0 mr-2">
                 <div class="w-56 relative text-slate-500">
-                    {{-- <input id="search" type="text" class="form-control w-56 box pr-10" value="{{ request()->search }}"
-                        placeholder="{{ __('admin.search') }}"> --}}
                     <select class="form-control " name="account" id="account_input">
                         <option>{{ __('admin.select', ['attribute' => __('admin.authorize_status')]) }}</option>
                         <option value="1">{{ __('admin.is_authorized') }}</option>
@@ -57,7 +50,7 @@
                         <th class="text-center whitespace-nowrap">{{ __('validation.attributes.name') }}</th>
                         <th class="text-center whitespace-nowrap">{{ __('validation.attributes.phone') }}</th>
                         <th class="text-center whitespace-nowrap">{{ __('validation.attributes.email') }}</th>
-                        <th class="text-center whitespace-nowrap">{{ __('validation.attributes.status') }}</th>
+                        <th class="text-center whitespace-nowrap">{{ __('admin.license_status') }}</th>
                         <th class="text-center whitespace-nowrap">{{ __('admin.block_status.main') }}</th>
                         <th class="text-center whitespace-nowrap">{{ __('admin.actions') }}</th>
                     </tr>
@@ -98,7 +91,7 @@
                             <td class="table-report__action w-56">
                                 <div class="flex justify-center items-center">
                                     <a class="btn btn-warning "
-                                        href="{{ route('dashboard.owner.show', $customer->uuid) }}?ad-status=licensed"
+                                        href="{{ route('dashboard.owner.show', $customer->uuid) }}?ad-status=not-licensed"
                                         title="{{ __('admin.show', ['attribute' => __('admin.users.customer')]) }}">
                                         <i data-feather="eye" class="w-4 h-4 mr-1"></i>
                                     </a>

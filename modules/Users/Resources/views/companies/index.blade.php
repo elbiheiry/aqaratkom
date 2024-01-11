@@ -18,8 +18,8 @@
                         placeholder="{{ __('admin.search') }}"> --}}
                     <select class="form-control " name="status" id="status_input">
                         <option>{{ __('admin.select', ['attribute' => __('admin.active_status.main')]) }}</option>
-                        <option value="0">{{ __('admin.active_status.0') }}</option>
-                        <option value="1">{{ __('admin.active_status.1') }}</option>
+                        <option value="1">{{ __('admin.licensed') }}</option>
+                        <option value="0">{{ __('admin.not_licensed') }}</option>
                     </select>
                 </div>
             </div>
@@ -57,6 +57,7 @@
                         <th class="text-center whitespace-nowrap">{{ __('validation.attributes.name') }}</th>
                         <th class="text-center whitespace-nowrap">{{ __('validation.attributes.phone') }}</th>
                         <th class="text-center whitespace-nowrap">{{ __('validation.attributes.email') }}</th>
+                        <th class="text-center whitespace-nowrap">{{ __('admin.license_status') }}</th>
                         <th class="text-center whitespace-nowrap">{{ __('validation.attributes.status') }}</th>
                         <th class="text-center whitespace-nowrap">
                             {{ __('validation.attributes.commercial_register_number') }}</th>
@@ -81,14 +82,21 @@
                             </td>
 
                             <td class="w-40">
+
+                                {{-- <td class="w-40">
+
                                 {{ $company->phone }}
                             </td>
                             <td class="w-40">
+
                                 <div class="flex items-center justify-center">
                                     {{ $company->email }}
                                 </div>
+
                             </td>
+
                             <td class="w-40">
+
                                 <div class="flex items-center justify-center">
                                     {{ $company->is_authorized == 1 ? __('admin.is_authorized') : __('admin.not_authorized') }}
                                 </div>
@@ -110,7 +118,7 @@
                             <td class="table-report__action w-56">
                                 <div class="flex justify-center items-center">
                                     <a class="btn btn-warning "
-                                        href="{{ route('dashboard.company.show', $company->uuid) }}?ad-status=licensed"
+                                        href="{{ route('dashboard.company.show', $company->uuid) }}?ad-status=not-licensed"
                                         title="{{ __('admin.show', ['attribute' => __('admin.users.company')]) }}">
                                         <i data-feather="eye" class="w-4 h-4 mr-1"></i>
                                     </a>
