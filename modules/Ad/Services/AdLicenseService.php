@@ -2,6 +2,7 @@
 
 namespace Modules\Ad\Services;
 
+use App\Events\AdminNotification;
 use Exception;
 use Illuminate\Support\Facades\DB;
 use Modules\Ad\Actions\CreateAdLicense;
@@ -22,7 +23,9 @@ class AdLicenseService
         $ad =  DB::transaction(function () use (&$ad, $estateDto, $adDto) {
             $estateService = new EstateService();
             if (is_null($ad)) {
-                return (new CreateAdLicense)->handle($adDto, $estateDto);
+                $license = (new CreateAdLicense)->handle($adDto, $estateDto);
+                event(new AdminNotification(__('messages.new_license_request_is_added', ['name' => $adDto->getOwner()->name])));
+                return $license;
             } else {
                 $estate = $estateService->createOrUpdate($estateDto, $ad->estate);
                 $adDto->setEstateID($estate->id);
@@ -34,6 +37,7 @@ class AdLicenseService
                 return $ad;
             }
         });
+
         (new AdService)->loadRelations($ad);
         return $ad;
     }

@@ -74,7 +74,21 @@
             });
         </script>
         <!-- Twitter conversion tracking base code -->
+        <script src="https://js.pusher.com/8.2.0/pusher.min.js"></script>
+        <script>
+            // Enable pusher logging - don't include this in production
+            Pusher.logToConsole = true;
 
+            var pusher = new Pusher('b17a36730bcb343ca48f', {
+                cluster: 'eu'
+            });
+            var channel = pusher.subscribe("AdminNotificationChannel");
+            channel.bind("AdminNotificationEvent", function(data) {
+                console.log(data);
+                document.getElementById("notification_message").innerHTML = data.message;
+                document.getElementById("pusher-notification-toggle").click();
+            });
+        </script>
         <!-- End Twitter conversion tracking base code -->
         <!-- End Twitter conversion tracking event code -->
         @yield('script')
