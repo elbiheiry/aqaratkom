@@ -2,6 +2,7 @@
 
 namespace Modules\Ad\Actions;
 
+use App\Events\AdminNotification;
 use Modules\Ad\DataTransferObject\AdDto;
 use Modules\Ad\Entities\Ad;
 use Modules\Estate\DataTransferObject\EstateDto;
@@ -49,6 +50,9 @@ class CreateAd
         $feature = $activeSubscription->getFeature($featureType);
         $handler = new IncrementFeatureUsageHandler();
         $handler->handle($feature, $ad);
+        event(new AdminNotification(__('messages.new_ad_is_added', ['name' => $adDto->getOwner()->name])));
+
+
         return $ad;
     }
 }

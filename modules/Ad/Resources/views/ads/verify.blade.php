@@ -36,6 +36,19 @@
                         <div class="pristine-error text-danger mt-2">{{ $errors->first('advertiserId') }}</div>
                     @enderror
                 </div>
+                <div class="input-form mt-3">
+                    <label for="validation-form-101" class="form-label w-full flex flex-col sm:flex-row">
+                        {{ __('validation.attributes.advertiser_relation') }}
+                        {{-- <span class="sm:ml-auto mt-1 sm:mt-0 text-xs text-slate-500">Required, at least 3 characters</span> --}}
+                    </label>
+                    <select name="idType" id="idType" class="form-control" required>
+                        <option value="1">{{ __('admin.users.marketer') }}</option>
+                        <option value="2">{{ __('admin.users.company') }}</option>
+                    </select>
+                    @error('idType')
+                        <div class="pristine-error text-danger mt-2">{{ $errors->first('idType') }}</div>
+                    @enderror
+                </div>
                 <div class="input-form">
                     <button class="btn btn-primary mt-5">
                         {{ __('admin.search', ['attribute' => '']) }}

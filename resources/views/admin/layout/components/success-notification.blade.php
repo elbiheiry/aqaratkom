@@ -18,6 +18,17 @@
 <button id="success-notification-toggle" style="visibility: hidden;" class="btn btn-primary">Show Notification</button>
 
 
+<!-- BEGIN: Notification Content -->
+<div id="pusher-notification-content" class="toastify-content hidden flex">
+    <i class="text-success" data-feather="check-circle"></i>
+    <div class="ml-4 mr-4">
+        <div class="font-medium">نجاح!</div>
+        <div class="text-slate-500 mt-1" id="notification_message"></div>
+    </div>
+</div> <!-- END: Notification Content -->
+<button id="pusher-notification-toggle" style="visibility: hidden;" class="btn btn-primary">Show Notification</button>
+
+
 
 
 @pushIf(session('success')||session('danger'), 'scriptsStack')

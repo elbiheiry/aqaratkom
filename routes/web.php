@@ -2,8 +2,10 @@
 
 use App\DataTransferObjects\FCMDTO;
 use App\DataTransferObjects\QrcodeDto;
+use App\Events\AdminNotification;
 use App\Events\VerifyEvent;
 use App\Helpers\FCMHelper;
+use App\Helpers\Geohash;
 use App\Helpers\PriceFormatter;
 use App\Http\Controllers\DarkModeController;
 use App\Http\Controllers\FrontEndController;
@@ -484,4 +486,18 @@ Route::get('test-fcm', function () {
 Route::get('login-nafath', LoginNafathController::class)->name('nafath-login');
 Route::get('test-takamalot', function () {
     TakamolatService::createRequest('7100000031', '1034758704', 1);
+});
+
+
+Route::get('add-geohas', function () {
+    $estates = Estate::select(['id', 'lat', 'long'])->get();
+    foreach ($estates as $estate) {
+        $estate->update([
+            'geohash' => Geohash::encode($estate->lat, $estate->long, 12),
+        ]);
+    }
+});
+
+Route::get('push-admin-notification', function () {
+    event(new AdminNotification('test'));
 });
