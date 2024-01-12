@@ -324,51 +324,51 @@ Route::get('update-marketers', function () {
     }
 });
 
-Route::get('update-settings', function () {
-    Settings::create([
-        'key' => 'advertisement_commission',
-        'value' => 2.5,
-        'group' => 'advertisement',
-    ]);
-    Settings::create([
-        'key' => 'advertisement_rules',
-        'value' => json_encode([
-            'يتم ارسال فريق تصوير متخصص من قبل منصات عقارتكم لتصوير العقار وعرض جميع تفاصيل العقار',
-            'تصميم فيديو احترافي مع تسجيل صوتي لترويج العقار علي منصات السوشيال ميديا',
-            'أضافة صور العقار وتفاصيل علي العقار علي منصات السوشيال ميديا (تطبيق عقارتكم - الانستجرام - تويتر - سناب شات )',
-            'إطلاق حملات إعلانية ممولة للعقار علي جوجل ادز ومنصات التواصل الاجتماعي',
-            'الرد علي استفسارات العملاء بخصوص العقار من قبل فريق مبيعات عقارتكم',
-            'ارسال مندوب مع المشتري لمعاينة موقع العقار'
-        ]),
-        'group' => 'advertisement'
-    ]);
-});
+// Route::get('update-settings', function () {
+//     Settings::create([
+//         'key' => 'advertisement_commission',
+//         'value' => 2.5,
+//         'group' => 'advertisement',
+//     ]);
+//     Settings::create([
+//         'key' => 'advertisement_rules',
+//         'value' => json_encode([
+//             'يتم ارسال فريق تصوير متخصص من قبل منصات عقارتكم لتصوير العقار وعرض جميع تفاصيل العقار',
+//             'تصميم فيديو احترافي مع تسجيل صوتي لترويج العقار علي منصات السوشيال ميديا',
+//             'أضافة صور العقار وتفاصيل علي العقار علي منصات السوشيال ميديا (تطبيق عقارتكم - الانستجرام - تويتر - سناب شات )',
+//             'إطلاق حملات إعلانية ممولة للعقار علي جوجل ادز ومنصات التواصل الاجتماعي',
+//             'الرد علي استفسارات العملاء بخصوص العقار من قبل فريق مبيعات عقارتكم',
+//             'ارسال مندوب مع المشتري لمعاينة موقع العقار'
+//         ]),
+//         'group' => 'advertisement'
+//     ]);
+// });
 
-Route::get("add-bot-question", function () {
-    BotQuestion::create([
-        'question',
-        'type',
-        'content',
-    ]);
-});
+// Route::get("add-bot-question", function () {
+//     BotQuestion::create([
+//         'question',
+//         'type',
+//         'content',
+//     ]);
+// });
 
-Route::get('change-pass', function () {
-    dd(bcrypt('12345678'));
-});
-Route::get('test-media', function () {
-    EstateMedia::query()->chunk(500, function ($media) {
-        $missingFiles = [];
-        foreach ($media as $m) {
+// Route::get('change-pass', function () {
+//     dd(bcrypt('12345678'));
+// });
+// Route::get('test-media', function () {
+//     EstateMedia::query()->chunk(500, function ($media) {
+//         $missingFiles = [];
+//         foreach ($media as $m) {
 
-            if (!File::exists(\public_path($m->url))) {
-                $missingFiles[] = $m->url;
-            }
-        }
-        if (count($missingFiles)) {
-            File::append(storage_path('app/public/missing_files.txt'), implode("\n", $missingFiles));
-        }
-    });
-});
+//             if (!File::exists(\public_path($m->url))) {
+//                 $missingFiles[] = $m->url;
+//             }
+//         }
+//         if (count($missingFiles)) {
+//             File::append(storage_path('app/public/missing_files.txt'), implode("\n", $missingFiles));
+//         }
+//     });
+// });
 
 Route::get('test-payment', function () {
     $service = new PaymentService();
@@ -383,43 +383,43 @@ Route::get('test-payment', function () {
     );
     dd($service->createLink($dto));
 });
-Route::get('insert-settings', function () {
-    Settings::insert([
-        // [
-        //     'key' => "ad-feature-price",
-        //     'value' => "100",
-        //     'group' => "ad_feature",
-        // ],
-        // [
-        //     'key' => "ad-feature-time",
-        //     'value' => "10",
-        //     'group' => "ad_feature",
-        // ],
-        [
-            'key' => "ad-license-price",
-            'value' => "50",
-            'group' => "ad_license",
-        ],
-        [
-            'key' => "ad-license-marketer-price",
-            'value' => "50",
-            'group' => "ad_license",
-        ],
-        [
-            'key' => "ad-license-company-price",
-            'value' => "50",
-            'group' => "ad_license",
-        ],
-        [
-            'key' => "ads-count",
-            'value' => "3",
-            'group' => "free_package",
-        ],
+// Route::get('insert-settings', function () {
+//     Settings::insert([
+//         // [
+//         //     'key' => "ad-feature-price",
+//         //     'value' => "100",
+//         //     'group' => "ad_feature",
+//         // ],
+//         // [
+//         //     'key' => "ad-feature-time",
+//         //     'value' => "10",
+//         //     'group' => "ad_feature",
+//         // ],
+//         [
+//             'key' => "ad-license-price",
+//             'value' => "50",
+//             'group' => "ad_license",
+//         ],
+//         [
+//             'key' => "ad-license-marketer-price",
+//             'value' => "50",
+//             'group' => "ad_license",
+//         ],
+//         [
+//             'key' => "ad-license-company-price",
+//             'value' => "50",
+//             'group' => "ad_license",
+//         ],
+//         [
+//             'key' => "ads-count",
+//             'value' => "3",
+//             'group' => "free_package",
+//         ],
 
-    ]);
-    DB::table('users')->update(['free_ads' => 3]);
-    DB::table('users')->where('type', 'customer')->update(['type' => 'owner']);
-});
+//     ]);
+//     DB::table('users')->update(['free_ads' => 3]);
+//     DB::table('users')->where('type', 'customer')->update(['type' => 'owner']);
+// });
 
 Route::view('delete-user', 'front-end.delete-user')->name('delete-user.show');
 Route::get('suggestions', [FrontEndController::class, 'showSuggestionsForm'])->name('suggestions.show');
@@ -427,11 +427,11 @@ Route::post('suggestions', [FrontEndController::class, 'storeSuggestions'])->nam
 
 
 
-Route::get('takamolat', function () {
-    // dd(TakamolatService::createRequest(request()->licenceNumber , request()->advertiserId));
+// Route::get('takamolat', function () {
+//     // dd(TakamolatService::createRequest(request()->licenceNumber , request()->advertiserId));
 
-    return true;
-});
+//     return true;
+// });
 
 Route::get('payment', function () {
     return '';
@@ -444,60 +444,60 @@ Route::any('nafath-callback', function () {
     NafathService::checkStatus(request()->get('requestId'), request()->get('transId'));
 });
 
-Route::get('insert-permission', function () {
-    DB::table('permissions')->insert([
-        [
-            'name' => 'manage-mortgages',
-            'guard_name' => 'web',
-            'created_at' => now(),
-            'updated_at' => now(),
-        ],
-    ]);
-});
+// Route::get('insert-permission', function () {
+//     DB::table('permissions')->insert([
+//         [
+//             'name' => 'manage-mortgages',
+//             'guard_name' => 'web',
+//             'created_at' => now(),
+//             'updated_at' => now(),
+//         ],
+//     ]);
+// });
 
-Route::get('/insert-new-settings', function () {
-    Settings::insert(
-        [
-            'key' => "app_popup",
-            'value' => "default/popup.png",
-            'group' => "app",
-        ],
-    );
-});
-Route::get('/insert-new-settings1', function () {
-    Settings::insert(
-        [
-            'key' => "app_popup_link",
-            'value' => "",
-            'group' => "app",
-        ],
-    );
-});
+// Route::get('/insert-new-settings', function () {
+//     Settings::insert(
+//         [
+//             'key' => "app_popup",
+//             'value' => "default/popup.png",
+//             'group' => "app",
+//         ],
+//     );
+// });
+// Route::get('/insert-new-settings1', function () {
+//     Settings::insert(
+//         [
+//             'key' => "app_popup_link",
+//             'value' => "",
+//             'group' => "app",
+//         ],
+//     );
+// });
 
-Route::get('test-fcm', function () {
-    $dto = new FCMDTO('تم دخول حسابك بنجاح', 'تم دخول حسابك بنجاح',  'd89IftoPTt-5QVpI9IZyi_:APA91bHZKXDx7_-pfOSV29UesCjmgt5jWOTXz8ATvwqtBUC-qUFTvNlcOHjBQHzEK3qvAXoMWUowSvY9PNDprijsJMiZexTDVEZKhE5cO7RfeNoJdL1XnwQqNN07Ku12LUPcD01gr2Mq');
-    $dto->addData('login', 'login')
-        ->addData('token', '49848|a77X75xsYMu7Er8ICtmku9zDh48mTcV2TO7bKV88')
-        ->addData('user_type', 'marketer')
-        ->isHidden();
-    dd(FCMHelper::sendMessage($dto));
-});
+// Route::get('test-fcm', function () {
+//     $dto = new FCMDTO('تم دخول حسابك بنجاح', 'تم دخول حسابك بنجاح',  'd89IftoPTt-5QVpI9IZyi_:APA91bHZKXDx7_-pfOSV29UesCjmgt5jWOTXz8ATvwqtBUC-qUFTvNlcOHjBQHzEK3qvAXoMWUowSvY9PNDprijsJMiZexTDVEZKhE5cO7RfeNoJdL1XnwQqNN07Ku12LUPcD01gr2Mq');
+//     $dto->addData('login', 'login')
+//         ->addData('token', '49848|a77X75xsYMu7Er8ICtmku9zDh48mTcV2TO7bKV88')
+//         ->addData('user_type', 'marketer')
+//         ->isHidden();
+//     dd(FCMHelper::sendMessage($dto));
+// });
 
 Route::get('login-nafath', LoginNafathController::class)->name('nafath-login');
-Route::get('test-takamalot', function () {
-    TakamolatService::createRequest('7100000031', '1034758704', 1);
-});
+// Route::get('test-takamalot', function () {
+//     TakamolatService::createRequest('7100000031', '1034758704', 1);
+// });
 
 
 Route::get('add-geohas', function () {
     $estates = Estate::select(['id', 'lat', 'long'])->get();
     foreach ($estates as $estate) {
         $estate->update([
-            'geohash' => Geohash::encode($estate->lat, $estate->long, 12),
+            'geo_hash' => Geohash::encode($estate->lat, $estate->long, 12),
         ]);
     }
 });
 
-Route::get('push-admin-notification', function () {
-    event(new AdminNotification('test'));
-});
+// Route::get('push-admin-notification', function () {
+//     event(new AdminNotification('test'));
+// });
