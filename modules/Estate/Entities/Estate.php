@@ -28,7 +28,7 @@ class Estate extends Model
         'long',
         'address',
         'type',
-        'geo_hash'
+        'geo_hash',
         // 'estatable_id',
         // 'estatable_type',
     ];

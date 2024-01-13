@@ -28,6 +28,7 @@ Route::post('ad-request', [AdRequestController::class, 'index']);
 
 Route::get('ad/{ad}', [AdController::class, 'show']);
 Route::post('ad', [AdController::class, 'index']);
+Route::post('ad-map', [AdController::class, 'getMapAds']);
 
 Route::post('ad-marketing', [AdMarketingController::class, 'index'])->middleware('auth:sanctum');
 Route::get('ad-marketing/{ad}/contact', [AdMarketingController::class, 'contact'])->middleware('auth:sanctum');

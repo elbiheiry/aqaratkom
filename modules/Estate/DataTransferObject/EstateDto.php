@@ -2,6 +2,8 @@
 
 namespace Modules\Estate\DataTransferObject;
 
+use App\Helpers\Geohash;
+
 class EstateDto
 {
     private EstateDetailsDto $estateDetailsDto;
@@ -12,6 +14,7 @@ class EstateDto
         public array $deletedMedia = [],
     ) {
         $this->estateDetailsDto = new EstateDetailsDto($this->getCategory(), $this->details);
+        $this->estate['geo_hash'] = Geohash::encode($this->estate['lat'], $this->estate['long'], 12);
     }
     public function toArray()
     {

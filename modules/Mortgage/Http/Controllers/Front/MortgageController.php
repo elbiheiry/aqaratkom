@@ -3,6 +3,7 @@
 namespace Modules\Mortgage\Http\Controllers\Front;
 
 use App\DataTransferObjects\MortgageExportDto;
+use App\Events\AdminNotification;
 use App\Exports\MortgagesExport;
 use Illuminate\Contracts\Support\Renderable;
 use Illuminate\Http\Request;
@@ -25,6 +26,7 @@ class MortgageController extends Controller
     public function store(MortgageRequest $request)
     {
         $mortgage = Mortgage::create($request->all());
+        event(new AdminNotification(__('messages.new_mortgage_request_is_added', ['name' => $request->name])));
         return \redirect()->back()->with('message', __('messages.mortgage_is_received'));
     }
 }
