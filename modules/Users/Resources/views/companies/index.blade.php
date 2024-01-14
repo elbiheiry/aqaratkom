@@ -83,7 +83,7 @@
 
                             <td class="w-40">
 
-                                {{-- <td class="w-40">
+                            <td class="w-40">
 
                                 {{ $company->phone }}
                             </td>
