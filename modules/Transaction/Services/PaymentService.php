@@ -45,7 +45,7 @@ class PaymentService
                     'name' => $item['PaymentMethodAr'],
                     'logo' => $item['ImageUrl'],
                 ];
-            })->toArray();
+            })->values()->toArray();
     }
     public function createLink(PaymentDTO $dto): array
     {
