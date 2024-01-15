@@ -4,3 +4,4 @@
  @endforeach
 
  {{-- </div> --}}
+ @include('partials.not-licensed-ads');
