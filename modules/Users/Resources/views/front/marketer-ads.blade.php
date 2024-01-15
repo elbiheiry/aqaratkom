@@ -125,6 +125,7 @@
                 </div>
             </div>
     </section>
+    @include('partials.not-licensed-ads');
 @endsection
 
 @push('custom-style')
