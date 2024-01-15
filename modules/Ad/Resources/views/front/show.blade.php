@@ -257,9 +257,16 @@
                             <div class="parent d-flex">
 
                                 <div class="photo">
-                                    <a href="{{ route('front.aqar.show', ['ad' => $nearbyAd->uuid]) }}">
-                                        <img src="{{ asset($nearbyAd->estate->media->first()->url) }}">
-                                    </a>
+                                    @if ($nearbyAd->is_licensed)
+                                        <a href="{{ route('front.aqar.show', ['ad' => $nearbyAd->uuid]) }}">
+                                            <img src="{{ asset($nearbyAd->estate->media->first()->url) }}">
+                                        </a>
+                                    @else
+                                        <a href="javascript:;" data-tw-toggle="modal"
+                                            data-tw-target="#not-licensed-ad-modal">
+                                            <img src="{{ asset($nearbyAd->estate->media->first()->url) }}">
+                                        </a>
+                                    @endif
                                     <div class="d-flex">
                                         @if ($nearbyAd->status->value == 'approved')
                                             <div class="verify">
@@ -284,9 +291,16 @@
 
                                 <div class="info">
                                     <p class="title">
-                                        <a href="{{ route('front.aqar.show', ['ad' => $nearbyAd->uuid]) }}">
-                                            {{ $nearbyAd->estate->title }}
-                                        </a>
+                                        @if ($nearbyAd->is_licensed)
+                                            <a href="{{ route('front.aqar.show', ['ad' => $nearbyAd->uuid]) }}">
+                                                {{ $nearbyAd->estate->title }}
+                                            </a>
+                                        @else
+                                            <a href="javascript:;" data-tw-toggle="modal"
+                                                data-tw-target="#not-licensed-ad-modal">
+                                                {{ $nearbyAd->estate->title }}
+                                            </a>
+                                        @endif
                                     </p>
                                     <p class="sub-title">
                                         {{ $nearbyAd->estate->address }}
@@ -329,19 +343,26 @@
                                 </div>
                             </div>
 
-
-
-                            <a href="{{ route('front.aqar.show', ['ad' => $nearbyAd->uuid]) }}" class="watch-details">
-                                مشاهدة تفاصيل الإعلان
-                                <i class="fa-solid fa-arrow-left"></i>
-                            </a>
-
+                            @if ($nearbyAd->is_licensed)
+                                <a href="{{ route('front.aqar.show', ['ad' => $nearbyAd->uuid]) }}"
+                                    class="watch-details">
+                                    مشاهدة تفاصيل الإعلان
+                                    <i class="fa-solid fa-arrow-left"></i>
+                                </a>
+                            @else
+                                <a href="javascript:;" data-tw-toggle="modal" data-tw-target="#not-licensed-ad-modal"
+                                    class="watch-details">
+                                    مشاهدة تفاصيل الإعلان
+                                    <i class="fa-solid fa-arrow-left"></i>
+                                </a>
+                            @endif
                         </div>
                     </div>
                 @endforeach
             </div>
         </div>
     </section>
+    @include('partials.not-licensed-ads');
 @endsection
 @push('custom-script')
     <script src="{{ asset('front-end/js/clipboard.js') }}"></script>

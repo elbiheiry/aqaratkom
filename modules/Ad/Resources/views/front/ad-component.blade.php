@@ -60,9 +60,16 @@
                 </div>
             </div>
         </div>
-        <a href="{{ route('front.aqar.show', ['ad' => $ad->uuid]) }}" class="watch-details">
-            مشاهدة تفاصيل الإعلان
-            <i class="fa-solid fa-arrow-left"></i>
-        </a>
+        @if ($ad->is_licensed)
+            <a href="{{ route('front.aqar.show', ['ad' => $ad->uuid]) }}" class="watch-details">
+                مشاهدة تفاصيل الإعلان
+                <i class="fa-solid fa-arrow-left"></i>
+            </a>
+        @else
+            <a href="javascript:;" data-tw-toggle="modal" data-tw-target="#not-licensed-ad-modal" class="watch-details">
+                مشاهدة تفاصيل الإعلان
+                <i class="fa-solid fa-arrow-left"></i>
+            </a>
+        @endif
     </div>
 </div>
