@@ -5,6 +5,7 @@ namespace Modules\Package\Http\Controllers\Front;
 use Illuminate\Contracts\Support\Renderable;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
+use Modules\Package\Entities\Package;
 use Modules\Package\Services\Api\PackageService;
 use Modules\Package\Transformers\PackageResource;
 use Modules\Subscription\Services\SubscriptionService;
@@ -25,7 +26,7 @@ class PackageController extends Controller
         $packages = PackageResource::collection(PackageService::getAll(auth()->user()->type))->response()->getData(true);
 
         // return $packages;
-        return view('package::index' , [
+        return view('package::index', [
             'packages' => $packages
         ]);
     }
@@ -58,7 +59,7 @@ class PackageController extends Controller
     {
         $subscription = SubscriptionService::getActiveSubscription(auth()->id());
 
-        return view('package::show' , ['subscription' => $subscription]);
+        return view('package::show', ['subscription' => $subscription]);
     }
 
     /**
