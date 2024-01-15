@@ -2,9 +2,11 @@
 
 namespace Modules\Ad\Services;
 
+use App\DataTransferObjects\CoordinateDto;
 use App\Exceptions\AdIsAlreadyFeaturedException;
 use App\Exceptions\AdIsNotApprovedException;
 use App\Exceptions\AdIsNotClosedException;
+use App\Helpers\Geohash;
 use App\Notifications\AdIsAcceptedNotification;
 use App\Notifications\AdIsCancelledNotification;
 use Exception;
@@ -541,5 +543,31 @@ class AdService
             $amountDto,
         );
         return $paymentService->createLink($paymentDto);
+    }
+    public function getAdsByGeoHash(CoordinateDto $firstPoint, CoordinateDto $secondPoint)
+    {
+        $minLat = $firstPoint->getLat() < $secondPoint->getLat() ? $firstPoint->getLat() : $secondPoint->getLat();
+        $maxLat = $firstPoint->getLat() > $secondPoint->getLat() ? $firstPoint->getLat() : $secondPoint->getLat();
+        $minLong = $firstPoint->getLong() < $secondPoint->getLong() ? $firstPoint->getLong() : $secondPoint->getLong();
+        $maxLong = $firstPoint->getLong() > $secondPoint->getLong() ? $firstPoint->getLong() : $secondPoint->getLong();
+        $geohash = str_split(Geohash::encode($minLat, $minLong), 1);
+        $geohash2 = str_split(Geohash::encode($maxLat, $maxLong), 1);
+        $geohash3 = str_split(Geohash::encode($minLat, $maxLong), 1);
+        $geohash4 = str_split(Geohash::encode($maxLat, $minLong), 1);
+
+        $geohashes = [$geohash, $geohash2, $geohash3, $geohash4];
+        //find first repeated characters
+        $repeatedString = '';
+        for ($i = 0; $i < 12; $i++) {
+            if (
+                $geohash[$i] == $geohash2[$i]
+                && $geohash[$i] == $geohash3[$i]
+                && $geohash[$i] == $geohash4[$i]
+                && strlen($repeatedString) == $i
+            ) {
+                $repeatedString .= $geohash[$i];
+            }
+        }
+        dd($repeatedString);
     }
 }

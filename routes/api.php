@@ -2,6 +2,7 @@
 
 use App\DataTransferObjects\FCMDTO;
 use App\Helpers\FCMHelper;
+use App\Helpers\Geohash;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\TakamolatController;
 use Illuminate\Http\Request;

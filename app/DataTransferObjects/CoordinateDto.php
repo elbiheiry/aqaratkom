@@ -11,4 +11,12 @@ class CoordinateDto
         public string $longName = "long",
     ) {
     }
+    public function getLat()
+    {
+        return $this->lat;
+    }
+    public function getLong()
+    {
+        return $this->long;
+    }
 }
