@@ -54,23 +54,7 @@
                                 </div>
                             </label>
                         </div>
-                        @if (auth()->user()->type != 'marketer' && auth()->user()->type != 'company')
-                            <div class="form-check">
-                                <input class="form-check-input" value="3" type="radio" name="step"
-                                    id="flexRadioDefault3">
-                                <label class="form-check-label" for="flexRadioDefault3">
-                                    <div class="parent d-flex">
-                                        <div class="photo">
-                                            <img src="{{ asset('front-end/images/Group 44732.png') }}">
-                                        </div>
-                                        <div class="info">
-                                            <h2>اضافة طلب تسويق</h2>
-                                            <p>بيانات الطلب تظهر للوساطاء المرخصين فقط</p>
-                                        </div>
-                                    </div>
-                                </label>
-                            </div>
-                        @endif
+
                         <button type="submit">
                             استمرار
                         </button>

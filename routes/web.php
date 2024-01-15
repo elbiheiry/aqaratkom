@@ -1,5 +1,6 @@
 <?php
 
+use App\DataTransferObjects\CoordinateDto;
 use App\DataTransferObjects\FCMDTO;
 use App\DataTransferObjects\QrcodeDto;
 use App\Events\AdminNotification;
@@ -25,6 +26,7 @@ use Illuminate\Support\Facades\Route;
 use Illuminate\Support\Facades\Storage;
 use Modules\Ad\Entities\Ad;
 use Modules\Ad\Entities\AdType;
+use Modules\Ad\Services\AdService;
 use Modules\Auction\Entities\Auction;
 use Modules\Auth\Entities\User;
 use Modules\BotQuestion\Entities\BotQuestion;
