@@ -241,22 +241,23 @@
                                             data-tw-target="#not-licensed-ad-modal">
                                             <img src="{{ asset($ad->estate->images->first()->url) }}" class="photo" />
                                         </a>
-                                        <div class="d-flex">
+                                    @endif
+                                    <div class="d-flex">
 
-                                            <div class="verify ">
-                                                <span> نشط</span>
-                                            </div>
-
-                                            @if ($ad->is_licensed)
-                                                <div class="verify">
-                                                    <span>مرخص</span>
-                                                </div>
-                                            @else
-                                                <div class="verify unactive">
-                                                    <span>غير مرخص</span>
-                                                </div>
-                                            @endif
+                                        <div class="verify ">
+                                            <span> نشط</span>
                                         </div>
+
+                                        @if ($ad->is_licensed)
+                                            <div class="verify">
+                                                <span>مرخص</span>
+                                            </div>
+                                        @else
+                                            <div class="verify unactive">
+                                                <span>غير مرخص</span>
+                                            </div>
+                                        @endif
+                                    </div>
                                 </div>
                                 <div class="info">
                                     <p class="title">
