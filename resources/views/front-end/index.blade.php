@@ -270,6 +270,7 @@
                                                 data-tw-target="#not-licensed-ad-modal">
                                                 {{ $ad->estate->title }}
                                             </a>
+                                        @endif
                                     </p>
                                     <p class="sub-title">{{ $ad->estate->address }}</p>
                                     <div class="row">
