@@ -21,7 +21,7 @@ class FrontEndController extends Controller
     public function home(Request $request)
     {
         $categories = CategoriesService::getAll();
-        $latestAds = (new AdService())->getAll()->limit(6)->get();
+        $latestAds = (new AdService())->getFeatured()->limit(6)->get();
         return view('front-end.index', \compact('categories', 'latestAds'));
     }
     public function policy(Page $page)

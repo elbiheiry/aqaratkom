@@ -61,7 +61,9 @@
                                                                 </li>
                                                             @endforeach
                                                         </ul>
-                                                        <a href="#">الإشتراك في الباقة</a>
+                                                        <a
+                                                            href="{{ route('front.pay-package.show', ['package' => $package->id]) }}">الإشتراك
+                                                            في الباقة</a>
                                                     </div>
                                                 </div>
                                             </div>

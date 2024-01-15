@@ -194,6 +194,64 @@ class AdService
             })
             // ->where('is_licensed', true)
 
+            ->orderByDesc('ads.is_featured')
+            ->orderByDesc('ads.is_licensed');
+        if (request()->has('center') && request()->has('second_point')) {
+            $center = request()->get('center');
+            $lat = $center['lat'];
+            $long = $center['long'];
+            $query->selectRaw("ACOS(SIN(RADIANS(lat))*SIN(RADIANS($lat))+COS(RADIANS(lat))*COS(RADIANS($lat))*COS(RADIANS(estates.long)-RADIANS($long)))*6380 as distance")
+                ->orderBy('distance');
+        }
+        return app(Pipeline::class)
+            ->send($query)
+            ->through([
+                Age::class,
+                Area::class,
+                Bedroom::class,
+                Category::class,
+                City::class,
+                Furniture::class,
+                Neighborhood::class,
+                Prices::class,
+                Type::class,
+                Search::class,
+                SortAge::class,
+                SortArea::class,
+                Price::class,
+                Recent::class,
+                Map::class,
+                CompanyFilter::class,
+                MarketerFilter::class,
+            ])
+            ->thenReturn()
+            ->orderByDesc('ads.accepted_at');
+    }
+    public function getFeatured()
+    {
+        $query = Ad::select(['estate_id', 'uuid', 'ads.type', 'views', 'accepted_at', 'price', 'user_id', 'is_dependable', 'is_featured', 'ad_type_id', 'instrument_number', 'advertiser_relation', 'is_request', 'is_licensed', 'status'])
+            ->join('estates', 'estates.id', '=', 'ads.estate_id')
+            ->with([
+                'estate' => fn ($query) => $query->select(['id', 'city_id', 'category_id', 'area', 'title', 'address', 'lat', 'long', 'bedroom']),
+                'estate.images' => fn ($query) => $query->select(['estate_id', 'url', 'storage_location', 'type']),
+                'estate.category' => fn ($query) => $query->select(['id', 'name']),
+                'estate.city' => fn ($query) => $query->select(['id', 'name']),
+                'owner' => fn ($query) => $query->select(['id', 'phone', 'name', 'phone', 'type']),
+            ])
+            ->where('status', AdStatusEnum::APPROVED)
+
+            ->where(function ($query) {
+                $query->where(function ($query) {
+                    $query->where('is_request', 0)
+                        ->where('is_licensed', false);
+                })->orWhere(function ($query) {
+                    $query->where('is_request', 0)
+                        ->where('is_licensed', true)
+                        ->whereNotNull('license_number');
+                });
+            })
+            // ->where('is_licensed', true)
+            ->where('is_featured', true)
             ->orderByDesc('ads.is_licensed')
             ->orderByDesc('ads.is_featured');
         if (request()->has('center') && request()->has('second_point')) {

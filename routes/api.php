@@ -1,5 +1,6 @@
 <?php
 
+use App\DataTransferObjects\CoordinateDto;
 use App\DataTransferObjects\FCMDTO;
 use App\Helpers\FCMHelper;
 use App\Helpers\Geohash;
@@ -17,6 +18,7 @@ use Modules\Estate\DataTransferObject\EstateDto;
 use Modules\Estate\Entities\Estate;
 use Modules\Estate\Services\EstateService;
 use Illuminate\Support\Str;
+use Modules\Ad\Services\AdService;
 use Modules\Category\Entities\FeaturedCategory;
 use Modules\City\Entities\City;
 use Modules\Setting\Services\SettingsService;
@@ -201,4 +203,11 @@ Route::post('/v1/send-topic', function () {
     return response()->json([
         'message' => FCMHelper::sendTopic($dto),
     ]);
+});
+
+Route::get('test-geohash', function () {
+    $service = new AdService();
+    $firstPoint = new CoordinateDto();
+    $secondPoint = new CoordinateDto();
+    $service->getAdsByGeoHash($firstPoint, $secondPoint);
 });

@@ -45,16 +45,16 @@
                                                     <p>{{ $marketer->ads()->count() }}</p>
                                                 </div>
                                             </li>
-                                            <li class="">
-                                                @if ($marketer->is_authorized)
+                                            @if ($marketer->is_authorized)
+                                                <li class="">
                                                     <div class="title">
                                                         <img src="{{ asset('front-end/images/compainies/check.png') }}">
                                                     </div>
                                                     <div class="content">
                                                         <p>موثق </p>
                                                     </div>
-                                                @endif
-                                            </li>
+                                                </li>
+                                            @endif
                                         </ul>
                                     </div>
                                 </div>
