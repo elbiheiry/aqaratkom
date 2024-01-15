@@ -10,6 +10,7 @@ use App\Notifications\SendMessageUserNotification;
 use Illuminate\Contracts\Support\Renderable;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
+use Modules\Ad\Services\AdService;
 use Modules\Auth\Entities\User;
 use Modules\Auth\Entities\VerificationCode;
 use Modules\Users\Http\Requests\SendTopicRequest;
@@ -37,7 +38,11 @@ class CustomersController extends Controller
      */
     public function show(User $user)
     {
-        return view('users::customers.show', compact('user'));
+        $adService = new AdService();
+
+        $ads = $adService->getUserAds($user->id , '');
+        
+        return view('users::customers.show', compact('user' , 'ads'));
     }
     
     /**

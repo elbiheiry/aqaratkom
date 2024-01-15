@@ -190,6 +190,13 @@
                                         title="{{ __('admin.update', ['attribute' => '']) }}">
                                         <i data-feather="check-square" class="w-4 h-4 mr-1"></i>
                                     </a>
+                                    @if ($ad->is_licensed == 0)
+                                        <a class="btn btn-success items-center mr-3"
+                                            href="{{ route('dashboard.ad.verify', $ad->uuid) }}"
+                                            title="{{ __('admin.isLicensed', ['attribute' => '']) }}">
+                                            <i data-feather="lock" class="w-4 h-4 mr-1"></i>
+                                        </a>
+                                    @endif
                                     {{-- <a class="btn btn-warning items-center mr-3"
                                     href="{{ route('dashboard.admin.show', $ad->uuid) }}"
                                     title="{{ __('admin.show', ['attribute' => '']) }}">

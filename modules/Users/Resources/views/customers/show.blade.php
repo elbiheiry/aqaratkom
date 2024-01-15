@@ -58,6 +58,7 @@
                 </div>
             </div>
         </div>
+
         <ul class="nav nav-link-tabs flex-col sm:flex-row justify-center lg:justify-start text-center pb-3 pt-3"
             role="tablist">
             <li class="nav-item" role="presentation">
@@ -94,15 +95,93 @@
                 </a>
             </li>
         </ul>
+        <div class="intro-y box px-5 pt-5 mt-5">
+            <table class="table table-report -mt-2">
+                <thead>
+                    <tr>
+                        <th class="text-center whitespace-nowrap">{{ __('validation.attributes.id') }}</th>
+                        <th class="text-center whitespace-nowrap">{{ __('admin.created_at') }}</th>
+                        <th class="text-center whitespace-nowrap">{{ __('validation.attributes.title') }}</th>
+                        <th class="text-center whitespace-nowrap">{{ __('admin.ad_type.main') }}</th>
+                        @if (request()->get('ad-status') == 'not-licensed')
+                            <th class="text-center whitespace-nowrap">{{ __('admin.city') }}</th>
+                            <th class="text-center whitespace-nowrap">{{ __('admin.publisher') }}</th>
+                        @endif
+                        <th class="text-center whitespace-nowrap">{{ __('admin.isLicensed') }}</th>
+                        <th class="text-center whitespace-nowrap">{{ __('admin.status') }}</th>
+                        <th class="text-center whitespace-nowrap">{{ __('admin.actions') }}</th>
+                    </tr>
+                </thead>
+                <tbody class="text-center">
+                    @foreach ($ads as $index => $ad)
+                        <tr class="intro-x">
+
+                            <td class="w-40">
+                                {{ $index + 1 }}
+                            </td>
+                            <td class="w-40">
+                                {{ $ad->accepted_at->format('d-m-Y h:i') }}
+                            </td>
+                            <td class="w-40">
+                                {{ request()->get('ad-status') == 'not-licensed' ? $ad->estate->address : $ad->estate->title }}
+                            </td>
+                            <td class="w-40">
+                                {{ __('admin.ad_type')[$ad->type->value] }}
+                            </td>
+                            @if (request()->get('ad-status') == 'not-licensed')
+                                <td class="w-40">
+                                    {{ $ad->estate->city->name }}
+                                </td>
+                                <td class="w-40">
+                                    {{ $ad->owner_name }}
+                                </td>
+                            @endif
+                            <td class="w-40">
+                                {{ $ad->is_licensed == 1 ? __('admin.licensed') : __('admin.not_licensed') }}
+                            </td>
+                            <td class="w-40">
+                                {{ __('admin.approved_statuses')[$ad->status->value] }}
+                            </td>
+                            <td class="table-report__action w-56">
+                                <div class="flex justify-start items-center">
+
+                                    <a class="btn btn-primary items-center mr-3"
+                                        href="{{ route('dashboard.ad.edit', $ad->uuid) }}"
+                                        title="{{ __('admin.update', ['attribute' => '']) }}">
+                                        <i data-feather="check-square" class="w-4 h-4 mr-1"></i>
+                                    </a>
+                                    @if ($ad->is_licensed == 0)
+                                        <a class="btn btn-success items-center mr-3"
+                                            href="{{ route('dashboard.ad.verify', $ad->uuid) }}"
+                                            title="{{ __('admin.isLicensed', ['attribute' => '']) }}">
+                                            <i data-feather="lock" class="w-4 h-4 mr-1"></i>
+                                        </a>
+                                    @endif
+                                    {{-- <a class="btn btn-warning items-center mr-3"
+                                    href="{{ route('dashboard.admin.show', $ad->uuid) }}"
+                                    title="{{ __('admin.show', ['attribute' => '']) }}">
+                                    <i data-feather="eye" class="w-4 h-4 mr-1"></i>
+                                </a> --}}
+                                    {{-- accept and decline --}}
+                                </div>
+                            </td>
+                        </tr>
+                    @endforeach
+                </tbody>
+                @include('auction::partials.accept-cancel-modals')
+                {{ $ads->links('vendor.pagination.tailwind') }}
+            </table>
+        </div>
         <div class="intro-y col-span-12 overflow-auto lg:overflow-visible">
-            <div id="delete-confirmation-modal" class="modal" tabindex="-1" aria-hidden="true" style="padding-left: 0px;">
+            <div id="delete-confirmation-modal" class="modal" tabindex="-1" aria-hidden="true"
+                style="padding-left: 0px;">
                 <div class="modal-dialog">
                     <div class="modal-content">
                         <div class="modal-body p-0">
                             <div class="p-5 text-center">
-                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
-                                    fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
-                                    stroke-linejoin="round"
+                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24"
+                                    viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
+                                    stroke-linecap="round" stroke-linejoin="round"
                                     class="feather feather-x-circle w-16 h-16 text-danger mx-auto mt-3">
                                     <circle cx="12" cy="12" r="10"></circle>
                                     <line x1="15" y1="9" x2="9" y2="15"></line>
