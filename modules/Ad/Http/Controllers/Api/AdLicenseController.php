@@ -81,6 +81,9 @@ class AdLicenseController extends Controller
             ->setInstrumentNumber($request->instrument_number)
             ->setCategoryID($request->estate['category'])
             ->setArea($request->area)
+            ->setBuildingNumber($request->building_number)
+            ->setAdditionalNumber($request->additional_number)
+            ->setPostalNumber($request->postal_number)
             // ->setAdTypeID($request->type_id)
             ->setNationalityNumber($request->nationality_number);
 
