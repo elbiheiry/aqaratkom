@@ -22,7 +22,7 @@ class TakamolatService
             if ($data['Body']['success']) {
                 return [
                     'success' => $data['Body']['result']['isValid'],
-                    'message' => 'تم التحقق من العقار بنجاح',
+                    'message' => $data['Body']['result']['isValid'] ? 'تم التحقق من العقار بنجاح' : $data['Body']['result']['message'],
                 ];
             } else
                 return [
