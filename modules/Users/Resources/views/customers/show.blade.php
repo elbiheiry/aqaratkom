@@ -94,7 +94,7 @@
                 </a>
             </li>
         </ul>
-        <div class="intro-y col-span-12 overflow-auto lg:overflow-visible">
+        <div class="intro-y col-span-12 overflow-auto ">
             <div id="delete-confirmation-modal" class="modal" tabindex="-1" aria-hidden="true" style="padding-left: 0px;">
                 <div class="modal-dialog">
                     <div class="modal-content">
