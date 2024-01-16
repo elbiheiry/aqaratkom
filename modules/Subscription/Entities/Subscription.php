@@ -46,4 +46,9 @@ class Subscription extends Model
             throw new \App\Exceptions\PackageFeatureIsNotFound();
         return $feature;
     }
+    public function scopeValidFilter(Builder $builder)
+    {
+        return $builder->where('status', 'approved')
+            ->where('end_at', '>', now());
+    }
 }

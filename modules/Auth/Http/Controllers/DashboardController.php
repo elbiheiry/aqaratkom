@@ -27,13 +27,12 @@ class DashboardController extends Controller
         $marketers = User::where('type', 'marketer')->count();
         $companies = User::where('type', 'company')->count();
 
-        $licensedAdsCount = Ad::where('is_licensed', 1)->count();
-        $licensedRequestCount = Ad::where('is_request', 0)->where('is_license_request', true)->count();
-        $AdMarketingCount = Ad::where('is_request', 1)->where('status', AdStatusEnum::APPROVED)->count();
+        $licensedAdsCount = Ad::licensed()->count();
+        $licensedRequestCount = Ad::licenseRequest()->count();
+        $AdMarketingCount = Ad::adMarketing()->count();
 
         $NumberOfSubscribtions = Subscription::query()
-            ->where('status', 'approved')
-            ->where('end_at', '>', now())
+            ->validFilter()
             ->count();
 
         $profits = DB::table('transactions')->where('status', 'approved')->sum('subtotal_after_discount');
