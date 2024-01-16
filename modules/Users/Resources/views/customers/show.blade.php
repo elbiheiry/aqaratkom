@@ -95,6 +95,7 @@
                 </a>
             </li>
         </ul>
+
         <div class="intro-y box px-5 pt-5 mt-5">
             <table class="table table-report -mt-2">
                 <thead>
@@ -172,7 +173,7 @@
                 {{ $ads->links('vendor.pagination.tailwind') }}
             </table>
         </div>
-        <div class="intro-y col-span-12 overflow-auto lg:overflow-visible">
+        <div class="intro-y col-span-12 overflow-auto ">
             <div id="delete-confirmation-modal" class="modal" tabindex="-1" aria-hidden="true"
                 style="padding-left: 0px;">
                 <div class="modal-dialog">
