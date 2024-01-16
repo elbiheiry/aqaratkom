@@ -13,7 +13,7 @@ class AdDto
     private ?string $licenseNumber = null;
     private int $categoryID;
     private ?float $area;
-    private int $adTypeID;
+    private ?int $adTypeID = null;
     private ?string $nationalityNumber;
     public function __construct(
         private string $type,
