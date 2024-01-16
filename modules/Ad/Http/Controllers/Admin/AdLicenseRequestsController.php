@@ -63,7 +63,7 @@ class AdLicenseRequestsController extends Controller
 
     public function verifyAd(AdVerifyRequest $request, Ad $ad)
     {
-        //to be used after credentials is added
+        // to be used after credentials is added
         $service = TakamolatService::createRequest(
             $request->licenceNumber,
             $request->advertiserId,

@@ -27,12 +27,9 @@ class DashboardController extends Controller
     public function __invoke()
     {
 
-
-
         $NumberOfSubscribtions = Subscription::query()
             ->validFilter()
             ->count();
-
         $profits = DB::table('transactions')->where('status', 'approved')->sum('subtotal_after_discount');
         $sellAds = Ad::join('estates', 'estates.id', '=', 'ads.estate_id')
             ->status('approved')
