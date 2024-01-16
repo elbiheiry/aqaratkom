@@ -1,8 +1,8 @@
-
 @include('estate::form')
 
-@include('partials.map-component')
-
+<div class="mt-3">
+    @include('partials.map-component')
+</div>
 
 @push('scriptsStack')
     @include('partials.map-scripts')

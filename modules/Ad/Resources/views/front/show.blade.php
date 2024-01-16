@@ -262,8 +262,8 @@
                                             <img src="{{ asset($nearbyAd->estate->media->first()->url) }}">
                                         </a>
                                     @else
-                                        <a href="javascript:;" data-tw-toggle="modal"
-                                            data-tw-target="#not-licensed-ad-modal">
+                                        <a href="javascript:;" data-bs-toggle="modal"
+                                            data-bs-target="#not-licensed-ad-modal">
                                             <img src="{{ asset($nearbyAd->estate->media->first()->url) }}">
                                         </a>
                                     @endif
@@ -296,8 +296,8 @@
                                                 {{ $nearbyAd->estate->title }}
                                             </a>
                                         @else
-                                            <a href="javascript:;" data-tw-toggle="modal"
-                                                data-tw-target="#not-licensed-ad-modal">
+                                            <a href="javascript:;" data-bs-toggle="modal"
+                                                data-bs-target="#not-licensed-ad-modal">
                                                 {{ $nearbyAd->estate->title }}
                                             </a>
                                         @endif
@@ -350,7 +350,7 @@
                                     <i class="fa-solid fa-arrow-left"></i>
                                 </a>
                             @else
-                                <a href="javascript:;" data-tw-toggle="modal" data-tw-target="#not-licensed-ad-modal"
+                                <a href="javascript:;" data-bs-toggle="modal" data-bs-target="#not-licensed-ad-modal"
                                     class="watch-details">
                                     مشاهدة تفاصيل الإعلان
                                     <i class="fa-solid fa-arrow-left"></i>

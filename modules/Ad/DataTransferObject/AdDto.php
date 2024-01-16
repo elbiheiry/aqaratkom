@@ -7,10 +7,14 @@ use Modules\Auth\Entities\User;
 
 class AdDto
 {
+
     private int $estateID;
     private string $instrumentNumber;
     private string $advertiserRelation;
     private ?string $licenseNumber = null;
+    private ?string $buildingNumber = null;
+    private ?string $additionalNumber = null;
+    private ?string $postalNumber = null;
     private int $categoryID;
     private ?float $area;
     private ?int $adTypeID = null;
@@ -40,6 +44,9 @@ class AdDto
             "advertiser_relation" => $this->advertiserRelation,
             'license_number' => $this->licenseNumber,
             'nationality_id' => $this->nationalityNumber,
+            'building_number' => $this->buildingNumber,
+            'additional_number' => $this->additionalNumber,
+            'postal_number' => $this->postalNumber,
         ];
         if (\strpos(\request()->url(), 'license-ad-request') !== false || \strpos(\request()->url(), 'ad-market') !== false) {
             $date['license_number'] = null;
@@ -115,6 +122,21 @@ class AdDto
             ->where('id', $this->categoryID)
             ->where('is_price_per_meter', true)
             ->exists();
+    }
+    public function setBuildingNumber(string $buildingNumber)
+    {
+        $this->buildingNumber = $buildingNumber;
+        return $this;
+    }
+    public function setAdditionalNumber(string $additionalNumber)
+    {
+        $this->additionalNumber = $additionalNumber;
+        return $this;
+    }
+    public function setPostalNumber(string $postalNumber)
+    {
+        $this->postalNumber = $postalNumber;
+        return $this;
     }
     public function setNationalityNumber(string $nationalityNumber): self
     {

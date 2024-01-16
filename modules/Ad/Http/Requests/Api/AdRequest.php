@@ -46,6 +46,15 @@ class AdRequest extends FormRequest
             'license_number' => [Rule::requiredIf(function () {
                 return \in_array('ad', \request()->segments()) !== false;
             }), 'numeric'],
+            'building_number' => [Rule::requiredIf(function () {
+                return \in_array('ad', \request()->segments()) === false;
+            }), 'numeric'],
+            'additional_number' => [Rule::requiredIf(function () {
+                return \in_array('ad', \request()->segments()) === false;
+            }), 'numeric'],
+            'postal_number' => [Rule::requiredIf(function () {
+                return \in_array('ad', \request()->segments()) === false;
+            }), 'numeric'],
         ];
     }
 
