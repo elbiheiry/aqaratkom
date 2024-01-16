@@ -52,7 +52,15 @@ class AdController extends Controller
     {
         $this->adService->loadRelations($ad);
         $ad->details = EstateService::formatDetails($ad->estate);
-        return view('ad::ads.show', compact('ad'));
+
+        $coordinate = new CoordinateDto(
+            latName: "estate[lat]",
+            longName: "estate[long]",
+            lat: $ad->estate->lat,
+            long: $ad->estate->long,
+        );
+
+        return view('ad::ads.show', compact('ad' , 'coordinate'));
     }
 
     /**
