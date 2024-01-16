@@ -38,51 +38,146 @@ grid-template-columns: repeat(11, minmax(0, 1fr));">
                         <line x1="3" y1="10" x2="21" y2="10"></line>
                     </svg> {{ __('validation.attributes.phone') }}: {{ $ad->owner_phone }} </div>
             </div>
+            @if ($ad->license_number != null)
+                <div class="box p-5 rounded-md mt-5">
+
+                    <div class="flex items-center border-b border-slate-200/60 dark:border-darkmode-400 pb-5 mb-5">
+                        <div class="font-medium text-base truncate">رخصة الإعلان</div>
+                    </div>
+                    <div class="flex items-center mt-3"> <svg xmlns="http://www.w3.org/2000/svg" width="24"
+                            height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                            stroke-linecap="round" stroke-linejoin="round" icon-name="user" data-lucide="user"
+                            class="lucide lucide-user w-4 h-4 text-slate-500 mr-2">
+                            <path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"></path>
+                            <circle cx="12" cy="7" r="4"></circle>
+                        </svg> رقم الترخيص: <a href="#"
+                            class="underline decoration-dotted ml-1">{{ $ad->license_number }}</a>
+                    </div>
+                    <div class="flex items-center mt-3"> <svg xmlns="http://www.w3.org/2000/svg" width="24"
+                            height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                            stroke-linecap="round" stroke-linejoin="round" icon-name="calendar" data-lucide="calendar"
+                            class="lucide lucide-calendar w-4 h-4 text-slate-500 mr-2">
+                            <rect x="3" y="4" width="18" height="18" rx="2" ry="2">
+                            </rect>
+                            <line x1="16" y1="2" x2="16" y2="6"></line>
+                            <line x1="8" y1="2" x2="8" y2="6"></line>
+                            <line x1="3" y1="10" x2="21" y2="10"></line>
+                        </svg> تاريخ نشر الإعلان: {{ $ad->accepted_at->format('d/m/Y h:i') }}
+                    </div>
+                    <div class="flex items-center mt-3"> <svg xmlns="http://www.w3.org/2000/svg" width="24"
+                            height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                            stroke-linecap="round" stroke-linejoin="round" icon-name="calendar" data-lucide="calendar"
+                            class="lucide lucide-calendar w-4 h-4 text-slate-500 mr-2">
+                            <rect x="3" y="4" width="18" height="18" rx="2" ry="2">
+                            </rect>
+                            <line x1="16" y1="2" x2="16" y2="6"></line>
+                            <line x1="8" y1="2" x2="8" y2="6"></line>
+                            <line x1="3" y1="10" x2="21" y2="10"></line>
+                        </svg> رقم الهوية: {{ $ad?->owner?->nationality_id }}
+                    </div>
+
+                </div>
+            @endif
+
+            <div class="box p-5 rounded-md mt-5">
+
+                <div class="flex items-center border-b border-slate-200/60 dark:border-darkmode-400 pb-5 mb-5">
+                    <div class="font-medium text-base truncate">حالة التميز</div>
+                </div>
+                <div class="flex items-center mt-3"> <svg xmlns="http://www.w3.org/2000/svg" width="24"
+                        height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                        stroke-linecap="round" stroke-linejoin="round" icon-name="user" data-lucide="user"
+                        class="lucide lucide-user w-4 h-4 text-slate-500 mr-2">
+                        <path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"></path>
+                        <circle cx="12" cy="7" r="4"></circle>
+                    </svg> {{ $ad->is_featured == 1 ? 'مميز' : 'غير مميز' }}
+                </div>
+                @if ($ad->is_featured == 1)
+                    <div class="flex items-center mt-3"> <svg xmlns="http://www.w3.org/2000/svg" width="24"
+                            height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                            stroke-linecap="round" stroke-linejoin="round" icon-name="calendar" data-lucide="calendar"
+                            class="lucide lucide-calendar w-4 h-4 text-slate-500 mr-2">
+                            <rect x="3" y="4" width="18" height="18" rx="2" ry="2">
+                            </rect>
+                            <line x1="16" y1="2" x2="16" y2="6"></line>
+                            <line x1="8" y1="2" x2="8" y2="6"></line>
+                            <line x1="3" y1="10" x2="21" y2="10"></line>
+                        </svg> مدة التميز :
+                        {{ \Carbon\Carbon::parse($ad->featured_expires_at)->diffInDays(\Carbon\Carbon::parse($ad->featured_at)) }}
+                        يوم
+                    </div>
+                @endif
+            </div>
+
             <div class="box p-5 rounded-md mt-5">
                 <div class="flex items-center border-b border-slate-200/60 dark:border-darkmode-400 pb-5 mb-5">
                     <div class="font-medium text-base truncate">تفاصيل العقار</div>
                 </div>
                 <div class="flex items-center"> <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24"
-                        viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-                        stroke-linejoin="round" icon-name="clipboard" data-lucide="clipboard"
+                        viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                        stroke-linecap="round" stroke-linejoin="round" icon-name="clipboard" data-lucide="clipboard"
                         class="lucide lucide-clipboard w-4 h-4 text-slate-500 mr-2">
                         <path d="M16 4h2a2 2 0 012 2v14a2 2 0 01-2 2H6a2 2 0 01-2-2V6a2 2 0 012-2h2"></path>
                         <rect x="8" y="2" width="8" height="4" rx="1" ry="1">
                         </rect>
                     </svg>ID: <a href="" class="underline decoration-dotted ml-1">{{ $ad->uuid }}</a>
                 </div>
-                <div class="flex items-center mt-3"> <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24"
-                        viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-                        stroke-linejoin="round" icon-name="shopping-bag" data-lucide="shopping-bag"
-                        class="lucide lucide-shopping-bag w-4 h-4 text-slate-500 mr-2">
+                <div class="flex items-center mt-3"> <svg xmlns="http://www.w3.org/2000/svg" width="24"
+                        height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                        stroke-linecap="round" stroke-linejoin="round" icon-name="shopping-bag"
+                        data-lucide="shopping-bag" class="lucide lucide-shopping-bag w-4 h-4 text-slate-500 mr-2">
                         <path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"></path>
                         <line x1="3" y1="6" x2="21" y2="6"></line>
                         <path d="M16 10a4 4 0 01-8 0"></path>
                     </svg> {{ __('validation.attributes.name') }}: {{ $ad->estate->title }} </div>
+                <div class="flex items-center mt-3"> <svg xmlns="http://www.w3.org/2000/svg" width="24"
+                        height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                        stroke-linecap="round" stroke-linejoin="round" icon-name="shopping-bag"
+                        data-lucide="shopping-bag" class="lucide lucide-shopping-bag w-4 h-4 text-slate-500 mr-2">
+                        <path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"></path>
+                        <line x1="3" y1="6" x2="21" y2="6"></line>
+                        <path d="M16 10a4 4 0 01-8 0"></path>
+                    </svg> {{ __('validation.attributes.desc') }}: {{ $ad->estate->description }}
+                </div>
+                <div class="flex items-center mt-3"> <svg xmlns="http://www.w3.org/2000/svg" width="24"
+                        height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                        stroke-linecap="round" stroke-linejoin="round" icon-name="calendar" data-lucide="calendar"
+                        class="lucide lucide-calendar w-4 h-4 text-slate-500 mr-2">
+                        <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                        <line x1="16" y1="2" x2="16" y2="6"></line>
+                        <line x1="8" y1="2" x2="8" y2="6"></line>
+                        <line x1="3" y1="10" x2="21" y2="10"></line>
+                    </svg> {{ __('admin.ad_type.main') }}: <span
+                        class="bg-success/20 text-success rounded px-2 ml-1">{{ __('admin.ad_type')[$ad->type->value] }}</span>
+                </div>
+                <div class="flex items-center mt-3"> <svg xmlns="http://www.w3.org/2000/svg" width="24"
+                        height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                        stroke-linecap="round" stroke-linejoin="round" icon-name="map-pin" data-lucide="map-pin"
+                        class="lucide lucide-map-pin w-4 h-4 text-slate-500 mr-2">
+                        <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"></path>
+                        <circle cx="12" cy="10" r="3"></circle>
+                    </svg> {{ __('validation.attributes.category') }}: {{ $ad->estate->category->name }}
+                </div>
+                <div class="flex items-center mt-3"> <svg xmlns="http://www.w3.org/2000/svg" width="24"
+                        height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                        stroke-linecap="round" stroke-linejoin="round" icon-name="map-pin" data-lucide="map-pin"
+                        class="lucide lucide-map-pin w-4 h-4 text-slate-500 mr-2">
+                        <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"></path>
+                        <circle cx="12" cy="10" r="3"></circle>
+                    </svg> {{ __('validation.attributes.city') }}: {{ $ad->estate->city->name }}
+                </div>
 
-                <div class="flex items-center mt-3"> <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24"
-                        viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-                        stroke-linejoin="round" icon-name="shopping-bag" data-lucide="shopping-bag"
-                        class="lucide lucide-shopping-bag w-4 h-4 text-slate-500 mr-2">
+                <div class="flex items-center mt-3"> <svg xmlns="http://www.w3.org/2000/svg" width="24"
+                        height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                        stroke-linecap="round" stroke-linejoin="round" icon-name="shopping-bag"
+                        data-lucide="shopping-bag" class="lucide lucide-shopping-bag w-4 h-4 text-slate-500 mr-2">
                         <path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"></path>
                         <line x1="3" y1="6" x2="21" y2="6"></line>
                         <path d="M16 10a4 4 0 01-8 0"></path>
                     </svg> {{ __('validation.attributes.price') }}: {{ $ad->price }} ريال</div>
-                <div class="flex items-center mt-3"> <svg xmlns="http://www.w3.org/2000/svg" width="24"
-                        height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                        stroke-linecap="round" stroke-linejoin="round" icon-name="map-pin" data-lucide="map-pin"
-                        class="lucide lucide-map-pin w-4 h-4 text-slate-500 mr-2">
-                        <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"></path>
-                        <circle cx="12" cy="10" r="3"></circle>
-                    </svg> {{ __('validation.attributes.category') }}: {{ $ad->estate->category->name }} </div>
 
-                <div class="flex items-center mt-3"> <svg xmlns="http://www.w3.org/2000/svg" width="24"
-                        height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                        stroke-linecap="round" stroke-linejoin="round" icon-name="map-pin" data-lucide="map-pin"
-                        class="lucide lucide-map-pin w-4 h-4 text-slate-500 mr-2">
-                        <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"></path>
-                        <circle cx="12" cy="10" r="3"></circle>
-                    </svg> {{ __('validation.attributes.city') }}: {{ $ad->estate->city->name }} </div>
+
+
 
                 <div class="flex items-center mt-3"> <svg xmlns="http://www.w3.org/2000/svg" width="24"
                         height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
@@ -102,22 +197,12 @@ grid-template-columns: repeat(11, minmax(0, 1fr));">
                     </svg> {{ __('admin.status') }}: <span
                         class="bg-success/20 text-success rounded px-2 ml-1">{{ __('admin.approved_statuses')[$ad->status->value] }}</span>
                 </div>
-                <div class="flex items-center mt-3"> <svg xmlns="http://www.w3.org/2000/svg" width="24"
-                        height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                        stroke-linecap="round" stroke-linejoin="round" icon-name="calendar" data-lucide="calendar"
-                        class="lucide lucide-calendar w-4 h-4 text-slate-500 mr-2">
-                        <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
-                        <line x1="16" y1="2" x2="16" y2="6"></line>
-                        <line x1="8" y1="2" x2="8" y2="6"></line>
-                        <line x1="3" y1="10" x2="21" y2="10"></line>
-                    </svg> {{ __('admin.ad_type.main') }}: <span
-                        class="bg-success/20 text-success rounded px-2 ml-1">{{ __('admin.ad_type')[$ad->type->value] }}</span>
-                </div>
+
 
             </div>
             <div class="box p-5 rounded-md mt-5">
                 <div class="flex items-center border-b border-slate-200/60 dark:border-darkmode-400 pb-5 mb-5">
-                    <div class="font-medium text-base truncate">تفاصيل اكثر عن العقار</div>
+                    <div class="font-medium text-base truncate">مواصفات العقار</div>
                 </div>
                 @foreach ($ad->details as $detail)
                     <div class="flex items-center mt-3">
@@ -132,6 +217,7 @@ grid-template-columns: repeat(11, minmax(0, 1fr));">
                     </div>
                 @endforeach
             </div>
+
         </div>
         <div class="col-span-12 lg:col-span-7 2xl:col-span-8"
             style="grid-column: span 7 / span 7;
@@ -157,12 +243,23 @@ grid-template-columns: repeat(11, minmax(0, 1fr));">
                         </div>
                     </div>
                 @endforeach
-            </div>
+                <div class="intro-y col-span-12 sm:col-span-12 2xl:col-span-12">
+                    <input type="hidden" id="lat" name="{{ $coordinate->latName }}"
+                        value="{{ $coordinate->lat }}" />
+                    <input type="hidden" id="long" name="{{ $coordinate->longName }}"
+                        value="{{ $coordinate->long }}" />
 
+                    <div class="row" style="height:400px">
+                        <input id="pac-input" class="controls" type="text" placeholder="Search Box" />
+                        <div id="map" style="height:100%"></div>
+                    </div>
+                </div>
+
+            </div>
         </div>
     </div>
 @endsection
 
-@section('script')
-    <script></script>
-@endsection
+@push('scriptsStack')
+    @include('partials.map-scripts')
+@endpush

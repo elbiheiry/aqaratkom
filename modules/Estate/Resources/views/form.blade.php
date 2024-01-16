@@ -36,8 +36,7 @@
 
     <div class="input-form mt-3 mt-3">
         <label for="type" class="form-label">{{ __('admin.ad_type.main') }}</label>
-        <select data-placeholder="اختر" name="type" class="tom-select w-full" id="type" required>
-            <option></option>
+        <select name="type" class="form-control" id="type" required>
             <option value="sell"{{ isset($model) ? ($model->type->value == 'sell' ? 'selected' : '') : '' }}>
                 {{ __('admin.ad_type.sell') }}
             </option>
@@ -116,8 +115,7 @@
 
 <div class="mt-3">
     <label for="category-select" class="form-label">{{ __('validation.attributes.category') }}</label>
-    <select data-placeholder="اختر" name="estate[category]" class="tom-select w-full" id="category-select">
-        <option value=""></option>
+    <select name="estate[category]" class="form-control" id="category-select">
         @foreach ($categories as $category)
             <option value="{{ $category->id }}" data-check="{{ $category->is_building }}"
                 @isset($model){{ $model->estate->category_id == $category->id ? 'selected' : '' }}@endisset>
@@ -130,7 +128,7 @@
 </div>
 <div class="mt-3">
     <label for="city-select" class="form-label">{{ __('validation.attributes.city') }}</label>
-    <select data-placeholder="اختر" name="estate[city]" class="tom-select w-full" id="city-select">
+    <select data-placeholder="اختر" name="estate[city]" class="form-control" id="city-select">
         <option value=""></option>
         @foreach ($cities as $city)
             <option value="{{ $city->id }}"
@@ -252,8 +250,7 @@
                     <label for="city-select" class="form-label"> {{ $detail->attribute->name }}</label>
                     <input type="hidden" name="details[{{ $key }}][attribute]"
                         value="{{ $detail->attribute->id }}" />
-                    <select data-placeholder="اختر" name="details[{{ $key }}][value]"
-                        class="tom-select w-full">
+                    <select data-placeholder="اختر" name="details[{{ $key }}][value]" class="form-control">
 
                         @foreach ($detail->attribute->values as $value)
                             <option value="{{ $value->id }}"
