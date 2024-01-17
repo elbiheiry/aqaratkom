@@ -26,8 +26,10 @@ class AddNotificationsToUsersJob implements ShouldQueue
      *
      * @return void
      */
-    public function __construct(public NotificationDto $notificationDto)
-    {
+    public function __construct(
+        public NotificationDto $notificationDto,
+        public string $userType,
+    ) {
         //
     }
 
@@ -38,7 +40,7 @@ class AddNotificationsToUsersJob implements ShouldQueue
      */
     public function handle()
     {
-        DB::table('users')->orderBy('id')
+        DB::table('users')->where('type', $this->userType)->orderBy('id')
             ->chunk(100, function ($users) {
                 $formattedNotifications = [];
                 foreach ($users as $user) {

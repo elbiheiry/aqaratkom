@@ -3,6 +3,8 @@
 namespace Modules\Users\Http\Controllers\Admin;
 
 use App\DataTransferObjects\CoordinateDto;
+use App\DataTransferObjects\FCMDTO;
+use App\Helpers\FCMHelper;
 use Illuminate\Contracts\Support\Renderable;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
@@ -12,6 +14,7 @@ use Modules\Auth\Entities\User;
 use Modules\Auth\Services\AuthService;
 use Modules\City\Entities\City;
 use Modules\Transaction\Entities\Transaction;
+use Modules\Users\Http\Requests\SendTopicRequest;
 use Modules\Users\Http\Requests\UpdateCompanyRequest;
 use Modules\Users\Services\UsersService;
 
@@ -151,5 +154,16 @@ class CompaniesController extends Controller
         }
 
         return success_update('company.index');
+    }
+
+    public function sendTopic(SendTopicRequest $request)
+    {
+        $dto = new FCMDTO(
+            title: $request->get('title'),
+            body: $request->get('description'),
+            topic: "topic",
+        );
+        FCMHelper::sendTopic($dto, 'company');
+        return redirect()->back();
     }
 }
