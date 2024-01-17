@@ -41,40 +41,37 @@ class OwnersController extends Controller
         $compact = [
             'user' => $user
         ];
-        
+
         if (request()->has('ad-status')) {
             $adService = new AdService();
 
             $ad_status = request()->get('ad-status');
 
             if ($ad_status == 'licensed') {
-                $ads = $adService->getUserLicenseAds($user->id , '');
-            }elseif ($ad_status == 'not-licensed') {
-                $ads = $adService->getUserUnlicensedAds($user->id);
-            }elseif ($ad_status == 'request') {
-                $ads = $adService->getUserAds($user->id , '' , true);
-            }elseif ($ad_status == 'featured') {
+                $ads = $adService->getUserLicenseAds($user->id, ''); //licensed or is licensed request and completed
+            } elseif ($ad_status == 'not-licensed') {
+                $ads = $adService->getUserUnlicensedAds($user->id); //not a license request or is licensed
+            } elseif ($ad_status == 'request') {
+                $ads = $adService->getUserAds($user->id, '', true);
+            } elseif ($ad_status == 'featured') {
                 $ads = $adService->getFeaturedUserAds($user->id);
             }
 
             $compact['ads'] = $ads;
         }
 
-        if (request()->has('status')) {
-            $status = request()->get('status');
-
-            if ($status == 'packages') {
-                $subscription = $user->activeSubscription();
-                $compact['subscription'] = $subscription;
-            }else{
-                $transactions = Transaction::where('user_id' , $user->id)->paginate(10);
-                $compact['transactions'] = $transactions;
-            }
+        $status = request()->get('status');
+        if ($status == 'packages') {
+            $subscription = $user->activeSubscription();
+            $compact['subscription'] = $subscription;
         }
-        
+        if ($status == 'payments') {
+            $transactions = Transaction::where('user_id', $user->id)->paginate(10);
+            $compact['transactions'] = $transactions;
+        }
         return view('users::owners.show', $compact);
     }
-    
+
 
     /**
      * Show the form for editing the specified resource.

@@ -79,32 +79,29 @@
     </div> --}}
     <!-- END: Search -->
     <!-- BEGIN: Notifications -->
-    {{-- <div class="intro-x dropdown mr-auto sm:mr-6">
+    <div class="intro-x dropdown mr-auto ml-5 sm:mr-6">
         <div class="dropdown-toggle notification notification--bullet cursor-pointer" role="button"
             aria-expanded="false" data-tw-toggle="dropdown">
             <i data-feather="bell" class="notification__icon dark:text-slate-500"></i>
         </div>
+        {{-- get all notifications from user and make read functionality --}}
         <div class="notification-content pt-2 dropdown-menu">
             <div class="notification-content__box dropdown-content">
-                <div class="notification-content__title">Notifications</div>
+                <div class="notification-content__title">الاشعارات</div>
                 <div class="cursor-pointer relative flex items-center">
-                    <div class="w-12 h-12 flex-none image-fit mr-1">
-                        <img alt="Rubick Tailwind HTML Admin Template" class="rounded-full" src="#">
-                        <div
-                            class="w-3 h-3 bg-success absolute right-0 bottom-0 rounded-full border-2 border-white dark:border-darkmode-600">
+                    @foreach (auth()->user()->latestNotifications as $notification)
+                        <div class="ml-2 overflow-hidden">
+                            <div class="flex items-center">
+                                <div class="text-xs text-slate-400 ml-auto whitespace-nowrap">
+                                    {{ $notification->created_at }}</div>
+                            </div>
+                            <div class="w-full truncate text-slate-500 mt-0.5">{{ $notification->data['body'] }}</div>
                         </div>
-                    </div>
-                    <div class="ml-2 overflow-hidden">
-                        <div class="flex items-center">
-                            <a href="javascript:;" class="font-medium truncate mr-5">Name</a>
-                            <div class="text-xs text-slate-400 ml-auto whitespace-nowrap">Time</div>
-                        </div>
-                        <div class="w-full truncate text-slate-500 mt-0.5">Content</div>
-                    </div>
+                    @endforeach
                 </div>
             </div>
         </div>
-    </div> --}}
+    </div>
     <!-- END: Notifications -->
     <!-- BEGIN: Account Menu -->
     <div class="intro-x dropdown w-8 h-8">

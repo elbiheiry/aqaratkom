@@ -2,6 +2,10 @@
 
 namespace Modules\Auth\Http\Controllers;
 
+use App\Actions\GetAdStatistics;
+use App\Actions\GetAdTypeStatistics;
+use App\Actions\GetAdUserTypeStatistics;
+use App\Actions\GetUserTypeStatistics;
 use Illuminate\Contracts\Support\Renderable;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
@@ -22,37 +26,11 @@ class DashboardController extends Controller
 {
     public function __invoke()
     {
-        $customers = User::where('type', 'customer')->count();
-        $owners = User::where('type', 'owner')->count();
-        $marketers = User::where('type', 'marketer')->count();
-        $companies = User::where('type', 'company')->count();
-
-        $licensedAdsCount = Ad::where('is_licensed', 1)->count();
-        $licensedRequestCount = Ad::where('is_request', 0)->where('is_license_request', true)->count();
-        $AdMarketingCount = Ad::where('is_request', 1)->where('status', AdStatusEnum::APPROVED)->count();
 
         $NumberOfSubscribtions = Subscription::query()
-            ->where('status', 'approved')
-            ->where('end_at', '>', now())
+            ->validFilter()
             ->count();
-
         $profits = DB::table('transactions')->where('status', 'approved')->sum('subtotal_after_discount');
-
-        $adsCount = Ad::status('approved')->count(['id']);
-        $adsCountType = Ad::select(['users.type as user_type', DB::raw('Count(ads.id) as ads_count')])
-            ->join('users', 'users.id', '=', 'ads.user_id')
-            ->status('approved')
-            ->groupBy('users.type')
-            ->get()
-            ->keyBy('user_type')
-            ->toArray();
-
-        $adTypeCount = Ad::select(['type as ad_type', DB::raw('Count(id) as ads_count')])
-            ->status('approved')
-            ->groupBy('type')
-            ->get()
-            ->keyBy('ad_type')
-            ->toArray();
         $sellAds = Ad::join('estates', 'estates.id', '=', 'ads.estate_id')
             ->status('approved')
             ->where('ads.type', 'sell')
@@ -72,33 +50,6 @@ class DashboardController extends Controller
             ->toArray();
         $categories = Category::select(['id', 'name'])->get();
 
-        if (!isset($adTypeCount['rent']))
-            $adTypeCount['rent'] = ['ads_count' => 0];
-
-        if (!isset($adTypeCount['sell']))
-            $adTypeCount['sell'] = ['ads_count' => 0];
-        if (!isset($adsCountType['owner']))
-            $adsCountType['owner'] = [
-                'ads_count' => 0
-            ];
-        if (!isset($adsCountType['admin']))
-            $adsCountType['admin'] = [
-                'ads_count' => 0
-            ];
-        if (!isset($adsCountType['company']))
-            $adsCountType['company'] = [
-                'ads_count' => 0
-            ];
-        if (!isset($adsCountType['marketer']))
-            $adsCountType['marketer'] = [
-                'ads_count' => 0
-            ];
-        $totalAds = $adsCountType['company']['ads_count'] + $adsCountType['marketer']['ads_count'] + $adsCountType['owner']['ads_count'] + $adsCountType['admin']['ads_count'];
-        if ($totalAds == 0)
-            $totalAds = 1;
-        $auctionsCount = Auction::closed(0)->count(['id']);
-        $marketers = MarketerProfile::count();
-        $companies = CompanyProfile::count();
         $latestAds = Ad::select(['estate_id', 'user_id', 'owner_name'])
             ->with([
                 'estate' => fn ($query) => $query->select(['id', 'title']),
@@ -108,25 +59,18 @@ class DashboardController extends Controller
             ->latest()
             ->limit(6)
             ->get();
+
+        $adTypeDto = (new GetAdTypeStatistics())->handle();
+        $userTypeDto = (new GetUserTypeStatistics())->handle();
+        $adDto = (new GetAdStatistics())->handle();
         return view('auth::admin.dashboard', compact(
-            'adsCount',
-            'auctionsCount',
-            'companies',
-            'marketers',
-            'adsCountType',
-            'totalAds',
-            'adTypeCount',
+            'adTypeDto',
+            'userTypeDto',
+            'adDto',
             'latestAds',
             'sellAds',
             'rentAds',
             'categories',
-            'customers',
-            'owners',
-            'marketers',
-            'companies',
-            'licensedAdsCount',
-            'licensedRequestCount',
-            'AdMarketingCount',
             'NumberOfSubscribtions',
             'profits'
         ));

@@ -144,7 +144,9 @@ class Ad extends Model implements Sitemapable
     }
     public function scopeStatus(Builder $query, string $status): Builder
     {
-        return $query->where('status', $status);
+        return $query->when(strlen($status), function ($builder) use ($status) {
+            $builder->where('status', $status);
+        });
     }
     public function toSitemapTag(): \Spatie\Sitemap\Tags\Url|array|string
     {
@@ -174,6 +176,18 @@ class Ad extends Model implements Sitemapable
     public function scopeNormalAd(Builder $builder)
     {
         return $builder->where('is_request', 0);
+    }
+    public function scopeLicensed(Builder $builder)
+    {
+        return $builder->where('is_licensed', 1);
+    }
+    public function scopeLicenseRequest(Builder $builder)
+    {
+        return $builder->where('is_request', 0)->where('is_license_request', true);
+    }
+    public function scopeAdMarketing(Builder $builder)
+    {
+        return $builder->where('is_request', 1)->where('status', AdStatusEnum::APPROVED);
     }
     // protected static function newFactory()
     // {

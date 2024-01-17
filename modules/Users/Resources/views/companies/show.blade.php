@@ -65,7 +65,7 @@
         <ul class="nav nav-link-tabs flex-col sm:flex-row justify-center lg:justify-start text-center pb-3 pt-3"
             role="tablist">
             <li class="nav-item" role="presentation">
-                <a class="btn btn-primary items-center mr-3" href="{{ route('dashboard.customer.edit', $user->uuid) }}">
+                <a class="btn btn-primary items-center mr-3" href="{{ route('dashboard.company.edit', $user->uuid) }}">
                     <i data-feather="check-square" class="w-4 h-4 mr-1"></i>
                     {{ __('admin.update', ['attribute' => '']) }}
                 </a>

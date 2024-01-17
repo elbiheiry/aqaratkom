@@ -236,7 +236,7 @@ return [
         'permissions'            => 'صلاحيات',
         'roles'                 => 'الدور',
         'package_months'        => 'عدد اشهر الاشتراك',
-        'advertisement_number' => 'رقم المعلن',
+        'advertisement_number' => 'رخصة فال',
         'commercial_register_number' => 'رقم السجل التجاري',
         'old_password'          => 'كلمة المرور الحالية',
         'new_password'          => 'كلمة المرور الجديدة',
