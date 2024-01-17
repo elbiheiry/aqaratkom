@@ -18,7 +18,7 @@ class AdDto
     private int $categoryID;
     private ?float $area;
     private ?int $adTypeID = null;
-    private ?string $nationalityNumber;
+    private ?string $nationalityNumber = null;
     public function __construct(
         private string $type,
         private ?string $price,

@@ -112,7 +112,7 @@ class OwnersController extends Controller
             body: $request->get('description'),
             topic: "topic",
         );
-        FCMHelper::sendTopic($dto);
+        FCMHelper::sendTopic($dto, 'owner');
         return redirect()->back();
     }
     public function exportExcel()
