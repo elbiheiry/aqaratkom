@@ -25,9 +25,6 @@ class UsersService
             ->send($this->prepareQuery($roleName))
             ->through([
                 Search::class,
-                // EmailSearch::class,
-                // PhoneSearch::class,
-                // IDSearch::class,
                 AccountSearch::class,
                 BlockSearch::class
             ])

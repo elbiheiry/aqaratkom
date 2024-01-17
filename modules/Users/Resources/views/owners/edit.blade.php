@@ -11,7 +11,8 @@
 
         <div class="intro-y col-span-12 lg:col-span-6">
             <!-- BEGIN: Validation Form -->
-            <form id="admin-form" action="{{ route('dashboard.owner.update', ['user' => $user->uuid]) }}" method="POST">
+            <form id="admin-form" action="{{ route('dashboard.owner.update', ['user' => $user->uuid]) }}" method="POST"
+                enctype="multipart/form-data">
                 @method('PUT')
                 @csrf
                 @include('users::customers.form')

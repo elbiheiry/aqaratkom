@@ -9,7 +9,7 @@ class AdDto
 {
 
     private int $estateID;
-    private string $instrumentNumber;
+    private ?string $instrumentNumber = null;
     private string $advertiserRelation;
     private ?string $licenseNumber = null;
     private ?string $buildingNumber = null;

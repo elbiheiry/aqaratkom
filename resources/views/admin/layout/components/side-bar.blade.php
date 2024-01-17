@@ -19,19 +19,15 @@
             <a href="javascript:;" @class([
                 'side-menu',
                 'side-menu--active' =>
-                    request()->routeIs('dashboard.admin.*') ||
                     request()->routeIs('dashboard.owner.*') ||
                     request()->routeIs('dashboard.customer.*') ||
                     request()->routeIs('dashboard.marketer.*') ||
-                    request()->routeIs('dashboard.company.*') ||
-                    request()->routeIs('dashboard.role.*'),
+                    request()->routeIs('dashboard.company.*'),
                 ' side-menu--open' =>
-                    request()->routeIs('dashboard.admin.*') ||
                     request()->routeIs('dashboard.owner.*') ||
                     request()->routeIs('dashboard.customer.*') ||
                     request()->routeIs('dashboard.marketer.*') ||
-                    request()->routeIs('dashboard.company.*') ||
-                    request()->routeIs('dashboard.role.*'),
+                    request()->routeIs('dashboard.company.*'),
             ])>
                 <div class="side-menu__icon">
                     <i data-feather="users"></i>
@@ -45,13 +41,10 @@
             </a>
             <ul @class([
                 'side-menu__sub-open' =>
-                    request()->routeIs('dashboard.admin.*') ||
                     request()->routeIs('dashboard.owner.*') ||
                     request()->routeIs('dashboard.customer.*') ||
                     request()->routeIs('dashboard.marketer.*') ||
-                    request()->routeIs('dashboard.company.*') ||
-                    request()->routeIs('dashboard.customers-otps.*') ||
-                    request()->routeIs('dashboard.role.*'),
+                    request()->routeIs('dashboard.company.*'),
             ])>
 
                 <li>
@@ -91,6 +84,36 @@
                         <div class="side-menu__title"> {{ __('sidebar.companies') }} </div>
                     </a>
                 </li>
+
+            </ul>
+        </li>
+        <li>
+            <a href="javascript:;" @class([
+                'side-menu',
+                'side-menu--active' =>
+                    request()->routeIs('dashboard.admin.*') ||
+                    request()->routeIs('dashboard.role.*'),
+                ' side-menu--open' =>
+                    request()->routeIs('dashboard.admin.*') ||
+                    request()->routeIs('dashboard.role.*'),
+            ])>
+                <div class="side-menu__icon">
+                    <i data-feather="users"></i>
+                </div>
+                <div class="side-menu__title">
+                    {{ __('sidebar.admin') }}
+                    <div class="side-menu__sub-icon ">
+                        <i data-feather="chevron-down"></i>
+                    </div>
+                </div>
+            </a>
+            <ul @class([
+                'side-menu__sub-open' =>
+                    request()->routeIs('dashboard.admin.*') ||
+                    request()->routeIs('dashboard.customers-otps.*') ||
+                    request()->routeIs('dashboard.role.*'),
+            ])>
+
                 <li>
                     <a href="{{ route('dashboard.customers-otps.index') }}" @class([
                         'side-menu',
@@ -119,8 +142,10 @@
                         <div class="side-menu__title"> {{ __('sidebar.roles') }} </div>
                     </a>
                 </li>
+
             </ul>
         </li>
+
         <li>
             <a href="{{ route('dashboard.city.index') }}" @class([
                 'side-menu',
@@ -179,54 +204,6 @@
                 </li>
             </ul>
         </li>
-        {{-- <li>
-            <a href="javascript:;" @class([
-                'side-menu',
-                'side-menu--active' =>
-                    request()->routeIs('dashboard.bid-request.*') ||
-                    request()->routeIs('dashboard.auction.*'),
-                ' side-menu--open' =>
-                    request()->routeIs('dashboard.bid-request.*') ||
-                    request()->routeIs('dashboard.auction.*'),
-            ])>
-                <div class="side-menu__icon">
-                    <i data-feather="archive"></i>
-                </div>
-                <div class="side-menu__title">
-                    {{ __('sidebar.auctions') }}
-                    <div class="side-menu__sub-icon ">
-                        <i data-feather="chevron-down"></i>
-                    </div>
-                </div>
-            </a>
-            <ul @class([
-                'side-menu__sub-open' =>
-                    request()->routeIs('dashboard.bid-request.*') ||
-                    request()->routeIs('dashboard.auction.*'),
-            ])>
-
-                <li>
-                    <a href="{{ route('dashboard.auction.index') }}" @class([
-                        'side-menu',
-                        'side-menu--active' => request()->routeIs('dashboard.auction.*'),
-                    ])>
-                        <div class="side-menu__icon"> <i data-feather="archive"></i> </div>
-                        <div class="side-menu__title"> {{ __('sidebar.auctions') }} </div>
-                    </a>
-                </li>
-                <li>
-                    <a href="{{ route('dashboard.bid-request.index') }}" @class([
-                        'side-menu',
-                        'side-menu--active' => request()->routeIs('dashboard.bid-request.*'),
-                    ])>
-                        <div class="side-menu__icon"> <i data-feather="file-text"></i> </div>
-                        <div class="side-menu__title"> {{ __('sidebar.auction_requests') }} </div>
-                    </a>
-                </li>
-                <li>
-
-            </ul>
-        </li> --}}
         <li>
             <a href="javascript:;" @class([
                 'side-menu',
