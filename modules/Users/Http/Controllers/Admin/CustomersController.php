@@ -97,7 +97,7 @@ class CustomersController extends Controller
             topic: "topic",
         );
         $dto = $dto->setType('topic');
-        FCMHelper::sendTopic($dto);
+        FCMHelper::sendTopic($dto, 'customer');
 
         return redirect()->back();
     }
