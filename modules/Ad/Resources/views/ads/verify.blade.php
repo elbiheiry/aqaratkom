@@ -27,7 +27,7 @@
                 </div>
                 <div class="input-form mt-3">
                     <label for="validation-form-101" class="form-label w-full flex flex-col sm:flex-row">
-                        {{ __('admin.advertiserId') }}
+                        {{ __('validation.attributes.national_number') }}
                         {{-- <span class="sm:ml-auto mt-1 sm:mt-0 text-xs text-slate-500">Required, at least 3 characters</span> --}}
                     </label>
                     <input id="validation-form-101" type="text" name="advertiserId" class="form-control" placeholder=""
@@ -51,7 +51,7 @@
                 </div>
                 <div class="input-form">
                     <button class="btn btn-primary mt-5">
-                        {{ __('admin.search', ['attribute' => '']) }}
+                        {{ __('admin.verify_from_takamolat', ['attribute' => '']) }}
                     </button>
                 </div>
             </form> <!-- END: Validation Form -->
