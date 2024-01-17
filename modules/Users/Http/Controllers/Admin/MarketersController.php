@@ -100,7 +100,7 @@ class MarketersController extends Controller
                 image: $request->file('profile_image'),
                 oldImage: $user->profile
             );
-            AuthService::changeProfileImage($dto);
+            AuthService::changeProfileImage($dto, $user);
         }
         $user->update($request->validated());
         $user->marketerProfile()->update($request->only(['whatsapp_number', 'advertisement_number']));

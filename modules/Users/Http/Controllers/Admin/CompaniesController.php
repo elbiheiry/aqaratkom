@@ -106,7 +106,7 @@ class CompaniesController extends Controller
                 image: $request->file('profile_image'),
                 oldImage: $user->profile
             );
-            AuthService::changeProfileImage($dto);
+            AuthService::changeProfileImage($dto, $user);
         }
         $user->update($request->validated());
         if ($request->has('image'))

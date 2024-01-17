@@ -71,7 +71,7 @@ class CustomersController extends Controller
                 image: $request->file('profile_image'),
                 oldImage: $user->profile
             );
-            AuthService::changeProfileImage($dto);
+            AuthService::changeProfileImage($dto, $user);
         }
         $user->update($request->validated());
         return success_update('customer.index');

@@ -14,6 +14,7 @@ use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Str;
 use Illuminate\Auth\AuthenticationException;
+use Illuminate\Contracts\Auth\Authenticatable;
 use Illuminate\Support\Facades\DB;
 use Modules\Auth\DataTransferObjects\ChangePasswordDTO;
 use Modules\Auth\DataTransferObjects\ChangeProfileDTO;
@@ -193,9 +194,10 @@ class AuthService
     {
         auth()->user()->update($changeProfileDTO->toArray());
     }
-    public static function changeProfileImage(ChangeProfileImageDTO $changeProfileImageDTO)
+    public static function changeProfileImage(ChangeProfileImageDTO $changeProfileImageDTO, Authenticatable $user)
     {
-        auth()->user()->update([
+
+        $user->update([
             'profile' => \update_image([
                 'oldLink'   => $changeProfileImageDTO->oldImage,
                 'icon'      => $changeProfileImageDTO->image,
