@@ -101,7 +101,7 @@
                             {{-- <td class="w-40"></td> --}}
                             <td class="w-40">
                                 <div class="flex items-center justify-center">
-                                    {{ $company->companyProfile->commercial_register_number }}
+                                    {{ $company?->companyProfile?->commercial_register_number }}
                                 </div>
                             </td>
                             <td class="w-40">
