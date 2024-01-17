@@ -19,17 +19,18 @@ grid-template-columns: repeat(11, minmax(0, 1fr));">
 
                 </div>
 
-                <div class="flex items-center mt-3"> <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24"
-                        viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-                        stroke-linejoin="round" icon-name="user" data-lucide="user"
-                        class="lucide lucide-user w-4 h-4 text-slate-500 mr-2">
+                <div class="flex items-center mt-3" onclick="copyToClipboard('{{ $ad->owner_name }}')"> <svg
+                        xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                        icon-name="user" data-lucide="user" class="lucide lucide-user w-4 h-4 text-slate-500 mr-2">
                         <path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"></path>
                         <circle cx="12" cy="7" r="4"></circle>
                     </svg> {{ __('validation.attributes.name') }}: <a href="#"
                         class="underline decoration-dotted ml-1">{{ $ad->owner_name }}</a> </div>
-                <div class="flex items-center mt-3"> <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24"
-                        viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-                        stroke-linejoin="round" icon-name="calendar" data-lucide="calendar"
+                <div class="flex items-center mt-3" onclick="copyToClipboard('{{ $ad->owner_phone }}')"> <svg
+                        xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                        icon-name="calendar" data-lucide="calendar"
                         class="lucide lucide-calendar w-4 h-4 text-slate-500 mr-2">
                         <rect x="3" y="4" width="18" height="18" rx="2" ry="2">
                         </rect>
@@ -44,9 +45,10 @@ grid-template-columns: repeat(11, minmax(0, 1fr));">
                     <div class="flex items-center border-b border-slate-200/60 dark:border-darkmode-400 pb-5 mb-5">
                         <div class="font-medium text-base truncate">رخصة الإعلان</div>
                     </div>
-                    <div class="flex items-center mt-3"> <svg xmlns="http://www.w3.org/2000/svg" width="24"
-                            height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                            stroke-linecap="round" stroke-linejoin="round" icon-name="user" data-lucide="user"
+                    <div class="flex items-center mt-3" onclick="copyToClipboard('{{ $ad->license_number }}')"> <svg
+                            xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+                            fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                            stroke-linejoin="round" icon-name="user" data-lucide="user"
                             class="lucide lucide-user w-4 h-4 text-slate-500 mr-2">
                             <path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"></path>
                             <circle cx="12" cy="7" r="4"></circle>
@@ -122,18 +124,20 @@ grid-template-columns: repeat(11, minmax(0, 1fr));">
                         </rect>
                     </svg>ID: <a href="" class="underline decoration-dotted ml-1">{{ $ad->uuid }}</a>
                 </div>
-                <div class="flex items-center mt-3"> <svg xmlns="http://www.w3.org/2000/svg" width="24"
-                        height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                        stroke-linecap="round" stroke-linejoin="round" icon-name="shopping-bag"
-                        data-lucide="shopping-bag" class="lucide lucide-shopping-bag w-4 h-4 text-slate-500 mr-2">
+                <div class="flex items-center mt-3" onclick="copyToClipboard('{{ $ad->estate->title }}')"> <svg
+                        xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+                        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round" icon-name="shopping-bag" data-lucide="shopping-bag"
+                        class="lucide lucide-shopping-bag w-4 h-4 text-slate-500 mr-2">
                         <path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"></path>
                         <line x1="3" y1="6" x2="21" y2="6"></line>
                         <path d="M16 10a4 4 0 01-8 0"></path>
                     </svg> {{ __('validation.attributes.name') }}: {{ $ad->estate->title }} </div>
-                <div class="flex items-center mt-3"> <svg xmlns="http://www.w3.org/2000/svg" width="24"
-                        height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                        stroke-linecap="round" stroke-linejoin="round" icon-name="shopping-bag"
-                        data-lucide="shopping-bag" class="lucide lucide-shopping-bag w-4 h-4 text-slate-500 mr-2">
+                <div class="flex items-center mt-3" onclick="copyToClipboard('{{ $ad->estate->description }}')"> <svg
+                        xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+                        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round" icon-name="shopping-bag" data-lucide="shopping-bag"
+                        class="lucide lucide-shopping-bag w-4 h-4 text-slate-500 mr-2">
                         <path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"></path>
                         <line x1="3" y1="6" x2="21" y2="6"></line>
                         <path d="M16 10a4 4 0 01-8 0"></path>
@@ -150,27 +154,30 @@ grid-template-columns: repeat(11, minmax(0, 1fr));">
                     </svg> {{ __('admin.ad_type.main') }}: <span
                         class="bg-success/20 text-success rounded px-2 ml-1">{{ __('admin.ad_type')[$ad->type->value] }}</span>
                 </div>
-                <div class="flex items-center mt-3"> <svg xmlns="http://www.w3.org/2000/svg" width="24"
-                        height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                        stroke-linecap="round" stroke-linejoin="round" icon-name="map-pin" data-lucide="map-pin"
+                <div class="flex items-center mt-3" onclick="copyToClipboard('{{ $ad->estate->category->name }}')"> <svg
+                        xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+                        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round" icon-name="map-pin" data-lucide="map-pin"
                         class="lucide lucide-map-pin w-4 h-4 text-slate-500 mr-2">
                         <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"></path>
                         <circle cx="12" cy="10" r="3"></circle>
                     </svg> {{ __('validation.attributes.category') }}: {{ $ad->estate->category->name }}
                 </div>
-                <div class="flex items-center mt-3"> <svg xmlns="http://www.w3.org/2000/svg" width="24"
-                        height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                        stroke-linecap="round" stroke-linejoin="round" icon-name="map-pin" data-lucide="map-pin"
+                <div class="flex items-center mt-3" onclick="copyToClipboard('{{ $ad->estate->ؤهفغ->name }}')"> <svg
+                        xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+                        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round" icon-name="map-pin" data-lucide="map-pin"
                         class="lucide lucide-map-pin w-4 h-4 text-slate-500 mr-2">
                         <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"></path>
                         <circle cx="12" cy="10" r="3"></circle>
                     </svg> {{ __('validation.attributes.city') }}: {{ $ad->estate->city->name }}
                 </div>
 
-                <div class="flex items-center mt-3"> <svg xmlns="http://www.w3.org/2000/svg" width="24"
-                        height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                        stroke-linecap="round" stroke-linejoin="round" icon-name="shopping-bag"
-                        data-lucide="shopping-bag" class="lucide lucide-shopping-bag w-4 h-4 text-slate-500 mr-2">
+                <div class="flex items-center mt-3" onclick="copyToClipboard('{{ $ad->حقهؤث }}')"> <svg
+                        xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+                        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round" icon-name="shopping-bag" data-lucide="shopping-bag"
+                        class="lucide lucide-shopping-bag w-4 h-4 text-slate-500 mr-2">
                         <path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"></path>
                         <line x1="3" y1="6" x2="21" y2="6"></line>
                         <path d="M16 10a4 4 0 01-8 0"></path>
@@ -179,9 +186,10 @@ grid-template-columns: repeat(11, minmax(0, 1fr));">
 
 
 
-                <div class="flex items-center mt-3"> <svg xmlns="http://www.w3.org/2000/svg" width="24"
-                        height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                        stroke-linecap="round" stroke-linejoin="round" icon-name="map-pin" data-lucide="map-pin"
+                <div class="flex items-center mt-3" onclick="copyToClipboard('{{ $ad->estate->address }}')"> <svg
+                        xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+                        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round" icon-name="map-pin" data-lucide="map-pin"
                         class="lucide lucide-map-pin w-4 h-4 text-slate-500 mr-2">
                         <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"></path>
                         <circle cx="12" cy="10" r="3"></circle>
@@ -198,13 +206,41 @@ grid-template-columns: repeat(11, minmax(0, 1fr));">
                         class="bg-success/20 text-success rounded px-2 ml-1">{{ __('admin.approved_statuses')[$ad->status->value] }}</span>
                 </div>
                 @if ($ad->is_license_request)
-                    <div class="flex items-center mt-3"> <svg xmlns="http://www.w3.org/2000/svg" width="24"
-                            height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                            stroke-linecap="round" stroke-linejoin="round" icon-name="map-pin" data-lucide="map-pin"
+                    <div class="flex items-center mt-3" onclick="copyToClipboard('{{ $ad->building_number }}')"> <svg
+                            xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+                            fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                            stroke-linejoin="round" icon-name="map-pin" data-lucide="map-pin"
                             class="lucide lucide-map-pin w-4 h-4 text-slate-500 mr-2">
                             <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"></path>
                             <circle cx="12" cy="10" r="3"></circle>
                         </svg> {{ __('validation.attributes.building_number') }}: {{ $ad->building_number }}
+                    </div>
+                    <div class="flex items-center mt-3" onclick="copyToClipboard('{{ $ad->additional_number }}')"> <svg
+                            xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+                            fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                            stroke-linejoin="round" icon-name="map-pin" data-lucide="map-pin"
+                            class="lucide lucide-map-pin w-4 h-4 text-slate-500 mr-2">
+                            <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"></path>
+                            <circle cx="12" cy="10" r="3"></circle>
+                        </svg> {{ __('validation.attributes.additional_number') }}: {{ $ad->additional_number }}
+                    </div>
+                    <div class="flex items-center mt-3" onclick="copyToClipboard('{{ $ad->postal_number }}')"> <svg
+                            xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+                            fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                            stroke-linejoin="round" icon-name="map-pin" data-lucide="map-pin"
+                            class="lucide lucide-map-pin w-4 h-4 text-slate-500 mr-2">
+                            <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"></path>
+                            <circle cx="12" cy="10" r="3"></circle>
+                        </svg> {{ __('validation.attributes.postal_number') }}: {{ $ad->postal_number }}
+                    </div>
+                    <div class="flex items-center mt-3" onclick="copyToClipboard('{{ $ad->nationality_id }}')"> <svg
+                            xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+                            fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                            stroke-linejoin="round" icon-name="map-pin" data-lucide="map-pin"
+                            class="lucide lucide-map-pin w-4 h-4 text-slate-500 mr-2">
+                            <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"></path>
+                            <circle cx="12" cy="10" r="3"></circle>
+                        </svg> {{ __('validation.attributes.nationality_id') }}: {{ $ad->nationality_id }}
                     </div>
                 @endif
             </div>
@@ -213,7 +249,7 @@ grid-template-columns: repeat(11, minmax(0, 1fr));">
                     <div class="font-medium text-base truncate">مواصفات العقار</div>
                 </div>
                 @foreach ($ad->details as $detail)
-                    <div class="flex items-center mt-3">
+                    <div class="flex items-center mt-3" onclick="copyToClipboard('{{ $detail['value'] }}')">
                         <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
                             fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
                             stroke-linejoin="round" icon-name="clipboard" data-lucide="clipboard"

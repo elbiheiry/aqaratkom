@@ -10,7 +10,9 @@ use Illuminate\Contracts\Support\Renderable;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 use Modules\Ad\Services\AdService;
+use Modules\Auth\DataTransferObjects\ChangeProfileImageDTO;
 use Modules\Auth\Entities\User;
+use Modules\Auth\Services\AuthService;
 use Modules\Package\Services\Admin\OwnerPackageService;
 use Modules\Package\Services\Api\PackageService;
 use Modules\Transaction\Entities\Transaction;
@@ -52,7 +54,7 @@ class OwnersController extends Controller
             } elseif ($ad_status == 'not-licensed') {
                 $ads = $adService->getUserUnlicensedAds($user->id); //not a license request or is licensed
             } elseif ($ad_status == 'request') {
-                $ads = $adService->getUserAds($user->id, '', true);
+                $ads = $adService->getUserAds($user->id, 'approved', true);
             } elseif ($ad_status == 'featured') {
                 $ads = $adService->getFeaturedUserAds($user->id);
             }
@@ -91,6 +93,14 @@ class OwnersController extends Controller
      */
     public function update(UpdateCustomerRequest $request, User $user)
     {
+        if ($request->has('profile_image')) {
+
+            $dto = new ChangeProfileImageDTO(
+                image: $request->file('profile_image'),
+                oldImage: $user->profile
+            );
+            AuthService::changeProfileImage($dto, $user);
+        }
         $user->update($request->validated());
         return success_update('owner.index');
     }
