@@ -439,7 +439,7 @@
                     <div class="modal-body p-0">
 
                         <div class="px-5 pb-8 text-center">
-                            <form id="sendForm" action="{{ route('dashboard.send-topic') }}" method="POST">
+                            <form id="sendForm" action="{{ route('dashboard.marketer.send-topic') }}" method="POST">
                                 @csrf
                                 <div class="input-form">
                                     <label for="validation-form-1" class="form-label w-full flex flex-col sm:flex-row">
