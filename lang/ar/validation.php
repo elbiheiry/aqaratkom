@@ -237,7 +237,7 @@ return [
         'roles'                 => 'الدور',
         'package_months'        => 'عدد اشهر الاشتراك',
         'advertisement_number' => 'رخصة فال',
-        'commercial_register_number' => 'رقم السجل التجاري',
+        'commercial_register_number' => 'رقم رخصة فال',
         'old_password'          => 'كلمة المرور الحالية',
         'new_password'          => 'كلمة المرور الجديدة',
         'new_password_confirmation'          => 'تاكيد كلمة المرور الجديدة',
