@@ -53,7 +53,7 @@ class AdLicenseController extends Controller
         return
             AdsResource::collection(
                 $this->adService
-                    ->getUserLicenseAds(auth()->id(), $request->get('status'), 1)
+                    ->getUserLicenseAdRequests(auth()->id(), $request->get('status'), 1)
             );
     }
 

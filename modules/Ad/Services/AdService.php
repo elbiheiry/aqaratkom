@@ -481,11 +481,19 @@ class AdService
     }
 
 
-    public function getUserLicenseAds(int $userID, string $status, bool $licensed = true)
+    public function getUserLicenseAdRequests(int $userID, string $status, bool $licensed = true)
     {
         return (new AdLicenseService)->getUserLicense($userID, $status);
     }
-
+    public function getUserLicensedAds(int $userID, string $status)
+    {
+        return  $this->baseUserAdQuery()
+            ->normalAd()
+            ->owner($userID)
+            ->licenseStatus($status)
+            ->status('approved')
+            ->orderByDesc('ads.id')->paginate(15);
+    }
     public function getUserAdMarketing(int $userID, string $status)
     {
         return app(Pipeline::class)
