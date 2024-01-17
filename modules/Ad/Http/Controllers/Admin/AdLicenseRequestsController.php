@@ -68,15 +68,15 @@ class AdLicenseRequestsController extends Controller
             $request->licenceNumber,
             $request->advertiserId,
             $request->idType == 'marketer' ? 1 : 2
-        )['success'];
+        );
 
-        if ($service) {
+        if ($service['success']) {
             $ad->update([
                 'is_licensed' => 1,
                 'license_number' => $request->licenceNumber,
             ]);
+            return success_update('ad.index');
         }
-
-        return success_update('ad.index');
+        return redirect()->back()->with('error', $service['message']);
     }
 }

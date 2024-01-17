@@ -11,8 +11,10 @@ use Illuminate\Contracts\Support\Renderable;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 use Modules\Ad\Services\AdService;
+use Modules\Auth\DataTransferObjects\ChangeProfileImageDTO;
 use Modules\Auth\Entities\User;
 use Modules\Auth\Entities\VerificationCode;
+use Modules\Auth\Services\AuthService;
 use Modules\Users\Http\Requests\SendTopicRequest;
 use Modules\Users\Http\Requests\UpdateCustomerRequest;
 use Modules\Users\Services\UsersService;
@@ -40,11 +42,11 @@ class CustomersController extends Controller
     {
         $adService = new AdService();
 
-        $ads = $adService->getUserAds($user->id , '');
-        
-        return view('users::customers.show', compact('user' , 'ads'));
+        $ads = $adService->getUserAds($user->id, '');
+
+        return view('users::customers.show', compact('user', 'ads'));
     }
-    
+
     /**
      * Show the form for editing the specified resource.
      * @param int $id
@@ -63,6 +65,14 @@ class CustomersController extends Controller
      */
     public function update(UpdateCustomerRequest $request, User $user)
     {
+        if ($request->has('profile_image')) {
+
+            $dto = new ChangeProfileImageDTO(
+                image: $request->file('profile_image'),
+                oldImage: $user->profile
+            );
+            AuthService::changeProfileImage($dto);
+        }
         $user->update($request->validated());
         return success_update('customer.index');
     }

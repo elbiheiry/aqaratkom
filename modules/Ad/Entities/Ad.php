@@ -144,7 +144,9 @@ class Ad extends Model implements Sitemapable
     }
     public function scopeStatus(Builder $query, string $status): Builder
     {
-        return $query->where('status', $status);
+        return $query->when(strlen($status), function ($builder) use ($status) {
+            $builder->where('status', $status);
+        });
     }
     public function toSitemapTag(): \Spatie\Sitemap\Tags\Url|array|string
     {

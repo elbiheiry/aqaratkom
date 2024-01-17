@@ -38,6 +38,9 @@ class TakamolatService
                 'message' => $data['Body']['error']['message'],
             ];
         }
-        return null;
+        return [
+            'success' => false,
+            'message' => __('messages.something_happened'),
+        ];
     }
 }
