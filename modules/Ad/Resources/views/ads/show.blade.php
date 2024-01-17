@@ -163,7 +163,7 @@ grid-template-columns: repeat(11, minmax(0, 1fr));">
                         <circle cx="12" cy="10" r="3"></circle>
                     </svg> {{ __('validation.attributes.category') }}: {{ $ad->estate->category->name }}
                 </div>
-                <div class="flex items-center mt-3" onclick="copyToClipboard('{{ $ad->estate->ؤهفغ->name }}')"> <svg
+                <div class="flex items-center mt-3" onclick="copyToClipboard('{{ $ad->estate->city->name }}')"> <svg
                         xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
                         fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
                         stroke-linejoin="round" icon-name="map-pin" data-lucide="map-pin"
@@ -173,7 +173,7 @@ grid-template-columns: repeat(11, minmax(0, 1fr));">
                     </svg> {{ __('validation.attributes.city') }}: {{ $ad->estate->city->name }}
                 </div>
 
-                <div class="flex items-center mt-3" onclick="copyToClipboard('{{ $ad->حقهؤث }}')"> <svg
+                <div class="flex items-center mt-3" onclick="copyToClipboard('{{ $ad->price }}')"> <svg
                         xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
                         fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
                         stroke-linejoin="round" icon-name="shopping-bag" data-lucide="shopping-bag"
