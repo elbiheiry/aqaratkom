@@ -110,7 +110,7 @@ class OwnersController extends Controller
         $dto = new FCMDTO(
             title: $request->get('title'),
             body: $request->get('description'),
-            topic: "topic",
+            topic: "owner",
         );
         FCMHelper::sendTopic($dto, 'owner');
         return redirect()->back();
