@@ -105,7 +105,7 @@
                                         class="btn btn-outline-secondary w-24 mr-1">
                                         {{ __('admin.cancel') }}
                                     </button>
-                                    <button type="submit" id="confirmDelete" class="btn btn-danger w-24 confirmDelete"
+                                    <button type="submit" id="confirmDelete" class="btn btn-danger w-32 confirmDelete"
                                         data-id="">
                                         {{ __('admin.delete', ['attribute' => '']) }}
                                     </button>

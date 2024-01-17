@@ -88,7 +88,7 @@
                                         class="btn btn-outline-secondary w-24 mr-1">
                                         {{ __('admin.cancel') }}
                                     </button>
-                                    <button type="submit" class="btn btn-danger w-24" data-id="">
+                                    <button type="submit" class="btn btn-danger w-32" data-id="">
                                         {{ __('admin.yes') }}
                                     </button>
                                 </form>
