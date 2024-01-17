@@ -37,7 +37,7 @@ class AdMarketingController extends Controller
     }
     public function AdLicence(AdFilterRequest $request)
     {
-        $ads = $this->adService->getUserLicenseAds(auth()->id(), $request->get('status'));
+        $ads = $this->adService->getUserLicenseAdRequests(auth()->id(), $request->get('status'));
 
         return response()->json([
             'data' =>  view('ad::front.user.ads-container', compact('ads'))->render(),

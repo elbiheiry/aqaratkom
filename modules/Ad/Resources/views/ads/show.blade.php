@@ -197,8 +197,16 @@ grid-template-columns: repeat(11, minmax(0, 1fr));">
                     </svg> {{ __('admin.status') }}: <span
                         class="bg-success/20 text-success rounded px-2 ml-1">{{ __('admin.approved_statuses')[$ad->status->value] }}</span>
                 </div>
-
-
+                @if ($ad->is_license_request)
+                    <div class="flex items-center mt-3"> <svg xmlns="http://www.w3.org/2000/svg" width="24"
+                            height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                            stroke-linecap="round" stroke-linejoin="round" icon-name="map-pin" data-lucide="map-pin"
+                            class="lucide lucide-map-pin w-4 h-4 text-slate-500 mr-2">
+                            <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"></path>
+                            <circle cx="12" cy="10" r="3"></circle>
+                        </svg> {{ __('validation.attributes.building_number') }}: {{ $ad->building_number }}
+                    </div>
+                @endif
             </div>
             <div class="box p-5 rounded-md mt-5">
                 <div class="flex items-center border-b border-slate-200/60 dark:border-darkmode-400 pb-5 mb-5">
