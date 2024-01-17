@@ -146,7 +146,7 @@ class MarketersController extends Controller
         $dto = new FCMDTO(
             title: $request->get('title'),
             body: $request->get('description'),
-            topic: "topic",
+            topic: "marketer",
         );
         FCMHelper::sendTopic($dto, 'marketer');
         return redirect()->back();

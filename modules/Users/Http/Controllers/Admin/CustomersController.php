@@ -94,7 +94,7 @@ class CustomersController extends Controller
         $dto = new FCMDTO(
             title: $title,
             body: $body,
-            topic: "topic",
+            topic: "customer",
         );
         $dto = $dto->setType('topic');
         FCMHelper::sendTopic($dto, 'customer');
