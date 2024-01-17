@@ -223,6 +223,50 @@
                     </div>
                 </div>
             </div>
+            <div id="send-message-modal" class="modal" tabindex="-1" aria-hidden="true" style="padding-left: 0px;">
+                <div class="modal-dialog">
+                    <div class="modal-content">
+                        <div class="modal-body p-0">
+
+                            <div class="px-5 pb-8 text-center">
+                                <form id="sendForm" action="{{ route('dashboard.company.send-topic') }}"
+                                    method="POST">
+                                    @csrf
+                                    <div class="input-form">
+                                        <label for="validation-form-1"
+                                            class="form-label w-full flex flex-col sm:flex-row">
+                                            {{ __('validation.attributes.title') }}
+                                            {{-- <span class="sm:ml-auto mt-1 sm:mt-0 text-xs text-slate-500">Required, at least 3 characters</span> --}}
+                                        </label>
+                                        <input id="validation-form-1" type="text" name="title" class="form-control"
+                                            placeholder="John Legend" minlength="3" maxlength="120"
+                                            value="{{ old('title') }}" required>
+                                        @error('title')
+                                            <div class="pristine-error text-danger mt-2">{{ $errors->first('title') }}</div>
+                                        @enderror
+                                    </div>
+                                    <div class="input-form">
+                                        <label for="validation-form-1"
+                                            class="form-label w-full flex flex-col sm:flex-row">
+                                            {{ __('validation.attributes.description') }}
+                                            {{-- <span class="sm:ml-auto mt-1 sm:mt-0 text-xs text-slate-500">Required, at least 3 characters</span> --}}
+                                        </label>
+                                        <textarea id="validation-form-1" type="text" name="description" class="form-control" placeholder="John Legend"
+                                            minlength="3" maxlength="2000" value="{{ old('description') }}" required rows="5"></textarea>
+                                        @error('description')
+                                            <div class="pristine-error text-danger mt-2">{{ $errors->first('description') }}
+                                            </div>
+                                        @enderror
+                                    </div>
+                                    <button type="submit" class="btn btn-primary w-24" data-id="">
+                                        {{ __('admin.send') }}
+                                    </button>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
         </div>
         {{ $companies->links('vendor.pagination.tailwind') }}
     </div>

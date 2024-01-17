@@ -161,7 +161,7 @@ class CompaniesController extends Controller
         $dto = new FCMDTO(
             title: $request->get('title'),
             body: $request->get('description'),
-            topic: "topic",
+            topic: "company",
         );
         FCMHelper::sendTopic($dto, 'company');
         return redirect()->back();

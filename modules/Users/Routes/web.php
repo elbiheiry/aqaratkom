@@ -54,6 +54,9 @@ Route::prefix('dashboard')->name('dashboard.')
                 ->except(['create', 'store']);
             Route::get('company/{user}/featured', [CompaniesController::class, 'setIsFeatured'])->name('company.featured');
             Route::post('owner/send-topic', [OwnersController::class, 'sendTopic'])->name('owner.send-topic');
+            Route::post('company/send-topic', [CompaniesController::class, 'sendTopic'])->name('company.send-topic');
+            Route::post('marketer/send-topic', [MarketersController::class, 'sendTopic'])->name('marketer.send-topic');
+            Route::post('customer/send-topic', [CustomersController::class, 'sendTopic'])->name('customer.send-topic');
             Route::post('send-message', [CustomersController::class, 'sendMessage'])->name('send-message');
             Route::get('/owner-export', [OwnersController::class, 'exportExcel'])->name('owner.export');
             Route::get('/customer-export', [CustomersController::class, 'exportExcel'])->name('customer.export');
