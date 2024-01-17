@@ -54,7 +54,7 @@ class OwnersController extends Controller
             } elseif ($ad_status == 'not-licensed') {
                 $ads = $adService->getUserUnlicensedAds($user->id); //not a license request or is licensed
             } elseif ($ad_status == 'request') {
-                $ads = $adService->getUserAds($user->id, '', true);
+                $ads = $adService->getUserAds($user->id, 'approved', true);
             } elseif ($ad_status == 'featured') {
                 $ads = $adService->getFeaturedUserAds($user->id);
             }
