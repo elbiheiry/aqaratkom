@@ -48,7 +48,7 @@ class CompaniesController extends Controller
             $ad_status = request()->get('ad-status');
 
             if ($ad_status == 'licensed') {
-                $ads = $adService->getUserLicenseAds($user->id, '');
+                $ads = $adService->getUserLicensedAds($user->id, '');
             } elseif ($ad_status == 'not-licensed') {
                 $ads = $adService->getUserUnlicensedAds($user->id);
             } elseif ($ad_status == 'market') {

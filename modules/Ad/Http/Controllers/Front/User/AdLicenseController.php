@@ -29,7 +29,7 @@ class AdLicenseController extends Controller
 
     public function ajax(AdFilterRequest $request)
     {
-        $ads = $this->adService->getUserLicenseAds(auth()->id(), $request->get('status'));
+        $ads = $this->adService->getUserLicenseAdRequests(auth()->id(), $request->get('status'));
 
         return response()->json([
             'data' =>  view('ad::front.license-requests.container', compact('ads'))->render(),
