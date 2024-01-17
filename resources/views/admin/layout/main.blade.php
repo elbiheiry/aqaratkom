@@ -88,6 +88,10 @@
                 document.getElementById("notification_message").innerHTML = data.message;
                 document.getElementById("pusher-notification-toggle").click();
             });
+
+            function copyToClipboard(content) {
+                navigator.clipboard.writeText(content);
+            }
         </script>
         <!-- End Twitter conversion tracking base code -->
         <!-- End Twitter conversion tracking event code -->
