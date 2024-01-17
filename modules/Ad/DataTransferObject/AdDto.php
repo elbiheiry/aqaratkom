@@ -43,11 +43,13 @@ class AdDto
             "instrument_number" => $this->instrumentNumber,
             "advertiser_relation" => $this->advertiserRelation,
             'license_number' => $this->licenseNumber,
-            'nationality_id' => $this->nationalityNumber,
+
             'building_number' => $this->buildingNumber,
             'additional_number' => $this->additionalNumber,
             'postal_number' => $this->postalNumber,
         ];
+        if ($this->nationalityNumber)
+            $data['nationality_id'] = $this->nationalityNumber;
         if (\strpos(\request()->url(), 'license-ad-request') !== false || \strpos(\request()->url(), 'ad-market') !== false) {
             $date['license_number'] = null;
         }

@@ -202,6 +202,12 @@ class AdUserController extends Controller
             $request->get('price'),
             auth()->user(),
         );
+        $adDto->setLicenseNumber($request->license_number)
+            ->setAdvertiserRelation($request->get('advertiser_relation', 'owner'))
+            ->setInstrumentNumber($request->instrument_number)
+            ->setCategoryID($request->estate['category'])
+            ->setArea($request->area);
+        // ->setAdTypeID($request->type_id);
         $estateDto = new EstateDto(
             [...$request->get('estate'), 'type' => 'ad'],
             $request->get('details') ?? [],
