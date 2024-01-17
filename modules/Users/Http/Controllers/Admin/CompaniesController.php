@@ -54,7 +54,7 @@ class CompaniesController extends Controller
             } elseif ($ad_status == 'market') {
                 $ads = $adService->getUserAdMarketing($user->id, 'pending');
             } elseif ($ad_status == 'request') {
-                $ads = $adService->getUserAds($user->id, '', true);
+                $ads = $adService->getUserAds($user->id, 'approved', true);
             } elseif ($ad_status == 'featured') {
                 $ads = $adService->getFeaturedUserAds($user->id);
             }
@@ -106,7 +106,7 @@ class CompaniesController extends Controller
                 image: $request->file('profile_image'),
                 oldImage: $user->profile
             );
-            AuthService::changeProfileImage($dto);
+            AuthService::changeProfileImage($dto, $user);
         }
         $user->update($request->validated());
         if ($request->has('image'))

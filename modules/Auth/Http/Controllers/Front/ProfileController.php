@@ -55,7 +55,7 @@ class ProfileController extends Controller
         AuthService::changeProfile($changeDto);
         if ($request->has('image')) {
             $changeProfileImageDto = new ChangeProfileImageDTO($request->file('image'), auth()->user()->profile);
-            AuthService::changeProfileImage($changeProfileImageDto);
+            AuthService::changeProfileImage($changeProfileImageDto, auth()->user());
         }
         if (auth()->user()->type == 'marketer') {
             $marketer = auth()->user()->marketerProfile;

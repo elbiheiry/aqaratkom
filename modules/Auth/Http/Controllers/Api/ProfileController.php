@@ -48,7 +48,7 @@ class ProfileController extends Controller
             $request->file('image'),
             auth()->user()->profile
         );
-        AuthService::changeProfileImage($changeProfileImage);
+        AuthService::changeProfileImage($changeProfileImage, auth()->user());
         return JsonResponseMessages::updated();
     }
     public function updatePhone(ChangePhoneRequest $request)
