@@ -110,12 +110,10 @@ class AdController extends Controller
          * request()->get('advertiser_relation', 'owner')
          * request()->get('license_number')
          */
-        // $adDto->setLicenseNumber($request->get('license_number'))
-        //     ->setAdvertiserRelation($request->get('advertiser_relation', 'owner'))
-        //     ->setInstrumentNumber($request->get('instrument_number'))
-        //     ->setCategoryID($request->get('category_id'))
-        //     ->setArea($request->get('area'))
-        //     ->setAdTypeID($request->get('ad_type_id'));
+        $adDto->setAdvertiserRelation($request->get('advertiser_relation', 'owner'))
+            ->setInstrumentNumber($request->instrument_number)
+            ->setCategoryID($request->estate['category'])
+            ->setArea($request->area);
 
         $ad = $this->adService->createOrUpdate($adDto, $estateDto);
         $this->adService->accept($ad);
