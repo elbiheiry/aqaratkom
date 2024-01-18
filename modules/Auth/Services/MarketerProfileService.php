@@ -16,6 +16,7 @@ class MarketerProfileService
     public static function getAll(MarketersFilterRequest $request)
     {
         return User::with('marketerProfile')
+            ->withCount(['ads' => fn ($query) => $query->where('status', 'approved')])
             ->where('type', 'marketer')
             ->join('marketer_profiles', 'marketer_profiles.user_id', '=', 'users.id')
             ->when($request->get('search'), fn ($q) => $q->where('name', 'like', "%{$request->get('search')}%"))

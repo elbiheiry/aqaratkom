@@ -7,6 +7,7 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use \Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Support\Facades\Storage;
+use Modules\Ad\Entities\Ad;
 use Modules\City\Entities\City;
 
 class CompanyProfile extends Model
@@ -68,5 +69,10 @@ class CompanyProfile extends Model
     public function city()
     {
         return $this->belongsTo(City::class);
+    }
+
+    public function ads()
+    {
+        return $this->hasMany(Ad::class, 'user_id', 'user_id');
     }
 }
