@@ -170,9 +170,6 @@
         <div class="pristine-error text-danger mt-2">{{ $errors->first('instrument_number') }}</div>
     @enderror
 </div>
-{{-- advertiser_relation
-instrument_number
- --}}
 <input type="hidden" name="is_building" id="is_building" />
 @if (isset($model) && $model->estate->is_building)
     <div class="input-form mt-3 " id="bedroom-input">

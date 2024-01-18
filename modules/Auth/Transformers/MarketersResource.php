@@ -23,9 +23,9 @@ class MarketersResource extends JsonResource
             'phone' => $this->phone,
             'profile' => $this->formattedProfile,
             'ads_count' => (int)$this->ads_count,
-            'whatsapp_number' => $this->whatsapp_number ?? $this->phone,
-            'advertisement_number' => $this->advertisement_number,
-            'qr_code' => Storage::disk('marketers')->url($this->qr_code),
+            'whatsapp_number' => $this->marketerProfile->whatsapp_number ?? $this->phone,
+            'advertisement_number' => $this->marketerProfile->advertisement_number,
+            'qr_code' => Storage::disk('marketers')->url($this->marketerProfile->qr_code),
             'is_featured' => (bool) $this->is_featured
         ];
     }
