@@ -141,11 +141,38 @@
     @enderror
 </div>
 
+
 <div class="mt-3 hidden" id="neighborhood">
 
 </div>
 
-
+<div class="mt-3">
+    <label for="category-select" class="form-label">{{ __('validation.attributes.advertiser_relation') }}</label>
+    <select name="advertiser_relation" class="form-control" id="category-select">
+        @foreach (['marketer', 'owner', 'agent'] as $relation)
+            <option value="{{ $relation }}"
+                @isset($model){{ $model->advertiser_relation == $relation ? 'selected' : '' }}@endisset>
+                {{ __('admin.advertiser_relation')[$relation] }}</option>
+        @endforeach
+    </select>
+    @error('advertiser_relation')
+        <div class="pristine-error text-danger mt-2">{{ $errors->first('advertiser_relation') }}</div>
+    @enderror
+</div>
+<div class="input-form mt-3">
+    <label for="validation-form-1" class="form-label w-full flex flex-col sm:flex-row">
+        {{ __('validation.attributes.instrument_number') }}
+        {{-- <span class="sm:ml-auto mt-1 sm:mt-0 text-xs text-slate-500">Required, at least 3 characters</span> --}}
+    </label>
+    <input id="validation-form-1" type="number" name="instrument_number" class="form-control" placeholder=""
+        min="1" value="{{ isset($model) ? $model->instrument_number : old('instrument_number') }}" required>
+    @error('instrument_number')
+        <div class="pristine-error text-danger mt-2">{{ $errors->first('instrument_number') }}</div>
+    @enderror
+</div>
+{{-- advertiser_relation
+instrument_number
+ --}}
 <input type="hidden" name="is_building" id="is_building" />
 @if (isset($model) && $model->estate->is_building)
     <div class="input-form mt-3 " id="bedroom-input">

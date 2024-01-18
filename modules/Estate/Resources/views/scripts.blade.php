@@ -1,9 +1,17 @@
     <script src="{{ asset('front-end/js/dynamicAttributes.js') }}"></script>
     <script>
         let oldCategory = "{{ old('estate.category') }}";
-        let oldCity = "{{ old('estate.city') }}";
+        @if (isset($model))
+            let oldCity = "{{ $model->estate->city_id }}";
+        @else
+            let oldCity = "{{ old('estate.city') }}";
+        @endif
         let oldIsBuilding = "{{ old('is_building') }}";
-
+        @if (isset($model))
+            let oldNeighborhood = "{{ $model->estate->neighborhood_id }}";
+        @else
+            let oldNeighborhood = "{{ old('estate.neighborhood') }}";
+        @endif
         let categorySelect = document.getElementById('category-select');
         let citySelect = document.getElementById('city-select');
         let ageInput = document.getElementById('age-input');
@@ -81,11 +89,14 @@
                     let attributes = data.data;
                     let options = '<option></option>';
                     attributes.forEach((attribute, index) => {
-                        options += `<option value="${attribute.id}">${attribute.name}</option>`;
+                        if (oldNeighborhood == attribute.id)
+                            options += `<option value="${attribute.id}" selected>${attribute.name}</option>`;
+                        else
+                            options += `<option value="${attribute.id}">${attribute.name}</option>`;
                     });
                     neighborhoodContainer.innerHTML = ` <label for="neighborhood-select" class="form-label">الواجهة</label>
                         <select data-placeholder="اختر" name="estate[neighborhood]"
-                            class="tom-select w-full"> ${options} </select>`;
+                            class="tom-select w-full" required> ${options} </select>`;
                 })
 
         }
