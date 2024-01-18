@@ -229,4 +229,9 @@ return [
     ],
 
     'verify_from_takamolat' => 'التحقق من الهيئة',
+    'advertiser_relation' => [
+        'owner' => 'مالك',
+        'marketer' => 'مسوق',
+        'agent' => 'وكيل',
+    ],
 ];

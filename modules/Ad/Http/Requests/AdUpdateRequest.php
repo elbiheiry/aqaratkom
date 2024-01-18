@@ -32,6 +32,8 @@ class AdUpdateRequest extends FormRequest
             ],
             'price'             => 'required|numeric|min:1',
             'type'  => 'required|string|in:sell,rent',
+            'instrument_number' => 'required|numeric',
+            'advertiser_relation' => 'required|string|in:owner,marketer,agent',
         ];
     }
 
