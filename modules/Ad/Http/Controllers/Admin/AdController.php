@@ -60,7 +60,7 @@ class AdController extends Controller
             long: $ad->estate->long,
         );
 
-        return view('ad::ads.show', compact('ad' , 'coordinate'));
+        return view('ad::ads.show', compact('ad', 'coordinate'));
     }
 
     /**
@@ -161,6 +161,10 @@ class AdController extends Controller
     {
 
         $adDto = new AdDto($request->get('type'), $request->get('price'), $ad->owner);
+        $adDto->setAdvertiserRelation($request->get('advertiser_relation', 'owner'))
+            ->setInstrumentNumber($request->instrument_number)
+            ->setCategoryID($request->estate['category'])
+            ->setArea($request->area);
         $estateDto = new EstateDto(
             $request->get('estate'),
             $request->get('details') ?? [],

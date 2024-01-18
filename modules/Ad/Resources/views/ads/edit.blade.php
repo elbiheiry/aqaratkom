@@ -10,6 +10,7 @@
     <div class="grid grid-cols-12 gap-6 mt-5">
 
         <div class="intro-y box p-5 col-span-12 lg:col-span-6">
+            {{-- {{ dd($errors) }} --}}
             <!-- BEGIN: Validation Form -->
             <form id="admin-form" action="{{ route('dashboard.ad.update', ['ad' => $model->uuid]) }}" method="POST"
                 enctype="multipart/form-data">
