@@ -503,3 +503,18 @@ Route::get('add-geohas', function () {
 // Route::get('push-admin-notification', function () {
 //     event(new AdminNotification('test'));
 // });
+
+Route::get('/insert-settings', function () {
+    Settings::insert([
+        [
+            'key' => "ads-marketer-count",
+            'value' => "5",
+            'group' => "free_package",
+        ],
+        [
+            'key' => "ads-company-count",
+            'value' => "8",
+            'group' => "free_package",
+        ],
+    ]);
+});
