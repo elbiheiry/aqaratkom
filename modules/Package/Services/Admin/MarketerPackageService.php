@@ -30,10 +30,10 @@ class MarketerPackageService
                     'title' => __('features.ads_count'),
                     'type' => PackageFeatureTypeEnum::NormalAds->value,
                 ],
-                [
-                    'title' => __('features.marketing_requests'),
-                    'type' => PackageFeatureTypeEnum::ContactMarketingRequests->value,
-                ],
+                // [
+                //     'title' => __('features.marketing_requests'),
+                //     'type' => PackageFeatureTypeEnum::ContactMarketingRequests->value,
+                // ],
 
             ];
     }
