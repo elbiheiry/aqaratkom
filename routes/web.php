@@ -504,7 +504,7 @@ Route::get('/upload-files', function () {
     foreach ($estates as $estate) {
         $estate->media->each(function ($media) {
             $media->update([
-                'new_url' => Storage::disk('public')->putFile('estates', new \Illuminate\Http\File(public_path($media->url)))
+                'new_url' => Storage::disk('s3')->putFile('estates', new \Illuminate\Http\File(public_path($media->url)))
             ]);
         });
     }
