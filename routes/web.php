@@ -499,7 +499,16 @@ Route::get('add-geohas', function () {
         ]);
     }
 });
-
+Route::get('/upload-files', function () {
+    $estates = Estate::select(['id'])->with(['media'])->latest()->limit(10)->get();
+    foreach ($estates as $estate) {
+        $estate->media->each(function ($media) {
+            $media->update([
+                'new_url' => Storage::disk('public')->putFile('estates', new \Illuminate\Http\File(public_path($media->url)))
+            ]);
+        });
+    }
+});
 // Route::get('push-admin-notification', function () {
 //     event(new AdminNotification('test'));
 // });
