@@ -35,7 +35,7 @@ class AuthService
      */
     public static function register(RegisterRequest $request)
     {
-        $settingsService = new SettingsService();
+        $freeAds = 0;
         if ($request->get('type') == 'owner')
             $freeAds =  SettingsService::getSingle('free_package', 'ads-count')['value'];
         if ($request->get('type') == 'marketer')
