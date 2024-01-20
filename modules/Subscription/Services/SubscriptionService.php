@@ -99,6 +99,7 @@ class SubscriptionService
         $paymentDto = new PaymentDTO(
             auth()->user()->name,
             auth()->user()->phone,
+            auth()->user()->email,
             PaymentTypeEnum::Subscription,
             $request->payment_method,
             auth()->user(),
@@ -108,14 +109,14 @@ class SubscriptionService
         $service = new PaymentService();
         return $service->createLink($paymentDto);
     }
-    
+
     public static function getActiveSubscription(?int $userID = null): Subscription|null
     {
         if (is_null($userID))
             $userID = \auth()->id();
         return  Subscription::query()->with(['features'])->where('user_id', $userID)->status('approved')->first();
     }
-    
+
     public static function checkHasActiveSubscription()
     {
         $subscription = static::getActiveSubscription();

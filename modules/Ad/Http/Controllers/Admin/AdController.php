@@ -48,6 +48,18 @@ class AdController extends Controller
         return view('ad::ads.index', compact('ads', 'categories', 'cities'));
     }
 
+    /**
+     * Display a listing of the resource.
+     * @return Renderable
+     */
+    public function unlicensed(AdFilterRequest $request)
+    {
+        $categories = Category::select(['id', 'name'])->get();
+        $cities = City::select(['id', 'name'])->get();
+        $ads = $this->adService->getUnlicensedAdminAll()->paginate(15)->withQueryString();
+        return view('ad::ads.index', compact('ads', 'categories', 'cities'));
+    }
+
     public function show(Ad $ad)
     {
         $this->adService->loadRelations($ad);

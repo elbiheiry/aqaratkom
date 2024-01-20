@@ -216,6 +216,7 @@ class AdsController extends Controller
             $paymentDto = new PaymentDTO(
                 auth()->user()->name,
                 auth()->user()->phone,
+                auth()->user()->email,
                 PaymentTypeEnum::AdFeature,
                 $request->payment_method,
                 $ad,
