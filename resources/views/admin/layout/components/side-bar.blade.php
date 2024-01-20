@@ -208,25 +208,17 @@
             <a href="javascript:;" @class([
                 'side-menu',
                 'side-menu--active' =>
-                    request()->routeIs('dashboard.ad-visit.*') ||
-                    request()->routeIs('dashboard.ad-report.*') ||
-                    request()->routeIs('dashboard.ad.*') ||
-                    request()->routeIs('dashboard.ad-filter.*') ||
-                    request()->routeIs('dashboard.ad-license-requests.*') ||
-                    request()->routeIs('dashboard.ad-request.*'),
+                    request()->routeIs('dashboard.ad.unlicensed') ||
+                    request()->routeIs('dashboard.ad.*'),
                 ' side-menu--open' =>
-                    request()->routeIs('dashboard.ad-visit.*') ||
-                    request()->routeIs('dashboard.ad-report.*') ||
-                    request()->routeIs('dashboard.ad.*') ||
-                    request()->routeIs('dashboard.ad-filter.*') ||
-                    request()->routeIs('dashboard.ad-license-requests.*') ||
-                    request()->routeIs('dashboard.ad-request.*'),
+                    request()->routeIs('dashboard.ad.unlicensed') ||
+                    request()->routeIs('dashboard.ad.*'),
             ])>
                 <div class="side-menu__icon">
                     <i data-feather="map-pin"></i>
                 </div>
                 <div class="side-menu__title">
-                    {{ __('sidebar.estates') }}
+                    {{ __('sidebar.ads') }}
                     <div class="side-menu__sub-icon ">
                         <i data-feather="chevron-down"></i>
                     </div>
@@ -234,13 +226,8 @@
             </a>
             <ul @class([
                 'side-menu__sub-open' =>
-                    request()->routeIs('dashboard.ad-visit.*') ||
-                    request()->routeIs('dashboard.ad-report.*') ||
-                    request()->routeIs('dashboard.ad.*') ||
-                    request()->routeIs('dashboard.ad-filter.*') ||
-                    request()->routeIs('dashboard.ad-request.*') ||
-                    request()->routeIs('dashboard.ad-license-requests.*') ||
-                    request()->routeIs('dashboard.ad-marketing.*'),
+                    request()->routeIs('dashboard.ad.unlicensed') ||
+                    request()->routeIs('dashboard.ad.*'),
             ])>
 
                 <li>
@@ -253,25 +240,99 @@
                     </a>
                 </li>
                 <li>
-                    <a href="{{ route('dashboard.ad-marketing.index') }}" @class([
+                    <a href="{{ route('dashboard.ad.unlicensed') }}" @class([
                         'side-menu',
-                        'side-menu--active' => request()->routeIs('dashboard.ad-marketing.*'),
+                        'side-menu--active' => request()->routeIs('dashboard.ad.unlicensed'),
                     ])>
                         <div class="side-menu__icon"> <i data-feather="map-pin"></i> </div>
-                        <div class="side-menu__title"> {{ __('sidebar.ad-marketing') }} </div>
+                        <div class="side-menu__title"> {{ __('sidebar.unlicensed-ads') }} </div>
+                    </a>
+                </li>
+            </ul>
+        </li>
+        <li>
+            {{--
+ --}}
+            <a href="javascript:;" @class([
+                'side-menu',
+                'side-menu--active' =>
+                    request()->routeIs('dashboard.ad-license-requests-completed.index') ||
+                    request()->routeIs('dashboard.ad-license-requests-pending.index'),
+                ' side-menu--open' =>
+                    request()->routeIs('dashboard.ad-license-requests-completed.index') ||
+                    request()->routeIs('dashboard.ad-license-requests-pending.index'),
+            ])>
+                <div class="side-menu__icon">
+                    <i data-feather="map-pin"></i>
+                </div>
+                <div class="side-menu__title">
+                    {{ __('sidebar.ad-license-requests') }}
+                    <div class="side-menu__sub-icon ">
+                        <i data-feather="chevron-down"></i>
+                    </div>
+                </div>
+            </a>
+            <ul @class([
+                'side-menu__sub-open' =>
+                    request()->routeIs('dashboard.ad-license-requests-completed.index') ||
+                    request()->routeIs('dashboard.ad-license-requests-pending.index'),
+            ])>
+                {{-- completed
+pending --}}
+                <li>
+                    <a href="{{ route('dashboard.ad-license-requests-pending.index') }}" @class([
+                        'side-menu',
+                        'side-menu--active' => request()->routeIs(
+                            'dashboard.ad-license-requests-pending.index'),
+                    ])>
+                        <div class="side-menu__icon"> <i data-feather="map-pin"></i> </div>
+                        <div class="side-menu__title"> {{ __('sidebar.pending') }} </div>
                     </a>
                 </li>
                 <li>
-
-                    <a href="{{ route('dashboard.ad-license-requests.index') }}" @class([
-                        'side-menu',
-                        'side-menu--active' => request()->routeIs(
-                            'dashboard.ad-license-requests.*'),
-                    ])>
-                        <div class="side-menu__icon"> <i data-feather="map-pin"></i> </div>
-                        <div class="side-menu__title"> {{ __('sidebar.ad-license-requests') }} </div>
+                    <a href="{{ route('dashboard.ad-license-requests-completed.index') }}"
+                        @class([
+                            'side-menu',
+                            'side-menu--active' => request()->routeIs(
+                                'dashboard.ad-license-requests-completed.*'),
+                        ])>
+                        <div class="side-menu__icon"> <i data-feather="x-circle"></i> </div>
+                        <div class="side-menu__title"> {{ __('sidebar.completed') }} </div>
                     </a>
                 </li>
+            </ul>
+        </li>
+        <li>
+            <a href="javascript:;" @class([
+                'side-menu',
+                'side-menu--active' =>
+                    request()->routeIs('dashboard.ad-visit.*') ||
+                    request()->routeIs('dashboard.ad-report.*') ||
+                    request()->routeIs('dashboard.ad-filter.*') ||
+                    request()->routeIs('dashboard.ad-request.*'),
+                ' side-menu--open' =>
+                    request()->routeIs('dashboard.ad-visit.*') ||
+                    request()->routeIs('dashboard.ad-report.*') ||
+                    request()->routeIs('dashboard.ad-filter.*') ||
+                    request()->routeIs('dashboard.ad-request.*'),
+            ])>
+                <div class="side-menu__icon">
+                    <i data-feather="map-pin"></i>
+                </div>
+                <div class="side-menu__title">
+                    {{ __('sidebar.other-ads-settings') }}
+                    <div class="side-menu__sub-icon ">
+                        <i data-feather="chevron-down"></i>
+                    </div>
+                </div>
+            </a>
+            <ul @class([
+                'side-menu__sub-open' =>
+                    request()->routeIs('dashboard.ad-visit.*') ||
+                    request()->routeIs('dashboard.ad-report.*') ||
+                    request()->routeIs('dashboard.ad-filter.*') ||
+                    request()->routeIs('dashboard.ad-request.*'),
+            ])>
                 <li>
                     <a href="{{ route('dashboard.ad-request.index') }}" @class([
                         'side-menu',

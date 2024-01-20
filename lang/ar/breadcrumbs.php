@@ -48,4 +48,6 @@ return [
     'ad-marketing' => 'طلبات التسويق',
     'ad-license-requests' => 'طلبات ترخيص الاعلانات',
     'mortgage' => 'التمويل العقاري',
+    'ad-license-requests-completed' => 'طلبات ترخيص المكتملة',
+    'ad-license-requests-pending' => 'طلبات ترخيص القيد الانتظار',
 ];
