@@ -17,7 +17,7 @@ class UpdateProfileRequest extends FormRequest
         return [
             'name' => 'required|string|min:3|max:120',
             'email' => 'required|string|email|unique:users,email,' . auth()->id(),
-            'advertisement_number' => [Rule::requiredIf(auth()->user()->type == 'marketer'), 'string', 'max:120'],
+            'advertisement_number' => ['nullable', Rule::requiredIf(auth()->user()->type == 'marketer'), 'string', 'max:120'],
         ];
     }
 
