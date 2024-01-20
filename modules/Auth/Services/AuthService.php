@@ -35,11 +35,20 @@ class AuthService
      */
     public static function register(RegisterRequest $request)
     {
+        $settingsService = new SettingsService();
+        if ($request->get('type') == 'owner')
+            $freeAds =  SettingsService::getSingle('free_package', 'ads-count')['value'];
+        if ($request->get('type') == 'marketer')
+            $freeAds =  SettingsService::getSingle('free_package', 'ads-marketer-count')['value'];
+        if ($request->get('type') == 'company')
+            $freeAds =  SettingsService::getSingle('free_package', 'ads-company-count')['value'];
         self::verifyOtp($request->get('phone'), $request->get('otp'));
+
+
         $request->merge([
             'password' => Hash::make($request->get('password')),
             // 'free_ads' => SettingsService::getSingle('free_package', 'ads-count')['value'],
-            'free_ads' => 0,
+            'free_ads' => $freeAds,
         ]);
         return DB::transaction(function () use ($request) {
             $data = $request->all();
