@@ -13,6 +13,7 @@ class PaymentDTO
     public function __construct(
         public string $customerName,
         public string $customerPhone,
+        public string $customerEmail,
         public PaymentTypeEnum $paymentType,
         public int $paymentMethodId,
         public Model|Authenticatable $model,

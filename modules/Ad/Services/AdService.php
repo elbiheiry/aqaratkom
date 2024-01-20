@@ -359,6 +359,8 @@ class AdService
             ->send(Ad::select(['estate_id', 'uuid', 'ads.type', 'views', 'accepted_at', 'price', 'status', 'owner_name', 'owner_phone', 'instrument_number', 'license_number', 'advertiser_relation', 'is_licensed'])
                 ->join('estates', 'estates.id', '=', 'ads.estate_id')
                 ->where('is_request', 0)
+                ->where('is_license_request', false)
+                ->where('is_licensed', true)
                 ->with([
                     'estate' => fn ($query) => $query->select(['id',  'title', 'city_id', 'category_id']),
                     'estate.city' => fn ($query) => $query->select(['id', 'name']),
@@ -372,13 +374,35 @@ class AdService
             ->thenReturn()
             ->orderBy('ads.created_at', 'DESC');
     }
-    public  function getAdminLicenseRequestsAll()
+    public  function getUnlicensedAdminAll()
+    {
+        return app(Pipeline::class)
+            ->send(Ad::select(['estate_id', 'uuid', 'ads.type', 'views', 'accepted_at', 'price', 'status', 'owner_name', 'owner_phone', 'instrument_number', 'license_number', 'advertiser_relation', 'is_licensed'])
+                ->join('estates', 'estates.id', '=', 'ads.estate_id')
+                ->where('is_request', 0)
+                ->where('is_license_request', false)
+                ->where('is_licensed', false)
+                ->with([
+                    'estate' => fn ($query) => $query->select(['id',  'title', 'city_id', 'category_id']),
+                    'estate.city' => fn ($query) => $query->select(['id', 'name']),
+                    'estate.category' => fn ($query) => $query->select(['id', 'name'])
+                ]))
+            ->through([
+                City::class,
+                Search::class,
+                Type::class,
+            ])
+            ->thenReturn()
+            ->orderBy('ads.created_at', 'DESC');
+    }
+    public  function getAdminLicenseRequestsAll(bool $isCompleted)
     {
         return app(Pipeline::class)
             ->send(Ad::select(['estate_id', 'uuid', 'ads.type', 'views', 'accepted_at', 'price', 'status', 'owner_name', 'owner_phone', 'instrument_number', 'license_number', 'advertiser_relation', 'is_licensed'])
                 ->join('estates', 'estates.id', '=', 'ads.estate_id')
                 // ->where('is_request', 0)
                 ->where('is_license_request', true)
+                ->where('is_licensed', $isCompleted)
                 ->with([
                     'estate' => fn ($query) => $query->select(['id',  'title', 'city_id', 'category_id']),
                     'estate.city' => fn ($query) => $query->select(['id', 'name']),
@@ -604,6 +628,7 @@ class AdService
         $paymentDto = new PaymentDTO(
             auth()->user()->name,
             auth()->user()->phone,
+            auth()->user()->email,
             PaymentTypeEnum::AdvertisingLicense,
             request()->payment_method,
             $ad,

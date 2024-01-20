@@ -34,6 +34,7 @@ Route::prefix('dashboard')->name('dashboard.')
     ->middleware(['auth', 'role:admin', 'permission:manage-ads'])
     ->group(function () {
         Route::resource('ad', AdController::class);
+        Route::get('unlicensed-ad', [AdController::class, 'unlicensed'])->name('ad.unlicensed');
         // Route::resource('ad-market', AdMarketingController::class);
         //ad marketing routes
         Route::get('/ad-marketing', [AdMarketingController::class, 'index'])->name('ad-marketing.index');
@@ -53,7 +54,8 @@ Route::prefix('dashboard')->name('dashboard.')
         Route::put('ad/{ad}/accept', [AdController::class, 'accept'])->name('ad.accept');
         Route::put('ad/{ad}/cancel', [AdController::class, 'cancel'])->name('ad.cancel');
 
-        Route::get('ad-license-requests', [AdLicenseRequestsController::class, 'index'])->name('ad-license-requests.index');
+        Route::get('ad-license-requests-completed', [AdLicenseRequestsController::class, 'completed'])->name('ad-license-requests-completed.index');
+        Route::get('ad-license-requests-pending', [AdLicenseRequestsController::class, 'pending'])->name('ad-license-requests-pending.index');
         Route::get('ad/{ad}/verify', [AdLicenseRequestsController::class, 'verify'])->name('ad.verify');
         Route::put('ad/{ad}/verifyAd', [AdLicenseRequestsController::class, 'verifyAd'])->name('ad.verifyAd');
 

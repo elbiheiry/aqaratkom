@@ -40,11 +40,23 @@ class AdLicenseRequestsController extends Controller
      * Display a listing of the resource.
      * @return Renderable
      */
-    public function index(AdFilterRequest $request)
+    public function completed(AdFilterRequest $request)
     {
         $categories = Category::select(['id', 'name'])->get();
         $cities = City::select(['id', 'name'])->get();
-        $ads = $this->adService->getAdminLicenseRequestsAll()->paginate(15)->withQueryString();
+        $ads = $this->adService->getAdminLicenseRequestsAll(true)->paginate(15)->withQueryString();
+        return view('ad::ads.license_requests', compact('ads', 'categories', 'cities'));
+    }
+
+    /**
+     * Display a listing of the resource.
+     * @return Renderable
+     */
+    public function pending(AdFilterRequest $request)
+    {
+        $categories = Category::select(['id', 'name'])->get();
+        $cities = City::select(['id', 'name'])->get();
+        $ads = $this->adService->getAdminLicenseRequestsAll(false)->paginate(15)->withQueryString();
         return view('ad::ads.license_requests', compact('ads', 'categories', 'cities'));
     }
 
