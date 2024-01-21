@@ -107,13 +107,13 @@ class OwnerPackageService
                     'count' => $features['normal_ads'],
                 ],
             ],
-            [
-                'title' => __('features.ad_request_count'),
-                'type' => PackageFeatureTypeEnum::AdRequest->value,
-                'value' => [
-                    'count' => $features['ad_request'],
-                ],
-            ],
+            // [
+            //     'title' => __('features.ad_request_count'),
+            //     'type' => PackageFeatureTypeEnum::AdRequest->value,
+            //     'value' => [
+            //         'count' => $features['ad_request'],
+            //     ],
+            // ],
             // [
             //     'title' => __('features.contact_marketers_count'),
             //     'type' => PackageFeatureTypeEnum::ContactMarketers->value,
