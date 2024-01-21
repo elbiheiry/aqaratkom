@@ -90,13 +90,13 @@ class MarketerPackageService
                 ],
             ],
 
-            [
-                'title' => __('features.contact_marketers_count'),
-                'type' => PackageFeatureTypeEnum::ContactMarketingRequests->value,
-                'value' => [
-                    'count' => $features['marketing_requests'],
-                ],
-            ],
+            // [
+            //     'title' => __('features.contact_marketers_count'),
+            //     'type' => PackageFeatureTypeEnum::ContactMarketingRequests->value,
+            //     'value' => [
+            //         'count' => $features['marketing_requests'],
+            //     ],
+            // ],
         ]);
         cache()->forget('marketer-packages');
     }
