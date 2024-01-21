@@ -2,6 +2,7 @@
 
 namespace App\Console\Commands;
 
+use App\Jobs\UploadMediaJob;
 use Illuminate\Console\Command;
 use Illuminate\Support\Facades\Storage;
 use Modules\Estate\Entities\Estate;
@@ -30,16 +31,7 @@ class MoveEstateMedia extends Command
     public function handle()
     {
         Estate::select(['id'])->with(['media'])->chunk(100, function ($estates) {
-            foreach ($estates as $estate) {
-                foreach ($estate->media as $media) {
-                    if ($media->storage_location == "local") {
-                        $media->update([
-                            // 'storage_location' => 's3',
-                            'new_url' => Storage::disk('s3')->putFile('estates', new \Illuminate\Http\File(public_path($media->url))),
-                        ]);
-                    }
-                }
-            }
+            UploadMediaJob::dispatch($estates)->onQueue('upload-media');
         });
         return Command::SUCCESS;
     }
