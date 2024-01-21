@@ -2,7 +2,7 @@
 
 namespace Modules\Media\Services;
 
-
+use Illuminate\Support\Facades\Storage;
 use Modules\Media\Contracts\MediaManagementInterface;
 use Modules\Media\DataTransferObject\MediaDto;
 use Modules\Media\Entities\Media;
@@ -27,6 +27,7 @@ class MediaService
             'url' => $link,
             'type' => $this->getType($extension),
             'storage_location' => config('filesystems.location_storage'),
+            'new_url' => Storage::disk('s3')->putFile('estates', new \Illuminate\Http\File(public_path($link))),
             // 'is_converted' => true,
         ]);
     }
