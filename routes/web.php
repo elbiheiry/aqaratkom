@@ -503,9 +503,11 @@ Route::get('/upload-files', function () {
     $estates = Estate::select(['id'])->with(['media'])->latest()->limit(10)->get();
     foreach ($estates as $estate) {
         $estate->media->each(function ($media) {
+
             $media->update([
                 'new_url' => Storage::disk('s3')->putFile('estates', new \Illuminate\Http\File(public_path($media->url)))
             ]);
+            dump(Storage::disk("s3")->url($media->new_url));
         });
     }
 });
