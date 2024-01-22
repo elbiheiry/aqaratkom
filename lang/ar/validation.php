@@ -315,6 +315,9 @@ return [
         'subtotal_after_discount' => 'المجموع الفرعي بعد الخصم',
         'vat' => 'الضريبة',
         'discount' => 'الخصم',
+        'building_number' => 'رقم المبنى',
+        'additional_number' => 'رقم إضافي',
+        'postal_number' => 'الرمز البريدي',
     ],
 
 ];
