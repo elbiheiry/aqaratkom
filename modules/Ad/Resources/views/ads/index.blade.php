@@ -78,7 +78,7 @@
                                 {{ $ad->accepted_at->format('d-m-Y h:i') }}
                             </td>
                             <td class="w-40">
-                                {{ request()->get('ad-status') == 'not-licensed' ? $ad->estate->address : $ad->estate->title }}
+                                {{ $ad->estate->title }}
                             </td>
                             <td class="w-40">
                                 {{ __('admin.ad_type')[$ad->type->value] }}
@@ -103,7 +103,6 @@
                                         title="{{ __('admin.show', ['attribute' => $ad->title]) }}"
                                         href="{{ route('dashboard.ad.show', $ad->uuid) }}"> <i data-feather="eye"
                                             class="w-4 h-4 mr-1"></i>
-
                                     </a>
                                     <a class="btn btn-primary items-center mr-3"
                                         href="{{ route('dashboard.ad.edit', $ad->uuid) }}"
