@@ -290,7 +290,9 @@ return [
             'start_at' => 'يبدأ في',
             'expire_at' => 'ينتهي في',
             'percentage' => 'نسبة مئوية',
-            'amount' => 'قيمة'
+            'amount' => 'قيمة',
+            'commission' => 'عمولة المسوق للكود',
+            'usage' => 'إستخدام الكود'
         ],
 
         'vat' => 'الضريبة',
@@ -307,7 +309,12 @@ return [
         'joinDate' => 'تاريخ الإنضمام',
         'advertiser_relation' => 'علاقة المعلن',
         'nationality_number' => 'رقم الهوية',
+        'nationality_id' => 'رقم الهوية',
         'nationality_type' => 'نوع الهوية',
+        'subtotal' => 'المجموع الفرعي',
+        'subtotal_after_discount' => 'المجموع الفرعي بعد الخصم',
+        'vat' => 'الضريبة',
+        'discount' => 'الخصم',
     ],
 
 ];

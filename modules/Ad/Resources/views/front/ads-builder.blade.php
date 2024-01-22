@@ -7,7 +7,7 @@
                 // class="watch-details">
                 let adLink = "";
                 if (ad.is_licensed) {
-                    adLink = ` <a href="${ad.link}`;
+                    adLink = ` <a href="${ad.link}"`;
                 } else {
                     adLink =
                         ` <a href="javascript:;" data-bs-toggle="modal" data-bs-target="#not-licensed-ad-modal"`;
@@ -21,11 +21,9 @@
                                         <img src="${ad.estate.media[0].url}" class="photo" />
                                     </a>
                                         <div class="d-flex">
-                                        <div class="verify">
-                                            <span>نشط</span>
-                                        </div>` +
+                                        ` +
                     `
-                                        <div class="verify ${ad.is_licensed?'':'unactive'}">
+                                        <div class="verify ${ad.is_licensed?'':'unactive'} ">
                                             <span>${ad.is_licensed?'مرخص':'غير مرخص'}</span>
                                         </div>` + `
                                     </div>

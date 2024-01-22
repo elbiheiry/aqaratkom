@@ -81,3 +81,51 @@
         <div class="pristine-error text-danger mt-2">{{ $errors->first('expire_at') }}</div>
     @enderror
 </div>
+
+<div class="input-form mt-3">
+    <label for="validation-form-7" class="form-label w-full flex flex-col sm:flex-row">
+        {{ __('validation.attributes.coupon.usage') }}
+        {{-- <span class="sm:ml-auto mt-1 sm:mt-0 text-xs text-slate-500">, at least 3 characters</span> --}}
+    </label>
+    <select name="usage" class="form-control">
+        <option value="0">إختر</option>
+        <option value="services" {{ isset($coupon) ? ($coupon->usage == 'services' ? 'selected' : '') : '' }}>
+            {{ __('admin.coupon.services') }}</option>
+        <option value="packages" {{ isset($coupon) ? ($coupon->usage == 'packages' ? 'selected' : '') : '' }}>
+            {{ __('admin.coupon.packages') }}</option>
+    </select>
+    @error('usage')
+        <div class="pristine-error text-danger mt-2">{{ $errors->first('usage') }}</div>
+    @enderror
+</div>
+
+<div class="input-form mt-3">
+    <label for="validation-form-7" class="form-label w-full flex flex-col sm:flex-row">
+        {{ __('validation.attributes.coupon.commission') }}
+        {{-- <span class="sm:ml-auto mt-1 sm:mt-0 text-xs text-slate-500">, at least 3 characters</span> --}}
+    </label>
+    <select name="commission" class="form-control">
+        <option value="0">إختر</option>
+        <option value="fixed" {{ isset($coupon) ? ($coupon->commission == 'fixed' ? 'selected' : '') : '' }}>
+            {{ __('admin.coupon.fixed') }}</option>
+        <option value="optional" {{ isset($coupon) ? ($coupon->commission == 'optional' ? 'selected' : '') : '' }}>
+            {{ __('admin.coupon.optional') }}</option>
+    </select>
+    @error('commission')
+        <div class="pristine-error text-danger mt-2">{{ $errors->first('commission') }}</div>
+    @enderror
+</div>
+@isset($coupon)
+    <div class="input-form mt-3">
+        <label for="validation-form-7" class="form-label w-full flex flex-col sm:flex-row">
+            {{ __('admin.coupon.status') }}
+            {{-- <span class="sm:ml-auto mt-1 sm:mt-0 text-xs text-slate-500">, at least 3 characters</span> --}}
+        </label>
+        <select name="is_active" class="form-control">
+            <option value="1" {{ $coupon->is_active == '1' ? 'selected' : '' }}>
+                {{ __('admin.subscription_statuses.active') }}</option>
+            <option value="0" {{ $coupon->is_active == '0' ? 'selected' : '' }}>
+                {{ __('admin.not_licensed') }}</option>
+        </select>
+    </div>
+@endisset
