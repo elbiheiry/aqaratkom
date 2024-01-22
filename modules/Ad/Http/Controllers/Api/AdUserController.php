@@ -166,7 +166,7 @@ class AdUserController extends Controller
             $paymentService = new PaymentService();
             $package = AdFeaturePackage::find($request->get('package'));
             if ($request->has('coupon')) {
-                $coupon = Coupon::where('code', $request->coupon)->first();
+                $coupon = Coupon::where('code', $request->coupon)->where('usage', 'services')->first();
                 CouponService::validate($coupon);
             }
             $amountDto = new PaymentAmountDTO($package->price, $request->get('coupon'));

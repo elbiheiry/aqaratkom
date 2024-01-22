@@ -621,7 +621,7 @@ class AdService
         };
         $price = floatval(SettingsService::getSingle('ad_license', $licensePriceKey)['value']);
         if (request()->has('coupon')) {
-            $coupon = Coupon::where('code', request()->coupon)->first();
+            $coupon = Coupon::where('code', request()->coupon)->where('usage', 'services')->first();
             CouponService::validate($coupon);
         }
         $amountDto = new PaymentAmountDTO($price, request()->get('coupon'));
