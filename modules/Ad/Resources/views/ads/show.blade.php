@@ -25,8 +25,19 @@ grid-template-columns: repeat(11, minmax(0, 1fr));">
                         icon-name="user" data-lucide="user" class="lucide lucide-user w-4 h-4 text-slate-500 mr-2">
                         <path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"></path>
                         <circle cx="12" cy="7" r="4"></circle>
-                    </svg> {{ __('validation.attributes.name') }}: <a href="#"
-                        class="underline decoration-dotted ml-1">{{ $ad->owner_name }}</a> </div>
+                    </svg> {{ __('validation.attributes.name') }}:
+                    <a href="#" class="underline decoration-dotted ml-1">{{ $ad->owner_name }}</a>
+                </div>
+                <div class="flex items-center mt-3" onclick="copyToClipboard('{{ $ad->owner?->email }}')"> <svg
+                        xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                        icon-name="user" data-lucide="user" class="lucide lucide-user w-4 h-4 text-slate-500 mr-2">
+                        <path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"></path>
+                        <circle cx="12" cy="7" r="4"></circle>
+                    </svg> {{ __('validation.attributes.email') }}:
+                    <a href="#" class="underline decoration-dotted ml-1">{{ $ad->owner?->email }}</a>
+                </div>
+
                 <div class="flex items-center mt-3" onclick="copyToClipboard('{{ $ad->owner_phone }}')"> <svg
                         xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
                         stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
@@ -38,7 +49,17 @@ grid-template-columns: repeat(11, minmax(0, 1fr));">
                         <line x1="8" y1="2" x2="8" y2="6"></line>
                         <line x1="3" y1="10" x2="21" y2="10"></line>
                     </svg> {{ __('validation.attributes.phone') }}: {{ $ad->owner_phone }} </div>
+                <div class="flex items-center mt-3" onclick="copyToClipboard('{{ $ad->owner?->nationality_id }}')"> <svg
+                        xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                        icon-name="user" data-lucide="user" class="lucide lucide-user w-4 h-4 text-slate-500 mr-2">
+                        <path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"></path>
+                        <circle cx="12" cy="7" r="4"></circle>
+                    </svg> {{ __('validation.attributes.nationality_id') }}:
+                    <a href="#" class="underline decoration-dotted ml-1">{{ $ad->owner?->nationality_id }}</a>
+                </div>
             </div>
+
             @if ($ad->license_number != null)
                 <div class="box p-5 rounded-md mt-5">
 

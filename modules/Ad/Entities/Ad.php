@@ -17,7 +17,8 @@ use Illuminate\Support\Str;
 use Modules\Package\Enums\PackageFeatureTypeEnum;
 
 use Modules\Ad\Enums\AdAdvertiser;
-
+use Modules\Transaction\Entities\Transaction;
+use Modules\Transaction\Enums\PaymentTypeEnum;
 use Spatie\Sitemap\Contracts\Sitemapable;
 
 use Spatie\Sitemap\Tags\Url;
@@ -188,6 +189,13 @@ class Ad extends Model implements Sitemapable
     public function scopeAdMarketing(Builder $builder)
     {
         return $builder->where('is_request', 1)->where('status', AdStatusEnum::APPROVED);
+    }
+    public function licenseInvoice()
+    {
+        return $this->hasOne(Transaction::class, 'transactionable_id')
+            ->where('transactionable_type', Ad::class)
+            ->where('service_type', PaymentTypeEnum::AdvertisingLicense)
+            ->where('status', 'approved');
     }
     // protected static function newFactory()
     // {

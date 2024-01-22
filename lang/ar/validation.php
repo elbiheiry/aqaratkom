@@ -307,6 +307,7 @@ return [
         'joinDate' => 'تاريخ الإنضمام',
         'advertiser_relation' => 'علاقة المعلن',
         'nationality_number' => 'رقم الهوية',
+        'nationality_id' => 'رقم الهوية',
         'nationality_type' => 'نوع الهوية',
     ],
 
