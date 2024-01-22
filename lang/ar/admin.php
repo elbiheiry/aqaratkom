@@ -248,5 +248,7 @@ return [
         'packages' => 'الباقات',
         'services' => 'الخدمات'
     ],
-    'deactivate' => 'إلغاء التفعيل'
+    'deactivate' => 'إلغاء التفعيل',
+    'client_detials' => 'بيانات العميل',
+    'invoice' => 'فاتورة',
 ];

@@ -26,13 +26,14 @@
     <div class="intro-y box overflow-hidden mt-5">
         <div class="border-b border-slate-200/60 dark:border-darkmode-400 text-center sm:text-left">
             <div class="px-5 py-10 sm:px-20 sm:py-20">
-                <div class="text-primary font-semibold text-3xl">INVOICE</div>
-                <div class="mt-2"> Receipt <span class="font-medium">#{{ $invoice->transaction_id }}</span> </div>
+                <div class="text-primary font-semibold text-3xl">{{ __('admin.invoice') }}</div>
+                <div class="mt-2"> <span class="font-medium">#{{ $invoice->transaction_id }}</span> </div>
                 <div class="mt-1">{{ $invoice->created_at }}</div>
+                <div class="mt-1">{{ $invoice->status == 'approved' ? 'مكتمل' : 'جاري المعالجة' }}</div>
             </div>
             <div class="flex flex-col lg:flex-row px-5 sm:px-20 pt-10 pb-10 sm:pb-20">
                 <div>
-                    <div class="text-base text-slate-500">Client Details</div>
+                    <div class="text-base text-slate-500">{{ __('admin.client_detials') }}</div>
                     <div class="text-lg font-medium text-primary mt-2">{{ $invoice->customer_name }}</div>
                     <div class="mt-1">{{ $invoice->customer_phone }}</div>
                     <div class="mt-1">{{ $invoice->inquiry_data['CustomerEmail'] }}</div>
@@ -41,22 +42,17 @@
         </div>
         <div class="px-5 sm:px-20 pb-10 sm:pb-20 flex flex-col-reverse sm:flex-row">
             <div class="text-center sm:text-right sm:ml-auto">
-                {{--
-                    total
-                    subtotal
-vat
-discount --}}
                 <div class="text-base text-slate-500">{{ __('validation.attributes.subtotal') }} :
                     {{ $invoice->subtotal_before_discount }}</div>
                 <div class="text-xl text-primary font-medium mt-2">{{ __('validation.attributes.discount') }} :
                     {{ $invoice->coupon_discount }}</div>
-                <div class="text-xl text-primary font-medium mt-2">{{ __('validation.attributes.subtotal_after_discount') }}
+                <div class="text-xl text-primary font-medium mt-2">
+                    {{ __('validation.attributes.subtotal_after_discount') }}
                     : {{ $invoice->subtotal_after_discount }}</div>
                 <div class="text-xl text-primary font-medium mt-2">{{ __('validation.attributes.vat') }} :
                     {{ $invoice->vat }}</div>
                 <div class="text-xl text-primary font-medium mt-2">{{ __('validation.attributes.total') }} :
                     {{ $invoice->amount }}</div>
-                <div class="mt-1">Taxes included</div>
             </div>
         </div>
     </div>

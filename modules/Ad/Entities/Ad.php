@@ -193,9 +193,7 @@ class Ad extends Model implements Sitemapable
     public function licenseInvoice()
     {
         return $this->hasOne(Transaction::class, 'transactionable_id')
-            ->where('transactionable_type', Ad::class)
-            ->where('service_type', PaymentTypeEnum::AdvertisingLicense)
-            ->where('status', 'approved');
+            ->where('service_type', PaymentTypeEnum::AdvertisingLicense);
     }
     // protected static function newFactory()
     // {
