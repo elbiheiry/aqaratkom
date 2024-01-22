@@ -5,13 +5,16 @@
         <div class="intro-y col-span-12 flex flex-wrap sm:flex-nowrap items-center mt-2">
             <a href="{{ route('dashboard.ad.edit', ['ad' => $ad->uuid]) }}"
                 class="btn btn-primary shadow-md mr-2">{{ __('admin.update', ['attribute' => '']) }}</a>
+            @if ($ad->is_license_request)
+                <a href="{{ route('dashboard.ad.show-invoice', ['ad' => $ad->uuid]) }}"
+                    class="btn btn-primary shadow-md mr-2">{{ __('admin.show-invoice', ['attribute' => '']) }}</a>
+            @endif
         </div>
         <!-- BEGIN: Data List -->
 
     </div>
     <div class="intro-y grid grid-cols-11 gap-5 mt-5"
-        style="display: grid;
-grid-template-columns: repeat(11, minmax(0, 1fr));">
+        style="display: grid;grid-template-columns: repeat(11, minmax(0, 1fr));">
         <div class="col-span-12 lg:col-span-4 2xl:col-span-3">
             <div class="box p-5 rounded-md">
                 <div class="flex items-center border-b border-slate-200/60 dark:border-darkmode-400 pb-5 mb-5">
@@ -285,9 +288,7 @@ grid-template-columns: repeat(11, minmax(0, 1fr));">
 
         </div>
         <div class="col-span-12 lg:col-span-7 2xl:col-span-8"
-            style="grid-column: span 7 / span 7;
-  grid-column-start: span 7;
-  grid-column-end: span 7;">
+            style="grid-column: span 7 / span 7;grid-column-start: span 7;grid-column-end: span 7;">
             <div class="grid grid-cols-12 gap-5">
                 @foreach ($ad->estate->media as $media)
                     <div class="intro-y col-span-12 sm:col-span-6 2xl:col-span-4">

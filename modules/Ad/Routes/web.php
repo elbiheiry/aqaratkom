@@ -53,7 +53,7 @@ Route::prefix('dashboard')->name('dashboard.')
             ->parameter('ad-filter', 'filter');
         Route::put('ad/{ad}/accept', [AdController::class, 'accept'])->name('ad.accept');
         Route::put('ad/{ad}/cancel', [AdController::class, 'cancel'])->name('ad.cancel');
-
+        Route::get('ad/{ad}/show-invoice', [AdController::class, 'showInvoice'])->name('ad.show-invoice');
         Route::get('ad-license-requests-completed', [AdLicenseRequestsController::class, 'completed'])->name('ad-license-requests-completed.index');
         Route::get('ad-license-requests-pending', [AdLicenseRequestsController::class, 'pending'])->name('ad-license-requests-pending.index');
         Route::get('ad/{ad}/verify', [AdLicenseRequestsController::class, 'verify'])->name('ad.verify');

@@ -234,4 +234,5 @@ return [
         'marketer' => 'مسوق',
         'agent' => 'وكيل',
     ],
+    'show-invoice' => 'عرض الفاتورة',
 ];

@@ -309,6 +309,10 @@ return [
         'nationality_number' => 'رقم الهوية',
         'nationality_id' => 'رقم الهوية',
         'nationality_type' => 'نوع الهوية',
+        'subtotal' => 'المجموع الفرعي',
+        'subtotal_after_discount' => 'المجموع الفرعي بعد الخصم',
+        'vat' => 'الضريبة',
+        'discount' => 'الخصم',
     ],
 
 ];

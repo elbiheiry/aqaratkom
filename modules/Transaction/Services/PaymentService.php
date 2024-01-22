@@ -155,7 +155,7 @@ class PaymentService
             "Language" => "AR",
             "UserDefinedField" => $uuid,
             'MobileCountryCode' => '+966',
-            "CustomerMobile" => \str_replace('+966', $dto->customerPhone, ''),
+            "CustomerMobile" => \str_replace('+966', '', $dto->customerPhone),
             'CustomerEmail' => $dto->customerEmail,
             // "InvoiceItems" => [
             //     [
