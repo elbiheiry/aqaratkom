@@ -56,88 +56,71 @@
             <table class="table table-report -mt-2">
                 <thead>
                     <tr>
+                        <th class="text-center whitespace-nowrap">{{ __('validation.attributes.id') }}</th>
+                        <th class="text-center whitespace-nowrap">{{ __('admin.created_at') }}</th>
                         <th class="text-center whitespace-nowrap">{{ __('validation.attributes.title') }}</th>
                         <th class="text-center whitespace-nowrap">{{ __('admin.ad_type.main') }}</th>
-                        <th class="text-center whitespace-nowrap">{{ __('validation.attributes.price') }}</th>
-                        <th class="text-center whitespace-nowrap">{{ __('validation.attributes.category') }}</th>
-                        <th class="text-center whitespace-nowrap">{{ __('validation.attributes.city') }}</th>
+                        <th class="text-center whitespace-nowrap">{{ __('admin.city') }}</th>
+                        <th class="text-center whitespace-nowrap">{{ __('admin.publisher') }}</th>
                         <th class="text-center whitespace-nowrap">{{ __('admin.isLicensed') }}</th>
-                        <th class="text-center whitespace-nowrap">{{ __('validation.attributes.license_number') }}</th>
-                        <th class="text-center whitespace-nowrap">{{ __('admin.status') }}</th>
+                        {{-- <th class="text-center whitespace-nowrap">{{ __('admin.status') }}</th> --}}
                         <th class="text-center whitespace-nowrap">{{ __('admin.actions') }}</th>
                     </tr>
                 </thead>
                 <tbody class="text-center">
-                    @foreach ($ads as $ad)
+                    @foreach ($ads as $index => $ad)
                         <tr class="intro-x">
 
                             <td class="w-40">
-                                {{ $ad->estate->title }}
+                                {{ $index + 1 }}
+                            </td>
+                            <td class="w-40">
+                                {{ $ad->accepted_at->format('d-m-Y h:i') }}
+                            </td>
+                            <td class="w-40">
+                                {{ request()->get('ad-status') == 'not-licensed' ? $ad->estate->address : $ad->estate->title }}
                             </td>
                             <td class="w-40">
                                 {{ __('admin.ad_type')[$ad->type->value] }}
                             </td>
-                            <td class="w-40">
-                                {{ $ad->price }}
-                            </td>
-                            <td class="w-40">
-                                {{ $ad->estate->category->name }}
-                            </td>
+
                             <td class="w-40">
                                 {{ $ad->estate->city->name }}
                             </td>
                             <td class="w-40">
+                                {{ $ad->owner_name }}
+                            </td>
+
+                            <td class="w-40">
                                 {{ $ad->is_licensed == 1 ? __('admin.licensed') : __('admin.not_licensed') }}
                             </td>
-                            <td class="w-40">
-                                {{ $ad->license_number }}
-                            </td>
-                            <td class="w-40">
+                            {{-- <td class="w-40">
                                 {{ __('admin.approved_statuses')[$ad->status->value] }}
-                            </td>
+                            </td> --}}
                             <td class="table-report__action w-56">
                                 <div class="flex justify-start items-center">
-
-                                    <a class="flex items-center mr-3"
-                                        href="{{ route('dashboard.media.index', $ad->estate->id) }}"
-                                        title="{{ __('validation.attributes.media') }}">
-                                        <i data-feather="film" class="w-4 h-4 mr-1"></i>
-
+                                    <a class="btn btn-warning items-center mr-3"
+                                        title="{{ __('admin.show', ['attribute' => $ad->title]) }}"
+                                        href="{{ route('dashboard.ad.show', $ad->uuid) }}"> <i data-feather="eye"
+                                            class="w-4 h-4 mr-1"></i>
                                     </a>
-                                    <a class="flex items-center mr-3" href="{{ route('dashboard.ad.edit', $ad->uuid) }}"
+                                    <a class="btn btn-primary items-center mr-3"
+                                        href="{{ route('dashboard.ad.edit', $ad->uuid) }}"
                                         title="{{ __('admin.update', ['attribute' => '']) }}">
                                         <i data-feather="check-square" class="w-4 h-4 mr-1"></i>
                                     </a>
-                                    @if ($ad->license_number == null)
-                                        <a class="flex items-center mr-3"
+                                    @if ($ad->is_licensed == 0)
+                                        <a class="btn btn-success items-center mr-3"
                                             href="{{ route('dashboard.ad.verify', $ad->uuid) }}"
                                             title="{{ __('admin.isLicensed', ['attribute' => '']) }}">
                                             <i data-feather="lock" class="w-4 h-4 mr-1"></i>
                                         </a>
                                     @endif
-
-                                    <a class="deleteBtn flex items-center text-danger mr-3" href="javascript:;"
-                                        data-tw-toggle="modal" data-tw-target="#delete-confirmation-modal"
-                                        data-id="{{ $ad->uuid }}"
-                                        title="{{ __('admin.delete', ['attribute' => '']) }}">
-                                        <i data-feather="trash-2" class="w-4 h-4 mr-1"></i>
-                                    </a>
-                                    @if ($ad->status->value == 'pending' || $ad->status->value == 'cancelled')
-                                        <a class="acceptBtn flex items-center text-success mr-3" href="javascript:;"
-                                            data-tw-toggle="modal" data-tw-target="#accept-confirmation-modal"
-                                            data-id="{{ $ad->uuid }}" title="{{ __('admin.approve') }}">
-                                            <i data-feather="thumbs-up" class="w-4 h-4 ml-1"></i>
-
-                                        </a>
-                                    @endif
-                                    @if ($ad->status->value == 'pending' || $ad->status->value == 'approved')
-                                        <a class="cancelBtn flex items-center text-danger mr-3" href="javascript:;"
-                                            title="{{ __('admin.cancel') }}" data-tw-toggle="modal"
-                                            data-tw-target="#cancel-confirmation-modal" data-id="{{ $ad->uuid }}">
-                                            <i data-feather="thumbs-down" class="w-4 h-4 ml-1"></i>
-
-                                        </a>
-                                    @endif
+                                    {{-- <a class="btn btn-warning items-center mr-3"
+                                    href="{{ route('dashboard.admin.show', $ad->uuid) }}"
+                                    title="{{ __('admin.show', ['attribute' => '']) }}">
+                                    <i data-feather="eye" class="w-4 h-4 mr-1"></i>
+                                </a> --}}
                                     {{-- accept and decline --}}
                                 </div>
                             </td>
@@ -145,15 +128,14 @@
                     @endforeach
                 </tbody>
             </table>
-            <div id="delete-confirmation-modal" class="modal" tabindex="-1" aria-hidden="true"
-                style="padding-left: 0px;">
+            <div id="delete-confirmation-modal" class="modal" tabindex="-1" aria-hidden="true" style="padding-left: 0px;">
                 <div class="modal-dialog">
                     <div class="modal-content">
                         <div class="modal-body p-0">
                             <div class="p-5 text-center">
-                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24"
-                                    viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
-                                    stroke-linecap="round" stroke-linejoin="round"
+                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+                                    fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
+                                    stroke-linejoin="round"
                                     class="feather feather-x-circle w-16 h-16 text-danger mx-auto mt-3">
                                     <circle cx="12" cy="12" r="10"></circle>
                                     <line x1="15" y1="9" x2="9" y2="15"></line>
