@@ -190,6 +190,7 @@ return [
     'export' => 'تصدير',
     'is_bedroom' => 'تفعيل عدد الغرف',
     'send' => 'ارسال اشعار',
+    'payment_status' => 'حالة الدفع',
     'payment_statuses' => [
         'pending' => 'جاري المعالجة',
         'approved' => 'مقبولة',
