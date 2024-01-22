@@ -77,7 +77,7 @@ class OwnerPackageService
     }
     private function addFeatures(Package $package, array $features)
     {
-        $package->features()->createMany([
+        $formattedFeatures = [
             [
                 'title' => __('features.ad_feature_count'),
                 'type' => PackageFeatureTypeEnum::AdFeature->value,
@@ -93,13 +93,6 @@ class OwnerPackageService
                     'count' => $features['marketing_ad_by_aqaratikom'],
                 ],
             ],
-            // [
-            //     'title' => __('features.marketing_request_by_marketer'),
-            //     'type' => PackageFeatureTypeEnum::MarketingAdByMarketer->value,
-            //     'value' => [
-            //         'count' => $features['marketing_ad_by_marketer'],
-            //     ],
-            // ],
             [
                 'title' => __('features.ads_count'),
                 'type' => PackageFeatureTypeEnum::NormalAds->value,
@@ -107,21 +100,26 @@ class OwnerPackageService
                     'count' => $features['normal_ads'],
                 ],
             ],
-            // [
-            //     'title' => __('features.ad_request_count'),
-            //     'type' => PackageFeatureTypeEnum::AdRequest->value,
-            //     'value' => [
-            //         'count' => $features['ad_request'],
-            //     ],
-            // ],
-            // [
-            //     'title' => __('features.contact_marketers_count'),
-            //     'type' => PackageFeatureTypeEnum::ContactMarketers->value,
-            //     'value' => [
-            //         'count' => $features['contact_marketers'],
-            //     ],
-            // ],
-        ]);
+        ];
+        if ($features['unlimited_ads'] == 1) {
+            $formattedFeatures[] = [
+                'title' => __('features.unlimited_ads_count'),
+                'type' => PackageFeatureTypeEnum::UnlimitedNormalAds->value,
+                'value' => [
+                    'count' => 0,
+                ],
+            ];
+        } else {
+            $formattedFeatures[] = [
+                'title' => __('features.ads_count'),
+                'type' => PackageFeatureTypeEnum::NormalAds->value,
+                'value' => [
+                    'count' => $features['normal_ads'],
+                ],
+            ];
+        }
+
+        $package->features()->createMany($formattedFeatures);
         cache()->forget('owner-packages');
     }
 }

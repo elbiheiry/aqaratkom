@@ -4,7 +4,7 @@
 return [
     'ad_feature_count' => 'عدد الاعلانات المميزة',
     'ad_feature_ads_count' => 'عدد الايام للاعلانات المميزة',
-    'marketing_request_by_aqaratikom' => 'طلبات تسويق من قبل عقارتكم',
+    'marketing_request_by_aqaratikom' => 'طلبات ترخيص من قبل عقارتكم',
     'marketing_request_by_marketer' => 'طلبات تسويق من قبل المسوقين',
     'ads_count' => 'عدد الاعلانات العادية',
     'unlimited_ads_count' => 'عدد الاعلانات العادية غير محدودة',

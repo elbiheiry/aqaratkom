@@ -42,12 +42,11 @@ class CreateAd
             return $ad;
         }
         $activeSubscription = SubscriptionService::getActiveSubscription();
-        if ($owner->type != 'company')
-            $featureType = PackageFeatureTypeEnum::NormalAds;
-        else
-            $featureType = PackageFeatureTypeEnum::UnlimitedNormalAds;
-
-        $feature = $activeSubscription->getFeature($featureType);
+        $allowedFeatureTypes = [
+            PackageFeatureTypeEnum::UnlimitedNormalAds,
+            PackageFeatureTypeEnum::NormalAds,
+        ];
+        $feature = $activeSubscription->searchInMultipleFeature($allowedFeatureTypes);
         $handler = new IncrementFeatureUsageHandler();
         $handler->handle($feature, $ad);
         event(new AdminNotification(__('messages.new_ad_is_added', ['name' => $adDto->getOwner()->name])));
