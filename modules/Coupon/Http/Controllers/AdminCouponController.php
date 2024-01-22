@@ -18,7 +18,7 @@ class AdminCouponController extends Controller
     public function index()
     {
         $coupons = app(Pipeline::class)
-            ->send(Coupon::select(['id', 'name']))
+            ->send(Coupon::select(['id', 'name','code' ,'type','value','max_use','current_usage' ,'expire_at' , 'is_active','start_at']))
             ->thenReturn()
             ->orderBy('id')
             ->paginate(15);
@@ -82,5 +82,14 @@ class AdminCouponController extends Controller
         $coupon->delete();
 
         return \success_delete('coupon.index');
+    }
+
+    public function deactivate(Coupon $coupon)
+    {
+        $coupon->update([
+            'is_active' => false
+        ]);
+
+        return \success_update('coupon.index');
     }
 }
