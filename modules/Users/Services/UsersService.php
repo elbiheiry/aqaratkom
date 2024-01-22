@@ -37,19 +37,19 @@ class UsersService
     }
     public function getOwners()
     {
-        return $this->get('owner')->paginate(15);
+        return $this->get('owner')->paginate(15)->appends(request()->all());
     }
     public function getCustomers()
     {
-        return $this->get('customer')->paginate(15);
+        return $this->get('customer')->paginate(15)->appends(request()->all());
     }
     public function getCompanies()
     {
-        return $this->get('company')->with('companyProfile')->paginate(15);
+        return $this->get('company')->with('companyProfile')->paginate(15)->appends(request()->all());
     }
     public function getMarketers()
     {
-        return $this->get('marketer')->paginate(15);
+        return $this->get('marketer')->paginate(15)->appends(request()->all());
     }
 
     private function prepareQuery(string $roleName)
