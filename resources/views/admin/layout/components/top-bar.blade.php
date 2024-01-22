@@ -88,7 +88,7 @@
         <div class="notification-content pt-2 dropdown-menu">
             <div class="notification-content__box dropdown-content">
                 <div class="notification-content__title">الاشعارات</div>
-                <div class="cursor-pointer relative flex items-center">
+                <div class="cursor-pointer relative block items-center">
                     @foreach (auth()->user()->latestNotifications as $notification)
                         <div class="ml-2 overflow-hidden">
                             <div class="flex items-center">

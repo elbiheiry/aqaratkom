@@ -20,7 +20,7 @@ class RolesController extends Controller
     public function index()
     {
         $roles = app(Pipeline::class)
-            ->send(Role::where('id', '>', 5))
+            ->send(Role::where('id', '>', 6))
             ->through([
                 Search::class,
             ])

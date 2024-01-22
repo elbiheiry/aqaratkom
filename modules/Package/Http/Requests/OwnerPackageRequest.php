@@ -22,6 +22,7 @@ class OwnerPackageRequest extends FormRequest
             "marketing_ad_by_aqaratikom" => 'required|numeric|min:1',
             // "marketing_ad_by_marketer" => 'required|numeric|min:1',
             "normal_ads" => 'required|numeric|min:1',
+            'unlimited_ads' => 'required|boolean',
             // "ad_request" => 'required|numeric|min:1',
             // "contact_marketers" => 'required|numeric|min:1',
         ];

@@ -46,6 +46,15 @@ class Subscription extends Model
             throw new \App\Exceptions\PackageFeatureIsNotFound();
         return $feature;
     }
+    public function searchInMultipleFeature(array $features)
+    {
+        $feature =  $this->features->filter(function ($feature) use ($features) {
+            return in_array($feature->feature_type->value, $features);
+        })->first();
+        if (is_null($feature))
+            throw new \App\Exceptions\PackageFeatureIsNotFound();
+        return $feature;
+    }
     public function scopeValidFilter(Builder $builder)
     {
         return $builder->where('status', 'approved')
