@@ -95,7 +95,7 @@
                                 {{ $ad->is_licensed == 1 ? __('admin.licensed') : __('admin.not_licensed') }}
                             </td>
                             <td class="w-40">
-                                {{ __('admin.payment_status')[$ad->status->value] }}
+                                {{ __('admin.payment_statuses')[$ad->status->value] }}
                             </td>
                             <td class="table-report__action w-56">
                                 <div class="flex justify-start items-center">
