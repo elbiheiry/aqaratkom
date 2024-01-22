@@ -21,6 +21,8 @@ use Modules\Estate\DataTransferObject\EstateDto;
 use Modules\Estate\Services\EstateService;
 use Modules\Media\DataTransferObject\MediaDto;
 use Modules\Media\Services\MediaService;
+use Modules\Transaction\Entities\Transaction;
+use Modules\Transaction\Enums\PaymentTypeEnum;
 
 class AdController extends Controller
 {
@@ -210,7 +212,9 @@ class AdController extends Controller
     }
     public function showInvoice(Ad $ad)
     {
-        $invoice = $ad->licenseInvoice;
+        $invoice = Transaction::where('transactionable_id', $ad->id)
+            ->where('service_type', PaymentTypeEnum::AdvertisingLicense)
+            ->firstOrFail();
         return view('ad::ads.license_invoice', compact('ad', 'invoice'));
     }
 }
