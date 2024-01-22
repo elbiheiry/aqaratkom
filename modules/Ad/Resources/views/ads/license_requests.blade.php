@@ -63,7 +63,7 @@
                         <th class="text-center whitespace-nowrap">{{ __('admin.city') }}</th>
                         <th class="text-center whitespace-nowrap">{{ __('admin.publisher') }}</th>
                         <th class="text-center whitespace-nowrap">{{ __('admin.isLicensed') }}</th>
-                        <th class="text-center whitespace-nowrap">{{ __('admin.payment_statuses') }}</th>
+                        <th class="text-center whitespace-nowrap">{{ __('admin.payment_status') }}</th>
                         <th class="text-center whitespace-nowrap">{{ __('admin.actions') }}</th>
                     </tr>
                 </thead>
