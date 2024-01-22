@@ -78,7 +78,7 @@
                                 {{ $ad->accepted_at->format('d-m-Y h:i') }}
                             </td>
                             <td class="w-40">
-                                {{ request()->get('ad-status') == 'not-licensed' ? $ad->estate->address : $ad->estate->title }}
+                                {{ $ad->estate->title }}
                             </td>
                             <td class="w-40">
                                 {{ __('admin.ad_type')[$ad->type->value] }}
