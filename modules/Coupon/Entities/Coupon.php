@@ -13,7 +13,7 @@ class Coupon extends Model
         'name' , 'code' , 'type' ,
         'value' , 'max_use' , 'current_usage' ,
         'expire_at' , 'is_active',
-        'start_at'
+        'start_at','usage','commission'
     ];
     
     // protected static function newFactory()

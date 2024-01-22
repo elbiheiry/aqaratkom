@@ -18,4 +18,6 @@ Route::prefix('dashboard')->name('dashboard.')
     ->middleware(['auth', 'role:admin', 'permission:manage-coupon'])
     ->group(function () {
         Route::resource('coupon', AdminCouponController::class)->except('show');
+
+        Route::put('/coupon/deactivate/{coupon}' , [AdminCouponController::class , 'deactivate'])->name('coupon.deactivate');
     });
