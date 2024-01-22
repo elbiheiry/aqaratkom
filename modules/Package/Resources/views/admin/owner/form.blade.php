@@ -34,13 +34,31 @@
 
                 @foreach ($attributes as $attribute)
                     <div class="input-form">
-                        <label for="validation-form-1" class="form-label w-full flex flex-col sm:flex-row">
-                            {{ $attribute['title'] }}
-                        </label>
-                        <input id="validation-form-1" type="number" name="{{ $attribute['type'] }}"
-                            class="form-control" placeholder="" min="1"
-                            value="{{ $features[$attribute['type']]['value']['count'] ?? old($attribute['type']) }}"
-                            required>
+                        @if ($attribute['type'] == 'normal_ads')
+                            <label for="validation-form-1" class="form-label w-full flex flex-col sm:flex-row">
+                                {{ $attribute['title'] }}
+                            </label>
+                            <input id="validation-form-1" type="number" name="{{ $attribute['type'] }}"
+                                class="form-control mb-3 @isset($features['unlimited_normal_ads']) hidden @endisset"
+                                placeholder="" min="1"
+                                value="{{ $features[$attribute['type']]['value']['count'] ?? old($attribute['type'], 1) }}"
+                                required>
+                            <input type="checkbox" value="1" class="form-control w-5 ml-5" id="unlimited_ads"
+                                placeholder="" value="" @isset($features['unlimited_normal_ads']) checked @endisset>عدد
+                            الاعلانات غير محدود
+                            @isset($features['unlimited_normal_ads'])
+                                <input type="hidden" name="unlimited_ads" value="1">
+                            @endisset
+                            <input type="hidden" name="unlimited_ads" value="0">
+                        @else
+                            <label for="validation-form-1" class="form-label w-full flex flex-col sm:flex-row">
+                                {{ $attribute['title'] }}
+                            </label>
+                            <input id="validation-form-1" type="number" name="{{ $attribute['type'] }}"
+                                class="form-control mb-3" placeholder="" min="1"
+                                value="{{ $features[$attribute['type']]['value']['count'] ?? old($attribute['type']) }}"
+                                required>
+                        @endif
 
                         @error($attribute['type'])
                             <div class="pristine-error text-danger mt-2">{{ $errors->first($attribute['type']) }}</div>
@@ -62,3 +80,18 @@
                         </div>
                     @endif
                 @endforeach
+                @push('scriptsStack')
+                    <script>
+                        document.querySelector('#unlimited_ads').onchange = function() {
+                            if (this.checked) {
+                                document.querySelector('input[name="normal_ads"]').value = 1;
+                                document.querySelector('input[name="unlimited_ads"]').value = 1;
+
+                                document.querySelector('input[name="normal_ads"]').classList.add('hidden');
+                            } else {
+                                document.querySelector('input[name="unlimited_ads"]').value = 0;
+                                document.querySelector('input[name="normal_ads"]').classList.remove('hidden');
+                            }
+                        }
+                    </script>
+                @endpush
