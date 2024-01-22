@@ -16,10 +16,11 @@ class CouponController extends Controller
     public function apply(Request $request)
     {
         Validator::make($request->all(), [
-            'coupon' => ['required', 'string', 'min:3', 'max:255']
+            'coupon' => ['required', 'string', 'min:3', 'max:255'],
+            'type' => 'required|string|in:package,service',
         ]);
 
-        $coupon = Coupon::where('code', $request->coupon)->first();
+        $coupon = Coupon::where('code', $request->coupon)->where('usage', $request->type)->first();
         CouponService::validate($coupon);
         return new CouponResource($coupon);
     }
