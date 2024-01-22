@@ -5258,3 +5258,6 @@ input[type="email"] {
 #loadMoreBtn {
     margin-top: 2rem;
 }
+.text-right {
+    text-align: right !important;
+}

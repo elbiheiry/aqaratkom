@@ -5,6 +5,7 @@ namespace Modules\Transaction\Entities;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Modules\Auth\Entities\User;
 use Modules\Subscription\Enums\SubscriptionStatusEnum;
 use Modules\Transaction\Enums\PaymentTypeEnum;
 
@@ -39,6 +40,7 @@ class Transaction extends Model
 
     protected $casts = [
         'service_type' => PaymentTypeEnum::class,
+        'inquiry_data' => 'array',
     ];
 
     public function user()

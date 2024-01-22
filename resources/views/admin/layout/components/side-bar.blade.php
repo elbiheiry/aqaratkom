@@ -333,7 +333,7 @@ pending --}}
                     request()->routeIs('dashboard.ad-filter.*') ||
                     request()->routeIs('dashboard.ad-request.*'),
             ])>
-                <li>
+                {{-- <li>
                     <a href="{{ route('dashboard.ad-request.index') }}" @class([
                         'side-menu',
                         'side-menu--active' => request()->routeIs('dashboard.ad-request.*'),
@@ -341,8 +341,8 @@ pending --}}
                         <div class="side-menu__icon"> <i data-feather="map-pin"></i> </div>
                         <div class="side-menu__title"> {{ __('sidebar.ad-request') }} </div>
                     </a>
-                </li>
-                <li>
+                </li> --}}
+                {{-- <li>
                     <a href="{{ route('dashboard.ad-report.index') }}" @class([
                         'side-menu',
                         'side-menu--active' => request()->routeIs('dashboard.ad-report.*'),
@@ -350,7 +350,7 @@ pending --}}
                         <div class="side-menu__icon"> <i data-feather="x-circle"></i> </div>
                         <div class="side-menu__title"> {{ __('sidebar.reports') }} </div>
                     </a>
-                </li>
+                </li> --}}
                 <li>
                     <a href="{{ route('dashboard.ad-visit.index') }}" @class([
                         'side-menu',

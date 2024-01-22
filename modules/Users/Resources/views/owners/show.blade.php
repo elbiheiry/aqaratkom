@@ -144,7 +144,7 @@
                             <th class="text-center whitespace-nowrap">{{ __('admin.publisher') }}</th>
                         @endif
                         <th class="text-center whitespace-nowrap">{{ __('admin.isLicensed') }}</th>
-                        <th class="text-center whitespace-nowrap">{{ __('admin.status') }}</th>
+                        {{-- <th class="text-center whitespace-nowrap">{{ __('admin.status') }}</th> --}}
                         <th class="text-center whitespace-nowrap">{{ __('admin.actions') }}</th>
                     </tr>
                 </thead>
@@ -175,9 +175,9 @@
                             <td class="w-40">
                                 {{ $ad->is_licensed == 1 ? __('admin.licensed') : __('admin.not_licensed') }}
                             </td>
-                            <td class="w-40">
+                            {{-- <td class="w-40">
                                 {{ __('admin.approved_statuses')[$ad->status->value] }}
-                            </td>
+                            </td> --}}
                             <td class="table-report__action w-56">
                                 <div class="flex justify-start items-center">
                                     <a class="btn btn-warning items-center mr-3"

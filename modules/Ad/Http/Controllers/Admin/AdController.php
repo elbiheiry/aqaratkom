@@ -208,4 +208,9 @@ class AdController extends Controller
         $this->adService->cancel($ad);
         return success_update('ad.index');
     }
+    public function showInvoice(Ad $ad)
+    {
+        $invoice = $ad->licenseInvoice;
+        return view('ad::ads.license_invoice', compact('ad', 'invoice'));
+    }
 }
