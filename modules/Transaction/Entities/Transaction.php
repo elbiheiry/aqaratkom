@@ -40,7 +40,6 @@ class Transaction extends Model
 
     protected $casts = [
         'service_type' => PaymentTypeEnum::class,
-        'inquiry_data' => 'array',
     ];
 
     public function user()

@@ -36,7 +36,6 @@
                     <div class="text-base text-slate-500">{{ __('admin.client_detials') }}</div>
                     <div class="text-lg font-medium text-primary mt-2">{{ $invoice->customer_name }}</div>
                     <div class="mt-1">{{ $invoice->customer_phone }}</div>
-                    <div class="mt-1">{{ $invoice->inquiry_data['CustomerEmail'] }}</div>
                 </div>
             </div>
         </div>
