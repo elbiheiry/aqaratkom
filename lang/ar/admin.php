@@ -252,4 +252,5 @@ return [
     'deactivate' => 'إلغاء التفعيل',
     'client_detials' => 'بيانات العميل',
     'invoice' => 'فاتورة',
+    'print' => 'طباعة',
 ];
