@@ -3,9 +3,9 @@
 @section('content')
     <div class="intro-y flex flex-col sm:flex-row items-center mt-8">
         <h2 class="text-lg font-medium mr-auto">
-            Invoice Layout
+            {{ __('admin.invoice') }}
         </h2>
-        <div class="w-full sm:w-auto flex mt-4 sm:mt-0">
+        {{-- <div class="w-full sm:w-auto flex mt-4 sm:mt-0">
             <button class="btn btn-primary shadow-md mr-2">Print</button>
             <div class="dropdown ml-auto sm:ml-0">
                 <button class="dropdown-toggle btn px-2 box" aria-expanded="false" data-tw-toggle="dropdown">
@@ -20,18 +20,18 @@
                     </ul>
                 </div>
             </div>
-        </div>
+        </div> --}}
     </div>
     <!-- BEGIN: Invoice -->
     <div class="intro-y box overflow-hidden mt-5">
         <div class="border-b border-slate-200/60 dark:border-darkmode-400 text-center sm:text-left">
-            <div class="px-5 py-10 sm:px-20 sm:py-20">
+            <div class="px-5 py-10 sm:px-20 sm:py-20 text-right">
                 <div class="text-primary font-semibold text-3xl">{{ __('admin.invoice') }}</div>
                 <div class="mt-2"> <span class="font-medium">#{{ $invoice->transaction_id }}</span> </div>
                 <div class="mt-1">{{ $invoice->created_at }}</div>
                 <div class="mt-1">{{ $invoice->status == 'approved' ? 'مكتمل' : 'جاري المعالجة' }}</div>
             </div>
-            <div class="flex flex-col lg:flex-row px-5 sm:px-20 pt-10 pb-10 sm:pb-20">
+            <div class="flex flex-col lg:flex-row px-5 sm:px-20 pt-10 pb-10 sm:pb-20 text-right">
                 <div>
                     <div class="text-base text-slate-500">{{ __('admin.client_detials') }}</div>
                     <div class="text-lg font-medium text-primary mt-2">{{ $invoice->customer_name }}</div>
@@ -42,16 +42,16 @@
         <div class="px-5 sm:px-20 pb-10 sm:pb-20 flex flex-col-reverse sm:flex-row">
             <div class="text-center sm:text-right sm:ml-auto">
                 <div class="text-base text-slate-500">{{ __('validation.attributes.subtotal') }} :
-                    {{ $invoice->subtotal_before_discount }}</div>
+                    {{ $invoice->subtotal_before_discount }} ريال</div>
                 <div class="text-xl text-primary font-medium mt-2">{{ __('validation.attributes.discount') }} :
-                    {{ $invoice->coupon_discount }}</div>
+                    {{ $invoice->coupon_discount }} ريال</div>
                 <div class="text-xl text-primary font-medium mt-2">
                     {{ __('validation.attributes.subtotal_after_discount') }}
-                    : {{ $invoice->subtotal_after_discount }}</div>
+                    : {{ $invoice->subtotal_after_discount }} ريال</div>
                 <div class="text-xl text-primary font-medium mt-2">{{ __('validation.attributes.vat') }} :
-                    {{ $invoice->vat }}</div>
+                    {{ $invoice->vat }} ريال</div>
                 <div class="text-xl text-primary font-medium mt-2">{{ __('validation.attributes.total') }} :
-                    {{ $invoice->amount }}</div>
+                    {{ $invoice->amount }} ريال</div>
             </div>
         </div>
     </div>
