@@ -56,10 +56,13 @@
             <div id="paid-via-stcpay">
                 <span>مدفوع بواسطة</span>
             </div>
+            @php
+                $paymentMethod = __('admin.my_fatoorah_payment_methods')[$transaction->payment_method];
+            @endphp
             <div id="stc_pay_">
-                <span>{{ $transaction->inquiry_data['Data']['InvoiceTransactions'][0]['PaymentGateway'] }}</span>
+                <span>{{ $paymentMethod['name'] }}</span>
             </div>
-            {{-- <img id="download" src="../download.png" srcset="../download.png 1x, ../download@2x.png 2x"> --}}
+            <img id="download" src="{{ $paymentMethod['logo'] }}">
 
         </div>
         <div id="Group_44854">

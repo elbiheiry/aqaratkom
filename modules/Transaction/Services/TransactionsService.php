@@ -11,7 +11,7 @@ class TransactionsService
         if ($status == 'all')
             $status = null;
         return Transaction::query()
-            ->select(['uuid', 'status', 'amount', 'service_type', 'created_at', 'paid_package_id', 'paid_package_type'])
+            ->select(['uuid', 'status', 'amount', 'service_type', 'created_at', 'paid_package_id', 'paid_package_type', 'payment_method'])
             ->with(['paidPackage'])
             ->where('user_id', $userID)
             ->statusFilter($status)

@@ -27,7 +27,7 @@ class TransactionShowResource extends JsonResource
             'created_at'                => $this->created_at,
             'amount'                    => $this->amount,
             'service'                   => __('admin.payment_service_types')[$this->service_type->value] . " " . $this->paid_package->title,
-            'payment_data'              => $this->inquiry_data["Data"]['InvoiceTransactions'][0]['PaymentGateway'] ?? "",
+            'payment_method'              => __('admin.my_fatoorah_payment_methods')[$this->payment_method],
             'package'                   => $this->paid_package->title,
         ];
     }
