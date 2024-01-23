@@ -203,7 +203,7 @@ class AdUserController extends Controller
             $request->get('price'),
             auth()->user(),
         );
-        $adDto->setLicenseNumber($request->license_number)
+        $adDto->setLicenseNumber($ad->license_number)
             ->setAdvertiserRelation($request->get('advertiser_relation', 'owner'))
             ->setInstrumentNumber($request->instrument_number)
             ->setCategoryID($request->estate['category'])
