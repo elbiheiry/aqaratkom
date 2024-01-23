@@ -40,6 +40,8 @@ class Transaction extends Model
 
     protected $casts = [
         'service_type' => PaymentTypeEnum::class,
+        'inquiry_data' => 'json',
+        'response_data' => 'json',
     ];
 
     public function user()

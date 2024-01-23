@@ -253,4 +253,27 @@ return [
     'client_detials' => 'بيانات العميل',
     'invoice' => 'فاتورة',
     'print' => 'طباعة',
+    'payment_service_types' => [
+        'ad_feature' => 'تمييز اعلان ',
+        'advertising_license' => 'ترخيص اعلان',
+        'subscription' => 'اشتراك في ',
+    ],
+    'my_fatoorah_payment_methods' => [
+        "2" => [
+            'name' => 'فيزا / ماستر كارد',
+            'logo' => "https://sa.myfatoorah.com/imgs/payment-methods/vm.png"
+        ],
+        "6" => [
+            'name' => 'مدى',
+            'logo' => "https://sa.myfatoorah.com/imgs/payment-methods/md.png"
+        ],
+        "11" => [
+            'name' => 'أبل باي',
+            'logo' => "https://sa.myfatoorah.com/imgs/payment-methods/ap.png"
+        ],
+        "12" => [
+            "name" => "STC Pay",
+            "logo" => "https://sa.myfatoorah.com/imgs/payment-methods/stc.png"
+        ],
+    ],
 ];
