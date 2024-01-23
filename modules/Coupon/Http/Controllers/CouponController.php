@@ -20,7 +20,7 @@ class CouponController extends Controller
             'type' => 'required|string|in:package,service',
         ]);
 
-        $coupon = Coupon::where('code', $request->coupon)->where('usage', $request->type)->first();
+        $coupon = Coupon::where('code', $request->coupon)->where('usage', $request->type . 's')->first();
         CouponService::validate($coupon);
         return new CouponResource($coupon);
     }
