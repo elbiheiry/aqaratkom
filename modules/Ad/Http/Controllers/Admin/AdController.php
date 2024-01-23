@@ -215,6 +215,6 @@ class AdController extends Controller
         $invoice = Transaction::where('transactionable_id', $ad->id)
             ->where('service_type', PaymentTypeEnum::AdvertisingLicense)
             ->firstOrFail();
-        return view('ad::ads.license_invoice', compact('ad', 'invoice'));
+        return view('transaction::print', compact('transaction'));
     }
 }
