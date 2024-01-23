@@ -18,12 +18,16 @@ class AdminCouponController extends Controller
     public function index()
     {
         $coupons = app(Pipeline::class)
-            ->send(Coupon::select(['id', 'name','code' ,'type','value','max_use','current_usage' ,'expire_at' , 'is_active','start_at']))
+            ->send(Coupon::select([
+                'id', 'name', 'code', 'type', 'value', 'max_use',
+                'current_usage', 'expire_at', 'is_active', 'start_at',
+                'usage', 'commission',
+            ]))
             ->thenReturn()
             ->orderBy('id')
             ->paginate(15);
 
-        return view('coupon::admin.index' , ['coupons' => $coupons]);
+        return view('coupon::admin.index', ['coupons' => $coupons]);
     }
 
     /**
@@ -54,7 +58,7 @@ class AdminCouponController extends Controller
      */
     public function edit(Coupon $coupon)
     {
-        return view('coupon::admin.edit' , ['coupon' => $coupon]);
+        return view('coupon::admin.edit', ['coupon' => $coupon]);
     }
 
     /**
