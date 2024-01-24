@@ -75,7 +75,7 @@
             </div>
             <div id="n____">
                 <span>{{ __('admin.service_types')[$transaction->service_type->value] }}
-                    {{ $transaction->paidPackage->title }}</span>
+                    {{ $transaction->paidPackage?->title }}</span>
             </div>
             @php
                 $date = explode(' ', $transaction->created_at);
