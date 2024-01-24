@@ -19,7 +19,7 @@ class TransactionResource extends JsonResource
             'status' => __('admin.payment_statuses')[$this->status],
             'payment_method' => __('admin.my_fatoorah_payment_methods')[$this->payment_method],
             'amount' => $this->amount,
-            'service' => __('admin.payment_service_types')[$this->service_type->value] . " " . $this->paid_package->title,
+            'service' => __('admin.payment_service_types')[$this->service_type->value] . " " . $this->paid_package?->title,
             'created_at' => $this->created_at,
         ];
     }
