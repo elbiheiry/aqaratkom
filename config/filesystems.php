@@ -113,6 +113,18 @@ return [
             'throw' => false,
             'owner_id' => env('AWS_OWNER_ID'),
         ],
+        'backup_s3' => [
+            'driver' => 's3',
+            'key' => env('AWS_BACKUP_ACCESS_KEY_ID'),
+            'secret' => env('AWS_BACKUP_SECRET_ACCESS_KEY'),
+            'region' => env('AWS_BACKUP_DEFAULT_REGION'),
+            'bucket' => env('AWS_BACKUP_BUCKET'),
+            'url' => env('AWS_BACKUP_URL') . '/' . env('AWS_BACKUP_OWNER_ID') . ":" . env('AWS_BACKUP_BUCKET'),
+            'endpoint' => env('AWS_BACKUP_ENDPOINT') . '/' . env('AWS_BACKUP_OWNER_ID') . ":" . env('AWS_BACKUP_BUCKET'),
+            'use_path_style_endpoint' => env('AWS_BACKUP_USE_PATH_STYLE_ENDPOINT', false),
+            'throw' => false,
+            'owner_id' => env('AWS_BACKUP_OWNER_ID'),
+        ],
 
     ],
 
