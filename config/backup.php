@@ -117,6 +117,7 @@ return [
              */
             'disks' => [
                 'local',
+                'backup_s3'
             ],
         ],
 
