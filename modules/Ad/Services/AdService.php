@@ -624,6 +624,9 @@ class AdService
             $coupon = Coupon::where('code', request()->coupon)->where('usage', 'services')->first();
             CouponService::validate($coupon);
         }
+        $ad->update([
+            'license_cost' => $price,
+        ]);
         $amountDto = new PaymentAmountDTO($price, request()->get('coupon'));
         $paymentDto = new PaymentDTO(
             auth()->user()->name,
