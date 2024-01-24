@@ -105,7 +105,7 @@
                 <span>رقم العملية</span>
             </div>
             <div id="n_236542555">
-                <span>{{ $transaction->response_data['paymentId'] }}</span>
+                <span>{{ $transaction->response_data['paymentId'] ?? '' }}</span>
             </div>
         </div>
         <svg class="back_4">

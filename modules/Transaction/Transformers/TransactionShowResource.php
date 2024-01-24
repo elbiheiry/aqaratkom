@@ -17,6 +17,7 @@ class TransactionShowResource extends JsonResource
         return [
             'id'                      => $this->uuid,
             'status'                    => __('admin.payment_statuses')[$this->status],
+            'unformatted_status'        => $this->status,
             'amount'                    => $this->amount,
             'invoice_id'                => $this->transaction_id,
             'payment_id'                => $this->response_data['paymentId'] ?? "",
