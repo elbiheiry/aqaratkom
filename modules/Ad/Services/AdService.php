@@ -459,7 +459,7 @@ class AdService
         return app(Pipeline::class)
             ->send(
                 $this->baseUserAdQuery()
-                    ->where('is_license_request', $is_license_request)
+                    // ->where('is_license_request', $is_license_request)
                     ->normalAd()
                     ->owner($userID)
                     ->status($status)
