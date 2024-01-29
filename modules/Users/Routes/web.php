@@ -11,11 +11,15 @@
 |
 */
 
+use App\DataTransferObjects\CoordinateDto;
+use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
+use Illuminate\Support\Facades\View;
 use Modules\Ad\Entities\AdFilter;
 use Modules\Auth\Entities\CompanyProfile;
 use Modules\Auth\Entities\User;
 use Modules\Category\Services\CategoriesService;
+use Modules\City\Entities\City;
 use Modules\City\Services\CitiesService;
 use Modules\Users\Http\Controllers\Admin\AdminController;
 use Modules\Users\Http\Controllers\Admin\CompaniesController;
@@ -83,3 +87,22 @@ Route::get('marketer/{marketer}', function (User $marketer) {
 
     return view('users::front.marketer-ads', \compact('marketer', 'categories', 'filters', 'cities'));
 })->name('front.marketer.show');
+
+Route::get('/change-type/{user}' , function (Request $request , User $user) {
+    $type = $request->type;
+
+    if ($type == 'customer') {
+        return View::make("users::customers.form" , ['user' => $user]);
+    }elseif ($type == 'company') {
+        $coordinate = new CoordinateDto(
+            lat: $user->companyProfile->lat ?? 21.492500,
+            long: $user->companyProfile->long ?? 39.177570
+        );
+        $cities = City::select(['id', 'name'])->get();
+        return View::make("users::companies.form" , ['user' => $user , 'coordinate' => $coordinate , 'cities' => $cities]);
+    }elseif ($type == 'marketer') {
+        return View::make("users::marketers.form" , ['user' => $user]);
+    }else {
+        return View::make("users::owners.form" , ['user' => $user]);
+    }
+})->name('change_type');
