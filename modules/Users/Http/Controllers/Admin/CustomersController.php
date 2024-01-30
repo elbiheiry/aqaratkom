@@ -2,6 +2,7 @@
 
 namespace Modules\Users\Http\Controllers\Admin;
 
+use App\DataTransferObjects\CoordinateDto;
 use App\DataTransferObjects\FCMDTO;
 use App\Exports\CustomersExport;
 use App\Helpers\FCMHelper;
@@ -15,6 +16,7 @@ use Modules\Auth\DataTransferObjects\ChangeProfileImageDTO;
 use Modules\Auth\Entities\User;
 use Modules\Auth\Entities\VerificationCode;
 use Modules\Auth\Services\AuthService;
+use Modules\City\Entities\City;
 use Modules\Users\Http\Requests\SendTopicRequest;
 use Modules\Users\Http\Requests\UpdateCustomerRequest;
 use Modules\Users\Services\UsersService;
@@ -54,7 +56,10 @@ class CustomersController extends Controller
      */
     public function edit(User $user)
     {
-        return view('users::customers.edit', compact('user'));
+        $coordinate = null;
+        $cities = City::select(['id', 'name'])->get();
+        
+        return view('users::customers.edit', compact('user', 'coordinate', 'cities'));
     }
 
     /**
