@@ -111,7 +111,7 @@ class AdMarketingUserController extends Controller
         } else {
             return \response()->json([
                 'message' => $result['message']
-            ]);
+            ], 400);
         }
     }
 }

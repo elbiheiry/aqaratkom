@@ -192,9 +192,10 @@ return [
     'send' => 'ارسال اشعار',
     'payment_status' => 'حالة الدفع',
     'payment_statuses' => [
-        'pending' => 'جاري المعالجة',
+        // 'pending' => 'جاري المعالجة',
         'approved' => 'مقبولة',
         'canceled' => 'ملغاة',
+        'pending' => 'ملغاة',
     ],
     'service_types' => [
         'ad_feature' => 'تمييز اعلان ',
