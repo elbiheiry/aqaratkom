@@ -91,6 +91,10 @@
         return userAgent.indexOf("android") > -1;
     }
     if (isAndroid() || iOS()) {
+        let url = window.location.href;
+        if (url.includes("/aqar/"))
+            window.location.href = "https://m.aqaratikom.com/#/adDetails_page/" + url.replace(
+                "https://aqaratikom.com/aqar/", "");
         window.location.href = "https://m.aqaratikom.com/";
     }
 </script>
