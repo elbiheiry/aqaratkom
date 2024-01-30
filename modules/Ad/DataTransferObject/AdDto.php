@@ -42,7 +42,7 @@ class AdDto
             'estate_id'         => $this->estateID,
             "instrument_number" => $this->instrumentNumber,
             "advertiser_relation" => $this->advertiserRelation,
-            'license_number' => $this->licenseNumber,
+            // 'license_number' => $this->licenseNumber,
 
             'building_number' => $this->buildingNumber,
             'additional_number' => $this->additionalNumber,
@@ -52,6 +52,10 @@ class AdDto
             $data['nationality_id'] = $this->nationalityNumber;
         if (\strpos(\request()->url(), 'license-ad-request') !== false || \strpos(\request()->url(), 'ad-market') !== false) {
             $date['license_number'] = null;
+            $this->licenseNumber = null;
+        }
+        if ($this->licenseNumber) {
+            $data['license_number'] = $this->licenseNumber;
         }
         // $categoryID = request()->get('estate')['category'];
 
