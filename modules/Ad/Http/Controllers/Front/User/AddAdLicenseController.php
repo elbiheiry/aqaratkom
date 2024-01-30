@@ -4,6 +4,7 @@ namespace Modules\Ad\Http\Controllers\Front\User;
 
 use App\Services\TakamolatService;
 use Illuminate\Routing\Controller;
+use Illuminate\Support\Facades\DB;
 use Modules\Ad\Entities\Ad;
 use Modules\Ad\Http\Requests\AdMarketingLicenseRequest;
 
@@ -11,6 +12,7 @@ class AddAdLicenseController extends Controller
 {
     public function showForm(Ad $ad)
     {
+
         if ($ad->is_licensed) {
             return redirect()->back();
         }
@@ -21,6 +23,9 @@ class AddAdLicenseController extends Controller
     }
     public function store(AdMarketingLicenseRequest $request, Ad $ad)
     {
+        $isUsed = DB::table('ads')->where('license_number', $request->get('license_number'))->where('id', '!=', $ad->id)->exists();
+        if ($isUsed)
+            return redirect()->back()->with('fail', __('messages.license_is_used_before'));
         $result = TakamolatService::createRequest(
             $request->license_number,
             $request->nationality_number,
