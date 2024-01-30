@@ -32,7 +32,7 @@ class CancelTransactions extends Command
             ->where('created_at', '<', now()->subMinutes(15))
             ->where('status', 'pending')
             ->get()
-            ->update(['canceled']);
+            ->update(['status' => 'canceled']);
         return Command::SUCCESS;
     }
 }
