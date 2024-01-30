@@ -41,6 +41,7 @@ use Modules\SEO\Services\SeoService;
 use Modules\Setting\Entities\Settings;
 use Modules\Setting\Services\SettingsService;
 use Modules\Transaction\DTO\PaymentDTO;
+use Modules\Transaction\Entities\Transaction;
 use Modules\Transaction\Enums\PaymentTypeEnum;
 use Modules\Transaction\Services\PaymentService;
 
@@ -529,3 +530,13 @@ Route::get('/upload-files', function () {
 //         ],
 //     ]);
 // });
+
+Route::get('test-transactions', function () {
+    // dd(now()->subMinutes(15));
+    $records = Transaction::query()->select(['id', 'status'])
+        ->where('created_at', '<', now()->subMinutes(15))
+        ->where('status', 'pending')
+        ->get()
+        ->update(['canceled']);
+    dd($records);
+});
