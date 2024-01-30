@@ -8,6 +8,7 @@ use App\Services\TakamolatService;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
 use Illuminate\Routing\Controller;
+use Illuminate\Support\Facades\DB;
 use Modules\Ad\DataTransferObject\AdDto;
 use Modules\Ad\Entities\Ad;
 use Modules\Ad\Http\Requests\AdMarketingLicenseRequest;
@@ -94,7 +95,8 @@ class AdMarketingUserController extends Controller
     {
         //validate with api of ministry of housing
         \abort_if($ad->user_id != auth()->id(), 404);
-        // abort_if(!$ad->is_request, 422, __('messages.is_not_marketing_request'));
+        $isUsed = DB::table('ads')->where('license_number', $request->get('license_number'))->where('id', '!=', $ad->id)->exists();
+        abort_if($isUsed, 422, __('messages.license_is_used_before'));
 
         $result = TakamolatService::createRequest(
             $request->license_number,

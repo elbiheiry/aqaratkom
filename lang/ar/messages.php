@@ -91,4 +91,5 @@ return [
     'new_license_request_is_added' => 'تم اضافة طلب ترخيص بواسطة :name',
     'new_ad_is_added' => 'تم اضافة اعلان جديد بواسطة :name',
     'new_mortgage_request_is_added' => 'تم اضافة طلب تمويل بواسطة :name',
+    'license_is_used_before' => 'تم استخدام هذه الرخصة من قبل',
 ];
