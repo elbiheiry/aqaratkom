@@ -212,7 +212,7 @@ class AdController extends Controller
     }
     public function showInvoice(Ad $ad)
     {
-        $invoice = Transaction::where('transactionable_id', $ad->id)
+        $transaction = Transaction::where('transactionable_id', $ad->id)
             ->where('service_type', PaymentTypeEnum::AdvertisingLicense)
             ->firstOrFail();
         return view('transaction::print', compact('transaction'));
