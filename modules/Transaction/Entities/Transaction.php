@@ -10,6 +10,7 @@ use Modules\Auth\Entities\User;
 use Modules\Subscription\Enums\SubscriptionStatusEnum;
 use Modules\Transaction\Enums\PaymentTypeEnum;
 use Illuminate\Support\Facades\Cache;
+use Modules\Transaction\Services\PaymentService;
 
 class Transaction extends Model
 {
