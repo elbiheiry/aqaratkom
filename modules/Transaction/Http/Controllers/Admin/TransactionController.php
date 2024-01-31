@@ -6,6 +6,7 @@ use App\Exports\TransactionsExport;
 use Illuminate\Contracts\Support\Renderable;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
+use Illuminate\Support\Facades\Http;
 use Modules\Transaction\Entities\Transaction;
 
 class TransactionController extends Controller
@@ -94,4 +95,26 @@ class TransactionController extends Controller
             request()->get('date'),
         ))->download('transactions_' . now()->toDateString() . '.xlsx');
     }
+
+
+    public function getPackageBills(){
+        $transactions = Transaction::query()
+            ->search(request()->get('search'))
+            ->statusFilter(request()->get('status'))
+            ->dateRange(request()->get('date'))
+            ->latest()
+            ->paginate(15);
+        return view('transaction::package_bills', compact('transactions'));
+    }
+    public function showPackageBills($id){
+        return view('transaction::package_bills_show', [
+            'transaction'=> Transaction::findOrFail($id)
+        ]);
+    }
+    public function editPackageBills($id){
+        return view('transaction::package_bills_edit', [
+            'transaction'=> Transaction::findOrFail($id)
+        ]);
+    }
+    public function updatePackageBills($id,Request $request){}
 }

@@ -17,6 +17,7 @@ class BreadCrumbGenerator
             new BreadCrumb(name: __('breadcrumbs.dashboard'), route: 'dashboard'),
 
         ];
+//        dd($routeNameArray);
         if (isset($routeNameArray[0])) {
             $breadCrumbs[] = new BreadCrumb(name: __('breadcrumbs')[$routeNameArray[0]], route: "#");
         }

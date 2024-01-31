@@ -67,4 +67,5 @@ return [
     'completed' => 'مكتملة',
     'pending' => 'قيد الانتظار',
     'other-ads-settings' => 'اعدادات الاعلانات الاخرى',
+    'package_bills' => 'فواتير الباقات',
 ];
