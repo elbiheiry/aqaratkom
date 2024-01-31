@@ -91,5 +91,5 @@ return [
     'new_license_request_is_added' => 'تم اضافة طلب ترخيص بواسطة :name',
     'new_ad_is_added' => 'تم اضافة اعلان جديد بواسطة :name',
     'new_mortgage_request_is_added' => 'تم اضافة طلب تمويل بواسطة :name',
-    'license_is_used_before' => 'تم استخدام هذه الرخصة من قبل',
+    'license_is_used_before' => 'عفوا لن تتمكن من استخدام هذه الرخصةلانشاء الاعلان، حيث تم استخدامها من قبل في اعلان آخر. يرجى استعمال رخصة أخرى او التحدث للدعم الفني',
 ];
