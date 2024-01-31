@@ -29,7 +29,7 @@ class TransactionShowResource extends JsonResource
             'amount'                    => $this->amount,
             'service'                   => __('admin.payment_service_types')[$this->service_type->value] . " " . $this->paid_package?->title,
             'payment_method'              => __('admin.my_fatoorah_payment_methods')[$this->payment_method],
-            'package'                   => $this->paid_package->title,
+            'package'                   => $this->paid_package?->title,
         ];
     }
 }
