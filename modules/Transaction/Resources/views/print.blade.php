@@ -50,7 +50,7 @@
                 <rect id="Rectangle_1172" rx="15" ry="15" x="0" y="0" width="109" height="30">
                 </rect>
             </svg>
-            <div id="n_">
+            <div id="n_" @if ($transaction->status != 'approved') style="background-color:rgb(242, 148, 148)" @endif>
                 <span>عملية {{ __('admin.payment_statuses')[$transaction->status] }}</span>
             </div>
             <div id="paid-via-stcpay">
@@ -174,7 +174,7 @@
                 <rect id="Rectangle_1178" rx="14" ry="14" x="0" y="0" width="725" height="161">
                 </rect>
             </svg>
-            <img id="Basic-Logo" src="../Basic-Logo.png" srcset="../Basic-Logo.png 1x, ../Basic-Logo@2x.png 2x">
+            <img id="Basic-Logo" src="{{ asset('logo.png') }}">
 
             <div id="aqaratikom-platform">
                 <span>منصات عقارتكم العقارية</span>
