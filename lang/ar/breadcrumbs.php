@@ -50,4 +50,5 @@ return [
     'mortgage' => 'التمويل العقاري',
     'ad-license-requests-completed' => 'طلبات ترخيص المكتملة',
     'ad-license-requests-pending' => 'طلبات ترخيص القيد الانتظار',
+    'package_bills' => 'فواتير الباقات',
 ];
