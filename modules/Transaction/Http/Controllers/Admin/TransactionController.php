@@ -27,66 +27,6 @@ class TransactionController extends Controller
             ->paginate(15);
         return view('transaction::index', \compact('transactions'));
     }
-
-    /**
-     * Show the form for creating a new resource.
-     * @return Renderable
-     */
-    public function create()
-    {
-        return view('transaction::create');
-    }
-
-    /**
-     * Store a newly created resource in storage.
-     * @param Request $request
-     * @return Renderable
-     */
-    public function store(Request $request)
-    {
-        //
-    }
-
-    /**
-     * Show the specified resource.
-     * @param int $id
-     * @return Renderable
-     */
-    public function show($id)
-    {
-        return view('transaction::show');
-    }
-
-    /**
-     * Show the form for editing the specified resource.
-     * @param int $id
-     * @return Renderable
-     */
-    public function edit($id)
-    {
-        return view('transaction::edit');
-    }
-
-    /**
-     * Update the specified resource in storage.
-     * @param Request $request
-     * @param int $id
-     * @return Renderable
-     */
-    public function update(Request $request, $id)
-    {
-        //
-    }
-
-    /**
-     * Remove the specified resource from storage.
-     * @param int $id
-     * @return Renderable
-     */
-    public function destroy($id)
-    {
-        //
-    }
     public function exportExcel()
     {
         return (new TransactionsExport(
@@ -97,7 +37,8 @@ class TransactionController extends Controller
     }
 
 
-    public function getPackageBills(){
+    public function getPackageBills()
+    {
         $transactions = Transaction::query()
             ->search(request()->get('search'))
             ->statusFilter(request()->get('status'))
@@ -106,15 +47,18 @@ class TransactionController extends Controller
             ->paginate(15);
         return view('transaction::package_bills', compact('transactions'));
     }
-    public function showPackageBills($id){
-        return view('transaction::package_bills_show', [
-            'transaction'=> Transaction::findOrFail($id)
-        ]);
+    public function showPackageBills(Transaction $id)
+    {
+        $transaction = $id;
+        return view('transaction::print', compact('transaction'));
     }
-    public function editPackageBills($id){
+    public function editPackageBills($id)
+    {
         return view('transaction::package_bills_edit', [
-            'transaction'=> Transaction::findOrFail($id)
+            'transaction' => Transaction::findOrFail($id)
         ]);
     }
-    public function updatePackageBills($id,Request $request){}
+    public function updatePackageBills($id, Request $request)
+    {
+    }
 }
