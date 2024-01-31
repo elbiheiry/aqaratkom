@@ -318,6 +318,12 @@ return [
         'building_number' => 'رقم المبنى',
         'additional_number' => 'رقم إضافي',
         'postal_number' => 'الرمز البريدي',
+        'transaction_id' => 'الرقم التسلسلى ',
+        'payment_method' => 'وسيلة الدفع',
+        'payment_status' => 'حالة الدفع',
+        'account_type' => 'نوع الحساب',
+        'total_amount' => 'الاجمالى',
+        'order_summery' => 'نفاصيل الطلب',
     ],
 
 ];

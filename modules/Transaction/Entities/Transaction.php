@@ -5,9 +5,12 @@ namespace Modules\Transaction\Entities;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Support\Facades\Http;
 use Modules\Auth\Entities\User;
 use Modules\Subscription\Enums\SubscriptionStatusEnum;
 use Modules\Transaction\Enums\PaymentTypeEnum;
+use Illuminate\Support\Facades\Cache;
+use Modules\Transaction\Services\PaymentService;
 
 class Transaction extends Model
 {
@@ -72,5 +75,11 @@ class Transaction extends Model
     public function paidPackage()
     {
         return $this->morphTo('paid_package', 'paid_package_type', 'paid_package_id');
+    }
+    public function getPaymentType(){
+       return collect(Cache::remember('payment-methods', 36000, function () {
+           $service = new PaymentService();
+           return $service->initiate(10);
+       }))->where('id',$this->payment_method)->first();
     }
 }
