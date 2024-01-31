@@ -20,6 +20,22 @@
                 height: 100%;
             }
         }
+
+        @if ($transaction->status != 'approved')
+            #Rectangle_1172 {
+                fill: rgbrgb(244, 91, 91, 0.7) !important;
+            }
+
+            #n_ {
+                color: rgb(244, 91, 91);
+            }
+        @endif
+        #paid-via-stcpay,
+        #vat,
+        #invoice-number,
+        #peration-number {
+            text-align: right !important;
+        }
     </style>
 </head>
 
@@ -50,7 +66,7 @@
                 <rect id="Rectangle_1172" rx="15" ry="15" x="0" y="0" width="109" height="30">
                 </rect>
             </svg>
-            <div id="n_" @if ($transaction->status != 'approved') style="background-color:rgb(242, 148, 148)" @endif>
+            <div id="n_">
                 <span>عملية {{ __('admin.payment_statuses')[$transaction->status] }}</span>
             </div>
             <div id="paid-via-stcpay">
