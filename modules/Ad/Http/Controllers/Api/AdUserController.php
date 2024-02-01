@@ -82,7 +82,7 @@ class AdUserController extends Controller
         if (!$result['success']) {
             return \response()->json([
                 'message' => $result['message']
-            ]);
+            ], 400);
         }
         // \abort_if(auth()->user()->type == 'customer', 422, __('messages.user_is_not_allowed_to_add_ad'));
         $adDto = new AdDto(
