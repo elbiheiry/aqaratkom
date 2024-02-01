@@ -4,6 +4,7 @@ namespace Modules\Users\Http\Controllers\Admin;
 
 use App\DataTransferObjects\CoordinateDto;
 use App\DataTransferObjects\FCMDTO;
+use App\Exports\CompaniesExport;
 use App\Helpers\FCMHelper;
 use Illuminate\Contracts\Support\Renderable;
 use Illuminate\Http\Request;
@@ -132,7 +133,16 @@ class CompaniesController extends Controller
         $user->delete();
         return \success_delete('company.index');
     }
-
+    public function exportExcel()
+    {
+        return \Excel::download(
+            new CompaniesExport(
+                request()->get('search'),
+                request()->get('account'),
+            ),
+            'companies.xlsx'
+        );
+    }
     /**
      * switch user to is featured only for companies and marketers
      *

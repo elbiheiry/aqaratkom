@@ -58,7 +58,7 @@ class CustomersController extends Controller
     {
         $coordinate = null;
         $cities = City::select(['id', 'name'])->get();
-        
+
         return view('users::customers.edit', compact('user', 'coordinate', 'cities'));
     }
 
@@ -115,7 +115,13 @@ class CustomersController extends Controller
     }
     public function exportExcel()
     {
-        return \Excel::download(new CustomersExport, 'customers.xlsx');
+        return \Excel::download(
+            new CustomersExport(
+                request()->get('search'),
+                request()->get('account'),
+            ),
+            'customers.xlsx'
+        );
     }
 
     public function otps()

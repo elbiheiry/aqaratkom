@@ -3,6 +3,7 @@
 namespace Modules\Users\Http\Controllers\Admin;
 
 use App\DataTransferObjects\FCMDTO;
+use App\Exports\MarketersExport;
 use App\Helpers\FCMHelper;
 use Illuminate\Contracts\Support\Renderable;
 use Illuminate\Http\Request;
@@ -140,6 +141,16 @@ class MarketersController extends Controller
 
 
         return success_update('marketer.index');
+    }
+    public function exportExcel()
+    {
+        return \Excel::download(
+            new MarketersExport(
+                request()->get('search'),
+                request()->get('account'),
+            ),
+            'marketers.xlsx'
+        );
     }
     public function sendTopic(SendTopicRequest $request)
     {
