@@ -63,6 +63,8 @@ Route::prefix('dashboard')->name('dashboard.')
             Route::post('customer/send-topic', [CustomersController::class, 'sendTopic'])->name('customer.send-topic');
             Route::post('send-message', [CustomersController::class, 'sendMessage'])->name('send-message');
             Route::get('/owner-export', [OwnersController::class, 'exportExcel'])->name('owner.export');
+            Route::get('/marketer-export', [MarketersController::class, 'exportExcel'])->name('marketer.export');
+            Route::get('/company-export', [CompaniesController::class, 'exportExcel'])->name('company.export');
             Route::get('/customer-export', [CustomersController::class, 'exportExcel'])->name('customer.export');
             Route::get('/customers-otps', [CustomersController::class, 'otps'])->name('customers-otps.index');
         });
@@ -88,21 +90,21 @@ Route::get('marketer/{marketer}', function (User $marketer) {
     return view('users::front.marketer-ads', \compact('marketer', 'categories', 'filters', 'cities'));
 })->name('front.marketer.show');
 
-Route::get('/change-type/{user}' , function (Request $request , User $user) {
+Route::get('/change-type/{user}', function (Request $request, User $user) {
     $type = $request->type;
 
     if ($type == 'customer') {
-        return View::make("users::customers.form" , ['user' => $user]);
-    }elseif ($type == 'company') {
+        return View::make("users::customers.form", ['user' => $user]);
+    } elseif ($type == 'company') {
         $coordinate = new CoordinateDto(
             lat: $user->companyProfile->lat ?? 21.492500,
             long: $user->companyProfile->long ?? 39.177570
         );
         $cities = City::select(['id', 'name'])->get();
-        return View::make("users::companies.form" , ['user' => $user , 'coordinate' => $coordinate , 'cities' => $cities]);
-    }elseif ($type == 'marketer') {
-        return View::make("users::marketers.form" , ['user' => $user]);
-    }else {
-        return View::make("users::owners.form" , ['user' => $user]);
+        return View::make("users::companies.form", ['user' => $user, 'coordinate' => $coordinate, 'cities' => $cities]);
+    } elseif ($type == 'marketer') {
+        return View::make("users::marketers.form", ['user' => $user]);
+    } else {
+        return View::make("users::owners.form", ['user' => $user]);
     }
 })->name('change_type');

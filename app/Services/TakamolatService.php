@@ -22,7 +22,7 @@ class TakamolatService
             if ($data['Body']['success']) {
                 return [
                     'success' => $data['Body']['result']['isValid'],
-                    'message' => $data['Body']['result']['isValid'] ? 'تم التحقق من العقار بنجاح' : $data['Body']['result']['message'],
+                    'message' => $data['Body']['result']['isValid'] ? 'تم التحقق من العقار بنجاح' : __('messages.license_is_not_found'),
                 ];
             } else
                 return [
@@ -35,7 +35,7 @@ class TakamolatService
             $data = $response->json();
             return [
                 'success' => false,
-                'message' => $data['Body']['error']['message'],
+                'message' => __('messages.something_happened'),
             ];
         }
         return [
