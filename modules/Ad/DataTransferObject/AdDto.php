@@ -18,6 +18,7 @@ class AdDto
     private int $categoryID;
     private ?float $area;
     private ?int $adTypeID = null;
+    private ?array $ownershipData = null;
     private ?string $nationalityNumber = null;
     public function __construct(
         private string $type,
@@ -56,6 +57,9 @@ class AdDto
         }
         if ($this->licenseNumber) {
             $data['license_number'] = $this->licenseNumber;
+        }
+        if ($this->ownershipData) {
+            $data['ownership_data'] = $this->ownershipData;
         }
         // $categoryID = request()->get('estate')['category'];
 
@@ -147,6 +151,11 @@ class AdDto
     public function setNationalityNumber(string $nationalityNumber): self
     {
         $this->nationalityNumber = $nationalityNumber;
+        return $this;
+    }
+    public function setOwnerShipData(array $data)
+    {
+        $this->ownershipData = $data;
         return $this;
     }
 }

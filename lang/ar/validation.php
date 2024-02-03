@@ -324,6 +324,8 @@ return [
         'account_type' => 'نوع الحساب',
         'total_amount' => 'الاجمالى',
         'order_summery' => 'نفاصيل الطلب',
+        'ownership' => 'بيانات الملكية',
+        'other_id' => 'رقم هوية احد الملاك',
     ],
 
 ];
