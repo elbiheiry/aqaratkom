@@ -55,12 +55,14 @@ class Ad extends Model implements Sitemapable
         'building_number',
         'additional_number',
         'postal_number',
+        'ownership_data'
     ];
     protected $casts = [
         'status' => AdStatusEnum::class,
         'advertiser_relation' => AdAdvertiser::class,
         'type'  => AdTypeEnum::class,
-        'accepted_at' => 'immutable_datetime'
+        'accepted_at' => 'immutable_datetime',
+        'ownership_data' => 'array',
     ];
     public static function boot()
     {

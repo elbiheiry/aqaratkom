@@ -99,9 +99,108 @@
                             <line x1="16" y1="2" x2="16" y2="6"></line>
                             <line x1="8" y1="2" x2="8" y2="6"></line>
                             <line x1="3" y1="10" x2="21" y2="10"></line>
-                        </svg> رقم الهوية: {{ $ad?->owner?->nationality_id }}
+                        </svg> رقم الهوية: {{ $ad?->nationality_id }}
                     </div>
 
+                </div>
+            @endif
+
+            @if ($ad->ownership_data != null)
+                <div class="box p-5 rounded-md mt-5">
+
+                    <div class="flex items-center border-b border-slate-200/60 dark:border-darkmode-400 pb-5 mb-5">
+                        <div class="font-medium text-base truncate"> بيانات الملكية</div>
+                    </div>
+                    <div class="flex items-center mt-3"
+                        onclick="copyToClipboard('{{ $ad->ownership_data['nationality_id'] }}')"> <svg
+                            xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+                            fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                            stroke-linejoin="round" icon-name="user" data-lucide="user"
+                            class="lucide lucide-user w-4 h-4 text-slate-500 mr-2">
+                            <path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"></path>
+                            <circle cx="12" cy="7" r="4"></circle>
+                        </svg> <a href="#"
+                            class="underline decoration-dotted ml-1">{{ __('admin.ownership.nationality_id') }}:
+                            {{ $ad->ownership_data['nationality_id'] }}</a>
+                    </div>
+                    <div class="flex items-center mt-3"
+                        onclick="copyToClipboard('{{ $ad->ownership_data['instrument_number'] }}')"> <svg
+                            xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+                            fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                            stroke-linejoin="round" icon-name="user" data-lucide="user"
+                            class="lucide lucide-user w-4 h-4 text-slate-500 mr-2">
+                            <path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"></path>
+                            <circle cx="12" cy="7" r="4"></circle>
+                        </svg> <a href="#"
+                            class="underline decoration-dotted ml-1">{{ __('admin.ownership.instrument_number') }}:
+                            {{ $ad->ownership_data['instrument_number'] }}</a>
+                    </div>
+                    <div class="flex items-center mt-3"
+                        onclick="copyToClipboard('{{ $ad->ownership_data['birthday'] }}')"> <svg
+                            xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+                            fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                            stroke-linejoin="round" icon-name="user" data-lucide="user"
+                            class="lucide lucide-user w-4 h-4 text-slate-500 mr-2">
+                            <path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"></path>
+                            <circle cx="12" cy="7" r="4"></circle>
+                        </svg> <a href="#"
+                            class="underline decoration-dotted ml-1">{{ __('admin.ownership.birthday') }}:
+                            {{ $ad->ownership_data['birthday'] }}</a>
+                    </div>
+                    <div class="flex items-center mt-3" onclick="copyToClipboard('{{ $ad->ownership_data['phone'] }}')">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+                            fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                            stroke-linejoin="round" icon-name="user" data-lucide="user"
+                            class="lucide lucide-user w-4 h-4 text-slate-500 mr-2">
+                            <path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"></path>
+                            <circle cx="12" cy="7" r="4"></circle>
+                        </svg> <a href="#"
+                            class="underline decoration-dotted ml-1">{{ __('admin.ownership.phone') }}:
+                            {{ $ad->ownership_data['phone'] }}</a>
+                    </div>
+                    {{-- other_id
+commercial_registration
+     --}}
+                    @if ($ad->ownership_data['type'] == 'multi_owners')
+                        <div class="flex items-center mt-3"
+                            onclick="copyToClipboard('{{ $ad->ownership_data['other_id'] }}')">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+                                fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                stroke-linejoin="round" icon-name="user" data-lucide="user"
+                                class="lucide lucide-user w-4 h-4 text-slate-500 mr-2">
+                                <path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"></path>
+                                <circle cx="12" cy="7" r="4"></circle>
+                            </svg> <a href="#"
+                                class="underline decoration-dotted ml-1">{{ __('admin.ownership.other_id') }}:
+                                {{ $ad->ownership_data['other_id'] }}</a>
+                        </div>
+                    @endif
+                    @if ($ad->ownership_data['type'] == 'company')
+                        <div class="flex items-center mt-3"
+                            onclick="copyToClipboard('{{ $ad->ownership_data['other_id'] }}')">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+                                fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                stroke-linejoin="round" icon-name="user" data-lucide="user"
+                                class="lucide lucide-user w-4 h-4 text-slate-500 mr-2">
+                                <path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"></path>
+                                <circle cx="12" cy="7" r="4"></circle>
+                            </svg> <a href="#"
+                                class="underline decoration-dotted ml-1">{{ __('admin.ownership.commercial_registration') }}:
+                                {{ $ad->ownership_data['other_id'] }}</a>
+                        </div>
+                    @endif
+                    <div class="flex items-center mt-3"
+                        onclick="copyToClipboard('{{ __('admin.ownership_type')[$ad->ownership_data['type']] }}')">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+                            fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                            stroke-linejoin="round" icon-name="user" data-lucide="user"
+                            class="lucide lucide-user w-4 h-4 text-slate-500 mr-2">
+                            <path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"></path>
+                            <circle cx="12" cy="7" r="4"></circle>
+                        </svg> <a href="#"
+                            class="underline decoration-dotted ml-1">{{ __('admin.ownership.type') }} :
+                            {{ __('admin.ownership_type')[$ad->ownership_data['type']] }}</a>
+                    </div>
                 </div>
             @endif
 
@@ -219,7 +318,8 @@
                         <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"></path>
                         <circle cx="12" cy="10" r="3"></circle>
                     </svg> {{ __('validation.attributes.advertiser_relation') }}:
-                    {{ __('admin.advertiser_relation')[$ad->advertiser_relation->value] }} </div>
+                    {{ __('admin.advertiser_relation')[$ad->advertiser_relation->value] }}
+                </div>
 
                 <div class="flex items-center mt-3" onclick="copyToClipboard('{{ $ad->estate->address }}')"> <svg
                         xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"

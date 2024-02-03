@@ -277,4 +277,20 @@ return [
             "logo" => "https://sa.myfatoorah.com/imgs/payment-methods/stc.png"
         ],
     ],
+    'ownership' => [
+        'instrument_number' => 'رقم الصك',
+        'nationality_id' => 'رقم الهوية',
+        'type' => 'النوع',
+        'phone' => 'رقم جوال الوكيل /المالك',
+        'nationality_id' => 'رقم هوية الوكيل /المالك',
+        'birthday' => 'تاريخ ميلاد الوكيل /المالك',
+        'instrument_number' => 'رقم الصك/السجل العيني',
+        'other_id' => 'رقم هوية احد الملاك',
+        'commercial_registration' => 'رقم السجل التجاري/الرقم الموحد',
+    ],
+    'ownership_type' => [
+        'individual' => 'فرد',
+        'company' => 'شركة',
+        'multi_owners' => 'متعدد الملاك'
+    ]
 ];
