@@ -15,6 +15,7 @@ use Modules\Ad\Enums\AdStatusEnum;
 use Modules\Ad\Http\Requests\AdFeatureRequest;
 use Modules\Ad\Http\Requests\Api\AdFilterRequest;
 use Modules\Ad\Http\Requests\Api\AdLicenseRequest;
+use Modules\Ad\Http\Requests\Api\AdLicenseStoreRequest;
 use Modules\Ad\Http\Requests\Api\AdRequest;
 use Modules\Ad\Http\Requests\Api\AdUpdateRequest;
 use Modules\Ad\Services\AdLicenseService;
@@ -62,7 +63,7 @@ class AdLicenseController extends Controller
      * @param Request $request
      * @return Renderable
      */
-    public function store(AdRequest $request)
+    public function store(AdLicenseStoreRequest $request)
     {
 
         // \abort_if(auth()->user()->type == 'customer', 422, __('messages.user_is_not_allowed_to_add_ad'));
@@ -78,14 +79,14 @@ class AdLicenseController extends Controller
         );
         $adDto
             ->setAdvertiserRelation($request->get('advertiser_relation', 'owner'))
-            ->setInstrumentNumber($request->instrument_number)
+            ->setInstrumentNumber($request->get('ownership')['instrument_number'])
             ->setCategoryID($request->estate['category'])
             ->setArea($request->area)
             ->setBuildingNumber($request->building_number)
             ->setAdditionalNumber($request->additional_number)
             ->setPostalNumber($request->postal_number)
             // ->setAdTypeID($request->type_id)
-            ->setNationalityNumber($request->nationality_number);
+            ->setNationalityNumber($request->get('ownership')['nationality_id']);
 
         $ad = $this->licenseService->createOrUpdate($adDto, $estateDto);
         return response()->json([
