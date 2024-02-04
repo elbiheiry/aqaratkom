@@ -79,14 +79,16 @@ class AdLicenseController extends Controller
         );
         $adDto
             ->setAdvertiserRelation($request->get('advertiser_relation', 'owner'))
-            ->setInstrumentNumber($request->get('ownership')['instrument_number'])
+            // ->setInstrumentNumber($request->get('ownership')['instrument_number'])
+            ->setInstrumentNumber($request->get('instrument_number'))
             ->setCategoryID($request->estate['category'])
             ->setArea($request->area)
             ->setBuildingNumber($request->building_number)
             ->setAdditionalNumber($request->additional_number)
             ->setPostalNumber($request->postal_number)
             // ->setAdTypeID($request->type_id)
-            ->setNationalityNumber($request->get('ownership')['nationality_id']);
+            // ->setNationalityNumber($request->get('ownership')['nationality_id'])
+            ->setNationalityNumber($request->get('nationality_id'));
 
         $ad = $this->licenseService->createOrUpdate($adDto, $estateDto);
         return response()->json([
