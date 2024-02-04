@@ -88,7 +88,8 @@ class AdLicenseController extends Controller
             ->setPostalNumber($request->postal_number)
             // ->setAdTypeID($request->type_id)
             ->setNationalityNumber($request->get('ownership')['nationality_id'])
-            ->setNationalityNumber($request->get('nationality_id'));
+            // ->setNationalityNumber($request->get('nationality_number'))
+        ;
 
         $ad = $this->licenseService->createOrUpdate($adDto, $estateDto);
         return response()->json([
