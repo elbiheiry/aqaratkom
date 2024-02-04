@@ -43,7 +43,7 @@ class NafathService
             'APP-KEY' => config('nafath.secret'),
         ])->post($link . 'api/v1/mfa/request?local=ar&requestId=' . $requestID, [
             "nationalId" => $nationalID,
-            "service" => "RecipientApprovalWithoutBio",
+            "service" => "Login",
         ]);
         if ($response->successful()) {
             $nafath->update([
