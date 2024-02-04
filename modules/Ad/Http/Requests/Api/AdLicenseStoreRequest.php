@@ -34,20 +34,20 @@ class AdLicenseStoreRequest extends FormRequest
             'price'             => 'required|numeric|min:1',
             'type'              => 'required|string|in:rent,sell',
             'type_id'           => 'required|numeric|exists:ad_types,id',
-            // 'instrument_number' => 'required|numeric',
-            // 'nationality_number' => ['required', 'numeric', 'min:1'],
+            'instrument_number' => 'required|numeric',
+            'nationality_number' => ['required', 'numeric', 'min:1'],
             'building_number' => ['required', 'numeric'],
             'additional_number' => ['required', 'numeric'],
             'postal_number' => ['required', 'numeric'],
-            'ownership' => ['required', 'array'],
-            'ownership.type' => ['required', 'string', 'in:individual,company,multi_owners'],
-            'ownership.phone' => ['required', 'string', 'regex:' . \config('regex_validation.phone')],
-            'ownership.nationality_id' => ['required', 'numeric', 'digits:10'],
-            'ownership.birthday' => ['required', 'string', 'regex:/^([1-9]|(0|1|2)[0-9]|30)(-)([1-9]|1[0-2]|0[1-9])(-)(14[0-9]{2})$/'],
-            'ownership.instrument_number' => ['required', 'numeric', 'min:1'],
-            'ownership.other_id' => [Rule::requiredIf(function () {
-                return \in_array(request()->get('ownership')['type'], ['multi_owners', 'company']);
-            }), 'numeric', 'min:1'],
+            // 'ownership' => ['required', 'array'],
+            // 'ownership.type' => ['required', 'string', 'in:individual,company,multi_owners'],
+            // 'ownership.phone' => ['required', 'string', 'regex:' . \config('regex_validation.phone')],
+            // 'ownership.nationality_id' => ['required', 'numeric', 'digits:10'],
+            // 'ownership.birthday' => ['required', 'string', 'regex:/^([1-9]|(0|1|2)[0-9]|30)(-)([1-9]|1[0-2]|0[1-9])(-)(14[0-9]{2})$/'],
+            // 'ownership.instrument_number' => ['required', 'numeric', 'min:1'],
+            // 'ownership.other_id' => [Rule::requiredIf(function () {
+            //     return \in_array(request()->get('ownership')['type'], ['multi_owners', 'company']);
+            // }), 'numeric', 'min:1'],
         ];
     }
 
