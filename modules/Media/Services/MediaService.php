@@ -27,7 +27,7 @@ class MediaService
             'url' => $link,
             'type' => $this->getType($extension),
             'storage_location' => config('filesystems.location_storage'),
-            'new_url' => Storage::disk('s3')->putFile('estates', new \Illuminate\Http\File(public_path($link))),
+            'new_url' => Storage::disk('s3')->putFile('estates', $mediaDto->file),
             // 'is_converted' => true,
         ]);
     }
