@@ -68,7 +68,7 @@ class PermissionGenerator
                 }
             }
         }
-        dd(array_keys($permissions));
+
         Permission::insert($permissions);
 
         // foreach ($permissions as $key => $permission) {
