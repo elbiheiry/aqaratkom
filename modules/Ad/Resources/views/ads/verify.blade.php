@@ -15,7 +15,7 @@
                     {{ session('error') }}
                 </div>
             @endif
-            <form id="admin-form" action="{{ route('dashboard.ad.verifyAd', ['ad' => $model->uuid]) }}" method="POST">
+            <form id="admin-form" action="{{ route('dashboard.ad.verify', ['ad' => $model->uuid]) }}" method="POST">
                 @method('PUT')
                 @csrf
                 <div class="input-form mt-3">

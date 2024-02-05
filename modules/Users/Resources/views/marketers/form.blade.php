@@ -57,9 +57,9 @@
     </label>
     <div class="input-group">
         <select id="validation-form-1" name="type" class="form-control type-input">
-            <option value="customer">{{ __('sidebar.customers') }}</option>
-            <option value="owner">{{ __('sidebar.owners') }}</option>
-            <option value="marketer" selected>{{ __('sidebar.marketers') }}</option>
+            {{-- <option value="customer">{{ __('sidebar.customers') }}</option> --}}
+            {{-- <option value="owner">{{ __('sidebar.owners') }}</option> --}}
+            {{-- <option value="marketer" selected>{{ __('sidebar.marketers') }}</option> --}}
             <option value="company">{{ __('sidebar.companies') }}</option>
         </select>
         @error('type')

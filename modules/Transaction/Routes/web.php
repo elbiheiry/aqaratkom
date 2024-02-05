@@ -20,7 +20,7 @@ Route::get('transaction/package-bills', [TransactionController::class, 'getPacka
 Route::get('transaction/package-bills/{id}', [TransactionController::class, 'showPackageBills'])->middleware(['auth:sanctum', 'role:admin'])->name('dashboard.package_bills.show');
 Route::get('transaction/package-bills/edit/{id}', [TransactionController::class, 'editPackageBills'])->middleware(['auth:sanctum', 'role:admin'])->name('dashboard.package_bills.edit');
 Route::put('transaction/package-bills/edit/{id}', [TransactionController::class, 'updatePackageBills'])->middleware(['auth:sanctum', 'role:admin'])->name('dashboard.package_bills.update');
-Route::get('transaction-export', [TransactionController::class, 'exportExcel'])->middleware(['auth:sanctum', 'role:admin'])->name('dashboard.transaction.export-excel');
+Route::get('transaction-export', [TransactionController::class, 'exportExcel'])->middleware(['auth:sanctum', 'role:admin'])->name('dashboard.transaction.export');
 
 Route::get('success-payment', function () {
     $service = new PaymentService();

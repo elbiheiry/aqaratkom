@@ -38,7 +38,7 @@
 @endsection
 @push('scriptsStack')
     <script src="{{ asset('landing/js/jquery-3.2.1.min.js') }}" type="text/javascript"></script>
-    <script>
+    {{-- <script>
         $(document).on('change', '.type-input', function() {
             var input = $(this).val();
 
@@ -52,9 +52,17 @@
                 $('#admin-form').attr('action',
                     "{{ route('dashboard.owner.update', ['user' => $user->uuid]) }}");
             }
+            let chnageUrl = "";
+            if (input == 'company') {
+                chnageUrl = "{{ route('change_type.company', ['user' => $user->uuid]) }}";
+            } else if (input == 'owner' || input == 'customer') {
+                chnageUrl = "{{ route('change_type.owner', ['user' => $user->uuid]) }}";
+            } else if (input == 'marketer') {
+                chnageUrl = "{{ route('change_type.marketer', ['user' => $user->uuid]) }}";
+            }
 
             $.ajax({
-                url: "{{ route('change_type', ['user' => $user->uuid]) }}",
+                url: chnageUrl,
                 data: {
                     type: input
                 },
@@ -64,5 +72,5 @@
                 }
             });
         });
-    </script>
+    </script> --}}
 @endpush

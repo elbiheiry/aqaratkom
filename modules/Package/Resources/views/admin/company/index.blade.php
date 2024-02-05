@@ -3,8 +3,10 @@
 @section('content')
     <div class="grid grid-cols-12 gap-6 mt-5">
         <div class="intro-y col-span-12 flex flex-wrap sm:flex-nowrap items-center mt-2">
-            <a href="{{ route('dashboard.company-package.create') }}"
-                class="btn btn-primary shadow-md mr-2">{{ __('admin.add', ['attribute' => '']) }}</a>
+            @can('create_company-package')
+                <a href="{{ route('dashboard.company-package.create') }}"
+                    class="btn btn-primary shadow-md mr-2">{{ __('admin.add', ['attribute' => '']) }}</a>
+            @endcan
             <div class="w-full sm:w-auto mt-3 sm:mt-0 sm:ml-auto md:ml-0">
                 <div class="w-56 relative text-slate-500">
                     <input id="search" type="text" class="form-control w-56 box pr-10" value="{{ request()->search }}"
@@ -39,18 +41,21 @@
                             </td>
                             <td class="table-report__action w-56">
                                 <div class="flex justify-center items-center">
-
-                                    <a class="flex items-center mr-3"
-                                        href="{{ route('dashboard.company-package.edit', ['package' => $package->id]) }}">
-                                        <i data-feather="check-square" class="w-4 h-4 mr-1"></i>
-                                        {{ __('admin.update', ['attribute' => '']) }}
-                                    </a>
-                                    <a class="deleteBtn flex items-center text-danger" href="javascript:;"
-                                        data-tw-toggle="modal" data-tw-target="#delete-confirmation-modal"
-                                        data-id="{{ $package->id }}">
-                                        <i data-feather="trash-2" class="w-4 h-4 mr-1"></i>
-                                        {{ __('admin.delete', ['attribute' => '']) }}
-                                    </a>
+                                    @can('edit_company-package')
+                                        <a class="flex items-center mr-3"
+                                            href="{{ route('dashboard.company-package.edit', ['package' => $package->id]) }}">
+                                            <i data-feather="check-square" class="w-4 h-4 mr-1"></i>
+                                            {{ __('admin.update', ['attribute' => '']) }}
+                                        </a>
+                                    @endcan
+                                    @can('delete_company-package')
+                                        <a class="deleteBtn flex items-center text-danger" href="javascript:;"
+                                            data-tw-toggle="modal" data-tw-target="#delete-confirmation-modal"
+                                            data-id="{{ $package->id }}">
+                                            <i data-feather="trash-2" class="w-4 h-4 mr-1"></i>
+                                            {{ __('admin.delete', ['attribute' => '']) }}
+                                        </a>
+                                    @endcan
                                 </div>
                             </td>
                         </tr>
