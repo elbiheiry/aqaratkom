@@ -91,19 +91,19 @@
                                 <a href="" class="font-medium whitespace-nowrap">{{ $transaction->amount }}</a>
                             </td>
                             <td class="w-40">
-                                <a href="" class="font-medium whitespace-nowrap">
+                                <a class="font-medium whitespace-nowrap">
                                     <a class="flex items-center mr-3"
-                                        href="{{ route('dashboard.package_bills.show', $transaction->id) }}">
+                                        href="{{ route('dashboard.package_bills.show', ['transaction' => $transaction->uuid]) }}">
                                         <i data-feather="file-text" class="w-4 h-4 mr-1"></i>
                                         {{ __('admin.attributes') }}
                                     </a>
-                                    @can('edit_package-bill')
+                                    {{-- @can('edit_package-bill')
                                         <a class="flex items-center mr-3"
-                                            href="{{ route('dashboard.package_bills.edit', $transaction->id) }}">
+                                            href="{{ route('dashboard.package_bills.edit', ['transaction' => $transaction->uuid]) }}">
                                             <i data-feather="check-square" class="w-4 h-4 mr-1"></i>
                                             {{ __('admin.update', ['attribute' => '']) }}
                                         </a>
-                                    @endcan
+                                    @endcan --}}
                                 </a>
                             </td>
 

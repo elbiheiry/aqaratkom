@@ -43,21 +43,35 @@ class TransactionController extends Controller
             ->search(request()->get('search'))
             ->statusFilter(request()->get('status'))
             ->dateRange(request()->get('date'))
+            ->where('service_type' , 'subscription')
             ->latest()
             ->paginate(15);
         return view('transaction::package_bills', compact('transactions'));
     }
-    public function showPackageBills(Transaction $id)
+
+    public function getServiceBills()
     {
-        $transaction = $id;
+        $transactions = Transaction::query()
+            ->search(request()->get('search'))
+            ->statusFilter(request()->get('status'))
+            ->dateRange(request()->get('date'))
+            ->where('service_type' , '!=' , 'subscription')
+            ->latest()
+            ->paginate(15);
+
+        return view('transaction::package_bills', compact('transactions'));
+    }
+
+    public function showPackageBills(Transaction $transaction)
+    {
         return view('transaction::print', compact('transaction'));
     }
-    public function editPackageBills($id)
+
+    public function editPackageBills(Transaction $transaction)
     {
-        return view('transaction::package_bills_edit', [
-            'transaction' => Transaction::findOrFail($id)
-        ]);
+        return view('transaction::package_bills_edit', compact('transaction'));
     }
+
     public function updatePackageBills($id, Request $request)
     {
     }

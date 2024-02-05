@@ -17,8 +17,9 @@ use Modules\Transaction\Services\PaymentService;
 
 Route::get('transaction', [TransactionController::class, 'index'])->middleware(['auth:sanctum', 'role:admin'])->name('dashboard.transaction.index');
 Route::get('transaction/package-bills', [TransactionController::class, 'getPackageBills'])->middleware(['auth:sanctum', 'role:admin'])->name('dashboard.package_bills.index');
-Route::get('transaction/package-bills/{id}', [TransactionController::class, 'showPackageBills'])->middleware(['auth:sanctum', 'role:admin'])->name('dashboard.package_bills.show');
-Route::get('transaction/package-bills/edit/{id}', [TransactionController::class, 'editPackageBills'])->middleware(['auth:sanctum', 'role:admin'])->name('dashboard.package_bills.edit');
+Route::get('transaction/service-bills', [TransactionController::class, 'getServiceBills'])->middleware(['auth:sanctum', 'role:admin'])->name('dashboard.service_bills.index');
+Route::get('transaction/package-bills/{transaction}', [TransactionController::class, 'showPackageBills'])->middleware(['auth:sanctum', 'role:admin'])->name('dashboard.package_bills.show');
+Route::get('transaction/package-bills/edit/{transaction}', [TransactionController::class, 'editPackageBills'])->middleware(['auth:sanctum', 'role:admin'])->name('dashboard.package_bills.edit');
 Route::put('transaction/package-bills/edit/{id}', [TransactionController::class, 'updatePackageBills'])->middleware(['auth:sanctum', 'role:admin'])->name('dashboard.package_bills.update');
 Route::get('transaction-export', [TransactionController::class, 'exportExcel'])->middleware(['auth:sanctum', 'role:admin'])->name('dashboard.transaction.export');
 
