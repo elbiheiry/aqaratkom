@@ -3,8 +3,10 @@
 @section('content')
     <div class="grid grid-cols-12 gap-6 mt-5">
         <div class="intro-y col-span-12 flex flex-wrap sm:flex-nowrap items-center mt-2">
-            <a href="{{ route('dashboard.attribute.create', ['category' => $category->id]) }}"
-                class="btn btn-primary shadow-md mr-2">{{ __('admin.add', ['attribute' => '']) }}</a>
+            @can('create_attribute')
+                <a href="{{ route('dashboard.attribute.create', ['category' => $category->id]) }}"
+                    class="btn btn-primary shadow-md mr-2">{{ __('admin.add', ['attribute' => '']) }}</a>
+            @endcan
         </div>
         <!-- BEGIN: Data List -->
 
@@ -35,17 +37,21 @@
 
                                 <td class="table-report__action w-20">
                                     <div class="flex justify-center items-center">
-                                        <a class="flex items-center mr-3"
-                                            href="{{ route('dashboard.attribute.edit', ['category' => $category->id, 'attribute' => $attribute->id]) }}">
-                                            <i data-feather="check-square" class="w-4 h-4 mr-1"></i>
-                                            {{ __('admin.update', ['attribute' => '']) }}
-                                        </a>
-                                        <a class="deleteBtn flex items-center text-danger" href="javascript:;"
-                                            data-tw-toggle="modal" data-tw-target="#delete-confirmation-modal"
-                                            data-id="{{ $attribute->id }}">
-                                            <i data-feather="trash-2" class="w-4 h-4 mr-1"></i>
-                                            {{ __('admin.delete', ['attribute' => '']) }}
-                                        </a>
+                                        @can('edit_attribute')
+                                            <a class="flex items-center mr-3"
+                                                href="{{ route('dashboard.attribute.edit', ['category' => $category->id, 'attribute' => $attribute->id]) }}">
+                                                <i data-feather="check-square" class="w-4 h-4 mr-1"></i>
+                                                {{ __('admin.update', ['attribute' => '']) }}
+                                            </a>
+                                        @endcan
+                                        @can('delete_attribute')
+                                            <a class="deleteBtn flex items-center text-danger" href="javascript:;"
+                                                data-tw-toggle="modal" data-tw-target="#delete-confirmation-modal"
+                                                data-id="{{ $attribute->id }}">
+                                                <i data-feather="trash-2" class="w-4 h-4 mr-1"></i>
+                                                {{ __('admin.delete', ['attribute' => '']) }}
+                                            </a>
+                                        @endcan
                                     </div>
                                 </td>
                             </tr>

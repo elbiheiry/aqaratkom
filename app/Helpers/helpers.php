@@ -260,3 +260,9 @@ if (!function_exists('format_mortgages_features')) {
         return $features;
     }
 }
+if (!function_exists('has_permissions')) {
+    function has_permissions(...$permissions)
+    {
+        return auth()->user()->hasAnyPermission($permissions) || auth()->user()->hasRole('super-admin');
+    }
+}

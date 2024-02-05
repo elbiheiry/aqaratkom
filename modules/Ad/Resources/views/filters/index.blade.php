@@ -22,20 +22,21 @@
                             </td>
                             <td class="table-report__action w-56">
                                 <div class="flex justify-start items-center">
-                                    @if ($filter->group == 'age')
-                                        <a class="flex items-center mr-3"
-                                            href="{{ route('dashboard.ad-filter-age.index') }}">
-                                            <i data-feather="check-square" class="w-4 h-4 mr-1"></i>
-                                            {{ __('admin.update', ['attribute' => '']) }}
-                                        </a>
-                                    @else
-                                        <a class="flex items-center mr-3"
-                                            href="{{ route('dashboard.ad-filter.edit', $filter->group) }}">
-                                            <i data-feather="check-square" class="w-4 h-4 mr-1"></i>
-                                            {{ __('admin.update', ['attribute' => '']) }}
-                                        </a>
-                                    @endif
-
+                                    @can('edit_ad-filter')
+                                        @if ($filter->group == 'age')
+                                            <a class="flex items-center mr-3"
+                                                href="{{ route('dashboard.ad-filter-age.index') }}">
+                                                <i data-feather="check-square" class="w-4 h-4 mr-1"></i>
+                                                {{ __('admin.update', ['attribute' => '']) }}
+                                            </a>
+                                        @else
+                                            <a class="flex items-center mr-3"
+                                                href="{{ route('dashboard.ad-filter.edit', $filter->group) }}">
+                                                <i data-feather="check-square" class="w-4 h-4 mr-1"></i>
+                                                {{ __('admin.update', ['attribute' => '']) }}
+                                            </a>
+                                        @endif
+                                    @endcan
                                 </div>
                             </td>
                         </tr>

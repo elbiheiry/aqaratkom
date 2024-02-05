@@ -21,11 +21,13 @@
                             </td>
                             <td class="table-report__action w-56">
                                 <div class="flex justify-center items-center">
-                                    <a class="flex items-center mr-3"
-                                        href="{{ route('dashboard.bot-question.edit', $question->id) }}">
-                                        <i data-feather="check-square" class="w-4 h-4 mr-1"></i>
-                                        {{ __('admin.update', ['attribute' => '']) }}
-                                    </a>
+                                    @can('edit_bot-question')
+                                        <a class="flex items-center mr-3"
+                                            href="{{ route('dashboard.bot-question.edit', $question->id) }}">
+                                            <i data-feather="check-square" class="w-4 h-4 mr-1"></i>
+                                            {{ __('admin.update', ['attribute' => '']) }}
+                                        </a>
+                                    @endcan
                                 </div>
                             </td>
                         </tr>

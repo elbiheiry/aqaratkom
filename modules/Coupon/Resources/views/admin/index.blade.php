@@ -3,8 +3,10 @@
 @section('content')
     <div class="grid grid-cols-12 gap-6 mt-5">
         <div class="intro-y col-span-12 flex flex-wrap sm:flex-nowrap items-center mt-2">
-            <a href="{{ route('dashboard.coupon.create') }}"
-                class="btn btn-primary shadow-md mr-2">{{ __('admin.coupon.add', ['attribute' => '']) }}</a>
+            @can('create_coupon')
+                <a href="{{ route('dashboard.coupon.create') }}"
+                    class="btn btn-primary shadow-md mr-2">{{ __('admin.coupon.add', ['attribute' => '']) }}</a>
+            @endcan
         </div>
         <!-- BEGIN: Data List -->
         <div class="intro-y box col-span-12 overflow-auto ">
@@ -55,29 +57,34 @@
                             </td>
                             <td class="table-report__action w-56">
                                 <div class="flex justify-center items-center">
-                                    <a class="btn btn-primary items-center mr-3"
-                                        href="{{ route('dashboard.coupon.edit', $coupon->id) }}"
-                                        title="{{ __('admin.update', ['attribute' => '']) }}">
-                                        <i data-feather="check-square" class="w-4 h-4 mr-1"></i>
-
-                                    </a>
-                                    @if ($coupon->is_active)
-                                        <a class="deactivateBtn btn btn-warning items-center mr-2" href="javascript:;"
-                                            data-tw-toggle="modal" data-tw-target="#deactivate-confirmation-modal"
-                                            data-id="{{ $coupon->id }}"
-                                            title="{{ __('admin.deactivate', ['attribute' => '']) }}">
-                                            <i data-feather="slash" class="w-4 h-4 mr-1"></i>
+                                    @can('edit_coupon')
+                                        <a class="btn btn-primary items-center mr-3"
+                                            href="{{ route('dashboard.coupon.edit', $coupon->id) }}"
+                                            title="{{ __('admin.update', ['attribute' => '']) }}">
+                                            <i data-feather="check-square" class="w-4 h-4 mr-1"></i>
 
                                         </a>
-                                    @endif
+                                    @endcan
+                                    @can('deactivate_coupon')
+                                        @if ($coupon->is_active)
+                                            <a class="deactivateBtn btn btn-warning items-center mr-2" href="javascript:;"
+                                                data-tw-toggle="modal" data-tw-target="#deactivate-confirmation-modal"
+                                                data-id="{{ $coupon->id }}"
+                                                title="{{ __('admin.deactivate', ['attribute' => '']) }}">
+                                                <i data-feather="slash" class="w-4 h-4 mr-1"></i>
 
-                                    <a class="deleteBtn btn btn-danger items-center  mr-2" href="javascript:;"
-                                        data-tw-toggle="modal" data-tw-target="#delete-confirmation-modal"
-                                        data-id="{{ $coupon->id }}"
-                                        title="{{ __('admin.delete', ['attribute' => '']) }}">
-                                        <i data-feather="trash-2" class="w-4 h-4 mr-1"></i>
+                                            </a>
+                                        @endif
+                                    @endcan
+                                    @can('delete_coupon')
+                                        <a class="deleteBtn btn btn-danger items-center  mr-2" href="javascript:;"
+                                            data-tw-toggle="modal" data-tw-target="#delete-confirmation-modal"
+                                            data-id="{{ $coupon->id }}"
+                                            title="{{ __('admin.delete', ['attribute' => '']) }}">
+                                            <i data-feather="trash-2" class="w-4 h-4 mr-1"></i>
 
-                                    </a>
+                                        </a>
+                                    @endcan
                                 </div>
                             </td>
                         </tr>

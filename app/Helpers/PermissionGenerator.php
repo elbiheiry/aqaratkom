@@ -15,15 +15,13 @@ class PermissionGenerator
 
         $permissions = [];
         $modules = [];
-
+        $otherModules = [];
         foreach ($collection as $route) {
             $routeName = $route->getName();
             $routePartials = explode('.', $routeName);
             if ($routeName && $routePartials[0] == 'dashboard' && !in_array($routeName, config('permission_routes.excluded_routes'))) {
                 // dump($routeName);
-                dump($routePartials);
-                if (count($routePartials) < 3)
-                    dd('');
+
                 $page = $routePartials[1];
                 $action = $routePartials[2];
                 $modules[] = $page;
@@ -60,6 +58,7 @@ class PermissionGenerator
                         break;
 
                     default:
+                        $otherModules[] = $action;
                         $permissions[$action . '_' . $page] =
                             [
                                 'name' => $action . '_' . $page,
@@ -69,8 +68,9 @@ class PermissionGenerator
                 }
             }
         }
-        // Permission::insert($permissions);
-        dd($permissions);
+        dd(array_keys($permissions));
+        Permission::insert($permissions);
+
         // foreach ($permissions as $key => $permission) {
         //     Permission::findOrCreate($key);
         // }

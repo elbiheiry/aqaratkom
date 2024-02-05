@@ -28,17 +28,21 @@
                 </div>
             </div>
             <div class="w-full sm:w-auto mt-3 sm:mt-0 sm:ml-auto md:ml-0 mr-2">
-                <a class=" flex items-center btn btn-primary" href="javascript:;" data-tw-toggle="modal"
-                    data-tw-target="#send-message-modal">
+                @can('send-topic_owner')
+                    <a class=" flex items-center btn btn-primary" href="javascript:;" data-tw-toggle="modal"
+                        data-tw-target="#send-message-modal">
 
-                    {{ __('admin.send_message_to_all_customers') }}
-                </a>
+                        {{ __('admin.send_message_to_all_customers') }}
+                    </a>
+                @endcan
             </div>
             <div class="w-full sm:w-auto mt-3 sm:mt-0 sm:ml-auto md:ml-0 mr-2">
-                <a class=" flex items-center btn btn-primary" href="{{ route('dashboard.owner.export') }}">
+                @can('export_owner')
+                    <a class=" flex items-center btn btn-primary" href="{{ route('dashboard.owner.export') }}">
 
-                    {{ __('admin.export') }}
-                </a>
+                        {{ __('admin.export') }}
+                    </a>
+                @endcan
             </div>
         </div>
         <!-- BEGIN: Data List -->

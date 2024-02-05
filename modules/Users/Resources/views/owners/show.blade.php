@@ -61,37 +61,45 @@
         <ul class="nav nav-link-tabs flex-col sm:flex-row justify-center lg:justify-start text-center pb-3 pt-3"
             role="tablist">
             <li class="nav-item" role="presentation">
-                <a class="btn btn-primary items-center mr-3" href="{{ route('dashboard.owner.edit', $user->uuid) }}">
-                    <i data-feather="check-square" class="w-4 h-4 mr-1"></i>
-                    {{ __('admin.update', ['attribute' => '']) }}
-                </a>
+                @can('edit_owner')
+                    <a class="btn btn-primary items-center mr-3" href="{{ route('dashboard.owner.edit', $user->uuid) }}">
+                        <i data-feather="check-square" class="w-4 h-4 mr-1"></i>
+                        {{ __('admin.update', ['attribute' => '']) }}
+                    </a>
+                @endcan
             </li>
             <li class="nav-item" role="presentation">
-                <a class="btn btn-success sendMessageBtn items-center mr-2" style="color : white" href="javascript:;"
-                    data-tw-toggle="modal" data-tw-target="#send-user-message-modal" data-id="{{ $user->uuid }}">
-                    <i data-feather="send" class="w-4 h-4 mr-1"></i>
-                    {{ __('admin.send', ['attribute' => '']) }}
-                </a>
+                @can('send-message_customer')
+                    <a class="btn btn-success sendMessageBtn items-center mr-2" style="color : white" href="javascript:;"
+                        data-tw-toggle="modal" data-tw-target="#send-user-message-modal" data-id="{{ $user->uuid }}">
+                        <i data-feather="send" class="w-4 h-4 mr-1"></i>
+                        {{ __('admin.send', ['attribute' => '']) }}
+                    </a>
+                @endcan
             </li>
             <li class="nav-item" role="presentation">
-                <a class="deleteBtn btn btn-danger items-center mr-2" href="javascript:;" data-tw-toggle="modal"
-                    data-tw-target="#delete-confirmation-modal" data-id="{{ $user->uuid }}">
-                    <i data-feather="trash-2" class="w-4 h-4 mr-1"></i>
-                    {{ __('admin.delete', ['attribute' => '']) }}
-                </a>
+                @can('delete_owner')
+                    <a class="deleteBtn btn btn-danger items-center mr-2" href="javascript:;" data-tw-toggle="modal"
+                        data-tw-target="#delete-confirmation-modal" data-id="{{ $user->uuid }}">
+                        <i data-feather="trash-2" class="w-4 h-4 mr-1"></i>
+                        {{ __('admin.delete', ['attribute' => '']) }}
+                    </a>
+                @endcan
             </li>
             <li class="nav-item" role="presentation">
-                <a class="blockBtn items-center mr-2 btn @if (!$user->is_blocked) btn-danger @else btn-success @endif"
-                    href="javascript:;" data-tw-toggle="modal" data-tw-target="#block-confirmation-modal"
-                    data-id="{{ $user->uuid }}">
-                    @if (!$user->is_blocked)
-                        <i data-feather="slash" class="w-4 h-4 mr-1"></i>
-                        {{ __('admin.block', ['attribute' => '']) }}
-                    @else
-                        <i data-feather="check" class="w-4 h-4 mr-1"></i>
-                        {{ __('admin.unblock', ['attribute' => '']) }}
-                    @endif
-                </a>
+                @can('toggle-block_customer')
+                    <a class="blockBtn items-center mr-2 btn @if (!$user->is_blocked) btn-danger @else btn-success @endif"
+                        href="javascript:;" data-tw-toggle="modal" data-tw-target="#block-confirmation-modal"
+                        data-id="{{ $user->uuid }}">
+                        @if (!$user->is_blocked)
+                            <i data-feather="slash" class="w-4 h-4 mr-1"></i>
+                            {{ __('admin.block', ['attribute' => '']) }}
+                        @else
+                            <i data-feather="check" class="w-4 h-4 mr-1"></i>
+                            {{ __('admin.unblock', ['attribute' => '']) }}
+                        @endif
+                    </a>
+                @endcan
             </li>
         </ul>
         <ul class="nav nav-link-tabs flex-col sm:flex-row justify-center lg:justify-start text-center" role="tablist">
@@ -186,18 +194,22 @@
                                             class="w-4 h-4 mr-1"></i>
 
                                     </a>
-                                    <a class="btn btn-primary items-center mr-3"
-                                        href="{{ route('dashboard.ad.edit', $ad->uuid) }}"
-                                        title="{{ __('admin.update', ['attribute' => '']) }}">
-                                        <i data-feather="check-square" class="w-4 h-4 mr-1"></i>
-                                    </a>
-                                    @if ($ad->is_licensed == 0)
-                                        <a class="btn btn-success items-center mr-3"
-                                            href="{{ route('dashboard.ad.verify', $ad->uuid) }}"
-                                            title="{{ __('admin.isLicensed', ['attribute' => '']) }}">
-                                            <i data-feather="lock" class="w-4 h-4 mr-1"></i>
+                                    @can('edit_ad')
+                                        <a class="btn btn-primary items-center mr-3"
+                                            href="{{ route('dashboard.ad.edit', $ad->uuid) }}"
+                                            title="{{ __('admin.update', ['attribute' => '']) }}">
+                                            <i data-feather="check-square" class="w-4 h-4 mr-1"></i>
                                         </a>
-                                    @endif
+                                    @endcan
+                                    @can('verify_ad')
+                                        @if ($ad->is_licensed == 0)
+                                            <a class="btn btn-success items-center mr-3"
+                                                href="{{ route('dashboard.ad.show-verify', $ad->uuid) }}"
+                                                title="{{ __('admin.isLicensed', ['attribute' => '']) }}">
+                                                <i data-feather="lock" class="w-4 h-4 mr-1"></i>
+                                            </a>
+                                        @endif
+                                    @endcan
                                     {{-- <a class="btn btn-warning items-center mr-3"
                                     href="{{ route('dashboard.admin.show', $ad->uuid) }}"
                                     title="{{ __('admin.show', ['attribute' => '']) }}">

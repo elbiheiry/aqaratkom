@@ -3,12 +3,16 @@
 @section('content')
     <div class="grid grid-cols-12 gap-6 mt-5">
         <div class="intro-y col-span-12 flex flex-wrap sm:flex-nowrap items-center mt-2">
-            <a href="{{ route('dashboard.ad.edit', ['ad' => $ad->uuid]) }}"
-                class="btn btn-primary shadow-md mr-2">{{ __('admin.update', ['attribute' => '']) }}</a>
-            @if ($ad->is_license_request)
-                <a href="{{ route('dashboard.ad.show-invoice', ['ad' => $ad->uuid]) }}"
-                    class="btn btn-primary shadow-md mr-2">{{ __('admin.show-invoice', ['attribute' => '']) }}</a>
-            @endif
+            @can('edit_ad')
+                <a href="{{ route('dashboard.ad.edit', ['ad' => $ad->uuid]) }}"
+                    class="btn btn-primary shadow-md mr-2">{{ __('admin.update', ['attribute' => '']) }}</a>
+            @endcan
+            @can('view_ad-invoice')
+                @if ($ad->is_license_request)
+                    <a href="{{ route('dashboard.ad-invoice.show', ['ad' => $ad->uuid]) }}"
+                        class="btn btn-primary shadow-md mr-2">{{ __('admin.show-invoice', ['attribute' => '']) }}</a>
+                @endif
+            @endcan
         </div>
         <!-- BEGIN: Data List -->
 
