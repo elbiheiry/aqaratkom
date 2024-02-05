@@ -9,7 +9,7 @@
             @endcan
             @can('view_ad-invoice')
                 @if ($ad->is_license_request)
-                    <a href="{{ route('dashboard.ad-invoice.show', ['ad' => $ad->uuid]) }}"
+                    <a href="{{ route('dashboard.ad-invoice.show', ['ad' => $ad->uuid]) }}" target="_blank"
                         class="btn btn-primary shadow-md mr-2">{{ __('admin.show-invoice', ['attribute' => '']) }}</a>
                 @endif
             @endcan
@@ -66,7 +66,155 @@
                     <a href="#" class="underline decoration-dotted ml-1">{{ $ad->owner?->nationality_id }}</a>
                 </div>
             </div>
+            <div class="box p-5 rounded-md  mt-5">
+                <div class="flex items-center border-b border-slate-200/60 dark:border-darkmode-400 pb-5 mb-5">
+                    <div class="font-medium text-base truncate">بيانات الملكية</div>
+                </div>
+                <div class="flex items-center mt-3">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+                        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round" icon-name="map-pin" data-lucide="map-pin"
+                        class="lucide lucide-map-pin w-4 h-4 text-slate-500 mr-2">
+                        <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"></path>
+                        <circle cx="12" cy="10" r="3"></circle>
+                    </svg> تاريخ نشر الطلب: {{ $ad->accepted_at->format('d-m-Y') }}
+                </div>
+                <div class="flex items-center mt-3" onclick="copyToClipboard('{{ $ad->nationality_id }}')"> <svg
+                        xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+                        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round" icon-name="map-pin" data-lucide="map-pin"
+                        class="lucide lucide-map-pin w-4 h-4 text-slate-500 mr-2">
+                        <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"></path>
+                        <circle cx="12" cy="10" r="3"></circle>
+                    </svg> {{ __('validation.attributes.nationality_id') }}: {{ $ad->nationality_id }}
+                </div>
+                <div class="flex items-center mt-3" onclick="copyToClipboard('{{ $ad->instrument_number }}')"> <svg
+                        xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+                        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round" icon-name="map-pin" data-lucide="map-pin"
+                        class="lucide lucide-map-pin w-4 h-4 text-slate-500 mr-2">
+                        <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"></path>
+                        <circle cx="12" cy="10" r="3"></circle>
+                    </svg> {{ __('validation.attributes.instrument_number') }}: {{ $ad->instrument_number }}
+                </div>
+                <div class="flex items-center mt-3">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+                        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round" icon-name="map-pin" data-lucide="map-pin"
+                        class="lucide lucide-map-pin w-4 h-4 text-slate-500 mr-2">
+                        <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"></path>
+                        <circle cx="12" cy="10" r="3"></circle>
+                    </svg> حالة الطلب: {{ $ad->is_licensed ? 'مرخص' : 'غير مرخص' }}
+                </div>
+            </div>
 
+            @can('view_ad-invoice')
+                @if ($ad->is_license_request && $ad->is_licensed)
+                    <div class="box p-5 rounded-md mt-5">
+                        <div class="flex items-center border-b border-slate-200/60 dark:border-darkmode-400 pb-5 mb-5">
+                            <div class="font-medium text-base truncate">المدفوعات والفواتير</div>
+                            @can('view_ad-invoice')
+                                @if ($ad->is_license_request)
+                                    <a href="{{ route('dashboard.ad-invoice.show', ['ad' => $ad->uuid]) }}" target="_blank"
+                                        class="btn btn-primary shadow-md mr-2">{{ __('admin.show-invoice', ['attribute' => '']) }}</a>
+                                @endif
+                            @endcan
+                        </div>
+                        <div class="flex items-center mt-3" onclick="copyToClipboard('{{ $ad->license_number }}')"> <svg
+                                xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+                                fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                stroke-linejoin="round" icon-name="user" data-lucide="user"
+                                class="lucide lucide-user w-4 h-4 text-slate-500 mr-2">
+                                <path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"></path>
+                                <circle cx="12" cy="7" r="4"></circle>
+                            </svg> الرقم التسلسلي : <a href="#"
+                                class="underline decoration-dotted ml-1">{{ $ad->uuid }}</a>
+                        </div>
+                        <div class="flex items-center mt-3"> <svg xmlns="http://www.w3.org/2000/svg" width="24"
+                                height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                stroke-linecap="round" stroke-linejoin="round" icon-name="calendar" data-lucide="calendar"
+                                class="lucide lucide-calendar w-4 h-4 text-slate-500 mr-2">
+                                <rect x="3" y="4" width="18" height="18" rx="2" ry="2">
+                                </rect>
+                                <line x1="16" y1="2" x2="16" y2="6"></line>
+                                <line x1="8" y1="2" x2="8" y2="6"></line>
+                                <line x1="3" y1="10" x2="21" y2="10"></line>
+                            </svg> رقم المعاملة: {{ $ad?->licenseInvoice?->uuid }}
+                        </div>
+                        <div class="flex items-center mt-3"> <svg xmlns="http://www.w3.org/2000/svg" width="24"
+                                height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                stroke-linecap="round" stroke-linejoin="round" icon-name="calendar" data-lucide="calendar"
+                                class="lucide lucide-calendar w-4 h-4 text-slate-500 mr-2">
+                                <rect x="3" y="4" width="18" height="18" rx="2" ry="2">
+                                </rect>
+                                <line x1="16" y1="2" x2="16" y2="6"></line>
+                                <line x1="8" y1="2" x2="8" y2="6"></line>
+                                <line x1="3" y1="10" x2="21" y2="10"></line>
+                            </svg> التاريخ : {{ $ad?->licenseInvoice?->created_at->format('d-m-y') }}
+                        </div>
+                        <div class="flex items-center mt-3"> <svg xmlns="http://www.w3.org/2000/svg" width="24"
+                                height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                stroke-linecap="round" stroke-linejoin="round" icon-name="calendar" data-lucide="calendar"
+                                class="lucide lucide-calendar w-4 h-4 text-slate-500 mr-2">
+                                <rect x="3" y="4" width="18" height="18" rx="2" ry="2">
+                                </rect>
+                                <line x1="16" y1="2" x2="16" y2="6"></line>
+                                <line x1="8" y1="2" x2="8" y2="6"></line>
+                                <line x1="3" y1="10" x2="21" y2="10"></line>
+                            </svg> تفاصيل الطلب : {{ $ad?->licenseInvoice?->service_type }}
+                        </div>
+
+                        <div class="flex items-center mt-3"> <svg xmlns="http://www.w3.org/2000/svg" width="24"
+                                height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                stroke-linecap="round" stroke-linejoin="round" icon-name="calendar" data-lucide="calendar"
+                                class="lucide lucide-calendar w-4 h-4 text-slate-500 mr-2">
+                                <rect x="3" y="4" width="18" height="18" rx="2" ry="2">
+                                </rect>
+                                <line x1="16" y1="2" x2="16" y2="6"></line>
+                                <line x1="8" y1="2" x2="8" y2="6"></line>
+                                <line x1="3" y1="10" x2="21" y2="10"></line>
+                            </svg> اجمالي الطلب : {{ $ad?->licenseInvoice?->amount }}
+                        </div>
+
+                        @if ($ad?->licenseInvoice?->coupon_discount)
+                            <div class="flex items-center mt-3"> <svg xmlns="http://www.w3.org/2000/svg" width="24"
+                                    height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2" stroke-linecap="round" stroke-linejoin="round" icon-name="calendar"
+                                    data-lucide="calendar" class="lucide lucide-calendar w-4 h-4 text-slate-500 mr-2">
+                                    <rect x="3" y="4" width="18" height="18" rx="2" ry="2">
+                                    </rect>
+                                    <line x1="16" y1="2" x2="16" y2="6"></line>
+                                    <line x1="8" y1="2" x2="8" y2="6"></line>
+                                    <line x1="3" y1="10" x2="21" y2="10"></line>
+                                </svg> الخصم : {{ $ad?->licenseInvoice?->coupon_discount }}
+                            </div>
+                        @endif
+                        <div class="flex items-center mt-3"> <svg xmlns="http://www.w3.org/2000/svg" width="24"
+                                height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                stroke-linecap="round" stroke-linejoin="round" icon-name="calendar" data-lucide="calendar"
+                                class="lucide lucide-calendar w-4 h-4 text-slate-500 mr-2">
+                                <rect x="3" y="4" width="18" height="18" rx="2" ry="2">
+                                </rect>
+                                <line x1="16" y1="2" x2="16" y2="6"></line>
+                                <line x1="8" y1="2" x2="8" y2="6"></line>
+                                <line x1="3" y1="10" x2="21" y2="10"></line>
+                            </svg> ضريبة القيمة المضافة : {{ $ad?->licenseInvoice?->vat }}
+                        </div>
+                        <div class="flex items-center mt-3"> <svg xmlns="http://www.w3.org/2000/svg" width="24"
+                                height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                stroke-linecap="round" stroke-linejoin="round" icon-name="calendar" data-lucide="calendar"
+                                class="lucide lucide-calendar w-4 h-4 text-slate-500 mr-2">
+                                <rect x="3" y="4" width="18" height="18" rx="2" ry="2">
+                                </rect>
+                                <line x1="16" y1="2" x2="16" y2="6"></line>
+                                <line x1="8" y1="2" x2="8" y2="6"></line>
+                                <line x1="3" y1="10" x2="21" y2="10"></line>
+                            </svg> ملخص الطلب : {{ $ad?->licenseInvoice?->subtotal_after_discount }}
+                        </div>
+
+                    </div>
+                @endif
+            @endcan
             @if ($ad->license_number != null)
                 <div class="box p-5 rounded-md mt-5">
 
@@ -371,24 +519,6 @@ commercial_registration
                             <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"></path>
                             <circle cx="12" cy="10" r="3"></circle>
                         </svg> {{ __('validation.attributes.postal_number') }}: {{ $ad->postal_number }}
-                    </div>
-                    <div class="flex items-center mt-3" onclick="copyToClipboard('{{ $ad->nationality_id }}')"> <svg
-                            xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
-                            fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-                            stroke-linejoin="round" icon-name="map-pin" data-lucide="map-pin"
-                            class="lucide lucide-map-pin w-4 h-4 text-slate-500 mr-2">
-                            <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"></path>
-                            <circle cx="12" cy="10" r="3"></circle>
-                        </svg> {{ __('validation.attributes.nationality_id') }}: {{ $ad->nationality_id }}
-                    </div>
-                    <div class="flex items-center mt-3" onclick="copyToClipboard('{{ $ad->instrument_number }}')"> <svg
-                            xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
-                            fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-                            stroke-linejoin="round" icon-name="map-pin" data-lucide="map-pin"
-                            class="lucide lucide-map-pin w-4 h-4 text-slate-500 mr-2">
-                            <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"></path>
-                            <circle cx="12" cy="10" r="3"></circle>
-                        </svg> {{ __('validation.attributes.instrument_number') }}: {{ $ad->instrument_number }}
                     </div>
                 @endif
             </div>
