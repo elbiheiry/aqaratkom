@@ -50,10 +50,9 @@
     </div>
 
 </div>
-<div class="input-form mt-3">
+{{-- <div class="input-form mt-3">
     <label for="validation-form-1" class="form-label w-full flex flex-col sm:flex-row">
         {{ __('validation.attributes.type') }}
-        {{-- <span class="sm:ml-auto mt-1 sm:mt-0 text-xs text-slate-500">Required, valid phone number</span> --}}
     </label>
     <div class="input-group">
         <select id="validation-form-1" name="type" class="form-control type-input">
@@ -66,7 +65,7 @@
             <div class="pristine-error text-danger mt-2">{{ $errors->first('type') }}</div>
         @enderror
     </div>
-</div>
+</div> --}}
 <div class="input-form mt-3">
     <label for="validation-form-1" class="form-label w-full flex flex-col sm:flex-row">
         {{ __('validation.attributes.whatsapp') }}
@@ -123,8 +122,8 @@
     <div class="w-50">
         @if ($user->companyProfile)
             <div class="row">
-                <img src="{{ asset($user?->companyProfile?->logo) }}" class="mb-3"
-                    style="width:200px;height:200px;" id="back_preview" />
+                <img src="{{ asset($user?->companyProfile?->logo) }}" class="mb-3" style="width:200px;height:200px;"
+                    id="back_preview" />
             </div>
         @endif
 

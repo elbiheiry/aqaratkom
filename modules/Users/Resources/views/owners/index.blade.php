@@ -247,7 +247,8 @@
                         <div class="modal-body p-0">
 
                             <div class="px-5 pb-8 text-center">
-                                <form id="sendForm" action="{{ route('dashboard.send-message') }}" method="POST">
+                                <form id="sendForm" action="{{ route('dashboard.customer.send-message') }}"
+                                    method="POST">
                                     @csrf
                                     <div class="input-form">
                                         <label for="validation-form-1"
