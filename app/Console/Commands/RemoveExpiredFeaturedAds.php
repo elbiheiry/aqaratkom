@@ -31,7 +31,7 @@ class RemoveExpiredFeaturedAds extends Command
         // Expire featured ads that have expired
         Ad::where('is_featured', true)
             ->where('featured_expires_at', '<', now())
-            ->update(['is_featured' => false]);
+            ->update(['is_featured' => false,]);
         return Command::SUCCESS;
     }
 }

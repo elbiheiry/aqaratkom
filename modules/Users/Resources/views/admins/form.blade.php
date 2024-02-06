@@ -23,23 +23,16 @@
                 </div>
                 <div class="input-form mt-3">
                     <label for="validation-form-1" class="form-label w-full flex flex-col sm:flex-row">
-                        {{ __('validation.attributes.phone') }}
-                        {{-- <span class="sm:ml-auto mt-1 sm:mt-0 text-xs text-slate-500">Required, valid phone number</span> --}}
+                        {{ __('validation.attributes.password') }}
+                        {{-- <span class="sm:ml-auto mt-1 sm:mt-0 text-xs text-slate-500">Required, valid email</span> --}}
                     </label>
-                    <div class="input-group">
-                        <input id="validation-form-1" type="text" name="phone" class="form-control"
-                            placeholder="52345678" pattern="(5|0|3|6|4|9|1|8|7)([0-9]{7})"
-                            aria-describedby="input-group-2"
-                            value="{{ isset($user) ? \str_replace('+9665', '', $user->phone) : old('phone') }}"
-                            required>
-
-                        <div id="input-group-3" class="input-group-text">9665+</div>
-                        @error('phone')
-                            <div class="pristine-error text-danger mt-2">{{ $errors->first('phone') }}</div>
-                        @enderror
-                    </div>
-
+                    <input id="validation-form-1" type="text" name="password" class="form-control" minlength="3"
+                        value="{{ old('password') }}" @if (!isset($user)) required @endif>
+                    @error('password')
+                        <div class="pristine-error text-danger mt-2">{{ $errors->first('password') }}</div>
+                    @enderror
                 </div>
+
                 <div class="mt-3">
                     <label for="crud-form-2" class="form-label">{{ __('admin.role') }}</label>
                     <select data-placeholder="اختر" name="roles[]" class="tom-select w-full" id="crud-form-2" multiple>
