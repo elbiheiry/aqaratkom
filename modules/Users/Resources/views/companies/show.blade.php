@@ -108,35 +108,35 @@
         </ul>
         <ul class="nav nav-link-tabs flex-col sm:flex-row justify-center lg:justify-start text-center" role="tablist">
             <li class="nav-item" role="presentation">
-                <a href="{{ route('dashboard.owner.show', ['user' => $user->uuid]) }}?ad-status=not-licensed"
+                <a href="{{ route('dashboard.company.show', ['user' => $user->uuid]) }}?ad-status=not-licensed"
                     class="nav-link py-4 {{ request()->get('ad-status') == 'not-licensed' ? 'active' : '' }}">
                     {{ __('admin.notLicensedAds') }}
                 </a>
             </li>
             <li class="nav-item" role="presentation">
-                <a href="{{ route('dashboard.owner.show', ['user' => $user->uuid]) }}?ad-status=licensed"
+                <a href="{{ route('dashboard.company.show', ['user' => $user->uuid]) }}?ad-status=licensed"
                     class="nav-link py-4 {{ request()->get('ad-status') == 'licensed' ? 'active' : '' }}">
                     {{ __('admin.licensedAds') }}
                 </a>
             </li>
             <li class="nav-item" role="presentation">
-                <a href="{{ route('dashboard.owner.show', ['user' => $user->uuid]) }}?ad-status=request"
+                <a href="{{ route('dashboard.company.show', ['user' => $user->uuid]) }}?ad-status=request"
                     class="nav-link py-4 {{ request()->get('ad-status') == 'request' ? 'active' : '' }}">
                     {{ __('admin.licensingRequest') }} </a>
             </li>
             <li class="nav-item" role="presentation">
-                <a href="{{ route('dashboard.owner.show', ['user' => $user->uuid]) }}?ad-status=featured"
+                <a href="{{ route('dashboard.company.show', ['user' => $user->uuid]) }}?ad-status=featured"
                     class="nav-link py-4 {{ request()->get('ad-status') == 'featured' ? 'active' : '' }}">
                     {{ __('admin.featuredAds') }} </a>
             </li>
 
             <li class="nav-item" role="presentation">
-                <a href="{{ route('dashboard.owner.show', ['user' => $user->uuid]) }}?status=packages"
+                <a href="{{ route('dashboard.company.show', ['user' => $user->uuid]) }}?status=packages"
                     class="nav-link py-4 {{ request()->get('status') == 'packages' ? 'active' : '' }}">
                     {{ __('admin.packages') }} </a>
             </li>
             <li class="nav-item" role="presentation">
-                <a href="{{ route('dashboard.owner.show', ['user' => $user->uuid]) }}?status=payments"
+                <a href="{{ route('dashboard.company.show', ['user' => $user->uuid]) }}?status=payments"
                     class="nav-link py-4 {{ request()->get('status') == 'payments' ? 'active' : '' }}">
                     {{ __('admin.payments') }} </a>
             </li>
@@ -320,11 +320,11 @@
                             <td class="table-report__action w-56">
                                 <div class="flex justify-start items-center">
 
-                                    {{-- <a class="btn btn-primary items-center mr-3"
-                                        href="{{ route('dashboard.ad.edit', $ad->uuid) }}"
-                                        title="{{ __('admin.update', ['attribute' => '']) }}">
-                                        <i data-feather="check-square" class="w-4 h-4 mr-1"></i>
-                                    </a> --}}
+                                    <a class="btn btn-primary items-center mr-3" target="_blank"
+                                        href="{{ route('dashboard.company.show_invoice', $transaction->uuid) }}"
+                                        title="{{ __('admin.show-invoice', ['attribute' => '']) }}">
+                                        <i data-feather="eye" class="w-4 h-4 mr-1"></i>
+                                    </a>
                                     {{-- <a class="btn btn-warning items-center mr-3"
                                     href="{{ route('dashboard.admin.show', $ad->uuid) }}"
                                     title="{{ __('admin.show', ['attribute' => '']) }}">

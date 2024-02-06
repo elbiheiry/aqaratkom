@@ -406,12 +406,7 @@
                 </a>
             </li>
         @endcan
-        @if (has_permissions(
-                'view_package',
-                'view_owner-package',
-                'view_company-package',
-                'view_marketer-package',
-                'view_ad-feature-package'))
+        @if (has_permissions('view_package', 'view_owner-package', 'view_company-package', 'view_marketer-package'))
             <li>
                 <a href="javascript:;" @class([
                     'side-menu',
@@ -476,6 +471,35 @@
                             </a>
                         </li>
                     @endcan
+                </ul>
+            </li>
+        @endif
+        @if (has_permissions('view_ad-feature-package', 'view_settings-ad-feature'))
+            <li>
+                <a href="javascript:;" @class([
+                    'side-menu',
+                    'side-menu--active' =>
+                        request()->routeIs('dashboard.ad-feature-package.*') ||
+                        request()->routeIs('dashboard.settings-ad-license.*'),
+                    ' side-menu--open' =>
+                        request()->routeIs('dashboard.ad-feature-package.*') ||
+                        request()->routeIs('dashboard.settings-ad-license.*'),
+                ])>
+                    <div class="side-menu__icon">
+                        <i data-feather="map-pin"></i>
+                    </div>
+                    <div class="side-menu__title">
+                        رسوم الخدمات
+                        <div class="side-menu__sub-icon ">
+                            <i data-feather="chevron-down"></i>
+                        </div>
+                    </div>
+                </a>
+                <ul @class([
+                    'side-menu__sub-open' =>
+                        request()->routeIs('dashboard.ad-feature-package.*') ||
+                        request()->routeIs('dashboard.settings-ad-license.*'),
+                ])>
                     @can('view_ad-feature-package')
                         <li>
                             <a href="{{ route('dashboard.ad-feature-package.index') }}" @class([
@@ -483,10 +507,72 @@
                                 'side-menu--active' => request()->routeIs('dashboard.ad-feature-package.*'),
                             ])>
                                 <div class="side-menu__icon"><i data-feather="map-pin"></i></div>
-                                <div class="side-menu__title"> {{ __('sidebar.ad-feature-package') }} </div>
+                                <div class="side-menu__title"> رسوم التميز </div>
                             </a>
                         </li>
                     @endcan
+                    @can('view_settings-ad-feature')
+                        <li>
+                            <a href="{{ route('dashboard.settings-ad-license.index') }}" @class([
+                                'side-menu',
+                                'side-menu--active' => request()->routeIs(
+                                    'dashboard.settings-ad-license.*'),
+                            ])>
+                                <div class="side-menu__icon"><i data-feather="settings"></i></div>
+                                <div class="side-menu__title"> رسوم الترخيص </div>
+                            </a>
+                        </li>
+                    @endcan
+                </ul>
+            </li>
+        @endif
+        @if (has_permissions('view_package_bill'))
+            <li>
+                <a href="javascript:;" @class([
+                    'side-menu',
+                    'side-menu--active' =>
+                        request()->routeIs('dashboard.package_bills.*') ||
+                        request()->routeIs('dashboard.service_bills.*'),
+                    ' side-menu--open' =>
+                        request()->routeIs('dashboard.package_bills.*') ||
+                        request()->routeIs('dashboard.service_bills.*'),
+                ])>
+                    <div class="side-menu__icon">
+                        <i data-feather="map-pin"></i>
+                    </div>
+                    <div class="side-menu__title">
+                        الفواتير والدفع
+                        <div class="side-menu__sub-icon ">
+                            <i data-feather="chevron-down"></i>
+                        </div>
+                    </div>
+                </a>
+                <ul @class([
+                    'side-menu__sub-open' =>
+                        request()->routeIs('dashboard.package_bills.*') ||
+                        request()->routeIs('dashboard.service_bills.*'),
+                ])>
+                    @can('view_ad-feature-package')
+                        <li>
+                            <a href="{{ route('dashboard.package_bills.index') }}" @class([
+                                'side-menu',
+                                'side-menu--active' => request()->routeIs('dashboard.package_bills.*'),
+                            ])>
+                                <div class="side-menu__icon"><i data-feather="box"></i></div>
+                                {{ __('sidebar.package_bills') }}
+                            </a>
+                        </li>
+                        <li>
+                            <a href="{{ route('dashboard.service_bills.index') }}" @class([
+                                'side-menu',
+                                'side-menu--active' => request()->routeIs('dashboard.service_bills.*'),
+                            ])>
+                                <div class="side-menu__icon"><i data-feather="box"></i></div>
+                                رسوم الخدمات
+                            </a>
+                        </li>
+                    @endcan
+
                 </ul>
             </li>
         @endif
@@ -516,7 +602,7 @@
                 </a>
             </li>
         @endcan
-        @can('view_package_bill')
+        {{-- @can('view_package_bill')
             <li>
                 <a href="{{ route('dashboard.package_bills.index') }}" @class([
                     'side-menu',
@@ -528,7 +614,7 @@
                     </div>
                 </a>
             </li>
-        @endcan
+        @endcan --}}
         @can('view_banner')
             <li>
                 <a href="{{ route('dashboard.banner.index') }}" @class([
@@ -676,18 +762,7 @@
                             </a>
                         </li>
                     @endcan
-                    @can('view_settings-ad-feature')
-                        <li>
-                            <a href="{{ route('dashboard.settings-ad-license.index') }}" @class([
-                                'side-menu',
-                                'side-menu--active' => request()->routeIs(
-                                    'dashboard.settings-ad-license.*'),
-                            ])>
-                                <div class="side-menu__icon"><i data-feather="settings"></i></div>
-                                <div class="side-menu__title"> {{ __('breadcrumbs.settings-ad-license') }} </div>
-                            </a>
-                        </li>
-                    @endcan
+
                     @can('view_settings-free-package')
                         <li>
                             <a href="{{ route('dashboard.settings-free-package.index') }}" @class([

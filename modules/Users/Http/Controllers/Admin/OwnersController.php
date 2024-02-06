@@ -129,4 +129,9 @@ class OwnersController extends Controller
     {
         return \Excel::download(new OwnersExport, 'owners.xlsx');
     }
+
+    public function showInvoice(Transaction $transaction)
+    {
+        return view('transaction::print', compact('transaction'));
+    }
 }
