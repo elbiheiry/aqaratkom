@@ -7,6 +7,7 @@ use App\Events\AdminNotification;
 use App\Events\VerifyEvent;
 use App\Helpers\FCMHelper;
 use App\Helpers\Geohash;
+use App\Helpers\PermissionGenerator;
 use App\Helpers\PriceFormatter;
 use App\Http\Controllers\DarkModeController;
 use App\Http\Controllers\FrontEndController;
@@ -17,6 +18,7 @@ use App\Services\MsegatService;
 use App\Services\NafathService;
 use App\Services\TakamolatService;
 use Faker\Provider\ar_EG\Payment;
+use Google\Service\AndroidEnterprise\Permission;
 use Google\Service\Calendar\Setting;
 use Illuminate\Support\Arr;
 use Illuminate\Support\Facades\DB;
@@ -531,12 +533,6 @@ Route::get('/upload-files', function () {
 //     ]);
 // });
 
-Route::get('test-transactions', function () {
-    // dd(now()->subMinutes(15));
-    $records = Transaction::query()->select(['id', 'status'])
-        ->where('created_at', '<', now()->subMinutes(15))
-        ->where('status', 'pending')
-        ->get()
-        ->update(['canceled']);
-    dd($records);
+Route::get('/get-routes', function () {
+    PermissionGenerator::generate();
 });

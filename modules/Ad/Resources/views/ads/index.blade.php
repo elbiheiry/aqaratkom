@@ -3,8 +3,10 @@
 @section('content')
     <div class="grid grid-cols-12 gap-6 mt-5">
         <div class="intro-y col-span-12 flex flex-wrap sm:flex-nowrap items-center mt-2">
-            <a href="{{ route('dashboard.ad.create') }}"
-                class="btn btn-primary shadow-md mr-2">{{ __('admin.add', ['attribute' => '']) }}</a>
+            @can('create_ad')
+                <a href="{{ route('dashboard.ad.create') }}"
+                    class="btn btn-primary shadow-md mr-2">{{ __('admin.add', ['attribute' => '']) }}</a>
+            @endcan
             <div class="w-full sm:w-auto mt-3 sm:mt-0 sm:ml-auto md:ml-0">
                 <div class="w-56 relative text-slate-500">
                     <input id="search" type="text" class="form-control w-56 box pr-10" value="{{ request()->search }}"
@@ -104,18 +106,22 @@
                                         href="{{ route('dashboard.ad.show', $ad->uuid) }}"> <i data-feather="eye"
                                             class="w-4 h-4 mr-1"></i>
                                     </a>
-                                    <a class="btn btn-primary items-center mr-3"
-                                        href="{{ route('dashboard.ad.edit', $ad->uuid) }}"
-                                        title="{{ __('admin.update', ['attribute' => '']) }}">
-                                        <i data-feather="check-square" class="w-4 h-4 mr-1"></i>
-                                    </a>
-                                    @if ($ad->is_licensed == 0)
-                                        <a class="btn btn-success items-center mr-3"
-                                            href="{{ route('dashboard.ad.verify', $ad->uuid) }}"
-                                            title="{{ __('admin.isLicensed', ['attribute' => '']) }}">
-                                            <i data-feather="lock" class="w-4 h-4 mr-1"></i>
+                                    @can('edit_ad')
+                                        <a class="btn btn-primary items-center mr-3"
+                                            href="{{ route('dashboard.ad.edit', $ad->uuid) }}"
+                                            title="{{ __('admin.update', ['attribute' => '']) }}">
+                                            <i data-feather="check-square" class="w-4 h-4 mr-1"></i>
                                         </a>
-                                    @endif
+                                    @endcan
+                                    @can('verify_ad')
+                                        @if ($ad->is_licensed == 0)
+                                            <a class="btn btn-success items-center mr-3"
+                                                href="{{ route('dashboard.ad.show-verify', $ad->uuid) }}"
+                                                title="{{ __('admin.isLicensed', ['attribute' => '']) }}">
+                                                <i data-feather="lock" class="w-4 h-4 mr-1"></i>
+                                            </a>
+                                        @endif
+                                    @endcan
                                     {{-- <a class="btn btn-warning items-center mr-3"
                                     href="{{ route('dashboard.admin.show', $ad->uuid) }}"
                                     title="{{ __('admin.show', ['attribute' => '']) }}">
