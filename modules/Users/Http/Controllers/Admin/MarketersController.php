@@ -162,4 +162,9 @@ class MarketersController extends Controller
         FCMHelper::sendTopic($dto, 'marketer');
         return redirect()->back();
     }
+
+    public function showInvoice(Transaction $transaction)
+    {
+        return view('transaction::print', compact('transaction'));
+    }
 }

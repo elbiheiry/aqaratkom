@@ -48,16 +48,20 @@ Route::prefix('dashboard')->name('dashboard.')
             Route::resource('owner', OwnersController::class)
                 ->parameter('owner', 'user')
                 ->except(['create', 'store']);
+            Route::get('/owner/{transaction}/show-invoice' , [OwnersController::class , 'showInvoice'])->name('owner.show_invoice');
             Route::resource('customer', CustomersController::class)
                 ->parameter('customer', 'user')
                 ->except(['create', 'store']);
             Route::resource('marketer', MarketersController::class)
                 ->parameter('marketer', 'user')
                 ->except(['create', 'store']);
+            Route::get('/marketer/{transaction}/show-invoice' , [MarketersController::class , 'showInvoice'])->name('marketer.show_invoice');
             Route::get('marketer/{user}/featured', [MarketersController::class, 'setIsFeatured'])->name('marketer.featured');
             Route::resource('company', CompaniesController::class)
                 ->parameter('company', 'user')
                 ->except(['create', 'store']);
+            Route::get('/company/{transaction}/show-invoice' , [CompaniesController::class , 'showInvoice'])->name('company.show_invoice');
+            
             Route::get('company/{user}/featured', [CompaniesController::class, 'setIsFeatured'])->name('company.featured');
             Route::post('owner/send-topic', [OwnersController::class, 'sendTopic'])->name('owner.send-topic');
             Route::post('company/send-topic', [CompaniesController::class, 'sendTopic'])->name('company.send-topic');
