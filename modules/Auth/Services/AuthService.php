@@ -14,6 +14,7 @@ use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Str;
 use Illuminate\Auth\AuthenticationException;
+use Illuminate\Contracts\Auth\Authenticatable;
 use Illuminate\Support\Facades\DB;
 use Modules\Auth\DataTransferObjects\ChangePasswordDTO;
 use Modules\Auth\DataTransferObjects\ChangeProfileDTO;
@@ -34,11 +35,20 @@ class AuthService
      */
     public static function register(RegisterRequest $request)
     {
+        $freeAds = 0;
+        if ($request->get('type') == 'owner')
+            $freeAds =  SettingsService::getSingle('free_package', 'ads-count')['value'];
+        if ($request->get('type') == 'marketer')
+            $freeAds =  SettingsService::getSingle('free_package', 'ads-marketer-count')['value'];
+        if ($request->get('type') == 'company')
+            $freeAds =  SettingsService::getSingle('free_package', 'ads-company-count')['value'];
         self::verifyOtp($request->get('phone'), $request->get('otp'));
+
+
         $request->merge([
             'password' => Hash::make($request->get('password')),
             // 'free_ads' => SettingsService::getSingle('free_package', 'ads-count')['value'],
-            'free_ads' => 0,
+            'free_ads' => $freeAds,
         ]);
         return DB::transaction(function () use ($request) {
             $data = $request->all();
@@ -193,9 +203,10 @@ class AuthService
     {
         auth()->user()->update($changeProfileDTO->toArray());
     }
-    public static function changeProfileImage(ChangeProfileImageDTO $changeProfileImageDTO)
+    public static function changeProfileImage(ChangeProfileImageDTO $changeProfileImageDTO, Authenticatable $user)
     {
-        auth()->user()->update([
+
+        $user->update([
             'profile' => \update_image([
                 'oldLink'   => $changeProfileImageDTO->oldImage,
                 'icon'      => $changeProfileImageDTO->image,

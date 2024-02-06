@@ -46,11 +46,13 @@
             </div>
             <button onclick="search()" class="btn btn-primary shadow-md mr-2">{{ __('admin.search') }}</button>
             <button onclick="reset()" class="btn btn-danger shadow-md mr-2">{{ __('admin.clear') }}</button>
-            <a href="{{ route('dashboard.mortgage.export', request()->query->all()) }}"
-                class="btn btn-primary shadow-md mr-2">{{ __('admin.export') }}</a>
+            @can('export_mortgage')
+                <a href="{{ route('dashboard.mortgage.export', request()->query->all()) }}"
+                    class="btn btn-primary shadow-md mr-2">{{ __('admin.export') }}</a>
+            @endcan
         </div>
         <!-- BEGIN: Data List -->
-        <div class="intro-y col-span-12 overflow-auto lg:overflow-visible">
+        <div class="intro-y col-span-12 overflow-auto ">
             <table class="table table-report -mt-2">
                 <thead>
                     <tr>
@@ -104,12 +106,14 @@
 
                             <td class="table-report__action w-56">
                                 <div class="flex justify-start items-center">
-                                    <a class="deleteBtn flex items-center text-danger mr-3" href="javascript:;"
-                                        data-tw-toggle="modal" data-tw-target="#delete-confirmation-modal"
-                                        data-id="{{ $record->id }}"
-                                        title="{{ __('admin.delete', ['attribute' => '']) }}">
-                                        <i data-feather="trash-2" class="w-4 h-4 mr-1"></i>
-                                    </a>
+                                    @can('delete_mortgage')
+                                        <a class="deleteBtn flex items-center text-danger mr-3" href="javascript:;"
+                                            data-tw-toggle="modal" data-tw-target="#delete-confirmation-modal"
+                                            data-id="{{ $record->id }}"
+                                            title="{{ __('admin.delete', ['attribute' => '']) }}">
+                                            <i data-feather="trash-2" class="w-4 h-4 mr-1"></i>
+                                        </a>
+                                    @endcan
                                 </div>
                             </td>
                         </tr>
@@ -144,7 +148,7 @@
                                         class="btn btn-outline-secondary w-24 mr-1">
                                         {{ __('admin.cancel') }}
                                     </button>
-                                    <button type="submit" class="btn btn-danger w-24" data-id="">
+                                    <button type="submit" class="btn btn-danger w-32" data-id="">
                                         {{ __('admin.delete', ['attribute' => '']) }}
                                     </button>
                                 </form>

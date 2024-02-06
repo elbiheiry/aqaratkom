@@ -15,8 +15,10 @@ use Modules\Ad\Enums\AdStatusEnum;
 use Modules\Ad\Http\Requests\AdFeatureRequest;
 use Modules\Ad\Http\Requests\Api\AdFilterRequest;
 use Modules\Ad\Http\Requests\Api\AdLicenseRequest;
+use Modules\Ad\Http\Requests\Api\AdLicenseStoreRequest;
 use Modules\Ad\Http\Requests\Api\AdRequest;
 use Modules\Ad\Http\Requests\Api\AdUpdateRequest;
+use Modules\Ad\Services\AdLicenseService;
 use Modules\Ad\Services\AdService;
 use Modules\Ad\Transformers\AdShowResource;
 use Modules\Ad\Transformers\User\AdLicenseShowResource;
@@ -38,7 +40,7 @@ use Nette\Utils\Json;
 
 class AdLicenseController extends Controller
 {
-    public function __construct(private AdService $adService)
+    public function __construct(private AdService $adService, private AdLicenseService $licenseService)
     {
         $this->middleware('not_authorized')->only(['store']);
     }
@@ -52,7 +54,7 @@ class AdLicenseController extends Controller
         return
             AdsResource::collection(
                 $this->adService
-                    ->getUserLicenseAds(auth()->id(), $request->get('status'), 1)
+                    ->getUserLicenseAdRequests(auth()->id(), $request->get('status'), 1)
             );
     }
 
@@ -61,7 +63,7 @@ class AdLicenseController extends Controller
      * @param Request $request
      * @return Renderable
      */
-    public function store(AdRequest $request)
+    public function store(AdLicenseStoreRequest $request)
     {
 
         // \abort_if(auth()->user()->type == 'customer', 422, __('messages.user_is_not_allowed_to_add_ad'));
@@ -75,8 +77,21 @@ class AdLicenseController extends Controller
             $request->get('details') ?? [],
             $request->get('media'),
         );
+        $adDto
+            ->setAdvertiserRelation($request->get('advertiser_relation', 'owner'))
+            ->setInstrumentNumber($request->get('ownership')['instrument_number'])
+            // ->setInstrumentNumber($request->get('instrument_number'))
+            ->setCategoryID($request->estate['category'])
+            ->setArea($request->area)
+            ->setBuildingNumber($request->building_number)
+            ->setAdditionalNumber($request->additional_number)
+            ->setPostalNumber($request->postal_number)
+            // ->setAdTypeID($request->type_id)
+            ->setNationalityNumber($request->get('ownership')['nationality_id'])
+            // ->setNationalityNumber($request->get('nationality_number'))
+        ;
 
-        $ad = $this->adService->createOrUpdateAdLicense($adDto, $estateDto);
+        $ad = $this->licenseService->createOrUpdate($adDto, $estateDto);
         return response()->json([
             'id' => $ad->uuid,
             'require_payment' => $ad->status->value == 'pending',
@@ -128,7 +143,7 @@ class AdLicenseController extends Controller
             $request->get('details') ?? [],
             $request->get('media') ?? []
         );
-        $ad = $this->adService->createOrUpdateAdLicense($adDto, $estateDto, $ad);
+        $ad = $this->licenseService->createOrUpdate($adDto, $estateDto, $ad);
         return new AdShowResource($ad);
     }
 

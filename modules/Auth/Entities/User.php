@@ -85,24 +85,10 @@ class User extends Authenticatable
             switch ($model->type) {
                 case 'company':
                     $model->assignRole('company');
-                    // $model->companyProfile()->create([
-                    //     'commercial_register_number'  => request('commercial_register_number'),
-                    //     'whatsapp_number' => request('whatsapp_number'),
-                    //     'logo'  => request()->file('logo')?->store('logos') ?? '####',
-                    //     'description'  => request('description'),
-                    //     'lat' => request('lat'),
-                    //     'long' => request('long'),
-                    //     'uuid' => Str::uuid(),
-                    //     'city_id' => request('city'),
-                    // ]);
                     break;
 
                 case 'marketer':
                     $model->assignRole('marketer');
-                    // $model->marketerProfile()->create([
-                    //     'whatsapp_number' => request('whatsapp_number'),
-                    //     'advertisement_number' => request('advertisement_number'),
-                    // ]);
                     break;
 
                 case 'customer':
@@ -153,7 +139,10 @@ class User extends Authenticatable
      */
     public function activeSubscription()
     {
-        return $this->subscriptions()->whereStatus('approved')->latest()->first();
+        return $this->subscriptions()->whereStatus('approved')
+            // ->whereDate('start_at', '>=', now()->format('Y-m-d'))
+            ->whereDate('end_at', '<=', now()->format('Y-m-d'))
+            ->latest()->first();
     }
 
     /**
@@ -164,13 +153,6 @@ class User extends Authenticatable
         return $this->hasMany(Bid::class);
     }
 
-    /**
-     * Get user bid requests.
-     */
-    public function bidRequests()
-    {
-        return $this->hasMany(BidRequest::class);
-    }
 
     public function favoriteAds()
     {
@@ -209,5 +191,9 @@ class User extends Authenticatable
     public function ads()
     {
         return $this->hasMany(Ad::class);
+    }
+    public function latestNotifications()
+    {
+        return $this->notifications()->latest()->limit(5);
     }
 }

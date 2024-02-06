@@ -47,16 +47,16 @@
                                                     <p>{{ $company->user->ads()->count() }}</p>
                                                 </div>
                                             </li>
-                                            <li>
-                                                @if ($company->user->is_authorized)
+                                            @if ($company->user->is_authorized)
+                                                <li>
                                                     <div class="title">
                                                         <img src="{{ asset('front-end/images/compainies/check.png') }}">
                                                     </div>
                                                     <div class="content">
                                                         <p> موثق</p>
                                                     </div>
-                                                @endif
-                                            </li>
+                                                </li>
+                                            @endif
                                         </ul>
                                     </div>
                                 </div>

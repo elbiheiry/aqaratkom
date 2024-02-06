@@ -38,6 +38,10 @@ class UpdateCustomerRequest extends FormRequest
                 'unique:users,phone,' . $this->user->id,
                 'regex:' . config('regex_validation.phone'),
             ],
+            'type' =>
+            [
+                'required'
+            ],
         ];
     }
 

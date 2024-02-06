@@ -185,14 +185,14 @@
                                     إعلاناتي
                                 </a>
                             </li>
-                            <li class="nav-item" role="presentation">
+                            {{-- <li class="nav-item" role="presentation">
 
                                 <a href="{{ route('front.profile.marketRequest') }}"
                                     class="nav-link {{ request()->routeIs('front.profile.marketRequest') ? 'active' : '' }}">
                                     <img src="{{ asset('front-end/images/icons/market.svg') }}">
                                     طلبات التسويق
                                 </a>
-                            </li>
+                            </li> --}}
                             <li class="nav-item" role="presentation">
 
                                 <a href="{{ route('front.profile.licenceRequest') }}"

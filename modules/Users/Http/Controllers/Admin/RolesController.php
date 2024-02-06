@@ -13,6 +13,51 @@ use Spatie\Permission\Models\Role;
 
 class RolesController extends Controller
 {
+    public function getModules(): array
+    {
+        return [
+            "banner",
+            "customer-message",
+            "bot-question",
+            "ad",
+            "unlicensed-ad",
+            "ad-visit",
+            "ad-filter",
+            "ad-invoice",
+            "ad-license-requests-completed",
+            "ad-license-requests-pending",
+            "category",
+            "attribute",
+            "featured-category",
+            "city",
+            "coupon",
+            "media",
+            "mortgage",
+            "neighborhood",
+            "package",
+            "owner-package",
+            "marketer-package",
+            "company-package",
+            "ad-feature-package",
+            "page",
+            "seo",
+            "settings-apis",
+            "settings-contact-us",
+            "settings-app",
+            "settings-ad-feature",
+            "settings-ad-license",
+            "settings-free-package",
+            "transaction",
+            "package_bills",
+            "admin",
+            "role",
+            "owner",
+            "customer",
+            "marketer",
+            "company",
+            "customers-otps",
+        ];
+    }
     /**
      * Display a listing of the resource.
      * @return Renderable
@@ -20,7 +65,7 @@ class RolesController extends Controller
     public function index()
     {
         $roles = app(Pipeline::class)
-            ->send(Role::where('id', '>', 5))
+            ->send(Role::where('id', '>', 6))
             ->through([
                 Search::class,
             ])
@@ -36,8 +81,9 @@ class RolesController extends Controller
      */
     public function create()
     {
-        $permissions = Permission::select(['id', 'name'])->get();
-        return view('users::roles.create', compact('permissions'));
+        $permissions = Permission::select(['id', 'name'])->get()->keyBy('name')->toArray();
+        $modules = $this->getModules();
+        return view('users::roles.create', compact('permissions', 'modules'));
     }
 
     /**
@@ -61,8 +107,9 @@ class RolesController extends Controller
     public function edit(Role $role)
     {
         $role->load('permissions');
-        $permissions = Permission::select(['id', 'name'])->get();
-        return view('users::roles.edit', compact('role', 'permissions'));
+        $role->formatted_permissions = $role->permissions->pluck('name', 'id')->toArray();
+        $permissions = Permission::select(['id', 'name'])->get()->keyBy('name')->toArray();
+        return view('users::roles.edit', compact('role', 'permissions', 'modules'));
     }
 
     /**

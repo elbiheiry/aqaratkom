@@ -1,7 +1,7 @@
 @extends('admin.layout.main')
 
 @section('content')
-    <div class="intro-y col-span-12 overflow-auto lg:overflow-visible">
+    <div class="intro-y col-span-12 overflow-auto ">
         <div class="col-span-12 lg:col-span-8 2xl:col-span-9">
             <!-- BEGIN: Change Password -->
             <div class="intro-y box lg:mt-5">

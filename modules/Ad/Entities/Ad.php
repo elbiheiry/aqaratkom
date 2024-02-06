@@ -17,7 +17,8 @@ use Illuminate\Support\Str;
 use Modules\Package\Enums\PackageFeatureTypeEnum;
 
 use Modules\Ad\Enums\AdAdvertiser;
-
+use Modules\Transaction\Entities\Transaction;
+use Modules\Transaction\Enums\PaymentTypeEnum;
 use Spatie\Sitemap\Contracts\Sitemapable;
 
 use Spatie\Sitemap\Tags\Url;
@@ -49,13 +50,19 @@ class Ad extends Model implements Sitemapable
         'advertiser_relation',
         'is_license_request',
         'license_number',
-        'license_cost'
+        'license_cost',
+        'nationality_id',
+        'building_number',
+        'additional_number',
+        'postal_number',
+        'ownership_data'
     ];
     protected $casts = [
         'status' => AdStatusEnum::class,
         'advertiser_relation' => AdAdvertiser::class,
         'type'  => AdTypeEnum::class,
-        'accepted_at' => 'immutable_datetime'
+        'accepted_at' => 'immutable_datetime',
+        'ownership_data' => 'array',
     ];
     public static function boot()
     {
@@ -140,7 +147,9 @@ class Ad extends Model implements Sitemapable
     }
     public function scopeStatus(Builder $query, string $status): Builder
     {
-        return $query->where('status', $status);
+        return $query->when(strlen($status), function ($builder) use ($status) {
+            $builder->where('status', $status);
+        });
     }
     public function toSitemapTag(): \Spatie\Sitemap\Tags\Url|array|string
     {
@@ -163,6 +172,34 @@ class Ad extends Model implements Sitemapable
         return $builder->whereNotNull('license_number');
     }
 
+    public function scopeOwner(Builder $builder, int $userID)
+    {
+        return $builder->where('user_id', $userID);
+    }
+    public function scopeNormalAd(Builder $builder)
+    {
+        return $builder->where('is_request', 0)
+            ->orWhere(function ($builder) {
+                $builder->where('is_license_request', true)->whereNotNull('license_number');
+            });
+    }
+    public function scopeLicensed(Builder $builder)
+    {
+        return $builder->where('is_licensed', 1);
+    }
+    public function scopeLicenseRequest(Builder $builder)
+    {
+        return $builder->where('is_request', 0)->where('is_license_request', true);
+    }
+    public function scopeAdMarketing(Builder $builder)
+    {
+        return $builder->where('is_request', 1)->where('status', AdStatusEnum::APPROVED);
+    }
+    public function licenseInvoice()
+    {
+        return $this->hasOne(Transaction::class, 'transactionable_id')
+            ->where('service_type', PaymentTypeEnum::AdvertisingLicense);
+    }
     // protected static function newFactory()
     // {
     //     return \Modules\Ad\Database\factories\AdFactory::new();

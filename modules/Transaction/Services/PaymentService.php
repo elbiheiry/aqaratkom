@@ -38,14 +38,14 @@ class PaymentService
 
         return
             \collect($response['Data']['PaymentMethods'])->filter(function ($item) {
-                return $item['PaymentCurrencyIso'] == 'SAR';
+                return $item['PaymentCurrencyIso'] == 'SAR' && $item['PaymentMethodId'] != 13;
             })->map(function ($item) {
                 return [
                     'id' => $item['PaymentMethodId'],
                     'name' => $item['PaymentMethodAr'],
                     'logo' => $item['ImageUrl'],
                 ];
-            })->toArray();
+            })->values()->toArray();
     }
     public function createLink(PaymentDTO $dto): array
     {
@@ -155,7 +155,8 @@ class PaymentService
             "Language" => "AR",
             "UserDefinedField" => $uuid,
             'MobileCountryCode' => '+966',
-            "CustomerMobile" => \str_replace('+966', $dto->customerPhone, ''),
+            "CustomerMobile" => \str_replace('+966', '', $dto->customerPhone),
+            'CustomerEmail' => $dto->customerEmail,
             // "InvoiceItems" => [
             //     [
             //         "ItemName" => $dto->paymentType,

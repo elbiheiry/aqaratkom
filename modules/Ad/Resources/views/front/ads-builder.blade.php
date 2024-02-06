@@ -3,27 +3,34 @@
         const adsContainerResults = document.querySelector("#result-ads .row");
         const adsHtml = ads
             .map((ad) => {
+                //  <a href="javascript:;" data-bs-toggle="modal" data-bs-target="#not-licensed-ad-modal"
+                // class="watch-details">
+                let adLink = "";
+                if (ad.is_licensed) {
+                    adLink = ` <a href="${ad.link}"`;
+                } else {
+                    adLink =
+                        ` <a href="javascript:;" data-bs-toggle="modal" data-bs-target="#not-licensed-ad-modal"`;
+                }
                 return `
                     <div class="col-lg-6 col-md-6" id="favorite-${ad.uuid}" data-sal-duration="700" data-sal="slide-up">
                         <div class="feat">
                             <div class="parent d-flex">
                                 <div class="photo">
-                                    <a href="${ad.link}">
+                                    ${adLink}>
                                         <img src="${ad.estate.media[0].url}" class="photo" />
                                     </a>
                                         <div class="d-flex">
-                                        <div class="verify">
-                                            <span>نشط</span>
-                                        </div>` +
+                                        ` +
                     `
-                                        <div class="verify ${ad.is_licensed?'':'unactive'}">
+                                        <div class="verify ${ad.is_licensed?'':'unactive'} ">
                                             <span>${ad.is_licensed?'مرخص':'غير مرخص'}</span>
                                         </div>` + `
                                     </div>
                                 </div>
                                 <div class="info">
                                     <p class="title">
-                                        <a href="${ad.link}">
+                                         ${adLink}>
                                             ${ad.estate.title}
                                         </a>
                                     </p>
@@ -60,7 +67,7 @@
                                     </div>
                                 </div>
                             </div>
-                            <a href="${ad.link}"
+                             ${adLink}
                                 class="watch-details">
                                 مشاهدة تفاصيل الإعلان
                                 <i class="fa-solid fa-arrow-left"></i>

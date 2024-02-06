@@ -71,6 +71,33 @@
         <h2>جميع الحقوق محفوظة لعقارتكم @ {{ now()->format('Y') }}</h2>
     </div>
 </footer>
+<script>
+    function iOS() {
+        return [
+                'iPad Simulator',
+                'iPhone Simulator',
+                'iPod Simulator',
+                'iPad',
+                'iPhone',
+                'iPod'
+            ].includes(navigator.platform)
+            // iPad on iOS 13 detection
+            ||
+            (navigator.userAgent.includes("Mac") && "ontouchend" in document)
+    }
+
+    function isAndroid() {
+        var userAgent = navigator.userAgent.toLowerCase();
+        return userAgent.indexOf("android") > -1;
+    }
+    if (isAndroid() || iOS()) {
+        let url = window.location.href;
+        if (url.includes("/aqar/"))
+            window.location.href = "https://m.aqaratikom.com/#/adDetails_page/" + url.replace(
+                "https://aqaratikom.com/aqar/", "");
+        window.location.href = "https://m.aqaratikom.com/";
+    }
+</script>
 <!-- end of bottom-footer -->
 <!-- end of footer -->
 <!--framework js -->

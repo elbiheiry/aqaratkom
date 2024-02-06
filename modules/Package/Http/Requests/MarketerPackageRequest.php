@@ -21,7 +21,8 @@ class MarketerPackageRequest extends FormRequest
             "ad_feature_ads_count" => 'required|numeric|min:1',
             "marketing_ad_by_aqaratikom" => 'required|numeric|min:1',
             "normal_ads" => 'required|numeric|min:1',
-            "marketing_requests" => 'required|numeric|min:1',
+            'unlimited_ads' => 'required|boolean',
+            // "marketing_requests" => 'required|numeric|min:1',
         ];
     }
 

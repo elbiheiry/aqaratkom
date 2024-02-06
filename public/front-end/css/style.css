@@ -717,6 +717,7 @@ datalist {
 .featured-aqars .feat .parent .info {
     width: 100%;
     position: relative;
+    word-break: break-all;
 }
 
 .featured-aqars .feat .parent .info .heart {
@@ -777,7 +778,8 @@ datalist {
 .featured-aqars .feat .parent .info .amount {
     border-radius: 5px;
     height: 22px;
-    text-align: center;
+    /* text-align: center; */
+    padding-right: 0.5rem;
     background-color: rgba(255, 136, 27, 0.09);
     line-height: 22px;
     margin-bottom: 10px;
@@ -5237,10 +5239,16 @@ input[type="email"] {
     right: 15px;
     width: 20px;
 }
+
 .filteration .search-filter .title .svg-inline--fa {
     color: #fff;
     font-size: 20px;
     position: absolute;
     left: 10px;
     display: none;
+#loadMoreBtn {
+    margin-top: 2rem;
+}
+.text-right {
+    text-align: right !important;
 }

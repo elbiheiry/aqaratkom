@@ -74,28 +74,34 @@ class AdUserController extends Controller
      */
     public function store(AdRequest $request)
     {
-        // $result = TakamolatService::createRequest(
-        //     $request->license_number,
-        //     $request->nationality_number,
-        //     $request->nationality_type == 'marketer' ? 1 : 2
-        // );
-        // if (!$result['success']) {
-        //     return \response()->json([
-        //         'message' => $result['message']
-        //     ]);
-        // }
+        $result = TakamolatService::createRequest(
+            $request->license_number,
+            $request->nationality_number,
+            $request->nationality_type == 'marketer' ? 1 : 2
+        );
+        if (!$result['success']) {
+            return \response()->json([
+                'message' => $result['message']
+            ], 400);
+        }
         // \abort_if(auth()->user()->type == 'customer', 422, __('messages.user_is_not_allowed_to_add_ad'));
         $adDto = new AdDto(
             $request->get('type'),
             $request->get('price'),
             auth()->user(),
         );
+        $adDto->setLicenseNumber($request->license_number)
+            ->setAdvertiserRelation($request->get('advertiser_relation', 'owner'))
+            ->setInstrumentNumber($request->instrument_number)
+            ->setCategoryID($request->estate['category'])
+            ->setArea($request->area)
+            // ->setAdTypeID($request->type_id)
+            ->setNationalityNumber($request->nationality_number);
         $estateDto = new EstateDto(
             [...$request->get('estate'), 'type' => 'ad'],
             $request->get('details') ?? [],
             $request->get('media'),
         );
-
         $ad = $this->adService->createOrUpdate($adDto, $estateDto);
         return new AdShowResource($ad);
     }
@@ -160,13 +166,14 @@ class AdUserController extends Controller
             $paymentService = new PaymentService();
             $package = AdFeaturePackage::find($request->get('package'));
             if ($request->has('coupon')) {
-                $coupon = Coupon::where('code', $request->coupon)->first();
+                $coupon = Coupon::where('code', $request->coupon)->where('usage', 'services')->first();
                 CouponService::validate($coupon);
             }
             $amountDto = new PaymentAmountDTO($package->price, $request->get('coupon'));
             $paymentDto = new PaymentDTO(
                 auth()->user()->name,
                 auth()->user()->phone,
+                auth()->user()->email,
                 PaymentTypeEnum::AdFeature,
                 $request->payment_method,
                 $ad,
@@ -196,6 +203,14 @@ class AdUserController extends Controller
             $request->get('price'),
             auth()->user(),
         );
+        $adDto
+            ->setAdvertiserRelation($request->get('advertiser_relation', 'owner'))
+            ->setInstrumentNumber($request->instrument_number)
+            ->setCategoryID($request->estate['category'])
+            ->setArea($request->area)
+            ->setBuildingNumber($ad->building_number)
+            ->setAdditionalNumber($ad->additional_number)
+            ->setPostalNumber($ad->postal_number);
         $estateDto = new EstateDto(
             [...$request->get('estate'), 'type' => 'ad'],
             $request->get('details') ?? [],
@@ -234,7 +249,7 @@ class AdUserController extends Controller
     {
         \abort_if($ad->user_id != auth()->id(), 404);
         \abort_if($media->estate_id != $ad->estate_id, 404);
-        if (EstateMedia::where('estate_id', $media->estate_id)->count() - 1 < 2) {
+        if (EstateMedia::where('estate_id', $media->estate_id)->where('type', 'image')->count() - 1 < 2) {
             throw new AdMediaMustBeAddedException();
         }
         $media->delete();

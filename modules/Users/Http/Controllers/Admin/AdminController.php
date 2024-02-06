@@ -37,7 +37,7 @@ class AdminController extends Controller
      */
     public function create()
     {
-        $roles = Role::select(['id', 'name'])->where('id', '>', 5)->get();
+        $roles = Role::select(['id', 'name'])->where('id', '>', 6)->get();
         return view('users::admins.create', compact('roles'));
     }
 
@@ -50,7 +50,8 @@ class AdminController extends Controller
     {
         $user = User::create($request->merge([
             'type' => 'admin',
-            'password' => Hash::make('password')
+            'phone' => fake()->phoneNumber,
+            'password' => Hash::make($request->password)
         ])->all());
 
         $user->assignRole(['admin', ...$request->get('roles')]);
@@ -64,7 +65,7 @@ class AdminController extends Controller
      */
     public function edit(User $user)
     {
-        $roles = Role::select(['id', 'name'])->where('id', '>', 5)->get();
+        $roles = Role::select(['id', 'name'])->where('id', '>', 6)->get();
         $user->load('roles');
         return view('users::admins.edit', compact('user', 'roles'));
     }
@@ -77,10 +78,11 @@ class AdminController extends Controller
      */
     public function update(UpdateAdminRequest $request, User $user)
     {
-        $user->update($request->merge([
-            'type' => 'admin',
-            // 'password' => Hash::make($request->password)
-        ])->all());
+        $data = $request->validated();
+        if ($request->has('password')) {
+            $data['password'] = Hash::make($request->password);
+        }
+        $user->update($data);
 
         if ($user) {
 

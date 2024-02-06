@@ -19,7 +19,9 @@ class CouponRequest extends FormRequest
             'value' => ['required' , 'numeric'],
             'max_use' => ['required' , 'numeric'],
             'start_at' => ['required' , 'date'],
-            'expire_at' =>['required' , 'date' , 'after:start_at']
+            'expire_at' =>['required' , 'date' , 'after:start_at'],
+            'usage' => ['required' , 'not_in:0'],
+            'commission' => ['required' , 'not_in:0']
         ];
 
         if ($this->routeIs('dashboard.coupon.store')) {
@@ -41,7 +43,9 @@ class CouponRequest extends FormRequest
             'max_use' => __('validation.attributes.coupon.max_use'),
             'start_at' => __('validation.attributes.coupon.start_at'),
             'expire_at' => __('validation.attributes.coupon.expire_at'),
-            'code' => __('validation.attributes.coupon.code')
+            'code' => __('validation.attributes.coupon.code'),
+            'usage' => __('validation.attributes.coupon.usage'),
+            'commission' => __('validation.attributes.coupon.commission'),
         ];
     }
 

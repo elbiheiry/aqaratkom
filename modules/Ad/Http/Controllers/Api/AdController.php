@@ -12,6 +12,7 @@ use Illuminate\Support\Facades\DB;
 use Modules\Ad\Entities\Ad;
 
 use Modules\Ad\Http\Requests\AdReportRequest;
+use Modules\Ad\Http\Requests\Api\AdMapFilterRequest;
 use Modules\Ad\Http\Requests\Api\AdUserFilterRequest;
 use Modules\Ad\Http\Requests\Api\AdVisitRequest;
 use Modules\Ad\Services\AdService;
@@ -45,6 +46,10 @@ class AdController extends Controller
         return AdsResource::collection($this->adService->getAll()->paginate(800));
     }
 
+    public function getMapAds(AdMapFilterRequest $request)
+    {
+        return AdsResource::collection($this->adService->getMapAds()->paginate(800));
+    }
 
     /**
      * Display a listing of ad marketing

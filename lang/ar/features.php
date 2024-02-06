@@ -4,7 +4,7 @@
 return [
     'ad_feature_count' => 'عدد الاعلانات المميزة',
     'ad_feature_ads_count' => 'عدد الايام للاعلانات المميزة',
-    'marketing_request_by_aqaratikom' => 'طلبات تسويق من قبل عقارتكم',
+    'marketing_request_by_aqaratikom' => 'طلبات ترخيص من قبل عقارتكم',
     'marketing_request_by_marketer' => 'طلبات تسويق من قبل المسوقين',
     'ads_count' => 'عدد الاعلانات العادية',
     'unlimited_ads_count' => 'عدد الاعلانات العادية غير محدودة',
@@ -14,7 +14,7 @@ return [
 
     'formatting' => [
         'ad_feature' => 'عدد الاعلانات المميزة :ads اعلان لمدة :days يوم',
-        'marketing_ad_by_aqaratikom' => 'عدد طلبات التسويق بواسطة عقاراتكم :count طلب',
+        'marketing_ad_by_aqaratikom' => 'عدد طلبات الترخيص بواسطة عقاراتكم :count طلب',
         'marketing_ad_by_marketer' => 'عدد طلبات التسويق للمسوقين :count طلب',
         'normal_ads' => 'عدد الاعلانات العادية :count اعلان',
         'unlimited_normal_ads' => 'عدد الاعلانات العادية غير محدودة',

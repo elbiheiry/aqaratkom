@@ -34,31 +34,33 @@ Route::prefix('dashboard')->name('dashboard.')
     ->middleware(['auth', 'role:admin', 'permission:manage-ads'])
     ->group(function () {
         Route::resource('ad', AdController::class);
+        Route::get('unlicensed-ad', [AdController::class, 'unlicensed'])->name('unlicensed-ad.index');
         // Route::resource('ad-market', AdMarketingController::class);
         //ad marketing routes
-        Route::get('/ad-marketing', [AdMarketingController::class, 'index'])->name('ad-marketing.index');
-        Route::get('/ad-marketing/create', [AdMarketingController::class, 'create'])->name('ad-marketing.create');
-        Route::post('/ad-marketing/store', [AdMarketingController::class, 'store'])->name('ad-marketing.store');
+        // Route::get('/ad-marketing', [AdMarketingController::class, 'index'])->name('ad-marketing.index');
+        // Route::get('/ad-marketing/create', [AdMarketingController::class, 'create'])->name('ad-marketing.create');
+        // Route::post('/ad-marketing/store', [AdMarketingController::class, 'store'])->name('ad-marketing.store');
         // Route::get('ad-requests', [AdController::class, 'requests'])->name('ad-requests.index');
         Route::resource('ad-visit', AdVisitController::class)->only(['index', 'destroy'])
             ->parameter('ad-visit', 'visit');
-        Route::resource('ad-request', AdRequestController::class)
-            ->parameter('ad-request', 'request');
-        Route::resource('ad-report', AdReportController::class)->only(['index', 'destroy'])
-            ->parameter('ad-report', 'report');
+        // Route::resource('ad-request', AdRequestController::class)
+        //     ->parameter('ad-request', 'request');
+        // Route::resource('ad-report', AdReportController::class)->only(['index', 'destroy'])
+        //     ->parameter('ad-report', 'report');
         Route::get('ad-filter-age', [AdFilterController::class, 'editAge'])->name('ad-filter-age.index');
         Route::put('ad-filter-age', [AdFilterController::class, 'updateAge'])->name('ad-filter-age.update');
         Route::resource('ad-filter', AdFilterController::class)->only(['index', 'edit', 'update'])
             ->parameter('ad-filter', 'filter');
-        Route::put('ad/{ad}/accept', [AdController::class, 'accept'])->name('ad.accept');
-        Route::put('ad/{ad}/cancel', [AdController::class, 'cancel'])->name('ad.cancel');
+        // Route::put('ad/{ad}/accept', [AdController::class, 'accept'])->name('ad.accept');
+        // Route::put('ad/{ad}/cancel', [AdController::class, 'cancel'])->name('ad.cancel');
+        Route::get('ad/{ad}/show-invoice', [AdController::class, 'showInvoice'])->name('ad-invoice.show');
+        Route::get('ad-license-requests-completed', [AdLicenseRequestsController::class, 'completed'])->name('ad-license-requests-completed.index');
+        Route::get('ad-license-requests-pending', [AdLicenseRequestsController::class, 'pending'])->name('ad-license-requests-pending.index');
+        Route::get('ad/{ad}/verify', [AdLicenseRequestsController::class, 'verify'])->name('ad.show-verify');
+        Route::put('ad/{ad}/verifyAd', [AdLicenseRequestsController::class, 'verifyAd'])->name('ad.verify');
 
-        Route::get('ad-license-requests', [AdLicenseRequestsController::class, 'index'])->name('ad-license-requests.index');
-        Route::get('ad/{ad}/verify', [AdLicenseRequestsController::class, 'verify'])->name('ad.verify');
-        Route::put('ad/{ad}/verifyAd', [AdLicenseRequestsController::class, 'verifyAd'])->name('ad.verifyAd');
-
-        Route::put('ad-request/{ad}/accept', [AdRequestController::class, 'accept'])->name('ad_request.accept');
-        Route::put('ad-request/{ad}/cancel', [AdRequestController::class, 'cancel'])->name('ad_request.cancel');
+        // Route::put('ad-request/{ad}/accept', [AdRequestController::class, 'accept'])->name('ad_request.accept');
+        // Route::put('ad-request/{ad}/cancel', [AdRequestController::class, 'cancel'])->name('ad_request.cancel');
     });
 
 Route::get('aqar', [AdsController::class, 'index'])->name('front.aqar.index');

@@ -10,8 +10,12 @@
     <div class="grid grid-cols-12 gap-6 mt-5">
 
         <div class="intro-y col-span-12 lg:col-span-6">
-
-            <form id="admin-form" action="{{ route('dashboard.ad.verifyAd', ['ad' => $model->uuid]) }}" method="POST">
+            @if (session('error'))
+                <div class="alert alert-danger" role="alert">
+                    {{ session('error') }}
+                </div>
+            @endif
+            <form id="admin-form" action="{{ route('dashboard.ad.verify', ['ad' => $model->uuid]) }}" method="POST">
                 @method('PUT')
                 @csrf
                 <div class="input-form mt-3">
@@ -27,7 +31,7 @@
                 </div>
                 <div class="input-form mt-3">
                     <label for="validation-form-101" class="form-label w-full flex flex-col sm:flex-row">
-                        {{ __('admin.advertiserId') }}
+                        {{ __('validation.attributes.national_number') }}
                         {{-- <span class="sm:ml-auto mt-1 sm:mt-0 text-xs text-slate-500">Required, at least 3 characters</span> --}}
                     </label>
                     <input id="validation-form-101" type="text" name="advertiserId" class="form-control" placeholder=""
@@ -36,9 +40,22 @@
                         <div class="pristine-error text-danger mt-2">{{ $errors->first('advertiserId') }}</div>
                     @enderror
                 </div>
+                <div class="input-form mt-3">
+                    <label for="validation-form-101" class="form-label w-full flex flex-col sm:flex-row">
+                        {{ __('validation.attributes.advertiser_relation') }}
+                        {{-- <span class="sm:ml-auto mt-1 sm:mt-0 text-xs text-slate-500">Required, at least 3 characters</span> --}}
+                    </label>
+                    <select name="idType" id="idType" class="form-control" required>
+                        <option value="1">{{ __('admin.users.marketer') }}</option>
+                        <option value="2">{{ __('admin.users.company') }}</option>
+                    </select>
+                    @error('idType')
+                        <div class="pristine-error text-danger mt-2">{{ $errors->first('idType') }}</div>
+                    @enderror
+                </div>
                 <div class="input-form">
                     <button class="btn btn-primary mt-5">
-                        {{ __('admin.search', ['attribute' => '']) }}
+                        {{ __('admin.verify_from_takamolat', ['attribute' => '']) }}
                     </button>
                 </div>
             </form> <!-- END: Validation Form -->

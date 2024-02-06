@@ -1,5 +1,9 @@
 <?php
 
+use App\DataTransferObjects\CoordinateDto;
+use App\DataTransferObjects\FCMDTO;
+use App\Helpers\FCMHelper;
+use App\Helpers\Geohash;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\TakamolatController;
 use Illuminate\Http\Request;
@@ -14,6 +18,7 @@ use Modules\Estate\DataTransferObject\EstateDto;
 use Modules\Estate\Entities\Estate;
 use Modules\Estate\Services\EstateService;
 use Illuminate\Support\Str;
+use Modules\Ad\Services\AdService;
 use Modules\Category\Entities\FeaturedCategory;
 use Modules\City\Entities\City;
 use Modules\Setting\Services\SettingsService;
@@ -167,3 +172,42 @@ Route::get('/v1/ad-relations', function () {
 });
 
 Route::post('/v1/check-estate', TakamolatController::class);
+Route::post('/v1/send-notification', function () {
+    request()->validate([
+        'mobile_token' => 'required|string|min:3|max:255',
+        'title' => 'required|string|min:3|max:255',
+        'body' => 'required|string|min:3|max:255',
+    ]);
+    $dto = new FCMDTO(
+        request()->get('title'),
+        request()->get('body'),
+        request()->get('mobile_token'),
+    );
+    return response()->json([
+        'message' => FCMHelper::sendMessage($dto),
+    ]);
+});
+Route::post('/v1/send-topic', function () {
+    request()->validate([
+        'title' => 'required|string|min:3|max:255',
+        'body' => 'required|string|min:3|max:255',
+        'topic' => 'required|string|min:3|max:255',
+    ]);
+    $dto = new FCMDTO(
+        request()->get('title'),
+        request()->get('body'),
+        null,
+        request()->get('topic'),
+    );
+    $dto = $dto->setType('topic');
+    return response()->json([
+        'message' => FCMHelper::sendTopic($dto),
+    ]);
+});
+
+Route::get('test-geohash', function () {
+    $service = new AdService();
+    $firstPoint = new CoordinateDto();
+    $secondPoint = new CoordinateDto();
+    $service->getAdsByGeoHash($firstPoint, $secondPoint);
+});

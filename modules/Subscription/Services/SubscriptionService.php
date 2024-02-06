@@ -92,13 +92,14 @@ class SubscriptionService
         $package = Package::find($request->get('package'));
         abort_if($package->user_type != auth()->user()->type, 422, __('messages.package_not_found'));
         if ($request->has('coupon')) {
-            $coupon = Coupon::where('code', $request->coupon)->first();
+            $coupon = Coupon::where('code', $request->coupon)->where('usage', 'packages')->first();
             CouponService::validate($coupon);
         }
         $amountDto = new PaymentAmountDTO($package->price, $request->coupon);
         $paymentDto = new PaymentDTO(
             auth()->user()->name,
             auth()->user()->phone,
+            auth()->user()->email,
             PaymentTypeEnum::Subscription,
             $request->payment_method,
             auth()->user(),
@@ -108,14 +109,14 @@ class SubscriptionService
         $service = new PaymentService();
         return $service->createLink($paymentDto);
     }
-    
+
     public static function getActiveSubscription(?int $userID = null): Subscription|null
     {
         if (is_null($userID))
             $userID = \auth()->id();
         return  Subscription::query()->with(['features'])->where('user_id', $userID)->status('approved')->first();
     }
-    
+
     public static function checkHasActiveSubscription()
     {
         $subscription = static::getActiveSubscription();

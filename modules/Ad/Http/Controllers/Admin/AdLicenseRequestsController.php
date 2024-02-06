@@ -40,11 +40,23 @@ class AdLicenseRequestsController extends Controller
      * Display a listing of the resource.
      * @return Renderable
      */
-    public function index(AdFilterRequest $request)
+    public function completed(AdFilterRequest $request)
     {
         $categories = Category::select(['id', 'name'])->get();
         $cities = City::select(['id', 'name'])->get();
-        $ads = $this->adService->getAdminLicenseRequestsAll()->paginate(15)->withQueryString();
+        $ads = $this->adService->getAdminLicenseRequestsAll(true)->paginate(15)->withQueryString();
+        return view('ad::ads.license_requests', compact('ads', 'categories', 'cities'));
+    }
+
+    /**
+     * Display a listing of the resource.
+     * @return Renderable
+     */
+    public function pending(AdFilterRequest $request)
+    {
+        $categories = Category::select(['id', 'name'])->get();
+        $cities = City::select(['id', 'name'])->get();
+        $ads = $this->adService->getAdminLicenseRequestsAll(false)->paginate(15)->withQueryString();
         return view('ad::ads.license_requests', compact('ads', 'categories', 'cities'));
     }
 
@@ -63,18 +75,20 @@ class AdLicenseRequestsController extends Controller
 
     public function verifyAd(AdVerifyRequest $request, Ad $ad)
     {
-        //to be used after credentials is added
-        // $service = TakamolatService::createRequest($request->licenceNumber , $request->advertiserId);
+        // to be used after credentials is added
+        $service = TakamolatService::createRequest(
+            $request->licenceNumber,
+            $request->advertiserId,
+            $request->idType == 'marketer' ? 1 : 2
+        );
 
-        $service = true;
-
-        if ($service) {
+        if ($service['success']) {
             $ad->update([
                 'is_licensed' => 1,
                 'license_number' => $request->licenceNumber,
             ]);
+            return success_update('ad.index');
         }
-
-        return success_update('ad.index');
+        return redirect()->back()->with('error', $service['message']);
     }
 }

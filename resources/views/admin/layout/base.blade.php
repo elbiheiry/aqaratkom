@@ -62,19 +62,19 @@ License: You must have a valid license purchased only from themeforest(the above
     <style>
         @font-face {
             font-family: Shamel;
-            src: url('/assets/fonts/FFShamelFamily-SemiRoundBold.ttf');
+            src: url('/assets/Tajawal/Tajawal-Bold.ttf');
             font-weight: bold;
         }
 
         @font-face {
             font-family: Shamel;
-            src: url('/assets/fonts/FFShamelFamily-SemiRoundMedium.ttf');
+            src: url('/assets/Tajawal/Tajawal-Medium.ttf');
             font-weight: 500;
         }
 
         @font-face {
             font-family: Shamel;
-            src: url('/assets/fonts/FFShamelFamily-SemiRoundLight.ttf');
+            src: url('/assets/Tajawal/Tajawal-Light.ttf');
             font-weight: 300;
         }
 

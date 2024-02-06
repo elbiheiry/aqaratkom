@@ -161,8 +161,10 @@ if (!function_exists('generate_uuid')) {
     }
 }
 if (!function_exists('get_contact_number')) {
-    function get_contact_number(User $user)
+    function get_contact_number(?User $user = null)
     {
+        if (is_null($user))
+            return ' ';
         if (!auth('sanctum')->check() && request()->is('api/*'))
             return ' ';
         // if ($user->type == 'customer' || $user->type == 'admin') {
@@ -256,5 +258,11 @@ if (!function_exists('format_mortgages_features')) {
             ];
         }
         return $features;
+    }
+}
+if (!function_exists('has_permissions')) {
+    function has_permissions(...$permissions)
+    {
+        return auth()->user()->hasAnyPermission($permissions) || auth()->user()->hasRole('super-admin');
     }
 }

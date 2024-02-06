@@ -23,7 +23,8 @@ class AuthUserResource extends JsonResource
     public function toArray($request)
     {
         // $activeSubscription = SubscriptionService::getActiveSubscription();
-
+        $subscription =
+            SubscriptionService::getActiveSubscription();
 
         $data =  [
             'id' => $this->uuid,
@@ -38,22 +39,24 @@ class AuthUserResource extends JsonResource
             // 'subscription' => $activeSubscription ? new SubscriptionShowResource($activeSubscription) : null,
             // 'license_price' => SettingsService::getSingle('ad_license', 'ad-license-price')['value'],
             // 'free_ads' => $this->free_ads,
-            'is_subscribed' => false,
-            'subscription' =>  null,
-            'license_price' => 0,
+            'is_subscribed' => !is_null($subscription),
+            'subscription' =>  !is_null($subscription) ? new SubscriptionShowResource($subscription) : null,
+            // 'license_price' => 0,
+            'license_price' => SettingsService::getSingle('ad_license', 'ad-license-price')['value'],
             'free_ads' => $this->free_ads,
             'is_authorized' => $this->is_authorized,
+            'unread_notifications' => $this->unreadNotifications()->count(),
         ];
         if ($this->type == 'marketer') {
             $data['advertisement_number'] = $this->marketerProfile->advertisement_number;
             $data['qr_code'] = Storage::disk('marketers')->url($this->marketerProfile->qr_code);
-            // $data['license_price'] = SettingsService::getSingle('ad_license', 'ad-license-marketer-price')['value'];
-            $data['license_price'] = 0;
+            $data['license_price'] = SettingsService::getSingle('ad_license', 'ad-license-marketer-price')['value'];
+            // $data['license_price'] = 0;
         }
         if ($this->type == 'company') {
             $data['company_profile'] = new CompanyShowResource($this->companyProfile);
-            // $data['license_price'] = SettingsService::getSingle('ad_license', 'ad-license-company-price')['value'];
-            $data['license_price'] = 0;
+            $data['license_price'] = SettingsService::getSingle('ad_license', 'ad-license-company-price')['value'];
+            // $data['license_price'] = 0;
         }
 
         return $data;

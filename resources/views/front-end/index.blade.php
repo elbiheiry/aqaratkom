@@ -117,13 +117,13 @@
                     </a>
                 </div>
                 @auth
-                    <div class="col-md-6">
+                    {{--  <div class="col-md-6">
                         @if (auth()->user()->type != 'marketer')
                             <a href="#" data-bs-toggle="modal" data-bs-target="#marketRequest">
                             @else
                                 <a href="{{ route('front.marketing-requests.index') }}">
                         @endif
-                        <div class="service">
+                         <div class="service">
                             <div class="parent">
                                 <div class="right">
                                     <div class="photo">
@@ -141,7 +141,7 @@
                         </div>
                         </a>
 
-                    </div>
+                    </div> --}}
                 @endauth
                 <!-- Modal -->
                 <div class="modal fade" id="marketRequest" tabindex="-1" aria-labelledby="exampleModalLabel"
@@ -232,9 +232,16 @@
                         <div class="feat">
                             <div class="parent d-flex">
                                 <div class="photo">
-                                    <a href="{{ route('front.aqar.show', ['ad' => $ad->uuid]) }}">
-                                        <img src="{{ asset($ad->estate->images->first()->url) }}" class="photo" />
-                                    </a>
+                                    @if ($ad->is_licensed)
+                                        <a href="{{ route('front.aqar.show', ['ad' => $ad->uuid]) }}">
+                                            <img src="{{ asset($ad->estate->images->first()->url) }}" class="photo" />
+                                        </a>
+                                    @else
+                                        <a href="javascript:;" data-bs-toggle="modal"
+                                            data-bs-target="#not-licensed-ad-modal">
+                                            <img src="{{ asset($ad->estate->images->first()->url) }}" class="photo" />
+                                        </a>
+                                    @endif
                                     <div class="d-flex">
 
                                         <div class="verify ">
@@ -254,9 +261,16 @@
                                 </div>
                                 <div class="info">
                                     <p class="title">
-                                        <a href="{{ route('front.aqar.show', ['ad' => $ad->uuid]) }}">
-                                            {{ $ad->estate->title }}
-                                        </a>
+                                        @if ($ad->is_licensed)
+                                            <a href="{{ route('front.aqar.show', ['ad' => $ad->uuid]) }}">
+                                                {{ $ad->estate->title }}
+                                            </a>
+                                        @else
+                                            <a href="javascript:;" data-bs-toggle="modal"
+                                                data-bs-target="#not-licensed-ad-modal">
+                                                {{ $ad->estate->title }}
+                                            </a>
+                                        @endif
                                     </p>
                                     <p class="sub-title">{{ $ad->estate->address }}</p>
                                     <div class="row">
@@ -295,10 +309,18 @@
 
 
                             </div>
-                            <a href="{{ route('front.aqar.show', ['ad' => $ad->uuid]) }}" class="watch-details">
-                                مشاهدة تفاصيل الإعلان
-                                <i class="fa-solid fa-arrow-left"></i>
-                            </a>
+                            @if ($ad->is_licensed)
+                                <a href="{{ route('front.aqar.show', ['ad' => $ad->uuid]) }}" class="watch-details">
+                                    مشاهدة تفاصيل الإعلان
+                                    <i class="fa-solid fa-arrow-left"></i>
+                                </a>
+                            @else
+                                <a href="javascript:;" data-bs-toggle="modal" data-bs-target="#not-licensed-ad-modal"
+                                    class="watch-details">
+                                    مشاهدة تفاصيل الإعلان
+                                    <i class="fa-solid fa-arrow-left"></i>
+                                </a>
+                            @endif
                         </div>
                     </div>
                 @endforeach
@@ -336,6 +358,7 @@
             </div>
         </div>
     </section>
+    @include('partials.not-licensed-ads');
     <!--end of download app -->
 @endsection
 @push('custom-script')

@@ -34,5 +34,24 @@ return [
         'estate.age'                => 'required|numeric|min:0|max:100',
         'estate.is_furniture'       => 'required|boolean',
         'estate.bedroom'           => 'required|numeric|min:0|max:50',
-    ]
+    ],
+    'filter_validation_rules' => [
+        'type'          => 'sometimes|string|in:rent,sell',
+        'prices'        => 'sometimes|array|size:2',
+        'prices.0'      => 'numeric|lt:prices.1',
+        'prices.1'      => 'numeric|gt:prices.0',
+        'age'           => 'sometimes|array|size:2',
+        'age.0'         => 'numeric|lt:age.1',
+        'age.1'         => 'numeric|gt:age.0',
+        'bedroom'        => 'sometimes|array|min:1',
+        'area'        => 'sometimes|array|size:2',
+        'area.0'      => 'numeric|lt:area.1',
+        'area.1'      => 'numeric|gt:area.0',
+        'category'      => 'sometimes|numeric|exists:categories,id',
+        'category_array'      => 'sometimes|array',
+        'category_array.*'      => 'sometimes|numeric|exists:categories,id',
+        'city'          => 'sometimes|numeric|exists:cities,id',
+        'neighborhood'  => 'sometimes|numeric|exists:neighborhoods,id',
+
+    ],
 ];

@@ -36,8 +36,7 @@
 
     <div class="input-form mt-3 mt-3">
         <label for="type" class="form-label">{{ __('admin.ad_type.main') }}</label>
-        <select data-placeholder="اختر" name="type" class="tom-select w-full" id="type" required>
-            <option></option>
+        <select name="type" class="form-control" id="type" required>
             <option value="sell"{{ isset($model) ? ($model->type->value == 'sell' ? 'selected' : '') : '' }}>
                 {{ __('admin.ad_type.sell') }}
             </option>
@@ -116,8 +115,7 @@
 
 <div class="mt-3">
     <label for="category-select" class="form-label">{{ __('validation.attributes.category') }}</label>
-    <select data-placeholder="اختر" name="estate[category]" class="tom-select w-full" id="category-select">
-        <option value=""></option>
+    <select name="estate[category]" class="form-control" id="category-select">
         @foreach ($categories as $category)
             <option value="{{ $category->id }}" data-check="{{ $category->is_building }}"
                 @isset($model){{ $model->estate->category_id == $category->id ? 'selected' : '' }}@endisset>
@@ -130,7 +128,7 @@
 </div>
 <div class="mt-3">
     <label for="city-select" class="form-label">{{ __('validation.attributes.city') }}</label>
-    <select data-placeholder="اختر" name="estate[city]" class="tom-select w-full" id="city-select">
+    <select data-placeholder="اختر" name="estate[city]" class="form-control" id="city-select">
         <option value=""></option>
         @foreach ($cities as $city)
             <option value="{{ $city->id }}"
@@ -143,11 +141,35 @@
     @enderror
 </div>
 
+
 <div class="mt-3 hidden" id="neighborhood">
 
 </div>
 
-
+<div class="mt-3">
+    <label for="category-select" class="form-label">{{ __('validation.attributes.advertiser_relation') }}</label>
+    <select name="advertiser_relation" class="form-control" id="category-select">
+        @foreach (['marketer', 'owner', 'agent'] as $relation)
+            <option value="{{ $relation }}"
+                @isset($model){{ $model->advertiser_relation == $relation ? 'selected' : '' }}@endisset>
+                {{ __('admin.advertiser_relation')[$relation] }}</option>
+        @endforeach
+    </select>
+    @error('advertiser_relation')
+        <div class="pristine-error text-danger mt-2">{{ $errors->first('advertiser_relation') }}</div>
+    @enderror
+</div>
+<div class="input-form mt-3">
+    <label for="validation-form-1" class="form-label w-full flex flex-col sm:flex-row">
+        {{ __('validation.attributes.instrument_number') }}
+        {{-- <span class="sm:ml-auto mt-1 sm:mt-0 text-xs text-slate-500">Required, at least 3 characters</span> --}}
+    </label>
+    <input id="validation-form-1" type="number" name="instrument_number" class="form-control" placeholder=""
+        min="1" value="{{ isset($model) ? $model->instrument_number : old('instrument_number') }}" required>
+    @error('instrument_number')
+        <div class="pristine-error text-danger mt-2">{{ $errors->first('instrument_number') }}</div>
+    @enderror
+</div>
 <input type="hidden" name="is_building" id="is_building" />
 @if (isset($model) && $model->estate->is_building)
     <div class="input-form mt-3 " id="bedroom-input">
@@ -252,8 +274,7 @@
                     <label for="city-select" class="form-label"> {{ $detail->attribute->name }}</label>
                     <input type="hidden" name="details[{{ $key }}][attribute]"
                         value="{{ $detail->attribute->id }}" />
-                    <select data-placeholder="اختر" name="details[{{ $key }}][value]"
-                        class="tom-select w-full">
+                    <select data-placeholder="اختر" name="details[{{ $key }}][value]" class="form-control">
 
                         @foreach ($detail->attribute->values as $value)
                             <option value="{{ $value->id }}"

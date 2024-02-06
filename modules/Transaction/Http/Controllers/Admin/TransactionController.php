@@ -6,6 +6,7 @@ use App\Exports\TransactionsExport;
 use Illuminate\Contracts\Support\Renderable;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
+use Illuminate\Support\Facades\Http;
 use Modules\Transaction\Entities\Transaction;
 
 class TransactionController extends Controller
@@ -26,66 +27,6 @@ class TransactionController extends Controller
             ->paginate(15);
         return view('transaction::index', \compact('transactions'));
     }
-
-    /**
-     * Show the form for creating a new resource.
-     * @return Renderable
-     */
-    public function create()
-    {
-        return view('transaction::create');
-    }
-
-    /**
-     * Store a newly created resource in storage.
-     * @param Request $request
-     * @return Renderable
-     */
-    public function store(Request $request)
-    {
-        //
-    }
-
-    /**
-     * Show the specified resource.
-     * @param int $id
-     * @return Renderable
-     */
-    public function show($id)
-    {
-        return view('transaction::show');
-    }
-
-    /**
-     * Show the form for editing the specified resource.
-     * @param int $id
-     * @return Renderable
-     */
-    public function edit($id)
-    {
-        return view('transaction::edit');
-    }
-
-    /**
-     * Update the specified resource in storage.
-     * @param Request $request
-     * @param int $id
-     * @return Renderable
-     */
-    public function update(Request $request, $id)
-    {
-        //
-    }
-
-    /**
-     * Remove the specified resource from storage.
-     * @param int $id
-     * @return Renderable
-     */
-    public function destroy($id)
-    {
-        //
-    }
     public function exportExcel()
     {
         return (new TransactionsExport(
@@ -93,5 +34,45 @@ class TransactionController extends Controller
             request()->get('status'),
             request()->get('date'),
         ))->download('transactions_' . now()->toDateString() . '.xlsx');
+    }
+
+
+    public function getPackageBills()
+    {
+        $transactions = Transaction::query()
+            ->search(request()->get('search'))
+            ->statusFilter(request()->get('status'))
+            ->dateRange(request()->get('date'))
+            ->where('service_type' , 'subscription')
+            ->latest()
+            ->paginate(15);
+        return view('transaction::package_bills', compact('transactions'));
+    }
+
+    public function getServiceBills()
+    {
+        $transactions = Transaction::query()
+            ->search(request()->get('search'))
+            ->statusFilter(request()->get('status'))
+            ->dateRange(request()->get('date'))
+            ->where('service_type' , '!=' , 'subscription')
+            ->latest()
+            ->paginate(15);
+
+        return view('transaction::package_bills', compact('transactions'));
+    }
+
+    public function showPackageBills(Transaction $transaction)
+    {
+        return view('transaction::print', compact('transaction'));
+    }
+
+    public function editPackageBills(Transaction $transaction)
+    {
+        return view('transaction::package_bills_edit', compact('transaction'));
+    }
+
+    public function updatePackageBills($id, Request $request)
+    {
     }
 }

@@ -21,6 +21,8 @@ use Modules\Estate\DataTransferObject\EstateDto;
 use Modules\Estate\Services\EstateService;
 use Modules\Media\DataTransferObject\MediaDto;
 use Modules\Media\Services\MediaService;
+use Modules\Transaction\Entities\Transaction;
+use Modules\Transaction\Enums\PaymentTypeEnum;
 
 class AdController extends Controller
 {
@@ -48,11 +50,31 @@ class AdController extends Controller
         return view('ad::ads.index', compact('ads', 'categories', 'cities'));
     }
 
+    /**
+     * Display a listing of the resource.
+     * @return Renderable
+     */
+    public function unlicensed(AdFilterRequest $request)
+    {
+        $categories = Category::select(['id', 'name'])->get();
+        $cities = City::select(['id', 'name'])->get();
+        $ads = $this->adService->getUnlicensedAdminAll()->paginate(15)->withQueryString();
+        return view('ad::ads.index', compact('ads', 'categories', 'cities'));
+    }
+
     public function show(Ad $ad)
     {
         $this->adService->loadRelations($ad);
         $ad->details = EstateService::formatDetails($ad->estate);
-        return view('ad::ads.show', compact('ad'));
+
+        $coordinate = new CoordinateDto(
+            latName: "estate[lat]",
+            longName: "estate[long]",
+            lat: $ad->estate->lat,
+            long: $ad->estate->long,
+        );
+
+        return view('ad::ads.show', compact('ad', 'coordinate'));
     }
 
     /**
@@ -97,6 +119,16 @@ class AdController extends Controller
             $media,
         );
         $adDto = new AdDto($request->get('type'), $request->get('price'), auth()->user());
+        /**
+         * request()->get('instrument_number')
+         * request()->get('advertiser_relation', 'owner')
+         * request()->get('license_number')
+         */
+        $adDto->setAdvertiserRelation($request->get('advertiser_relation', 'owner'))
+            ->setInstrumentNumber($request->instrument_number)
+            ->setCategoryID($request->estate['category'])
+            ->setArea($request->area);
+
         $ad = $this->adService->createOrUpdate($adDto, $estateDto);
         $this->adService->accept($ad);
         return \success_add('ad.index');
@@ -141,6 +173,10 @@ class AdController extends Controller
     {
 
         $adDto = new AdDto($request->get('type'), $request->get('price'), $ad->owner);
+        $adDto->setAdvertiserRelation($request->get('advertiser_relation', 'owner'))
+            ->setInstrumentNumber($request->instrument_number)
+            ->setCategoryID($request->estate['category'])
+            ->setArea($request->area);
         $estateDto = new EstateDto(
             $request->get('estate'),
             $request->get('details') ?? [],
@@ -173,5 +209,12 @@ class AdController extends Controller
     {
         $this->adService->cancel($ad);
         return success_update('ad.index');
+    }
+    public function showInvoice(Ad $ad)
+    {
+        $transaction = Transaction::where('transactionable_id', $ad->id)
+            ->where('service_type', PaymentTypeEnum::AdvertisingLicense)
+            ->firstOrFail();
+        return view('transaction::print', compact('transaction'));
     }
 }

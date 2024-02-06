@@ -36,7 +36,7 @@
             <button onclick="reset()" class="btn btn-danger shadow-md mr-2">{{ __('admin.clear') }}</button>
             <div class="w-full sm:w-auto mt-3 sm:mt-0 sm:ml-auto md:ml-0 mr-2">
                 <a class=" flex items-center btn btn-primary"
-                    href="{{ route('dashboard.transaction.export-excel', \request()->all()) }}">
+                    href="{{ route('dashboard.transaction.export', \request()->all()) }}">
 
                     {{ __('admin.export') }}
                 </a>
@@ -44,7 +44,7 @@
             {{--  --}}
         </div>
         <!-- BEGIN: Data List -->
-        <div class="intro-y col-span-12 overflow-auto lg:overflow-visible">
+        <div class="intro-y col-span-12 overflow-auto ">
             <table class="table table-report -mt-2">
                 <thead>
                     <tr>

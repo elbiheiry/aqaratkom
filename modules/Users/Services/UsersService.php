@@ -5,9 +5,12 @@ namespace Modules\Users\Services;
 
 use Illuminate\Pipeline\Pipeline;
 use Modules\Auth\Entities\User;
-use Modules\Estate\Filters\Search;
+use Modules\Users\Filters\AccountSearch;
+use Modules\Users\Filters\BlockSearch;
 use Modules\Users\Filters\EmailSearch;
+use Modules\Users\Filters\IDSearch;
 use Modules\Users\Filters\PhoneSearch;
+use Modules\Users\Filters\Search;
 use Spatie\Permission\Models\Role;
 
 class UsersService
@@ -21,9 +24,9 @@ class UsersService
         return app(Pipeline::class)
             ->send($this->prepareQuery($roleName))
             ->through([
-                EmailSearch::class,
-                PhoneSearch::class,
                 Search::class,
+                AccountSearch::class,
+                BlockSearch::class
             ])
             ->thenReturn()
             ->latest();
@@ -34,19 +37,19 @@ class UsersService
     }
     public function getOwners()
     {
-        return $this->get('owner')->paginate(15);
+        return $this->get('owner')->paginate(15)->appends(request()->all());
     }
     public function getCustomers()
     {
-        return $this->get('customer')->paginate(15);
+        return $this->get('customer')->paginate(15)->appends(request()->all());
     }
     public function getCompanies()
     {
-        return $this->get('company')->with('companyProfile')->paginate(15);
+        return $this->get('company')->with('companyProfile')->paginate(15)->appends(request()->all());
     }
     public function getMarketers()
     {
-        return $this->get('marketer')->paginate(15);
+        return $this->get('marketer')->paginate(15)->appends(request()->all());
     }
 
     private function prepareQuery(string $roleName)

@@ -34,15 +34,27 @@ class AdRequest extends FormRequest
             'price'             => 'required|numeric|min:1',
             'type'              => 'required|string|in:rent,sell',
             'type_id'           => 'required|numeric|exists:ad_types,id',
-            // 'is_license_request' => 'required|boolean',
-            'instrument_number' => 'nullable|numeric',
-            'advertiser_relation' => 'nullable|string|in:owner,agent,marketer',
-            // 'license_number' => 'required|numeric|min:0',
-            // 'nationality_type' => 'required|in:marketer,company',
-            // 'nationality_number' => 'required|numeric|min:0',
-            // 'license_number' => [Rule::requiredIf(function () {
-            //     return \in_array('ad', \request()->segments()) !== false;
-            // }), 'numeric'],
+
+            'instrument_number' => 'required|numeric',
+
+            'nationality_type' => [
+                Rule::requiredIf(function () {
+                    return \in_array('ad', \request()->segments()) !== false;
+                }), 'string', 'in:marketer,company'
+            ],
+            'nationality_number' => ['required', 'numeric', 'min:1'],
+            'license_number' => [Rule::requiredIf(function () {
+                return \in_array('ad', \request()->segments()) !== false;
+            }), 'numeric'],
+            'building_number' => [Rule::requiredIf(function () {
+                return \in_array('ad', \request()->segments()) === false;
+            }), 'numeric'],
+            'additional_number' => [Rule::requiredIf(function () {
+                return \in_array('ad', \request()->segments()) === false;
+            }), 'numeric'],
+            'postal_number' => [Rule::requiredIf(function () {
+                return \in_array('ad', \request()->segments()) === false;
+            }), 'numeric'],
         ];
     }
 

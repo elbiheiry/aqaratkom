@@ -13,6 +13,12 @@ class OwnerPackageService
     {
         return Package::type('owner')->paginate();
     }
+
+    public function getUserPackage($userId)
+    {
+        return Package::type('owner')->paginate();
+    }
+
     public function getAttributes()
     {
         return
@@ -25,22 +31,22 @@ class OwnerPackageService
                     'title' => __('features.marketing_request_by_aqaratikom'),
                     'type' => PackageFeatureTypeEnum::MarketingAdByAqaratikom->value,
                 ],
-                [
-                    'title' => __('features.marketing_request_by_marketer'),
-                    'type' => PackageFeatureTypeEnum::MarketingAdByMarketer->value,
-                ],
+                // [
+                //     'title' => __('features.marketing_request_by_marketer'),
+                //     'type' => PackageFeatureTypeEnum::MarketingAdByMarketer->value,
+                // ],
                 [
                     'title' => __('features.ads_count'),
                     'type' => PackageFeatureTypeEnum::NormalAds->value,
                 ],
-                [
-                    'title' => __('features.ad_request_count'),
-                    'type' => PackageFeatureTypeEnum::AdRequest->value,
-                ],
-                [
-                    'title' => __('features.contact_marketers_count'),
-                    'type' => PackageFeatureTypeEnum::ContactMarketers->value,
-                ],
+                // [
+                //     'title' => __('features.ad_request_count'),
+                //     'type' => PackageFeatureTypeEnum::AdRequest->value,
+                // ],
+                // [
+                //     'title' => __('features.contact_marketers_count'),
+                //     'type' => PackageFeatureTypeEnum::ContactMarketers->value,
+                // ],
             ];
     }
     public function create(array $data)
@@ -71,7 +77,7 @@ class OwnerPackageService
     }
     private function addFeatures(Package $package, array $features)
     {
-        $package->features()->createMany([
+        $formattedFeatures = [
             [
                 'title' => __('features.ad_feature_count'),
                 'type' => PackageFeatureTypeEnum::AdFeature->value,
@@ -88,34 +94,32 @@ class OwnerPackageService
                 ],
             ],
             [
-                'title' => __('features.marketing_request_by_marketer'),
-                'type' => PackageFeatureTypeEnum::MarketingAdByMarketer->value,
-                'value' => [
-                    'count' => $features['marketing_ad_by_marketer'],
-                ],
-            ],
-            [
                 'title' => __('features.ads_count'),
                 'type' => PackageFeatureTypeEnum::NormalAds->value,
                 'value' => [
                     'count' => $features['normal_ads'],
                 ],
             ],
-            [
-                'title' => __('features.ad_request_count'),
-                'type' => PackageFeatureTypeEnum::AdRequest->value,
+        ];
+        if ($features['unlimited_ads'] == 1) {
+            $formattedFeatures[] = [
+                'title' => __('features.unlimited_ads_count'),
+                'type' => PackageFeatureTypeEnum::UnlimitedNormalAds->value,
                 'value' => [
-                    'count' => $features['ad_request'],
+                    'count' => 0,
                 ],
-            ],
-            [
-                'title' => __('features.contact_marketers_count'),
-                'type' => PackageFeatureTypeEnum::ContactMarketers->value,
+            ];
+        } else {
+            $formattedFeatures[] = [
+                'title' => __('features.ads_count'),
+                'type' => PackageFeatureTypeEnum::NormalAds->value,
                 'value' => [
-                    'count' => $features['contact_marketers'],
+                    'count' => $features['normal_ads'],
                 ],
-            ],
-        ]);
+            ];
+        }
+
+        $package->features()->createMany($formattedFeatures);
         cache()->forget('owner-packages');
     }
 }

@@ -11,7 +11,10 @@ class Search
     {
         if (request()->has('search')) {
             $search = request()->get('search');
-            return $next($request)->where('name', 'like', "%$search%");
+            return $next($request)->where('name', 'like', "%".$search."%")
+                                ->orWhere('phone', 'like', "%".$search."%")
+                                ->orWhere('email', 'like', "%".$search."%")
+                                ->orWhere('id',$search);
         }
         return $next($request);
     }

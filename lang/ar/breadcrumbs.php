@@ -28,7 +28,7 @@ return [
     'owner-package'               => 'باقات ملاك العقار',
     'marketer-package'               => 'باقات المسوقين',
     'company-package'               => 'باقات الشركات',
-    'customer'              => 'عملاء',
+    'customer'              => 'الباحث عن عقار',
     'owner'              => 'ملاك العقار',
     'marketer'              => 'مسوق عقاري',
     'company'               => 'شركة عقارية',
@@ -48,4 +48,8 @@ return [
     'ad-marketing' => 'طلبات التسويق',
     'ad-license-requests' => 'طلبات ترخيص الاعلانات',
     'mortgage' => 'التمويل العقاري',
+    'ad-license-requests-completed' => 'طلبات ترخيص المكتملة',
+    'ad-license-requests-pending' => 'طلبات ترخيص القيد الانتظار',
+    'package_bills' => 'فواتير الباقات',
+    'service_bills' => 'فواتير الخدمات',
 ];

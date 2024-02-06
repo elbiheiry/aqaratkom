@@ -17,6 +17,6 @@ class NoActiveSubscriptionException extends Exception
     {
         if (request()->is('api/*'))
             return response(["message" => __('messages.subscription_is_not_active')], Response::HTTP_BAD_REQUEST);
-        return redirect()->route('front.profile.subscription.show');
+        return redirect()->route('front.profile.packages');
     }
 }

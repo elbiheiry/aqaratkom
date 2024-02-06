@@ -30,10 +30,10 @@ class MarketerPackageService
                     'title' => __('features.ads_count'),
                     'type' => PackageFeatureTypeEnum::NormalAds->value,
                 ],
-                [
-                    'title' => __('features.marketing_requests'),
-                    'type' => PackageFeatureTypeEnum::ContactMarketingRequests->value,
-                ],
+                // [
+                //     'title' => __('features.marketing_requests'),
+                //     'type' => PackageFeatureTypeEnum::ContactMarketingRequests->value,
+                // ],
 
             ];
     }
@@ -65,7 +65,8 @@ class MarketerPackageService
     }
     private function addFeatures(Package $package, array $features)
     {
-        $package->features()->createMany([
+        // unlimited_ads
+        $formattedFeatures = [
             [
                 'title' => __('features.ad_feature_count'),
                 'type' => PackageFeatureTypeEnum::AdFeature->value,
@@ -81,23 +82,26 @@ class MarketerPackageService
                     'count' => $features['marketing_ad_by_aqaratikom'],
                 ],
             ],
-
-            [
+        ];
+        if ($features['unlimited_ads'] == 1) {
+            $formattedFeatures[] = [
+                'title' => __('features.unlimited_ads_count'),
+                'type' => PackageFeatureTypeEnum::UnlimitedNormalAds->value,
+                'value' => [
+                    'count' => 0,
+                ],
+            ];
+        } else {
+            $formattedFeatures[] = [
                 'title' => __('features.ads_count'),
                 'type' => PackageFeatureTypeEnum::NormalAds->value,
                 'value' => [
                     'count' => $features['normal_ads'],
                 ],
-            ],
+            ];
+        }
 
-            [
-                'title' => __('features.contact_marketers_count'),
-                'type' => PackageFeatureTypeEnum::ContactMarketingRequests->value,
-                'value' => [
-                    'count' => $features['marketing_requests'],
-                ],
-            ],
-        ]);
+        $package->features()->createMany($formattedFeatures);
         cache()->forget('marketer-packages');
     }
 }

@@ -1,6 +1,11 @@
 @extends('admin.layout.base')
 @push('stylesStack')
     <link href="https://cdn.jsdelivr.net/npm/tom-select@2.2.2/dist/css/tom-select.css" rel="stylesheet">
+    <style>
+        .ts-control {
+            overflow: unset !important;
+        }
+    </style>
 @endpush
 @section('body')
 
@@ -74,7 +79,25 @@
             });
         </script>
         <!-- Twitter conversion tracking base code -->
+        <script src="https://js.pusher.com/8.2.0/pusher.min.js"></script>
+        <script>
+            // Enable pusher logging - don't include this in production
+            Pusher.logToConsole = true;
 
+            var pusher = new Pusher('b17a36730bcb343ca48f', {
+                cluster: 'eu'
+            });
+            var channel = pusher.subscribe("AdminNotificationChannel");
+            channel.bind("AdminNotificationEvent", function(data) {
+                console.log(data);
+                document.getElementById("notification_message").innerHTML = data.message;
+                document.getElementById("pusher-notification-toggle").click();
+            });
+
+            function copyToClipboard(content) {
+                navigator.clipboard.writeText(content);
+            }
+        </script>
         <!-- End Twitter conversion tracking base code -->
         <!-- End Twitter conversion tracking event code -->
         @yield('script')

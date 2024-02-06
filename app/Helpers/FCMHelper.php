@@ -62,14 +62,14 @@ class FCMHelper
             ],
         ])->json();
     }
-    public static function sendTopic(FCMDTO $dto)
+    public static function sendTopic(FCMDTO $dto, string $userType)
     {
         $oauthToken = static::configureClient();
         AddNotificationsToUsersJob::dispatch(new \Modules\Notification\DataTransferObjects\NotificationDto(
             $dto->getNotification()['title'],
             $dto->getNotification()['body'],
             'Modules\Notification\Notifications\SendTopicNotification',
-        ))->onQueue('notifications');
+        ), $userType)->onQueue('notifications');
         return Http::acceptJson()->withHeaders([
             'Authorization' => 'Bearer ' . $oauthToken
         ])->post(BASE_URL, [

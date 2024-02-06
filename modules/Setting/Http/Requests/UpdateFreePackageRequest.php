@@ -15,6 +15,8 @@ class UpdateFreePackageRequest extends FormRequest
     {
         return [
             'ads-count' => 'required|numeric|min:1',
+            'ads-marketer-count' => 'required|numeric|min:1',
+            'ads-company-count' => 'required|numeric|min:1',
         ];
     }
 
