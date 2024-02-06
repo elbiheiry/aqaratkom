@@ -46,7 +46,7 @@ class AdLicenseService
         return
             $this->baseUserAdQuery()
             ->where('is_license_request', true)
-            ->normalAd()
+            // ->normalAd()
             ->owner($userID)
             ->licenseStatus($status)
             ->status('approved')
