@@ -36,15 +36,23 @@ class UpdateAdminRequest extends FormRequest
                 'unique:users,email,' . $this->user->id
             ],
 
-            'phone' =>
-            [
-                'required',
-                'string',
-                'unique:users,phone,' . $this->user->id,
-                'regex:' . config('regex_validation.phone'),
-            ],
+            // 'phone' =>
+            // [
+            //     'required',
+            //     'string',
+            //     'unique:users,phone,' . $this->user->id,
+            //     'regex:' . config('regex_validation.phone'),
+            // ],
             'roles' => 'required|array',
-            'roles.*' => 'required|numeric'
+            'roles.*' => 'required|numeric',
+            'password' =>
+            [
+                'nullable',
+                'string',
+                'min:3',
+                'max:120',
+
+            ]
             // 'password' =>
             // [
             //     'nullable',
