@@ -23,7 +23,6 @@
                         <th class="text-center whitespace-nowrap">{{ __('validation.attributes.image') }}</th>
                         <th class="text-center whitespace-nowrap">{{ __('validation.attributes.name') }}</th>
                         <th class="text-center whitespace-nowrap">{{ __('validation.attributes.email') }}</th>
-                        <th class="text-center whitespace-nowrap">{{ __('validation.attributes.phone') }}</th>
                         <th class="text-center whitespace-nowrap">{{ __('admin.actions') }}</th>
                     </tr>
                 </thead>
@@ -48,11 +47,7 @@
                                     {{ $admin->email }}
                                 </div>
                             </td>
-                            <td class="w-40">
-                                <div class="flex items-center justify-center">
-                                    {{ $admin->phone }}
-                                </div>
-                            </td>
+
                             <td class="table-report__action w-56">
                                 <div class="flex justify-center items-center">
                                     @can('edit_admin')

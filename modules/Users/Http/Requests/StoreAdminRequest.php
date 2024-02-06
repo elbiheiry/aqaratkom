@@ -33,25 +33,23 @@ class StoreAdminRequest extends FormRequest
                 'unique:users,email'
             ],
 
-            'phone' =>
-            [
-                'required',
-                'string',
-                'unique:users,phone',
-                'regex:' . config('regex_validation.phone'),
-            ],
-            'roles' => 'required|array',
-            'roles.*' => 'required|numeric'
-            // 'password' =>
+            // 'phone' =>
             // [
             //     'required',
             //     'string',
-            //     'max:120',
-            //     Password::min(8)
-            //         ->letters()
-            //         ->mixedCase()
-            //         ->numbers()
-            // ]
+            //     'unique:users,phone',
+            //     'regex:' . config('regex_validation.phone'),
+            // ],
+            'roles' => 'required|array',
+            'roles.*' => 'required|numeric',
+            'password' =>
+            [
+                'required',
+                'string',
+                'min:3',
+                'max:120',
+
+            ]
         ];
     }
 
