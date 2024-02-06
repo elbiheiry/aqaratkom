@@ -20,6 +20,8 @@ use Modules\Ad\Entities\AdRequest;
 use Modules\Ad\Enums\AdStatusEnum;
 use Modules\Ad\Traits\BaseUserAdQuery;
 use Modules\Ad\Traits\FeaturedUserAds;
+use Modules\Ad\Transformers\AdClusterResource;
+use Modules\Ad\Transformers\AdsResource;
 use Modules\Coupon\Entities\Coupon;
 use Modules\Coupon\Services\CouponService;
 use Modules\Estate\Sort\Age as SortAge;
@@ -652,6 +654,7 @@ class AdService
 
         $geohashes = [$geohash, $geohash2, $geohash3, $geohash4];
         //find first repeated characters
+
         $repeatedString = '';
         for ($i = 0; $i < 12; $i++) {
             if (
@@ -663,6 +666,82 @@ class AdService
                 $repeatedString .= $geohash[$i];
             }
         }
-        dd($repeatedString);
+        // select count(id), left(geo_hash,2) as cluster_id from estates where city_id=58 GROUP by cluster_id ;
+        $query = Ad::query()
+
+            ->join('estates', 'estates.id', '=', 'ads.estate_id')
+            ->where('status', AdStatusEnum::APPROVED)
+
+            ->where(function ($query) {
+                $query->where(function ($query) {
+                    $query->where('is_request', 0)
+                        ->where('is_licensed', false);
+                })->orWhere(function ($query) {
+                    $query->where('is_request', 0)
+                        ->where('is_licensed', true)
+                        ->whereNotNull('license_number');
+                });
+            });
+
+        $adResults = app(Pipeline::class)
+            ->send($query)
+            ->through([
+                Age::class,
+                Area::class,
+                Bedroom::class,
+                Category::class,
+                City::class,
+                Furniture::class,
+                Neighborhood::class,
+                Prices::class,
+                Type::class,
+                Search::class,
+                Price::class,
+                Map::class,
+                CompanyFilter::class,
+                MarketerFilter::class,
+            ])
+            ->thenReturn();
+        $cloneQuery = clone $query;
+        $adResults = $query
+            ->selectRaw('count(ads.id) as count, left(geo_hash,' . (strlen($repeatedString) + 1) . ') as cluster_id')
+            ->groupBy('cluster_id')
+            ->get();
+        $clusters = $adResults->filter(fn ($cluster) => $cluster->count > 4);
+        $lessThanFour = $adResults->filter(fn ($cluster) => $cluster->count <= 4)->pluck('cluster_id')->toArray();
+        // dd($lessThanFour);
+        $center = request()->get('center');
+        $lat = $center['lat'];
+        $long = $center['long'];
+        $formattedLessThanFor = implode(', ', $lessThanFour);
+
+        $cloneQuery = $cloneQuery
+            ->select(['estate_id', 'uuid', 'ads.type', 'views', 'accepted_at', 'price', 'user_id', 'is_dependable', 'is_featured', 'ad_type_id', 'instrument_number', 'advertiser_relation', 'is_request', 'is_licensed', 'status'])
+            ->selectRaw("ACOS(SIN(RADIANS(lat))*SIN(RADIANS($lat))+COS(RADIANS(lat))*COS(RADIANS($lat))*COS(RADIANS(estates.long)-RADIANS($long)))*6380 as distance")
+            ->with([
+                'estate' => fn ($query) => $query->select(['id', 'city_id', 'category_id', 'area', 'title', 'address', 'lat', 'long', 'bedroom']),
+                'estate.images' => fn ($query) => $query->select(['estate_id', 'url', 'storage_location', 'type']),
+                'estate.category' => fn ($query) => $query->select(['id', 'name']),
+                'estate.city' => fn ($query) => $query->select(['id', 'name']),
+                'owner' => fn ($query) => $query->select(['id', 'phone', 'name', 'phone', 'type']),
+            ])
+            ->orderByDesc('ads.is_licensed')
+            ->orderByDesc('ads.is_featured')
+
+            ->orderBy('distance')
+            ->whereRaw('left(`geo_hash`,' . (strlen($repeatedString) + 1) . ') in (' . substr(str_repeat(', ?', count($lessThanFour)), 2) . ')', $lessThanFour);
+        $ads = app(Pipeline::class)
+            ->send($cloneQuery)
+            ->through([
+                SortAge::class,
+                SortArea::class,
+                Recent::class,
+            ])
+            ->thenReturn()
+            ->get();
+        return [
+            'ads' => AdsResource::collection($ads),
+            'clusters' => AdClusterResource::collection($clusters)
+        ];
     }
 }
