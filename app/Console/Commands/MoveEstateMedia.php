@@ -30,7 +30,7 @@ class MoveEstateMedia extends Command
      */
     public function handle()
     {
-        Estate::select(['id'])->with(['media'])->chunk(100, function ($estates) {
+        Estate::select(['id'])->with(['media'])->chunk(10, function ($estates) {
             UploadMediaJob::dispatch($estates)->onQueue('upload-media');
         });
         return Command::SUCCESS;
