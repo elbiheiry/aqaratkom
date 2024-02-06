@@ -763,7 +763,8 @@ datalist {
     text-overflow: ellipsis;
     white-space: nowrap;
     overflow: hidden;
-    width: 100px;
+    width: 220px;
+    display: inline-block;
 }
 
 .featured-aqars .feat .parent .sub-title {
@@ -2274,8 +2275,10 @@ datalist {
 }
 
 .modal-content {
-    border-radius: 33px;
+    border-radius: 18px;
     border: 0px;
+    width: 462px;
+    margin: auto;
 }
 
 .modal-dialog {
@@ -4594,7 +4597,7 @@ input[type="email"] {
 
 .header-certified h2 {
     font-size: 20px;
-    color: #ccc;
+    color: #000;
     padding-top: 20px;
 }
 
@@ -4610,10 +4613,11 @@ input[type="email"] {
     border-radius: 10px;
     height: 50px;
     color: var(--secondary-color);
-    font-size: 18px;
+    font-size: 17px;
     font-weight: bold;
     margin-top: 25px;
     width: 100%;
+    line-height: 50px;
 }
 
 .modal-cerified {
@@ -4640,8 +4644,7 @@ input[type="email"] {
 .myProfile .addAdsData .nav-pills .nav-link {
     box-shadow: 0px 3px 6px #00000029;
     border-radius: 7px;
-    border-top-right-radius: 0px;
-    border-bottom-right-radius: 0px;
+
     background-color: #fff;
     color: #000;
     font-size: 16px;
