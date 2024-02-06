@@ -205,9 +205,17 @@ Route::post('/v1/send-topic', function () {
     ]);
 });
 
-Route::get('test-geohash', function () {
+
+
+Route::post('v1/test-geohash', function () {
     $service = new AdService();
-    $firstPoint = new CoordinateDto();
-    $secondPoint = new CoordinateDto();
-    $service->getAdsByGeoHash($firstPoint, $secondPoint);
+    $coordinate = new CoordinateDto(
+        lat: request()->get('second_point')['lat'],
+        long: request()->get('second_point')['long'],
+    );
+    $secondCoordinate = new CoordinateDto(
+        lat: request()->get('north_point')['lat'],
+        long: request()->get('north_point')['long'],
+    );
+    return $service->getAdsByGeoHash($coordinate, $secondCoordinate);
 });
