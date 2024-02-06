@@ -159,7 +159,6 @@
   }
 
   .navbar .actions .dropdown {
-
     margin-top: 15px;
   }
 
@@ -225,7 +224,7 @@
     padding-bottom: 20px;
   }
 
-  .myProfile .editPersonalData input[type='submit'] {
+  .myProfile .editPersonalData input[type="submit"] {
     display: table;
     margin: auto;
   }
@@ -304,6 +303,7 @@
 
   .filteration .aqar-photo img {
     width: 100%;
+    display: none;
   }
 
   .pagination .row {
@@ -491,7 +491,15 @@
   .filteration .search-filter {
     overflow: hidden;
   }
-
+  .parent-choosing-hide {
+    display: none;
+  }
+  .filteration .search-filter {
+    padding-bottom: 0px;
+  }
+  .filteration .search-filter .title .svg-inline--fa {
+    display: block;
+  }
 }
 
 @media (max-width: 405px) {
@@ -658,7 +666,6 @@
   .topSelectSearch .showMap a {
     display: table;
     margin: auto;
-
   }
 
   .topSelectSearch .detectCountry .search {

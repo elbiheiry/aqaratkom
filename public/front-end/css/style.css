@@ -764,7 +764,8 @@ datalist {
     text-overflow: ellipsis;
     white-space: nowrap;
     overflow: hidden;
-    width: 100px;
+    width: 220px;
+    display: inline-block;
 }
 
 .featured-aqars .feat .parent .sub-title {
@@ -1218,28 +1219,19 @@ datalist {
     border-radius: 25px;
 }
 
-.select2-container--default
-    .select2-selection--single
-    .select2-selection__arrow
-    b {
+.select2-container--default .select2-selection--single .select2-selection__arrow b {
     position: relative !important;
     border: 0px !important;
 }
 
-.select2-container--default
-    .select2-selection--single
-    .select2-selection__arrow
-    b::before {
+.select2-container--default .select2-selection--single .select2-selection__arrow b::before {
     position: absolute;
     display: inline-block;
     font-family: "Font Awesome 6 Free";
     content: "\f078";
 }
 
-.select2-container--default.select2-container--open
-    .select2-selection--single
-    .select2-selection__arrow
-    b::before {
+.select2-container--default.select2-container--open .select2-selection--single .select2-selection__arrow b::before {
     position: absolute;
     display: inline-block;
     font-family: "Font Awesome 6 Free";
@@ -1255,8 +1247,7 @@ datalist {
     color: #000;
 }
 
-.select2-container--default
-    .select2-results__option--highlighted[aria-selected] {
+.select2-container--default .select2-results__option--highlighted[aria-selected] {
     background-color: #ebebeb;
     color: #000;
 }
@@ -1325,6 +1316,7 @@ datalist {
     text-align: center;
     padding-top: 15px;
     padding-bottom: 15px;
+    position: relative;
 }
 
 .filteration .search-filter .title p {
@@ -2163,13 +2155,7 @@ datalist {
     }
 }
 
-.wizard-section
-    .wizard-fieldset
-    .my_account
-    .right-account
-    .tax
-    ul
-    li:last-of-type {
+.wizard-section .wizard-fieldset .my_account .right-account .tax ul li:last-of-type {
     border-bottom: 0px;
 }
 
@@ -2291,8 +2277,10 @@ datalist {
 }
 
 .modal-content {
-    border-radius: 33px;
+    border-radius: 18px;
     border: 0px;
+    width: 462px;
+    margin: auto;
 }
 
 .modal-dialog {
@@ -3172,11 +3160,7 @@ datalist {
     position: relative;
 }
 
-.upFilter
-    .select2-container--default
-    .select2-selection--single
-    .select2-selection__arrow
-    b::before {
+.upFilter .select2-container--default .select2-selection--single .select2-selection__arrow b::before {
     display: none;
 }
 
@@ -4615,7 +4599,7 @@ input[type="email"] {
 
 .header-certified h2 {
     font-size: 20px;
-    color: #ccc;
+    color: #000;
     padding-top: 20px;
 }
 
@@ -4631,10 +4615,11 @@ input[type="email"] {
     border-radius: 10px;
     height: 50px;
     color: var(--secondary-color);
-    font-size: 18px;
+    font-size: 17px;
     font-weight: bold;
     margin-top: 25px;
     width: 100%;
+    line-height: 50px;
 }
 
 .modal-cerified {
@@ -4661,8 +4646,7 @@ input[type="email"] {
 .myProfile .addAdsData .nav-pills .nav-link {
     box-shadow: 0px 3px 6px #00000029;
     border-radius: 7px;
-    border-top-right-radius: 0px;
-    border-bottom-right-radius: 0px;
+
     background-color: #fff;
     color: #000;
     font-size: 16px;
@@ -5255,6 +5239,13 @@ input[type="email"] {
     right: 15px;
     width: 20px;
 }
+
+.filteration .search-filter .title .svg-inline--fa {
+    color: #fff;
+    font-size: 20px;
+    position: absolute;
+    left: 10px;
+    display: none;
 #loadMoreBtn {
     margin-top: 2rem;
 }
