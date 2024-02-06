@@ -73,5 +73,7 @@ class AdLicenseStoreRequest extends FormRequest
                 'type_id' => 4
             ]);
         }
+        str_contains($this->phone, '+966') ?: $this->phone = '+966' . $this->phone;
+        $this->merge(['phone' => $this->phone]);
     }
 }
