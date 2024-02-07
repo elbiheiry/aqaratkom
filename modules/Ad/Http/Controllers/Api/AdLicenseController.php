@@ -50,7 +50,13 @@ class AdLicenseController extends Controller
      */
     public function index(AdLicenseRequest $request)
     {
-
+        if (auth()->user()->isisCompanyBranch()) {
+            return
+                AdsResource::collection(
+                    $this->adService
+                        ->getCompanyBranchLicenseAdRequests(auth()->id(), $request->get('status'), 1)
+                );
+        }
         return
             AdsResource::collection(
                 $this->adService

@@ -204,4 +204,12 @@ class User extends Authenticatable
     {
         return $this->hasMany(User::class, 'main_account_id');
     }
+    public function mainAccount()
+    {
+        return $this->belongsTo(User::class, 'main_account_id');
+    }
+    public function isCompanyBranch()
+    {
+        return $this->type === 'company_branch';
+    }
 }
