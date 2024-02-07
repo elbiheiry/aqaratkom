@@ -93,4 +93,8 @@ return [
     'new_mortgage_request_is_added' => 'تم اضافة طلب تمويل بواسطة :name',
     'license_is_used_before' => 'عفوا لن تتمكن من استخدام هذه الرخصةلانشاء الاعلان، حيث تم استخدامها من قبل في اعلان آخر. يرجى استعمال رخصة أخرى او التحدث للدعم الفني',
     'exceeded_branches_count' => 'لقد تجاوزت الحد الأقصى لعدد الفروع المسموح به',
+    'you_are_not_customer' => 'لا يمكنك الترقية لمالك عقار',
+    'you_cannot_upgrade_to_marketer' => 'لا يمكنك الترقية لمسوق عقاري',
+    'you_cannot_upgrade_to_company' => 'لا يمكنك الترقية لشركة عقارية',
+
 ];
