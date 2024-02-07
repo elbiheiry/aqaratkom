@@ -741,7 +741,7 @@ class AdService
                 Recent::class,
             ])
             ->thenReturn()
-            ->get();
+            ->paginate();
         return [
             'ads' => AdsResource::collection($ads),
             'clusters' => AdClusterResource::collection($clusters)
