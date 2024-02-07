@@ -474,6 +474,21 @@ class AdService
             ->thenReturn()
             ->paginate(15);
     }
+    public function getCompanyBranchAds(int $companyBranchID, string $status)
+    {
+        return app(Pipeline::class)
+            ->send(
+                $this->baseUserAdQuery()
+                    ->join('company_branch_ads', 'company_branch_ads.ad_id', '=', 'ads.id')
+                    ->where('company_branch_ads.company_branch_id', $companyBranchID)
+                    ->normalAd()
+                    ->status($status)
+                    ->orderByDesc('ads.id')
+            )
+            ->through($this->getUserBaseFilters())
+            ->thenReturn()
+            ->paginate(15);
+    }
 
     public function getUserUnlicensedAds(int $userID)
     {
@@ -510,9 +525,13 @@ class AdService
     }
 
 
-    public function getUserLicenseAdRequests(int $userID, string $status, bool $licensed = true)
+    public function getUserLicenseAdRequests(int $userID, string $status)
     {
         return (new AdLicenseService)->getUserLicense($userID, $status);
+    }
+    public function getCompanyBranchLicenseAdRequests(int $branchID, string $status)
+    {
+        return (new AdLicenseService)->getCompanyBranchLicense($branchID, $status);
     }
     public function getUserLicensedAds(int $userID, string $status)
     {
@@ -710,8 +729,8 @@ class AdService
             ->selectRaw('count(ads.id) as count, left(geo_hash,' . (strlen($repeatedString) + 1) . ') as cluster_id')
             ->groupBy('cluster_id')
             ->get();
-        $clusters = $adResults->filter(fn ($cluster) => $cluster->count > 4);
-        $lessThanFour = $adResults->filter(fn ($cluster) => $cluster->count <= 4)->pluck('cluster_id')->toArray();
+        $clusters = $adResults->filter(fn ($cluster) => $cluster->count > 10);
+        $lessThanFour = $adResults->filter(fn ($cluster) => $cluster->count <= 10)->pluck('cluster_id')->toArray();
         // dd($lessThanFour);
         $center = request()->get('center');
         $lat = $center['lat'];
@@ -731,8 +750,8 @@ class AdService
             ->orderByDesc('ads.is_licensed')
             ->orderByDesc('ads.is_featured')
             ->orderBy('distance');
-        if (count($lessThanFour)) {
-            $countLevels = strlen($repeatedString);
+        $countLevels = strlen($repeatedString);
+        if (count($lessThanFour) && $countLevels < 7) {
             $geoHashLevels = $countLevels + 3;
             if ($geoHashLevels < 7)
                 $cloneQuery = $cloneQuery->whereRaw('left(`geo_hash`,' . $geoHashLevels . ') in (' . $formattedLessThanFor . ')', $lessThanFour);

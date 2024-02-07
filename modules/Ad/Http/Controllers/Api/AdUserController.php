@@ -47,7 +47,12 @@ class AdUserController extends Controller
      */
     public function index(AdFilterRequest $request)
     {
-
+        if (auth()->user()->isisCompanyBranch()) {
+            return AdsResource::collection(
+                $this->adService
+                    ->getCompanyBranchAds(auth()->id(), $request->get('status'), 0)
+            );
+        }
         return AdsResource::collection(
             $this->adService
                 ->getUserAds(auth()->id(), $request->get('status'), 0)

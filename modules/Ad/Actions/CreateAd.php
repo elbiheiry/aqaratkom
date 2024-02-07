@@ -3,6 +3,7 @@
 namespace Modules\Ad\Actions;
 
 use App\Events\AdminNotification;
+use Illuminate\Support\Facades\DB;
 use Modules\Ad\DataTransferObject\AdDto;
 use Modules\Ad\Entities\Ad;
 use Modules\Estate\DataTransferObject\EstateDto;
@@ -34,6 +35,12 @@ class CreateAd
                 ...$adDto->toArray()
             ]
         );
+        if ($owner->isCompanyBranch()) {
+            DB::table('company_branch_ads')->insert([
+                'company_branch_id' => $owner->id,
+                'ad_id' => $ad->id
+            ]);
+        }
         // $ad->status = 'pending';
         $ad->views = 0;
         if ($owner->free_ads != 0) {

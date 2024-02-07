@@ -49,6 +49,10 @@ class AdDto
             'additional_number' => $this->additionalNumber,
             'postal_number' => $this->postalNumber,
         ];
+        if ($this->owner->type == 'company_branch') {
+            $data['owner_name'] = $this->owner->mainAccount->name;
+            $data['user_id'] = $this->owner->mainAccount->id;
+        }
         if ($this->nationalityNumber)
             $data['nationality_id'] = $this->nationalityNumber;
         if (\strpos(\request()->url(), 'license-ad-request') !== false || \strpos(\request()->url(), 'ad-market') !== false) {
