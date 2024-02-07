@@ -52,5 +52,6 @@ return [
     'ad-license-requests-pending' => 'طلبات ترخيص القيد الانتظار',
     'package_bills' => 'فواتير الباقات',
     'service_bills' => 'فواتير الخدمات',
-    'unlicensed-ad' => 'الاعلانات الغير مرخصة'
+    'unlicensed-ad' => 'الإعلانات الغير مرخصة'
 ];
+

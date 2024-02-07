@@ -17,95 +17,208 @@
         <!-- BEGIN: Data List -->
 
     </div>
+    <div class="intro-y box px-5 pt-5 mt-5">
+        <div class="flex flex-col lg:flex-row border-b border-slate-200/60 dark:border-darkmode-400 pb-5 -mx-5">
+            <div class="flex flex-1 px-5 items-center justify-center lg:justify-start">
+                <div class="w-20 h-20 sm:w-24 sm:h-24 flex-none lg:w-32 lg:h-32 image-fit relative">
+                    <img class="rounded-full" src="{{ $ad?->owner?->formattedProfile }}">
+                </div>
+                <div class="ml-5">
+                    <div class="w-24 sm:w-40 truncate sm:whitespace-normal font-medium text-lg">{{ $ad?->owner?->name }}
+                    </div>
+                    <div class="text-slate-500">{{ $ad?->owner?->email }}</div>
+                    <div class="text-slate-500"># {{ $ad?->owner?->id }}</div>
+                </div>
+            </div>
+            <div
+                class="mt-6 lg:mt-0 flex-1 px-5 border-l border-r border-slate-200/60 dark:border-darkmode-400 border-t lg:border-t-0 pt-5 lg:pt-0">
+                {{-- <div class="font-medium text-center lg:text-left lg:mt-3">بيانات التواصل</div> --}}
+                <div class="flex flex-col justify-center items-center lg:items-start mt-4">
+                    <div class="truncate sm:whitespace-normal flex items-center">
+                        {{ $ad?->owner?->email }} <i data-feather="mail" class="w-4 h-4 mr-2"></i>
+                    </div>
+                    <div class="truncate sm:whitespace-normal flex items-center mt-3">
+                        {{ $ad?->owner?->phone }} <i data-feather="phone" class="w-4 h-4 mr-2"></i>
+                    </div>
+                    @if ($ad?->owner?->nationality_id)
+                        <div class="truncate sm:whitespace-normal flex items-center mt-3">
+                            {{ $ad?->owner?->nationality_id }} <i data-feather="credit-card" class="w-4 h-4 mr-2"></i>
+                        </div>
+                    @endif
+
+                </div>
+            </div>
+
+            <div
+                class="mt-6 lg:mt-0 flex-1 px-5 border-l border-r border-slate-200/60 dark:border-darkmode-400 border-t lg:border-t-0 pt-5 lg:pt-0">
+                {{-- <div class="font-medium text-center lg:text-left lg:mt-3">بيانات التواصل</div> --}}
+                <div class="flex flex-col justify-center items-center lg:items-start mt-4">
+                    <div class="truncate sm:whitespace-normal flex items-center">
+                        {{ $ad?->owner?->created_at->format('d/m/Y h:i') }} <i data-feather="calendar"
+                            class="w-4 h-4 mr-2"></i>
+                    </div>
+                    <div class="truncate sm:whitespace-normal flex items-center mt-3">
+                        {{ $ad?->owner?->is_authorized ? __('admin.is_authorized') : __('admin.not_authorized') }}
+                        <i data-feather="{{ $ad?->owner?->is_authorized ? 'user-check' : 'user-x' }}"
+                            class="w-4 h-4 mr-2"></i>
+                    </div>
+                    <div class="truncate sm:whitespace-normal flex items-center mt-3">
+                        {{ __('admin.block_status')[$ad?->owner?->is_blocked] }}
+                        <i data-feather="{{ $ad?->owner?->is_blocked ? 'user-x' : 'user-check' }}"
+                            class="w-4 h-4 mr-2"></i>
+                    </div>
+                    <div class="truncate sm:whitespace-normal flex items-center mt-3">
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
     <div class="intro-y grid grid-cols-11 gap-5 mt-5"
         style="display: grid;grid-template-columns: repeat(11, minmax(0, 1fr));">
         <div class="col-span-12 lg:col-span-4 2xl:col-span-3">
-            <div class="box p-5 rounded-md">
+            <div class="box p-5 rounded-md mt-5">
                 <div class="flex items-center border-b border-slate-200/60 dark:border-darkmode-400 pb-5 mb-5">
-                    <div class="font-medium text-base truncate">صاحب الاعلان</div>
-
+                    <div class="font-medium text-base truncate">حالة {{ $ad->is_license_request ? 'الطلب' : 'الاعلان' }}
+                    </div>
                 </div>
-
-                <div class="flex items-center mt-3" onclick="copyToClipboard('{{ $ad->owner_name }}')"> <svg
-                        xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
-                        stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
-                        icon-name="user" data-lucide="user" class="lucide lucide-user w-4 h-4 text-slate-500 mr-2">
-                        <path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"></path>
-                        <circle cx="12" cy="7" r="4"></circle>
-                    </svg> {{ __('validation.attributes.name') }}:
-                    <a href="#" class="underline decoration-dotted ml-1">{{ $ad->owner_name }}</a>
-                </div>
-                <div class="flex items-center mt-3" onclick="copyToClipboard('{{ $ad->owner?->email }}')"> <svg
-                        xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
-                        stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
-                        icon-name="user" data-lucide="user" class="lucide lucide-user w-4 h-4 text-slate-500 mr-2">
-                        <path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"></path>
-                        <circle cx="12" cy="7" r="4"></circle>
-                    </svg> {{ __('validation.attributes.email') }}:
-                    <a href="#" class="underline decoration-dotted ml-1">{{ $ad->owner?->email }}</a>
-                </div>
-
-                <div class="flex items-center mt-3" onclick="copyToClipboard('{{ $ad->owner_phone }}')"> <svg
-                        xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
-                        stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
-                        icon-name="calendar" data-lucide="calendar"
+                <div class="flex items-center mt-3"> <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24"
+                        viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round" icon-name="calendar" data-lucide="calendar"
                         class="lucide lucide-calendar w-4 h-4 text-slate-500 mr-2">
-                        <rect x="3" y="4" width="18" height="18" rx="2" ry="2">
-                        </rect>
+                        <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
                         <line x1="16" y1="2" x2="16" y2="6"></line>
                         <line x1="8" y1="2" x2="8" y2="6"></line>
                         <line x1="3" y1="10" x2="21" y2="10"></line>
-                    </svg> {{ __('validation.attributes.phone') }}: {{ $ad->owner_phone }} </div>
-                <div class="flex items-center mt-3" onclick="copyToClipboard('{{ $ad->owner?->nationality_id }}')"> <svg
-                        xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
-                        stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
-                        icon-name="user" data-lucide="user" class="lucide lucide-user w-4 h-4 text-slate-500 mr-2">
-                        <path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"></path>
-                        <circle cx="12" cy="7" r="4"></circle>
-                    </svg> {{ __('validation.attributes.nationality_id') }}:
-                    <a href="#" class="underline decoration-dotted ml-1">{{ $ad->owner?->nationality_id }}</a>
+                    </svg> {{ __('admin.status') }}: <span
+                        class="bg-success/20 text-success rounded px-2 ml-1">{{ $ad->is_licensed == 1 ? __('admin.licensed') : __('admin.not_licensed') }}</span>
                 </div>
             </div>
-            @if ($ad->is_license_request && $ad->is_licensed)
-                <div class="box p-5 rounded-md  mt-5">
+            @if (!$ad->is_license_request)
+                <div class="box p-5 rounded-md mt-5">
+
                     <div class="flex items-center border-b border-slate-200/60 dark:border-darkmode-400 pb-5 mb-5">
-                        <div class="font-medium text-base truncate">بيانات الملكية</div>
+                        <div class="font-medium text-base truncate">حالة التميز</div>
                     </div>
-                    <div class="flex items-center mt-3">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
-                            fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-                            stroke-linejoin="round" icon-name="map-pin" data-lucide="map-pin"
-                            class="lucide lucide-map-pin w-4 h-4 text-slate-500 mr-2">
-                            <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"></path>
-                            <circle cx="12" cy="10" r="3"></circle>
-                        </svg> تاريخ نشر الطلب: {{ $ad->accepted_at->format('d-m-Y') }}
+
+                    <div class="flex items-center mt-3"> <svg xmlns="http://www.w3.org/2000/svg" width="24"
+                            height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                            stroke-linecap="round" stroke-linejoin="round" icon-name="user" data-lucide="user"
+                            class="lucide lucide-user w-4 h-4 text-slate-500 mr-2">
+                            <path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"></path>
+                            <circle cx="12" cy="7" r="4"></circle>
+                        </svg> {{ $ad->is_featured == 1 ? 'مميز' : 'غير مميز' }}
                     </div>
-                    <div class="flex items-center mt-3" onclick="copyToClipboard('{{ $ad->nationality_id }}')"> <svg
+                    @if ($ad->is_featured == 1)
+                        <div class="flex items-center mt-3"> <svg xmlns="http://www.w3.org/2000/svg" width="24"
+                                height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                stroke-linecap="round" stroke-linejoin="round" icon-name="calendar"
+                                data-lucide="calendar" class="lucide lucide-calendar w-4 h-4 text-slate-500 mr-2">
+                                <rect x="3" y="4" width="18" height="18" rx="2" ry="2">
+                                </rect>
+                                <line x1="16" y1="2" x2="16" y2="6"></line>
+                                <line x1="8" y1="2" x2="8" y2="6"></line>
+                                <line x1="3" y1="10" x2="21" y2="10"></line>
+                            </svg> مدة التميز :
+                            {{ \Carbon\Carbon::parse($ad->featured_expires_at)->diffInDays(\Carbon\Carbon::parse($ad->featured_at)) }}
+                            يوم
+                        </div>
+                    @endif
+                </div>
+            @endif
+            @if ($ad->ownership_data != null)
+                <div class="box p-5 rounded-md mt-5">
+
+                    <div class="flex items-center border-b border-slate-200/60 dark:border-darkmode-400 pb-5 mb-5">
+                        <div class="font-medium text-base truncate"> بيانات الملكية</div>
+                    </div>
+                    <div class="flex items-center mt-3"
+                        onclick="copyToClipboard('{{ $ad->ownership_data['nationality_id'] }}')"> <svg
                             xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
                             fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-                            stroke-linejoin="round" icon-name="map-pin" data-lucide="map-pin"
-                            class="lucide lucide-map-pin w-4 h-4 text-slate-500 mr-2">
-                            <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"></path>
-                            <circle cx="12" cy="10" r="3"></circle>
-                        </svg> {{ __('validation.attributes.nationality_id') }}: {{ $ad->nationality_id }}
+                            stroke-linejoin="round" icon-name="user" data-lucide="user"
+                            class="lucide lucide-user w-4 h-4 text-slate-500 mr-2">
+                            <path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"></path>
+                            <circle cx="12" cy="7" r="4"></circle>
+                        </svg> <a href="#"
+                            class="underline decoration-dotted ml-1">{{ __('admin.ownership.nationality_id') }}:
+                            {{ $ad->ownership_data['nationality_id'] }}</a>
                     </div>
-                    <div class="flex items-center mt-3" onclick="copyToClipboard('{{ $ad->instrument_number }}')"> <svg
+                    <div class="flex items-center mt-3"
+                        onclick="copyToClipboard('{{ $ad->ownership_data['instrument_number'] }}')"> <svg
                             xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
                             fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-                            stroke-linejoin="round" icon-name="map-pin" data-lucide="map-pin"
-                            class="lucide lucide-map-pin w-4 h-4 text-slate-500 mr-2">
-                            <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"></path>
-                            <circle cx="12" cy="10" r="3"></circle>
-                        </svg> {{ __('validation.attributes.instrument_number') }}: {{ $ad->instrument_number }}
+                            stroke-linejoin="round" icon-name="user" data-lucide="user"
+                            class="lucide lucide-user w-4 h-4 text-slate-500 mr-2">
+                            <path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"></path>
+                            <circle cx="12" cy="7" r="4"></circle>
+                        </svg> <a href="#"
+                            class="underline decoration-dotted ml-1">{{ __('admin.ownership.instrument_number') }}:
+                            {{ $ad->ownership_data['instrument_number'] }}</a>
                     </div>
-                    <div class="flex items-center mt-3">
+                    <div class="flex items-center mt-3"
+                        onclick="copyToClipboard('{{ $ad->ownership_data['birthday'] }}')">
                         <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
                             fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-                            stroke-linejoin="round" icon-name="map-pin" data-lucide="map-pin"
-                            class="lucide lucide-map-pin w-4 h-4 text-slate-500 mr-2">
-                            <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"></path>
-                            <circle cx="12" cy="10" r="3"></circle>
-                        </svg> حالة الطلب: {{ $ad->is_licensed ? 'مرخص' : 'غير مرخص' }}
+                            stroke-linejoin="round" icon-name="user" data-lucide="user"
+                            class="lucide lucide-user w-4 h-4 text-slate-500 mr-2">
+                            <path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"></path>
+                            <circle cx="12" cy="7" r="4"></circle>
+                        </svg> <a href="#"
+                            class="underline decoration-dotted ml-1">{{ __('admin.ownership.birthday') }}:
+                            {{ $ad->ownership_data['birthday'] }}</a>
+                    </div>
+                    <div class="flex items-center mt-3" onclick="copyToClipboard('{{ $ad->ownership_data['phone'] }}')">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+                            fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                            stroke-linejoin="round" icon-name="user" data-lucide="user"
+                            class="lucide lucide-user w-4 h-4 text-slate-500 mr-2">
+                            <path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"></path>
+                            <circle cx="12" cy="7" r="4"></circle>
+                        </svg> <a href="#"
+                            class="underline decoration-dotted ml-1">{{ __('admin.ownership.phone') }}:
+                            {{ $ad->ownership_data['phone'] }}</a>
+                    </div>
+
+                    @if ($ad->ownership_data['type'] == 'multi_owners')
+                        <div class="flex items-center mt-3"
+                            onclick="copyToClipboard('{{ $ad->ownership_data['other_id'] }}')">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+                                fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                stroke-linejoin="round" icon-name="user" data-lucide="user"
+                                class="lucide lucide-user w-4 h-4 text-slate-500 mr-2">
+                                <path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"></path>
+                                <circle cx="12" cy="7" r="4"></circle>
+                            </svg> <a href="#"
+                                class="underline decoration-dotted ml-1">{{ __('admin.ownership.other_id') }}:
+                                {{ $ad->ownership_data['other_id'] }}</a>
+                        </div>
+                    @endif
+                    @if ($ad->ownership_data['type'] == 'company')
+                        <div class="flex items-center mt-3"
+                            onclick="copyToClipboard('{{ $ad->ownership_data['other_id'] }}')">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+                                fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                stroke-linejoin="round" icon-name="user" data-lucide="user"
+                                class="lucide lucide-user w-4 h-4 text-slate-500 mr-2">
+                                <path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"></path>
+                                <circle cx="12" cy="7" r="4"></circle>
+                            </svg> <a href="#"
+                                class="underline decoration-dotted ml-1">{{ __('admin.ownership.commercial_registration') }}:
+                                {{ $ad->ownership_data['other_id'] }}</a>
+                        </div>
+                    @endif
+                    <div class="flex items-center mt-3"
+                        onclick="copyToClipboard('{{ __('admin.ownership_type')[$ad->ownership_data['type']] }}')">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+                            fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                            stroke-linejoin="round" icon-name="user" data-lucide="user"
+                            class="lucide lucide-user w-4 h-4 text-slate-500 mr-2">
+                            <path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"></path>
+                            <circle cx="12" cy="7" r="4"></circle>
+                        </svg> <a href="#"
+                            class="underline decoration-dotted ml-1">{{ __('admin.ownership.type') }} :
+                            {{ __('admin.ownership_type')[$ad->ownership_data['type']] }}</a>
                     </div>
                 </div>
             @endif
@@ -218,7 +331,7 @@
                 @endif
             @endcan
             @if ($ad->license_number != null)
-                <div class="box p-5 rounded-md mt-5">
+                <div class="box p-5 rounded-md">
 
                     <div class="flex items-center border-b border-slate-200/60 dark:border-darkmode-400 pb-5 mb-5">
                         <div class="font-medium text-base truncate">رخصة الإعلان</div>
@@ -258,135 +371,6 @@
 
                 </div>
             @endif
-
-            @if ($ad->ownership_data != null)
-                <div class="box p-5 rounded-md mt-5">
-
-                    <div class="flex items-center border-b border-slate-200/60 dark:border-darkmode-400 pb-5 mb-5">
-                        <div class="font-medium text-base truncate"> بيانات الملكية</div>
-                    </div>
-                    <div class="flex items-center mt-3"
-                        onclick="copyToClipboard('{{ $ad->ownership_data['nationality_id'] }}')"> <svg
-                            xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
-                            fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-                            stroke-linejoin="round" icon-name="user" data-lucide="user"
-                            class="lucide lucide-user w-4 h-4 text-slate-500 mr-2">
-                            <path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"></path>
-                            <circle cx="12" cy="7" r="4"></circle>
-                        </svg> <a href="#"
-                            class="underline decoration-dotted ml-1">{{ __('admin.ownership.nationality_id') }}:
-                            {{ $ad->ownership_data['nationality_id'] }}</a>
-                    </div>
-                    <div class="flex items-center mt-3"
-                        onclick="copyToClipboard('{{ $ad->ownership_data['instrument_number'] }}')"> <svg
-                            xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
-                            fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-                            stroke-linejoin="round" icon-name="user" data-lucide="user"
-                            class="lucide lucide-user w-4 h-4 text-slate-500 mr-2">
-                            <path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"></path>
-                            <circle cx="12" cy="7" r="4"></circle>
-                        </svg> <a href="#"
-                            class="underline decoration-dotted ml-1">{{ __('admin.ownership.instrument_number') }}:
-                            {{ $ad->ownership_data['instrument_number'] }}</a>
-                    </div>
-                    <div class="flex items-center mt-3"
-                        onclick="copyToClipboard('{{ $ad->ownership_data['birthday'] }}')"> <svg
-                            xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
-                            fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-                            stroke-linejoin="round" icon-name="user" data-lucide="user"
-                            class="lucide lucide-user w-4 h-4 text-slate-500 mr-2">
-                            <path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"></path>
-                            <circle cx="12" cy="7" r="4"></circle>
-                        </svg> <a href="#"
-                            class="underline decoration-dotted ml-1">{{ __('admin.ownership.birthday') }}:
-                            {{ $ad->ownership_data['birthday'] }}</a>
-                    </div>
-                    <div class="flex items-center mt-3" onclick="copyToClipboard('{{ $ad->ownership_data['phone'] }}')">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
-                            fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-                            stroke-linejoin="round" icon-name="user" data-lucide="user"
-                            class="lucide lucide-user w-4 h-4 text-slate-500 mr-2">
-                            <path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"></path>
-                            <circle cx="12" cy="7" r="4"></circle>
-                        </svg> <a href="#"
-                            class="underline decoration-dotted ml-1">{{ __('admin.ownership.phone') }}:
-                            {{ $ad->ownership_data['phone'] }}</a>
-                    </div>
-                    {{-- other_id
-commercial_registration
-     --}}
-                    @if ($ad->ownership_data['type'] == 'multi_owners')
-                        <div class="flex items-center mt-3"
-                            onclick="copyToClipboard('{{ $ad->ownership_data['other_id'] }}')">
-                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
-                                fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-                                stroke-linejoin="round" icon-name="user" data-lucide="user"
-                                class="lucide lucide-user w-4 h-4 text-slate-500 mr-2">
-                                <path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"></path>
-                                <circle cx="12" cy="7" r="4"></circle>
-                            </svg> <a href="#"
-                                class="underline decoration-dotted ml-1">{{ __('admin.ownership.other_id') }}:
-                                {{ $ad->ownership_data['other_id'] }}</a>
-                        </div>
-                    @endif
-                    @if ($ad->ownership_data['type'] == 'company')
-                        <div class="flex items-center mt-3"
-                            onclick="copyToClipboard('{{ $ad->ownership_data['other_id'] }}')">
-                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
-                                fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-                                stroke-linejoin="round" icon-name="user" data-lucide="user"
-                                class="lucide lucide-user w-4 h-4 text-slate-500 mr-2">
-                                <path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"></path>
-                                <circle cx="12" cy="7" r="4"></circle>
-                            </svg> <a href="#"
-                                class="underline decoration-dotted ml-1">{{ __('admin.ownership.commercial_registration') }}:
-                                {{ $ad->ownership_data['other_id'] }}</a>
-                        </div>
-                    @endif
-                    <div class="flex items-center mt-3"
-                        onclick="copyToClipboard('{{ __('admin.ownership_type')[$ad->ownership_data['type']] }}')">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
-                            fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-                            stroke-linejoin="round" icon-name="user" data-lucide="user"
-                            class="lucide lucide-user w-4 h-4 text-slate-500 mr-2">
-                            <path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"></path>
-                            <circle cx="12" cy="7" r="4"></circle>
-                        </svg> <a href="#"
-                            class="underline decoration-dotted ml-1">{{ __('admin.ownership.type') }} :
-                            {{ __('admin.ownership_type')[$ad->ownership_data['type']] }}</a>
-                    </div>
-                </div>
-            @endif
-
-            <div class="box p-5 rounded-md mt-5">
-
-                <div class="flex items-center border-b border-slate-200/60 dark:border-darkmode-400 pb-5 mb-5">
-                    <div class="font-medium text-base truncate">حالة التميز</div>
-                </div>
-                <div class="flex items-center mt-3"> <svg xmlns="http://www.w3.org/2000/svg" width="24"
-                        height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                        stroke-linecap="round" stroke-linejoin="round" icon-name="user" data-lucide="user"
-                        class="lucide lucide-user w-4 h-4 text-slate-500 mr-2">
-                        <path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"></path>
-                        <circle cx="12" cy="7" r="4"></circle>
-                    </svg> {{ $ad->is_featured == 1 ? 'مميز' : 'غير مميز' }}
-                </div>
-                @if ($ad->is_featured == 1)
-                    <div class="flex items-center mt-3"> <svg xmlns="http://www.w3.org/2000/svg" width="24"
-                            height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                            stroke-linecap="round" stroke-linejoin="round" icon-name="calendar" data-lucide="calendar"
-                            class="lucide lucide-calendar w-4 h-4 text-slate-500 mr-2">
-                            <rect x="3" y="4" width="18" height="18" rx="2" ry="2">
-                            </rect>
-                            <line x1="16" y1="2" x2="16" y2="6"></line>
-                            <line x1="8" y1="2" x2="8" y2="6"></line>
-                            <line x1="3" y1="10" x2="21" y2="10"></line>
-                        </svg> مدة التميز :
-                        {{ \Carbon\Carbon::parse($ad->featured_expires_at)->diffInDays(\Carbon\Carbon::parse($ad->featured_at)) }}
-                        يوم
-                    </div>
-                @endif
-            </div>
 
             <div class="box p-5 rounded-md mt-5">
                 <div class="flex items-center border-b border-slate-200/60 dark:border-darkmode-400 pb-5 mb-5">
@@ -483,17 +467,7 @@ commercial_registration
                         <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"></path>
                         <circle cx="12" cy="10" r="3"></circle>
                     </svg> {{ __('validation.attributes.address') }}: {{ $ad->estate->address }} </div>
-                <div class="flex items-center mt-3"> <svg xmlns="http://www.w3.org/2000/svg" width="24"
-                        height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                        stroke-linecap="round" stroke-linejoin="round" icon-name="calendar" data-lucide="calendar"
-                        class="lucide lucide-calendar w-4 h-4 text-slate-500 mr-2">
-                        <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
-                        <line x1="16" y1="2" x2="16" y2="6"></line>
-                        <line x1="8" y1="2" x2="8" y2="6"></line>
-                        <line x1="3" y1="10" x2="21" y2="10"></line>
-                    </svg> {{ __('admin.status') }}: <span
-                        class="bg-success/20 text-success rounded px-2 ml-1">{{ __('admin.approved_statuses')[$ad->status->value] }}</span>
-                </div>
+
                 @if ($ad->is_license_request)
                     <div class="flex items-center mt-3" onclick="copyToClipboard('{{ $ad->building_number }}')"> <svg
                             xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
