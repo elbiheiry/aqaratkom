@@ -54,3 +54,4 @@ return [
     'service_bills' => 'فواتير الخدمات',
     'unlicensed-ad' => 'الإعلانات الغير مرخصة'
 ];
+
