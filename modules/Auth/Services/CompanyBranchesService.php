@@ -1,0 +1,44 @@
+<?php
+
+namespace Modules\Auth\Services;
+
+use App\Exceptions\ExceededCompanyBranchesCountException;
+use Modules\Auth\DataTransferObjects\CreateCompanyBranchDTO;
+use Modules\Auth\DataTransferObjects\UpdateCompanyBranchDTO;
+use Modules\Auth\Entities\CompanyBranch;
+use Modules\Auth\Entities\User;
+
+class CompanyBranchesService
+{
+    public function __construct()
+    {
+        //
+    }
+    public function getCompanyBranches(int $companyId)
+    {
+        return User::query()->select(['id', 'name', 'phone', 'uuid'])->where('main_account_id', $companyId)->get();
+    }
+
+    public function create(CreateCompanyBranchDTO $dto)
+    {
+        if ($this->checkBranchesCount($dto->companyID)) {
+            return User::query()->create($dto->toArray());
+        }
+    }
+    public function update(UpdateCompanyBranchDTO $dto)
+    {
+        $dto->branch->update($dto->toArray());
+    }
+    /**
+     * @param int $companyID
+     * @return bool
+     * @throws ExceededCompanyBranchesCountException
+     */
+    public function checkBranchesCount(int $companyID)
+    {
+        if (User::query()->where('main_account_id', $companyID)->count() == 10) {
+            throw new ExceededCompanyBranchesCountException();
+        }
+        return true;
+    }
+}

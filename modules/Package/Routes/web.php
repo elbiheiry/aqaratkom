@@ -21,7 +21,7 @@ use Modules\Package\Http\Controllers\Front\PackageController as FrontPackageCont
 use Modules\Package\Http\Controllers\Front\PayPackageController;
 
 Route::prefix('dashboard')->name('dashboard.')
-    ->middleware(['auth', 'role:admin', 'permission:manage-packages'])
+    ->middleware(['auth', 'role:admin'])
     ->group(function () {
         Route::resource('package', PackageController::class)->except('show');
         Route::resource('owner-package', CustomerPackageController::class)

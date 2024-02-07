@@ -47,6 +47,7 @@ class User extends Authenticatable
         'is_authorized',
         'nationality_id',
         'one_time_login',
+        'main_account_id'
     ];
 
     /**
@@ -96,6 +97,9 @@ class User extends Authenticatable
                     break;
                 case 'owner':
                     $model->assignRole('owner');
+                    break;
+                case 'company_branch':
+                    $model->assignRole('company_branch');
                     break;
             }
         });
@@ -195,5 +199,9 @@ class User extends Authenticatable
     public function latestNotifications()
     {
         return $this->notifications()->latest()->limit(5);
+    }
+    public function companyBranches()
+    {
+        return $this->hasMany(User::class, 'main_account_id');
     }
 }

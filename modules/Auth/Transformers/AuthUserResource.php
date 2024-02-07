@@ -55,10 +55,12 @@ class AuthUserResource extends JsonResource
         }
         if ($this->type == 'company') {
             $data['company_profile'] = new CompanyShowResource($this->companyProfile);
-            $data['license_price'] = SettingsService::getSingle('ad_license', 'ad-license-company-price')['value'];
+
             // $data['license_price'] = 0;
         }
-
+        if ($this->type == 'company' || $this->type == 'company_branch') {
+            $data['license_price'] = SettingsService::getSingle('ad_license', 'ad-license-company-price')['value'];
+        }
         return $data;
     }
 }
