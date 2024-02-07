@@ -326,6 +326,8 @@ return [
         'order_summery' => 'نفاصيل الطلب',
         'ownership' => 'بيانات الملكية',
         'other_id' => 'رقم هوية احد الملاك',
+        'ad_publish_date' => 'تاريخ نشر الطلب',
+        'description' => 'الوصف'
     ],
 
 ];

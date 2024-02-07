@@ -358,7 +358,7 @@ class AdService
     public  function getAdminAll()
     {
         return app(Pipeline::class)
-            ->send(Ad::select(['estate_id', 'uuid', 'ads.type', 'views', 'accepted_at', 'price', 'status', 'owner_name', 'owner_phone', 'instrument_number', 'license_number', 'advertiser_relation', 'is_licensed','user_id'])
+            ->send(Ad::select(['estate_id', 'uuid', 'ads.type', 'views', 'accepted_at', 'price', 'status', 'owner_name', 'owner_phone', 'instrument_number', 'license_number', 'advertiser_relation', 'is_licensed', 'user_id'])
                 ->join('estates', 'estates.id', '=', 'ads.estate_id')
                 ->where('is_request', 0)
                 ->where('is_license_request', false)
@@ -367,7 +367,7 @@ class AdService
                     'estate' => fn ($query) => $query->select(['id',  'title', 'city_id', 'category_id']),
                     'estate.city' => fn ($query) => $query->select(['id', 'name']),
                     'estate.category' => fn ($query) => $query->select(['id', 'name']),
-                    'owner' => fn ($query) => $query->select(['id' , 'type'])
+                    'owner' => fn ($query) => $query->select(['id', 'type'])
                 ]))
             ->through([
                 City::class,
@@ -380,7 +380,7 @@ class AdService
     public  function getUnlicensedAdminAll()
     {
         return app(Pipeline::class)
-            ->send(Ad::select(['estate_id', 'uuid', 'ads.type', 'views', 'accepted_at', 'price', 'status', 'owner_name', 'owner_phone', 'instrument_number', 'license_number', 'advertiser_relation', 'is_licensed','user_id'])
+            ->send(Ad::select(['estate_id', 'uuid', 'ads.type', 'views', 'accepted_at', 'price', 'status', 'owner_name', 'owner_phone', 'instrument_number', 'license_number', 'advertiser_relation', 'is_licensed', 'user_id'])
                 ->join('estates', 'estates.id', '=', 'ads.estate_id')
                 ->where('is_request', 0)
                 ->where('is_license_request', false)
@@ -389,7 +389,7 @@ class AdService
                     'estate' => fn ($query) => $query->select(['id',  'title', 'city_id', 'category_id']),
                     'estate.city' => fn ($query) => $query->select(['id', 'name']),
                     'estate.category' => fn ($query) => $query->select(['id', 'name']),
-                    'owner' => fn ($query) => $query->select(['id' , 'type'])
+                    'owner' => fn ($query) => $query->select(['id', 'type'])
                 ]))
             ->through([
                 City::class,
@@ -402,7 +402,7 @@ class AdService
     public  function getAdminLicenseRequestsAll(bool $isCompleted)
     {
         return app(Pipeline::class)
-            ->send(Ad::select(['estate_id', 'uuid', 'ads.type', 'views', 'accepted_at', 'price', 'status', 'owner_name', 'owner_phone', 'instrument_number', 'license_number', 'advertiser_relation', 'is_licensed','user_id'])
+            ->send(Ad::select(['estate_id', 'uuid', 'ads.type', 'views', 'accepted_at', 'price', 'status', 'owner_name', 'owner_phone', 'instrument_number', 'license_number', 'advertiser_relation', 'is_licensed', 'user_id'])
                 ->join('estates', 'estates.id', '=', 'ads.estate_id')
                 // ->where('is_request', 0)
                 ->where('is_license_request', true)
@@ -411,7 +411,7 @@ class AdService
                     'estate' => fn ($query) => $query->select(['id',  'title', 'city_id', 'category_id']),
                     'estate.city' => fn ($query) => $query->select(['id', 'name']),
                     'estate.category' => fn ($query) => $query->select(['id', 'name']),
-                    'owner' => fn ($query) => $query->select(['id' , 'type'])
+                    'owner' => fn ($query) => $query->select(['id', 'type'])
                 ]))
             ->through([
                 City::class,
@@ -548,7 +548,7 @@ class AdService
             'estate.city' => fn ($query) => $query->select(['id', 'name']),
             'estate.neighborhood' => fn ($query) => $query->select(['id', 'name']),
             'estate.category' => fn ($query) => $query->select(['id', 'name']),
-            'owner' => fn ($query) => $query->select(['id', 'phone', 'name', 'type', 'email', 'nationality_id','profile','created_at','is_authorized','is_blocked']),
+            'owner' => fn ($query) => $query->select(['id', 'phone', 'name', 'type', 'email', 'nationality_id', 'profile', 'created_at', 'is_authorized', 'is_blocked']),
             'subtype:id,name'
         ];
     }
@@ -732,7 +732,10 @@ class AdService
             ->orderByDesc('ads.is_featured')
             ->orderBy('distance');
         if (count($lessThanFour)) {
-            $cloneQuery = $cloneQuery->whereRaw('left(`geo_hash`,' . (strlen($repeatedString) + 1) . ') in (' . $formattedLessThanFor . ')', $lessThanFour);
+            $countLevels = strlen($repeatedString);
+            $geoHashLevels = $countLevels + 3;
+            if ($geoHashLevels < 7)
+                $cloneQuery = $cloneQuery->whereRaw('left(`geo_hash`,' . $geoHashLevels . ') in (' . $formattedLessThanFor . ')', $lessThanFour);
         }
         $ads = app(Pipeline::class)
             ->send($cloneQuery)
