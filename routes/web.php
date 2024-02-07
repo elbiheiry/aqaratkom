@@ -46,6 +46,7 @@ use Modules\Transaction\DTO\PaymentDTO;
 use Modules\Transaction\Entities\Transaction;
 use Modules\Transaction\Enums\PaymentTypeEnum;
 use Modules\Transaction\Services\PaymentService;
+use Spatie\Permission\Models\Role;
 
 /*
 |--------------------------------------------------------------------------
@@ -117,6 +118,7 @@ Route::get('payment', function () {
 Route::any('nafath-callback', function () {
 
     if (is_null(request()->get('requestId')) || is_null(request()->get('transId')))
+
         return;
     NafathService::checkStatus(request()->get('requestId'), request()->get('transId'));
 });
@@ -146,36 +148,6 @@ Route::get('/upload-files', function () {
         });
     }
 });
-Route::get('test-geohash', function () {
-    // dd(getDistanceBetweenPoints(20.7518340095346, 44.26666159182787, 28.670507837572757, 49.21051025390624));
-    // dd(Geohash::encode(24.71117092355368, 46.73858592286706, 12));
-    // dd(Geohash::decode('t4'));
-    $service = new AdService();
-    /**
-     * {
-"city": 58,
-"sort": 0,
-"second_point": {
-"lat": 20.7518340095346,
-"long": 44.26666159182787
-},
-"center": {
-"lat": 24.71117092355368,
-"long": 46.73858592286706
-},
-"north_point": {
-"lat": 28.670507837572757,
-"long": 49.21051025390624
-}
-}
-     */
-    $coordinate = new CoordinateDto(
-        lat: 24.71117092355368,
-        long: 46.73858592286706,
-    );
-    $secondCoordinate = new CoordinateDto(
-        lat: 28.670507837572757,
-        long: 49.21051025390624,
-    );
-    dd($service->getAdsByGeoHash($coordinate, $secondCoordinate));
+Route::get('add-new-role', function () {
+    Role::create(['name' => 'company_branch']);
 });

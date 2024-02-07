@@ -728,8 +728,10 @@ class AdService
             ->orderByDesc('ads.is_licensed')
             ->orderByDesc('ads.is_featured')
 
-            ->orderBy('distance')
-            ->whereRaw('left(`geo_hash`,' . (strlen($repeatedString) + 1) . ') in (' . substr(str_repeat(', ?', count($lessThanFour)), 2) . ')', $lessThanFour);
+            ->orderBy('distance');
+        if (count($lessThanFour)) {
+            $cloneQuery = $cloneQuery->whereRaw('left(`geo_hash`,' . (strlen($repeatedString) + 1) . ') in (' . substr(str_repeat(', ?', count($lessThanFour)), 2) . ')', $lessThanFour);
+        }
         $ads = app(Pipeline::class)
             ->send($cloneQuery)
             ->through([
@@ -738,7 +740,8 @@ class AdService
                 Recent::class,
             ])
             ->thenReturn()
-            ->paginate();
+            ->get();
+        // dd($ads);
         return [
             'ads' => AdsResource::collection($ads),
             'clusters' => AdClusterResource::collection($clusters)

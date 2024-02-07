@@ -13,7 +13,7 @@
 
 
 use Illuminate\Support\Facades\Route;
-use Modules\Ad\Http\Controllers\AdMarketingController as ControllersAdMarketingController;
+use Modules\Ad\Http\Controllers\Front\AdMarketingController as ControllersAdMarketingController;
 use Modules\Ad\Http\Controllers\Admin\AdController;
 use Modules\Ad\Http\Controllers\Admin\AdFilterController;
 use Modules\Ad\Http\Controllers\Admin\AdLicenseRequestsController;
