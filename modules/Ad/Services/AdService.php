@@ -713,7 +713,7 @@ class AdService
         $center = request()->get('center');
         $lat = $center['lat'];
         $long = $center['long'];
-        $formattedLessThanFor = implode(', ', $lessThanFour);
+        $formattedLessThanFor = substr(str_repeat(', ?', count($lessThanFour)), 2);
 
         $cloneQuery = $cloneQuery
             ->select(['estate_id', 'uuid', 'ads.type', 'views', 'accepted_at', 'price', 'user_id', 'is_dependable', 'is_featured', 'ad_type_id', 'instrument_number', 'advertiser_relation', 'is_request', 'is_licensed', 'status'])
@@ -727,10 +727,9 @@ class AdService
             ])
             ->orderByDesc('ads.is_licensed')
             ->orderByDesc('ads.is_featured')
-
             ->orderBy('distance');
         if (count($lessThanFour)) {
-            $cloneQuery = $cloneQuery->whereRaw('left(`geo_hash`,' . (strlen($repeatedString) + 1) . ') in (' . substr(str_repeat(', ?', count($lessThanFour)), 2) . ')', $lessThanFour);
+            $cloneQuery = $cloneQuery->whereRaw('left(`geo_hash`,' . (strlen($repeatedString) + 1) . ') in (' . $formattedLessThanFor . ')', $lessThanFour);
         }
         $ads = app(Pipeline::class)
             ->send($cloneQuery)
