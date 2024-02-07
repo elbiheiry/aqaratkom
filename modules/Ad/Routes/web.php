@@ -31,7 +31,7 @@ use Modules\Ad\Http\Controllers\Front\User\AdLicenseController;
 use Modules\Ad\Http\Controllers\Front\User\AdMarketingController as UserAdMarketingController;
 
 Route::prefix('dashboard')->name('dashboard.')
-    ->middleware(['auth', 'role:admin', 'permission:manage-ads'])
+    ->middleware(['auth', 'role:admin'])
     ->group(function () {
         Route::resource('ad', AdController::class);
         Route::get('unlicensed-ad', [AdController::class, 'unlicensed'])->name('unlicensed-ad.index');
