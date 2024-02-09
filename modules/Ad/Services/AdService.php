@@ -764,6 +764,7 @@ class AdService
                 Recent::class,
             ])
             ->thenReturn()
+            ->limit(100)
             ->get();
         // dd($ads);
         return [
