@@ -14,6 +14,8 @@
 use Illuminate\Support\Facades\Route;
 use Modules\Ad\Http\Controllers\Admin\AdController;
 use Modules\AdLicense\Http\Controllers\Admin\AdLicenseRequestsController;
+use Modules\AdLicense\Http\Controllers\Front\AddAdLicenseController;
+use Modules\AdLicense\Http\Controllers\Front\AdLicenseController;
 
 Route::prefix('adlicense')->group(function () {
     Route::get('/', 'AdLicenseController@index');
@@ -31,3 +33,14 @@ Route::prefix('dashboard')->name('dashboard.')
             Route::put('ad-license/{ad}/verifyAd', [AdLicenseRequestsController::class, 'verifyAd'])->name('ad.verify');
         }
     );
+
+Route::name('front.')->middleware('auth')->group(
+    function () {
+        Route::get('user/ad-licence-ajax', [AdLicenseController::class, 'ajax'])->name('user.ad.licence');
+        Route::resource('license-request', AdLicenseController::class)->only(['create', 'store']);
+        Route::get('/user/{ad}/add-license-number', [AddAdLicenseController::class, 'showForm'])->name('user.ad.add-license-number');
+        Route::post('/user/{ad}/add-license-number', [AddAdLicenseController::class, 'store'])->name('user.ad.add-license-number.store');
+        Route::get('/user/{ad}/pay-fees', [AdLicenseController::class, 'showPayFees'])->name('user.ad-license.show-pay-fees');
+        Route::post('/user/{ad}/pay-fees', [AdLicenseController::class, 'payFees'])->name('user.ad-license.pay-fees');
+    }
+);

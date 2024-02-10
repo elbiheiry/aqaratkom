@@ -71,7 +71,7 @@ class AdLicenseRequestsController extends Controller
     public function verify(Ad $ad)
     {
         $model = $ad;
-        return view('ad::ads.verify', compact('model'));
+        return view('adlicense::admin.verify', compact('model'));
     }
 
     public function show(AdLicense $ad)
@@ -110,7 +110,11 @@ class AdLicenseRequestsController extends Controller
                 'is_licensed' => 1,
                 'license_number' => $request->licenceNumber,
             ]);
-            return success_update('ad.index');
+
+            return redirect()
+                ->back()
+                ->with('type', 'success')
+                ->with('message', __('messages.success_update'));
         }
         return redirect()->back()->with('error', $service['message']);
     }
