@@ -8,7 +8,7 @@ use App\Helpers\FCMHelper;
 use Illuminate\Contracts\Support\Renderable;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
-use Modules\Ad\Services\AdLicenseService;
+use Modules\AdLicense\Services\AdLicenseService;
 use Modules\Ad\Services\AdService;
 use Modules\Auth\DataTransferObjects\ChangeProfileImageDTO;
 use Modules\Auth\Entities\User;

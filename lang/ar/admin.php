@@ -289,6 +289,7 @@ return [
         'commercial_registration' => 'رقم السجل التجاري/الرقم الموحد',
     ],
     'ownership_type' => [
+        '' => '',
         'individual' => 'فرد',
         'company' => 'شركة',
         'multi_owners' => 'متعدد الملاك'

@@ -16,7 +16,7 @@ use Illuminate\Support\Facades\Route;
 use Modules\Ad\Http\Controllers\Front\AdMarketingController as ControllersAdMarketingController;
 use Modules\Ad\Http\Controllers\Admin\AdController;
 use Modules\Ad\Http\Controllers\Admin\AdFilterController;
-use Modules\Ad\Http\Controllers\Admin\AdLicenseRequestsController;
+use Modules\AdLicense\Http\Controllers\Admin\AdLicenseRequestsController;
 use Modules\Ad\Http\Controllers\Admin\AdMarketingController;
 use Modules\Ad\Http\Controllers\Admin\AdReportController;
 use Modules\Ad\Http\Controllers\Admin\AdRequestController;
@@ -26,8 +26,8 @@ use Modules\Ad\Http\Controllers\Front\User\AdsController as UserAdsController;
 use Modules\Ad\Http\Controllers\Front\AdsController;
 use Modules\Ad\Http\Controllers\Front\AdStepController;
 use Modules\Ad\Http\Controllers\Front\CheckLicenseController;
-use Modules\Ad\Http\Controllers\Front\User\AddAdLicenseController;
-use Modules\Ad\Http\Controllers\Front\User\AdLicenseController;
+use Modules\AdLicense\Http\Controllers\Front\AddAdLicenseController;
+use Modules\AdLicense\Http\Controllers\Front\AdLicenseController;
 use Modules\Ad\Http\Controllers\Front\User\AdMarketingController as UserAdMarketingController;
 
 Route::prefix('dashboard')->name('dashboard.')
@@ -53,11 +53,6 @@ Route::prefix('dashboard')->name('dashboard.')
             ->parameter('ad-filter', 'filter');
         // Route::put('ad/{ad}/accept', [AdController::class, 'accept'])->name('ad.accept');
         // Route::put('ad/{ad}/cancel', [AdController::class, 'cancel'])->name('ad.cancel');
-        Route::get('ad/{ad}/show-invoice', [AdController::class, 'showInvoice'])->name('ad-invoice.show');
-        Route::get('ad-license-requests-completed', [AdLicenseRequestsController::class, 'completed'])->name('ad-license-requests-completed.index');
-        Route::get('ad-license-requests-pending', [AdLicenseRequestsController::class, 'pending'])->name('ad-license-requests-pending.index');
-        Route::get('ad/{ad}/verify', [AdLicenseRequestsController::class, 'verify'])->name('ad.show-verify');
-        Route::put('ad/{ad}/verifyAd', [AdLicenseRequestsController::class, 'verifyAd'])->name('ad.verify');
 
         // Route::put('ad-request/{ad}/accept', [AdRequestController::class, 'accept'])->name('ad_request.accept');
         // Route::put('ad-request/{ad}/cancel', [AdRequestController::class, 'cancel'])->name('ad_request.cancel');

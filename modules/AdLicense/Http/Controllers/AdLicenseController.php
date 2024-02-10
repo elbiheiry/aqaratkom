@@ -1,6 +1,6 @@
 <?php
 
-namespace Modules\Ad\Http\Controllers\Front;
+namespace Modules\AdLicense\Http\Controllers;
 
 use Illuminate\Contracts\Support\Renderable;
 use Illuminate\Http\Request;
@@ -14,7 +14,7 @@ class AdLicenseController extends Controller
      */
     public function index()
     {
-        return view('ad::index');
+        return view('adlicense::index');
     }
 
     /**
@@ -23,7 +23,7 @@ class AdLicenseController extends Controller
      */
     public function create()
     {
-        return view('ad::create');
+        return view('adlicense::create');
     }
 
     /**
@@ -43,7 +43,7 @@ class AdLicenseController extends Controller
      */
     public function show($id)
     {
-        return view('ad::show');
+        return view('adlicense::show');
     }
 
     /**
@@ -53,7 +53,7 @@ class AdLicenseController extends Controller
      */
     public function edit($id)
     {
-        return view('ad::edit');
+        return view('adlicense::edit');
     }
 
     /**

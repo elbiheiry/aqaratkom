@@ -1,6 +1,6 @@
 <?php
 
-namespace Modules\Ad\Http\Controllers\Front\User;
+namespace Modules\AdLicense\Http\Controllers\Front;
 
 use Illuminate\Contracts\Support\Renderable;
 use Illuminate\Http\Request;
@@ -16,7 +16,7 @@ use Modules\Media\DataTransferObject\MediaDto;
 use Modules\Media\Services\MediaService;
 use Modules\Subscription\Services\SubscriptionService;
 use Modules\Ad\Http\Requests\Api\AdFilterRequest;
-use Modules\Ad\Services\AdLicenseService;
+use Modules\AdLicense\Services\AdLicenseService;
 
 class AdLicenseController extends Controller
 {

@@ -1,6 +1,6 @@
 <?php
 
-namespace Modules\Ad\Http\Controllers\Admin;
+namespace Modules\AdLicense\Http\Controllers\Admin;
 
 use App\DataTransferObjects\CoordinateDto;
 use App\Services\TakamolatService;
@@ -15,12 +15,15 @@ use Modules\Ad\Http\Requests\AdStoreRequest;
 use Modules\Ad\Http\Requests\AdUpdateRequest;
 use Modules\Ad\Http\Requests\AdVerifyRequest;
 use Modules\Ad\Services\AdService;
+use Modules\AdLicense\Entities\AdLicense;
 use Modules\Category\Entities\Category;
 use Modules\City\Entities\City;
 use Modules\Estate\DataTransferObject\EstateDto;
 use Modules\Estate\Services\EstateService;
 use Modules\Media\DataTransferObject\MediaDto;
 use Modules\Media\Services\MediaService;
+use Modules\Transaction\Entities\Transaction;
+use Modules\Transaction\Enums\PaymentTypeEnum;
 
 class AdLicenseRequestsController extends Controller
 {
@@ -45,7 +48,7 @@ class AdLicenseRequestsController extends Controller
         $categories = Category::select(['id', 'name'])->get();
         $cities = City::select(['id', 'name'])->get();
         $ads = $this->adService->getAdminLicenseRequestsAll(true)->paginate(15)->withQueryString();
-        return view('ad::ads.license_requests', compact('ads', 'categories', 'cities'));
+        return view('adlicense::admin.index', compact('ads', 'categories', 'cities'));
     }
 
     /**
@@ -57,7 +60,7 @@ class AdLicenseRequestsController extends Controller
         $categories = Category::select(['id', 'name'])->get();
         $cities = City::select(['id', 'name'])->get();
         $ads = $this->adService->getAdminLicenseRequestsAll(false)->paginate(15)->withQueryString();
-        return view('ad::ads.license_requests', compact('ads', 'categories', 'cities'));
+        return view('adlicense::admin.index', compact('ads', 'categories', 'cities'));
     }
 
     /**
@@ -71,7 +74,27 @@ class AdLicenseRequestsController extends Controller
         return view('ad::ads.verify', compact('model'));
     }
 
+    public function show(AdLicense $ad)
+    {
+        $this->adService->loadRelations($ad);
+        $ad->details = EstateService::formatDetails($ad->estate);
 
+        $coordinate = new CoordinateDto(
+            latName: "estate[lat]",
+            longName: "estate[long]",
+            lat: $ad->estate->lat,
+            long: $ad->estate->long,
+        );
+        return view('adlicense::admin.show', compact('ad', 'coordinate'));
+    }
+
+    public function showInvoice(AdLicense $ad)
+    {
+        $transaction = Transaction::where('transactionable_id', $ad->id)
+            ->where('service_type', PaymentTypeEnum::AdvertisingLicense)
+            ->firstOrFail();
+        return view('transaction::print', compact('transaction'));
+    }
 
     public function verifyAd(AdVerifyRequest $request, Ad $ad)
     {

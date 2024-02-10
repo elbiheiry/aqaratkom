@@ -1,0 +1,11 @@
+{
+    "name": "AdLicense",
+    "alias": "adlicense",
+    "description": "",
+    "keywords": [],
+    "priority": 0,
+    "providers": [
+        "Modules\\AdLicense\\Providers\\AdLicenseServiceProvider"
+    ],
+    "files": []
+}

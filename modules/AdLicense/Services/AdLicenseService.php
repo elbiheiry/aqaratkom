@@ -1,6 +1,6 @@
 <?php
 
-namespace Modules\Ad\Services;
+namespace Modules\AdLicense\Services;
 
 use App\Events\AdminNotification;
 use Exception;
@@ -8,6 +8,7 @@ use Illuminate\Support\Facades\DB;
 use Modules\Ad\Actions\CreateAdLicense;
 use Modules\Ad\DataTransferObject\AdDto;
 use Modules\Ad\Entities\Ad;
+use Modules\Ad\Services\AdService;
 use Modules\Ad\Traits\BaseUserAdQuery;
 use Modules\Estate\DataTransferObject\EstateDto;
 use Modules\Estate\Services\EstateService;
@@ -44,8 +45,7 @@ class AdLicenseService
     public function getUserLicense(int $userID, string $status)
     {
         return
-            $this->baseUserAdQuery()
-            ->where('is_license_request', true)
+            $this->baseUserAdLicenseQuery()
             // ->normalAd()
             ->owner($userID)
             ->licenseStatus($status)
@@ -55,8 +55,7 @@ class AdLicenseService
     public function getCompanyBranchLicense(int $companyBranchID, string $status)
     {
         return
-            $this->baseUserAdQuery()
-            ->where('is_license_request', true)
+            $this->baseUserAdLicenseQuery()
             ->join('company_branch_ads', 'company_branch_ads.ad_id', '=', 'ads.id')
             ->where('company_branch_ads.company_branch_id', $companyBranchID)
             ->licenseStatus($status)

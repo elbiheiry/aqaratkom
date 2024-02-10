@@ -1,6 +1,6 @@
 <?php
 
-namespace Modules\Ad\Http\Controllers\Api;
+namespace Modules\AdLicense\Http\Controllers\Api;
 
 use App\Exceptions\AdMediaMustBeAddedException;
 use App\Exceptions\AdRefreshIsImmutableException;
@@ -18,7 +18,7 @@ use Modules\Ad\Http\Requests\Api\AdLicenseRequest;
 use Modules\Ad\Http\Requests\Api\AdLicenseStoreRequest;
 use Modules\Ad\Http\Requests\Api\AdRequest;
 use Modules\Ad\Http\Requests\Api\AdUpdateRequest;
-use Modules\Ad\Services\AdLicenseService;
+use Modules\AdLicense\Services\AdLicenseService;
 use Modules\Ad\Services\AdService;
 use Modules\Ad\Transformers\AdShowResource;
 use Modules\Ad\Transformers\User\AdLicenseShowResource;

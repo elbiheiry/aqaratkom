@@ -105,7 +105,7 @@
                                 <div class="flex justify-start items-center">
                                     <a class="btn btn-warning items-center mr-3"
                                         title="{{ __('admin.show', ['attribute' => $ad->title]) }}"
-                                        href="{{ route('dashboard.ad.show', $ad->uuid) }}"> <i data-feather="eye"
+                                        href="{{ route('dashboard.ad-license.show', $ad->uuid) }}"> <i data-feather="eye"
                                             class="w-4 h-4 mr-1"></i>
                                     </a>
                                     @can('edit_ad')
