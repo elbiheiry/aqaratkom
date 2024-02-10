@@ -5,7 +5,7 @@ use Illuminate\Support\Facades\Route;
 use Modules\Ad\Http\Controllers\AdMapController;
 use Modules\Ad\Http\Controllers\Api\AdFilterController;
 use Modules\Ad\Http\Controllers\Api\AdController;
-use Modules\Ad\Http\Controllers\Api\AdLicenseController;
+use Modules\AdLicense\Http\Controllers\Api\AdLicenseController;
 use Modules\Ad\Http\Controllers\Api\AdMarketingController;
 use Modules\Ad\Http\Controllers\Api\AdMarketingUserController;
 use Modules\Ad\Http\Controllers\Api\AdRequestController;

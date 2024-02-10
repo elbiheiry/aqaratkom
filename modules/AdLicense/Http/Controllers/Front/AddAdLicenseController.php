@@ -1,6 +1,6 @@
 <?php
 
-namespace Modules\Ad\Http\Controllers\Front\User;
+namespace Modules\AdLicense\Http\Controllers\Front;
 
 use App\Services\TakamolatService;
 use Illuminate\Routing\Controller;

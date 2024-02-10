@@ -21,5 +21,6 @@
     "Transaction": true,
     "SEO": true,
     "Coupon": true,
-    "Mortgage": true
+    "Mortgage": true,
+    "AdLicense": true
 }

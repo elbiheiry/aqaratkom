@@ -1,11 +1,14 @@
 <?php
 
-namespace Modules\Ad\Http\Controllers\Front\User;
+namespace Modules\AdLicense\Http\Controllers\Front;
 
+use App\Helpers\LicensePriceService;
 use Illuminate\Contracts\Support\Renderable;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
+use Illuminate\Support\Facades\DB;
 use Modules\Ad\DataTransferObject\AdDto;
+use Modules\Ad\Entities\Ad;
 use Modules\Ad\Http\Requests\AdStoreRequest;
 use Modules\Ad\Services\AdService;
 use Modules\Ad\Services\ValidationService;
@@ -16,7 +19,16 @@ use Modules\Media\DataTransferObject\MediaDto;
 use Modules\Media\Services\MediaService;
 use Modules\Subscription\Services\SubscriptionService;
 use Modules\Ad\Http\Requests\Api\AdFilterRequest;
-use Modules\Ad\Services\AdLicenseService;
+use Modules\AdLicense\Entities\AdLicense;
+use Modules\AdLicense\Http\Requests\StoreAdLicenseRequest;
+use Modules\AdLicense\Services\AdLicenseService;
+use Modules\Coupon\Entities\Coupon;
+use Modules\Coupon\Services\CouponService;
+use Modules\Setting\Services\SettingsService;
+use Modules\Transaction\DTO\PaymentAmountDTO;
+use Modules\Transaction\DTO\PaymentDTO;
+use Modules\Transaction\Enums\PaymentTypeEnum;
+use Modules\Transaction\Services\PaymentService;
 
 class AdLicenseController extends Controller
 {
@@ -32,7 +44,7 @@ class AdLicenseController extends Controller
         $ads = $this->adService->getUserLicenseAdRequests(auth()->id(), $request->get('status'));
 
         return response()->json([
-            'data' =>  view('ad::front.license-requests.container', compact('ads'))->render(),
+            'data' =>  view('adlicense::front.container', compact('ads'))->render(),
             'has_more' => $ads->hasMorePages(),
         ]);
     }
@@ -46,7 +58,7 @@ class AdLicenseController extends Controller
         // SubscriptionService::checkHasActiveSubscription();
         $categories = Category::select(['id', 'name', 'is_building', 'is_price_per_meter'])->get();
         $cities = City::select(['id', 'name'])->get();
-        return view('ad::front.create', compact('cities', 'categories'));
+        return view('adlicense::front.create', compact('cities', 'categories'));
     }
 
 
@@ -79,8 +91,39 @@ class AdLicenseController extends Controller
         // ->setAdTypeID($request->get('ad_type_id'));
         $ad = $this->adLicenseService->createOrUpdate($adDto, $estateDto);
         if ($ad->status->value == 'pending') {
-            //pay fees
+            //redirect to pay fees
+            return \redirect()->route('front.user.ad-license.pay-fees', $ad);
         }
         return \redirect()->route('front.index');
+    }
+    public function showPayFeesForm(AdLicense $ad)
+    {
+        $paymentMethods = \cache()->get('payment-methods');
+        $price = LicensePriceService::getPrice();
+        return view('adlicense::front.pay-fees', compact('ad', 'price', 'paymentMethods'));
+    }
+    public function payFees(StoreAdLicenseRequest $request, AdLicense $ad)
+    {
+        $link = DB::transaction(function () use ($request, $ad) {
+            $service = new PaymentService();
+            $price = LicensePriceService::getPrice();
+            if ($request->has('coupon')) {
+                $coupon = Coupon::where('code', $request->coupon)->first();
+                CouponService::validate($coupon);
+            }
+            $amountDto = new PaymentAmountDTO($price, $request->get('coupon'));
+            $paymentDto = new PaymentDTO(
+                auth()->user()->name,
+                auth()->user()->phone,
+                auth()->user()->email,
+                PaymentTypeEnum::AdvertisingLicense,
+                $request->payment_method,
+                $ad,
+                $amountDto
+            );
+            return $service->createLink($paymentDto);
+        });
+        if (strlen($link))
+            return redirect()->away($link);
     }
 }

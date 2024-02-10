@@ -22,6 +22,7 @@ use Modules\Ad\Traits\BaseUserAdQuery;
 use Modules\Ad\Traits\FeaturedUserAds;
 use Modules\Ad\Transformers\AdClusterResource;
 use Modules\Ad\Transformers\AdsResource;
+use Modules\AdLicense\Services\AdLicenseService;
 use Modules\Coupon\Entities\Coupon;
 use Modules\Coupon\Services\CouponService;
 use Modules\Estate\Sort\Age as SortAge;
