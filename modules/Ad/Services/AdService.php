@@ -730,8 +730,8 @@ class AdService
             ->selectRaw('count(ads.id) as count, left(geo_hash,' . (strlen($repeatedString) + 1) . ') as cluster_id')
             ->groupBy('cluster_id')
             ->get();
-        $clusters = $adResults->filter(fn ($cluster) => $cluster->count > 10);
-        $lessThanFour = $adResults->filter(fn ($cluster) => $cluster->count <= 10)->pluck('cluster_id')->toArray();
+        $clusters = $adResults->filter(fn ($cluster) => $cluster->count > 2);
+        $lessThanFour = $adResults->filter(fn ($cluster) => $cluster->count <= 2)->pluck('cluster_id')->toArray();
         // dd($lessThanFour);
         $center = request()->get('center');
         $lat = $center['lat'];
