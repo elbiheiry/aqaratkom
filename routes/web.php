@@ -144,7 +144,7 @@ Route::get('change-new-url', function () {
     $medias = EstateMedia::query()->where('new_url', '!=', null)->get();
     foreach ($medias as $media) {
         $media->update([
-            'new_url' => config('filesystems.disks.s3.url') . '/' . $media->url
+            'new_url' => config('filesystems.disks.s3.url') . '/' . $media->new_url
         ]);
     }
 });

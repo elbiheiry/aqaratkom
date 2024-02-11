@@ -15,7 +15,7 @@ class StoreCompanyBranchRequest extends FormRequest
     {
         return [
             'name' => 'required|string|min:3|max:255',
-            'phone' => ['required', 'string', 'min:8', 'max:20', 'regex:' . config('regex_validation.phone')],
+            'phone' => ['required', 'string', 'min:8', 'max:20', 'regex:' . config('regex_validation.phone'), 'unique:users,phone'],
             'password' => 'required|string|min:8|max:120|confirmed',
         ];
     }
