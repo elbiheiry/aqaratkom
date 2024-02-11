@@ -56,7 +56,7 @@ class AuthUserResource extends JsonResource
         }
         if ($this->type == 'company') {
             $data['company_profile'] = new CompanyShowResource($this->companyProfile);
-            $data['branches_count'] = $this->companyProfile->companyBranches()->count();
+            $data['branches_count'] = $this->companyBranches()->count();
             // $data['license_price'] = 0;
         }
         if ($this->type == 'company' || $this->type == 'company_branch') {
