@@ -75,8 +75,8 @@
                                     class="font-medium whitespace-nowrap">{{ $transaction->customer_name }}</a>
                             </td>
                             <td class="w-40">
-                                <a href=""
-                                    class="font-medium whitespace-nowrap">{{ $transaction->getPaymentType()['name'] ?? '' }}</a>
+                                {{-- <a href=""
+                                    class="font-medium whitespace-nowrap">{{ $transaction->getPaymentType()['name'] ?? '' }}</a> --}}
                             </td>
                             <td class="w-40">
                                 <a href=""
