@@ -47,6 +47,7 @@ class TransactionController extends Controller
             ->where('service_type', 'subscription')
             ->latest()
             ->paginate(15);
+
         return view('transaction::package_bills', compact('transactions'));
     }
 

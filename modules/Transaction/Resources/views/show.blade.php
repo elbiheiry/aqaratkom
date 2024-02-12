@@ -134,7 +134,7 @@
                                 <line x1="8" y1="2" x2="8" y2="6"></line>
                                 <line x1="3" y1="10" x2="21" y2="10"></line>
                             </svg> وسيلة الدفع : <span class="rounded px-2 ml-1">
-                                {{-- {{ $transaction->getPaymentType()['name'] ?? '' }} --}}
+                                {{ $transaction->getPaymentType()['name'] ?? '' }}
                             </span>
                         </div>
                         @if ($transaction->service_type != \Modules\Transaction\Enums\PaymentTypeEnum::Subscription)
