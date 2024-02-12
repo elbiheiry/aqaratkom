@@ -64,6 +64,19 @@ class TransactionController extends Controller
         return view('transaction::package_bills', compact('transactions'));
     }
 
+    public function getVatBills()
+    {
+        $transactions = Transaction::query()
+            ->search(request()->get('search'))
+            ->statusFilter(request()->get('status'))
+            ->dateRange(request()->get('date'))
+            ->where('vat', '!=', 0)
+            ->latest()
+            ->paginate(15);
+
+        return view('transaction::vat_bills', compact('transactions'));
+    }
+
     public function printPackageBills(Transaction $transaction)
     {
         return view('transaction::print', compact('transaction'));

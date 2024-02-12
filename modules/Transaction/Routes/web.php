@@ -18,6 +18,7 @@ use Modules\Transaction\Services\PaymentService;
 Route::get('transaction', [TransactionController::class, 'index'])->middleware(['auth:sanctum', 'role:admin'])->name('dashboard.transaction.index');
 Route::get('transaction/package-bills', [TransactionController::class, 'getPackageBills'])->middleware(['auth:sanctum', 'role:admin'])->name('dashboard.package_bills.index');
 Route::get('transaction/service-bills', [TransactionController::class, 'getServiceBills'])->middleware(['auth:sanctum', 'role:admin'])->name('dashboard.service_bills.index');
+Route::get('transaction/vat-bills', [TransactionController::class, 'getVatBills'])->middleware(['auth:sanctum', 'role:admin'])->name('dashboard.vat_bills.index');
 Route::get('transaction/bills/{transaction}/show', [TransactionController::class, 'showPackageBills'])->middleware(['auth:sanctum', 'role:admin'])->name('dashboard.package_bills.show');
 Route::get('transaction/package-bills/{transaction}', [TransactionController::class, 'printPackageBills'])->middleware(['auth:sanctum', 'role:admin'])->name('dashboard.package_bills.print');
 Route::get('transaction/package-bills/edit/{transaction}', [TransactionController::class, 'editPackageBills'])->middleware(['auth:sanctum', 'role:admin'])->name('dashboard.package_bills.edit');
