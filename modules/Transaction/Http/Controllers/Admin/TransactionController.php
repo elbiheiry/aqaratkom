@@ -7,6 +7,7 @@ use Illuminate\Contracts\Support\Renderable;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\Http;
+use Modules\Ad\Entities\Ad;
 use Modules\Transaction\Entities\Transaction;
 
 class TransactionController extends Controller
@@ -43,9 +44,10 @@ class TransactionController extends Controller
             ->search(request()->get('search'))
             ->statusFilter(request()->get('status'))
             ->dateRange(request()->get('date'))
-            ->where('service_type' , 'subscription')
+            ->where('service_type', 'subscription')
             ->latest()
             ->paginate(15);
+
         return view('transaction::package_bills', compact('transactions'));
     }
 
@@ -55,20 +57,39 @@ class TransactionController extends Controller
             ->search(request()->get('search'))
             ->statusFilter(request()->get('status'))
             ->dateRange(request()->get('date'))
-            ->where('service_type' , '!=' , 'subscription')
+            ->where('service_type', '!=', 'subscription')
             ->latest()
             ->paginate(15);
 
         return view('transaction::package_bills', compact('transactions'));
     }
 
-    public function showPackageBills(Transaction $transaction)
+    public function getVatBills()
+    {
+        $transactions = Transaction::query()
+            ->search(request()->get('search'))
+            ->statusFilter(request()->get('status'))
+            ->dateRange(request()->get('date'))
+            ->where('vat', '!=', 0)
+            ->latest()
+            ->paginate(15);
+
+        return view('transaction::vat_bills', compact('transactions'));
+    }
+
+    public function printPackageBills(Transaction $transaction)
     {
         return view('transaction::print', compact('transaction'));
     }
 
+    public function showPackageBills(Transaction $transaction)
+    {
+        return view('transaction::show', compact('transaction'));
+    }
+
     public function editPackageBills(Transaction $transaction)
     {
+
         return view('transaction::package_bills_edit', compact('transaction'));
     }
 
