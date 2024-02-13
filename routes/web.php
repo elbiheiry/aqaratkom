@@ -148,3 +148,11 @@ Route::get('change-new-url', function () {
         ]);
     }
 });
+
+Route::get('/add-new-settings', function () {
+    Settings::insert([
+        'key' => 'snapchat',
+        'value' => 'https://t.snapchat.com/ErHGzbOw',
+        'group' => 'contact-us',
+    ]);
+});

@@ -14,12 +14,13 @@ class UpdateContactUsRequest extends FormRequest
     public function rules()
     {
         return [
-            'phone'     => ['required', 'string', 'regex:' . config('regex_validation.phone')],
+            'phone'     => ['required', 'string', 'max:255'],
             'whatsapp'  => ['required', 'string', 'regex:' . config('regex_validation.phone')],
             'facebook'  => 'required|string|url|max:200',
             'twitter'   => 'required|string|url|max:200',
             'instagram' => 'required|string|url|max:200',
             'linkedin'  => 'required|string|url|max:200',
+            'snapchat'  => 'required|string|url|max:200',
         ];
     }
 
