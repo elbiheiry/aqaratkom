@@ -35,36 +35,26 @@
                             <input type="hidden" value="{{ $package->price }}" id="package_price" />
                             <div class="payment-method">
                                 <h2>الدفع بواسطة</h2>
-                                <div class="form-check">
-                                    <input class="form-check-input" type="radio" name="payment_method"
-                                        id="flexRadioDefault1" checked>
-                                    <label class="form-check-label" for="flexRadioDefault1">
-                                        <div class="parent d-flex">
-                                            <div class="photo">
-                                                <img src="{{ asset('front-end/images/visa.png') }}">
-                                            </div>
-                                            <div class="info">
-                                                <p>الدفع بواسطة بطاقة الخصم/ الإئتمان</p>
+                                @foreach ($paymentMethods as $key => $paymentMethod)
+                                    <div class="form-check">
+                                        <input class="form-check-input" type="radio" name="payment_method"
+                                            id="flexRadioDefault1" @if ($key == 0) checked @endif
+                                            value="{{ $paymentMethod->id }}">
+                                        <label class="form-check-label" for="flexRadioDefault1">
+                                            <div class="parent d-flex">
+                                                <div class="photo">
+                                                    <img src="{{ $paymentMethod->logo }}">
+                                                </div>
+                                                <div class="info">
+                                                    <p>
+                                                        {{ $paymentMethod->name }}
+                                                    </p>
 
+                                                </div>
                                             </div>
-                                        </div>
-                                    </label>
-                                </div>
-                                <div class="form-check">
-                                    <input class="form-check-input" type="radio" name="payment_method"
-                                        id="flexRadioDefault2">
-                                    <label class="form-check-label" for="flexRadioDefault2">
-                                        <div class="parent d-flex">
-                                            <div class="photo">
-                                                <img src="{{ asset('front-end/images/apple-pay.png') }}">
-                                            </div>
-                                            <div class="info">
-                                                <p>الدفع بواسطة ابل باي</p>
-
-                                            </div>
-                                        </div>
-                                    </label>
-                                </div>
+                                        </label>
+                                    </div>
+                                @endforeach
                             </div>
                             <div class="coupon">
                                 <h2>هل لديك كوبون خصم ؟</h2>

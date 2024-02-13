@@ -37,7 +37,7 @@ class AdminController extends Controller
      */
     public function create()
     {
-        $roles = Role::select(['id', 'name'])->where('id', '>', 6)->get();
+        $roles = Role::select(['id', 'name'])->whereNotIn('name', config('roles.exclude'))->get();
         return view('users::admins.create', compact('roles'));
     }
 
@@ -65,7 +65,7 @@ class AdminController extends Controller
      */
     public function edit(User $user)
     {
-        $roles = Role::select(['id', 'name'])->where('id', '>', 6)->get();
+        $roles = Role::select(['id', 'name'])->whereNotIn('name', config('roles.exclude'))->get();
         $user->load('roles');
         return view('users::admins.edit', compact('user', 'roles'));
     }

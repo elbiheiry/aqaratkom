@@ -12,6 +12,8 @@
 */
 
 use Illuminate\Support\Facades\Route;
+use Modules\BotQuestion\Http\Admin\Controllers\BotQuestionController;
+
 // use Modules\BotQuestion\Http\Admin\Controllers\BotQuestionController;
 
 Route::prefix('dashboard')->name('dashboard.')

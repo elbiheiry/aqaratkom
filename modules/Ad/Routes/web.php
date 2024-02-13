@@ -13,25 +13,21 @@
 
 
 use Illuminate\Support\Facades\Route;
-use Modules\Ad\Http\Controllers\AdMarketingController as ControllersAdMarketingController;
+use Modules\Ad\Http\Controllers\Front\AdMarketingController as ControllersAdMarketingController;
 use Modules\Ad\Http\Controllers\Admin\AdController;
 use Modules\Ad\Http\Controllers\Admin\AdFilterController;
-use Modules\Ad\Http\Controllers\Admin\AdLicenseRequestsController;
-use Modules\Ad\Http\Controllers\Admin\AdMarketingController;
-use Modules\Ad\Http\Controllers\Admin\AdReportController;
-use Modules\Ad\Http\Controllers\Admin\AdRequestController;
+
 use Modules\Ad\Http\Controllers\Admin\AdVisitController;
 use Modules\Ad\Http\Controllers\Front\AdRequestController as FrontAdRequestController;
 use Modules\Ad\Http\Controllers\Front\User\AdsController as UserAdsController;
 use Modules\Ad\Http\Controllers\Front\AdsController;
 use Modules\Ad\Http\Controllers\Front\AdStepController;
 use Modules\Ad\Http\Controllers\Front\CheckLicenseController;
-use Modules\Ad\Http\Controllers\Front\User\AddAdLicenseController;
-use Modules\Ad\Http\Controllers\Front\User\AdLicenseController;
+use Modules\AdLicense\Http\Controllers\Front\AdLicenseController;
 use Modules\Ad\Http\Controllers\Front\User\AdMarketingController as UserAdMarketingController;
 
 Route::prefix('dashboard')->name('dashboard.')
-    ->middleware(['auth', 'role:admin', 'permission:manage-ads'])
+    ->middleware(['auth', 'role:admin'])
     ->group(function () {
         Route::resource('ad', AdController::class);
         Route::get('unlicensed-ad', [AdController::class, 'unlicensed'])->name('unlicensed-ad.index');
@@ -53,11 +49,6 @@ Route::prefix('dashboard')->name('dashboard.')
             ->parameter('ad-filter', 'filter');
         // Route::put('ad/{ad}/accept', [AdController::class, 'accept'])->name('ad.accept');
         // Route::put('ad/{ad}/cancel', [AdController::class, 'cancel'])->name('ad.cancel');
-        Route::get('ad/{ad}/show-invoice', [AdController::class, 'showInvoice'])->name('ad-invoice.show');
-        Route::get('ad-license-requests-completed', [AdLicenseRequestsController::class, 'completed'])->name('ad-license-requests-completed.index');
-        Route::get('ad-license-requests-pending', [AdLicenseRequestsController::class, 'pending'])->name('ad-license-requests-pending.index');
-        Route::get('ad/{ad}/verify', [AdLicenseRequestsController::class, 'verify'])->name('ad.show-verify');
-        Route::put('ad/{ad}/verifyAd', [AdLicenseRequestsController::class, 'verifyAd'])->name('ad.verify');
 
         // Route::put('ad-request/{ad}/accept', [AdRequestController::class, 'accept'])->name('ad_request.accept');
         // Route::put('ad-request/{ad}/cancel', [AdRequestController::class, 'cancel'])->name('ad_request.cancel');
@@ -77,7 +68,6 @@ Route::name('front.')->group(function () {
     Route::post('user/check-license', [CheckLicenseController::class, 'store'])->name('user.check-license.store');
     Route::get('user/ad-ajax', [UserAdsController::class, 'ajax'])->name('user.ad.ajax')->middleware(['auth']);
     Route::get('user/ad-marketing-ajax', [UserAdMarketingController::class, 'ajax'])->name('user.ad.marketing')->middleware(['auth']);
-    Route::get('user/ad-licence-ajax', [AdLicenseController::class, 'ajax'])->name('user.ad.licence')->middleware(['auth']);
     Route::post('user/ad/{ad}/refresh', [UserAdsController::class, 'refresh'])->name('user.ad.refresh')->middleware(['auth']);
     Route::post('user/ad/{ad}/active', [UserAdsController::class, 'active'])->name('user.ad.active')->middleware(['auth']);
     Route::post('user/ad/{ad}/unactive', [UserAdsController::class, 'unactive'])->name('user.ad.unactive')->middleware(['auth']);
@@ -86,10 +76,7 @@ Route::name('front.')->group(function () {
     Route::delete('user/media/{media}', [UserAdsController::class, 'destroyMedia'])->name('user.ad.media.destroy')->middleware(['auth']);
     Route::get('user/ad-steps', [AdStepController::class, "showForm"])->name('user.ad-steps.show-form')->middleware(['auth']);
     Route::post('user/ad-steps', [AdStepController::class, "redirect"])->name('user.ad-steps.redirect')->middleware(['auth']);
-    Route::resource('ad-marketing', UserAdMarketingController::class)->only(['create', 'store'])->middleware(['auth']);
-    Route::resource('license-request', AdLicenseController::class)->only(['create', 'store'])->middleware(['auth']);
-    Route::get('/user/{ad}/add-license-number', [AddAdLicenseController::class, 'showForm'])->name('user.ad.add-license-number')->middleware(['auth']);
-    Route::post('/user/{ad}/add-license-number', [AddAdLicenseController::class, 'store'])->name('user.ad.add-license-number.store')->middleware(['auth']);
+    // Route::resource('ad-marketing', UserAdMarketingController::class)->only(['create', 'store'])->middleware(['auth']);
     Route::get('/user/ad/{ad}/add-feature', [UserAdsController::class, 'addFeature'])->name('user.ad.add-feature')->middleware(['auth']);
     Route::get('/user/show-ad-feature', [UserAdsController::class, 'showFeatureForm'])->name('user.ad.show-feature-form')->middleware(['auth']);
     Route::post('/user/ad/{ad}/buy-ad-feature', [UserAdsController::class, 'buyAdFeature'])->name('user.ad.buy-feature')->middleware(['auth']);

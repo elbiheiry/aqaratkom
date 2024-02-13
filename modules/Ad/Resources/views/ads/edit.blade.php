@@ -17,6 +17,20 @@
                 @method('PUT')
                 @csrf
                 <div class="intro-y p-5">
+                    @if ($ad->is_license_request)
+                        <div class="input-form mt-3">
+                            <label for="validation-form-1" class="form-label w-full flex flex-col sm:flex-row">
+                                {{ __('validation.attributes.name') }}
+                                {{-- <span class="sm:ml-auto mt-1 sm:mt-0 text-xs text-slate-500">Required, at least 3 characters</span> --}}
+                            </label>
+                            <input id="validation-form-1" type="text" name="estate[title]" class="form-control"
+                                placeholder="" minlength="3" maxlength="120"
+                                value="{{ isset($model) ? $model->estate->title : old('estate.title') }}" required>
+                            @error('estate.title')
+                                <div class="pristine-error text-danger mt-2">{{ $errors->first('estate.title') }}</div>
+                            @enderror
+                        </div>
+                    @endif
                     @include('ad::ads.form')
                 </div>
                 <div class="input-form">

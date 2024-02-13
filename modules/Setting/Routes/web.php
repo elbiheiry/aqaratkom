@@ -16,7 +16,7 @@ use Modules\Setting\Http\Controllers\Admin\SettingController;
 
 Route::prefix('dashboard/settings/')
     ->name('dashboard.settings-')
-    ->middleware(['auth', 'role:admin', 'permission:manage-settings'])
+    ->middleware(['auth', 'role:admin',])
     ->controller(SettingController::class)
     ->group(function () {
         Route::get('apis', 'apis')->name('apis.index');

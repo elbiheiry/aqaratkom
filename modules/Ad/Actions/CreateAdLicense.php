@@ -3,6 +3,7 @@
 namespace Modules\Ad\Actions;
 
 use Exception;
+use Illuminate\Support\Facades\DB;
 use Modules\Ad\DataTransferObject\AdDto;
 use Modules\Ad\Entities\Ad;
 use Modules\Estate\DataTransferObject\EstateDto;
@@ -34,6 +35,13 @@ class CreateAdLicense
                 ...$adDto->toArray()
             ]
         );
+        $owner = $adDto->getOwner();
+        if ($owner->isCompanyBranch()) {
+            DB::table('company_branch_ads')->insert([
+                'company_branch_id' => $owner->id,
+                'ad_id' => $ad->id
+            ]);
+        }
         if ($status == 'approved' && $adDto->getOwner()->type != 'company') {
             $feature = $activeSubscription->getFeature(PackageFeatureTypeEnum::MarketingAdByAqaratikom);
             $handler = new IncrementFeatureUsageHandler();

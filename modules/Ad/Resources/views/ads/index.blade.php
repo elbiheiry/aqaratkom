@@ -126,12 +126,14 @@
                                             </a>
                                         @endif
                                     @endcan
-                                    <a class="btn btn-danger items-center mr-3 deleteBtn" href="javascript:;"
-                                        data-id="{{ $ad->uuid }}" data-tw-toggle="modal"
-                                        data-tw-target="#delete-confirmation-modal"
-                                        title="{{ __('admin.delete', ['attribute' => '']) }}">
-                                        <i data-feather="trash" class="w-4 h-4 mr-1"></i>
-                                    </a>
+                                    @can('delete_ad')
+                                        <a class="btn btn-danger items-center mr-3 deleteBtn" href="javascript:;"
+                                            data-id="{{ $ad->uuid }}" data-tw-toggle="modal"
+                                            data-tw-target="#delete-confirmation-modal"
+                                            title="{{ __('admin.delete', ['attribute' => '']) }}">
+                                            <i data-feather="trash" class="w-4 h-4 mr-1"></i>
+                                        </a>
+                                    @endcan
                                     {{-- accept and decline --}}
                                 </div>
                             </td>

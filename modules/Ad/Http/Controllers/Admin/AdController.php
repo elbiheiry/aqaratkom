@@ -210,11 +210,4 @@ class AdController extends Controller
         $this->adService->cancel($ad);
         return success_update('ad.index');
     }
-    public function showInvoice(Ad $ad)
-    {
-        $transaction = Transaction::where('transactionable_id', $ad->id)
-            ->where('service_type', PaymentTypeEnum::AdvertisingLicense)
-            ->firstOrFail();
-        return view('transaction::print', compact('transaction'));
-    }
 }

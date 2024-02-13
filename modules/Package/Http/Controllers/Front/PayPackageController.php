@@ -25,7 +25,8 @@ class PayPackageController extends Controller
     }
     public function showPaymentForm(Package $package)
     {
-        return view('package::pay-package', compact('package'));
+        $paymentMethods = \cache()->get('payment-methods');
+        return view('package::pay-package', compact('package', 'paymentMethods'));
     }
     public function payPackage(Request $request, Package $package)
     {
