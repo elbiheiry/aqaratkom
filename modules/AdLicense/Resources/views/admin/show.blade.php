@@ -104,7 +104,9 @@
 
 
             <div class="box p-5 rounded-md mt-5">
-
+                <?php
+                $ownerShipData = json_decode($ownerShipData, true);
+                ?>
                 <div class="flex items-center border-b border-slate-200/60 dark:border-darkmode-400 pb-5 mb-5">
                     <div class="font-medium text-base truncate"> بيانات الملكية</div>
                 </div>
@@ -119,7 +121,7 @@
                         {{ $ad->created_at->format('d-m-y') }}</a>
                 </div>
                 <div class="flex items-center mt-3"
-                    onclick="copyToClipboard('{{ __('admin.ownership_type')[$ad->ownership_data['type'] ?? ''] }}')">
+                    onclick="copyToClipboard('{{ __('admin.ownership_type')[$ownerShipData['type'] ?? ''] }}')">
                     <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
                         fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
                         stroke-linejoin="round" icon-name="user" data-lucide="user"
@@ -127,10 +129,10 @@
                         <path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"></path>
                         <circle cx="12" cy="7" r="4"></circle>
                     </svg> <a href="#" class="underline decoration-dotted ml-1">{{ __('admin.ownership.type') }} :
-                        {{ __('admin.ownership_type')[$ad->ownership_data['type'] ?? ''] }}</a>
+                        {{ __('admin.ownership_type')[$ownerShipData['type'] ?? ''] }}</a>
                 </div>
                 <div class="flex items-center mt-3"
-                    onclick="copyToClipboard('{{ $ad->ownership_data['instrument_number'] ?? $ad->instrument_number }}')">
+                    onclick="copyToClipboard('{{ $ownerShipData['instrument_number'] ?? $ad->instrument_number }}')">
                     <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
                         fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
                         stroke-linejoin="round" icon-name="user" data-lucide="user"
@@ -139,10 +141,9 @@
                         <circle cx="12" cy="7" r="4"></circle>
                     </svg> <a href="#"
                         class="underline decoration-dotted ml-1">{{ __('admin.ownership.instrument_number') }}:
-                        {{ $ad->ownership_data['instrument_number'] ?? $ad->instrument_number }}</a>
+                        {{ $ownerShipData['instrument_number'] ?? $ad->instrument_number }}</a>
                 </div>
-                <div class="flex items-center mt-3"
-                    onclick="copyToClipboard('{{ $ad->ownership_data['phone'] ?? '' }}')">
+                <div class="flex items-center mt-3" onclick="copyToClipboard('{{ $ownerShipData['phone'] ?? '' }}')">
                     <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
                         fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
                         stroke-linejoin="round" icon-name="user" data-lucide="user"
@@ -150,10 +151,10 @@
                         <path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"></path>
                         <circle cx="12" cy="7" r="4"></circle>
                     </svg> <a href="#" class="underline decoration-dotted ml-1">{{ __('admin.ownership.phone') }}:
-                        {{ $ad->ownership_data['phone'] ?? '' }}</a>
+                        {{ $ownerShipData['phone'] ?? '' }}</a>
                 </div>
                 <div class="flex items-center mt-3"
-                    onclick="copyToClipboard('{{ $ad->ownership_data['nationality_id'] ?? $ad->nationality_id }}')"> <svg
+                    onclick="copyToClipboard('{{ $ownerShipData['nationality_id'] ?? $ad->nationality_id }}')"> <svg
                         xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
                         fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
                         stroke-linejoin="round" icon-name="user" data-lucide="user"
@@ -162,11 +163,10 @@
                         <circle cx="12" cy="7" r="4"></circle>
                     </svg> <a href="#"
                         class="underline decoration-dotted ml-1">{{ __('admin.ownership.nationality_id') }}:
-                        {{ $ad->ownership_data['nationality_id'] ?? $ad->nationality_id }}</a>
+                        {{ $ownerShipData['nationality_id'] ?? $ad->nationality_id }}</a>
                 </div>
 
-                <div class="flex items-center mt-3"
-                    onclick="copyToClipboard('{{ $ad->ownership_data['birthday'] ?? '' }}')">
+                <div class="flex items-center mt-3" onclick="copyToClipboard('{{ $ownerShipData['birthday'] ?? '' }}')">
                     <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
                         fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
                         stroke-linejoin="round" icon-name="user" data-lucide="user"
@@ -175,13 +175,12 @@
                         <circle cx="12" cy="7" r="4"></circle>
                     </svg> <a href="#"
                         class="underline decoration-dotted ml-1">{{ __('admin.ownership.birthday') }}:
-                        {{ $ad->ownership_data['birthday'] ?? '' }}</a>
+                        {{ $ownerShipData['birthday'] ?? '' }}</a>
                 </div>
 
 
-                @if ($ad->ownership_data['type'] ?? '' == 'multi_owners')
-                    <div class="flex items-center mt-3"
-                        onclick="copyToClipboard('{{ $ad->ownership_data['other_id'] }}')">
+                @if ($ownerShipData['type'] ?? '' == 'multi_owners')
+                    <div class="flex items-center mt-3" onclick="copyToClipboard('{{ $ownerShipData['other_id'] }}')">
                         <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
                             fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
                             stroke-linejoin="round" icon-name="user" data-lucide="user"
@@ -190,12 +189,11 @@
                             <circle cx="12" cy="7" r="4"></circle>
                         </svg> <a href="#"
                             class="underline decoration-dotted ml-1">{{ __('admin.ownership.other_id') }}:
-                            {{ $ad->ownership_data['other_id'] }}</a>
+                            {{ $ownerShipData['other_id'] }}</a>
                     </div>
                 @endif
-                @if ($ad->ownership_data['type'] ?? '' == 'company')
-                    <div class="flex items-center mt-3"
-                        onclick="copyToClipboard('{{ $ad->ownership_data['other_id'] }}')">
+                @if ($ownerShipData['type'] ?? '' == 'company')
+                    <div class="flex items-center mt-3" onclick="copyToClipboard('{{ $ownerShipData['other_id'] }}')">
                         <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
                             fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
                             stroke-linejoin="round" icon-name="user" data-lucide="user"
@@ -204,7 +202,7 @@
                             <circle cx="12" cy="7" r="4"></circle>
                         </svg> <a href="#"
                             class="underline decoration-dotted ml-1">{{ __('admin.ownership.commercial_registration') }}:
-                            {{ $ad->ownership_data['other_id'] }}</a>
+                            {{ $ownerShipData['other_id'] }}</a>
                     </div>
                 @endif
 
