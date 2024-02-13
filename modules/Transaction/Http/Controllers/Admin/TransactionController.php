@@ -41,9 +41,13 @@ class TransactionController extends Controller
     public function getPackageBills()
     {
         $transactions = Transaction::query()
+            ->select('transactions.*')
+            ->join('users', 'users.id', '=', 'transactions.user_id')
             ->search(request()->get('search'))
             ->statusFilter(request()->get('status'))
             ->dateRange(request()->get('date'))
+            ->paymentMethodFilter(request()->get('payment_method'))
+            ->userTypeFilter(request()->get('user_type'))
             ->where('service_type', 'subscription')
             ->latest()
             ->paginate(15);
@@ -54,10 +58,14 @@ class TransactionController extends Controller
     public function getServiceBills()
     {
         $transactions = Transaction::query()
+            ->select('transactions.*')
             ->search(request()->get('search'))
+            ->join('users', 'users.id', '=', 'transactions.user_id')
             ->statusFilter(request()->get('status'))
             ->dateRange(request()->get('date'))
             ->where('service_type', '!=', 'subscription')
+            ->paymentMethodFilter(request()->get('payment_method'))
+            ->userTypeFilter(request()->get('user_type'))
             ->latest()
             ->paginate(15);
 

@@ -64,9 +64,17 @@ class Transaction extends Model
     {
         return $builder->when($status, fn ($q, $status) => $q->where('status', $status));
     }
+    public function scopePaymentMethodFilter(Builder $builder, ?string $method = null)
+    {
+        return $builder->when($method, fn ($q, $method) => $q->where('payment_method', $method));
+    }
     public function scopeDateRange(Builder $builder, ?string $date = null)
     {
         return $builder->when($date, fn ($q, $date) => $q->whereBetween('created_at', explode(' to ', $date)));
+    }
+    public function scopeUserTypeFilter(Builder $builder, ?string $type = null)
+    {
+        return $builder->when($type, fn ($q, $type) => $q->where('users.type', $type));
     }
     public function getRouteKeyName()
     {
@@ -76,10 +84,11 @@ class Transaction extends Model
     {
         return $this->morphTo('paid_package', 'paid_package_type', 'paid_package_id');
     }
-    public function getPaymentType(){
-       return collect(Cache::remember('payment-methods', 36000, function () {
-           $service = new PaymentService();
-           return $service->initiate(10);
-       }))->where('id',$this->payment_method)->first();
+    public function getPaymentType()
+    {
+        return collect(Cache::remember('payment-methods', 36000, function () {
+            $service = new PaymentService();
+            return $service->initiate(10);
+        }))->where('id', $this->payment_method)->first();
     }
 }

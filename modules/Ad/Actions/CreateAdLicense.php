@@ -25,7 +25,7 @@ class CreateAdLicense
         }
         //if doesn't have we will make payment link for that
         $status = 'approved';
-        $activeSubscription = SubscriptionService::getActiveSubscription();
+        $activeSubscription = SubscriptionService::getActiveSubscription($userID);
         if (is_null($activeSubscription)) {
             $status = 'pending';
         }

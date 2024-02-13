@@ -192,10 +192,10 @@ return [
     'send' => 'ارسال اشعار',
     'payment_status' => 'حالة الدفع',
     'payment_statuses' => [
-        // 'pending' => 'جاري المعالجة',
+        'pending' => 'جاري المعالجة',
         'approved' => 'مقبولة',
         'canceled' => 'ملغاة',
-        'pending' => 'ملغاة',
+        // 'pending' => 'ملغاة',
     ],
     'service_types' => [
         'ad_feature' => 'تمييز اعلان ',
@@ -293,5 +293,6 @@ return [
         'individual' => 'فرد',
         'company' => 'شركة',
         'multi_owners' => 'متعدد الملاك'
-    ]
+    ],
+    'user_type' => 'نوع المستخدم'
 ];
