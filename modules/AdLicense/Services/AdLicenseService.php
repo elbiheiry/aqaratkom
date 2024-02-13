@@ -49,7 +49,6 @@ class AdLicenseService
             // ->normalAd()
             ->owner($userID)
             ->licenseStatus($status)
-            ->status('approved')
             ->orderByDesc('ads.id')->paginate(15);
     }
     public function getCompanyBranchLicense(int $companyBranchID, string $status)
@@ -59,7 +58,7 @@ class AdLicenseService
             ->join('company_branch_ads', 'company_branch_ads.ad_id', '=', 'ads.id')
             ->where('company_branch_ads.company_branch_id', $companyBranchID)
             ->licenseStatus($status)
-            ->status('approved')
+
             ->orderByDesc('ads.id')->paginate(15);
     }
 }
