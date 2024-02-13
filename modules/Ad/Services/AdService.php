@@ -749,8 +749,7 @@ class AdService
                 'owner' => fn ($query) => $query->select(['id', 'phone', 'name', 'phone', 'type']),
             ])
             ->orderByDesc('ads.is_licensed')
-            ->orderByDesc('ads.is_featured')
-            ->orderBy('distance');
+            ->orderByDesc('ads.is_featured');
         $countLevels = strlen($repeatedString);
         if (count($lessThanFour) && $countLevels < 7) {
             $geoHashLevels = $countLevels + 3;
