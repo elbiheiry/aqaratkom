@@ -769,7 +769,8 @@ class AdService
         // dd($ads);
         return [
             'ads' => AdsResource::collection($ads),
-            'clusters' => AdClusterResource::collection($clusters)
+            'clusters' => AdClusterResource::collection($clusters),
+            'total_ads' => $adResults->sum('count')
         ];
     }
 }
