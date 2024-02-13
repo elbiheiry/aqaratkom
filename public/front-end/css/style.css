@@ -83,6 +83,10 @@ img {
     height: auto;
 }
 
+::placeholder {
+    color: #d3d1d1;
+}
+
 input:focus,
 .form-control:focus {
     box-shadow: none;
@@ -415,7 +419,8 @@ input[type="number"] {
     padding: 5px 5px 10px 5px;
 }
 
-.navbar .actions .dropdown img {
+.myProfile {
+    padding-bottom: 60px;
 }
 
 .myProfile .personal-data .infoTitle .photo img {
@@ -617,43 +622,42 @@ datalist {
 .featured-aqars .feat {
     box-shadow: 0px 3px 6px #00000029;
     border-radius: 9px;
-    padding: 10px;
+    padding-bottom: 10px;
     margin-top: 30px;
     position: relative;
 }
 
-.featured-aqars .feat .parent .photo {
-    width: 65%;
-}
-
-.featured-aqars .feat .parent .photo img {
+.featured-aqars .feat .photo {
     width: 100%;
-    border-radius: 10px;
-    height: 141px;
 }
 
-.featured-aqars .feat .parent .photo .ad-feat img {
+.featured-aqars .feat .photo img {
+    width: 100%;
+    border-radius: 10px 10px 0px 0px;
+    height: 170px;
+}
+
+.featured-aqars .feat .photo .ad-feat img {
     height: auto;
     width: auto;
 }
 
-.featured-aqars .feat .parent .verify {
+.featured-aqars .feat .verify {
     border-radius: 4px;
     background-color: rgba(0, 186, 0, 0.15);
-    height: 25px;
+    height: 30px;
     text-align: center;
     font-size: 13px;
-    margin-top: 10px;
-    line-height: 25px;
-    width: 75px;
+    line-height: 35px;
+    width: 45%;
     position: relative;
 }
 
-.featured-aqars .feat .parent .unactive {
+.featured-aqars .feat .unactive {
     background-color: rgba(244, 67, 54, 0.15);
 }
 
-.featured-aqars .feat .parent .verify:before {
+.featured-aqars .feat .verify:before {
     position: absolute;
     content: "";
     display: inline-block;
@@ -662,27 +666,36 @@ datalist {
     height: 5px;
     border-radius: 50%;
     bottom: 10px;
-    right: 9px;
+    right: 25%;
 }
 
-.featured-aqars .feat .parent .unactive:before {
+.featured-aqars .feat .unactive:before {
     background-color: #f44336;
-    right: 3px;
+    right: 25%;
 }
 
-.featured-aqars .feat .parent .verify:last-child {
+.featured-aqars .feat .verify:last-child {
     margin-right: 5px;
 }
 
-.featured-aqars .feat .parent .verify span {
+.featured-aqars .feat .price {
+    background-color: rgba(38, 47, 106, 0.18);
+    color: #262f6a;
+}
+
+.featured-aqars .feat .price:before {
+    display: none;
+}
+
+.featured-aqars .feat .verify span {
     color: #00ba00;
 }
 
-.featured-aqars .feat .parent .unactive span {
+.featured-aqars .feat .unactive span {
     color: #f44336;
 }
 
-.featured-aqars .feat .parent .photo .ad-feat a {
+.featured-aqars .feat .photo .ad-feat a {
     display: block;
     border: 0.5px solid #ff881b;
     border-radius: 5px;
@@ -697,12 +710,12 @@ datalist {
     position: relative;
 }
 
-.featured-aqars .feat .parent .photo .adLicend a {
+.featured-aqars .feat .photo .adLicend a {
     height: 25px;
     line-height: 25px;
 }
 
-.featured-aqars .feat .parent .photo .adLicend a:before {
+.featured-aqars .feat .photo .adLicend a:before {
     position: absolute;
     content: "";
     display: inline-block;
@@ -714,13 +727,13 @@ datalist {
     right: 5px;
 }
 
-.featured-aqars .feat .parent .info {
+.featured-aqars .feat .info {
     width: 100%;
     position: relative;
     word-break: break-all;
 }
 
-.featured-aqars .feat .parent .info .heart {
+.featured-aqars .feat .info .heart {
     box-shadow: 0px 3px 6px #00000029;
     width: 24px;
     height: 24px;
@@ -733,15 +746,14 @@ datalist {
     left: 0px;
 }
 
-.featured-aqars .feat .parent .info .heart .svg-inline--fa {
+.featured-aqars .feat .info .heart .svg-inline--fa {
     color: #404040;
 }
 
-.featured-aqars .feat .parent .info {
-    margin-right: 8px;
+.featured-aqars .feat .info {
 }
 
-.featured-aqars .feat .parent .info .more a {
+.featured-aqars .feat .info .more a {
     border: 0.5px solid #262f6a;
     border-radius: 5px;
     background-color: #262f6a17;
@@ -753,13 +765,18 @@ datalist {
     text-align: center;
 }
 
-.featured-aqars .feat .parent .title {
-    font-size: 16px;
-    color: var(--primary-color);
-    padding-bottom: 10px;
+.featured-aqars .feat .content {
+    padding: 15px;
+    border-bottom: 1px solid #ccc;
 }
 
-.featured-aqars .feat .parent .title a {
+.featured-aqars .feat .title {
+    font-size: 16px;
+    color: var(--primary-color);
+    padding-bottom: 7px;
+}
+
+.featured-aqars .feat .title a {
     color: var(--primary-color);
     text-overflow: ellipsis;
     white-space: nowrap;
@@ -768,25 +785,24 @@ datalist {
     display: inline-block;
 }
 
-.featured-aqars .feat .parent .sub-title {
+.featured-aqars .feat .sub-title {
     color: #000;
     font-size: 14px;
-    border-bottom: 1px solid #ccc;
-    padding-bottom: 10px;
 }
 
-.featured-aqars .feat .parent .info .amount {
+.featured-aqars .feat .info .amount {
     border-radius: 5px;
-    height: 22px;
+    height: 30px;
     /* text-align: center; */
-    padding-right: 0.5rem;
     background-color: rgba(255, 136, 27, 0.09);
-    line-height: 22px;
+    line-height: 30px;
     margin-bottom: 10px;
     margin-top: 10px;
+    width: 30%;
+    text-align: center;
 }
 
-.featured-aqars .feat .parent .info .price {
+.featured-aqars .feat .info .price {
     border-radius: 5px;
     height: 25px;
     text-align: center;
@@ -795,12 +811,12 @@ datalist {
     font-size: 14px;
 }
 
-.featured-aqars .feat .parent .info .amount span {
+.featured-aqars .feat .info .amount span {
     color: #ff881b;
     font-size: 14px;
 }
 
-.featured-aqars .feat .parent .info .amount span img {
+.featured-aqars .feat .info .amount span img {
     padding-left: 5px;
 }
 
@@ -808,15 +824,13 @@ datalist {
     border-radius: 10px;
     background-color: #262f6a17;
     border: 1px solid #262f6a17;
-    width: 100%;
     height: 46px;
-    display: table;
     text-align: center;
     line-height: 46px;
     color: var(--primary-color);
     font-size: 16px;
-    margin: 20px auto;
-    margin-top: 30px;
+    margin: 20px 15px;
+    display: block;
     transition: all 0.3s ease-in-out;
 }
 
@@ -829,6 +843,20 @@ datalist {
     padding-right: 10px;
     position: relative;
     top: 3px;
+}
+
+.featured-aqars .feat .featured-ad {
+    position: absolute;
+    left: 0px;
+    top: 20px;
+    width: 73px;
+    height: 24px;
+    background: #ff881b 0% 0% no-repeat padding-box;
+    border-radius: 0px 11px 11px 0px;
+    text-align: center;
+    color: #fff;
+    line-height: 26px;
+    font-size: 13px;
 }
 
 .downloadNow {
@@ -1040,6 +1068,7 @@ datalist {
     color: var(--primary-color);
     font-size: 16px;
 }
+
 #phone-form .svg-inline--fa,
 #company-form .fa-phone-volume,
 #marketer-form .fa-phone-volume,
@@ -1059,6 +1088,7 @@ datalist {
     display: block !important;
     height: 1rem;
 }
+
 .register .parent .fill-data .first .mice {
     position: absolute;
     bottom: 27px;
@@ -1150,6 +1180,7 @@ datalist {
     font-size: 19px;
     bottom: 2rem;
 }
+
 #phone-form .first .country,
 #company-form .first .country,
 #marketer-form .first .country,
@@ -2352,6 +2383,7 @@ datalist {
     font-size: 14px;
     text-decoration: underline;
 }
+
 .myProfile .personal-data .infoTitle .left a.verified {
     color: #00ba00;
     font-size: 14px;
@@ -4629,6 +4661,7 @@ input[type="email"] {
 
 .myProfile .featured-aqars {
     padding-top: 0px;
+    padding-bottom: 0px;
 }
 
 .myProfile .addAdsData .nav-pills .nav-link.active {
@@ -4783,7 +4816,9 @@ input[type="email"] {
 
 .myProfile .no-package {
     padding-top: 200px;
-    padding-bottom: 200px;
+
+    position: relative;
+    height: 100%;
 }
 
 .myProfile .no-package img {
@@ -5172,6 +5207,7 @@ input[type="email"] {
     background-color: #f6f6f6;
     border: 0px;
     color: #000;
+    line-height: 36px;
 }
 
 .modal-marcketing .action-pages ul li:last-of-type button {
@@ -5200,6 +5236,7 @@ input[type="email"] {
 .verify-title {
     color: #262f6a;
 }
+
 .verify-message {
     color: #707070;
 }
@@ -5215,6 +5252,7 @@ input[type="email"] {
     padding-top: 20px;
     font-size: 2rem;
 }
+
 .nafath-login {
     display: flex;
     justify-content: center;
@@ -5223,12 +5261,15 @@ input[type="email"] {
     border-radius: 8px;
     margin-bottom: 1rem;
 }
+
 .nafath-login:hover {
     background-color: rgb(38, 47, 106, 0.1);
 }
+
 .nafath-login img {
     width: 10rem;
 }
+
 .nafath-login p {
     font-size: 1.1rem;
 }
@@ -5246,9 +5287,256 @@ input[type="email"] {
     position: absolute;
     left: 10px;
     display: none;
+}
+
 #loadMoreBtn {
     margin-top: 2rem;
 }
+
 .text-right {
     text-align: right !important;
+}
+
+.aqar-property {
+    padding: 60px 0px;
+}
+
+.aqar-property .licence {
+    border-radius: 35px;
+    padding-top: 30px;
+}
+
+.aqar-property .licence h2 {
+    box-shadow: none;
+    background-color: transparent;
+    color: #000;
+    font-size: 16px;
+    padding-bottom: 5px;
+}
+
+.aqar-property .licence h3 {
+    text-align: center;
+    color: #707070;
+    font-size: 15px;
+}
+
+.aqar-property .licence .nav-pills .nav-item {
+    width: 33.3%;
+}
+
+.aqar-property .licence .nav-pills {
+    box-shadow: 0px 3px 6px #00000029;
+    border-radius: 7px;
+}
+
+.aqar-property .licence .nav-pills .nav-item .nav-link {
+    box-shadow: none;
+    border-radius: 7px;
+}
+
+.aqar-property .licence .nav-pills .nav-item .nav-link.active {
+    border-radius: 7px;
+}
+
+.aqar-property .licence .nav-pills .nav-item .nav-link.active {
+    background-color: var(--secondary-color);
+    border: 1px solid var(--secondary-color);
+}
+
+.aqar-property .tab-content {
+    margin-top: 40px;
+}
+
+.aqar-property .continue {
+    width: 165px;
+    margin-top: 20px;
+    background-color: var(--primary-color);
+    transition: all 0.3s ease-in-out;
+    color: #fff;
+    border: 1px solid var(--primary-color);
+    border-radius: 10px;
+    height: 60px;
+    line-height: 60px;
+    float: left;
+}
+
+.aqar-property .continue:hover {
+    background-color: #fff;
+    color: var(--primary-color);
+}
+
+.hajri-datepicker {
+    position: absolute;
+    background-color: white;
+    border: 1px solid #ccc;
+    padding: 10px;
+    z-index: 9999;
+}
+
+.hajri-datepicker .header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+}
+
+.hajri-datepicker .header button {
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-size: 18px;
+    padding: 4px 8px;
+}
+
+.hajri-datepicker .days-container {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 4px;
+}
+
+.hajri-datepicker .day-of-week,
+.hajri-datepicker .day-of-month {
+    text-align: center;
+    padding: 4px;
+}
+
+.hajri-datepicker .day-of-month.other-month {
+    color: #ccc;
+}
+
+.hajri-datepicker .day-of-month.selected {
+    background-color: #ccc;
+    color: white;
+}
+
+.myProfile .add-account-link {
+    border-radius: 15px;
+    width: 233px;
+    height: 70px;
+    background-color: var(--primary-color);
+    text-align: center;
+    line-height: 70px;
+    color: #fff;
+    display: table;
+    margin: auto;
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateY(-50%);
+    -webkit-transform: translateX(-50%);
+    -moz-transform: translateX(-50%);
+    -ms-transform: translateX(-50%);
+    -o-transform: translateX(-50%);
+}
+
+.myProfile .add-account-link img {
+    display: inline;
+}
+
+.myProfile .no-package .add-account-link span {
+    padding-right: 5px;
+}
+
+.myProfile .addAccount .first {
+    position: relative;
+    padding-bottom: 40px;
+}
+
+.myProfile .addAccount .first label {
+    color: #000;
+    font-size: 16px;
+    padding-bottom: 10px;
+}
+
+.myProfile .addAccount .first input {
+    border: 0.5px solid #d3d1d1;
+    border-radius: 8px;
+    height: 60px;
+    padding-right: 40px;
+}
+
+.myProfile .addAccount .first .photo {
+    position: absolute;
+    top: 50%;
+    /* Adjust top value to vertically center the image */
+    transform: translateY(-50%);
+    /* Vertically center the image */
+    right: 10px;
+}
+
+.myProfile .addAccount .first .photo span {
+    border-left: 1px solid #ccc;
+    padding-left: 5px;
+}
+
+.myProfile .addAccount .first:nth-child(2) input {
+    padding-right: 110px;
+}
+
+.myProfile .addAccount .showEl {
+    position: absolute;
+    left: 20px;
+    top: 50%;
+    /*Verticallycentertheerrormessage*/
+    transform: translateY(-50%);
+    -webkit-transform: translateY(-50%);
+    -moz-transform: translateY(-50%);
+    -ms-transform: translateY(-50%);
+    -o-transform: translateY(-50%);
+}
+
+.myProfile .addAccount button {
+    width: 100%;
+    background-color: var(--primary-color);
+    text-align: center;
+    color: #fff;
+    border-radius: 8px;
+    height: 60px;
+    border: 1px solid var(--primary-color);
+    transition: all 0.3s ease-in-out;
+    -webkit-transition: all 0.3s ease-in-out;
+    -moz-transition: all 0.3s ease-in-out;
+    -ms-transition: all 0.3s ease-in-out;
+    -o-transition: all 0.3s ease-in-out;
+    margin-top: 50px;
+}
+
+.myProfile .addAccount button:hover {
+    background-color: transparent;
+    color: var(--primary-color);
+}
+
+.myProfile .addAccount .error-message {
+    position: absolute;
+    right: 10px;
+    top: 80%;
+    /* Vertically center the error message */
+    transform: translateY(-50%);
+    /* Vertically center the error message */
+    color: red;
+    font-size: 14px;
+}
+
+.myProfile .accountBranch {
+    position: relative;
+    height: 100%;
+}
+
+.myProfile .accountBranch .parent {
+    box-shadow: 0px 3px 6px #00000029;
+    border-radius: 13px;
+    padding: 20px;
+    margin-bottom: 30px;
+    justify-content: space-between;
+}
+
+.myProfile .accountBranch .parent .account-titles h2 {
+    color: #000;
+    font-size: 17px;
+    padding-bottom: 10px;
+}
+
+.myProfile .accountBranch .parent .account-links a {
+    display: block;
+    margin-bottom: 10px;
 }
