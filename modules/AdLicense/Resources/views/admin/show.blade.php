@@ -105,7 +105,7 @@
 
             <div class="box p-5 rounded-md mt-5">
                 <?php
-                $ownerShipData = json_decode($ownerShipData, true);
+                $ownerShipData = json_decode($ad->ownership_data, true);
                 ?>
                 <div class="flex items-center border-b border-slate-200/60 dark:border-darkmode-400 pb-5 mb-5">
                     <div class="font-medium text-base truncate"> بيانات الملكية</div>
