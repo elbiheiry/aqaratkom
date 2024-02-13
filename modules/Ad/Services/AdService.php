@@ -770,7 +770,7 @@ class AdService
         return [
             'ads' => AdsResource::collection($ads),
             'clusters' => AdClusterResource::collection($clusters),
-            'total_ads' => $adResults->sum('count')
+            'total_ads' => $adResults->sum('count'),
         ];
     }
 }
