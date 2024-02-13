@@ -21,6 +21,7 @@ class UpdateContactUsRequest extends FormRequest
             'instagram' => 'required|string|url|max:200',
             'linkedin'  => 'required|string|url|max:200',
             'snapchat'  => 'required|string|url|max:200',
+            'tiktok'  => 'required|string|url|max:200',
         ];
     }
 

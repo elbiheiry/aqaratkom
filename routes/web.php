@@ -151,8 +151,14 @@ Route::get('change-new-url', function () {
 
 Route::get('/add-new-settings', function () {
     Settings::insert([
-        'key' => 'snapchat',
-        'value' => 'https://t.snapchat.com/ErHGzbOw',
-        'group' => 'contact-us',
+        [
+            'key' => 'snapchat',
+            'value' => 'https://t.snapchat.com/ErHGzbOw',
+            'group' => 'contact-us',
+        ], [
+            'key' => 'tiktok',
+            'value' => 'https://t.snapchat.com/ErHGzbOw',
+            'group' => 'contact-us',
+        ],
     ]);
 });
