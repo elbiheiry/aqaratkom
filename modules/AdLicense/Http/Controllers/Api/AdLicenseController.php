@@ -92,6 +92,7 @@ class AdLicenseController extends Controller
             ->setBuildingNumber($request->building_number)
             ->setAdditionalNumber($request->additional_number)
             ->setPostalNumber($request->postal_number)
+            ->setOwnerShipData($request->get('ownership'))
             // ->setAdTypeID($request->type_id)
             ->setNationalityNumber($request->get('ownership')['nationality_id'])
             // ->setNationalityNumber($request->get('nationality_number'))
