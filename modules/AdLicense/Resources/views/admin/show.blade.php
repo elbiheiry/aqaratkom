@@ -179,7 +179,7 @@
                 </div>
 
 
-                @if ($ownerShipData['type'] ?? '' == 'multi_owners')
+                @if (($ownerShipData['type'] ?? '') == 'multi_owners')
                     <div class="flex items-center mt-3" onclick="copyToClipboard('{{ $ownerShipData['other_id'] }}')">
                         <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
                             fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
@@ -192,7 +192,7 @@
                             {{ $ownerShipData['other_id'] }}</a>
                     </div>
                 @endif
-                @if ($ownerShipData['type'] ?? '' == 'company')
+                @if (($ownerShipData['type'] ?? '') == 'company')
                     <div class="flex items-center mt-3" onclick="copyToClipboard('{{ $ownerShipData['other_id'] }}')">
                         <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
                             fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
