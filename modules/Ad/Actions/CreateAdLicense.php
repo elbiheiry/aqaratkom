@@ -16,11 +16,16 @@ class CreateAdLicense
 {
     public function handle(AdDto $adDto, EstateDto $estateDto)
     {
+        $owner = $adDto->getOwner();
         $estateService = new EstateService();
         $feature = null;
+        $userID = null;
+        if ($owner->isCompanyBranch()) {
+            $userID = $owner->main_account_id;
+        }
         //if doesn't have we will make payment link for that
         $status = 'approved';
-        $activeSubscription = SubscriptionService::getActiveSubscription();
+        $activeSubscription = SubscriptionService::getActiveSubscription($userID);
         if (is_null($activeSubscription)) {
             $status = 'pending';
         }

@@ -117,9 +117,9 @@ class SubscriptionService
         return  Subscription::query()->with(['features'])->where('user_id', $userID)->status('approved')->first();
     }
 
-    public static function checkHasActiveSubscription()
+    public static function checkHasActiveSubscription(?int $userID = null)
     {
-        $subscription = static::getActiveSubscription();
+        $subscription = static::getActiveSubscription($userID);
         if (is_null($subscription)) {
             throw new NoActiveSubscriptionException();
         }

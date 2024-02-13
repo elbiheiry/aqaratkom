@@ -19,8 +19,12 @@ class CreateAd
     {
         $owner = $adDto->getOwner();
         $estateService = new EstateService();
+        $userID = null;
+        if ($owner->isCompanyBranch()) {
+            $userID = $owner->main_account_id;
+        }
         if (auth()->user()->free_ads == 0) {
-            SubscriptionService::checkHasActiveSubscription();
+            SubscriptionService::checkHasActiveSubscription($userID);
         }
         $estate = $estateService->createOrUpdate($estateDto);
         $adDto->setEstateID($estate->id);
@@ -48,7 +52,7 @@ class CreateAd
             $owner->save();
             return $ad;
         }
-        $activeSubscription = SubscriptionService::getActiveSubscription();
+        $activeSubscription = SubscriptionService::getActiveSubscription($userID);
         $allowedFeatureTypes = [
             PackageFeatureTypeEnum::UnlimitedNormalAds,
             PackageFeatureTypeEnum::NormalAds,

@@ -54,6 +54,6 @@ return [
     'service_bills' => 'فواتير الخدمات',
     'unlicensed-ad' => 'الإعلانات الغير مرخصة',
     'vat_bills' => 'ضريبة القيمة المضافة',
-    'service_bills' => 'رسوم الخدمات'
+    'service_bills' => 'رسوم الخدمات',
     'ad-license' => 'طلبات ترخيص الاعلانات',
 ];

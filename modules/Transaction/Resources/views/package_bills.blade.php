@@ -27,6 +27,28 @@
                         {{ __('admin.payment_statuses.canceled') }}</option>
                 </select>
             </div>
+            <div class=" mr-2 ml-2 w-56 pb-6">
+                <label for="status-select" class="form-label">{{ __('validation.attributes.payment_method') }}</label>
+                <select data-placeholder="اختر" name="payment_method" class="w-full" id="payment_method">
+                    <option value="">الكل</option>
+                    @foreach (__('my_fatoorah_payment_methods') as $paymentID => $paymentName)
+                        <option value="{{ $paymentID }}"
+                            {{ request('status') == $paymentID ? 'selected=selected' : '' }}>
+                            {{ $paymentName }}</option>
+                    @endforeach
+                </select>
+            </div>
+            <div class=" mr-2 ml-2 w-56 pb-6">
+                <label for="status-select" class="form-label">{{ __('admin.user_type') }}</label>
+                <select data-placeholder="اختر" name="user_type" class="w-full" id="user_type">
+                    <option value="">الكل</option>
+                    @foreach (['owner', 'marketer', 'company'] as $type)
+                        <option value="{{ $type }}"
+                            {{ request('user_type') == $type ? 'selected=selected' : '' }}>
+                            {{ __('admin.users')[$type] }}</option>
+                    @endforeach
+                </select>
+            </div>
             <div class="w-56 relative text-slate-500">
                 <input id="date" type="text" class="form-control w-56 box pr-10" value="{{ request()->date }}" />
 
@@ -76,7 +98,7 @@
                             </td>
                             <td class="w-40">
                                 <a href=""
-                                    class="font-medium whitespace-nowrap">{{ $transaction->getPaymentType()['name'] ?? '' }}</a>
+                                    class="font-medium whitespace-nowrap">{{ __('my_fatoorah_payment_methods')[$transaction->payment_method] ?? '' }}</a>
                             </td>
                             <td class="w-40">
                                 <a href=""
@@ -129,6 +151,8 @@
             $('#search').val(' ');
             $('#status').val(' ');
             $('#date').val(' ');
+            $('#payment_method').val(' ');
+            $('#user_type').val(' ');
 
             location.href = '{{ route('dashboard.transaction.index') }}';
         }
@@ -137,11 +161,17 @@
             let searchValue = $('#search').val();
             let statusValue = $('#status').val();
             let dateValue = $('#date').val();
+            let methodValue = $('#payment_method').val();
+            let userValue = $('#user_type').val();
             let queryBuilder = [];
             if (searchValue.length)
                 queryBuilder.push(`search=${searchValue}`);
             if (statusValue)
                 queryBuilder.push(`status=${statusValue}`);
+            if (methodValue)
+                queryBuilder.push(`payment_method=${methodValue}`);
+            if (userValue)
+                queryBuilder.push(`user_type=${userValue}`);
             if (dateValue)
                 queryBuilder.push(`date=${dateValue}`);
             let queryParams = '?';
