@@ -43,7 +43,7 @@ class TransactionsService
         $paymentDto = new PaymentDTO(
             $transaction->customer_name,
             $transaction->customer_phone,
-            $transaction->customer_email,
+            auth()->user()->email,
             $transaction->service_type,
             $transaction->payment_method,
             auth()->user(),
