@@ -63,7 +63,7 @@ class AdDto
             $data['license_number'] = $this->licenseNumber;
         }
         if ($this->ownershipData) {
-            $data['ownership_data'] = $this->ownershipData;
+            $data['ownership_data'] = json_encode($this->ownershipData);
         }
         // $categoryID = request()->get('estate')['category'];
 
