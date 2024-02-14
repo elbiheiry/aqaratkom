@@ -96,5 +96,6 @@ return [
     'you_are_not_customer' => 'لا يمكنك الترقية لمالك عقار',
     'you_cannot_upgrade_to_marketer' => 'لا يمكنك الترقية لمسوق عقاري',
     'you_cannot_upgrade_to_company' => 'لا يمكنك الترقية لشركة عقارية',
+    'service_is_paid_before' => 'هذه الخدمة تم دفعها من قبل',
 
 ];

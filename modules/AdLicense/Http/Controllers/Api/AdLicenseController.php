@@ -109,6 +109,10 @@ class AdLicenseController extends Controller
     {
         return $this->adService->payFees($ad);
     }
+    public function payInvoice(Ad $ad)
+    {
+        return $this->adService->payInvoice($ad);
+    }
     /**
      * Show the specified resource.
      * @param int $id

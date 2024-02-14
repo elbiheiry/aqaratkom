@@ -57,6 +57,7 @@ Route::middleware('auth:sanctum')->prefix('user')->name('user.')->group(function
     Route::put('/license-ad-request/{ad}', [AdLicenseController::class, 'update']);
     Route::post('/license-ad-request/{ad}/cancel', [AdLicenseController::class, 'cancel']);
     Route::post('/license-ad-request/{ad}/pay-fees', [AdLicenseController::class, 'payFees']);
+    Route::post('/license-ad-request/{ad}/pay-invoice', [AdLicenseController::class, 'payInvoice']);
 
     Route::post('ad/{ad}/buy-ad-feature', [AdUSerController::class, 'buyAdFeature']);
     Route::apiResource('ad-request', AdRequestUserController::class);

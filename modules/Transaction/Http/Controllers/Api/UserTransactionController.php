@@ -28,4 +28,8 @@ class UserTransactionController extends Controller
         $transaction = $this->service->getByID($transactionID);
         return view('transaction::print', compact('transaction'));
     }
+    public function pay(string $transactionID)
+    {
+        return $this->service->pay($transactionID);
+    }
 }
