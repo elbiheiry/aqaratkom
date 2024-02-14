@@ -2,6 +2,7 @@
 
 namespace Modules\Transaction\Services;
 
+use Faker\Provider\ar_EG\Payment;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Http;
 use Modules\Transaction\DTO\PaymentDTO;
@@ -77,31 +78,35 @@ class PaymentService
                     'link' => '',
                 ];
             }
-            $response =  Http::withToken($this->getToken())
-                ->withHeaders([
-                    'Content-Type' => 'application/json',
-                ])
-                ->post(
-                    $this->getUrl() . 'v2/ExecutePayment',
-                    $this->preparePayment($dto, $transaction->uuid)
-                );
-
-            if (!$response->ok())
-                throw new \Exception('Error in executing payment');
-            $response = $response->json();
-            if ($response['IsSuccess'] != true) {
-                throw new \Exception($response['Message']);
-            }
-            $transaction->update([
-                'init_data' => json_encode($response),
-                'transaction_id' => $response['Data']['InvoiceId'],
-            ]);
-            return [
-                'paid' => false,
-                'link' => $response['Data']['PaymentURL'],
-            ];
+            return $this->createPaymentLink($dto, $transaction);
             // return $response;
         });
+    }
+    public function createPaymentLink(PaymentDTO $dto, Transaction $transaction)
+    {
+        $response =  Http::withToken($this->getToken())
+            ->withHeaders([
+                'Content-Type' => 'application/json',
+            ])
+            ->post(
+                $this->getUrl() . 'v2/ExecutePayment',
+                $this->preparePayment($dto, $transaction->uuid)
+            );
+
+        if (!$response->ok())
+            throw new \Exception('Error in executing payment');
+        $response = $response->json();
+        if ($response['IsSuccess'] != true) {
+            throw new \Exception($response['Message']);
+        }
+        $transaction->update([
+            'init_data' => json_encode($response),
+            'transaction_id' => $response['Data']['InvoiceId'],
+        ]);
+        return [
+            'paid' => false,
+            'link' => $response['Data']['PaymentURL'],
+        ];
     }
     public function checkPayment(string $paymentID, string $id): bool
     {

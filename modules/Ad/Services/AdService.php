@@ -52,6 +52,7 @@ use Modules\Transaction\DTO\PaymentAmountDTO;
 use Modules\Transaction\DTO\PaymentDTO;
 use Modules\Transaction\Enums\PaymentTypeEnum;
 use Modules\Transaction\Services\PaymentService;
+use Modules\Transaction\Services\TransactionsService;
 
 class AdService
 {
@@ -663,6 +664,12 @@ class AdService
             $amountDto,
         );
         return $paymentService->createLink($paymentDto);
+    }
+    public function payInvoice(Ad $ad)
+    {
+        $transaction = $ad->licenseInvoice;
+        $transactionService = new TransactionsService();
+        return $transactionService->pay($transaction->uuid);
     }
     public function getAdsByGeoHash(CoordinateDto $firstPoint, CoordinateDto $secondPoint)
     {
