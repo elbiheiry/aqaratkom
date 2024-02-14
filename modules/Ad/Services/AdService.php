@@ -668,8 +668,7 @@ class AdService
     public function payInvoice(Ad $ad)
     {
         $transaction = $ad->licenseInvoice;
-        if (is_null($transaction))
-            return $this->payFees($ad);
+        abort_if(is_null($transaction), 404);
         $transactionService = new TransactionsService();
         return $transactionService->pay($transaction->uuid);
     }
