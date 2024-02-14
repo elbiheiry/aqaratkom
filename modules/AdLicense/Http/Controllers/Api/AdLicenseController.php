@@ -24,6 +24,7 @@ use Modules\Ad\Transformers\AdShowResource;
 use Modules\Ad\Transformers\User\AdLicenseShowResource;
 use Modules\Ad\Transformers\User\AdShowResource as UserAdShowResource;
 use Modules\Ad\Transformers\User\AdsResource;
+use Modules\AdLicense\Transformers\AdLicenseResource;
 use Modules\Coupon\Entities\Coupon;
 use Modules\Coupon\Services\CouponService;
 use Modules\Estate\DataTransferObject\EstateDto;
@@ -52,13 +53,13 @@ class AdLicenseController extends Controller
     {
         if (auth()->user()->isCompanyBranch()) {
             return
-                AdsResource::collection(
+                AdLicenseResource::collection(
                     $this->adService
                         ->getCompanyBranchLicenseAdRequests(auth()->id(), $request->get('status'), 1)
                 );
         }
         return
-            AdsResource::collection(
+            AdLicenseResource::collection(
                 $this->adService
                     ->getUserLicenseAdRequests(auth()->id(), $request->get('status'), 1)
             );
