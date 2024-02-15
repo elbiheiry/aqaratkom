@@ -31,7 +31,7 @@ class AdLicenseResource extends JsonResource
             'license_number' => $this->license_number,
             'is_licensed' => (bool)$this->is_licensed,
             'license_request_status' => is_null($this->license_number) ? 'pending' : 'accepted',
-            'is_payed' => $this->status == 'approved' ? true : false,
+            'is_payed' => $this->status->value == 'approved' ? true : false,
             'has_invoice' => !is_null($this->licenseInvoice)
         ];
     }
