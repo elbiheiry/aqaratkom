@@ -85,48 +85,48 @@
                     @foreach ($transactions as $transaction)
                         <tr class="intro-x">
                             <td class="w-40">
-                                <a href=""
-                                    class="font-medium whitespace-nowrap">{{ $transaction->transaction_id }}</a>
+
+                                {{ $transaction->transaction_id }}
                             </td>
                             <td class="w-40">
-                                <a href=""
-                                    class="font-medium whitespace-nowrap">{{ $transaction->created_at->format('Y-m-d') }}</a>
+
+                                {{ $transaction->created_at->format('Y-m-d') }}
                             </td>
                             <td class="w-40">
-                                <a href=""
-                                    class="font-medium whitespace-nowrap">{{ $transaction->customer_name }}</a>
+
+                                {{ $transaction->customer_name }}
                             </td>
                             <td class="w-40">
-                                <a href=""
-                                    class="font-medium whitespace-nowrap">{{ __('my_fatoorah_payment_methods')[$transaction->payment_method] ?? '' }}</a>
+
+                                {{ __('my_fatoorah_payment_methods')[$transaction->payment_method] ?? '' }}
                             </td>
                             <td class="w-40">
-                                <a href=""
-                                    class="font-medium whitespace-nowrap">{{ __('admin.payment_statuses')[$transaction->status] }}</a>
+
+                                {{ __('admin.payment_statuses')[$transaction->status] }}
                             </td>
                             <td class="w-40">
-                                <a href="" class="font-medium whitespace-nowrap">
-                                    {{ __('admin.service_types')[$transaction->service_type->value] }}
+
+                                {{ __('admin.service_types')[$transaction->service_type->value] }}
+
+                            </td>
+                            <td class="w-40">
+                                {{ $transaction->amount }}
+                            </td>
+                            <td class="w-40">
+
+                                <a class="flex items-center mr-3"
+                                    href="{{ route('dashboard.package_bills.show', ['transaction' => $transaction->uuid]) }}">
+                                    <i data-feather="file-text" class="w-4 h-4 mr-1"></i>
+                                    {{ __('admin.attributes') }}
                                 </a>
-                            </td>
-                            <td class="w-40">
-                                <a href="" class="font-medium whitespace-nowrap">{{ $transaction->amount }}</a>
-                            </td>
-                            <td class="w-40">
-                                <a class="font-medium whitespace-nowrap">
-                                    <a class="flex items-center mr-3"
-                                        href="{{ route('dashboard.package_bills.show', ['transaction' => $transaction->uuid]) }}">
-                                        <i data-feather="file-text" class="w-4 h-4 mr-1"></i>
-                                        {{ __('admin.attributes') }}
-                                    </a>
-                                    {{-- @can('edit_package-bill')
+                                {{-- @can('edit_package-bill')
                                         <a class="flex items-center mr-3"
                                             href="{{ route('dashboard.package_bills.edit', ['transaction' => $transaction->uuid]) }}">
                                             <i data-feather="check-square" class="w-4 h-4 mr-1"></i>
                                             {{ __('admin.update', ['attribute' => '']) }}
                                         </a>
                                     @endcan --}}
-                                </a>
+
                             </td>
 
                         </tr>

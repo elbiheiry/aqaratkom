@@ -64,37 +64,32 @@
                         <tr class="intro-x">
 
                             <td class="w-40">
-                                <a href=""
-                                    class="font-medium whitespace-nowrap">{{ $transaction->customer_name }}</a>
+                                {{ $transaction->customer_name }}
                             </td>
                             <td class="w-40">
-                                <a href=""
-                                    class="font-medium whitespace-nowrap">{{ $transaction->customer_phone }}</a>
+                                {{ $transaction->customer_phone }}
                             </td>
                             <td class="w-40">
-                                <a href=""
-                                    class="font-medium whitespace-nowrap">{{ $transaction->subtotal_before_discount }}</a>
+                                {{ $transaction->subtotal_before_discount }}
                             </td>
                             <td class="w-40">
-                                <a href="" class="font-medium whitespace-nowrap">{{ $transaction->vat }}</a>
+                                {{ $transaction->vat }}
                             </td>
                             <td class="w-40">
-                                <a href=""
-                                    class="font-medium whitespace-nowrap">{{ $transaction->coupon_discount }}</a>
+                                {{ $transaction->coupon_discount }}
                             </td>
                             <td class="w-40">
-                                <a href="" class="font-medium whitespace-nowrap">{{ $transaction->amount }}</a>
+                                {{ $transaction->amount }}
                             </td>
 
                             <td class="w-40">
-                                <a href=""
-                                    class="font-medium whitespace-nowrap">{{ __('admin.payment_statuses')[$transaction->status] }}</a>
+                                {{ __('admin.payment_statuses')[$transaction->status] }}
                             </td>
 
                             <td class="w-40">
-                                <a href="" class="font-medium whitespace-nowrap">
-                                    {{ __('admin.service_types')[$transaction->service_type->value] }}
-                                </a>
+
+                                {{ __('admin.service_types')[$transaction->service_type->value] }}
+
                             </td>
                         </tr>
                     @endforeach
