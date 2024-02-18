@@ -29,4 +29,15 @@ class StoreCompanyBranchRequest extends FormRequest
     {
         return true;
     }
+
+    /**
+     * Prepare the data for validation.
+     *
+     * @return void
+     */
+    protected function prepareForValidation()
+    {
+        str_contains($this->phone, '+9665') ?: $this->phone = '+9665' . $this->phone;
+        $this->merge(['phone' => $this->phone]);
+    }
 }

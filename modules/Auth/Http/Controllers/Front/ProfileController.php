@@ -5,21 +5,36 @@ namespace Modules\Auth\Http\Controllers\Front;
 use Illuminate\Contracts\Support\Renderable;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
+use Illuminate\Support\Facades\Validator;
 use Modules\Ad\Entities\Ad;
 use Modules\Auth\DataTransferObjects\ChangePasswordDTO;
 use Modules\Auth\DataTransferObjects\ChangeProfileDTO;
 use Modules\Auth\DataTransferObjects\ChangeProfileImageDTO;
+use Modules\Auth\DataTransferObjects\CreateCompanyBranchDTO;
+use Modules\Auth\DataTransferObjects\MainAccountCompanyDTO;
+use Modules\Auth\DataTransferObjects\UpdateCompanyBranchDTO;
+use Modules\Auth\Entities\User;
 use Modules\Auth\Http\Requests\Admin\UpdatePasswordRequest;
 use Modules\Auth\Http\Requests\Api\ChangePhoneRequest;
 use Modules\Auth\Http\Requests\Api\VerifyNewPhoneRequest;
 use Modules\Auth\Http\Requests\Front\UpdateCompanyProfileRequest;
 use Modules\Auth\Http\Requests\Front\UpdateProfileRequest;
+use Modules\Auth\Http\Requests\StoreCompanyBranchRequest;
+use Modules\Auth\Http\Requests\UpdateCompanyBranchRequest;
 use Modules\Auth\Services\AuthService;
+use Modules\Auth\Services\CompanyBranchesService;
 use Modules\City\Entities\City;
 use Modules\Package\Entities\AdFeaturePackage;
+use Modules\Subscription\Services\SubscriptionService;
+use Illuminate\Support\Str;
+use Modules\Setting\Services\SettingsService;
 
 class ProfileController extends Controller
 {
+    public function __construct(private CompanyBranchesService $service)
+    {
+    }
+
     /**
      * Display a listing of the resource.
      * @return Renderable
@@ -44,6 +59,10 @@ class ProfileController extends Controller
     public function bids()
     {
         return view('auth::front-end.profile.my-bids');
+    }
+    public function subAccounts()
+    {
+        return view('auth::front-end.profile.sub-accounts');
     }
     public function showChangeDataForm()
     {
@@ -115,5 +134,71 @@ class ProfileController extends Controller
         $request->merge(['whatsapp_number' => $request->get('whatsapp')]);
         auth()->user()->companyProfile()->update($request->except(['_token', 'whatsapp']));
         return redirect()->route('front.company-profile.show');
+    }
+
+    public function createSubAccount()
+    {
+        return view('auth::front-end.profile.sub-accounts-create');
+    }
+
+    public function editSubAccount(User $user)
+    {
+        return view('auth::front-end.profile.sub-accounts-edit', ['user' => $user]);
+    }
+
+    public function storeSubAccount(StoreCompanyBranchRequest $request)
+    {
+        $uuid = Str::uuid()->toString();
+        $separatedUUID = explode('-', $uuid);
+        $email = str_replace('@', '@' . $separatedUUID[count($separatedUUID) - 1], auth()->user()->email);
+
+        User::query()->create([
+            'email' => $email,
+            'nationality_id' => auth()->user()->nationality_id,
+            'main_account_id ' => auth()->id(),
+            'free_ads' => SettingsService::getSingle('free_package', 'ads-company-count')['value'],
+            'is_authorized' => true,
+            'uuid' => $uuid,
+            'name' => $request->name,
+            'phone' => $request->phone,
+            'password' => bcrypt($request->password),
+            'type' => 'company_branch'
+        ]);
+        // SubscriptionService::checkHasActiveSubscription();
+        // $companyDto = new MainAccountCompanyDTO(
+        //     auth()->user()->email,
+        //     auth()->id(),
+        //     auth()->user()->nationality_id
+        // );
+        // $this->service->create(CreateCompanyBranchDTO::fromRequest($request, $companyDto));
+        session()->flash('success', 'تم إضافة الفرع بنجاح');
+        return redirect()->route('front.profile.subAccounts');
+    }
+
+    /**
+     * Update the specified resource in storage.
+     * @param Request $request
+     * @param int $id
+     * @return Renderable
+     */
+    public function updateSubAccount(UpdateCompanyBranchRequest $request, User $user)
+    {
+        $this->service->update(UpdateCompanyBranchDTO::fromRequest($request, $user));
+
+        session()->flash('success', 'تم تعديل بيانات الفرع بنجاح');
+        return redirect()->route('front.profile.subAccounts');
+    }
+
+    /**
+     * Remove the specified resource from storage.
+     * @param int $id
+     * @return Renderable
+     */
+    public function destroySubAccount(User $user)
+    {
+        $user->delete();
+
+        session()->flash('success', 'تم حذف بيانات الفرع بنجاح');
+        return redirect()->back();
     }
 }
