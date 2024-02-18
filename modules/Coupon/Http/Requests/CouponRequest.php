@@ -3,6 +3,7 @@
 namespace Modules\Coupon\Http\Requests;
 
 use Illuminate\Foundation\Http\FormRequest;
+use Illuminate\Validation\Rule;
 
 class CouponRequest extends FormRequest
 {
@@ -14,21 +15,31 @@ class CouponRequest extends FormRequest
     public function rules()
     {
         $rules = [
-            'name' => ['required' , 'string' , 'max:255'],
+            'name' => ['required', 'string', 'max:255'],
             'type' => ['required'],
-            'value' => ['required' , 'numeric'],
-            'max_use' => ['required' , 'numeric'],
-            'start_at' => ['required' , 'date'],
-            'expire_at' =>['required' , 'date' , 'after:start_at'],
-            'usage' => ['required' , 'not_in:0'],
-            'commission' => ['required' , 'not_in:0']
+            'value' => ['required', 'numeric'],
+            'max_use' => ['required', 'numeric'],
+            'start_at' => ['required', 'date'],
+            'expire_at' => ['required', 'date', 'after:start_at'],
+            'usage' => ['required', 'not_in:0'],
+            'commission' => ['required', 'not_in:0']
         ];
 
         if ($this->routeIs('dashboard.coupon.store')) {
-            $rules['code'] = ['required' , 'unique:coupons,code'];
-        }else{
+            $rules['code'] = [
+                'required',
+                Rule::unique('coupons')->where(function ($query) {
+                    return $query->where('usage', $this->usage);
+                })
+            ];
+        } else {
             $coupon = $this->coupon;
-            $rules['code'] = ['required' , 'unique:coupons,code,'.$coupon->id];
+            $rules['code'] = [
+                'required',
+                Rule::unique('coupons')->where(function ($query) {
+                    return $query->where('usage', $this->usage);
+                })->ignore($coupon->id)
+            ];
         }
 
         return $rules;
