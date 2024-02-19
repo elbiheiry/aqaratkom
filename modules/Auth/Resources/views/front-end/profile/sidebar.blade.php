@@ -185,6 +185,16 @@
                                     إعلاناتي
                                 </a>
                             </li>
+                            @if (auth()->user()->type == 'company')
+                                <li class="nav-item" role="presentation">
+                                    <a class="nav-link {{ request()->routeIs('front.profile.subAccounts') ? 'active' : '' }}"
+                                        href="{{ route('front.profile.subAccounts') }}">
+                                        <img src="{{ asset('front-end/images/user-add.svg') }}">
+                                        الحسابات الفرعية
+                                    </a>
+                                </li>
+                            @endif
+
                             {{-- <li class="nav-item" role="presentation">
 
                                 <a href="{{ route('front.profile.marketRequest') }}"

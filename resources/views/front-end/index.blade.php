@@ -122,26 +122,26 @@
                             <a href="#" data-bs-toggle="modal" data-bs-target="#marketRequest">
                             @else
                                 <a href="{{ route('front.marketing-requests.index') }}">
-                        @endif
-                         <div class="service">
-                            <div class="parent">
-                                <div class="right">
-                                    <div class="photo">
-                                        <img src="{{ asset('front-end/images/services/Group 44325.svg') }}">
-                                    </div>
-                                    <div class="content">
-                                        <h2>طلبات التسويق</h2>
-                                        <p>طلبات التسويق الخاصة بملاك العقارات</p>
-                                    </div>
-                                </div>
-                                <div class="left">
-                                    <div class="icon"><i class="fa-solid fa-chevron-left"></i></div>
-                                </div>
-                            </div>
+            @endif
+            <div class="service">
+                <div class="parent">
+                    <div class="right">
+                        <div class="photo">
+                            <img src="{{ asset('front-end/images/services/Group 44325.svg') }}">
                         </div>
-                        </a>
+                        <div class="content">
+                            <h2>طلبات التسويق</h2>
+                            <p>طلبات التسويق الخاصة بملاك العقارات</p>
+                        </div>
+                    </div>
+                    <div class="left">
+                        <div class="icon"><i class="fa-solid fa-chevron-left"></i></div>
+                    </div>
+                </div>
+            </div>
+            </a>
 
-                    </div> --}}
+        </div> --}}
                 @endauth
                 <!-- Modal -->
                 <div class="modal fade" id="marketRequest" tabindex="-1" aria-labelledby="exampleModalLabel"
@@ -230,36 +230,23 @@
                 @foreach ($latestAds as $ad)
                     <div class="col-lg-4 col-md-6" data-sal-duration="700" data-sal="slide-up">
                         <div class="feat">
-                            <div class="parent d-flex">
-                                <div class="photo">
-                                    @if ($ad->is_licensed)
-                                        <a href="{{ route('front.aqar.show', ['ad' => $ad->uuid]) }}">
-                                            <img src="{{ asset($ad->estate->images->first()->url) }}" class="photo" />
-                                        </a>
-                                    @else
-                                        <a href="javascript:;" data-bs-toggle="modal"
-                                            data-bs-target="#not-licensed-ad-modal">
-                                            <img src="{{ asset($ad->estate->images->first()->url) }}" class="photo" />
-                                        </a>
-                                    @endif
-                                    <div class="d-flex">
 
-                                        <div class="verify ">
-                                            <span> نشط</span>
-                                        </div>
+                            <div class="photo">
+                                @if ($ad->is_licensed)
+                                    <a href="{{ route('front.aqar.show', ['ad' => $ad->uuid]) }}">
+                                        <img src="{{ asset($ad->estate->images->first()->url) }}" class="photo" />
+                                    </a>
+                                @else
+                                    <a href="javascript:;" data-bs-toggle="modal"
+                                        data-bs-target="#not-licensed-ad-modal">
+                                        <img src="{{ asset($ad->estate->images->first()->url) }}" class="photo" />
+                                    </a>
+                                @endif
 
-                                        @if ($ad->is_licensed)
-                                            <div class="verify">
-                                                <span>مرخص</span>
-                                            </div>
-                                        @else
-                                            <div class="verify unactive">
-                                                <span>غير مرخص</span>
-                                            </div>
-                                        @endif
-                                    </div>
-                                </div>
-                                <div class="info">
+                            </div>
+                            <div class="info">
+                                <div class="content">
+
                                     <p class="title">
                                         @if ($ad->is_licensed)
                                             <a href="{{ route('front.aqar.show', ['ad' => $ad->uuid]) }}">
@@ -273,42 +260,47 @@
                                         @endif
                                     </p>
                                     <p class="sub-title">{{ $ad->estate->address }}</p>
-                                    <div class="row">
-                                        <div class="col-md-6">
-                                            <div class="amount">
-                                                <span><img src="{{ asset('front-end/images/menu (3).png') }}">
-                                                    {{ $ad->estate->category->name }}</span>
-                                            </div>
-                                        </div>
-                                        <div class="col-md-6">
-                                            <div class="amount">
-                                                <span><img
-                                                        src="{{ asset('front-end/images/Group 539.png') }}">{{ $ad->formattedAcceptedDate }}</span>
-                                            </div>
-                                        </div>
-                                        <div class="col-md-6">
-                                            <div class="amount">
-                                                <span><img
-                                                        src="{{ asset('front-end/images/Group 44848.svg') }}">{{ ceil($ad->price / $ad->estate->area) }}</span>
-                                            </div>
-                                        </div>
-                                        <div class="col-md-6">
-                                            <div class="amount">
-                                                <span><img
-                                                        src="{{ asset('front-end/images/Group 44464.svg') }}">{{ $ad->estate->area }}
-                                                    متر</span>
-                                            </div>
-                                        </div>
-                                        <div class="col-md-12">
-                                            <div class="price">
-                                                <p>{{ $ad->price }} ريال</p>
-                                            </div>
-                                        </div>
+                                </div>
+                                <div class="d-flex" style="padding:5px 15px; justify-content:space-between">
+
+                                    <div class="amount">
+                                        <span><img src="{{ asset('front-end/images/menu (3).png') }}">
+                                            {{ $ad->estate->category->name }}</span>
+                                    </div>
+
+
+                                    <div class="amount">
+                                        <span><img
+                                                src="{{ asset('front-end/images/Group 539.png') }}">{{ $ad->formattedAcceptedDate }}</span>
+                                    </div>
+
+
+                                    <div class="amount">
+                                        <span><img
+                                                src="{{ asset('front-end/images/Group 44464.svg') }}">{{ $ad->estate->area }}
+                                            متر</span>
+
                                     </div>
                                 </div>
 
+                            </div>
+                            <div class="d-flex" style="padding:0px 15px; justify-content:space-between">
+
+                                @if ($ad->is_licensed)
+                                    <div class="verify">
+                                        <span>مرخص</span>
+                                    </div>
+                                @else
+                                    <div class="verify unactive">
+                                        <span>غير مرخص</span>
+                                    </div>
+                                @endif
+                                <div class="verify price ">
+                                    <p>{{ $ad->price }} ريال</p>
+                                </div>
 
                             </div>
+
                             @if ($ad->is_licensed)
                                 <a href="{{ route('front.aqar.show', ['ad' => $ad->uuid]) }}" class="watch-details">
                                     مشاهدة تفاصيل الإعلان
@@ -321,6 +313,9 @@
                                     <i class="fa-solid fa-arrow-left"></i>
                                 </a>
                             @endif
+                            <div class="featured-ad">
+                                إعلان مميز
+                            </div>
                         </div>
                     </div>
                 @endforeach

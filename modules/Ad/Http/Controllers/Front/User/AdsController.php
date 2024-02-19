@@ -45,8 +45,8 @@ class AdsController extends Controller
         $activeSubscription = SubscriptionService::getActiveSubscription();
         $haveToPay = true;
         if (!is_null($activeSubscription)) {
-            $adFeature = $activeSubscription->features->where('type', 'ad_feature');
-            $haveToPay = $adFeature->remaining_count != 0;
+            $adFeature = $activeSubscription->features->where('type', 'ad_feature')->first();
+            $haveToPay = isset($adFeature) ? $adFeature->remaining_count != 0 : '';
         }
 
         return response()->json([
