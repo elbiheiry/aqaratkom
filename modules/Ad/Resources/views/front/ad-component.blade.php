@@ -1,75 +1,59 @@
-<div class="col-md-6" id="favorite-{{ $ad->uuid }}" data-sal-duration="700" data-sal="slide-up">
+<div class="col-md-6">
     <div class="feat">
-        <div class="parent d-flex">
-            <div class="photo">
-                <div>
-                    @if (isset($isFavorite) && $isFavorite)
-                        <button class="heart" onclick="toggleFavorite('{{ $ad->uuid }}','ad',true)">
-                            <i class="fa-solid fa-xmark"></i>
-                        </button>
-                    @endif
-                    <img src="{{ asset($ad->estate->media->first()->url) }}" class="photo" />
-                </div>
-                <div class="d-flex">
-                    <div class="verify">
-                        <span>نشط</span>
-                    </div>
-
-                    <div class="verify {{ $ad->is_licensed ? '' : 'unactive' }}">
-                        <span>{{ $ad->is_licensed ? 'مرخص' : 'غير مرخص' }}</span>
-                    </div>
-                </div>
-            </div>
-            <div class="info">
+        <div class="photo">
+            <a href="{{ route('front.aqar.show', ['ad' => $ad->uuid]) }}">
+                <img src="{{ asset($ad->estate->media->first()->url) }}">
+            </a>
+        </div>
+        <div class="info">
+            <div class="content">
                 <p class="title">
-
-                    {{ $ad->estate->title }}
-
+                    <a href="{{ route('front.aqar.show', ['ad' => $ad->uuid]) }}"> {{ $ad->estate->title }}</a>
                 </p>
-                <p class="sub-title"> {{ $ad->estate->address }}</p>
-                <div class="row">
-                    <div class="col-md-6">
-                        <div class="amount">
-                            <span><img
-                                    src="{{ asset('front-end/images/menu (3).png') }}">{{ $ad->estate->category->name }}</span>
-                        </div>
-                    </div>
-                    <div class="col-md-6">
-                        <div class="amount">
-                            <span><img
-                                    src="{{ asset('front-end/images/Group 539.png') }}">{{ $ad->accepted_at->format('Y-m-d') }}</span>
-                        </div>
-                    </div>
-                    <div class="col-md-6">
-                        <div class="amount">
-                            <span><img
-                                    src="{{ asset('front-end/images/Group 44848.svg') }}">{{ $ad->views }}</span>
-                        </div>
-                    </div>
-                    <div class="col-md-6">
-                        <div class="amount">
-                            <span><img src="{{ asset('front-end/images/Group 44464.svg') }}">{{ $ad->estate->area }}
-                                متر</span>
-                        </div>
-                    </div>
-                    <div class="col-md-12">
-                        <div class="price">
-                            <p> {{ $ad->price }} ريال</p>
-                        </div>
-                    </div>
+                <p class="sub-title">{{ $ad->estate->address }}</p>
+            </div>
+            <div class="d-flex" style="padding: 5px 15px; justify-content: space-between">
+                <div class="amount">
+                    <span><img src="{{ asset('front-end/images/menu (3).png') }}">
+                        {{ $ad->estate->category->name }}
+                    </span>
+                </div>
+
+                <div class="amount">
+                    <span><img src="{{ asset('front-end/images/Group 539.png') }}">
+                        {{ $ad->formattedAcceptedDate }}
+                    </span>
+                </div>
+                <div class="amount">
+                    <span>
+                        <img src="{{ asset('front-end/images/Group 44464.svg') }}">
+                        {{ $ad->estate->area }} متر
+                    </span>
                 </div>
             </div>
         </div>
-        @if ($ad->is_licensed)
-            <a href="{{ route('front.aqar.show', ['ad' => $ad->uuid]) }}" class="watch-details">
-                مشاهدة تفاصيل الإعلان
-                <i class="fa-solid fa-arrow-left"></i>
-            </a>
-        @else
-            <a href="javascript:;" data-bs-toggle="modal" data-bs-target="#not-licensed-ad-modal" class="watch-details">
-                مشاهدة تفاصيل الإعلان
-                <i class="fa-solid fa-arrow-left"></i>
-            </a>
+        <div class="d-flex" style="padding: 0px 15px; justify-content: space-between">
+            @if ($ad->is_licensed)
+                <div class="verify">
+                    <span>مرخص</span>
+                </div>
+            @else
+                <div class="verify unactive">
+                    <span>غير مرخص</span>
+                </div>
+            @endif
+            <div class="verify price">
+                <p>{{ \number_format($ad->price) }} ريال</p>
+            </div>
+        </div>
+        <a href="{{ route('front.aqar.show', ['ad' => $ad->uuid]) }}" class="watch-details">
+            مشاهدة تفاصيل الإعلان
+            <i class="fa-solid fa-arrow-left"></i>
+        </a>
+        @if ($ad->is_featured)
+            <div class="featured-ad">إعلان مميز</div>
         @endif
+
     </div>
+
 </div>
