@@ -65,7 +65,7 @@ Route::group(['middleware' => 'auth'], function () {
         Route::post('company-profile', [ProfileController::class, 'updateCompanyProfile'])->name('company-profile.store');
 
         Route::get('/new-sub-account', [ProfileController::class, 'createSubAccount'])->name('sub-account.create');
-        Route::get('/update-sub-account/{uuid}', [ProfileController::class, 'editSubAccount'])->name('sub-account.edit');
+        Route::get('/{user}/edit-sub-account', [ProfileController::class, 'editSubAccount'])->name('sub-account.edit');
         Route::post('/sub-accounts/store', [ProfileController::class, 'storeSubAccount'])->name('sub-account.store');
         Route::put('/sub-accounts/{user}/update-sub-account', [ProfileController::class, 'updateSubAccount'])->name('sub-account.update');
         Route::delete('/sub-accounts/{user}/destroy-sub-account', [ProfileController::class, 'destroySubAccount'])->name('sub-account.destroy');

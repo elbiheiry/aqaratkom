@@ -31,7 +31,7 @@
 
                             <div class="addAdsData packageTypes">
                                 <ul class="nav nav-pills" id="pills-tab" role="tablist">
-                                    @foreach ($packages['data'] as $index => $package)
+                                    @foreach ($packages as $index => $package)
                                         <li class="nav-item" role="presentation">
                                             <button class="nav-link {{ $index == 0 ? 'active' : '' }}"
                                                 id="pills-{{ $index }}-tab" data-bs-toggle="pill"
@@ -44,7 +44,7 @@
 
                                 </ul>
                                 <div class="tab-content" id="pills-tabContent">
-                                    @foreach ($packages['data'] as $index => $package)
+                                    @foreach ($packages as $index => $package)
                                         <div class="tab-pane fade {{ $index == 0 ? 'show active' : '' }}"
                                             id="pills-{{ $index }}" role="tabpanel"
                                             aria-labelledby="pills-{{ $index }}-tab">
@@ -54,10 +54,10 @@
                                                     <div class="packageTypeInfo">
                                                         <h2>{{ $package['price'] }} ر.س</h2>
                                                         <ul>
-                                                            @foreach ($package['features'] as $feature)
+                                                            @foreach ($package->features as $feature)
                                                                 <li>
                                                                     <i class="fa-solid fa-circle-check"></i>
-                                                                    {{ $feature }}
+                                                                    {{ $feature->title }}
                                                                 </li>
                                                             @endforeach
                                                         </ul>

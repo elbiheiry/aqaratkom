@@ -23,6 +23,7 @@ const loadMazadCarousel = () => {
     });
 };
 $(document).ready(function () {
+    
     $("#stars li")
         .on("mouseover", function () {
             var onStar = parseInt($(this).data("value"), 10); // The star currently mouse on

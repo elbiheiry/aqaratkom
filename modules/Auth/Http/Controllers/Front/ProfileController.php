@@ -4,6 +4,7 @@ namespace Modules\Auth\Http\Controllers\Front;
 
 use Illuminate\Contracts\Support\Renderable;
 use Illuminate\Http\Request;
+use Illuminate\Http\Response;
 use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\Validator;
 use Modules\Ad\Entities\Ad;
@@ -148,29 +149,18 @@ class ProfileController extends Controller
 
     public function storeSubAccount(StoreCompanyBranchRequest $request)
     {
-        $uuid = Str::uuid()->toString();
-        $separatedUUID = explode('-', $uuid);
-        $email = str_replace('@', '@' . $separatedUUID[count($separatedUUID) - 1], auth()->user()->email);
 
-        User::query()->create([
-            'email' => $email,
-            'nationality_id' => auth()->user()->nationality_id,
-            'main_account_id ' => auth()->id(),
-            'free_ads' => SettingsService::getSingle('free_package', 'ads-company-count')['value'],
-            'is_authorized' => true,
-            'uuid' => $uuid,
-            'name' => $request->name,
-            'phone' => $request->phone,
-            'password' => bcrypt($request->password),
-            'type' => 'company_branch'
-        ]);
-        // SubscriptionService::checkHasActiveSubscription();
-        // $companyDto = new MainAccountCompanyDTO(
-        //     auth()->user()->email,
-        //     auth()->id(),
-        //     auth()->user()->nationality_id
-        // );
-        // $this->service->create(CreateCompanyBranchDTO::fromRequest($request, $companyDto));
+        abort_if(auth()->user()->type != 'company', Response::HTTP_BAD_REQUEST);
+        abort_if(!auth()->user()->is_authorized, Response::HTTP_BAD_REQUEST, __('messages.you_are_not_authorized'));
+
+        SubscriptionService::checkHasActiveSubscription();
+        $companyDto = new MainAccountCompanyDTO(
+            auth()->user()->email,
+            auth()->id(),
+            auth()->user()->nationality_id
+        );
+        $this->service->create(CreateCompanyBranchDTO::fromRequest($request, $companyDto));
+
         session()->flash('success', 'تم إضافة الفرع بنجاح');
         return redirect()->route('front.profile.subAccounts');
     }

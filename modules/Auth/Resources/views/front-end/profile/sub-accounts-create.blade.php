@@ -30,6 +30,7 @@
                             aria-labelledby="pills-accounts-tab">
                             <div class="addAccount">
                                 <div class="row">
+
                                     <div class="col-md-6">
                                         <form method="post" action="{{ route('front.sub-account.store') }}" id="add-form">
                                             @csrf
@@ -94,6 +95,7 @@
                                             </div>
                                         </form>
                                     </div>
+
                                 </div>
 
                             </div>
@@ -124,6 +126,32 @@
     <script src="{{ asset('front-end/js/auction-multiple-timers.js') }}"></script>
     <script src="{{ asset('front-end/js/clipboard.js') }}"></script>
     <script>
+        function myFunction() {
+            let pass = document.getElementById("inputpass");
+            if (pass.type === "password") {
+                pass.type = "text";
+            } else {
+                pass.type = "password";
+            }
+        }
+
+        function myFunctionConfirm() {
+            let pass2 = document.getElementById("inputpass2");
+            if (pass2.type === "password") {
+                pass2.type = "text";
+            } else {
+                pass2.type = "password";
+            }
+        }
+
+        function myFunction2() {
+            let c = document.getElementById("confirmpass");
+            if (c.type === "password") {
+                c.type = "text";
+            } else {
+                c.type = "password";
+            }
+        }
         $('.delete-btn').on('click', function() {
             var url = $(this).data('url');
             console.log(url)
