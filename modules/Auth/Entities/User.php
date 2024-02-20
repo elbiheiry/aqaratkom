@@ -145,7 +145,7 @@ class User extends Authenticatable
     {
         return $this->subscriptions()->whereStatus('approved')
             // ->whereDate('start_at', '>=', now()->format('Y-m-d'))
-            ->whereDate('end_at', '<=', now()->format('Y-m-d'))
+            ->whereDate('end_at', '>=', now()->format('Y-m-d'))
             ->latest()->first();
     }
 

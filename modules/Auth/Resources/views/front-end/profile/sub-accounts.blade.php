@@ -29,34 +29,46 @@
                         <div class="tab-pane fade show active" id="pills-accounts" role="tabpanel"
                             aria-labelledby="pills-accounts-tab">
                             <div class="accountBranch">
-                                @foreach (auth()->user()->companyBranches as $branch)
-                                    <div class="parent d-flex">
-                                        <div class="account-titles">
-                                            <h2>{{ $branch->name }}</h2>
-                                            <P>
-                                                <img src="{{ asset('front-end/images/icons/address-book.svg') }}">
-                                                <span>{{ $branch->phone }}</span>
-                                            </P>
+                                @if (auth()->user()->activeSubscription())
+                                    @foreach (auth()->user()->companyBranches as $branch)
+                                        <div class="parent d-flex">
+                                            <div class="account-titles">
+                                                <h2>{{ $branch->name }}</h2>
+                                                <P>
+                                                    <img src="{{ asset('front-end/images/icons/address-book.svg') }}">
+                                                    <span>{{ $branch->phone }}</span>
+                                                </P>
+                                            </div>
+                                            <div class="account-links">
+                                                <a href="{{ route('front.sub-account.edit', ['user' => $branch->uuid]) }}">
+                                                    <img src="{{ asset('front-end/images/icons/user-pen.svg') }}">
+                                                    تعديل
+                                                </a>
+                                                <a href=""
+                                                    data-url="{{ route('front.sub-account.destroy', ['user' => $branch->uuid]) }}"
+                                                    data-bs-toggle="modal" data-bs-target="#canceling" class="delete-btn">
+                                                    <img src="{{ asset('front-end/images/icons/trash (1).svg') }}">
+                                                    حذف
+                                                </a>
+                                            </div>
                                         </div>
-                                        <div class="account-links">
-                                            <a href="{{ route('front.sub-account.edit', ['uuid' => $branch->uuid]) }}">
-                                                <img src="{{ asset('front-end/images/icons/user-pen.svg') }}">
-                                                تعديل
-                                            </a>
-                                            <a href=""
-                                                data-url="{{ route('front.sub-account.destroy', ['user' => $branch->uuid]) }}"
-                                                data-bs-toggle="modal" data-bs-target="#canceling" class="delete-btn">
-                                                <img src="{{ asset('front-end/images/icons/trash (1).svg') }}">
-                                                حذف
-                                            </a>
-                                        </div>
-                                    </div>
-                                @endforeach
+                                    @endforeach
 
-                                <a href="{{ route('front.sub-account.create') }}" class="add-account-link">
-                                    <img src="{{ asset('front-end/images/add.svg') }}">
-                                    <span>إضافة حساب</span>
-                                </a>
+                                    <a href="{{ route('front.sub-account.create') }}" class="add-account-link">
+                                        <img src="{{ asset('front-end/images/add.svg') }}">
+                                        <span>إضافة حساب</span>
+                                    </a>
+                                @else
+                                    <div class="no-package text-center">
+                                        <img src="{{ asset('front-end/images/Layer_8.svg') }}">
+                                        <h2>لا يوجد لديك باقات</h2>
+                                        <p>
+                                            للإشتراك في باقات عقاراتكم المميزة
+                                            <a href="{{ route('front.profile.packages') }}">إضغط هنا</a>
+                                        </p>
+                                    </div>
+                                @endif
+
                             </div>
                         </div>
                     </div>
