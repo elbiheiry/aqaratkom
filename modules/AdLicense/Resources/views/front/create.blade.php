@@ -254,6 +254,54 @@
                                         </div>
                                         <div class="col-md-6">
                                             <div class="first">
+                                                <label>{{ __('validation.attributes.building_number') }} </label>
+                                                <input id="validation-form-1" type="number" name="building_number"
+                                                    class="form-control required-field" placeholder="" min="1"
+                                                    data-title="__('validation.attributes.building_number')"
+                                                    style="padding-left: 12%;"
+                                                    value="{{ isset($model) ? $model->building_number : old('building_number') }}"
+                                                    max="10000000000000000000" required>
+                                                <div class="invalid-feedback">
+                                                    @error('building_number')
+                                                        {{ $errors->first('building_number') }}
+                                                    @enderror
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <div class="first">
+                                                <label>{{ __('validation.attributes.additional_number') }} </label>
+                                                <input id="validation-form-1" type="number" name="additional_number"
+                                                    class="form-control required-field" placeholder="" min="1"
+                                                    data-title="__('validation.attributes.additional_number')"
+                                                    style="padding-left: 12%;"
+                                                    value="{{ isset($model) ? $model->additional_number : old('additional_number') }}"
+                                                    max="10000000000000000000" required>
+                                                <div class="invalid-feedback">
+                                                    @error('additional_number')
+                                                        {{ $errors->first('additional_number') }}
+                                                    @enderror
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <div class="first">
+                                                <label>{{ __('validation.attributes.postal_number') }} </label>
+                                                <input id="validation-form-1" type="number" name="postal_number"
+                                                    class="form-control required-field" placeholder="" min="1"
+                                                    data-title="__('validation.attributes.postal_number')"
+                                                    style="padding-left: 12%;"
+                                                    value="{{ isset($model) ? $model->postal_number : old('postal_number') }}"
+                                                    max="10000000000000000000" required>
+                                                <div class="invalid-feedback">
+                                                    @error('postal_number')
+                                                        {{ $errors->first('postal_number') }}
+                                                    @enderror
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <div class="first">
                                                 <label for="advertiser_relation-select" class="form-label">علاقة
                                                     المعلن</label>
                                                 <select data-placeholder="اختر" name="advertiser_relation"

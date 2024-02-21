@@ -42,5 +42,7 @@ Route::name('front.')->middleware('auth')->group(
         Route::post('/user/{ad}/add-license-number', [AddAdLicenseController::class, 'store'])->name('user.ad.add-license-number.store');
         Route::get('/user/{ad}/pay-fees', [AdLicenseController::class, 'showPayFees'])->name('user.ad-license.show-pay-fees');
         Route::post('/user/{ad}/pay-fees', [AdLicenseController::class, 'payFees'])->name('user.ad-license.pay-fees');
+        Route::get('ownership-data', [AdLicenseController::class, 'showPropertyForm'])->name('ad-license.ownership-data.show');
+        Route::post('ownership-data', [AdLicenseController::class, 'storePropertyData'])->name('ad-license.ownership-data.store');
     }
 );

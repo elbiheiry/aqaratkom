@@ -3,6 +3,7 @@
 namespace Modules\AdLicense\Http\Controllers\Front;
 
 use App\Helpers\LicensePriceService;
+use Google\Service\Datastream\Validation;
 use Illuminate\Contracts\Support\Renderable;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
@@ -20,6 +21,8 @@ use Modules\Media\Services\MediaService;
 use Modules\Subscription\Services\SubscriptionService;
 use Modules\Ad\Http\Requests\Api\AdFilterRequest;
 use Modules\AdLicense\Entities\AdLicense;
+use Modules\AdLicense\Http\Requests\AdLicensePropertyRequest;
+use Modules\AdLicense\Http\Requests\AdLicenseStoreRequest;
 use Modules\AdLicense\Http\Requests\StoreAdLicenseRequest;
 use Modules\AdLicense\Services\AdLicenseService;
 use Modules\Coupon\Entities\Coupon;
@@ -55,6 +58,7 @@ class AdLicenseController extends Controller
     public function create()
     {
         ValidationService::validateStep('license-request');
+        ValidationService::validatePropertyData();
         // SubscriptionService::checkHasActiveSubscription();
         $categories = Category::select(['id', 'name', 'is_building', 'is_price_per_meter'])->get();
         $cities = City::select(['id', 'name'])->get();
@@ -67,7 +71,7 @@ class AdLicenseController extends Controller
      * @param Request $request
      * @return Renderable
      */
-    public function store(AdStoreRequest $request)
+    public function store(AdLicenseStoreRequest $request)
     {
         ValidationService::validateStep('license-request');
         // SubscriptionService::checkHasActiveSubscription();
@@ -82,12 +86,18 @@ class AdLicenseController extends Controller
             $media,
         );
         session()->forget('license_number');
+        $ownerShipData = session()->get('ownership_data');
         $adDto = new AdDto($request->get('type'), $request->get('price'), auth()->user());
         $adDto
             ->setAdvertiserRelation($request->get('advertiser_relation', 'owner'))
-            ->setInstrumentNumber($request->get('instrument_number'))
-            ->setCategoryID($request->get('category_id'))
-            ->setArea($request->get('area'));
+            ->setInstrumentNumber($ownerShipData['instrument_number'])
+            ->setCategoryID($request->estate['category'])
+            ->setArea($request->area)
+            ->setBuildingNumber($request->building_number)
+            ->setAdditionalNumber($request->additional_number)
+            ->setPostalNumber($request->postal_number)
+            ->setOwnerShipData($ownerShipData)
+            ->setNationalityNumber($ownerShipData['nationality_id']);
         // ->setAdTypeID($request->get('ad_type_id'));
         $ad = $this->adLicenseService->createOrUpdate($adDto, $estateDto);
         if ($ad->status->value == 'pending') {
@@ -95,6 +105,17 @@ class AdLicenseController extends Controller
             return \redirect()->route('front.user.ad-license.pay-fees', $ad);
         }
         return \redirect()->route('front.index');
+    }
+    public function showPropertyForm()
+    {
+        ValidationService::validateStep('license-request');
+        return view('adlicense::front.property-info');
+    }
+    public function storePropertyData(AdLicensePropertyRequest $request)
+    {
+        ValidationService::validateStep('license-request');
+        session()->put('ownership_data', $request->get('ownership'));
+        return \redirect()->route('front.license-request.create');
     }
     public function showPayFeesForm(AdLicense $ad)
     {
