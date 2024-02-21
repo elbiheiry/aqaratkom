@@ -27,4 +27,9 @@ class ValidationService
             throw new NoChosenStepException();
         }
     }
+    public static function validatePropertyData()
+    {
+        if (!session()->has('ownership_data'))
+            throw new NoChosenStepException();
+    }
 }

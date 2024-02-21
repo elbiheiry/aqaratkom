@@ -23,7 +23,7 @@ class AdStepController extends Controller
 
         if ($step == 2) {
             \session(['ad_type' => 'license-request']);
-            return \redirect()->to(route('front.license-request.create'));
+            return \redirect()->to(route('front.ad-license.ownership-data.show'));
         }
         return redirect()->back();
     }
