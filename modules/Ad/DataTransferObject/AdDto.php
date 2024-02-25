@@ -44,8 +44,6 @@ class AdDto
             "instrument_number" => $this->instrumentNumber,
             "advertiser_relation" => $this->advertiserRelation,
             // 'license_number' => $this->licenseNumber,
-
-
         ];
         if ($this->owner->type == 'company_branch') {
             $data['owner_name'] = $this->owner->mainAccount->name;

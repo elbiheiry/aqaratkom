@@ -28,6 +28,7 @@ use Modules\Users\Http\Controllers\Admin\CustomersController;
 use Modules\Users\Http\Controllers\Admin\OwnersController;
 use Modules\Users\Http\Controllers\Admin\MarketersController;
 use Modules\Users\Http\Controllers\Admin\RolesController;
+use Modules\Users\Http\Controllers\Admin\SMSUserController;
 use Modules\Users\Http\Controllers\ChangeUsersTypeController;
 use Modules\Users\Http\Controllers\Front\CompaniesController as FrontCompaniesController;
 use Modules\Users\Http\Controllers\Front\MarketersController as FrontMarketersController;
@@ -95,3 +96,5 @@ Route::get('marketer/{marketer}', function (User $marketer) {
 Route::get('/change-type/{user}/marketer', [ChangeUsersTypeController::class, 'showMarketerForm'])->name('change_type.marketer');
 Route::get('/change-type/{user}/company', [ChangeUsersTypeController::class, 'showCompanyForm'])->name('change_type.company');
 Route::get('/change-type/{user}/owner', [ChangeUsersTypeController::class, 'showOwnerForm'])->name('change_type.owner');
+Route::post('/send-sms', [SMSUserController::class, 'sendSMS'])->name('send-sms');
+Route::post('/send-multiple', [SMSUserController::class, 'sendMultiple'])->name('send-multiple');
