@@ -16,6 +16,7 @@ use Modules\Subscription\Transformers\SubscriptionShowResource;
 use Modules\Transaction\DTO\PaymentAmountDTO;
 use Modules\Transaction\DTO\PaymentDTO;
 use Modules\Transaction\Enums\PaymentTypeEnum;
+use Modules\Transaction\Services\PaymentMethods;
 use Modules\Transaction\Services\PaymentService;
 
 class PayPackageController extends Controller
@@ -25,7 +26,7 @@ class PayPackageController extends Controller
     }
     public function showPaymentForm(Package $package)
     {
-        $paymentMethods = \cache()->get('payment-methods');
+        $paymentMethods = PaymentMethods::getPaymentMethods();
         return view('package::pay-package', compact('package', 'paymentMethods'));
     }
     public function payPackage(Request $request, Package $package)
