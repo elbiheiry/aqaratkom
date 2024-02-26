@@ -40,7 +40,7 @@ class AdMarketingController extends Controller
         $ads = $this->adService->getUserLicenseAdRequests(auth()->id(), $request->get('status'));
 
         return response()->json([
-            'data' =>  view('ad::front.user.ads-container', compact('ads'))->render(),
+            'data' =>  view('ad::front.license-ads.ads-container', compact('ads'))->render(),
             'has_more' => $ads->hasMorePages(),
         ]);
     }

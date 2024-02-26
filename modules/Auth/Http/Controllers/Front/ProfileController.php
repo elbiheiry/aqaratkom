@@ -2,6 +2,7 @@
 
 namespace Modules\Auth\Http\Controllers\Front;
 
+use App\Helpers\FavoriteTrait;
 use Illuminate\Contracts\Support\Renderable;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
@@ -32,6 +33,7 @@ use Modules\Setting\Services\SettingsService;
 
 class ProfileController extends Controller
 {
+    use FavoriteTrait;
     public function __construct(private CompanyBranchesService $service)
     {
     }
@@ -51,7 +53,8 @@ class ProfileController extends Controller
     }
     public function licenceRequest()
     {
-        return view('auth::front-end.profile.licence-requests');
+        $packages = AdFeaturePackage::query()->where('type', auth()->user()->type)->get();
+        return view('auth::front-end.profile.licence-requests', compact('packages'));
     }
     public function licenceRequestState(Ad $ad)
     {
@@ -122,7 +125,12 @@ class ProfileController extends Controller
     }
     public function favorites()
     {
-        return view('auth::front-end.profile.favorite');
+        $ads = auth()->user()->favoriteAds()->get();
+        foreach ($ads as $ad) {
+            $ad->is_favorite = $this->addIsFavorite($ad->id, Ad::class);
+        }
+
+        return view('auth::front-end.profile.favorite', ['ads' => $ads]);
     }
     public function showCompanyProfileForm()
     {

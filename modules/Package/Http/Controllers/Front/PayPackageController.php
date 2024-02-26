@@ -9,10 +9,7 @@ use Illuminate\Support\Facades\DB;
 use Modules\Coupon\Entities\Coupon;
 use Modules\Coupon\Services\CouponService;
 use Modules\Package\Entities\Package;
-use Modules\Package\Services\Api\PackageService;
-use Modules\Package\Transformers\PackageResource;
 use Modules\Subscription\Services\SubscriptionService;
-use Modules\Subscription\Transformers\SubscriptionShowResource;
 use Modules\Transaction\DTO\PaymentAmountDTO;
 use Modules\Transaction\DTO\PaymentDTO;
 use Modules\Transaction\Enums\PaymentTypeEnum;
@@ -25,7 +22,10 @@ class PayPackageController extends Controller
     }
     public function showPaymentForm(Package $package)
     {
-        $paymentMethods = \cache()->get('payment-methods');
+        // $paymentMethods = \cache()->get('payment-methods');
+        $service = new PaymentService();
+        $paymentMethods = $service->initiate(10);
+
         return view('package::pay-package', compact('package', 'paymentMethods'));
     }
     public function payPackage(Request $request, Package $package)

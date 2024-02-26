@@ -313,9 +313,12 @@
                                     <i class="fa-solid fa-arrow-left"></i>
                                 </a>
                             @endif
-                            <div class="featured-ad">
-                                إعلان مميز
-                            </div>
+                            @if ($ad->is_featured)
+                                <div class="featured-ad">
+                                    إعلان مميز
+                                </div>
+                            @endif
+
                         </div>
                     </div>
                 @endforeach

@@ -84,7 +84,7 @@ img {
 }
 
 ::placeholder {
-  color: #d3d1d1;
+  color: #989898 !important;
 }
 
 input:focus,
@@ -109,8 +109,7 @@ input:focus,
   font-size: 18px;
 }
 
-.the-title .second a {
-}
+.the-title .second a {}
 
 .link-style-small {
   width: 160px;
@@ -652,9 +651,11 @@ datalist {
   width: 48%;
   position: relative;
 }
+
 .featured-aqars .feat .my-ad .verify {
   width: 30%;
 }
+
 .featured-aqars .feat .unactive {
   background-color: rgba(244, 67, 54, 0.15);
 }
@@ -697,7 +698,8 @@ datalist {
   color: #f44336;
 }
 
-.featured-aqars .feat .photo .ad-feat a {
+.featured-aqars .feat .photo .ad-feat a,
+.featured-aqars .feat .photo .ad-feat .licence {
   display: block;
   border: 0.5px solid #ff881b;
   border-radius: 5px;
@@ -735,7 +737,7 @@ datalist {
   word-break: break-all;
 }
 
-.featured-aqars .feat .info .heart {
+.featured-aqars .feat .heart {
   box-shadow: 0px 3px 6px #00000029;
   width: 24px;
   height: 24px;
@@ -744,18 +746,18 @@ datalist {
   border: 0px;
   background-color: #fff;
   position: absolute;
-  top: 0px;
-  left: 0px;
+  top: 10px;
+  left: 10px;
 }
 
 .featured-aqars .feat .info .heart .svg-inline--fa {
   color: #404040;
 }
 
-.featured-aqars .feat .info {
-}
+.featured-aqars .feat .info {}
 
-.featured-aqars .feat .info .more a {
+.featured-aqars .feat .info .more a,
+.featured-aqars .feat .info .more .licence {
   border: 0.5px solid #262f6a;
   border-radius: 5px;
   background-color: #262f6a17;
@@ -886,8 +888,7 @@ datalist {
   margin-bottom: 30px;
 }
 
-.top-footer .log-footer .headquater img {
-}
+.top-footer .log-footer .headquater img {}
 
 .top-footer .log-footer .headquater p {
   color: #fff;
@@ -1026,7 +1027,7 @@ datalist {
 }
 
 .register .parent .fill-data .enroll {
-  margin: 50px 100px 40px 40px;
+  margin: 50px 60px 40px 40px;
 }
 
 .register .parent .fill-data .enroll .nav-pills {
@@ -1065,9 +1066,9 @@ datalist {
 .login-form .svg-inline--fa,
 .register .first .svg-inline--fa {
   position: absolute;
-  bottom: 3rem;
+  bottom: 2rem;
   right: 15px;
-  color: var(--primary-color);
+  color: #989898;
   font-size: 16px;
 }
 
@@ -1148,7 +1149,8 @@ datalist {
   color: var(--primary-color);
 }
 
-.register .parent .fill-data input[type="submit"] {
+.register .parent .fill-data input[type="submit"],
+.register .parent .fill-data button[type="button"] {
   background-color: var(--primary-color);
   border: 1px solid var(--primary-color);
   color: #fff;
@@ -1180,7 +1182,7 @@ datalist {
   left: 30px;
   color: #000;
   font-size: 19px;
-  bottom: 2rem;
+  bottom: 1rem;
 }
 
 #phone-form .first .country,
@@ -1285,7 +1287,7 @@ datalist {
   color: #000;
 }
 
-.select2-container--default .select2-results > .select2-results__options {
+.select2-container--default .select2-results>.select2-results__options {
   direction: rtl;
 }
 
@@ -1379,7 +1381,7 @@ datalist {
   line-height: 20px;
 }
 
-.filteration .search-filter .choosing .btn-group > .btn-check:checked + .btn {
+.filteration .search-filter .choosing .btn-group>.btn-check:checked+.btn {
   background-color: #fff;
   border-radius: 11px;
   outline: none;
@@ -1545,8 +1547,7 @@ datalist {
   margin-top: 40px;
 }
 
-.noUi-target.noUi-connect {
-}
+.noUi-target.noUi-connect {}
 
 /* Handles and cursors;
  */
@@ -1594,10 +1595,9 @@ datalist {
   margin-bottom: 10px;
 }
 
-.filteration .search-filter .aqartype .btn-group > .btn-check:checked + .btn {
-}
+.filteration .search-filter .aqartype .btn-group>.btn-check:checked+.btn {}
 
-.filteration .search-filter .aqartype .btn-group .btn-check:checked + .btn {
+.filteration .search-filter .aqartype .btn-group .btn-check:checked+.btn {
   background: #262f6a1f 0% 0% no-repeat padding-box;
   border-radius: 7px;
   outline: none;
@@ -1810,7 +1810,7 @@ datalist {
   bottom: 50%;
 }
 
-.company-subscripe .price ul input[type="radio"]:checked + label:after {
+.company-subscripe .price ul input[type="radio"]:checked+label:after {
   background-color: var(--primary-color);
 }
 
@@ -1974,7 +1974,7 @@ datalist {
   border-radius: 50%;
 }
 
-.form-wizard .wizard-form-radio input[type="radio"] ~ label {
+.form-wizard .wizard-form-radio input[type="radio"]~label {
   padding-left: 10px;
   cursor: pointer;
 }
@@ -2405,13 +2405,13 @@ datalist {
   margin-top: 10px;
 }
 
-.rating-stars ul > li.star {
+.rating-stars ul>li.star {
   display: inline-block;
 }
 
 /* Idle State of the stars */
 
-.rating-stars ul > li.star > .fa-star {
+.rating-stars ul>li.star>.fa-star {
   font-size: 15px;
   /* Change the size of the stars */
   color: #ccc;
@@ -2420,7 +2420,7 @@ datalist {
 
 /* Hover state of the stars */
 
-.rating-stars ul > li.star.hover > .fa-star {
+.rating-stars ul>li.star.hover>.fa-star {
   color: var(--secondary-color);
   -webkit-transition: all 0.2s ease-in-out;
   -moz-transition: all 0.5s ease-in-out;
@@ -2430,7 +2430,7 @@ datalist {
 
 /* Selected state of the stars */
 
-.rating-stars ul > li.star.selected > .fa-star {
+.rating-stars ul>li.star.selected>.fa-star {
   color: var(--secondary-color);
   -webkit-transition: all 0.5s ease-in-out;
   -moz-transition: all 0.5s ease-in-out;
@@ -3660,13 +3660,11 @@ a:hover {
   bottom: 0;
   left: 0;
   transform: translateX(-100%);
-  background-image: linear-gradient(
-    90deg,
-    rgba(255, 255, 255, 0) 0,
-    rgba(255, 255, 255, 0.2) 20%,
-    rgba(255, 255, 255, 0.5) 60%,
-    rgba(255, 255, 255, 0)
-  );
+  background-image: linear-gradient(90deg,
+      rgba(255, 255, 255, 0) 0,
+      rgba(255, 255, 255, 0.2) 20%,
+      rgba(255, 255, 255, 0.5) 60%,
+      rgba(255, 255, 255, 0));
   animation: load 1s infinite;
 }
 
@@ -3777,7 +3775,7 @@ a:hover {
   gap: 10px;
 }
 
-.property .features > div {
+.property .features>div {
   align-items: center;
   background: #f5f5f5;
   border-radius: 5px;
@@ -4383,7 +4381,7 @@ a:hover {
   background-color: #fff;
 }
 
-.estate-finance .error-message {
+.error-message {
   color: red;
 }
 
@@ -5123,7 +5121,7 @@ input[type="email"] {
   height: auto;
 }
 
-.myProfile .table > :not(:first-child) {
+.myProfile .table> :not(:first-child) {
   border: 0px;
 }
 
@@ -5541,4 +5539,99 @@ input[type="email"] {
 .myProfile .accountBranch .parent .account-links a {
   display: block;
   margin-bottom: 10px;
+  <<<<<<< HEAD: css/style.css
+}
+
+.register-new h2 {
+  font-size: 18px;
+}
+
+.register-new p {
+  color: #707070;
+  font-size: 16px;
+  margin-bottom: 30px;
+}
+
+.register-new .choise {
+  background: #ffffff17 0% 0% no-repeat padding-box;
+  border: 0.2px solid #000000;
+  border-radius: 10px;
+  height: 70px;
+  margin-bottom: 20px;
+  padding: 24px;
+}
+
+.register-new .choise input {
+  height: auto;
+}
+
+.register-new .choise label {
+  padding-right: 15px;
+}
+
+.register-new .parent .fill-data button[type="button"],
+.register-new .parent .fill-data button[type="submit"] {
+  border-radius: 15px;
+  height: 70px;
+  width: 100%;
+  background-color: var(--primary-color);
+  color: #fff;
+  border: 1px solid var(--primary-color);
+}
+
+.register-new .parent .fill-data button[type="submit"] {
+  margin-top: 60px;
+}
+
+.register-new .first .country {
+  top: 3rem;
+}
+
+.register-new .first textarea {
+  border: 0.5px solid #D3D1D1;
+  border-radius: 8px;
+}
+
+.register-new input {
+  border: 0.5px solid #D3D1D1;
+  border-radius: 8px;
+
+}
+
+.register-new .first .parent {
+  width: 100%;
+  cursor: pointer;
+}
+
+.register-new .first .parent .photo img {
+  width: 70px;
+  height: 70px;
+  border-radius: 50%;
+
+}
+
+.register-new .first .parent .info {
+  margin-right: 15px;
+}
+
+.register-new .first .parent .info h2 {
+  font-size: 16px;
+}
+
+.register-new .first .parent .info p {
+  font-size: 14px;
+  color: #989898;
+}
+
+.register-new .first {
+
+  margin-bottom: 25px;
+}
+
+input[type="file"] {
+  display: none;
+}
+
+.register-new .error-message {
+  position: absolute;
 }
