@@ -31,6 +31,7 @@ use Modules\Setting\Services\SettingsService;
 use Modules\Transaction\DTO\PaymentAmountDTO;
 use Modules\Transaction\DTO\PaymentDTO;
 use Modules\Transaction\Enums\PaymentTypeEnum;
+use Modules\Transaction\Services\PaymentMethods;
 use Modules\Transaction\Services\PaymentService;
 
 class AdLicenseController extends Controller
@@ -119,7 +120,7 @@ class AdLicenseController extends Controller
     }
     public function showPayFeesForm(AdLicense $ad)
     {
-        $paymentMethods = \cache()->get('payment-methods');
+        $paymentMethods = PaymentMethods::getPaymentMethods();
         $price = LicensePriceService::getPrice();
         return view('adlicense::front.pay-fees', compact('ad', 'price', 'paymentMethods'));
     }
