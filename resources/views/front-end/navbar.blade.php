@@ -74,7 +74,7 @@
                                     </li>
                                 </ul>
                             </li>
-                            @if (auth()->guest() || auth()->user()->type != 'marketer')
+                            @if (auth()->guest() || auth()->user()->type != 'customer')
                                 <li class="add">
                                     <a href="{{ route('front.user.ad-steps.show-form') }}" class="link-style-small">
                                         <span>
