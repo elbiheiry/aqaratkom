@@ -39,15 +39,15 @@
                                     <div class="form-check">
                                         <input class="form-check-input" type="radio" name="payment_method"
                                             id="flexRadioDefault1" @if ($key == 0) checked @endif
-                                            value="{{ $paymentMethod->id }}">
+                                            value="{{ $paymentMethod['id'] }}">
                                         <label class="form-check-label" for="flexRadioDefault1">
                                             <div class="parent d-flex">
                                                 <div class="photo">
-                                                    <img src="{{ $paymentMethod->logo }}">
+                                                    <img src="{{ $paymentMethod['logo'] }}">
                                                 </div>
                                                 <div class="info">
                                                     <p>
-                                                        {{ $paymentMethod->name }}
+                                                        {{ $paymentMethod['name'] }}
                                                     </p>
 
                                                 </div>
