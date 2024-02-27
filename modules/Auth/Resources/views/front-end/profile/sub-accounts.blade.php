@@ -53,19 +53,14 @@
                                             </div>
                                         </div>
                                     @endforeach
-
                                     <a href="{{ route('front.sub-account.create') }}" class="add-account-link">
                                         <img src="{{ asset('front-end/images/add.svg') }}">
                                         <span>إضافة حساب</span>
                                     </a>
                                 @else
                                     <div class="no-package text-center">
-                                        <img src="{{ asset('front-end/images/Layer_8.svg') }}">
-                                        <h2>لا يوجد لديك باقات</h2>
-                                        <p>
-                                            للإشتراك في باقات عقاراتكم المميزة
-                                            <a href="{{ route('front.profile.packages') }}">إضغط هنا</a>
-                                        </p>
+                                        <img src="{{ asset('front-end/images/Usability testing-rafiki.svg') }}">
+                                        <h2>لايوجد حسابات فرعية مرتبطة بحسابك أضف حساب جديد الأن</h2>
                                     </div>
                                 @endif
 
