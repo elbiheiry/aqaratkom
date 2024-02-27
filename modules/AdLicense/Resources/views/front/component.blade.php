@@ -33,149 +33,72 @@
             </div>
         </div>
         <div class="d-flex" style="padding: 0px 15px; justify-content: space-between">
-            @if ($ad->is_licensed)
-                <div class="verify">
-                    <span>مرخص</span>
-                </div>
-            @else
-                <div class="verify unactive">
-                    <span>غير مرخص</span>
-                </div>
-            @endif
-            <div class="verify price">
-                <p>{{ \number_format($ad->price) }} ريال</p>
-            </div>
-        </div>
-        <a href="{{ route('front.aqar.show', ['ad' => $ad->uuid]) }}" class="watch-details">
-            مشاهدة تفاصيل الإعلان
-            <i class="fa-solid fa-arrow-left"></i>
-        </a>
-        <div class="col-md-12">
-            <div class="more">
-                <div class="dropdown">
-                    <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button"
-                        data-bs-toggle="dropdown" aria-expanded="false">
-                        <img src="{{ asset('front-end/images/icons/option (2).svg') }}">
-                        المزيد
-                    </a>
-                    <ul class="dropdown-menu" aria-labelledby="navbarDropdown">
-
-                        <li><a class="dropdown-item" href="{{ route('front.ad.edit', ['ad' => $ad->uuid]) }}">تعديل
-                                الطلب</a>
-                        </li>
-                        <li><a class="dropdown-item" href="javascript:;" onclick="deleteAd('{{ $ad->uuid }}')">حذف
-                                الطلب</a></li>
-                    </ul>
-                </div>
-            </div>
-        </div>
-        @if ($ad->is_featured)
-            <div class="featured-ad">إعلان مميز</div>
-        @endif
-
-    </div>
-
-</div>
-
-{{-- <div class="col-md-6">
-    <div class="feat">
-
-        <div class="parent d-flex">
-
-            <div class="photo">
-                <a href="#">
-                    <img src="{{ asset($ad->estate->media->first()->url) }}">
-                </a>
-
-
-                <div class="ad-feat adLicend">
-
-                    @if ($ad->is_licensed)
-                        <div class="verify">
-                            <span>مرخص</span>
-                        </div>
+            <div class="photo" style="width: 48%;">
+                <div class="ad-feat">
+                    @if ($ad->license_number != null)
+                        <span class="licence">مرخص</span>
                     @else
-                        <a href="#">
-                            إعلانك قيد الترخيص </a>
+                        <span class="licence">إعلانك قيد الترخيص</span>
                     @endif
                 </div>
-
-                <div class="ad-feat">
-
-                    <a href="{{ route('front.profile.licenceRequestState', ['ad' => $ad->uuid]) }}">
-                        <img src="{{ asset('front-end/images/medal.svg') }}">
-                        تفاصيل الطلب </a>
-
+            </div>
+            <div class="info" style="width: 48%;">
+                <div class="more">
+                    <p class="licence">{{ \number_format($ad->price) }} ريال</p>
                 </div>
 
             </div>
-
-            <div class="info">
-                <p class="title">
-                    <a href="#">
-                        {{ $ad->estate->title }}
-                    </a>
-                </p>
-                <p class="sub-title">{{ $ad->estate->address }}</p>
-                <div class="row">
-                    <div class="col-md-6">
-                        <div class="amount">
-                            <span><img src="{{ asset('front-end/images/menu (3).png') }}">
-                                {{ $ad->estate->category->name }}
-                            </span>
-                        </div>
+        </div>
+        <div class="d-flex" style="padding: 0px 15px; justify-content: space-between">
+            <div class="photo" style="width: 48%;">
+                <div class="ad-feat">
+                    <a href="{{ route('front.profile.licenceRequestState', ['ad' => $ad->uuid]) }}">
+                        <img src="{{ asset('front-end/images/Layer 56.svg') }}">
+                        تفاصيل الطلب </a>
+                </div>
+            </div>
+            <div class="info" style="width: 48%;">
+                <div class="more">
+                    <div class="dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button"
+                            data-bs-toggle="dropdown" aria-expanded="false">
+                            <img src="{{ asset('front-end/images/icons/option (2).svg') }}">
+                            المزيد
+                        </a>
+                        <ul class="dropdown-menu" aria-labelledby="navbarDropdown">
+                            @if ($ad->status->value == 'approved')
+                                <li>
+                                    <a class="dropdown-item" href="#" onclick="refresh('{{ $ad->uuid }}')">
+                                        تحديث الاعلان
+                                    </a>
+                                </li>
+                            @endif
+                            <li>
+                                <a class="dropdown-item" href="{{ route('front.ad.edit', ['ad' => $ad->uuid]) }}">تعديل
+                                    الاعلان</a>
+                            </li>
+                            <li><a class="dropdown-item" href="javascript:;"
+                                    onclick="deleteAd('{{ $ad->uuid }}')">حذف الاعلان</a></li>
+                            @if ($ad->status->value == 'approved')
+                                <li>
+                                    <a class="dropdown-item" href="javascript:;"
+                                        onclick="copyContent('{{ route('front.aqar.show', ['ad' => $ad->uuid]) }}')">مشاركة
+                                        الاعلان</a>
+                                </li>
+                                <li>
+                                    <a class="dropdown-item" href="javascript:;"
+                                        onclick="unactiveAd('{{ $ad->uuid }}')">إلغاء تنشيط الإعلان</a>
+                                </li>
+                            @else
+                                <li>
+                                    <a class="dropdown-item" href="javascript:;"
+                                        onclick="activeAd('{{ $ad->uuid }}')">تنشيط الإعلان</a>
+                                </li>
+                            @endif
+                        </ul>
                     </div>
-                    <div class="col-md-6">
-                        <div class="amount">
-                            <span><img src="{{ asset('front-end/images/Group 539.png') }}">
-                                {{ $ad->formattedAcceptedDate }}
-                            </span>
-                        </div>
-                    </div>
-                    <div class="col-md-6">
-                        <div class="amount">
-                            <span>
-                                <img src="{{ asset('front-end/images/Group 44848.svg') }}">
-                                {{ $ad->views }}
-                            </span>
-                        </div>
-                    </div>
-                    <div class="col-md-6">
-                        <div class="amount">
-                            <span>
-                                <img src="{{ asset('front-end/images/Group 44464.svg') }}">
-                                {{ $ad->estate->area }} متر
-                            </span>
-                        </div>
-                    </div>
-                    <div class="col-md-12">
-                        <div class="price">
-                            <p>{{ \number_format($ad->price) }} ريال</p>
-                        </div>
-                    </div>
-                    <div class="col-md-12">
-                        <div class="more">
-                            <div class="dropdown">
-                                <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button"
-                                    data-bs-toggle="dropdown" aria-expanded="false">
-                                    <img src="{{ asset('front-end/images/icons/option (2).svg') }}">
-                                    المزيد
-                                </a>
-                                <ul class="dropdown-menu" aria-labelledby="navbarDropdown">
-
-                                    <li><a class="dropdown-item"
-                                            href="{{ route('front.ad.edit', ['ad' => $ad->uuid]) }}">تعديل الطلب</a>
-                                    </li>
-                                    <li><a class="dropdown-item" href="javascript:;"
-                                            onclick="deleteAd('{{ $ad->uuid }}')">حذف الطلب</a></li>
-                                </ul>
-                            </div>
-                        </div>
-                    </div>
-
                 </div>
             </div>
         </div>
     </div>
-
-</div> --}}
+</div>

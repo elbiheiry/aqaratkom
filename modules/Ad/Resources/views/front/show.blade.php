@@ -55,15 +55,20 @@
                     </div>
                     <input type="hidden" id="lat" value="{{ $ad->estate->lat }}" />
                     <input type="hidden" id="long" value="{{ $ad->estate->long }}" />
-                    {{-- <ul class="d-flex features">
-                        <li>
-                            <img src="{{ asset('front-end/images/icons/true.png') }}">
-                            <span>معتمد</span>
-                        </li>
-                        <li>
-                            <span>تمت المشاهدة</span>
-                        </li>
-                    </ul> --}}
+                    <ul class="d-flex features">
+                        @if ($ad->is_licensed)
+                            <li>
+                                <img src="{{ asset('front-end/images/icons/true.png') }}">
+                                <span>معتمد</span>
+                            </li>
+                        @endif
+                        @if ($isViewed)
+                            <li>
+                                <span>تمت المشاهدة</span>
+                            </li>
+                        @endif
+
+                    </ul>
                     <div class="description">
                         <p class="title">{{ $ad->estate->title }}</p>
                         <p class="content">
@@ -137,8 +142,10 @@
                             <h2>تسويق وإدارة العقار من قبل الوسيط</h2>
                             <p>
                                 الرقم المرجعي {{ $ad->id }} | خر تحديث: منذ {{ $ad->formattedAcceptedDate }}
-                                {{-- <br> --}}
-                                {{-- رقم المعلن بالهيئة العامة للعقار : 5272507 --}}
+                                @if ($ad->license_number)
+                                    <br>
+                                    رقم المعلن بالهيئة العامة للعقار : {{ $ad->license_number }}
+                                @endif
                             </p>
                         </div>
                         <div class="call d-flex">
