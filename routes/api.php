@@ -22,6 +22,7 @@ use Modules\Ad\Services\AdService;
 use Modules\Category\Entities\FeaturedCategory;
 use Modules\City\Entities\City;
 use Modules\Setting\Services\SettingsService;
+use Modules\Transaction\Services\PaymentMethods;
 use Modules\Transaction\Services\PaymentService;
 
 /*
@@ -108,10 +109,7 @@ Route::get('/v1/ad-units', function () {
 });
 Route::get('/v1/get-payment-methods', function () {
     return response()->json([
-        'methods' => Cache::remember('payment-methods', 36000, function () {
-            $service = new PaymentService();
-            return $service->initiate(10);
-        }),
+        'methods' => PaymentMethods::getPaymentMethods(),
     ]);
 });
 Route::get('/v1/get-mortgages-features', function () {

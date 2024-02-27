@@ -9,7 +9,6 @@ class MsegatService
 
     public static function sendSMS(string $phone, string $message)
     {
-
         return Http::post("https://www.msegat.com/gw/sendsms.php", [
             "userName" => config('msegat.user_name'),
             "numbers" => str_replace('+', '', $phone),
