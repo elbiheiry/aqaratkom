@@ -74,14 +74,17 @@
                                     </li>
                                 </ul>
                             </li>
-                            <li class="add">
-                                <a href="{{ route('front.user.ad-steps.show-form') }}" class="link-style-small">
-                                    <span>
-                                        <i class="fa-solid fa-house-chimney"></i>
-                                        إضافة عقار
-                                    </span>
-                                </a>
-                            </li>
+                            @if (auth()->guest() || auth()->user()->type != 'customer')
+                                <li class="add">
+                                    <a href="{{ route('front.user.ad-steps.show-form') }}" class="link-style-small">
+                                        <span>
+                                            <i class="fa-solid fa-house-chimney"></i>
+                                            إضافة عقار
+                                        </span>
+                                    </a>
+                                </li>
+                            @endif
+
                             @guest
                                 <li class="login">
                                     <a href="{{ route('front.login') }}" class="link-style-small">

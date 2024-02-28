@@ -23,6 +23,7 @@ class PackageController extends Controller
     public function index()
     {
 
+        // dd(auth()->user()->type);
         $packages = PackageService::getAll(auth()->user()->type);
         // return $packages;
         return view('package::index', [
