@@ -121,7 +121,7 @@ class AdService
             ->join('estates', 'estates.id', '=', 'ads.estate_id')
             ->with([
                 'estate' => fn ($query) => $query->select(['id', 'city_id', 'category_id', 'area', 'title', 'address', 'lat', 'long', 'bedroom']),
-                'estate.images' => fn ($query) => $query->select(['estate_id', 'url', 'storage_location', 'type']),
+                'estate.images' => fn ($query) => $query->select(['estate_id', 'url', 'storage_location', 'type', 'new_url']),
                 'estate.category' => fn ($query) => $query->select(['id', 'name']),
                 'estate.city' => fn ($query) => $query->select(['id', 'name']),
                 'owner' => fn ($query) => $query->select(['id', 'phone', 'name', 'phone', 'type']),
@@ -179,7 +179,7 @@ class AdService
             ->join('estates', 'estates.id', '=', 'ads.estate_id')
             ->with([
                 'estate' => fn ($query) => $query->select(['id', 'city_id', 'category_id', 'area', 'title', 'address', 'lat', 'long', 'bedroom']),
-                'estate.images' => fn ($query) => $query->select(['estate_id', 'url', 'storage_location', 'type']),
+                'estate.images' => fn ($query) => $query->select(['estate_id', 'url', 'storage_location', 'type', 'new_url']),
                 'estate.category' => fn ($query) => $query->select(['id', 'name']),
                 'estate.city' => fn ($query) => $query->select(['id', 'name']),
                 'owner' => fn ($query) => $query->select(['id', 'phone', 'name', 'phone', 'type']),
@@ -237,7 +237,7 @@ class AdService
             ->join('estates', 'estates.id', '=', 'ads.estate_id')
             ->with([
                 'estate' => fn ($query) => $query->select(['id', 'city_id', 'category_id', 'area', 'title', 'address', 'lat', 'long', 'bedroom']),
-                'estate.images' => fn ($query) => $query->select(['estate_id', 'url', 'storage_location', 'type']),
+                'estate.images' => fn ($query) => $query->select(['estate_id', 'url', 'storage_location', 'type', 'new_url']),
                 'estate.category' => fn ($query) => $query->select(['id', 'name']),
                 'estate.city' => fn ($query) => $query->select(['id', 'name']),
                 'owner' => fn ($query) => $query->select(['id', 'phone', 'name', 'phone', 'type']),
@@ -300,7 +300,7 @@ class AdService
             ->join('estates', 'estates.id', '=', 'ads.estate_id')
             ->with([
                 'estate' => fn ($query) => $query->select(['id', 'city_id', 'category_id', 'area', 'title', 'address', 'lat', 'long', 'bedroom']),
-                'estate.images' => fn ($query) => $query->select(['estate_id', 'url', 'storage_location', 'type']),
+                'estate.images' => fn ($query) => $query->select(['estate_id', 'url', 'storage_location', 'type', 'new_url']),
                 'estate.category' => fn ($query) => $query->select(['id', 'name']),
                 'estate.city' => fn ($query) => $query->select(['id', 'name']),
                 'owner' => fn ($query) => $query->select(['id', 'phone', 'name', 'phone', 'type']),
@@ -500,7 +500,7 @@ class AdService
                     ->join('estates', 'estates.id', '=', 'ads.estate_id')
                     ->with([
                         'estate' => fn ($query) => $query->select(['id', 'city_id', 'category_id', 'area', 'title', 'address', 'lat', 'long', 'bedroom']),
-                        'estate.media' => fn ($query) => $query->select(['estate_id', 'url', 'storage_location', 'type']),
+                        'estate.media' => fn ($query) => $query->select(['estate_id', 'url', 'storage_location', 'type', 'new_url']),
                         'estate.category' => fn ($query) => $query->select(['id', 'name']),
                         'estate.city' => fn ($query) => $query->select(['id', 'name']),
                         'subtype:id,name'
@@ -562,7 +562,7 @@ class AdService
     {
         return [
             'estate',
-            'estate.media' => fn ($query) => $query->select(['uuid', 'estate_id', 'url', 'type', 'storage_location']),
+            'estate.media' => fn ($query) => $query->select(['uuid', 'estate_id', 'url', 'type', 'storage_location', 'new_url']),
             'estate.details' => fn ($query) => $query->select(['estate_id', 'estate_attribute_id', 'estate_attribute_value_id', 'value']),
             'estate.details.attribute' => fn ($query) => $query->select(['id', 'name', 'type', 'unit']),
             'estate.details.attributeValue' => fn ($query) => $query->select(['id', 'value']),
@@ -751,7 +751,7 @@ class AdService
             // ->selectRaw("ACOS(SIN(RADIANS(lat))*SIN(RADIANS($lat))+COS(RADIANS(lat))*COS(RADIANS($lat))*COS(RADIANS(estates.long)-RADIANS($long)))*6380 as distance")
             ->with([
                 'estate' => fn ($query) => $query->select(['id', 'city_id', 'category_id', 'area', 'title', 'address', 'lat', 'long', 'bedroom']),
-                'estate.images' => fn ($query) => $query->select(['estate_id', 'url', 'storage_location', 'type']),
+                'estate.images' => fn ($query) => $query->select(['estate_id', 'url', 'storage_location', 'type', 'new_url']),
                 'estate.category' => fn ($query) => $query->select(['id', 'name']),
                 'estate.city' => fn ($query) => $query->select(['id', 'name']),
                 'owner' => fn ($query) => $query->select(['id', 'phone', 'name', 'phone', 'type']),

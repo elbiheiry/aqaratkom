@@ -28,7 +28,7 @@ class EstateMedia extends Model
     protected function formattedUrl(): Attribute
     {
         return Attribute::make(
-            get: fn ($value, $attributes) => $attributes['storage_location'] == "local" ? asset($attributes['url']) : $attributes['new_url'],
+            get: fn ($value, $attributes) => $attributes['storage_location'] == "local" ? asset($attributes['url']) : config('filesystems.disks.s3.url') . "/" . $attributes['new_url'],
         );
     }
     public function getRouteKeyName()

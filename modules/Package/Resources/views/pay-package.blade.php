@@ -16,8 +16,7 @@
 
     <section class="payment">
         <div class="container">
-            <form action="{{ route('front.pay-package.pay', ['package' => $package->id]) }}" id="paymentForm"
-                onsubmit="event.preventDefault();">
+            <form action="{{ route('front.pay-package.pay', ['package' => $package->id]) }}" id="paymentForm">
                 <div class="row">
                     @csrf
                     <div class="col-md-6">
@@ -31,7 +30,7 @@
                                     <p>{{ $package->price }} ر.س</p>
                                 </div>
                             </div>
-                            <input type="package_id" value="{{ $package->id }}" id="package_id" />
+                            <input type=name="package_id" value="{{ $package->id }}" id="package_id" />
                             <input type="hidden" value="{{ $package->price }}" id="package_price" />
                             <div class="payment-method">
                                 <h2>الدفع بواسطة</h2>
@@ -107,7 +106,7 @@
                         </div>
                     </div>
                     <div class="col-md-6">
-                        <button type="submit" class="pay-now" onclick="pay()">إتمام الدفع</button>
+                        <button type="submit" class="pay-now">إتمام الدفع</button>
                     </div>
                 </div>
             </form>
@@ -170,14 +169,6 @@
                 console.log(error);
                 swal("خطا", error.response.data.message, "error");
             });
-        }
-        let payForm = document.querySelector('#paymentForm');
-
-        function pay() {
-            payForm.onsubmit = function() {
-
-            };
-
         }
     </script>
 @endpush
