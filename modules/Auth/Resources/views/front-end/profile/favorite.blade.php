@@ -27,126 +27,119 @@
                 <div class="col-md-8">
                     <div class="tab-content" id="pills-tabContent">
                         <div class="addAdsData">
-                            <ul class="nav nav-pills" id="pills-tab" role="tablist">
-                                <li class="nav-item" role="presentation">
-                                    <button class="nav-link active" id="pills-aqar-tab" data-bs-toggle="pill"
-                                        data-bs-target="#pills-aqar" type="button" role="tab"
-                                        aria-controls="pills-aqar" aria-selected="true" onclick="currentTab('ad')">
-                                        العقارات
-                                    </button>
-                                </li>
-                                <li class="nav-item" role="presentation">
-                                    <button class="nav-link" id="pills-mzads-tab" data-bs-toggle="pill"
-                                        data-bs-target="#pills-mzads" type="button" role="tab"
-                                        aria-controls="pills-mzads" aria-selected="false" onclick="currentTab('auction')">
-                                        المزادات
-                                    </button>
-                                </li>
 
-                            </ul>
                             <div class="tab-content" id="pills-tabContent">
                                 <div class="tab-pane fade show active" id="pills-aqar" role="tabpanel"
                                     aria-labelledby="pills-aqar-tab">
-                                    <div class="featured-aqars myaqrs">
+                                    <div class="featured-aqars">
                                         <div class="row">
+                                            @foreach ($ads as $ad)
+                                                <div class="col-md-6" data-sal-duration="700" data-sal="slide-up"
+                                                    id="#favorite-{{ $ad->uuid }}">
+                                                    <div class="feat">
 
-                                        </div>
-                                        <div id="loader" class="skeleton-loader">
+                                                        <div class="photo">
+                                                            @if ($ad->is_licensed)
+                                                                <a
+                                                                    href="{{ route('front.aqar.show', ['ad' => $ad->uuid]) }}">
+                                                                    <img src="{{ asset($ad->estate->images->first()->url) }}"
+                                                                        class="photo" />
+                                                                </a>
+                                                            @else
+                                                                <a href="javascript:;" data-bs-toggle="modal"
+                                                                    data-bs-target="#not-licensed-ad-modal">
+                                                                    <img src="{{ asset($ad->estate->images->first()->url) }}"
+                                                                        class="photo" />
+                                                                </a>
+                                                            @endif
 
-                                            <div class="skeleton-card">
-                                                <div class="feat">
-                                                    <div class="skeleton-photo">
-                                                    </div>
-                                                    <div class="info">
-                                                        <ul>
-                                                            <li class="skeleton-detial">
+                                                        </div>
+                                                        <div class="info">
+                                                            <div class="content">
 
-                                                            </li>
-                                                            <li class="skeleton-detial">
-                                                            </li>
-                                                            <li class="skeleton-detial">
-                                                            </li>
-                                                        </ul>
-                                                        <a href="#" class="skeleton-detial">
-                                                        </a>
+                                                                <p class="title">
+                                                                    @if ($ad->is_licensed)
+                                                                        <a
+                                                                            href="{{ route('front.aqar.show', ['ad' => $ad->uuid]) }}">
+                                                                            {{ $ad->estate->title }}
+                                                                        </a>
+                                                                    @else
+                                                                        <a href="javascript:;" data-bs-toggle="modal"
+                                                                            data-bs-target="#not-licensed-ad-modal">
+                                                                            {{ $ad->estate->title }}
+                                                                        </a>
+                                                                    @endif
+                                                                </p>
+                                                                <p class="sub-title">{{ $ad->estate->address }}</p>
+                                                            </div>
+                                                            <div class="d-flex"
+                                                                style="padding:5px 15px; justify-content:space-between">
+
+                                                                <div class="amount">
+                                                                    <span><img
+                                                                            src="{{ asset('front-end/images/menu (3).png') }}">
+                                                                        {{ $ad->estate->category->name }}</span>
+                                                                </div>
+
+
+                                                                <div class="amount">
+                                                                    <span><img
+                                                                            src="{{ asset('front-end/images/Group 539.png') }}">{{ $ad->formattedAcceptedDate }}</span>
+                                                                </div>
+
+
+                                                                <div class="amount">
+                                                                    <span><img
+                                                                            src="{{ asset('front-end/images/Group 44464.svg') }}">{{ $ad->estate->area }}
+                                                                        متر</span>
+
+                                                                </div>
+                                                            </div>
+
+                                                        </div>
+                                                        <div class="d-flex"
+                                                            style="padding:0px 15px; justify-content:space-between">
+
+                                                            @if ($ad->is_licensed)
+                                                                <div class="verify">
+                                                                    <span>مرخص</span>
+                                                                </div>
+                                                            @else
+                                                                <div class="verify unactive">
+                                                                    <span>غير مرخص</span>
+                                                                </div>
+                                                            @endif
+                                                            <div class="verify price ">
+                                                                <p>{{ $ad->price }} ريال</p>
+                                                            </div>
+
+                                                        </div>
+
+                                                        @if ($ad->is_licensed)
+                                                            <a href="{{ route('front.aqar.show', ['ad' => $ad->uuid]) }}"
+                                                                class="watch-details">
+                                                                مشاهدة تفاصيل الإعلان
+                                                                <i class="fa-solid fa-arrow-left"></i>
+                                                            </a>
+                                                        @else
+                                                            <a href="javascript:;" data-bs-toggle="modal"
+                                                                data-bs-target="#not-licensed-ad-modal"
+                                                                class="watch-details">
+                                                                مشاهدة تفاصيل الإعلان
+                                                                <i class="fa-solid fa-arrow-left"></i>
+                                                            </a>
+                                                        @endif
+                                                        <button class="heart"
+                                                            onclick="toggleFavoriteIn('{{ $ad->uuid }}','ad')">
+                                                            <i class="fa-solid fa-xmark"></i>
+                                                        </button>
                                                     </div>
                                                 </div>
-                                            </div>
-
-                                            <div class="skeleton-card">
-                                                <div class="feat">
-                                                    <div class="skeleton-photo">
-                                                    </div>
-                                                    <div class="info">
-                                                        <ul>
-                                                            <li class="skeleton-detial">
-
-                                                            </li>
-                                                            <li class="skeleton-detial">
-                                                            </li>
-                                                            <li class="skeleton-detial">
-                                                            </li>
-                                                        </ul>
-                                                        <a href="#" class="skeleton-detial">
-                                                        </a>
-                                                    </div>
-                                                </div>
-                                            </div>
-
+                                            @endforeach
                                         </div>
                                     </div>
                                 </div>
-                                <div class="tab-pane fade" id="pills-mzads" role="tabpanel"
-                                    aria-labelledby="pills-mzads-tab">
-                                    <div class="allMzads mymzads">
-                                        <div class="row">
 
-                                        </div>
-                                        <div id="loader" class="skeleton-loader">
-
-                                            <div class="skeleton-card">
-                                                <div class="feat">
-                                                    <div class="skeleton-photo">
-                                                    </div>
-                                                    <div class="info">
-                                                        <ul>
-                                                            <li class="skeleton-detial">
-
-                                                            </li>
-                                                            <li class="skeleton-detial">
-                                                            </li>
-                                                            <li class="skeleton-detial">
-                                                            </li>
-                                                        </ul>
-                                                        <a href="#" class="skeleton-detial">
-                                                        </a>
-                                                    </div>
-                                                </div>
-                                            </div>
-
-                                            <div class="skeleton-card">
-                                                <div class="feat">
-                                                    <div class="skeleton-photo">
-                                                    </div>
-                                                    <div class="info">
-                                                        <ul>
-                                                            <li class="skeleton-detial">
-
-                                                            </li>
-                                                            <li class="skeleton-detial">
-                                                            </li>
-                                                            <li class="skeleton-detial">
-                                                            </li>
-                                                        </ul>
-                                                        <a href="#" class="skeleton-detial">
-                                                        </a>
-                                                    </div>
-                                                </div>
-                                            </div>
-
-                                        </div>
-                                    </div>
-                                </div>
                             </div>
                         </div>
                     </div>
@@ -159,62 +152,35 @@
 
 
 @push('custom-script')
-    <script src="{{ asset('front-end/js/favorite.js') }}"></script>
     <script>
-        let tab = 'ad';
-        let currentPage = 1;
-        const btnLoadMore =
-            `<div class="d-flex justify-content-center load-container"><button class="load-btn" onclick="getFavorite()">اظهر المزيد</button></div>`
-        const data = {
-            ad: {
-                currentPage: 1,
-                container: document.querySelector('.myaqrs .row'),
-                hasMorePages: false,
-                skeletonLoader: document.querySelector('.myaqrs .skeleton-loader'),
-            },
-            auction: {
-                currentPage: 1,
-                container: document.querySelector('.mymzads .row'),
-                hasMorePages: false,
-                skeletonLoader: document.querySelector('.mymzads .skeleton-loader'),
+        function toggleFavoriteIn(id, type, loadData = false) {
+            let parent = null;
+            if (event.target.childElementCount > 1) {
+                parent = event.target;
+            } else {
+                parent = event.target.parentElement.parentElement;
             }
-        }
-        const currentTab = (currentTab) => {
-            tab = currentTab;
-            if (!data[currentTab].container.childElementCount)
-                getFavorite();
-        }
-        const removeLoaderButton = () => {
-            if (data[tab].container.querySelector('.load-container'))
-                data[tab].container.querySelector('.load-container').remove();
-        }
-        const getFavorite = () => {
-            removeLoaderButton();
-            data[tab].skeletonLoader.style.display = 'flex';
-            axios.get('/favorite', {
-                params: {
-                    type: tab,
-                    page: data[tab].currentPage,
-                }
-            }).then((response) => {
-                data[tab].container.innerHTML += response.data.data;
-                if (tab == 'auction')
-                    loadMazadCarousel();
-                data[tab].hasMorePages = response.data.has_more;
-                data[tab].skeletonLoader.style.display = 'none';
-                if (response.data.has_more) {
-                    data[tab].currentPage++;
-                    data[tab].container.innerHTML += btnLoadMore;
-                } else {
-                    removeLoaderButton();
-                }
+            if (parent.dataset.favorite == undefined) parent = parent.parentElement;
 
-            }).catch((error) => {
-                console.log(error);
+            if (parent.dataset.favorite == "1") {
+                parent.dataset.favorite = "0";
+                parent.children.unfavorite.classList.add("d-none");
+                parent.children.favorite.classList.remove("d-none");
+            } else if (parent.dataset.favorite == "0") {
+                parent.dataset.favorite = "1";
+                parent.children.unfavorite.classList.remove("d-none");
+                parent.children.favorite.classList.add("d-none");
+            }
+            axios.post(`/favorite`, {
+                id,
+                type
+            }).then(() => {
+                swal("تم  بنجاح", "تم التفضيل /ازالة من المفضلة", "success").then(() => {
+                    window.location.reload();
+                });
             });
-        }
 
-        getFavorite();
+        }
     </script>
 @endpush
 

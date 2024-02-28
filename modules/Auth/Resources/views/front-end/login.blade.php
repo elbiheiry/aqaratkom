@@ -115,4 +115,14 @@
     <script src="{{ asset('front-end/js/login-user.js') }}">
         // Enable pusher logging - don't include this in production
     </script>
+    <script>
+        function myFunction() {
+            let pass = document.getElementById("inputpass");
+            if (pass.type === "password") {
+                pass.type = "text";
+            } else {
+                pass.type = "password";
+            }
+        }
+    </script>
 @endpush

@@ -30,11 +30,9 @@
                             aria-labelledby="pills-accounts-tab">
                             <div class="addAccount">
                                 <div class="row">
-
                                     <div class="col-md-6">
                                         <form method="post" action="{{ route('front.sub-account.store') }}" id="add-form">
-                                            @csrf
-                                            @method('post')
+
                                             <div class="first">
                                                 <div class="photo">
                                                     <img src="{{ asset('front-end/images/icons/user.svg') }}">
@@ -49,6 +47,7 @@
                                                 @enderror
 
                                             </div>
+
                                             <div class="first">
                                                 <div class="photo">
                                                     <img src="{{ asset('front-end/images/icons/Rectangle 920.png') }}">
@@ -89,6 +88,8 @@
                                                     <img src="{{ asset('front-end/images/icons/eye-crossed.svg') }}">
                                                 </div>
                                             </div>
+                                            @csrf
+                                            @method('post')
                                             <div class="first">
                                                 <button type="submit" class="submit-btn">إضافة
                                                     الحساب</button>

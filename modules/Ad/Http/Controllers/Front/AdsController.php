@@ -45,12 +45,21 @@ class AdsController extends Controller
         $ad->save();
         $this->adService->loadRelations($ad);
         $ad->is_favorite = $this->addIsFavorite($ad->id, Ad::class);
+        $userIp = request()->ip();
+
+        $view = $ad->adViews()->where('ip', $userIp)->first();
+        if ($view) {
+            $isViewed = true;
+        } else {
+            $isViewed = false;
+        }
+
         request([
             'city' => $ad->estate->city_id,
             'neighborhood' => $ad->estate->neighborhood_id,
         ]);
         $nearbyAds = $this->adService->getAll()->limit(6)->get();
         $isFavorite = auth()->check() ? (new FavoriteService(new FavoriteAdService))->isExist($ad->id) : false;
-        return view('ad::front.show', \compact('ad', 'nearbyAds', 'isFavorite'));
+        return view('ad::front.show', \compact('ad', 'nearbyAds', 'isFavorite', 'isViewed'));
     }
 }
