@@ -514,7 +514,7 @@
         }
         const addFeature = (adId) => {
             axios.get(`/user/ad/${adId}/add-feature`).then((response) => {
-                if (response.is_featured) {
+                if (response.data.is_featured) {
                     resetAds();
                     swal("تم تمييز بنجاح", "تم تمييز الاعلان بنجاح", "success");
                     getAds();

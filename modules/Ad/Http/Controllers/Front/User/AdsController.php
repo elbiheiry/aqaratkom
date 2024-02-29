@@ -46,7 +46,7 @@ class AdsController extends Controller
         $haveToPay = true;
         if (!is_null($activeSubscription)) {
             $adFeature = $activeSubscription->features->where('type', 'ad_feature')->first();
-            $haveToPay = isset($adFeature) ? $adFeature->remaining_count != 0 : '';
+            $haveToPay = isset($adFeature) ? $adFeature->remaining_count != 0 : true;
         }
 
         return response()->json([
@@ -192,6 +192,11 @@ class AdsController extends Controller
         if ($ad->status->value == 'approved')
             $ad->update(['accepted_at' => now()->toDateTimeString()]);
         return JsonResponseMessages::updated();
+    }
+    public function showFeaturePackages(Ad $ad)
+    {
+        $packages = AdFeaturePackage::all();
+        return view('ad::front.feature-packages', compact('packages', 'ad'));
     }
     public function showFeatureForm()
     {
