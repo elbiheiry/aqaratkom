@@ -65,7 +65,7 @@
                         </a>
                     @else
                         @if ($haveToPay)
-                            <a href="javascript:;" onclick="showAdFeatureForm('{{ $ad->uuid }}')">
+                            <a href="{{ route('front.user.ad.show-feature-packages', $ad->uuid) }}">
                                 <img src="{{ asset('front-end/images/medal.svg') }}">
                                 تميز الإعلان
                             </a>

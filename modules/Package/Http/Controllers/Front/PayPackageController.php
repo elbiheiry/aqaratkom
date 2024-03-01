@@ -49,6 +49,7 @@ class PayPackageController extends Controller
             );
             return $paymentService->createLink($paymentDto);
         });
+        $link = $link['link'];
         if (strlen($link))
             return redirect()->away($link);
         return redirect()->route('front.profile.subscription.show');

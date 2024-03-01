@@ -30,6 +30,7 @@ use Modules\Subscription\Services\SubscriptionService;
 use Modules\Transaction\DTO\PaymentAmountDTO;
 use Modules\Transaction\DTO\PaymentDTO;
 use Modules\Transaction\Enums\PaymentTypeEnum;
+use Modules\Transaction\Services\PaymentMethods;
 use Modules\Transaction\Services\PaymentService;
 
 class AdsController extends Controller
@@ -195,7 +196,7 @@ class AdsController extends Controller
     }
     public function showFeaturePackages(Ad $ad)
     {
-        $packages = AdFeaturePackage::all();
+        $packages = AdFeaturePackage::query()->type(auth()->user()->type)->get();
         return view('ad::front.feature-packages', compact('packages', 'ad'));
     }
     public function showFeatureForm()
@@ -205,7 +206,8 @@ class AdsController extends Controller
         $ad = Ad::where('uuid', request()->get('ad'))->firstOrFail();
         $this->adService->isAdOwner($ad);
         $package = AdFeaturePackage::findOrFail(request()->get('package'));
-        return view('ad::front.feature-form', compact('ad', 'package'));
+        $methods = PaymentMethods::getPaymentMethods();
+        return view('ad::front.feature-form', compact('ad', 'package', 'methods'));
     }
     public function buyAdFeature(AdFeatureRequest $request, Ad $ad)
     {
@@ -230,6 +232,7 @@ class AdsController extends Controller
             );
             return $paymentService->createLink($paymentDto);
         });
+        $link = $link['link'];
         if (strlen($link))
             return redirect()->away($link);
         return redirect()->to(route('front.index'));
