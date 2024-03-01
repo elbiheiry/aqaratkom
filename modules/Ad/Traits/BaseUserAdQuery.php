@@ -14,7 +14,7 @@ trait BaseUserAdQuery
             ->join('estates', 'estates.id', '=', 'ads.estate_id')
             ->with([
                 'estate' => fn ($query) => $query->select(['id', 'city_id', 'category_id', 'area', 'title', 'address', 'lat', 'long', 'bedroom']),
-                'estate.media' => fn ($query) => $query->select(['estate_id', 'url', 'storage_location', 'type']),
+                'estate.media' => fn ($query) => $query->select(['estate_id', 'url', 'storage_location', 'type', 'new_url']),
                 'estate.category' => fn ($query) => $query->select(['id', 'name']),
                 'estate.city' => fn ($query) => $query->select(['id', 'name']),
                 'subtype:id,name'
@@ -27,7 +27,7 @@ trait BaseUserAdQuery
             ->join('estates', 'estates.id', '=', 'ads.estate_id')
             ->with([
                 'estate' => fn ($query) => $query->select(['id', 'city_id', 'category_id', 'area', 'title', 'address', 'lat', 'long', 'bedroom']),
-                'estate.media' => fn ($query) => $query->select(['estate_id', 'url', 'storage_location', 'type']),
+                'estate.media' => fn ($query) => $query->select(['estate_id', 'url', 'storage_location', 'type', 'new_url']),
                 'estate.category' => fn ($query) => $query->select(['id', 'name']),
                 'estate.city' => fn ($query) => $query->select(['id', 'name']),
                 'subtype:id,name',

@@ -62,22 +62,23 @@ Route::get('aqar/{ad}', [AdsController::class, 'show'])->name('front.aqar.show')
 Route::get('aqar/requests', [FrontAdRequestController::class, 'index'])->name('front.aqar.requests.index');
 Route::get('aqar/requests/{ad}', [FrontAdRequestController::class, 'show'])->name('front.aqar.requests.show');
 
-Route::name('front.')->group(function () {
+Route::name('front.')->prefix('user')->middleware(['auth'])->group(function () {
 
-    Route::get('user/check-license', [CheckLicenseController::class, 'showForm'])->name('user.check-license.show-form');
-    Route::post('user/check-license', [CheckLicenseController::class, 'store'])->name('user.check-license.store');
-    Route::get('user/ad-ajax', [UserAdsController::class, 'ajax'])->name('user.ad.ajax')->middleware(['auth']);
-    Route::get('user/ad-marketing-ajax', [UserAdMarketingController::class, 'ajax'])->name('user.ad.marketing')->middleware(['auth']);
-    Route::post('user/ad/{ad}/refresh', [UserAdsController::class, 'refresh'])->name('user.ad.refresh')->middleware(['auth']);
-    Route::post('user/ad/{ad}/active', [UserAdsController::class, 'active'])->name('user.ad.active')->middleware(['auth']);
-    Route::post('user/ad/{ad}/unactive', [UserAdsController::class, 'unactive'])->name('user.ad.unactive')->middleware(['auth']);
-    Route::delete('user/ad/{ad}', [UserAdsController::class, 'destroy'])->name('user.ad.destroy')->middleware(['auth']);
-    Route::resource('user/ad', UserAdsController::class)->except(['show'])->middleware(['auth']);
-    Route::delete('user/media/{media}', [UserAdsController::class, 'destroyMedia'])->name('user.ad.media.destroy')->middleware(['auth']);
-    Route::get('user/ad-steps', [AdStepController::class, "showForm"])->name('user.ad-steps.show-form')->middleware(['auth']);
-    Route::post('user/ad-steps', [AdStepController::class, "redirect"])->name('user.ad-steps.redirect')->middleware(['auth']);
-    // Route::resource('ad-marketing', UserAdMarketingController::class)->only(['create', 'store'])->middleware(['auth']);
-    Route::get('/user/ad/{ad}/add-feature', [UserAdsController::class, 'addFeature'])->name('user.ad.add-feature')->middleware(['auth']);
-    Route::get('/user/show-ad-feature', [UserAdsController::class, 'showFeatureForm'])->name('user.ad.show-feature-form')->middleware(['auth']);
-    Route::post('/user/ad/{ad}/buy-ad-feature', [UserAdsController::class, 'buyAdFeature'])->name('user.ad.buy-feature')->middleware(['auth']);
+    Route::get('check-license', [CheckLicenseController::class, 'showForm'])->name('user.check-license.show-form');
+    Route::post('check-license', [CheckLicenseController::class, 'store'])->name('user.check-license.store');
+    Route::get('ad-ajax', [UserAdsController::class, 'ajax'])->name('user.ad.ajax');
+    Route::get('ad-marketing-ajax', [UserAdMarketingController::class, 'ajax'])->name('user.ad.marketing');
+    Route::post('ad/{ad}/refresh', [UserAdsController::class, 'refresh'])->name('user.ad.refresh');
+    Route::post('ad/{ad}/active', [UserAdsController::class, 'active'])->name('user.ad.active');
+    Route::post('ad/{ad}/unactive', [UserAdsController::class, 'unactive'])->name('user.ad.unactive');
+    Route::delete('ad/{ad}', [UserAdsController::class, 'destroy'])->name('user.ad.destroy');
+    Route::resource('ad', UserAdsController::class)->except(['show']);
+    Route::delete('media/{media}', [UserAdsController::class, 'destroyMedia'])->name('user.ad.media.destroy');
+    Route::get('ad-steps', [AdStepController::class, "showForm"])->name('user.ad-steps.show-form');
+    Route::post('ad-steps', [AdStepController::class, "redirect"])->name('user.ad-steps.redirect');
+    // Route::resource('ad-marketing', UserAdMarketingController::class)->only(['create', 'store']);
+    Route::get('/ad/{ad}/add-feature', [UserAdsController::class, 'addFeature'])->name('user.ad.add-feature');
+    Route::get('/ad/{ad}/feature-packages', [UserAdsController::class, 'showFeaturePackages'])->name('user.ad.show-feature-packages');
+    Route::get('/show-ad-feature', [UserAdsController::class, 'showFeatureForm'])->name('user.ad.show-feature-form');
+    Route::post('/ad/{ad}/buy-ad-feature', [UserAdsController::class, 'buyAdFeature'])->name('user.ad.buy-feature');
 });

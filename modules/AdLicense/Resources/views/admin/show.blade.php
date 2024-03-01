@@ -427,17 +427,17 @@
                         <circle cx="12" cy="10" r="3"></circle>
                     </svg> {{ __('validation.attributes.city') }}: {{ $ad->estate->city->name }}
                 </div>
-                @if (!$ad->is_license_request)
-                    <div class="flex items-center mt-3" onclick="copyToClipboard('{{ $ad->price }}')"> <svg
-                            xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
-                            fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-                            stroke-linejoin="round" icon-name="shopping-bag" data-lucide="shopping-bag"
-                            class="lucide lucide-shopping-bag w-4 h-4 text-slate-500 mr-2">
-                            <path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"></path>
-                            <line x1="3" y1="6" x2="21" y2="6"></line>
-                            <path d="M16 10a4 4 0 01-8 0"></path>
-                        </svg> {{ __('validation.attributes.price') }}: {{ $ad->price }} ريال</div>
-                @endif
+
+                <div class="flex items-center mt-3" onclick="copyToClipboard('{{ $ad->price }}')"> <svg
+                        xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+                        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round" icon-name="shopping-bag" data-lucide="shopping-bag"
+                        class="lucide lucide-shopping-bag w-4 h-4 text-slate-500 mr-2">
+                        <path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"></path>
+                        <line x1="3" y1="6" x2="21" y2="6"></line>
+                        <path d="M16 10a4 4 0 01-8 0"></path>
+                    </svg> {{ __('validation.attributes.price') }}: {{ $ad->price }} ريال</div>
+
                 <div class="flex items-center mt-3"
                     onclick="copyToClipboard('{{ __('admin.advertiser_relation')[$ad->advertiser_relation->value] }}')">
                     <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
@@ -449,16 +449,16 @@
                     </svg> {{ __('validation.attributes.advertiser_relation') }}:
                     {{ __('admin.advertiser_relation')[$ad->advertiser_relation->value] }}
                 </div>
-                @if (!$ad->is_license_request)
-                    <div class="flex items-center mt-3" onclick="copyToClipboard('{{ $ad->estate->address }}')"> <svg
-                            xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
-                            fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-                            stroke-linejoin="round" icon-name="map-pin" data-lucide="map-pin"
-                            class="lucide lucide-map-pin w-4 h-4 text-slate-500 mr-2">
-                            <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"></path>
-                            <circle cx="12" cy="10" r="3"></circle>
-                        </svg> {{ __('validation.attributes.address') }}: {{ $ad->estate->address }} </div>
-                @endif
+
+                <div class="flex items-center mt-3" onclick="copyToClipboard('{{ $ad->estate->address }}')"> <svg
+                        xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+                        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round" icon-name="map-pin" data-lucide="map-pin"
+                        class="lucide lucide-map-pin w-4 h-4 text-slate-500 mr-2">
+                        <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"></path>
+                        <circle cx="12" cy="10" r="3"></circle>
+                    </svg> {{ __('validation.attributes.address') }}: {{ $ad->estate->address }} </div>
+
                 @if ($ad->is_license_request)
                     <div class="flex items-center mt-3" onclick="copyToClipboard('{{ $ad->building_number }}')"> <svg
                             xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
