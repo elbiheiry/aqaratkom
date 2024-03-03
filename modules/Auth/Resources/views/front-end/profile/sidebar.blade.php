@@ -185,15 +185,14 @@
                                     إعلاناتي
                                 </a>
                             </li>
-                            @if (auth()->user()->type == 'company')
-                                <li class="nav-item" role="presentation">
-                                    <a class="nav-link {{ request()->routeIs('front.profile.subAccounts') ? 'active' : '' }}"
-                                        href="{{ route('front.profile.subAccounts') }}">
-                                        <img src="{{ asset('front-end/images/user-add.svg') }}">
-                                        الحسابات الفرعية
-                                    </a>
-                                </li>
-                            @endif
+
+                            <li class="nav-item" role="presentation">
+                                <a class="nav-link {{ request()->routeIs('front.profile.subAccounts') ? 'active' : '' }}"
+                                    href="{{ route('front.profile.subAccounts') }}">
+                                    <img src="{{ asset('front-end/images/user-add.svg') }}">
+                                    الحسابات الفرعية
+                                </a>
+                            </li>
 
                             {{-- <li class="nav-item" role="presentation">
 
@@ -218,21 +217,31 @@
                                     المفضلة
                                 </a>
                             </li>
-                            <li class="nav-item" role="presentation">
-                                <a class="nav-link {{ request()->routeIs('front.profile.subscription.show') ? 'active' : '' }}"
-                                    href="{{ route('front.profile.subscription.show') }}">
-                                    <img src="{{ asset('front-end/images/icons/package.png') }}">
-                                    باقاتي واشتراكاتي
-                                </a>
-                            </li>
-                            <li class="nav-item" role="presentation">
-                                <a class="nav-link {{ request()->routeIs('front.profile.packages') ? 'active' : '' }}"
-                                    href="{{ route('front.profile.packages') }}">
-                                    <img src="{{ asset('front-end/images/icons/Group 44610.svg') }}">
+                            @if (auth()->user()->type != 'customer')
+                                <li class="nav-item" role="presentation">
+                                    <a class="nav-link {{ request()->routeIs('front.profile.subscription.show') ? 'active' : '' }}"
+                                        href="{{ route('front.profile.subscription.show') }}">
+                                        <img src="{{ asset('front-end/images/icons/package.png') }}">
+                                        باقاتي واشتراكاتي
+                                    </a>
+                                </li>
+                                <li class="nav-item" role="presentation">
+                                    <a class="nav-link {{ request()->routeIs('front.profile.packages') ? 'active' : '' }}"
+                                        href="{{ route('front.profile.packages') }}">
+                                        <img src="{{ asset('front-end/images/icons/Group 44610.svg') }}">
 
-                                    الباقات والإشتراكات
-                                </a>
-                            </li>
+                                        الباقات والإشتراكات
+                                    </a>
+                                </li>
+                                <li class="nav-item" role="presentation">
+                                    <a class="nav-link {{ request()->routeIs('front.profile.transactions') ? 'active' : '' }}"
+                                        href="{{ route('front.profile.transactions') }}">
+                                        <img src="{{ asset('front-end/images/icons/Group 44610.svg') }}">
+
+                                        المعاملات المالية
+                                    </a>
+                                </li>
+                            @endif
                             @if (auth()->user()->type == 'company')
                                 <li class="nav-item" role="presentation">
                                     <a class="nav-link {{ request()->routeIs('front.company-profile.show') ? 'active' : '' }}"

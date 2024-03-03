@@ -30,11 +30,13 @@ use Modules\Package\Entities\AdFeaturePackage;
 use Modules\Subscription\Services\SubscriptionService;
 use Illuminate\Support\Str;
 use Modules\Setting\Services\SettingsService;
+use Modules\Transaction\Services\TransactionsService;
+use Modules\Transaction\Transformers\TransactionResource;
 
 class ProfileController extends Controller
 {
     use FavoriteTrait;
-    public function __construct(private CompanyBranchesService $service)
+    public function __construct(private CompanyBranchesService $service, private TransactionsService $transactionsService)
     {
     }
 
@@ -67,6 +69,11 @@ class ProfileController extends Controller
     public function subAccounts()
     {
         return view('auth::front-end.profile.sub-accounts');
+    }
+
+    public function transactions()
+    {
+        return view('auth::front-end.profile.transactions');
     }
     public function showChangeDataForm()
     {
