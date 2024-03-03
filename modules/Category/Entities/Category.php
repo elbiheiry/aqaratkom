@@ -11,7 +11,7 @@ use Modules\Estate\Entities\EstateAttribute;
 class Category extends Model
 {
     use HasFactory;
-    protected $fillable = ['name', 'icon', 'is_building', 'background', 'is_price_per_meter', 'is_bedroom_enable'];
+    protected $fillable = ['name', 'icon', 'is_building', 'background', 'is_price_per_meter', 'is_bedroom_enable', 'authority_id'];
     /**
      * Get the icon url.
      *

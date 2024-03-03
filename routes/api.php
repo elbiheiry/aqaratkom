@@ -6,6 +6,7 @@ use App\Helpers\FCMHelper;
 use App\Helpers\Geohash;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\TakamolatController;
+use App\Services\TakamolatService;
 use Illuminate\Http\Request;
 use Illuminate\Support\Arr;
 use Illuminate\Support\Facades\Cache;
@@ -121,6 +122,22 @@ Route::get('/v1/get-mortgages-features', function () {
         'area' => format_mortgages_features(__('mortgage.area')),
 
     ]);
+});
+
+Route::post('/v1/test-takamolat', function (Request $request) {
+    $response = TakamolatService::createRequest2(
+        $request->license_number,
+        $request->nationality_number,
+        $request->nationality_type == 'marketer' ? 1 : 2
+    );
+    if (!is_null($response)) {
+        return response()->json($response);
+    }
+    return response()->json([
+        'success' => false,
+
+        'message' => __('messages.license_is_not_found'),
+    ], 400);
 });
 // Route::get('/v1/indicators', function () {
 

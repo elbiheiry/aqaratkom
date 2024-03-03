@@ -22,5 +22,6 @@
     "SEO": true,
     "Coupon": true,
     "Mortgage": true,
-    "AdLicense": true
+    "AdLicense": true,
+    "AdSettings": true
 }
