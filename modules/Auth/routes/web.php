@@ -69,6 +69,8 @@ Route::group(['middleware' => 'auth'], function () {
         Route::post('/sub-accounts/store', [ProfileController::class, 'storeSubAccount'])->name('sub-account.store');
         Route::put('/sub-accounts/{user}/update-sub-account', [ProfileController::class, 'updateSubAccount'])->name('sub-account.update');
         Route::delete('/sub-accounts/{user}/destroy-sub-account', [ProfileController::class, 'destroySubAccount'])->name('sub-account.destroy');
+
+        Route::get('/transactions', [ProfileController::class, 'transactions'])->name('transactions');
     });
 });
 Route::post('', []);
