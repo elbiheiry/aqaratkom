@@ -26,7 +26,6 @@ class UserTransactionController extends Controller
             'data' =>  view('transaction::front.transactions', compact('transactions'))->render(),
             'has_more' => $transactions->hasMorePages(),
         ];
-        return view('transaction::front.transactions', compact('transactions'));
     }
 
     /**

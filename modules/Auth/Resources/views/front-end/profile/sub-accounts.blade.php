@@ -59,11 +59,18 @@
                                         <h2>لايوجد حسابات فرعية مرتبطة بحسابك أضف حساب جديد الأن</h2>
                                     </div>
                                 @endif
-
-                                <a href="{{ route('front.sub-account.create') }}" class="add-account-link">
-                                    <img src="{{ asset('front-end/images/add.svg') }}">
-                                    <span> إضافة حساب</span>
-                                </a>
+                                @if (auth()->user()->activeSubscription())
+                                    <a href="{{ route('front.sub-account.create') }}" class="add-account-link">
+                                        <img src="{{ asset('front-end/images/add.svg') }}">
+                                        <span> إضافة حساب</span>
+                                    </a>
+                                @else
+                                    <a href="#" data-bs-toggle="modal" data-bs-target="#highlight"
+                                        class="add-account-link">
+                                        <img src="{{ asset('front-end/images/add.svg') }}">
+                                        <span> إضافة حساب</span>
+                                    </a>
+                                @endif
 
                             </div>
                         </div>
@@ -93,6 +100,27 @@
                         </ul>
                     </div>
                 </form>
+            </div>
+        </div>
+    </div>
+    <div class="modal fade" id="highlight" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header modal-header-marketing header-highlight">
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close">
+                        <i class="fa-solid fa-xmark"></i>
+                    </button>
+                </div>
+
+                <div class="modal-body modal-marcketing modal-hightlight">
+                    <img src="{{ asset('front-end/images/logo.png') }}" width="150">
+                    <h2>عقاراتكم</h2>
+                    <p>الرجاء الإشتراك في أحد الباقات</p>
+                    <p class="words">
+                        للإشتراك في باقات عقاراتكم المميزة
+                        <a href="{{ route('front.profile.packages') }}">إضغط هنا</a>
+                    </p>
+                </div>
             </div>
         </div>
     </div>
