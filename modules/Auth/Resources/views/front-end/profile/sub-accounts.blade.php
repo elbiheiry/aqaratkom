@@ -29,7 +29,7 @@
                         <div class="tab-pane fade show active" id="pills-accounts" role="tabpanel"
                             aria-labelledby="pills-accounts-tab">
                             <div class="accountBranch">
-                                @if (auth()->user()->activeSubscription())
+                                @if (auth()->user()->companyBranches)
                                     @foreach (auth()->user()->companyBranches as $branch)
                                         <div class="parent d-flex">
                                             <div class="account-titles">
@@ -53,16 +53,17 @@
                                             </div>
                                         </div>
                                     @endforeach
-                                    <a href="{{ route('front.sub-account.create') }}" class="add-account-link">
-                                        <img src="{{ asset('front-end/images/add.svg') }}">
-                                        <span>إضافة حساب</span>
-                                    </a>
                                 @else
                                     <div class="no-package text-center">
                                         <img src="{{ asset('front-end/images/Usability testing-rafiki.svg') }}">
                                         <h2>لايوجد حسابات فرعية مرتبطة بحسابك أضف حساب جديد الأن</h2>
                                     </div>
                                 @endif
+
+                                <a href="{{ route('front.sub-account.create') }}" class="add-account-link">
+                                    <img src="{{ asset('front-end/images/add.svg') }}">
+                                    <span> إضافة حساب</span>
+                                </a>
 
                             </div>
                         </div>
