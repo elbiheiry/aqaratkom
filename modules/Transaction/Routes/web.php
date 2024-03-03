@@ -29,7 +29,7 @@ Route::middleware(['auth:sanctum', 'role:admin'])->name('dashboard.')->prefix('d
     Route::get('transaction-export', [TransactionController::class, 'exportExcel'])->name('transaction.export');
 });
 Route::group(['middleware' => 'auth'], function () {
-    Route::name('front.')->group(function () {
+    Route::name('front.')->prefix('profile/')->group(function () {
         Route::get('/transactions', [UserTransactionController::class, 'index'])->name('transactions');
         Route::get('/transactions/{transactionID}', [UserTransactionController::class, 'show'])->name('transactions.show');
         Route::get('/transactions/{transactionID}/print', [UserTransactionController::class, 'print'])->name('transactions.print');

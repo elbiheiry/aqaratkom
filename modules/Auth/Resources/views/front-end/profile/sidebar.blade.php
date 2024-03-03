@@ -234,8 +234,9 @@
                                     </a>
                                 </li>
                                 <li class="nav-item" role="presentation">
-                                    <a class="nav-link {{ request()->routeIs('front.profile.transactions') ? 'active' : '' }}"
-                                        href="{{ route('front.profile.transactions') }}">
+                                    <a class="nav-link {{ request()->routeIs('front.transactions') ? 'active' : '' }}"
+                                        href="{{ route('front.transactions') }}">
+
                                         <img src="{{ asset('front-end/images/icons/Group 44610.svg') }}">
 
                                         المعاملات المالية
