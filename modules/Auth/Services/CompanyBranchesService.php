@@ -5,6 +5,7 @@ namespace Modules\Auth\Services;
 use App\Exceptions\ExceededCompanyBranchesCountException;
 use Modules\Auth\DataTransferObjects\CreateCompanyBranchDTO;
 use Modules\Auth\DataTransferObjects\UpdateCompanyBranchDTO;
+use Modules\Auth\DataTransferObjects\UpdateCompanyBranchFrontDTO;
 use Modules\Auth\Entities\CompanyBranch;
 use Modules\Auth\Entities\User;
 
@@ -26,6 +27,11 @@ class CompanyBranchesService
         }
     }
     public function update(UpdateCompanyBranchDTO $dto)
+    {
+        $dto->branch->update($dto->toArray());
+    }
+
+    public function updateFront(UpdateCompanyBranchFrontDTO $dto)
     {
         $dto->branch->update($dto->toArray());
     }

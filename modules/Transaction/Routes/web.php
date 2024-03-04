@@ -30,7 +30,7 @@ Route::middleware(['auth:sanctum', 'role:admin'])->name('dashboard.')->prefix('d
 });
 Route::group(['middleware' => 'auth'], function () {
     Route::name('front.')->prefix('profile/')->group(function () {
-        Route::get('/transactions', [UserTransactionController::class, 'index'])->name('transactions');
+        Route::get('/transactions/ajax', [UserTransactionController::class, 'index'])->name('transactions');
         Route::get('/transactions/{transactionID}', [UserTransactionController::class, 'show'])->name('transactions.show');
         Route::get('/transactions/{transactionID}/print', [UserTransactionController::class, 'print'])->name('transactions.print');
     });

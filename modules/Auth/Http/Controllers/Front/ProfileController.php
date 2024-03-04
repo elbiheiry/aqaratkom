@@ -21,14 +21,15 @@ use Modules\Auth\Http\Requests\Api\ChangePhoneRequest;
 use Modules\Auth\Http\Requests\Api\VerifyNewPhoneRequest;
 use Modules\Auth\Http\Requests\Front\UpdateCompanyProfileRequest;
 use Modules\Auth\Http\Requests\Front\UpdateProfileRequest;
-use Modules\Auth\Http\Requests\StoreCompanyBranchRequest;
-use Modules\Auth\Http\Requests\UpdateCompanyBranchRequest;
+use Modules\Auth\Http\Requests\Front\StoreCompanyBranchRequest;
+use Modules\Auth\Http\Requests\Front\UpdateCompanyBranchRequest;
 use Modules\Auth\Services\AuthService;
 use Modules\Auth\Services\CompanyBranchesService;
 use Modules\City\Entities\City;
 use Modules\Package\Entities\AdFeaturePackage;
 use Modules\Subscription\Services\SubscriptionService;
 use Illuminate\Support\Str;
+use Modules\Auth\DataTransferObjects\UpdateCompanyBranchFrontDTO;
 use Modules\Setting\Services\SettingsService;
 use Modules\Transaction\Services\TransactionsService;
 use Modules\Transaction\Transformers\TransactionResource;
@@ -186,9 +187,9 @@ class ProfileController extends Controller
      * @param int $id
      * @return Renderable
      */
-    public function updateSubAccount(UpdateCompanyBranchRequest $request, User $user)
+    public function updateSubAccount(UpdateCompanyBranchRequest $request, User $branch)
     {
-        $this->service->update(UpdateCompanyBranchDTO::fromRequest($request, $user));
+        $this->service->updateFront(UpdateCompanyBranchFrontDTO::fromRequest($request, $branch));
 
         session()->flash('success', 'تم تعديل بيانات الفرع بنجاح');
         return redirect()->route('front.profile.subAccounts');

@@ -20,9 +20,26 @@
                         <ul>
                             <li><a href="{{ route('front.aqar.index') }}?type=sell">عقارات للبيع</a></li>
                             <li><a href="{{ route('front.aqar.index') }}?type=rent">عقارات للإيجار</a></li>
-                            <li><a href="{{ route('front.companies') }}">الشركات العقارية</a></li>
-                            <li><a href="{{ route('front.marketers') }}">المسوقين العقارين</a></li>
-                            <li><a href="#">الباقات والإشتراكات</a></li>
+                            <li>
+                                @if (auth()->guest() || auth()->user()->type != 'company' || auth()->user()->type != 'marketer')
+                                    <a href="#" data-bs-toggle="modal" data-bs-target="#marketRequest">الشركات
+                                        العقارية</a>
+                                @else
+                                    <a href="{{ route('front.companies') }}">الشركات العقارية</a>
+                                @endif
+                            </li>
+                            <li>
+                                @if (auth()->guest() || auth()->user()->type != 'company' || auth()->user()->type != 'marketer')
+                                    <a href="#" data-bs-toggle="modal" data-bs-target="#marketRequest">المسوقين
+                                        العقارين</a>
+                                @else
+                                    <a href="{{ route('front.companies') }}">المسوقين العقارين</a>
+                                @endif
+                            </li>
+                            @if (auth()->user()->type != 'customer')
+                                <li><a href="{{ route('front.profile.packages') }}">الباقات والإشتراكات</a></li>
+                            @endif
+
                         </ul>
                     </div>
                 </div>
@@ -65,6 +82,25 @@
             </div>
         </div>
     </div>
+    @if (!request()->routeIs('front.index'))
+        <div class="modal fade" id="marketRequest" tabindex="-1" aria-labelledby="exampleModalLabel"
+            aria-hidden="true">
+            <div class="modal-dialog modal-dialog-centered">
+                <div class="modal-content">
+                    <div class="modal-header modal-header-marketing">
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close">
+                            <i class="fa-solid fa-xmark"></i>
+                        </button>
+                    </div>
+                    <div class="modal-body modal-marcketing text-center">
+                        <img src="{{ asset('front-end/images/Layer_x0020_1.svg') }}">
+                        <h2>عذرا</h2>
+                        <p>هذه الخدمة متاحة للمسوقين العقارين والشركات العقارية</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    @endif
     <!-- end of top-footer -->
     <!--start of bottom-footer -->
     <div class="bottom-footer">
