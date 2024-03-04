@@ -9,7 +9,7 @@
                         لتسجيل حساب جديد يرجي تعبئة البيانات التالية
                     </p>
                     <form method="post" class="login-form" action="{{ route('front.login.store') }}">
-                        @csrf
+
                         <div class="first">
                             <label for="phone">رقم الجوال</label>
                             <input type="tel" placeholder="521365478" value="{{ old('phone') }}" id="phone"
@@ -19,12 +19,11 @@
                                 +966
                                 <img src="{{ asset('front-end/images/flag.png') }}" />
                             </p>
-                            <div class="invalid-feedback">
-                                @error('phone')
+                            @error('phone')
+                                <div class="invalid-feedback">
                                     {{ $errors->first('phone') }}
-                                @enderror
-                            </div>
-
+                                </div>
+                            @enderror
 
                         </div>
                         <div class="first">
@@ -35,11 +34,11 @@
                             <div class="showEl" onclick="myFunction()">
                                 <i class="fa-regular fa-eye-slash"></i>
                             </div>
-                            <div class="invalid-feedback">
-                                @error('password')
+                            @error('password')
+                                <div class="invalid-feedback">
                                     {{ $errors->first('password') }}
-                                @enderror
-                            </div>
+                                </div>
+                            @enderror
                         </div>
                         <div class="d-flex justify-content-between">
                             <div class="form-check">
@@ -55,6 +54,7 @@
                         <div class="first">
                             <input type="submit" value="تسجيل الدخول" class="form-control" />
                         </div>
+                        @csrf
                     </form>
                     <a class="nafath-login" href="#" data-bs-toggle="modal" data-bs-target="#certified">
                         <img src="{{ asset('front-end/images/IAM.png') }}" />

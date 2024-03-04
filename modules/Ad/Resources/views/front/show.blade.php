@@ -6,9 +6,7 @@
     <meta property="og:description" content="{{ $ad->estate->title }}">
     <meta property="og:image" content="{{ $ad->estate->media->firstWhere('type', 'image')->formatted_url }}">
     <meta name="twitter:image:alt" content="{{ $ad->estate->title }}">
-    {{-- <meta property="og:site_name" content="عقارتكم"> --}}
     <meta property="og:url" content="{{ route('front.aqar.show', ['ad' => $ad->uuid]) }}">
-    {{-- <meta name="twitter:card" content="summary_large_image"> --}}
 @endpush
 @section('content')
     <!-- start of breadcramp-->
@@ -55,20 +53,6 @@
                     </div>
                     <input type="hidden" id="lat" value="{{ $ad->estate->lat }}" />
                     <input type="hidden" id="long" value="{{ $ad->estate->long }}" />
-                    <ul class="d-flex features">
-                        @if ($ad->is_licensed)
-                            <li>
-                                <img src="{{ asset('front-end/images/icons/true.png') }}">
-                                <span>معتمد</span>
-                            </li>
-                        @endif
-                        @if ($isViewed)
-                            <li>
-                                <span>تمت المشاهدة</span>
-                            </li>
-                        @endif
-
-                    </ul>
                     <div class="description">
                         <p class="title">{{ $ad->estate->title }}</p>
                         <p class="content">
@@ -100,7 +84,6 @@
                                 </button>
                             </li>
                         @endauth
-
                         <li>
                             <button onclick="copyContent(location.href)">
                                 <i class="fa-solid fa-share"></i>
@@ -108,12 +91,79 @@
                             </button>
                         </li>
                         {{-- <li>
-                            <button>
-                                <i class="fa-solid fa-ellipsis-vertical"></i>
-                                إبلاع عن العقار
-                            </button>
-                        </li> --}}
+                                <button>
+                                    <i class="fa-solid fa-ellipsis-vertical"></i>
+                                    إبلاع عن العقار
+                                </button>
+                            </li> --}}
                     </ul>
+                    <div class="mzadPeriod aqarperiod">
+                        <h2 class="price">
+                            {{ \number_format($ad->price) }}
+                            <span>ر.س</span>
+                        </h2>
+                        <p class="sub">
+                            {{ ceil($ad->price / $ad->estate->area) }} ر.س/متر
+                        </p>
+                        <ul class="d-flex extraData">
+                            <li>
+                                <img src="{{ asset('front-end/images/icons/Group 702.png') }}">
+                                {{ $ad->is_licensed ? 'مرخص' : 'غير مرخص' }}
+                            </li>
+                            <li>
+                                <span>تمت المشاهدة</span>
+                            </li>
+                            <li>{{ $ad->views }}</li>
+                        </ul>
+                        <ul class="d-flex">
+                            <li>{{ $ad->type == 'sell' ? 'للبيع' : 'للايجار' }}</li>
+                            @if ($ad->is_furniture)
+                                <li>مفروشه</li>
+                            @else
+                                <li> غير مفروشه</li>
+                            @endif
+                            <li>{{ $ad->estate->category->name }}</li>
+
+                        </ul>
+                        @if ($ad->is_licensed)
+                            <div class="infoAdLicense">
+                                <h2>معلومات ترخيص الإعلان</h2>
+                                <div class="parent d-flex">
+                                    <div class="title">
+                                        <p>رقم ترخيص الإعلان</p>
+                                    </div>
+                                    <div class="number">
+                                        <img src="{{ asset('front-end/images/icons/license.png') }}">
+                                        <span>{{ $ad->license_number }}</span>
+                                    </div>
+                                </div>
+                            </div>
+                        @endif
+
+                        <div class="call d-flex">
+                            @if (auth()->check() && auth()->user()->is_authorized)
+                                <div class="whatsapp">
+                                    <a
+                                        href="https://wa.me/{{ \str_replace('+', '', \get_whatsapp_number($ad->owner)) }}?text=السلام عليكم %0Aاتواصل معك بخصوص إعلانكم على موقع عقاراتكم %0A({{ $ad->estate->title }})
+                                    %0A{{ $ad->shareLink }}">
+                                        <img src="{{ asset('front-end/images/icons/whatsapp.svg') }}" />
+                                        واتساب
+                                    </a>
+                                </div>
+                            @endif
+                            @if (auth()->check() && auth()->user()->is_authorized)
+                                <div class="phone">
+                                    <a href="tel:{{ get_contact_number($ad->owner) }}">
+                                        <i class="fa-solid fa-phone-volume"></i>
+                                        اتصل بنا
+                                    </a>
+                                </div>
+                            @endif
+                        </div>
+                    </div>
+                </div>
+                {{-- <div class="col-md-4">
+
                     <div class="mzadPeriod aqarperiod">
                         <h2 class="price">
                             {{ \number_format($ad->price) }}
@@ -132,11 +182,7 @@
                                 <img src="{{ asset('front-end/images/newIcons/Group 546.png') }} " />
                                 {{ $ad->estate->category->name }}
                             </li>
-                            @if ($ad->is_furniture)
-                                <li>مفروشه</li>
-                            @else
-                                <li> غير مفروشه</li>
-                            @endif
+
                         </ul>
                         <div class="words">
                             <h2>تسويق وإدارة العقار من قبل الوسيط</h2>
@@ -166,7 +212,7 @@
                         </div>
                     </div>
 
-                </div>
+                </div> --}}
             </div>
         </div>
     </section>
