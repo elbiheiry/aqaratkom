@@ -87,9 +87,17 @@
                                         </div>
                                     </div>
                                 @else
-                                    <div class="col-12 alert alert-danger text-center">
-                                        أنت غير مشترك في أي باقة
+                                    <div class="no-package text-center">
+                                        <img src="{{ asset('front-end/images/Layer_8.svg') }}">
+                                        <h2>لا يوجد لديك باقات</h2>
+                                        <p>
+                                            للإشتراك في باقات عقاراتكم المميزة
+                                            <a href="{{ route('front.profile.packages') }}">إضغط هنا</a>
+                                        </p>
                                     </div>
+                                    {{-- <div class="col-12 alert alert-danger text-center">
+                                        أنت غير مشترك في أي باقة
+                                    </div> --}}
                                 @endif
 
                             </div>

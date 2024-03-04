@@ -84,7 +84,7 @@ img {
 }
 
 ::placeholder {
-    color: #d3d1d1;
+    color: #989898 !important;
 }
 
 input:focus,
@@ -649,8 +649,12 @@ datalist {
     text-align: center;
     font-size: 13px;
     line-height: 35px;
-    width: 45%;
+    width: 48%;
     position: relative;
+}
+
+.featured-aqars .feat .my-ad .verify {
+    width: 30%;
 }
 
 .featured-aqars .feat .unactive {
@@ -695,7 +699,8 @@ datalist {
     color: #f44336;
 }
 
-.featured-aqars .feat .photo .ad-feat a {
+.featured-aqars .feat .photo .ad-feat a,
+.featured-aqars .feat .photo .ad-feat .licence {
     display: block;
     border: 0.5px solid #ff881b;
     border-radius: 5px;
@@ -733,7 +738,7 @@ datalist {
     word-break: break-all;
 }
 
-.featured-aqars .feat .info .heart {
+.featured-aqars .feat .heart {
     box-shadow: 0px 3px 6px #00000029;
     width: 24px;
     height: 24px;
@@ -742,8 +747,8 @@ datalist {
     border: 0px;
     background-color: #fff;
     position: absolute;
-    top: 0px;
-    left: 0px;
+    top: 10px;
+    left: 10px;
 }
 
 .featured-aqars .feat .info .heart .svg-inline--fa {
@@ -753,7 +758,8 @@ datalist {
 .featured-aqars .feat .info {
 }
 
-.featured-aqars .feat .info .more a {
+.featured-aqars .feat .info .more a,
+.featured-aqars .feat .info .more .licence {
     border: 0.5px solid #262f6a;
     border-radius: 5px;
     background-color: #262f6a17;
@@ -1024,7 +1030,7 @@ datalist {
 }
 
 .register .parent .fill-data .enroll {
-    margin: 50px 100px 40px 40px;
+    margin: 50px 60px 40px 40px;
 }
 
 .register .parent .fill-data .enroll .nav-pills {
@@ -1063,9 +1069,9 @@ datalist {
 .login-form .svg-inline--fa,
 .register .first .svg-inline--fa {
     position: absolute;
-    bottom: 3rem;
+    bottom: 2rem;
     right: 15px;
-    color: var(--primary-color);
+    color: #989898;
     font-size: 16px;
 }
 
@@ -1146,7 +1152,8 @@ datalist {
     color: var(--primary-color);
 }
 
-.register .parent .fill-data input[type="submit"] {
+.register .parent .fill-data input[type="submit"],
+.register .parent .fill-data button[type="button"] {
     background-color: var(--primary-color);
     border: 1px solid var(--primary-color);
     color: #fff;
@@ -1178,7 +1185,7 @@ datalist {
     left: 30px;
     color: #000;
     font-size: 19px;
-    bottom: 2rem;
+    bottom: 1rem;
 }
 
 #phone-form .first .country,
@@ -1250,19 +1257,28 @@ datalist {
     border-radius: 25px;
 }
 
-.select2-container--default .select2-selection--single .select2-selection__arrow b {
+.select2-container--default
+    .select2-selection--single
+    .select2-selection__arrow
+    b {
     position: relative !important;
     border: 0px !important;
 }
 
-.select2-container--default .select2-selection--single .select2-selection__arrow b::before {
+.select2-container--default
+    .select2-selection--single
+    .select2-selection__arrow
+    b::before {
     position: absolute;
     display: inline-block;
     font-family: "Font Awesome 6 Free";
     content: "\f078";
 }
 
-.select2-container--default.select2-container--open .select2-selection--single .select2-selection__arrow b::before {
+.select2-container--default.select2-container--open
+    .select2-selection--single
+    .select2-selection__arrow
+    b::before {
     position: absolute;
     display: inline-block;
     font-family: "Font Awesome 6 Free";
@@ -1278,7 +1294,8 @@ datalist {
     color: #000;
 }
 
-.select2-container--default .select2-results__option--highlighted[aria-selected] {
+.select2-container--default
+    .select2-results__option--highlighted[aria-selected] {
     background-color: #ebebeb;
     color: #000;
 }
@@ -2186,7 +2203,13 @@ datalist {
     }
 }
 
-.wizard-section .wizard-fieldset .my_account .right-account .tax ul li:last-of-type {
+.wizard-section
+    .wizard-fieldset
+    .my_account
+    .right-account
+    .tax
+    ul
+    li:last-of-type {
     border-bottom: 0px;
 }
 
@@ -2922,23 +2945,23 @@ datalist {
 }
 
 .theAqarDetails .aqarperiod ul {
-    flex-wrap: wrap;
+    flex-wrap: no-wrap;
 }
 
 .theAqarDetails .aqarperiod ul li {
     border: 0.25px solid #262f6a;
     border-radius: 6px;
-    width: 105px;
+    width: 100%;
     height: 28px;
     text-align: center;
     font-size: 16px;
     line-height: 28px;
     margin-right: 10px;
     margin-bottom: 15px;
+    color: var(--primary-color);
 }
 
-.theAqarDetails .aqarperiod ul li:first-of-type,
-.theAqarDetails .aqarperiod ul li:last-of-type {
+.theAqarDetails .aqarperiod ul li:first-of-type {
     margin-right: 0px;
 }
 
@@ -3192,7 +3215,11 @@ datalist {
     position: relative;
 }
 
-.upFilter .select2-container--default .select2-selection--single .select2-selection__arrow b::before {
+.upFilter
+    .select2-container--default
+    .select2-selection--single
+    .select2-selection__arrow
+    b::before {
     display: none;
 }
 
@@ -4381,7 +4408,7 @@ a:hover {
     background-color: #fff;
 }
 
-.estate-finance .error-message {
+.error-message {
     color: red;
 }
 
@@ -4696,7 +4723,7 @@ input[type="email"] {
     padding: 10px 15px 10px 15px;
 }
 
-.myProfile .featured-aqars .feat .parent .info .more .dropdown-menu a {
+.myProfile .featured-aqars .feat .info .more .dropdown-menu a {
     border: 0px;
     background-color: transparent;
     text-align: right;
@@ -4704,11 +4731,11 @@ input[type="email"] {
     margin-top: 0px;
 }
 
-.myProfile .featured-aqars .feat .parent .dropdown-toggle::after {
+.myProfile .featured-aqars .feat .dropdown-toggle::after {
     display: none;
 }
 
-.featured-aqars .feat .parent .info .more .dropdown a {
+.featured-aqars .feat .info .more .dropdown a {
     color: var(--primary-color);
     padding: 0px;
 }
@@ -5539,4 +5566,197 @@ input[type="email"] {
 .myProfile .accountBranch .parent .account-links a {
     display: block;
     margin-bottom: 10px;
+}
+
+.register-new h2 {
+    font-size: 18px;
+}
+
+.register-new p {
+    color: #707070;
+    font-size: 16px;
+    margin-bottom: 30px;
+}
+
+.register-new .choise {
+    background: #ffffff17 0% 0% no-repeat padding-box;
+    border: 0.2px solid #000000;
+    border-radius: 10px;
+    height: 70px;
+    margin-bottom: 20px;
+    padding: 24px;
+}
+
+.register-new .choise input {
+    height: auto;
+}
+
+.register-new .choise label {
+    padding-right: 15px;
+}
+
+.register-new .parent .fill-data button[type="button"],
+.register-new .parent .fill-data button[type="submit"] {
+    border-radius: 15px;
+    height: 70px;
+    width: 100%;
+    background-color: var(--primary-color);
+    color: #fff;
+    border: 1px solid var(--primary-color);
+}
+
+.register-new .parent .fill-data button[type="submit"] {
+    margin-top: 60px;
+}
+
+.register-new .first .country {
+    top: 3rem;
+}
+
+.register-new .first textarea {
+    border: 0.5px solid #d3d1d1;
+    border-radius: 8px;
+}
+
+.register-new input {
+    border: 0.5px solid #d3d1d1;
+    border-radius: 8px;
+}
+
+.register-new .first .parent {
+    width: 100%;
+    cursor: pointer;
+}
+
+.register-new .first .parent .photo img {
+    width: 70px;
+    height: 70px;
+    border-radius: 50%;
+}
+
+.register-new .first .parent .info {
+    margin-right: 15px;
+}
+
+.register-new .first .parent .info h2 {
+    font-size: 16px;
+}
+
+.register-new .first .parent .info p {
+    font-size: 14px;
+    color: #989898;
+}
+
+.register-new .first {
+    margin-bottom: 25px;
+}
+
+.register-new .error-message {
+    position: absolute;
+}
+
+.myProfile .addAdsData .transactionLists .nav-item {
+    width: 33%;
+}
+
+.myProfile .addAdsData .Financial-transactions {
+    box-shadow: 0px 3px 6px #00000029;
+    border-radius: 13px;
+    padding: 20px 30px;
+    margin-top: 30px;
+}
+
+.myProfile .addAdsData .Financial-transactions .parent {
+    justify-content: space-between;
+    padding-bottom: 10px;
+}
+
+.myProfile .addAdsData .Financial-transactions .parent h2 {
+    font-size: 16px;
+}
+
+.myProfile .addAdsData .Financial-transactions .parent .discount {
+    color: #f44336;
+}
+
+.myProfile .addAdsData .Financial-transactions .parent .type p {
+    width: 98px;
+    height: 33px;
+    background-color: rgba(0, 186, 0, 0.09);
+    border-radius: 17px;
+    line-height: 33px;
+    text-align: center;
+    color: #00ba00;
+}
+
+.myProfile .addAdsData .Financial-transactions .parent .type .price {
+    width: auto;
+    height: auto;
+    background-color: transparent;
+    font-size: 16px;
+    color: #000;
+    font-weight: bold;
+}
+
+.myProfile .addAdsData .Financial-transactions .parent a {
+    color: #ff881b;
+    text-decoration: underline;
+}
+
+.myProfile .addAdsData .Financial-transactions .parent .refused p {
+    width: 118px;
+    background-color: rgba(244, 67, 54, 0.09);
+    color: #f44336;
+}
+
+.myProfile .addAdsData .Financial-transactions:first-child {
+    margin-top: 0px;
+}
+
+.transactionLists {
+    margin-bottom: 30px;
+}
+
+.myProfile .addAdsData .download-billing {
+    justify-content: space-between;
+    margin: 30px 0px;
+}
+
+.myProfile .addAdsData .download-billing a {
+    color: var(--secondary-color);
+    text-decoration: underline;
+}
+
+.theAqarDetails .aqarperiod .extraData {
+    margin-bottom: 10px;
+}
+
+.theAqarDetails .aqarperiod .extraData li:first-of-type {
+    background: #0ed6781a 0% 0% no-repeat padding-box;
+    border: 0.5px solid #0ed678;
+    color: #0ed678;
+}
+
+.theAqarDetails .aqarperiod .extraData li:nth-of-type(2) {
+    background: #ff881b3b 0% 0% no-repeat padding-box;
+    border: 0.5px solid #ff881b;
+    border-radius: 6px;
+    color: #ff881b;
+    -webkit-border-radius: 6px;
+    -moz-border-radius: 6px;
+    -ms-border-radius: 6px;
+    -o-border-radius: 6px;
+}
+
+.theAqarDetails .aqarperiod .infoAdLicense {
+    padding-top: 15px;
+}
+
+.theAqarDetails .aqarperiod .infoAdLicense h2 {
+    color: var(--primary-color);
+    font-size: 16px;
+}
+
+.theAqarDetails .aqarperiod .infoAdLicense .parent {
+    justify-content: space-between;
 }

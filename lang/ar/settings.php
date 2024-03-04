@@ -7,6 +7,8 @@ return [
     'twitter' => 'تويتر',
     'instagram' => 'انستجرام',
     'linkedin' => 'لينكد ان',
+    'snapchat' => 'سناب شات',
+    'tiktok' => 'سناب شات',
     'auction_price' => 'سعر المزاد',
     'auction_document' => 'استمارة المزاد',
     'google_map' => 'خرائط جوجل',

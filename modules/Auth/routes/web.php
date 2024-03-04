@@ -51,6 +51,7 @@ Route::group(['middleware' => 'auth'], function () {
         Route::get('licence-requests', [ProfileController::class, 'licenceRequest'])->name('profile.licenceRequest');
         Route::get('licence-requests/{ad}', [ProfileController::class, 'licenceRequestState'])->name('profile.licenceRequestState');
         Route::get('bids', [ProfileController::class, 'bids'])->name('profile.bids');
+        Route::get('sub-accounts', [ProfileController::class, 'subAccounts'])->name('profile.subAccounts');
         Route::get('change-data', [ProfileController::class, 'showChangeDataForm'])->name('change-data.show');
         Route::post('change-data', [ProfileController::class, 'updateProfile'])->name('change-data.update');
         Route::get('change-password', [ProfileController::class, 'showChangePasswordForm'])->name('change-password.show');
@@ -62,6 +63,14 @@ Route::group(['middleware' => 'auth'], function () {
         Route::get('favorites', [ProfileController::class, 'favorites'])->name('favorites');
         Route::get('company-profile', [ProfileController::class, 'showCompanyProfileForm'])->name('company-profile.show');
         Route::post('company-profile', [ProfileController::class, 'updateCompanyProfile'])->name('company-profile.store');
+
+        Route::get('/new-sub-account', [ProfileController::class, 'createSubAccount'])->name('sub-account.create');
+        Route::get('/{user}/edit-sub-account', [ProfileController::class, 'editSubAccount'])->name('sub-account.edit');
+        Route::post('/sub-accounts/store', [ProfileController::class, 'storeSubAccount'])->name('sub-account.store');
+        Route::put('/sub-accounts/{branch}/update-sub-account', [ProfileController::class, 'updateSubAccount'])->name('sub-account.update');
+        Route::delete('/sub-accounts/{user}/destroy-sub-account', [ProfileController::class, 'destroySubAccount'])->name('sub-account.destroy');
+
+        Route::get('/transactions', [ProfileController::class, 'transactions'])->name('transactions');
     });
 });
 Route::post('', []);

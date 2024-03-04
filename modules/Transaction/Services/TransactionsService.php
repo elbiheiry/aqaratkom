@@ -2,6 +2,9 @@
 
 namespace Modules\Transaction\Services;
 
+use App\Exceptions\TransactionIsPaidException;
+use Modules\Transaction\DTO\PaymentAmountDTO;
+use Modules\Transaction\DTO\PaymentDTO;
 use Modules\Transaction\Entities\Transaction;
 
 class TransactionsService
@@ -25,5 +28,27 @@ class TransactionsService
             ->where('uuid', $uuid)
             ->with(['paidPackage:id,title'])
             ->firstOrFail();
+    }
+    public function pay(string $uuid)
+    {
+        $transaction = Transaction::query()
+            ->where('uuid', $uuid)
+            ->firstOrFail();
+        if ($transaction->status == 'approved') {
+            throw new TransactionIsPaidException();
+        }
+        $paymentService = new PaymentService();
+
+        $paymentAmountDTO  = new PaymentAmountDTO($transaction->amount, $transaction->coupon_code);
+        $paymentDto = new PaymentDTO(
+            $transaction->customer_name,
+            $transaction->customer_phone,
+            auth()->user()->email,
+            $transaction->service_type,
+            $transaction->payment_method,
+            auth()->user(),
+            $paymentAmountDTO
+        );
+        return $paymentService->createPaymentLink($paymentDto, $transaction);
     }
 }

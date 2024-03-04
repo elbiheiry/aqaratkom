@@ -88,17 +88,17 @@
         <div class="notification-content pt-2 dropdown-menu">
             <div class="notification-content__box dropdown-content">
                 <div class="notification-content__title">الاشعارات</div>
-                <div class="cursor-pointer relative block items-center">
-                    @foreach (auth()->user()->latestNotifications as $notification)
+                @foreach (auth()->user()->latestNotifications as $index => $notification)
+                    <div class="cursor-pointer relative block items-center {{ !$index == 0 ? 'mt-5' : '' }}">
                         <div class="ml-2 overflow-hidden">
                             <div class="flex items-center">
                                 <div class="text-xs text-slate-400 ml-auto whitespace-nowrap">
-                                    {{ $notification->created_at }}</div>
+                                    {{ $notification->created_at->diffForHumans() }}</div>
                             </div>
                             <div class="w-full truncate text-slate-500 mt-0.5">{{ $notification->data['body'] }}</div>
                         </div>
-                    @endforeach
-                </div>
+                    </div>
+                @endforeach
             </div>
         </div>
     </div>
@@ -118,8 +118,8 @@
                     <hr class="dropdown-divider border-white/[0.08]">
                 </li>
                 <li>
-                    <a href="{{ route('dashboard.change-profile.index') }}" class="dropdown-item hover:bg-white/5"> <svg
-                            xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+                    <a href="{{ route('dashboard.change-profile.index') }}" class="dropdown-item hover:bg-white/5">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
                             fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
                             stroke-linejoin="round" icon-name="user" data-lucide="user"
                             class="lucide lucide-user w-4 h-4 mr-2">

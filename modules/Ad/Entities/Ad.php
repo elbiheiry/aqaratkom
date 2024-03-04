@@ -55,14 +55,14 @@ class Ad extends Model implements Sitemapable
         'building_number',
         'additional_number',
         'postal_number',
-        'ownership_data'
+        'ownership_data',
+        'has_new_details'
     ];
     protected $casts = [
         'status' => AdStatusEnum::class,
         'advertiser_relation' => AdAdvertiser::class,
         'type'  => AdTypeEnum::class,
         'accepted_at' => 'immutable_datetime',
-        'ownership_data' => 'array',
     ];
     public static function boot()
     {
@@ -166,6 +166,9 @@ class Ad extends Model implements Sitemapable
 
     public function scopeLicenseStatus(Builder $builder, string $status)
     {
+        if ($status == "all") {
+            return $builder;
+        }
         if ($status == 'pending') {
             return $builder->whereNull('license_number');
         }
@@ -178,7 +181,8 @@ class Ad extends Model implements Sitemapable
     }
     public function scopeNormalAd(Builder $builder)
     {
-        return $builder->where('is_request', 0)
+        return $builder
+            ->where('is_license_request', false)
             ->orWhere(function ($builder) {
                 $builder->where('is_license_request', true)->whereNotNull('license_number');
             });
@@ -187,19 +191,11 @@ class Ad extends Model implements Sitemapable
     {
         return $builder->where('is_licensed', 1);
     }
-    public function scopeLicenseRequest(Builder $builder)
-    {
-        return $builder->where('is_request', 0)->where('is_license_request', true);
-    }
     public function scopeAdMarketing(Builder $builder)
     {
         return $builder->where('is_request', 1)->where('status', AdStatusEnum::APPROVED);
     }
-    public function licenseInvoice()
-    {
-        return $this->hasOne(Transaction::class, 'transactionable_id')
-            ->where('service_type', PaymentTypeEnum::AdvertisingLicense);
-    }
+
     // protected static function newFactory()
     // {
     //     return \Modules\Ad\Database\factories\AdFactory::new();

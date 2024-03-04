@@ -3,6 +3,7 @@
 namespace Modules\Ad\Actions;
 
 use App\Events\AdminNotification;
+use Illuminate\Support\Facades\DB;
 use Modules\Ad\DataTransferObject\AdDto;
 use Modules\Ad\Entities\Ad;
 use Modules\Estate\DataTransferObject\EstateDto;
@@ -18,8 +19,12 @@ class CreateAd
     {
         $owner = $adDto->getOwner();
         $estateService = new EstateService();
+        $userID = null;
+        if ($owner->isCompanyBranch()) {
+            $userID = $owner->main_account_id;
+        }
         if (auth()->user()->free_ads == 0) {
-            SubscriptionService::checkHasActiveSubscription();
+            SubscriptionService::checkHasActiveSubscription($userID);
         }
         $estate = $estateService->createOrUpdate($estateDto);
         $adDto->setEstateID($estate->id);
@@ -34,6 +39,12 @@ class CreateAd
                 ...$adDto->toArray()
             ]
         );
+        if ($owner->isCompanyBranch()) {
+            DB::table('company_branch_ads')->insert([
+                'company_branch_id' => $owner->id,
+                'ad_id' => $ad->id
+            ]);
+        }
         // $ad->status = 'pending';
         $ad->views = 0;
         if ($owner->free_ads != 0) {
@@ -41,7 +52,7 @@ class CreateAd
             $owner->save();
             return $ad;
         }
-        $activeSubscription = SubscriptionService::getActiveSubscription();
+        $activeSubscription = SubscriptionService::getActiveSubscription($userID);
         $allowedFeatureTypes = [
             PackageFeatureTypeEnum::UnlimitedNormalAds,
             PackageFeatureTypeEnum::NormalAds,

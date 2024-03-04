@@ -30,6 +30,7 @@ use Modules\Subscription\Services\SubscriptionService;
 use Modules\Transaction\DTO\PaymentAmountDTO;
 use Modules\Transaction\DTO\PaymentDTO;
 use Modules\Transaction\Enums\PaymentTypeEnum;
+use Modules\Transaction\Services\PaymentMethods;
 use Modules\Transaction\Services\PaymentService;
 
 class AdsController extends Controller
@@ -45,8 +46,8 @@ class AdsController extends Controller
         $activeSubscription = SubscriptionService::getActiveSubscription();
         $haveToPay = true;
         if (!is_null($activeSubscription)) {
-            $adFeature = $activeSubscription->features->where('type', 'ad_feature');
-            $haveToPay = $adFeature->remaining_count != 0;
+            $adFeature = $activeSubscription->features->where('type', 'ad_feature')->first();
+            $haveToPay = isset($adFeature) ? $adFeature->remaining_count != 0 : true;
         }
 
         return response()->json([
@@ -193,6 +194,11 @@ class AdsController extends Controller
             $ad->update(['accepted_at' => now()->toDateTimeString()]);
         return JsonResponseMessages::updated();
     }
+    public function showFeaturePackages(Ad $ad)
+    {
+        $packages = AdFeaturePackage::query()->type(auth()->user()->type)->get();
+        return view('ad::front.feature-packages', compact('packages', 'ad'));
+    }
     public function showFeatureForm()
     {
         if (!request()->has('package'))
@@ -200,7 +206,8 @@ class AdsController extends Controller
         $ad = Ad::where('uuid', request()->get('ad'))->firstOrFail();
         $this->adService->isAdOwner($ad);
         $package = AdFeaturePackage::findOrFail(request()->get('package'));
-        return view('ad::front.feature-form', compact('ad', 'package'));
+        $methods = PaymentMethods::getPaymentMethods();
+        return view('ad::front.feature-form', compact('ad', 'package', 'methods'));
     }
     public function buyAdFeature(AdFeatureRequest $request, Ad $ad)
     {
@@ -225,6 +232,7 @@ class AdsController extends Controller
             );
             return $paymentService->createLink($paymentDto);
         });
+        $link = $link['link'];
         if (strlen($link))
             return redirect()->away($link);
         return redirect()->to(route('front.index'));

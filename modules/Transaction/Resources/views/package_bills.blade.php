@@ -27,6 +27,28 @@
                         {{ __('admin.payment_statuses.canceled') }}</option>
                 </select>
             </div>
+            <div class=" mr-2 ml-2 w-56 pb-6">
+                <label for="status-select" class="form-label">{{ __('validation.attributes.payment_method') }}</label>
+                <select data-placeholder="اختر" name="payment_method" class="w-full" id="payment_method">
+                    <option value="">الكل</option>
+                    @foreach (__('my_fatoorah_payment_methods') as $paymentID => $paymentName)
+                        <option value="{{ $paymentID }}"
+                            {{ request('status') == $paymentID ? 'selected=selected' : '' }}>
+                            {{ $paymentName }}</option>
+                    @endforeach
+                </select>
+            </div>
+            <div class=" mr-2 ml-2 w-56 pb-6">
+                <label for="status-select" class="form-label">{{ __('admin.user_type') }}</label>
+                <select data-placeholder="اختر" name="user_type" class="w-full" id="user_type">
+                    <option value="">الكل</option>
+                    @foreach (['owner', 'marketer', 'company'] as $type)
+                        <option value="{{ $type }}"
+                            {{ request('user_type') == $type ? 'selected=selected' : '' }}>
+                            {{ __('admin.users')[$type] }}</option>
+                    @endforeach
+                </select>
+            </div>
             <div class="w-56 relative text-slate-500">
                 <input id="date" type="text" class="form-control w-56 box pr-10" value="{{ request()->date }}" />
 
@@ -63,48 +85,48 @@
                     @foreach ($transactions as $transaction)
                         <tr class="intro-x">
                             <td class="w-40">
-                                <a href=""
-                                    class="font-medium whitespace-nowrap">{{ $transaction->transaction_id }}</a>
+
+                                {{ $transaction->transaction_id }}
                             </td>
                             <td class="w-40">
-                                <a href=""
-                                    class="font-medium whitespace-nowrap">{{ $transaction->created_at->format('Y-m-d') }}</a>
+
+                                {{ $transaction->created_at->format('Y-m-d') }}
                             </td>
                             <td class="w-40">
-                                <a href=""
-                                    class="font-medium whitespace-nowrap">{{ $transaction->customer_name }}</a>
+
+                                {{ $transaction->customer_name }}
                             </td>
                             <td class="w-40">
-                                <a href=""
-                                    class="font-medium whitespace-nowrap">{{ $transaction->getPaymentType()['name'] ?? '' }}</a>
+
+                                {{ __('my_fatoorah_payment_methods')[$transaction->payment_method] ?? '' }}
                             </td>
                             <td class="w-40">
-                                <a href=""
-                                    class="font-medium whitespace-nowrap">{{ __('admin.payment_statuses')[$transaction->status] }}</a>
+
+                                {{ __('admin.payment_statuses')[$transaction->status] }}
                             </td>
                             <td class="w-40">
-                                <a href="" class="font-medium whitespace-nowrap">
-                                    {{ __('admin.service_types')[$transaction->service_type->value] }}
+
+                                {{ __('admin.service_types')[$transaction->service_type->value] }}
+
+                            </td>
+                            <td class="w-40">
+                                {{ $transaction->amount }}
+                            </td>
+                            <td class="w-40">
+
+                                <a class="flex items-center mr-3"
+                                    href="{{ route('dashboard.package_bills.show', ['transaction' => $transaction->uuid]) }}">
+                                    <i data-feather="file-text" class="w-4 h-4 mr-1"></i>
+                                    {{ __('admin.attributes') }}
                                 </a>
-                            </td>
-                            <td class="w-40">
-                                <a href="" class="font-medium whitespace-nowrap">{{ $transaction->amount }}</a>
-                            </td>
-                            <td class="w-40">
-                                <a class="font-medium whitespace-nowrap">
-                                    <a class="flex items-center mr-3"
-                                        href="{{ route('dashboard.package_bills.show', ['transaction' => $transaction->uuid]) }}">
-                                        <i data-feather="file-text" class="w-4 h-4 mr-1"></i>
-                                        {{ __('admin.attributes') }}
-                                    </a>
-                                    {{-- @can('edit_package-bill')
+                                {{-- @can('edit_package-bill')
                                         <a class="flex items-center mr-3"
                                             href="{{ route('dashboard.package_bills.edit', ['transaction' => $transaction->uuid]) }}">
                                             <i data-feather="check-square" class="w-4 h-4 mr-1"></i>
                                             {{ __('admin.update', ['attribute' => '']) }}
                                         </a>
                                     @endcan --}}
-                                </a>
+
                             </td>
 
                         </tr>
@@ -129,6 +151,8 @@
             $('#search').val(' ');
             $('#status').val(' ');
             $('#date').val(' ');
+            $('#payment_method').val(' ');
+            $('#user_type').val(' ');
 
             location.href = '{{ route('dashboard.transaction.index') }}';
         }
@@ -137,11 +161,17 @@
             let searchValue = $('#search').val();
             let statusValue = $('#status').val();
             let dateValue = $('#date').val();
+            let methodValue = $('#payment_method').val();
+            let userValue = $('#user_type').val();
             let queryBuilder = [];
             if (searchValue.length)
                 queryBuilder.push(`search=${searchValue}`);
             if (statusValue)
                 queryBuilder.push(`status=${statusValue}`);
+            if (methodValue)
+                queryBuilder.push(`payment_method=${methodValue}`);
+            if (userValue)
+                queryBuilder.push(`user_type=${userValue}`);
             if (dateValue)
                 queryBuilder.push(`date=${dateValue}`);
             let queryParams = '?';

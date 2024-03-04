@@ -9,6 +9,7 @@ use App\Helpers\FCMHelper;
 use Illuminate\Contracts\Support\Renderable;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
+use Modules\AdLicense\Services\AdLicenseService;
 use Modules\Ad\Services\AdService;
 use Modules\Auth\DataTransferObjects\ChangeProfileImageDTO;
 use Modules\Auth\Entities\User;
@@ -45,7 +46,7 @@ class CompaniesController extends Controller
 
         if (request()->has('ad-status')) {
             $adService = new AdService();
-
+            $adLicenseService = new AdLicenseService();
             $ad_status = request()->get('ad-status');
 
             if ($ad_status == 'licensed') {
@@ -55,7 +56,7 @@ class CompaniesController extends Controller
             } elseif ($ad_status == 'market') {
                 $ads = $adService->getUserAdMarketing($user->id, 'pending');
             } elseif ($ad_status == 'request') {
-                $ads = $adService->getUserAds($user->id, 'approved', true);
+                $ads = $adLicenseService->getUserLicense($user->id, 'all');
             } elseif ($ad_status == 'featured') {
                 $ads = $adService->getFeaturedUserAds($user->id);
             }

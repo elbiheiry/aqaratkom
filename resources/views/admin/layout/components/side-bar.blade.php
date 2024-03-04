@@ -283,9 +283,11 @@
                     'side-menu',
                     'side-menu--active' =>
                         request()->routeIs('dashboard.ad-license-requests-completed.index') ||
+                        request()->routeIs('dashboard.ad-license.show') ||
                         request()->routeIs('dashboard.ad-license-requests-pending.index'),
                     ' side-menu--open' =>
                         request()->routeIs('dashboard.ad-license-requests-completed.index') ||
+                        request()->routeIs('dashboard.ad-license.show') ||
                         request()->routeIs('dashboard.ad-license-requests-pending.index'),
                 ])>
                     <div class="side-menu__icon">
@@ -301,6 +303,7 @@
                 <ul @class([
                     'side-menu__sub-open' =>
                         request()->routeIs('dashboard.ad-license-requests-completed.index') ||
+                        request()->routeIs('dashboard.ad-license.show') ||
                         request()->routeIs('dashboard.ad-license-requests-pending.index'),
                 ])>
                     @can('view_ad-license-requests-pending')
@@ -532,10 +535,12 @@
                     'side-menu',
                     'side-menu--active' =>
                         request()->routeIs('dashboard.package_bills.*') ||
-                        request()->routeIs('dashboard.service_bills.*'),
+                        request()->routeIs('dashboard.service_bills.*') ||
+                        request()->routeIs('dashboard.vat_bills.*'),
                     ' side-menu--open' =>
                         request()->routeIs('dashboard.package_bills.*') ||
-                        request()->routeIs('dashboard.service_bills.*'),
+                        request()->routeIs('dashboard.service_bills.*') ||
+                        request()->routeIs('dashboard.vat_bills.*'),
                 ])>
                     <div class="side-menu__icon">
                         <i data-feather="map-pin"></i>
@@ -550,7 +555,8 @@
                 <ul @class([
                     'side-menu__sub-open' =>
                         request()->routeIs('dashboard.package_bills.*') ||
-                        request()->routeIs('dashboard.service_bills.*'),
+                        request()->routeIs('dashboard.service_bills.*') ||
+                        request()->routeIs('dashboard.vat_bills.*'),
                 ])>
                     @can('view_ad-feature-package')
                         <li>
@@ -568,7 +574,16 @@
                                 'side-menu--active' => request()->routeIs('dashboard.service_bills.*'),
                             ])>
                                 <div class="side-menu__icon"><i data-feather="box"></i></div>
-                                رسوم الخدمات
+                                {{ __('breadcrumbs.service_bills') }}
+                            </a>
+                        </li>
+                        <li>
+                            <a href="{{ route('dashboard.vat_bills.index') }}" @class([
+                                'side-menu',
+                                'side-menu--active' => request()->routeIs('dashboard.vat_bills.*'),
+                            ])>
+                                <div class="side-menu__icon"><i data-feather="box"></i></div>
+                                {{ __('breadcrumbs.vat_bills') }}
                             </a>
                         </li>
                     @endcan

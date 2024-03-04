@@ -16,110 +16,104 @@
 
     <section class="payment">
         <div class="container">
-            <form action="{{ route('front.pay-package.pay', ['package' => $package->id]) }}" id="paymentForm"
-                onsubmit="event.preventDefault();">
-                <div class="row">
-                    @csrf
-                    <div class="col-md-6">
-                        <div class="right">
-                            <h2 class="title">الخدمة</h2>
-                            <div class="package-type d-flex">
-                                <div class="name">
-                                    <h2>{{ $package->title }}</h2>
-                                </div>
-                                <div class="price">
-                                    <p>{{ $package->price }} ر.س</p>
-                                </div>
+
+            <div class="row">
+                @csrf
+                <div class="col-md-6">
+                    <div class="right">
+                        <h2 class="title">الخدمة</h2>
+                        <div class="package-type d-flex">
+                            <div class="name">
+                                <h2>{{ $package->title }}</h2>
                             </div>
-                            <input type="package_id" value="{{ $package->id }}" id="package_id" />
-                            <input type="hidden" value="{{ $package->price }}" id="package_price" />
-                            <div class="payment-method">
-                                <h2>الدفع بواسطة</h2>
+                            <div class="price">
+                                <p>{{ $package->price }} ر.س</p>
+                            </div>
+                        </div>
+
+                        <div class="payment-method">
+                            <h2>الدفع بواسطة</h2>
+                            @foreach ($paymentMethods as $key => $paymentMethod)
                                 <div class="form-check">
                                     <input class="form-check-input" type="radio" name="payment_method"
-                                        id="flexRadioDefault1" checked>
+                                        onchange="changePaymentMethod({{ $paymentMethod['id'] }})" id="flexRadioDefault1"
+                                        @if ($key == 0) checked @endif value="{{ $paymentMethod['id'] }}">
                                     <label class="form-check-label" for="flexRadioDefault1">
                                         <div class="parent d-flex">
                                             <div class="photo">
-                                                <img src="{{ asset('front-end/images/visa.png') }}">
+                                                <img src="{{ $paymentMethod['logo'] }}">
                                             </div>
                                             <div class="info">
-                                                <p>الدفع بواسطة بطاقة الخصم/ الإئتمان</p>
+                                                <p>
+                                                    {{ $paymentMethod['name'] }}
+                                                </p>
 
                                             </div>
                                         </div>
                                     </label>
                                 </div>
-                                <div class="form-check">
-                                    <input class="form-check-input" type="radio" name="payment_method"
-                                        id="flexRadioDefault2">
-                                    <label class="form-check-label" for="flexRadioDefault2">
-                                        <div class="parent d-flex">
-                                            <div class="photo">
-                                                <img src="{{ asset('front-end/images/apple-pay.png') }}">
-                                            </div>
-                                            <div class="info">
-                                                <p>الدفع بواسطة ابل باي</p>
-
-                                            </div>
-                                        </div>
-                                    </label>
-                                </div>
-                            </div>
-                            <div class="coupon">
-                                <h2>هل لديك كوبون خصم ؟</h2>
-                                <div class="enter">
-                                    <input type="text" name="coupon" placeholder="SDF125E" id="coupon">
-                                    <button onclick="checkCoupon()">ارسال</button>
-                                </div>
+                            @endforeach
+                        </div>
+                        <div class="coupon">
+                            <h2>هل لديك كوبون خصم ؟</h2>
+                            <div class="enter">
+                                <input type="text" name="coupon" placeholder="SDF125E" id="coupon">
+                                <button onclick="checkCoupon()">ارسال</button>
                             </div>
                         </div>
-                    </div>
-                    <div class="col-md-6">
-                        <div class="left">
-                            <div class="billing">
-                                <h2>الفاتورة</h2>
-                                <ul>
-                                    <li class="d-flex">
-                                        <div class="title">
-                                            <p>المجموع</p>
-                                        </div>
-                                        <div class="type">
-                                            <p>{{ $package->price }} &nbsp; ر.س</p>
-                                        </div>
-                                    </li>
-                                    <li class="d-flex discount">
-                                        <div class="title">
-                                            <p>الخصم</p>
-                                        </div>
-                                        <div class="type">
-                                            <p id="discount_coupon">0 &nbsp; ر.س</p>
-                                        </div>
-                                    </li>
-                                    <li class="d-flex">
-                                        <div class="title">
-                                            <p>ضريبة القيمة المضافة</p>
-                                        </div>
-                                        <div class="type">
-                                            <p id="vat">{{ $package->price * 0.15 }} &nbsp; ر.س</p>
-                                        </div>
-                                    </li>
-                                    <li class="d-flex total">
-                                        <div class="title">
-                                            <p>الإجمالي</p>
-                                        </div>
-                                        <div class="type">
-                                            <p id="total_invoice">{{ $package->price * 1.15 }} ر.س</p>
-                                        </div>
-                                    </li>
-                                </ul>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="col-md-6">
-                        <button type="submit" class="pay-now" onclick="pay()">إتمام الدفع</button>
                     </div>
                 </div>
+                <div class="col-md-6">
+                    <div class="left">
+                        <div class="billing">
+                            <h2>الفاتورة</h2>
+                            <ul>
+                                <li class="d-flex">
+                                    <div class="title">
+                                        <p>المجموع</p>
+                                    </div>
+                                    <div class="type">
+                                        <p>{{ $package->price }} &nbsp; ر.س</p>
+                                    </div>
+                                </li>
+                                <li class="d-flex discount">
+                                    <div class="title">
+                                        <p>الخصم</p>
+                                    </div>
+                                    <div class="type">
+                                        <p id="discount_coupon">0 &nbsp; ر.س</p>
+                                    </div>
+                                </li>
+                                <li class="d-flex">
+                                    <div class="title">
+                                        <p>ضريبة القيمة المضافة</p>
+                                    </div>
+                                    <div class="type">
+                                        <p id="vat">{{ $package->price * 0.15 }} &nbsp; ر.س</p>
+                                    </div>
+                                </li>
+                                <li class="d-flex total">
+                                    <div class="title">
+                                        <p>الإجمالي</p>
+                                    </div>
+                                    <div class="type">
+                                        <p id="total_invoice">{{ $package->price * 1.15 }} ر.س</p>
+                                    </div>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <button type="button" onclick="pay()" class="pay-now">إتمام الدفع</button>
+                </div>
+            </div>
+            <form action="{{ route('front.pay-package.pay', ['package' => $package->id]) }}" id="paymentForm"
+                method="post">
+                @csrf
+                <input type="hidden" name="package" value="{{ $package->id }}" id="package_id" />
+                <input type="hidden" value="{{ $package->price }}" id="package_price" />
+                <input type="hidden" name="payment_method" id="payment_method" value="{{ $paymentMethods[0]['id'] }}" />
             </form>
         </div>
     </section>
@@ -159,6 +153,7 @@
         let total_invoice = document.querySelector('#total_invoice');
         let discount_coupon = document.querySelector('#discount_coupon');
         let package_price = document.querySelector('#package_price');
+        let payForm = document.querySelector('#paymentForm');
 
         function checkCoupon() {
             axios.post(`/api/v1/coupon/apply`, {
@@ -175,19 +170,23 @@
                 vat.innerHTML = round10((parseFloat(package_price.value) - discountAmount) * 0.15, -4) + ' ر.س';
                 total_invoice.innerHTML = round10((parseFloat(package_price.value) - discountAmount) * 1.15, -4) +
                     ' ر.س';
-
+                let couponInput = document.createElement('input');
+                couponInput.type = 'hidden';
+                couponInput.name = 'coupon';
+                couponInput.value = document.querySelector('#coupon').value;
+                payForm.appendChild(couponInput);
             }).catch((error) => {
                 console.log(error);
                 swal("خطا", error.response.data.message, "error");
             });
         }
-        let payForm = document.querySelector('#paymentForm');
+
+        function changePaymentMethod(id) {
+            document.querySelector('#payment_method').value = id;
+        }
 
         function pay() {
-            payForm.onsubmit = function() {
-
-            };
-
+            payForm.submit();
         }
     </script>
 @endpush

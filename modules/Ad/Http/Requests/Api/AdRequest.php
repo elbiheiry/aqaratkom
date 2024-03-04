@@ -35,7 +35,7 @@ class AdRequest extends FormRequest
             'type'              => 'required|string|in:rent,sell',
             'type_id'           => 'required|numeric|exists:ad_types,id',
 
-            'instrument_number' => 'required|numeric',
+            // 'instrument_number' => 'required|numeric',
 
             'nationality_type' => [
                 Rule::requiredIf(function () {

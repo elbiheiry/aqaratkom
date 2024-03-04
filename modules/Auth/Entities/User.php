@@ -47,6 +47,7 @@ class User extends Authenticatable
         'is_authorized',
         'nationality_id',
         'one_time_login',
+        'main_account_id'
     ];
 
     /**
@@ -97,6 +98,9 @@ class User extends Authenticatable
                 case 'owner':
                     $model->assignRole('owner');
                     break;
+                case 'company_branch':
+                    $model->assignRole('company_branch');
+                    break;
             }
         });
     }
@@ -141,7 +145,7 @@ class User extends Authenticatable
     {
         return $this->subscriptions()->whereStatus('approved')
             // ->whereDate('start_at', '>=', now()->format('Y-m-d'))
-            ->whereDate('end_at', '<=', now()->format('Y-m-d'))
+            ->whereDate('end_at', '>=', now()->format('Y-m-d'))
             ->latest()->first();
     }
 
@@ -195,5 +199,17 @@ class User extends Authenticatable
     public function latestNotifications()
     {
         return $this->notifications()->latest()->limit(5);
+    }
+    public function companyBranches()
+    {
+        return $this->hasMany(User::class, 'main_account_id');
+    }
+    public function mainAccount()
+    {
+        return $this->belongsTo(User::class, 'main_account_id');
+    }
+    public function isCompanyBranch()
+    {
+        return $this->type === 'company_branch';
     }
 }

@@ -211,7 +211,7 @@
                 <span> :رقم الجوال</span>
             </div>
             <div id="n_200000">
-                <span>9200000</span>
+                <span>{{ $settings['contact-us']['phone']['value'] }}</span>
             </div>
         </div>
     </div>

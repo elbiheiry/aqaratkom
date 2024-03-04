@@ -6,6 +6,7 @@ use App\Helpers\FCMHelper;
 use App\Helpers\Geohash;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\TakamolatController;
+use App\Services\TakamolatService;
 use Illuminate\Http\Request;
 use Illuminate\Support\Arr;
 use Illuminate\Support\Facades\Cache;
@@ -22,6 +23,7 @@ use Modules\Ad\Services\AdService;
 use Modules\Category\Entities\FeaturedCategory;
 use Modules\City\Entities\City;
 use Modules\Setting\Services\SettingsService;
+use Modules\Transaction\Services\PaymentMethods;
 use Modules\Transaction\Services\PaymentService;
 
 /*
@@ -108,10 +110,7 @@ Route::get('/v1/ad-units', function () {
 });
 Route::get('/v1/get-payment-methods', function () {
     return response()->json([
-        'methods' => Cache::remember('payment-methods', 36000, function () {
-            $service = new PaymentService();
-            return $service->initiate(10);
-        }),
+        'methods' => PaymentMethods::getPaymentMethods(),
     ]);
 });
 Route::get('/v1/get-mortgages-features', function () {
@@ -123,6 +122,22 @@ Route::get('/v1/get-mortgages-features', function () {
         'area' => format_mortgages_features(__('mortgage.area')),
 
     ]);
+});
+
+Route::post('/v1/test-takamolat', function (Request $request) {
+    $response = TakamolatService::createRequest2(
+        $request->license_number,
+        $request->nationality_number,
+        $request->nationality_type == 'marketer' ? 1 : 2
+    );
+    if (!is_null($response)) {
+        return response()->json($response);
+    }
+    return response()->json([
+        'success' => false,
+
+        'message' => __('messages.license_is_not_found'),
+    ], 400);
 });
 // Route::get('/v1/indicators', function () {
 
@@ -205,9 +220,17 @@ Route::post('/v1/send-topic', function () {
     ]);
 });
 
-Route::get('test-geohash', function () {
+
+
+Route::post('v1/test-geohash', function () {
     $service = new AdService();
-    $firstPoint = new CoordinateDto();
-    $secondPoint = new CoordinateDto();
-    $service->getAdsByGeoHash($firstPoint, $secondPoint);
+    $coordinate = new CoordinateDto(
+        lat: request()->get('second_point')['lat'],
+        long: request()->get('second_point')['long'],
+    );
+    $secondCoordinate = new CoordinateDto(
+        lat: request()->get('north_point')['lat'],
+        long: request()->get('north_point')['long'],
+    );
+    return $service->getAdsByGeoHash($coordinate, $secondCoordinate);
 });

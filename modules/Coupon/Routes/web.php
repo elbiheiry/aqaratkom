@@ -15,9 +15,9 @@ use Illuminate\Support\Facades\Route;
 use Modules\Coupon\Http\Controllers\AdminCouponController;
 
 Route::prefix('dashboard')->name('dashboard.')
-    ->middleware(['auth', 'role:admin', 'permission:manage-coupon'])
+    ->middleware(['auth', 'role:admin'])
     ->group(function () {
         Route::resource('coupon', AdminCouponController::class)->except('show');
 
-        Route::put('/coupon/deactivate/{coupon}' , [AdminCouponController::class , 'deactivate'])->name('coupon.deactivate');
+        Route::put('/coupon/deactivate/{coupon}', [AdminCouponController::class, 'deactivate'])->name('coupon.deactivate');
     });

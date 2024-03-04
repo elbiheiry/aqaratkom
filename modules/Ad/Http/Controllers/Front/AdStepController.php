@@ -20,13 +20,10 @@ class AdStepController extends Controller
             \session(['ad_type' => 'licensed-ad']);
             return \redirect()->to(route('front.ad.create'));
         }
+
         if ($step == 2) {
-            \session(['ad_type' => 'marketing-ad']);
-            return \redirect()->to(route('front.ad-marketing.create'));
-        }
-        if ($step == 3) {
             \session(['ad_type' => 'license-request']);
-            return \redirect()->to(route('front.license-request.create'));
+            return \redirect()->to(route('front.ad-license.ownership-data.show'));
         }
         return redirect()->back();
     }

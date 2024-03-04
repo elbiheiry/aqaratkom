@@ -46,6 +46,10 @@
                                     @elseif($type == 'app_popup_link')
                                         <input id="validation-form-1" type="url" name="{{ $key }}"
                                             class="form-control" placeholder="" value="{{ $setting['value'] }}">
+                                    @elseif($type == 'free-package')
+                                        <input id="validation-form-1" type="number" name="{{ $key }}"
+                                            class="form-control" placeholder="" min="1" required
+                                            value="{{ $setting['value'] }}">
                                     @else
                                         <input id="validation-form-1" type="text" name="{{ $key }}"
                                             class="form-control" placeholder="" minlength="3" maxlength="120" required

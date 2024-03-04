@@ -109,6 +109,7 @@ class RolesController extends Controller
         $role->load('permissions');
         $role->formatted_permissions = $role->permissions->pluck('name', 'id')->toArray();
         $permissions = Permission::select(['id', 'name'])->get()->keyBy('name')->toArray();
+        $modules = $this->getModules();
         return view('users::roles.edit', compact('role', 'permissions', 'modules'));
     }
 

@@ -69,10 +69,10 @@ class PermissionGenerator
             }
         }
 
-        Permission::insert($permissions);
+        // Permission::insert($permissions);
 
-        // foreach ($permissions as $key => $permission) {
-        //     Permission::findOrCreate($key);
-        // }
+        foreach ($permissions as $key => $permission) {
+            Permission::findOrCreate($key);
+        }
     }
 }

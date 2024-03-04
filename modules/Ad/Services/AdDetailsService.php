@@ -1,0 +1,113 @@
+<?php
+
+namespace Modules\Ad\Services;
+
+use App\DataTransferObjects\QrcodeDto;
+use Modules\AdSettings\Entities\Age;
+use Modules\AdSettings\Entities\AuthorityCity;
+use Modules\AdSettings\Entities\PropertyFace;
+use Modules\AdSettings\Entities\PropertyInstrumentPaper;
+use Modules\AdSettings\Entities\PropertyUsages;
+use Modules\AdSettings\Entities\PropertyUtility;
+use Modules\Category\Entities\Category;
+use Modules\City\Entities\City;
+
+class AdDetailsService
+{
+
+    public function format(array $data)
+    {
+
+        $propertyUsage = count($data['propertyUsages'] ?? []) ? PropertyUsages::query()->whereIn('name', 'like', "%" . $data['propertyUsages'] . "%")->first()?->id : [];
+        $propertyUtility = count($data['propertyUtilities'] ?? []) ? PropertyUtility::query()->whereIn('name', 'like', "%" . $data['propertyUtilities'] . "%")->first()?->id : [];
+        $type =  $data['advertisementType'] == 'بيع' ? 'sale' : 'rent';
+        $price = $data['propertyArea'] * $data['propertyPrice'];
+        $adData = [
+            'type' => $type,
+            'price' => $price,
+            'price_of_meters' => $data['propertyPrice'],
+            'license_number' => $data['adLicenseNumber'],
+            'nationality_id' => $data['advertiserId'],
+            'instrument_number' => $data['deedNumber'],
+            'building_number' => $data['location']['buildingNumber'],
+            'postal_code' =>  $data['location']['postalCode'],
+            'additional_number' => $data['location']['additionalNumber'],
+        ];
+    }
+    public function formatEstateDetails(array $data)
+    {
+        $licenseUrl = $data['adLicenseURL'];
+        $qrCodeDto = new QrcodeDto($licenseUrl, 'license-qr-code');
+        $qrCode = \create_qr_code($qrCodeDto);
+        $area = $data['propertyArea'];
+        $category = Category::query()->where('name', 'like', "%" . $data['propertyType'] . "%");
+        $city = City::query()->where('name', 'like', "%" . $data['location']['city'] . "%");
+        $age =  $data['propertyAge'] ? Age::query()->where('name', 'like', "%" . $data['propertyAge'] . "%")->first()?->id : null;
+        $propertyFace = $data['propertyFace'] ? PropertyFace::query()->where('name', 'like', "%" . $data['propertyFace'] . "%")->first()?->id : null;
+        $propertyInstrumentPaper = $data['titleDeedTypeName'] ? PropertyInstrumentPaper::query()->where('name', 'like', "%" . $data['titleDeedTypeName'] . "%")->first()?->id : null;
+
+        $lat = $data['location']['latitude'];
+        $lng = $data['location']['longitude'];
+        $bedrooms = $data['numberOfRooms'];
+        return [
+            'area' => $area,
+            'bedrooms' => $bedrooms,
+            'city_id' => $city?->id,
+            'district_id' => $data['location']['districtCode'],
+            'district' => $data['location']['district'],
+            'street' => $data['location']['street'],
+            'brokerage_license_number' => $data['brokerageAndMarketingLicenseNumber'],
+            'region_id' => $data['location']['regionCode'],
+            'authority_city_id' => $data['location']['cityCode'],
+            'age_id' => $age,
+            'property_face_id' => $propertyFace,
+            'property_instrument_paper_id' => $propertyInstrumentPaper,
+            'authority_response' => json_encode($data['authorityResponse']),
+            'rerBorders' => json_encode($data['rerBorders']),
+            'qr_code' => $qrCode,
+            'is_constrained' => $data['isConstrained'],
+            'is_pawned' => $data['isPawned'],
+            'is_halted' => $data['isHalted'],
+            'is_testment' => $data['isTestment'],
+            'rer_constraints' => json_encode($data['rerConstraints']),
+            'street_width' => $data['streetWidth'],
+            'category_id' => $category?->id,
+            'lat' => $lat,
+            'long' => $lng,
+            'geo_hash' => \App\Helpers\Geohash::encode($lat, $lng),
+        ];
+    }
+
+    public function formatShowDetails(array $data)
+    {
+        $formattedData = [];
+        foreach (__('ad_details_show') as $key => $value) {
+            if (!isset($data[$key]) || empty($data[$key]) || is_null($data[$key])) continue;
+            if (is_array($value)) {
+                foreach ($value as $k => $v) {
+                    if (empty($data[$key]) || is_null($data[$key])) continue;
+                    if (isset($data[$key][$k])) {
+                        $formattedData[] = [
+                            'name' => $v,
+                            'value' => $data[$key][$k]
+                        ];
+                    }
+                }
+                continue;
+            }
+            if ($key == 'propertyUsages' || $key == 'propertyUtilities' || $key == 'channels') {
+                $formattedData[] = [
+                    'name' => $value,
+                    'value' => implode(', ', $data[$key])
+                ];
+                continue;
+            }
+
+            $formattedData[] = [
+                'name' => $value,
+                'value' => $data[$key]
+            ];
+        }
+        return $formattedData;
+    }
+}

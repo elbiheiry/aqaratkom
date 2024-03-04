@@ -47,7 +47,12 @@ class AdUserController extends Controller
      */
     public function index(AdFilterRequest $request)
     {
-
+        if (auth()->user()->isCompanyBranch()) {
+            return AdsResource::collection(
+                $this->adService
+                    ->getCompanyBranchAds(auth()->id(), $request->get('status'), 0)
+            );
+        }
         return AdsResource::collection(
             $this->adService
                 ->getUserAds(auth()->id(), $request->get('status'), 0)
@@ -92,7 +97,7 @@ class AdUserController extends Controller
         );
         $adDto->setLicenseNumber($request->license_number)
             ->setAdvertiserRelation($request->get('advertiser_relation', 'owner'))
-            ->setInstrumentNumber($request->instrument_number)
+            // ->setInstrumentNumber($request->instrument_number)
             ->setCategoryID($request->estate['category'])
             ->setArea($request->area)
             // ->setAdTypeID($request->type_id)
@@ -207,10 +212,7 @@ class AdUserController extends Controller
             ->setAdvertiserRelation($request->get('advertiser_relation', 'owner'))
             ->setInstrumentNumber($request->instrument_number)
             ->setCategoryID($request->estate['category'])
-            ->setArea($request->area)
-            ->setBuildingNumber($ad->building_number)
-            ->setAdditionalNumber($ad->additional_number)
-            ->setPostalNumber($ad->postal_number);
+            ->setArea($request->area);
         $estateDto = new EstateDto(
             [...$request->get('estate'), 'type' => 'ad'],
             $request->get('details') ?? [],

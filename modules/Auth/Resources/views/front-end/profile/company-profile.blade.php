@@ -128,7 +128,8 @@
         function submitForm() {
             let currentForm = document.querySelector(`#subscription-form`);
             let nameInput = currentForm.querySelector('#name-input');
-            let cityInput = currentForm.querySelector('#city-input');
+
+
             let registerInput = currentForm.querySelector('#register-number-input');
             let whatsappInput = currentForm.querySelector('#whatsapp-input');
             let descriptionInput = currentForm.querySelector('#description-input');
@@ -160,17 +161,17 @@
                 errorStatuses.name = false;
             }
 
-            if (!cityInput.value.length) {
-                cityInput.classList.add('is-invalid');
-                cityErrorMessage.innerHTML = "يجب اختيار المدينة";
-                cityErrorMessage.classList.add('d-block');
-                errorStatuses.city = true;
-            } else {
-                cityInput.classList.remove('is-invalid');
-                cityErrorMessage.classList.remove('d-block');
-                cityErrorMessage.innerHTML = "";
-                errorStatuses.city = false;
-            }
+            // if (!cityInput.value.length) {
+            //     cityInput.classList.add('is-invalid');
+            //     cityErrorMessage.innerHTML = "يجب اختيار المدينة";
+            //     cityErrorMessage.classList.add('d-block');
+            //     errorStatuses.city = true;
+            // } else {
+            //     cityInput.classList.remove('is-invalid');
+            //     cityErrorMessage.classList.remove('d-block');
+            //     cityErrorMessage.innerHTML = "";
+            //     errorStatuses.city = false;
+            // }
 
 
             if (!isValidPhone(whatsappInput.value)) {

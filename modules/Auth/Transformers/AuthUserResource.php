@@ -46,6 +46,7 @@ class AuthUserResource extends JsonResource
             'free_ads' => $this->free_ads,
             'is_authorized' => $this->is_authorized,
             'unread_notifications' => $this->unreadNotifications()->count(),
+            'branches_count' => 0,
         ];
         if ($this->type == 'marketer') {
             $data['advertisement_number'] = $this->marketerProfile->advertisement_number;
@@ -55,10 +56,12 @@ class AuthUserResource extends JsonResource
         }
         if ($this->type == 'company') {
             $data['company_profile'] = new CompanyShowResource($this->companyProfile);
-            $data['license_price'] = SettingsService::getSingle('ad_license', 'ad-license-company-price')['value'];
+            $data['branches_count'] = $this->companyBranches()->count();
             // $data['license_price'] = 0;
         }
-
+        if ($this->type == 'company' || $this->type == 'company_branch') {
+            $data['license_price'] = SettingsService::getSingle('ad_license', 'ad-license-company-price')['value'];
+        }
         return $data;
     }
 }

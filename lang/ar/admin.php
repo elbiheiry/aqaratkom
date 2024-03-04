@@ -192,10 +192,10 @@ return [
     'send' => 'ارسال اشعار',
     'payment_status' => 'حالة الدفع',
     'payment_statuses' => [
-        // 'pending' => 'جاري المعالجة',
+        'pending' => 'جاري المعالجة',
         'approved' => 'مقبولة',
         'canceled' => 'ملغاة',
-        'pending' => 'ملغاة',
+        // 'pending' => 'ملغاة',
     ],
     'service_types' => [
         'ad_feature' => 'تمييز اعلان ',
@@ -289,8 +289,10 @@ return [
         'commercial_registration' => 'رقم السجل التجاري/الرقم الموحد',
     ],
     'ownership_type' => [
+        '' => '',
         'individual' => 'فرد',
         'company' => 'شركة',
         'multi_owners' => 'متعدد الملاك'
-    ]
+    ],
+    'user_type' => 'نوع المستخدم'
 ];

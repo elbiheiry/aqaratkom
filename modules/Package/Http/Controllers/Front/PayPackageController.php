@@ -9,13 +9,11 @@ use Illuminate\Support\Facades\DB;
 use Modules\Coupon\Entities\Coupon;
 use Modules\Coupon\Services\CouponService;
 use Modules\Package\Entities\Package;
-use Modules\Package\Services\Api\PackageService;
-use Modules\Package\Transformers\PackageResource;
 use Modules\Subscription\Services\SubscriptionService;
-use Modules\Subscription\Transformers\SubscriptionShowResource;
 use Modules\Transaction\DTO\PaymentAmountDTO;
 use Modules\Transaction\DTO\PaymentDTO;
 use Modules\Transaction\Enums\PaymentTypeEnum;
+use Modules\Transaction\Services\PaymentMethods;
 use Modules\Transaction\Services\PaymentService;
 
 class PayPackageController extends Controller
@@ -25,7 +23,9 @@ class PayPackageController extends Controller
     }
     public function showPaymentForm(Package $package)
     {
-        return view('package::pay-package', compact('package'));
+
+        $paymentMethods = PaymentMethods::getPaymentMethods();
+        return view('package::pay-package', compact('package', 'paymentMethods'));
     }
     public function payPackage(Request $request, Package $package)
     {
@@ -49,6 +49,7 @@ class PayPackageController extends Controller
             );
             return $paymentService->createLink($paymentDto);
         });
+        $link = $link['link'];
         if (strlen($link))
             return redirect()->away($link);
         return redirect()->route('front.profile.subscription.show');

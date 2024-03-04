@@ -55,15 +55,20 @@
                     </div>
                     <input type="hidden" id="lat" value="{{ $ad->estate->lat }}" />
                     <input type="hidden" id="long" value="{{ $ad->estate->long }}" />
-                    {{-- <ul class="d-flex features">
-                        <li>
-                            <img src="{{ asset('front-end/images/icons/true.png') }}">
-                            <span>معتمد</span>
-                        </li>
-                        <li>
-                            <span>تمت المشاهدة</span>
-                        </li>
-                    </ul> --}}
+                    <ul class="d-flex features">
+                        @if ($ad->is_licensed)
+                            <li>
+                                <img src="{{ asset('front-end/images/icons/true.png') }}">
+                                <span>معتمد</span>
+                            </li>
+                        @endif
+                        @if ($isViewed)
+                            <li>
+                                <span>تمت المشاهدة</span>
+                            </li>
+                        @endif
+
+                    </ul>
                     <div class="description">
                         <p class="title">{{ $ad->estate->title }}</p>
                         <p class="content">
@@ -137,8 +142,10 @@
                             <h2>تسويق وإدارة العقار من قبل الوسيط</h2>
                             <p>
                                 الرقم المرجعي {{ $ad->id }} | خر تحديث: منذ {{ $ad->formattedAcceptedDate }}
-                                {{-- <br> --}}
-                                {{-- رقم المعلن بالهيئة العامة للعقار : 5272507 --}}
+                                @if ($ad->license_number)
+                                    <br>
+                                    رقم المعلن بالهيئة العامة للعقار : {{ $ad->license_number }}
+                                @endif
                             </p>
                         </div>
                         <div class="call d-flex">
@@ -254,42 +261,22 @@
                     <div class="col-lg-4 col-md-6" data-sal-duration="700" data-sal="slide-up">
                         <div class="feat">
 
-                            <div class="parent d-flex">
+                            <div class="photo">
+                                @if ($nearbyAd->is_licensed)
+                                    <a href="{{ route('front.aqar.show', ['ad' => $nearbyAd->uuid]) }}">
+                                        <img src="{{ asset($nearbyAd->estate->images->first()->url) }}" class="photo" />
+                                    </a>
+                                @else
+                                    <a href="javascript:;" data-bs-toggle="modal"
+                                        data-bs-target="#not-licensed-ad-modal">
+                                        <img src="{{ asset($nearbyAd->estate->images->first()->url) }}" class="photo" />
+                                    </a>
+                                @endif
 
-                                <div class="photo">
-                                    @if ($nearbyAd->is_licensed)
-                                        <a href="{{ route('front.aqar.show', ['ad' => $nearbyAd->uuid]) }}">
-                                            <img src="{{ asset($nearbyAd->estate->media->first()->url) }}">
-                                        </a>
-                                    @else
-                                        <a href="javascript:;" data-bs-toggle="modal"
-                                            data-bs-target="#not-licensed-ad-modal">
-                                            <img src="{{ asset($nearbyAd->estate->media->first()->url) }}">
-                                        </a>
-                                    @endif
-                                    <div class="d-flex">
-                                        @if ($nearbyAd->status->value == 'approved')
-                                            <div class="verify">
-                                                <span>نشط</span>
-                                            </div>
-                                        @else
-                                            <div class="verify unactive">
-                                                <span>غير نشط</span>
-                                            </div>
-                                        @endif
-                                        @if ($nearbyAd->is_licensed)
-                                            <div class="verify">
-                                                <span>مرخص</span>
-                                            </div>
-                                        @else
-                                            <div class="verify unactive">
-                                                <span>غير مرخص</span>
-                                            </div>
-                                        @endif
-                                    </div>
-                                </div>
+                            </div>
+                            <div class="info">
+                                <div class="content">
 
-                                <div class="info">
                                     <p class="title">
                                         @if ($nearbyAd->is_licensed)
                                             <a href="{{ route('front.aqar.show', ['ad' => $nearbyAd->uuid]) }}">
@@ -302,45 +289,46 @@
                                             </a>
                                         @endif
                                     </p>
-                                    <p class="sub-title">
-                                        {{ $nearbyAd->estate->address }}
-                                    </p>
-                                    <div class="row">
-                                        <div class="col-md-6">
-                                            <div class="amount">
-                                                <span><img
-                                                        src="{{ asset('front-end/images/menu (3).png') }}">{{ $nearbyAd->estate->category->name }}</span>
-                                            </div>
-                                        </div>
-                                        <div class="col-md-6">
-                                            <div class="amount">
-                                                <span><img
-                                                        src="{{ asset('front-end/images/Group 539.png') }}">{{ $nearbyAd->formattedAcceptedDate }}</span>
-                                            </div>
-                                        </div>
-                                        <div class="col-md-6">
-                                            <div class="amount">
-                                                <span>
-                                                    <img src="{{ asset('front-end/images/Group 541.svg') }}">
-                                                    {{ $nearbyAd->views }}
-                                                </span>
-                                            </div>
-                                        </div>
-                                        <div class="col-md-6">
-                                            <div class="amount">
-                                                <span>
-                                                    <img src="{{ asset('front-end/images/Group 44464.svg') }}">
-                                                    {{ $nearbyAd->estate->area }} متر
-                                                </span>
-                                            </div>
-                                        </div>
-                                        <div class="col-md-12">
-                                            <div class="price">
-                                                <p> {{ \number_format($nearbyAd->price) }} ريال</p>
-                                            </div>
-                                        </div>
+                                    <p class="sub-title">{{ $nearbyAd->estate->address }}</p>
+                                </div>
+                                <div class="d-flex" style="padding:5px 15px; justify-content:space-between">
+
+                                    <div class="amount">
+                                        <span><img src="{{ asset('front-end/images/menu (3).png') }}">
+                                            {{ $nearbyAd->estate->category->name }}</span>
+                                    </div>
+
+
+                                    <div class="amount">
+                                        <span><img
+                                                src="{{ asset('front-end/images/Group 539.png') }}">{{ $nearbyAd->formattedAcceptedDate }}</span>
+                                    </div>
+
+
+                                    <div class="amount">
+                                        <span><img
+                                                src="{{ asset('front-end/images/Group 44464.svg') }}">{{ $nearbyAd->estate->area }}
+                                            متر</span>
+
                                     </div>
                                 </div>
+
+                            </div>
+                            <div class="d-flex" style="padding:0px 15px; justify-content:space-between">
+
+                                @if ($nearbyAd->is_licensed)
+                                    <div class="verify">
+                                        <span>مرخص</span>
+                                    </div>
+                                @else
+                                    <div class="verify unactive">
+                                        <span>غير مرخص</span>
+                                    </div>
+                                @endif
+                                <div class="verify price ">
+                                    <p>{{ $nearbyAd->price }} ريال</p>
+                                </div>
+
                             </div>
 
                             @if ($nearbyAd->is_licensed)
@@ -356,6 +344,12 @@
                                     <i class="fa-solid fa-arrow-left"></i>
                                 </a>
                             @endif
+                            @if ($nearbyAd->is_featured)
+                                <div class="featured-ad">
+                                    إعلان مميز
+                                </div>
+                            @endif
+
                         </div>
                     </div>
                 @endforeach

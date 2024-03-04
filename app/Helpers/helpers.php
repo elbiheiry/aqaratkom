@@ -196,9 +196,9 @@ if (!function_exists('get_whatsapp_number')) {
             return SettingsService::getContactPhone();
         }
         if ($user->type == 'company')
-            return $user->companyProfile()->select(['user_id', 'whatsapp_number'])->first()->whatsapp_number;
+            return $user->companyProfile ? $user->companyProfile()->select(['user_id', 'whatsapp_number'])->first()->whatsapp_number : '';
         if ($user->type == 'marketer')
-            return $user->marketerProfile()->select(['user_id', 'whatsapp_number'])->first()->whatsapp_number;
+            return $user->marketerProfile ? $user->marketerProfile()->select(['user_id', 'whatsapp_number'])->first()->whatsapp_number : '';
         return $user->phone;
     }
 }

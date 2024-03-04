@@ -2,9 +2,10 @@
 
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
+use Modules\Ad\Http\Controllers\AdMapController;
 use Modules\Ad\Http\Controllers\Api\AdFilterController;
 use Modules\Ad\Http\Controllers\Api\AdController;
-use Modules\Ad\Http\Controllers\Api\AdLicenseController;
+use Modules\AdLicense\Http\Controllers\Api\AdLicenseController;
 use Modules\Ad\Http\Controllers\Api\AdMarketingController;
 use Modules\Ad\Http\Controllers\Api\AdMarketingUserController;
 use Modules\Ad\Http\Controllers\Api\AdRequestController;
@@ -29,6 +30,7 @@ Route::post('ad-request', [AdRequestController::class, 'index']);
 Route::get('ad/{ad}', [AdController::class, 'show']);
 Route::post('ad', [AdController::class, 'index']);
 Route::post('ad-map', [AdController::class, 'getMapAds']);
+Route::post('ad-map-geo-hash', AdMapController::class);
 
 Route::post('ad-marketing', [AdMarketingController::class, 'index'])->middleware('auth:sanctum');
 Route::get('ad-marketing/{ad}/contact', [AdMarketingController::class, 'contact'])->middleware('auth:sanctum');
@@ -38,6 +40,7 @@ Route::get('ad-filters', AdFilterController::class);
 Route::post('ad/{ad}/report', [AdController::class, 'report']);
 Route::post('ad/{ad}/visit', [AdController::class, 'visit']);
 Route::get('ad-types', AdTypeController::class);
+
 Route::middleware('auth:sanctum')->prefix('user')->name('user.')->group(function () {
     Route::apiResource('ad', AdUserController::class);
     Route::apiResource('ad-market', AdMarketingUserController::class)->parameter('ad-market', 'ad');
@@ -54,6 +57,7 @@ Route::middleware('auth:sanctum')->prefix('user')->name('user.')->group(function
     Route::put('/license-ad-request/{ad}', [AdLicenseController::class, 'update']);
     Route::post('/license-ad-request/{ad}/cancel', [AdLicenseController::class, 'cancel']);
     Route::post('/license-ad-request/{ad}/pay-fees', [AdLicenseController::class, 'payFees']);
+    Route::post('/license-ad-request/{ad}/pay-invoice', [AdLicenseController::class, 'payInvoice']);
 
     Route::post('ad/{ad}/buy-ad-feature', [AdUSerController::class, 'buyAdFeature']);
     Route::apiResource('ad-request', AdRequestUserController::class);

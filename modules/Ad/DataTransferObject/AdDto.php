@@ -44,22 +44,31 @@ class AdDto
             "instrument_number" => $this->instrumentNumber,
             "advertiser_relation" => $this->advertiserRelation,
             // 'license_number' => $this->licenseNumber,
-
-            'building_number' => $this->buildingNumber,
-            'additional_number' => $this->additionalNumber,
-            'postal_number' => $this->postalNumber,
         ];
+        if ($this->owner->type == 'company_branch') {
+            $data['owner_name'] = $this->owner->mainAccount->name;
+            $data['user_id'] = $this->owner->mainAccount->id;
+        }
         if ($this->nationalityNumber)
             $data['nationality_id'] = $this->nationalityNumber;
         if (\strpos(\request()->url(), 'license-ad-request') !== false || \strpos(\request()->url(), 'ad-market') !== false) {
-            $date['license_number'] = null;
+            $data['license_number'] = null;
             $this->licenseNumber = null;
+        }
+        if ($this->buildingNumber) {
+            $data['building_number'] = $this->buildingNumber;
+        }
+        if ($this->additionalNumber) {
+            $data['additional_number'] = $this->additionalNumber;
+        }
+        if ($this->postalNumber) {
+            $data['postal_number'] = $this->postalNumber;
         }
         if ($this->licenseNumber) {
             $data['license_number'] = $this->licenseNumber;
         }
         if ($this->ownershipData) {
-            $data['ownership_data'] = $this->ownershipData;
+            $data['ownership_data'] = json_encode($this->ownershipData);
         }
         // $categoryID = request()->get('estate')['category'];
 

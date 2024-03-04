@@ -158,7 +158,7 @@ class AdController extends Controller
         $categories = Category::select(['id', 'name', 'is_building'])->get();
         $cities = City::select(['id', 'name'])->get();
         $model = $ad;
-        return view('ad::ads.edit', compact('cities', 'categories', 'model', 'coordinate'));
+        return view('ad::ads.edit', compact('ad', 'cities', 'categories', 'model', 'coordinate'));
     }
 
 
@@ -209,12 +209,5 @@ class AdController extends Controller
     {
         $this->adService->cancel($ad);
         return success_update('ad.index');
-    }
-    public function showInvoice(Ad $ad)
-    {
-        $transaction = Transaction::where('transactionable_id', $ad->id)
-            ->where('service_type', PaymentTypeEnum::AdvertisingLicense)
-            ->firstOrFail();
-        return view('transaction::print', compact('transaction'));
     }
 }
