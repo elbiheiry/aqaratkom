@@ -36,9 +36,12 @@
                                     <a href="{{ route('front.companies') }}">المسوقين العقارين</a>
                                 @endif
                             </li>
-                            @if (auth()->user()->type != 'customer')
-                                <li><a href="{{ route('front.profile.packages') }}">الباقات والإشتراكات</a></li>
-                            @endif
+                            @auth
+
+                                @if (auth()->user()->type != 'customer')
+                                    <li><a href="{{ route('front.profile.packages') }}">الباقات والإشتراكات</a></li>
+                                @endif
+                            @endauth
 
                         </ul>
                     </div>
