@@ -257,9 +257,9 @@ if (!function_exists('create_license_qr_code')) {
         $uuid = end($uuidArray);
         $qrcode = $uuid . '.png';
         if (Storage::disk($dto->disk)->exists($qrcode))
-            return $qrcode;
+            return Storage::disk($dto->disk)->url($qrcode);
         Storage::disk($dto->disk)->put($qrcode, $image);
-        return $qrcode;
+        return Storage::disk($dto->disk)->url($qrcode);
     }
 }
 if (!function_exists('format_mortgages_features')) {
