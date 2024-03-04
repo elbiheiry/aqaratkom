@@ -74,7 +74,7 @@ class AdDetailsService
             'address' => $data['location']['region'] . ' ' . $data['location']['city'] . ' ' . $data['location']['district'],
             'property_face_id' => $propertyFace,
             'property_instrument_paper_id' => $propertyInstrumentPaper,
-            'authority_response' => json_encode($data['authorityResponse']),
+            'authority_response' => json_encode($data),
             'rerBorders' => json_encode($data['rerBorders']),
             'qr_code' => $qrCode,
             'is_constrained' => $data['isConstrained'],
