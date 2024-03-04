@@ -4,6 +4,7 @@ namespace Modules\Ad\Transformers;
 
 use App\Helpers\PriceFormatter;
 use Illuminate\Http\Resources\Json\JsonResource;
+use Modules\Ad\Services\AdDetailsService;
 use Modules\Estate\Transformers\EstateShowResource;
 
 class AdShowResource extends JsonResource
@@ -22,8 +23,16 @@ class AdShowResource extends JsonResource
         } else {
             $views = $this->views;
         }
+        $newDetails = [];
+        if ($this->has_new_details) {
+            $newDetails = $this->authority_response;
+        }
+        $service = new AdDetailsService();
         return [
-            'estate'        => new EstateShowResource($this->estate),
+            'estate'        => $this->has_new_details ? [] : new EstateShowResource($this->estate),
+            'estate_details' => $this->has_new_details ? new EstateDetailsResource($this->estate) : [],
+            'has_new_details' => $this->has_new_details,
+            'authority_details' => $this->has_new_details ? $service->formatShowDetails($this->authority_response) : [],
             'id'            => $this->uuid,
             'ad_id'         => $this->id,
             'type'          => $this->type,
