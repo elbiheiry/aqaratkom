@@ -108,6 +108,13 @@ class AdDetailsService
                 'value' => $data[$key] . ''
             ];
         }
+        $licenseUrl = $data['adLicenseURL'];
+        $qrCodeDto = new QrcodeDto($licenseUrl, 'license-qr-code');
+        $qrCode = \create_license_qr_code($qrCodeDto);
+        $formattedData[] = [
+            'name' => 'qr_code',
+            'value' => $qrCode
+        ];
         return $formattedData;
     }
 }

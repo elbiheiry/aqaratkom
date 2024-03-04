@@ -246,6 +246,22 @@ if (!function_exists('create_qr_code')) {
         return $qrcode;
     }
 }
+if (!function_exists('create_license_qr_code')) {
+
+    function create_license_qr_code(QrcodeDto $dto)
+    {
+        $image = QrCode::format('png')
+            ->size(200)
+            ->generate($dto->route);
+        $uuidArray = explode('/', $dto->route);
+        $uuid = end($uuidArray);
+        $qrcode = $uuid . '.png';
+        if (Storage::disk($dto->disk)->exists($qrcode))
+            return $qrcode;
+        Storage::disk($dto->disk)->put($qrcode, $image);
+        return $qrcode;
+    }
+}
 if (!function_exists('format_mortgages_features')) {
     function format_mortgages_features($data)
     {
