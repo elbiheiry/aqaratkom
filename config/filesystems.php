@@ -100,6 +100,13 @@ return [
             'visibility' => 'public',
             'throw' => false,
         ],
+        'license-qr-code' => [
+            'driver' => 'local',
+            'root' => storage_path('app/public/license-qr-code'),
+            'url' => env('APP_URL') . '/storage/license-qr-code',
+            'visibility' => 'public',
+            'throw' => false,
+        ],
 
         's3' => [
             'driver' => 's3',

@@ -55,7 +55,8 @@ class Ad extends Model implements Sitemapable
         'building_number',
         'additional_number',
         'postal_number',
-        'ownership_data'
+        'ownership_data',
+        'has_new_details'
     ];
     protected $casts = [
         'status' => AdStatusEnum::class,

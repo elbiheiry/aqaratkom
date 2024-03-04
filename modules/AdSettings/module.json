@@ -1,0 +1,11 @@
+{
+    "name": "AdSettings",
+    "alias": "adsettings",
+    "description": "",
+    "keywords": [],
+    "priority": 0,
+    "providers": [
+        "Modules\\AdSettings\\Providers\\AdSettingsServiceProvider"
+    ],
+    "files": []
+}
