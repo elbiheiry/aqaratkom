@@ -2,6 +2,7 @@
 
 namespace Modules\Ad\Http\Controllers\Api;
 
+use App\Events\AdminNotification;
 use App\Services\TakamolatService;
 use Illuminate\Contracts\Support\Renderable;
 use Illuminate\Http\Request;
@@ -11,6 +12,9 @@ use Modules\Ad\Http\Requests\Api\AdDetailsRequest;
 use Modules\Ad\Http\Requests\AdMarketingLicenseRequest;
 use Modules\Ad\Services\AdDetailsService;
 use Modules\Estate\Services\EstateService;
+use Modules\Package\Enums\PackageFeatureTypeEnum;
+use Modules\Subscription\Services\Features\IncrementFeatureUsageHandler;
+use Modules\Subscription\Services\SubscriptionService;
 
 class AdDetailsController extends Controller
 {
@@ -45,11 +49,20 @@ class AdDetailsController extends Controller
         //check on takamolat , check on subscription
         $isUsed = DB::table('ads')->where('license_number', $request->get('license_number'))->exists();
         abort_if($isUsed, 422, __('messages.license_is_used_before'));
+        $userID = null;
+        $owner = auth()->user();
+        if ($owner->isCompanyBranch()) {
+            $userID = $owner->main_account_id;
+        }
+        if (auth()->user()->free_ads == 0) {
+            SubscriptionService::checkHasActiveSubscription($userID);
+        }
         $result = TakamolatService::createRequest2(
             $request->license_number,
             $request->nationality_number,
             $request->nationality_type == 'marketer' ? 1 : 2
         );
+
         if ($result['success']) {
             try {
                 DB::beginTransaction();
@@ -57,6 +70,34 @@ class AdDetailsController extends Controller
                 $estateService = new EstateService();
                 $estateService->moveMedia($estate, $request->media);
                 $ad = $this->service->format($result['body'], $estate->id);
+                if ($owner->isCompanyBranch()) {
+                    DB::table('company_branch_ads')->insert([
+                        'company_branch_id' => $owner->id,
+                        'ad_id' => $ad->id
+                    ]);
+                }
+                if ($owner->free_ads != 0) {
+                    $owner->free_ads--;
+                    $owner->save();
+                    return \response()->json([
+                        'ad' => $ad->uuid,
+                        'message' => __('messages.added_successfully'),
+                    ]);
+                }
+                $activeSubscription = SubscriptionService::getActiveSubscription($userID);
+                $allowedFeatureTypes = [
+                    PackageFeatureTypeEnum::UnlimitedNormalAds,
+                    PackageFeatureTypeEnum::NormalAds,
+                ];
+                $feature = $activeSubscription->searchInMultipleFeature($allowedFeatureTypes);
+                $handler = new IncrementFeatureUsageHandler();
+                $handler->handle($feature, $ad);
+                event(new AdminNotification(__('messages.new_ad_is_added', ['name' => $owner->name])));
+
+                return \response()->json([
+                    'ad' => $ad->uuid,
+                    'message' => __('messages.added_successfully'),
+                ]);
                 DB::commit();
             } catch (\Exception $e) {
                 DB::rollBack();
