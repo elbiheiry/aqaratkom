@@ -20,7 +20,7 @@ return new class extends Migration
             $table->boolean('is_halted')->default(false);
             $table->boolean('is_testment')->default(false);
             $table->json('rer_constraints')->nullable();
-            $table->string('district')->nullable();
+            // $table->string('district')->nullable();
             $table->unsignedBigInteger('street_width')->nullable();
         });
     }
