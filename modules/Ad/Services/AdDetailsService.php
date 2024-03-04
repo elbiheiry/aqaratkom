@@ -36,7 +36,7 @@ class AdDetailsService
     }
     public function formatEstateDetails(array $data)
     {
-        $licenseUrl = $data['adLicenseURL'];
+        $licenseUrl = $data['adLicenseUrl'];
         $qrCodeDto = new QrcodeDto($licenseUrl, 'license-qr-code');
         $qrCode = \create_qr_code($qrCodeDto);
         $area = $data['propertyArea'];
@@ -108,7 +108,7 @@ class AdDetailsService
                 'value' => $data[$key] . ''
             ];
         }
-        $licenseUrl = $data['adLicenseURL'];
+        $licenseUrl = $data['adLicenseUrl'];
         $qrCodeDto = new QrcodeDto($licenseUrl, 'license-qr-code');
         $qrCode = \create_license_qr_code($qrCodeDto);
         $formattedData[] = [
