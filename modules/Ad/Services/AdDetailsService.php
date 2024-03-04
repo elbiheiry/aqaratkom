@@ -89,7 +89,7 @@ class AdDetailsService
                     if (isset($data[$key][$k])) {
                         $formattedData[] = [
                             'name' => $v,
-                            'value' => $data[$key][$k]
+                            'value' => $data[$key][$k] . ''
                         ];
                     }
                 }
@@ -105,7 +105,7 @@ class AdDetailsService
 
             $formattedData[] = [
                 'name' => $value,
-                'value' => $data[$key]
+                'value' => $data[$key] . ''
             ];
         }
         return $formattedData;
