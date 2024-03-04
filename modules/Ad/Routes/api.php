@@ -5,6 +5,7 @@ use Illuminate\Support\Facades\Route;
 use Modules\Ad\Http\Controllers\AdMapController;
 use Modules\Ad\Http\Controllers\Api\AdFilterController;
 use Modules\Ad\Http\Controllers\Api\AdController;
+use Modules\Ad\Http\Controllers\Api\AdDetailsController;
 use Modules\AdLicense\Http\Controllers\Api\AdLicenseController;
 use Modules\Ad\Http\Controllers\Api\AdMarketingController;
 use Modules\Ad\Http\Controllers\Api\AdMarketingUserController;
@@ -61,6 +62,7 @@ Route::middleware('auth:sanctum')->prefix('user')->name('user.')->group(function
 
     Route::post('ad/{ad}/buy-ad-feature', [AdUSerController::class, 'buyAdFeature']);
     Route::apiResource('ad-request', AdRequestUserController::class);
+    Route::post('authority-ad-details', [AdDetailsController::class, 'getDetails']);
     // Route::post('ad-request/{ad_request}/active', [AdRequestUserController::class, 'active']);
     // Route::post('ad-request/{ad_request}/unactive', [AdRequestUserController::class, 'unactive']);
     // Route::post('ad-request/{ad_request}/refresh', [AdRequestUserController::class, 'refresh']);

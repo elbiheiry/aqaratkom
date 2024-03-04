@@ -8,6 +8,7 @@ use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\DB;
 use Modules\Ad\Http\Requests\AdMarketingLicenseRequest;
+use Modules\Ad\Services\AdDetailsService;
 
 class AdDetailsController extends Controller
 {
@@ -16,14 +17,16 @@ class AdDetailsController extends Controller
             //validate with api of ministry of housing
             $isUsed = DB::table('ads')->where('license_number', $request->get('license_number'))->where('id', '!=', $ad->id)->exists();
             abort_if($isUsed, 422, __('messages.license_is_used_before'));
-
-            $result = TakamolatService::createRequest(
+            $detailsService = new AdDetailsService();
+            $result = TakamolatService::createRequest2(
                 $request->license_number,
                 $request->nationality_number,
                 $request->nationality_type == 'marketer' ? 1 : 2
             );
             if ($result['success']) {
-                
+                return \response()->json([
+                    'details' => $detailsService->formatShowDetails($result['body']),
+                ]);
             } else {
                 return \response()->json([
                     'message' => $result['message']
