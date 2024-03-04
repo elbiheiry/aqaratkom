@@ -56,7 +56,7 @@ class AdDetailsController extends Controller
                 $estate = $this->service->formatEstateDetails($result['body'], $request->validated());
                 $estateService = new EstateService();
                 $estateService->moveMedia($estate, $request->media);
-                $ad = $this->service->format($estate, $estate->id);
+                $ad = $this->service->format($result['body'], $estate->id);
                 DB::commit();
             } catch (\Exception $e) {
                 DB::rollBack();
