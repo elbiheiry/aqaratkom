@@ -54,15 +54,16 @@ class AdDetailsService
         $age =  $data['propertyAge'] ? Age::query()->where('name', 'like', "%" . $data['propertyAge'] . "%")->first()?->id : null;
         $propertyFace = $data['propertyFace'] ? PropertyFace::query()->where('name', 'like', "%" . $data['propertyFace'] . "%")->first()?->id : null;
         $propertyInstrumentPaper = $data['titleDeedTypeName'] ? PropertyInstrumentPaper::query()->where('name', 'like', "%" . $data['titleDeedTypeName'] . "%")->first()?->id : null;
-
-        $lat = $data['location']['latitude'];
-        $lng = $data['location']['longitude'];
+        $authorityCity = AuthorityCity::query()->where('id', $data['location']['cityCode'])->first();
+        $lat = $data['location']['latitude'] ?? $authorityCity->lat;
+        $lng = $data['location']['longitude'] ?? $authorityCity->lng;
         $bedrooms = $data['numberOfRooms'];
         $formattedData = [
 
             'area' => $area,
             'bedrooms' => $bedrooms,
             'city_id' => $city?->id,
+            'authority_city_id' => $authorityCity?->id,
             'district_id' => $data['location']['districtCode'],
             'district' => $data['location']['district'],
             'street' => $data['location']['street'],
