@@ -431,13 +431,12 @@
                     </div>
                     <div id="option5-fields"
                         style="{{ $errors->count() && request('type') == 'company' ? '' : 'display: none' }}">
-                        <form method="post" action="#" onsubmit="event.preventDefault();submitForm();"
-                            id="company-form" enctype="multipart/form-data">
+                        <div id="company-form">
                             @csrf
                             <!-- Option 4 fields -->
                             <div class="first">
                                 <label class="parent d-flex">
-                                    <input type="file" name="profile" style="display: none;"
+                                    <input type="file" name="profile" style="display: none;" class="company-input"
                                         onchange="previewImage(event,'company')" accept="image/*">
                                     <div class="photo">
                                         <img id="company-preview" src="{{ asset('front-end/images/icons/person.png') }}">
@@ -451,7 +450,7 @@
                             <div class="first">
                                 <label for="fullname">اسم الشركة</label>
                                 <input type="text" value="{{ old('name') ?? '' }}" placeholder="اكتب اسم الشركة هنا"
-                                    id="fullname" name="name" class="form-control" />
+                                    id="fullname" name="name" class="form-control company-input" />
                                 <i class="fa-regular fa-user"></i>
                                 <div class="invalid-feedback" id="name-error-message">
                                     @error('name')
@@ -459,24 +458,26 @@
                                     @enderror
                                 </div>
                             </div>
-                            <input type="hidden" name="type" value="company" />
+                            <input type="hidden" name="type" class="company-input" value="company" />
                             <div class="first">
                                 <label for="phone">رقم الجوال</label>
-                                <input type="tel" placeholder="" class="phone-input" id="phone" name="phone"
+                                <input type="tel" placeholder="" class="phone-input " id="phone" name="phone"
                                     class="form-control" value="{{ old('phone') }}" disabled />
                                 <i class="fa-solid fa-phone-volume"></i>
                                 <p class="country">
                                     +966
                                     <img src="{{ asset('front-end/images/flag.png') }}" />
                                 </p>
-                                <input type="hidden" class="phone-input" name="phone" value="{{ old('phone') }}" />
+                                <input type="hidden" class="phone-input company-input" name="phone"
+                                    value="{{ old('phone') }}" />
                             </div>
-                            <input type="hidden" class="code" name="otp" value="{{ old('otp') }}" />
+                            <input type="hidden" class="code company-input" name="otp"
+                                value="{{ old('otp') }}" />
                             <div class="first">
                                 <label for="email">البريد الإلكتروني</label>
                                 <input type="email" value="{{ old('email') ?? '' }}"
                                     placeholder="اكتب البريد الإلكتروني هنا" id="email" name="email"
-                                    class="form-control" />
+                                    class="form-control company-input" />
                                 <i class="fa-regular fa-envelope"></i>
                                 <div class="invalid-feedback" id="email-error-message">
                                     @error('email')
@@ -487,7 +488,7 @@
                             <div class="first">
                                 <label for="email">رقم رخصة فال (الشركات العقارية)</label>
                                 <input type="number" placeholder="رقم رخصة فال" class="form-control" id="advertise"
-                                    name="advertisement_number" class="form-control" pattern="[0-9]{6,16}"
+                                    name="advertisement_number" class="form-control company-input" pattern="[0-9]{6,16}"
                                     value="{{ old('advertisement_number') }}" />
                                 <i class="fa-regular fa-envelope"></i>
                                 <div class="invalid-feedback" id="advertisement-error-message">
@@ -498,7 +499,8 @@
                             </div>
                             <div class="first">
                                 <label for="email">نبذه عن الشركة</label>
-                                <textarea rows="4" name="description" class="form-control" placeholder="اكتب هنا نبذه عن الشركة">
+                                <textarea rows="4" name="description" class="form-control company-input"
+                                    placeholder="اكتب هنا نبذه عن الشركة">
                                 {{ old('description') }}
                                 </textarea>
                                 <div class="invalid-feedback" id="description-error-message">
@@ -507,8 +509,10 @@
                                     @enderror
                                 </div>
                             </div>
-                            <input type="hidden" id="lat" name="lat" value="{{ old('lat', 24.774265) }}" />
-                            <input type="hidden" id="long" name="long" value="{{ old('long', 46.738586) }}" />
+                            <input type="hidden" id="lat" name="lat" class="company-input"
+                                value="{{ old('lat', 24.774265) }}" />
+                            <input type="hidden" id="long" name="long" class="company-input"
+                                value="{{ old('long', 46.738586) }}" />
 
                             <div class="row" style="height:400px;margin-top:5%;">
                                 <input id="pac-input" class="controls" style="width:50%" type="text"
@@ -518,7 +522,8 @@
                             <div class="first">
                                 <label for="logo">شعار الشركة</label>
                                 <input type="file" accept="image/jpg,image/png,image/jpeg" id="logo"
-                                    name="logo" class="form-control  @error('email') is-invalid @enderror" />
+                                    name="logo" onchange="uploadLogo(event)"
+                                    class="form-control  @error('email') is-invalid @enderror company-input" />
                                 <div class="invalid-feedback" id="logo-error-message">
                                     @error('logo')
                                         {{ $errors->first('logo') }}
@@ -528,7 +533,7 @@
                             <div class="first">
                                 <label for="inputpass">كلمة المرور</label>
                                 <input type="password" placeholder="اكتب كلمة المرور هنا" id="inputpass3"
-                                    name="password" class="form-control inputpass" />
+                                    name="password" class="form-control inputpass company-input" />
                                 <i class="fa-solid fa-lock"></i>
                                 <div class="showEl" onclick="myFunction('inputpass3')">
                                     <i class="fa-regular fa-eye-slash"></i>
@@ -542,7 +547,7 @@
                             <div class="first">
                                 <label for="confirmpass">تأكيد كلمة المرور</label>
                                 <input type="password" placeholder="اعد كتابة كلمة المرور هنا" id="confirmpass3"
-                                    name="password_confirmation" class="form-control confirmpass" />
+                                    name="password_confirmation" class="form-control confirmpass company-input" />
                                 <i class="fa-solid fa-lock"></i>
                                 <div class="showEl" onclick="myFunction2('confirmpass3')">
                                     <i class="fa-regular fa-eye-slash"></i>
@@ -568,399 +573,15 @@
                                 </div>
                             </div>
                             <div class="first">
-                                <input type="submit" value="انشاء الحساب" class="form-control" />
+                                <button type="button" onclick="submitForm('company')" class="form-control" />انشاء
+                                الحساب</button>
                             </div>
-                        </form>
+                        </div>
                     </div>
 
 
                 </div>
             </div>
-            {{-- <div class="fill-data {{ $errors->count() ? '' : 'd-none' }}" id="register-form">
-
-                <div class="enroll">
-                    <ul class="nav nav-pills d-flex" id="pills-tab" role="tablist">
-                        <li class="nav-item" role="presentation">
-                            <button
-                                class="nav-link
-                            @if (old('type') == 'customer') active @endif
-                            @if (is_null(old('type'))) active @endif
-                            "
-                                id="pills-person-tab" data-bs-toggle="pill" data-bs-target="#pills-person"
-                                type="button" role="tab" aria-controls="pills-person" aria-selected="true"
-                                onclick="changeTab('customer')">
-                                فرد
-                            </button>
-                        </li>
-                        <li class="nav-item" role="presentation">
-                            <button
-                                class="nav-link
-                              @if (old('type') == 'marketer') active @endif
-                            "
-                                id="pills-marketer-tab" data-bs-toggle="pill" data-bs-target="#pills-marketer"
-                                type="button" role="tab" aria-controls="pills-marketer" aria-selected="false"
-                                onclick="changeTab('marketer')">
-                                مسوق عقاري
-                            </button>
-                        </li>
-                        <li class="nav-item" role="presentation">
-                            <button
-                                class="nav-link
-                             @if (old('type') == 'company') active @endif
-                            "
-                                id="pills-company-tab" data-bs-toggle="pill" data-bs-target="#pills-company"
-                                type="button" role="tab" aria-controls="pills-company" aria-selected="false"
-                                onclick="changeTab('company')">
-                                شركة
-                            </button>
-                        </li>
-                    </ul>
-                    <div class="tab-content" id="pills-tabContent">
-
-                        <div class="tab-pane fade show active" id="pills-person" role="tabpanel"
-                            aria-labelledby="pills-person-tab">
-                            <form method="post" action="#" onsubmit="event.preventDefault();submitForm();"
-                                id="customer-form">
-                                @csrf
-                                <div class="first">
-                                    <label for="fullname">الاسم الكامل</label>
-                                    <input type="text" placeholder="" id="fullname" name="name"
-                                        class="form-control @error('name') is-invalid @enderror" />
-                                    <i class="fa-regular fa-user"></i>
-                                    <div class="invalid-feedback" id="name-error-message">
-                                        @error('name')
-                                            {{ $errors->first('name') }}
-                                        @enderror
-                                    </div>
-                                </div>
-                                <input type="hidden" name="type" value="customer" />
-                                <div class="first">
-                                    <label for="phone">رقم الجوال</label>
-                                    <input type="text" class="phone-input form-control" placeholder="" id="phone"
-                                        name="phone" disabled value="{{ old('phone') }}" />
-                                    <input type="hidden" class="phone-input" name="phone"
-                                        value="{{ old('phone') }}" />
-                                    <i class="fa-solid fa-phone-volume"></i>
-                                    <p class="country">
-                                        +966
-                                        <img src="{{ asset('front-end/images/flag.png') }}" />
-                                    </p>
-                                </div>
-                                <div class="first">
-                                    <label for="email">البريد الإلكتروني</label>
-                                    <input type="email" placeholder="" id="email" name="email"
-                                        class="form-control  @error('email') is-invalid @enderror" />
-                                    <i class="fa-regular fa-envelope"></i>
-                                    <div class="invalid-feedback" id="email-error-message">
-                                        @error('email')
-                                            {{ $errors->first('email') }}
-                                        @enderror
-                                    </div>
-                                </div>
-                                <input type="hidden" class="code" name="otp" value="{{ old('otp') }}" />
-                                <div class="first">
-                                    <label for="inputpass">كلمة المرور</label>
-                                    <input type="password" placeholder="" id="inputpass1" name="password"
-                                        class="form-control @error('password') is-invalid @enderror inputpass" />
-                                    <i class="fa-solid fa-lock"></i>
-                                    <div class="showEl" onclick="myFunction('inputpass1')">
-                                        <i class="fa-regular fa-eye-slash"></i>
-                                    </div>
-                                    <div class="invalid-feedback" id="password-error-message">
-                                        @error('password')
-                                            {{ $errors->first('password') }}
-                                        @enderror
-                                    </div>
-                                </div>
-                                <div class="first">
-                                    <label for="confirmpass">تأكيد كلمة المرور</label>
-                                    <input type="password" placeholder="" id="confirmpass1" name="password_confirmation"
-                                        class="form-control @error('password_confirmation') is-invalid @enderror confirmpass" />
-                                    <i class="fa-solid fa-lock"></i>
-                                    <div class="showEl" onclick="myFunction2('confirmpass1')">
-                                        <i class="fa-regular fa-eye-slash"></i>
-                                    </div>
-                                    <div class="invalid-feedback" id="password-confirmation-error-message">
-                                        @error('password_confirmation')
-                                            {{ $errors->first('password_confirmation') }}
-                                        @enderror
-                                    </div>
-                                </div>
-                                <div class="first">
-                                    <input class="form-check-input " type="checkbox" value=""
-                                        id="flexCheckDefault" />
-                                    <label class="form-check-label" for="flexCheckDefault">
-                                        بتسجل العضوية أنت توافق علي
-                                        <a href="{{ route('front.policy', ['page' => 'terms-conditions']) }}">الشروط
-                                            والأحكام</a>
-                                        و
-                                        <a href="{{ route('front.policy', ['page' => 'privacy-policy']) }}">سياسة
-                                            الخصوصيه</a>
-                                    </label>
-                                    <div class="invalid-feedback" id="check-error-message">
-
-                                    </div>
-                                </div>
-                                <div class="first">
-                                    <input type="submit" value="انشاء الحساب" class="form-control" />
-                                </div>
-                            </form>
-                            <p class="haveAccount">
-                                لديك حساب ؟
-                                <a href="{{ route('front.login') }}">سجل دخول الان</a>
-                            </p>
-                        </div>
-                        <div class="tab-pane fade" id="pills-marketer" role="tabpanel"
-                            aria-labelledby="pills-marketer-tab">
-                            <form method="post" action="#" onsubmit="event.preventDefault();submitForm();"
-                                id="marketer-form">
-                                @csrf
-                                <div class="first">
-                                    <label for="fullname">الاسم الكامل</label>
-                                    <input type="text" placeholder="" id="fullname" name="name"
-                                        class="form-control @error('name') is-invalid @enderror"
-                                        value="{{ old('name') }}" />
-                                    <i class="fa-regular fa-user"></i>
-                                    <div class="invalid-feedback" id="name-error-message">
-                                        @error('name')
-                                            {{ $errors->first('name') }}
-                                        @enderror
-                                    </div>
-                                </div>
-                                <input type="hidden" name="type" value="marketer" />
-                                <div class="first">
-                                    <label for="phone">رقم الجوال</label>
-                                    <input type="text" class="phone-input form-control" placeholder="" id="phone"
-                                        name="phone" disabled value="{{ old('phone') }}" />
-                                    <input type="hidden" class="phone-input" name="phone"
-                                        value="{{ old('phone') }}" />
-                                    <i class="fa-solid fa-phone-volume"></i>
-                                    <p class="country">
-                                        +966
-                                        <img src="{{ asset('front-end/images/flag.png') }}" />
-                                    </p>
-                                </div>
-                                <div class="first">
-                                    <label for="advertisement_number">رخصة فال</label>
-                                    <input type="text" placeholder="" id="advertisement_number"
-                                        name="advertisement_number" value="{{ old('advertisement_number') }}"
-                                        class="form-control  @error('email') is-invalid @enderror"
-                                        pattern="[0-9]{6,16}" />
-                                    <img src="{{ asset('front-end/images/icons/megaphone.png') }}"
-                                        class="advertisal_img" />
-                                    <div class="invalid-feedback" id="advertisement_number-error-message">
-                                        @error('advertisement_number')
-                                            {{ $errors->first('advertisement_number') }}
-                                        @enderror
-                                    </div>
-                                </div>
-                                <div class="first">
-                                    <label for="email">البريد الإلكتروني</label>
-                                    <input type="email" placeholder="" id="email" name="email"
-                                        class="form-control  @error('email') is-invalid @enderror"
-                                        value="{{ old('email') }}" />
-                                    <i class="fa-regular fa-envelope"></i>
-                                    <div class="invalid-feedback" id="email-error-message">
-                                        @error('email')
-                                            {{ $errors->first('email') }}
-                                        @enderror
-                                    </div>
-                                </div>
-                                <input type="hidden" class="code" name="otp" value="{{ old('otp') }}" />
-                                <div class="first">
-                                    <label for="inputpass">كلمة المرور</label>
-                                    <input type="password" placeholder="" id="inputpass2" name="password"
-                                        class="form-control @error('password') is-invalid @enderror inputpass" />
-                                    <i class="fa-solid fa-lock"></i>
-                                    <div class="showEl" onclick="myFunction('inputpass2')">
-                                        <i class="fa-regular fa-eye-slash"></i>
-                                    </div>
-                                    <div class="invalid-feedback" id="password-error-message">
-                                        @error('password')
-                                            {{ $errors->first('password') }}
-                                        @enderror
-                                    </div>
-                                </div>
-                                <div class="first">
-                                    <label for="confirmpass">تأكيد كلمة المرور</label>
-                                    <input type="password" placeholder="" id="confirmpass2" name="password_confirmation"
-                                        class="form-control @error('password_confirmation') is-invalid @enderror confirmpass" />
-                                    <i class="fa-solid fa-lock"></i>
-                                    <div class="showEl" onclick="myFunction2('confirmpass2')">
-                                        <i class="fa-regular fa-eye-slash"></i>
-                                    </div>
-                                    <div class="invalid-feedback" id="password-confirmation-error-message">
-                                        @error('password_confirmation')
-                                            {{ $errors->first('password_confirmation') }}
-                                        @enderror
-                                    </div>
-                                </div>
-                                <div class="first">
-                                    <input class="form-check-input " type="checkbox" value=""
-                                        id="flexCheckDefault" />
-                                    <label class="form-check-label" for="flexCheckDefault">
-                                        بتسجل العضوية أنت توافق علي
-                                        <a href="{{ route('front.policy', ['page' => 'terms-conditions']) }}">الشروط
-                                            والأحكام</a>
-                                        و
-                                        <a href="{{ route('front.policy', ['page' => 'privacy-policy']) }}">سياسة
-                                            الخصوصيه</a>
-                                    </label>
-                                    <div class="invalid-feedback" id="check-error-message">
-
-                                    </div>
-                                </div>
-                                <div class="first">
-                                    <input type="submit" value="انشاء الحساب" class="form-control" />
-                                </div>
-                            </form>
-                            <p class="haveAccount">
-                                لديك حساب ؟
-                                <a href="{{ route('front.login') }}">سجل دخول الان</a>
-                            </p>
-                        </div>
-
-                        <div class="tab-pane fade" id="pills-company" role="tabpanel"
-                            aria-labelledby="pills-company-tab">
-
-                            <form method="post" action="#" onsubmit="event.preventDefault();submitForm();"
-                                id="company-form" enctype="multipart/form-data">
-                                @csrf
-                                <div class="first">
-                                    <label for="fullname">الاسم الكامل</label>
-                                    <input type="text" value="{{ old('name') }}" placeholder="" id="fullname"
-                                        name="name" class="form-control  @error('name') is-invalid @enderror" />
-                                    <i class="fa-regular fa-user"></i>
-                                    <div class="invalid-feedback" id="name-error-message">
-                                        @error('name')
-                                            {{ $errors->first('name') }}
-                                        @enderror
-                                    </div>
-                                </div>
-                                <input type="hidden" name="type" value="company" />
-                                <div class="first">
-                                    <label for="phone">رقم الجوال</label>
-                                    <input type="tel" placeholder="" class="phone-input" id="phone"
-                                        name="phone" class="form-control" value="{{ old('phone') }}" disabled />
-                                    <i class="fa-solid fa-phone-volume"></i>
-                                    <p class="country">
-                                        +966
-                                        <img src="{{ asset('front-end/images/flag.png') }}" />
-                                    </p>
-                                    <input type="hidden" class="phone-input" name="phone"
-                                        value="{{ old('phone') }}" />
-                                </div>
-                                <input type="hidden" class="code" name="otp" value="{{ old('otp') }}" />
-                                <div class="first">
-                                    <label for="advertise">رخصة فال</label>
-                                    <input type="text" placeholder="" id="advertise" name="advertisement_number"
-                                        class="form-control" pattern="[0-9]{6,16}"
-                                        value="{{ old('advertisement_number') }}" />
-                                    <i class="fa-regular fa-file-lines"></i>
-                                    <div class="invalid-feedback" id="advertisement-error-message">
-                                        @error('advertisement_number')
-                                            {{ $errors->first('advertisement_number') }}
-                                        @enderror
-                                    </div>
-                                </div>
-                                <div class="first">
-                                    <label for="logo">شعار الشركة</label>
-                                    <input type="file" accept="image/jpg,image/png,image/jpeg" id="logo"
-                                        name="logo" class="form-control  @error('email') is-invalid @enderror" />
-                                    <div class="invalid-feedback" id="logo-error-message">
-                                        @error('logo')
-                                            {{ $errors->first('logo') }}
-                                        @enderror
-                                    </div>
-                                </div>
-                                <div class="first">
-                                    <label for="fullname">وصف الشركة</label>
-                                    <input type="text" placeholder="" id="fullname"
-                                        value="{{ old('description') }}" name="description"
-                                        class="form-control  @error('name') is-invalid @enderror" />
-                                    <i class="fa-regular fa-user"></i>
-                                    <div class="invalid-feedback" id="description-error-message">
-                                        @error('description')
-                                            {{ $errors->first('description') }}
-                                        @enderror
-                                    </div>
-                                </div>
-                                <input type="hidden" id="lat" name="lat"
-                                    value="{{ old('lat', 24.774265) }}" />
-                                <input type="hidden" id="long" name="long"
-                                    value="{{ old('long', 46.738586) }}" />
-
-                                <div class="row" style="height:400px;margin-top:5%;">
-                                    <input id="pac-input" class="controls" style="width:50%" type="text"
-                                        placeholder="Search Box" />
-                                    <div id="map" style="height:100%"></div>
-                                </div>
-                                <div class="first">
-                                    <label for="email">البريد الإلكتروني</label>
-                                    <input type="email" id="email" name="email" value="{{ old('email') }}"
-                                        class="form-control  @error('email') is-invalid @enderror" />
-                                    <i class="fa-regular fa-envelope"></i>
-                                    <div class="invalid-feedback" id="email-error-message">
-                                        @error('email')
-                                            {{ $errors->first('email') }}
-                                        @enderror
-                                    </div>
-                                </div>
-                                <div class="first">
-                                    <label for="inputpass">كلمة المرور</label>
-                                    <input type="password" placeholder="" id="inputpass3" name="password"
-                                        class="form-control  @error('password') is-invalid @enderror inputpass" />
-                                    <i class="fa-solid fa-lock"></i>
-                                    <div class="showEl" onclick="myFunction('inputpass3')">
-                                        <i class="fa-regular fa-eye-slash"></i>
-                                    </div>
-                                    <div class="invalid-feedback" id="password-error-message">
-                                        @error('password')
-                                            {{ $errors->first('password') }}
-                                        @enderror
-                                    </div>
-                                </div>
-                                <div class="first">
-                                    <label for="confirmpass">تأكيد كلمة المرور</label>
-                                    <input type="password" placeholder="" id="confirmpass3" name="password_confirmation"
-                                        class="form-control  @error('password_confirmation') is-invalid @enderror confirmpass" />
-                                    <i class="fa-solid fa-lock"></i>
-                                    <div class="showEl" onclick="myFunction2('confirmpass3')">
-                                        <i class="fa-regular fa-eye-slash"></i>
-                                    </div>
-                                    <div class="invalid-feedback" id="password-confirmation-error-message">
-                                        @error('password_confirmation')
-                                            {{ $errors->first('password_confirmation') }}
-                                        @enderror
-                                    </div>
-                                </div>
-                                <div class="first">
-                                    <input class="form-check-input" type="checkbox" value=""
-                                        id="flexCheckDefault" />
-                                    <label class="form-check-label" for="flexCheckDefault">
-                                        بتسجل العضوية أنت توافق علي
-                                        <a href="{{ route('front.policy', ['page' => 'terms-conditions']) }}">الشروط
-                                            والأحكام</a>
-                                        و
-                                        <a href="{{ route('front.policy', ['page' => 'privacy-policy']) }}">سياسة
-                                            الخصوصيه</a>
-                                    </label>
-                                    <div class="invalid-feedback" id="check-error-message">
-
-                                    </div>
-                                </div>
-                                <div class="first">
-                                    <input type="submit" value="انشاء الحساب" class="form-control" />
-                                </div>
-                            </form>
-                            <p class="haveAccount">
-                                لديك حساب ؟
-                                <a href="{{ route('front.login') }}">سجل دخول الان</a>
-                            </p>
-                        </div>
-                    </div>
-                </div>
-            </div> --}}
             <div class="image">
                 <img src="{{ asset('front-end/images/people.png') }}" />
                 <div class="overlay"></div>
@@ -980,7 +601,7 @@
         const codeInputs = document.querySelectorAll('.code');
         let retrievedCode = '';
         let errorStatus = false;
-
+        let formData = new FormData();
         const changeTimer = () => {
             let time = 60;
             sendCodeBtn.disabled = true;
@@ -1243,12 +864,61 @@
                 currentForm.action = "#"
                 return;
             }
+            if (currentTab != 'company') {
+                currentForm.action = "{{ route('front.register') }}";
+                currentForm.submit();
+            }
+            if (currentTab == 'company') {
 
-            currentForm.action = "{{ route('front.register') }}";
-            currentForm.submit();
+                let comanyForm = document.createElement('form');
+                comanyForm.method = 'post';
+                comanyForm.action = "{{ route('front.register') }}";
+                comanyForm.enctype = 'multipart/form-data';
+                comanyForm.id = 'company-form';
 
+                document.querySelectorAll('.company-input').forEach(element => {
+                    let newElement = element.cloneNode(true);
+                    newElement.name = element.name;
+                    comanyForm.appendChild(newElement);
+
+                    // formData.append(element.name, element.value);
+                });
+                let csrf = document.createElement('input');
+                csrf.type = 'hidden';
+                csrf.name = '_token';
+                csrf.value = '{{ csrf_token() }}';
+                comanyForm.appendChild(csrf);
+                document.body.appendChild(comanyForm);
+                comanyForm.submit();
+                // formData.append('type', currentTab);
+                // formData.append('_token', '{{ csrf_token() }}');
+                // fetch('/register', {
+                //     method: 'POST',
+                //     body: formData
+                // }).then(res => {
+                //     console.log(res);
+                //     return;
+                //     if (res.status == 200) {
+                //         window.location.href = "{{ route('front.index') }}";
+                //     }
+                // }).catch(err => {
+                //     if (err) {
+                //         let error = err.json();
+                //         if (error.message) {
+                //             alert(error.message);
+                //         }
+                //     }
+                // })
+            }
         }
 
+        function uploadLogo(event) {
+            const input = event.target;
+            if (input.files && input.files[0]) {
+                formData.append('logo', input.files[0]);
+
+            }
+        }
 
         function previewImage(event, type) {
             const input = event.target;
@@ -1257,6 +927,8 @@
                 reader.onload = function(e) {
                     document.getElementById(type + '-preview').src = e.target.result;
                 };
+                if (currentTab == 'company')
+                    formData.append('profile', input.files[0]);
                 reader.readAsDataURL(input.files[0]);
             }
         }

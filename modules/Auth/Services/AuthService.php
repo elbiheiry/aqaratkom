@@ -55,7 +55,8 @@ class AuthService
 
             if ($request->file('profile')) {
                 $data['profile'] = $request->file('profile')->store('', ['disk' => 'profile']);
-            }
+            } else
+                $data['profile'] = 'default/profile.png';
             $user = User::create($data);
             $user->phone_verified_at = now();
             $user->save();
