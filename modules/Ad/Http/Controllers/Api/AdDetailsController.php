@@ -15,7 +15,7 @@ class AdDetailsController extends Controller
     public function getDetails(AdMarketingLicenseRequest $request)
     { {
             //validate with api of ministry of housing
-            $isUsed = DB::table('ads')->where('license_number', $request->get('license_number'))->where('id', '!=', $ad->id)->exists();
+            $isUsed = DB::table('ads')->where('license_number', $request->get('license_number'))->exists();
             abort_if($isUsed, 422, __('messages.license_is_used_before'));
             $detailsService = new AdDetailsService();
             $result = TakamolatService::createRequest2(
