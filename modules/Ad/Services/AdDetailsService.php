@@ -3,6 +3,8 @@
 namespace Modules\Ad\Services;
 
 use App\DataTransferObjects\QrcodeDto;
+use Illuminate\Support\Facades\Storage;
+use Modules\Ad\Entities\Ad;
 use Modules\AdSettings\Entities\Age;
 use Modules\AdSettings\Entities\AuthorityCity;
 use Modules\AdSettings\Entities\PropertyFace;
@@ -11,16 +13,14 @@ use Modules\AdSettings\Entities\PropertyUsages;
 use Modules\AdSettings\Entities\PropertyUtility;
 use Modules\Category\Entities\Category;
 use Modules\City\Entities\City;
+use Modules\Estate\Entities\Estate;
 
 class AdDetailsService
 {
 
-    public function format(array $data)
+    public function format(array $data, int $estateID)
     {
-
-        $propertyUsage = count($data['propertyUsages'] ?? []) ? PropertyUsages::query()->whereIn('name', 'like', "%" . $data['propertyUsages'] . "%")->first()?->id : [];
-        $propertyUtility = count($data['propertyUtilities'] ?? []) ? PropertyUtility::query()->whereIn('name', 'like', "%" . $data['propertyUtilities'] . "%")->first()?->id : [];
-        $type =  $data['advertisementType'] == 'بيع' ? 'sale' : 'rent';
+        $type =  $data['advertisementType'] == 'بيع' ? 'sell' : 'rent';
         $price = $data['propertyArea'] * $data['propertyPrice'];
         $adData = [
             'type' => $type,
@@ -32,13 +32,22 @@ class AdDetailsService
             'building_number' => $data['location']['buildingNumber'],
             'postal_code' =>  $data['location']['postalCode'],
             'additional_number' => $data['location']['additionalNumber'],
+            'estate_id' => $estateID,
+            'has_new_details' => true,
+            'ad_type_id' => $type == 'sell' ? 1 : 4,
+            'status' => 'approved',
+            'owner_name' => auth()->user()->name,
+            'owner_phone' => auth()->user()->phone,
+            'estate_id' => $estateID,
+            'uuid' => \Str::uuid(),
         ];
+        return Ad::create($adData);
     }
-    public function formatEstateDetails(array $data)
+    public function formatEstateDetails(array $data, array $userDetails)
     {
         $licenseUrl = $data['adLicenseUrl'];
         $qrCodeDto = new QrcodeDto($licenseUrl, 'license-qr-code');
-        $qrCode = \create_qr_code($qrCodeDto);
+        $qrCode = \create_license_qr_code($qrCodeDto);
         $area = $data['propertyArea'];
         $category = Category::query()->where('name', 'like', "%" . $data['propertyType'] . "%");
         $city = City::query()->where('name', 'like', "%" . $data['location']['city'] . "%");
@@ -49,7 +58,8 @@ class AdDetailsService
         $lat = $data['location']['latitude'];
         $lng = $data['location']['longitude'];
         $bedrooms = $data['numberOfRooms'];
-        return [
+        $formattedData = [
+
             'area' => $area,
             'bedrooms' => $bedrooms,
             'city_id' => $city?->id,
@@ -60,6 +70,8 @@ class AdDetailsService
             'region_id' => $data['location']['regionCode'],
             'authority_city_id' => $data['location']['cityCode'],
             'age_id' => $age,
+            'type' => 'ad',
+            'address' => $data['location']['region'] . ' ' . $data['location']['city'] . ' ' . $data['location']['district'],
             'property_face_id' => $propertyFace,
             'property_instrument_paper_id' => $propertyInstrumentPaper,
             'authority_response' => json_encode($data['authorityResponse']),
@@ -75,7 +87,10 @@ class AdDetailsService
             'lat' => $lat,
             'long' => $lng,
             'geo_hash' => \App\Helpers\Geohash::encode($lat, $lng),
+            'title' => $userDetails['title'],
+            'description' => $userDetails['description'],
         ];
+        return Estate::create($formattedData);
     }
 
     public function formatShowDetails(array $data)
@@ -113,8 +128,35 @@ class AdDetailsService
         $qrCode = \create_license_qr_code($qrCodeDto);
         $formattedData[] = [
             'name' => 'qr_code',
-            'value' => $qrCode
+            'value' => Storage::disk($qrCodeDto->disk)->url($qrCode),
+            'creationDate' => $data['creationDate'],
+            'endDate' => $data['endDate'],
         ];
+
+        return $formattedData;
+    }
+    public function formatUsage(array $data, int $estateID)
+    {
+        $propertyUsages = count($data['propertyUsages'] ?? []) ? PropertyUsages::query()->select('id')->whereIn('name', 'like', "%" . $data['propertyUsages'] . "%")->get()->pluck('id')->toArray() : [];
+        $formattedData = [];
+        foreach ($propertyUsages as $usage) {
+            $formattedData[] = [
+                'estate_id' => $estateID,
+                'property_usage_id' => $usage
+            ];
+        }
+        return $formattedData;
+    }
+    public function formatUtility(array $data, int $estateID)
+    {
+        $propertyUtilities = count($data['propertyUtilities'] ?? []) ? PropertyUtility::query()->select('id')->whereIn('name', 'like', "%" . $data['propertyUtilities'] . "%")->get()->pluck('id')->toArray() : [];
+        $formattedData = [];
+        foreach ($propertyUtilities as $utility) {
+            $formattedData[] = [
+                'estate_id' => $estateID,
+                'property_utility_id' => $utility
+            ];
+        }
         return $formattedData;
     }
 }

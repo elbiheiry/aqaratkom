@@ -28,4 +28,6 @@ return [
     'propertyUsages' => 'استخدام العقار',
     'channels' => 'قنوات الإعلان',
     'propertyUtilities' => 'خدمات العقار',
+    // 'creationDate' => 'تاريخ الإعلان',
+    // 'endDate' => 'تاريخ انتهاء الرخصة',
 ];

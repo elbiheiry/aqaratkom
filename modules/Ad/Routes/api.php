@@ -63,6 +63,7 @@ Route::middleware('auth:sanctum')->prefix('user')->name('user.')->group(function
     Route::post('ad/{ad}/buy-ad-feature', [AdUSerController::class, 'buyAdFeature']);
     Route::apiResource('ad-request', AdRequestUserController::class);
     Route::post('authority-ad-details', [AdDetailsController::class, 'getDetails']);
+    Route::post('add-authority-ad', [AdDetailsController::class, 'storeAd']);
     // Route::post('ad-request/{ad_request}/active', [AdRequestUserController::class, 'active']);
     // Route::post('ad-request/{ad_request}/unactive', [AdRequestUserController::class, 'unactive']);
     // Route::post('ad-request/{ad_request}/refresh', [AdRequestUserController::class, 'refresh']);
