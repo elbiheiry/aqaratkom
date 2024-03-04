@@ -49,8 +49,8 @@ class AdDetailsService
         $qrCodeDto = new QrcodeDto($licenseUrl, 'license-qr-code');
         $qrCode = \create_license_qr_code($qrCodeDto);
         $area = $data['propertyArea'];
-        $category = Category::query()->where('name', 'like', "%" . $data['propertyType'] . "%");
-        $city = City::query()->where('name', 'like', "%" . $data['location']['city'] . "%");
+        $category = Category::query()->where('name', 'like', "%" . $data['propertyType'] . "%")->first();
+        $city = City::query()->where('name', 'like', "%" . $data['location']['city'] . "%")->first();
         $age =  $data['propertyAge'] ? Age::query()->where('name', 'like', "%" . $data['propertyAge'] . "%")->first()?->id : null;
         $propertyFace = $data['propertyFace'] ? PropertyFace::query()->where('name', 'like', "%" . $data['propertyFace'] . "%")->first()?->id : null;
         $propertyInstrumentPaper = $data['titleDeedTypeName'] ? PropertyInstrumentPaper::query()->where('name', 'like', "%" . $data['titleDeedTypeName'] . "%")->first()?->id : null;
