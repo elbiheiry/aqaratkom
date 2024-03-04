@@ -105,7 +105,7 @@
                     </div>
                 </div>
                 <div class="col-md-6">
-                    <button type="button" onsubmit="pay()" class="pay-now">إتمام الدفع</button>
+                    <button type="button" onclick="pay()" class="pay-now">إتمام الدفع</button>
                 </div>
             </div>
             <form action="{{ route('front.pay-package.pay', ['package' => $package->id]) }}" id="paymentForm"
