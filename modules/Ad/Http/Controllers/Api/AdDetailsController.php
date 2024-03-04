@@ -7,6 +7,7 @@ use Illuminate\Contracts\Support\Renderable;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\DB;
+use Modules\Ad\Http\Api\Requests\AdDetailsRequest;
 use Modules\Ad\Http\Requests\AdMarketingLicenseRequest;
 use Modules\Ad\Services\AdDetailsService;
 
@@ -36,7 +37,8 @@ class AdDetailsController extends Controller
     }
 
 
-    public function storeAd()
+    public function storeAd(AdDetailsRequest $request)
     {
+        //check on takamolat , check on subscription
     }
 }
