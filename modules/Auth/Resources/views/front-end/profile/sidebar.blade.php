@@ -248,6 +248,15 @@
                                         المعاملات المالية
                                     </a>
                                 </li>
+                                <li class="nav-item" role="presentation">
+                                    <a class="nav-link {{ request()->routeIs('front.prepaid_transactions') ? 'active' : '' }}"
+                                        href="{{ route('front.prepaid_transactions') }}">
+
+                                        <img src="{{ asset('front-end/images/file-invoice.svg') }}">
+
+                                        فواتير مستحقة الدفع
+                                    </a>
+                                </li>
                             @endif
                             @if (auth()->user()->type == 'company')
                                 <li class="nav-item" role="presentation">

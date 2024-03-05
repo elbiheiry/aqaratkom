@@ -71,6 +71,7 @@ Route::group(['middleware' => 'auth'], function () {
         Route::delete('/sub-accounts/{user}/destroy-sub-account', [ProfileController::class, 'destroySubAccount'])->name('sub-account.destroy');
 
         Route::get('/transactions', [ProfileController::class, 'transactions'])->name('transactions');
+        Route::get('/prepaid-transactions', [ProfileController::class, 'prepaid_transactions'])->name('prepaid_transactions');
     });
 });
 Route::post('', []);

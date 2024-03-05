@@ -76,6 +76,12 @@ class ProfileController extends Controller
     {
         return view('auth::front-end.profile.transactions');
     }
+
+    public function prepaid_transactions()
+    {
+        return view('auth::front-end.profile.prepaid_transactions');
+    }
+
     public function showChangeDataForm()
     {
         return \view('auth::front-end.profile.change-data');
