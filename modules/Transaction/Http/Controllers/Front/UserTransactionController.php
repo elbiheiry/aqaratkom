@@ -28,6 +28,16 @@ class UserTransactionController extends Controller
         ];
     }
 
+    public function prePaid(Request $request)
+    {
+        $transactions = TransactionResource::collection($this->transactionsService->getPrePaid(auth()->id()));
+
+        return [
+            'data' =>  view('transaction::front.prepaid_transactions', compact('transactions'))->render(),
+            'has_more' => $transactions->hasMorePages(),
+        ];
+    }
+
     /**
      * Show the form for creating a new resource.
      * @return Renderable
