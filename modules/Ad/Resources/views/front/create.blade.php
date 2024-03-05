@@ -90,12 +90,12 @@
                                         <div class=" row ">
                                             @for ($i = 0; $i < 9; $i++)
                                                 <div class=" img-thumb col-md-4 col-12 col-lg-2 relative"
-                                                    id="img-thumb-{{ $i }}"
-                                                    onclick="openImageUploader({{ $i }})">
-                                                    <div class="img-wrapper">
-                                                        <span class="text-danger top-1 absolute left-1 hidden btnRemove"
-                                                            id="btnRemove-{{ $i }}">X</span>
-                                                    </div>
+                                                    id="img-thumb-{{ $i }}">
+
+                                                    <span class="text-danger top-1 absolute left-1 hidden btnRemove"
+                                                        id="btnRemove-{{ $i }}">X</span>
+                                                    <div class="img-wrapper"
+                                                        onclick="openImageUploader({{ $i }})"></div>
 
                                                     <input type="file" id="image-uploader-{{ $i }}"
                                                         accept="image/*" name="media[]" class="form-control"

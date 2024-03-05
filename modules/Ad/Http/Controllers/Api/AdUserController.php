@@ -188,6 +188,7 @@ class AdUserController extends Controller
             return $paymentService->createLink($paymentDto);
         });
     }
+
     /**
      * Update the specified resource in storage.
      * @param Request $request

@@ -6,6 +6,7 @@ use App\Exceptions\TransactionIsPaidException;
 use Modules\Transaction\DTO\PaymentAmountDTO;
 use Modules\Transaction\DTO\PaymentDTO;
 use Modules\Transaction\Entities\Transaction;
+use Modules\Transaction\Enums\PaymentTypeEnum;
 
 class TransactionsService
 {
@@ -18,6 +19,17 @@ class TransactionsService
             ->with(['paidPackage'])
             ->where('user_id', $userID)
             ->statusFilter($status)
+            ->latest('id')
+            ->paginate(15);
+    }
+    public function getPrePaid(int $userID)
+    {
+        return Transaction::query()
+            ->select(['uuid', 'status', 'amount', 'service_type', 'created_at', 'paid_package_id', 'paid_package_type', 'payment_method'])
+            ->with(['paidPackage'])
+            ->where('user_id', $userID)
+            ->statusFilter('pending')
+            ->whereIn('service_type', [PaymentTypeEnum::BuyRentPrice->value, PaymentTypeEnum::AdvertisingLicense->value])
             ->latest('id')
             ->paginate(15);
     }
@@ -45,7 +57,7 @@ class TransactionsService
             $transaction->customer_phone,
             auth()->user()->email,
             $transaction->service_type,
-            $transaction->payment_method,
+            request()->get('payment_method', $transaction->payment_method),
             auth()->user(),
             $paymentAmountDTO
         );

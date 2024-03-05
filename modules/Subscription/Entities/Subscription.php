@@ -49,7 +49,7 @@ class Subscription extends Model
     public function searchInMultipleFeature(array $features)
     {
         $feature =  $this->features->filter(function ($feature) use ($features) {
-            return in_array($feature->feature_type->value, $features);
+            return in_array($feature->feature_type, $features);
         })->first();
         if (is_null($feature))
             throw new \App\Exceptions\PackageFeatureIsNotFound();

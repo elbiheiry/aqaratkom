@@ -13,8 +13,13 @@ use Modules\Ad\Http\Requests\AdMarketingLicenseRequest;
 use Modules\Ad\Services\AdDetailsService;
 use Modules\Estate\Services\EstateService;
 use Modules\Package\Enums\PackageFeatureTypeEnum;
+use Modules\Setting\Services\SettingsService;
 use Modules\Subscription\Services\Features\IncrementFeatureUsageHandler;
 use Modules\Subscription\Services\SubscriptionService;
+use Modules\Transaction\DTO\PaymentAmountDTO;
+use Modules\Transaction\DTO\PaymentDTO;
+use Modules\Transaction\Enums\PaymentTypeEnum;
+use Modules\Transaction\Services\PaymentService;
 
 class AdDetailsController extends Controller
 {
@@ -93,7 +98,19 @@ class AdDetailsController extends Controller
                 $handler = new IncrementFeatureUsageHandler();
                 $handler->handle($feature, $ad);
                 event(new AdminNotification(__('messages.new_ad_is_added', ['name' => $owner->name])));
-
+                $price = $ad->type == 'rent' ? SettingsService::getSingle('rent_buy_prices', 'rent_price')   : SettingsService::getSingle('rent_buy_prices', 'buy_price');
+                $amountDto = new PaymentAmountDTO($price);
+                $paymentService = new PaymentService();
+                $paymentDto = new PaymentDTO(
+                    auth()->user()->name,
+                    auth()->user()->phone,
+                    auth()->user()->email,
+                    PaymentTypeEnum::BuyRentPrice,
+                    2,
+                    $ad,
+                    $amountDto,
+                );
+                $paymentService->createLink($paymentDto);
                 return \response()->json([
                     'ad' => $ad->uuid,
                     'message' => __('messages.added_successfully'),
