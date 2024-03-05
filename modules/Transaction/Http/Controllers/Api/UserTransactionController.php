@@ -32,4 +32,9 @@ class UserTransactionController extends Controller
     {
         return $this->service->pay($transactionID);
     }
+    public function prepaid()
+    {
+        $transactions = $this->service->getPrePaid(auth()->id());
+        return TransactionResource::collection($transactions);
+    }
 }

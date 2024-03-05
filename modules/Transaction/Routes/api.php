@@ -21,6 +21,7 @@ Route::middleware('auth:api')->get('/transaction', function (Request $request) {
 });
 Route::middleware('auth:sanctum')->prefix('/v1/user')->group(function () {
     Route::get('/transactions', [UserTransactionController::class, 'index'])->name('transactions.index');
+    Route::get('/transactions/pre-paid', [UserTransactionController::class, 'prepaid'])->name('transactions.prepaid');
     Route::get('/transactions/{transactionID}', [UserTransactionController::class, 'show'])->name('transactions.show');
     Route::get('/transactions/{transactionID}/print', [UserTransactionController::class, 'print'])->name('transactions.print');
     Route::post('/transactions/{transactionID}/pay', [UserTransactionController::class, 'pay'])->name('transactions.print');
