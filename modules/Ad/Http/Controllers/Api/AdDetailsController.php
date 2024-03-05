@@ -99,7 +99,7 @@ class AdDetailsController extends Controller
                 $handler->handle($feature, $ad);
                 event(new AdminNotification(__('messages.new_ad_is_added', ['name' => $owner->name])));
                 $price = $ad->type == 'rent' ? SettingsService::getSingle('rent_buy_prices', 'rent_price')   : SettingsService::getSingle('rent_buy_prices', 'buy_price');
-                $amountDto = new PaymentAmountDTO($price);
+                $amountDto = new PaymentAmountDTO($price['value']);
                 $paymentService = new PaymentService();
                 $paymentDto = new PaymentDTO(
                     auth()->user()->name,
