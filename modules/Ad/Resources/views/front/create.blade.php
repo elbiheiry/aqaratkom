@@ -4,6 +4,48 @@
         .form-wizard .form-control {
             padding-left: 15px;
         }
+
+        .img-thumb {
+            cursor: pointer;
+            background: rgb(208, 208, 208) 0% 0% no-repeat padding-box;
+            border-radius: 1rem;
+            /* width: 10rem; */
+            height: 13rem;
+            margin: 0.5rem 0.7rem;
+        }
+
+        .relative {
+            position: relative;
+        }
+
+        .absolute {
+            position: absolute;
+        }
+
+        .top-1 {
+            top: 1rem;
+        }
+
+        .left-1 {
+            left: 1rem;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        .btnRemove {
+            cursor: pointer;
+            font-size: 1.3rem;
+            font-weight: 500;
+        }
+
+        .img-wrapper {
+            width: 100%;
+            height: 100%;
+            position: relative;
+            z-index: 99999;
+        }
     </style>
 @endpush
 @section('content')
@@ -42,10 +84,27 @@
                                     <div id="form-upload">
                                         <div class="form-group">
                                             <label for="" style="padding-bottom: 20px;">اختار صور عقارك</label>
-                                            <input type="file" class="form-control" name="media[]" multiple
-                                                id="upload-img" accept="image/*" />
+                                            {{-- <input type="file" class="form-control" name="media[]" multiple
+                                                id="upload-img" accept="image/*" /> --}}
                                         </div>
-                                        <div class="img-thumbs img-thumbs-hidden" id="img-preview"></div>
+                                        <div class=" row ">
+                                            @for ($i = 0; $i < 9; $i++)
+                                                <div class=" img-thumb col-md-4 col-12 col-lg-2 relative"
+                                                    id="img-thumb-{{ $i }}"
+                                                    onclick="openImageUploader({{ $i }})">
+                                                    <div class="img-wrapper">
+                                                        <span class="text-danger top-1 absolute left-1 hidden btnRemove"
+                                                            id="btnRemove-{{ $i }}">X</span>
+                                                    </div>
+
+                                                    <input type="file" id="image-uploader-{{ $i }}"
+                                                        accept="image/*" name="media[]" class="form-control"
+                                                        onchange="changeBackground(this, {{ $i }})"
+                                                        style="display: none;" />
+                                                </div>
+                                            @endfor
+
+                                        </div>
                                         <div class="adding-video">
                                             <h2>إضافة فيديو</h2>
                                             <input id="video_uploader" class="form-control" type="file"
@@ -434,7 +493,7 @@
     </div>
 @endsection
 @push('custom-script')
-    <script src="{{ asset('front-end/js/image-viewer.js') }}"></script>
+    {{-- <script src="{{ asset('front-end/js/image-viewer.js') }}"></script> --}}
     <script src="{{ asset('front-end/js/video_previewer.js') }}"></script>
     @include('partials.map-scripts')
     <script>
@@ -784,6 +843,23 @@
                 label.innerText = "السعر";
                 input.dataset.title = "السعر";
             }
+        }
+        const openImageUploader = (index) => {
+            document.getElementById(`image-uploader-${index}`).click();
+
+        }
+        const changeBackground = (input, index) => {
+            const reader = new FileReader();
+            reader.onload = (e) => {
+                let imgThumb = document.getElementById(`img-thumb-${index}`);
+                imgThumb.style.backgroundImage = `url(${e.target.result})`;
+                imgThumb.style.backgroundSize = 'cover';
+                imgThumb.style.backgroundPosition = 'center';
+                imgThumb.style.backgroundRepeat = 'no-repeat';
+                imgThumb.style.backgroundColor = 'transparent';
+                document.getElementById(`btnRemove-${index}`).classList.remove('hidden');
+            }
+            reader.readAsDataURL(input.files[0]);
         }
     </script>
 @endpush

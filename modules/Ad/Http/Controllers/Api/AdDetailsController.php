@@ -101,7 +101,7 @@ class AdDetailsController extends Controller
                 DB::commit();
             } catch (\Exception $e) {
                 DB::rollBack();
-                dd($e);
+                \Log::error($e);
                 return \response()->json([
                     'message' => __('messages.something_happened')
                 ], 400);
