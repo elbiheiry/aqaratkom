@@ -44,7 +44,7 @@
         <div class="container">
             <div class="logo">
                 <a href="{{ route('front.index') }}">
-                    <img src="{{ asset('landing/images/logo.png') }}">
+                    <img src="{{ asset('logo.png') }}">
                 </a>
             </div>
             <h2>
@@ -80,12 +80,11 @@
             </h2>
 
             <div class="social">
-                <a
-                    href="https://www.linkedin.com/in/%D8%A7%D9%84%D8%AC%D9%8A%D9%84-%D8%A7%D9%84%D8%AE%D8%A7%D9%85%D8%B3-318336244/">
+                <a href="https://www.linkedin.com/company/aqaratikom/">
                     <span><i class="fab fa-linkedin-in"></i></span>
                 </a>
 
-                <a href="https://www.instagram.com/5gfordesign/">
+                <a href="https://www.instagram.com/aqaratikom?igsh=Yjg5c2R1ZnZmOHAw">
                     <span><i class="fab fa-instagram"></i></span>
                 </a>
 
@@ -93,8 +92,15 @@
                     <span><i class="fab fa-facebook-f"></i></span>
                 </a>
 
-                <a href="https://twitter.com/5gfordesign">
+                <a href="https://x.com/aqaratikoma?s=21">
                     <span><i class="fab fa-twitter"></i></span>
+                </a>
+                {{-- twitter , snapchat --}}
+                <a href="https://www.tiktok.com/@aqaratikom2?_t=8jqRqLCW5gY&_r=1">
+                    <span><i class="fab fa-tiktok"></i></span>
+                </a>
+                <a href="https://t.snapchat.com/ErHGzbOw">
+                    <span><i class="fab fa-snapchat"></i></span>
                 </a>
 
             </div>
