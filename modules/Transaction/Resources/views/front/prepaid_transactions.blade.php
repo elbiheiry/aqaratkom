@@ -27,7 +27,7 @@
                 </h2>
             </div>
             <div class="type">
-                <a href="{{ route('front.pay-package.pay', ['package' => $transaction->paid_package_id]) }}">دفع
+                <a href="{{ route('front.transactions.payment', ['transactionID' => $transaction->uuid]) }}">دفع
                     الفاتورة</a>
             </div>
         </div>
