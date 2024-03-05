@@ -119,7 +119,7 @@
         }
         const getAds = () => {
             removeLoaderButton();
-            axios.get('{{ route('front.transactions') }}', {
+            axios.get('{{ route('front.transactions.ajax') }}', {
                 params: {
                     status: tab,
                     page: data[tab].currentPage,

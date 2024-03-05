@@ -57,7 +57,8 @@
                                                             @foreach ($package->features as $feature)
                                                                 <li>
                                                                     <i class="fa-solid fa-circle-check"></i>
-                                                                    {{ $feature->title }}
+                                                                    {{ $feature->title }} {{ $feature->value['count'] }}
+                                                                    {{ isset($feature->value['days']) ? 'لمدة ' . $feature->value['days'] . ' أيام' : '' }}
                                                                 </li>
                                                             @endforeach
                                                         </ul>
