@@ -116,7 +116,7 @@
                                                             src="{{ asset('front-end/images/image_uploader.svg') }}" />
                                                     </div>
                                                     <input type="file" id="image-uploader-{{ $i }}"
-                                                        accept="image/*" name="media[]" class="form-control"
+                                                        accept="image/*" name="media[]" class="form-control imgUploaders"
                                                         onchange="changeBackground(this, {{ $i }})"
                                                         style="display: none;" />
                                                 </div>
@@ -136,9 +136,9 @@
                                                         style="margin-top:50px;max-width: 50rem;width: 50rem;height: 100%;"
                                                         controls></video>
                                                 </div>
-                                                <input id="video_uploader" class="form-control hidden" type="file"
-                                                    accept="video/mp4" name="media[]" onclick="changeVideoBackground(this)">
                                             </div>
+                                            <input id="video_uploader" class="form-control hidden" type="file"
+                                                accept="video/mp4" name="media[]" onchange="changeVideoBackground(this)">
                                         </div>
                                         <div class="invalid-feedback" id="images-error-message">
                                         </div>
@@ -527,22 +527,31 @@
     <script>
         const validateImagesCount = () => {
             let hasError = false;
-            count = imgUpload.files.length + document.querySelector('#video_uploader').files.length;
+            count = 0;
+            const imgUploads = document.querySelectorAll('.imgUploaders');
+            for (let index = 0; index < imgUploads.length; index++) {
+                if (imgUploads[index].files.length > 0) {
+                    count++;
+                }
+            }
+            count += document.querySelector('#video_uploader').files.length;
             if (count < 2 || count > 10) {
                 const errorMessage = document.querySelector('#images-error-message');
                 errorMessage.classList.add('d-block');
                 errorMessage.innerHTML = "يجب ان يكون عدد الصور بين 2 و 10"
                 hasError = true;
             }
-
-            for (const file in imgUpload.files) {
-                if (((file.size / 1024) / 1024).toFixed(4) > 15) {
-                    const errorMessage = document.querySelector('#images-error-message');
-                    errorMessage.classList.add('d-block');
-                    errorMessage.innerHTML = "يجب ان يكون حجم الصور اقل من 15 ميجا بايت"
-                    hasError = true;
+            for (let index = 0; index < imgUploads.length; index++) {
+                if (imgUploads[index].files.length > 0) {
+                    if (((imgUploads[index].files[0].size / 1024) / 1024).toFixed(4) > 15) {
+                        const errorMessage = document.querySelector('#images-error-message');
+                        errorMessage.classList.add('d-block');
+                        errorMessage.innerHTML = "يجب ان يكون حجم الصور اقل من 15 ميجا بايت"
+                        hasError = true;
+                    }
                 }
             }
+
 
             return hasError;
         };
@@ -908,21 +917,22 @@
                 let video = document.getElementById('video');
                 video.src = e.target.result;
                 video.classList.remove('hidden');
-                video.style.classList.add('d-block');
-                document.querySelector(`video-uploader img`).classList.add('hidden');
+                video.classList.add('d-block');
+                document.querySelector(`#video-uploader img`).classList.add('hidden');
                 document.getElementById('btnRemove').classList.remove('hidden');
                 document.getElementById('video-uploader').style.backgroundColor = 'transparent';
             }
-            if (input.files.length > 0)
-                reader.readAsDataURL(input.files[0]);
+
+            reader.readAsDataURL(input.files[0]);
         }
         const deleteVideo = () => {
             let video = document.getElementById('video');
             video.src = '';
             video.classList.add('hidden');
-            document.querySelector(`video-uploader img`).classList.remove('hidden');
+            video.classList.remove('d-block');
+            document.querySelector(`#video-uploader img`).classList.remove('hidden');
             document.getElementById('btnRemove').classList.add('hidden');
-            document.getElementById('video_uploader').value = '';
+            document.getElementById('video-uploader').style.backgroundColor = 'rgb(208, 208, 208)';
         }
     </script>
 @endpush
