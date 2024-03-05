@@ -64,7 +64,7 @@ class AdDetailsService
             'bedrooms' => $bedrooms,
             'city_id' => $city?->id,
             'authority_city_id' => $authorityCity?->id,
-            'district_id' => $data['location']['districtCode'],
+            // 'district_id' => $data['location']['districtCode'],
             'district' => $data['location']['district'],
             'street' => $data['location']['street'],
             'brokerage_license_number' => $data['brokerageAndMarketingLicenseNumber'],
