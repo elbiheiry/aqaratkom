@@ -9,7 +9,7 @@
                             <img src="{{ asset('front-end/images/logo-footer.svg') }}">
                         </div>
                         <div class="headquater">
-                            <img src="{{ asset('front-end/images/rega-optimized.png') }}">
+                            <img src="{{ asset('front-end/images/authority-logo.svg') }}">
                             <p>مرخصة من الهيئة العامة للعقار</p>
                         </div>
                     </div>
