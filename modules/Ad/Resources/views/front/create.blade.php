@@ -12,6 +12,7 @@
             /* width: 10rem; */
             height: 13rem;
             margin: 0.5rem 0.7rem;
+
         }
 
         .relative {
@@ -36,15 +37,29 @@
 
         .btnRemove {
             cursor: pointer;
-            font-size: 1.3rem;
-            font-weight: 500;
+            color: #fff !important;
+            background-color: #F44336;
+            border-radius: 50%;
+            width: 1.3rem;
+            height: 1.3rem;
+            text-align: center;
         }
 
         .img-wrapper {
-            width: 100%;
+            width: 80%;
             height: 100%;
             position: relative;
             z-index: 99999;
+            display: flex;
+            align-items: center;
+        }
+
+        .video-uploader {
+            cursor: pointer;
+            background: rgb(208, 208, 208) 0% 0% no-repeat padding-box;
+            border-radius: 1rem;
+            width: 40rem;
+            height: 13rem;
         }
     </style>
 @endpush
@@ -93,10 +108,13 @@
                                                     id="img-thumb-{{ $i }}">
 
                                                     <span class="text-danger top-1 absolute left-1 hidden btnRemove"
+                                                        onclick="deleteImage({{ $i }})"
                                                         id="btnRemove-{{ $i }}">X</span>
                                                     <div class="img-wrapper"
-                                                        onclick="openImageUploader({{ $i }})"></div>
-
+                                                        onclick="openImageUploader({{ $i }})">
+                                                        <img style="margin: 0 50%;"
+                                                            src="{{ asset('front-end/images/image_uploader.svg') }}" />
+                                                    </div>
                                                     <input type="file" id="image-uploader-{{ $i }}"
                                                         accept="image/*" name="media[]" class="form-control"
                                                         onchange="changeBackground(this, {{ $i }})"
@@ -107,10 +125,20 @@
                                         </div>
                                         <div class="adding-video">
                                             <h2>إضافة فيديو</h2>
-                                            <input id="video_uploader" class="form-control" type="file"
-                                                accept="video/mp4" name="media[]">
-                                            <video id="video" width="100%" style="margin-top:50px;max-width: 50rem;"
-                                                controls></video>
+                                            <div class="video-uploader relative" id="video-uploader">
+                                                <span class="text-danger top-1 absolute left-1 hidden btnRemove"
+                                                    onclick="deleteVideo()" id="btnRemove">X</span>
+                                                <div class="img-wrapper" onclick="openVideoUploader()">
+                                                    <img style="margin: 0px 55%;"
+                                                        src="{{ asset('front-end/images/video_uploader.svg') }}" />
+
+                                                    <video id="video" width="100%" class="hidden"
+                                                        style="margin-top:50px;max-width: 50rem;width: 50rem;height: 100%;"
+                                                        controls></video>
+                                                </div>
+                                                <input id="video_uploader" class="form-control hidden" type="file"
+                                                    accept="video/mp4" name="media[]" onclick="changeVideoBackground(this)">
+                                            </div>
                                         </div>
                                         <div class="invalid-feedback" id="images-error-message">
                                         </div>
@@ -494,7 +522,7 @@
 @endsection
 @push('custom-script')
     {{-- <script src="{{ asset('front-end/js/image-viewer.js') }}"></script> --}}
-    <script src="{{ asset('front-end/js/video_previewer.js') }}"></script>
+    {{-- <script src="{{ asset('front-end/js/video_previewer.js') }}"></script> --}}
     @include('partials.map-scripts')
     <script>
         const validateImagesCount = () => {
@@ -852,6 +880,7 @@
             const reader = new FileReader();
             reader.onload = (e) => {
                 let imgThumb = document.getElementById(`img-thumb-${index}`);
+                document.querySelector(`#img-thumb-${index} img`).classList.add('hidden');
                 imgThumb.style.backgroundImage = `url(${e.target.result})`;
                 imgThumb.style.backgroundSize = 'cover';
                 imgThumb.style.backgroundPosition = 'center';
@@ -860,6 +889,40 @@
                 document.getElementById(`btnRemove-${index}`).classList.remove('hidden');
             }
             reader.readAsDataURL(input.files[0]);
+        }
+        const deleteImage = (index) => {
+            let imgThumb = document.getElementById(`img-thumb-${index}`);
+            imgThumb.style.backgroundImage = '';
+            imgThumb.style.backgroundColor = 'rgb(208, 208, 208)';
+            document.getElementById(`btnRemove-${index}`).classList.add('hidden');
+            document.querySelector(`#img-thumb-${index} img`).classList.remove('hidden');
+            document.getElementById(`image-uploader-${index}`).value = '';
+        }
+        const openVideoUploader = () => {
+            document.getElementById('video_uploader').click();
+        }
+        const changeVideoBackground = (input) => {
+            console.log(input);
+            const reader = new FileReader();
+            reader.onload = (e) => {
+                let video = document.getElementById('video');
+                video.src = e.target.result;
+                video.classList.remove('hidden');
+                video.style.classList.add('d-block');
+                document.querySelector(`video-uploader img`).classList.add('hidden');
+                document.getElementById('btnRemove').classList.remove('hidden');
+                document.getElementById('video-uploader').style.backgroundColor = 'transparent';
+            }
+            if (input.files.length > 0)
+                reader.readAsDataURL(input.files[0]);
+        }
+        const deleteVideo = () => {
+            let video = document.getElementById('video');
+            video.src = '';
+            video.classList.add('hidden');
+            document.querySelector(`video-uploader img`).classList.remove('hidden');
+            document.getElementById('btnRemove').classList.add('hidden');
+            document.getElementById('video_uploader').value = '';
         }
     </script>
 @endpush

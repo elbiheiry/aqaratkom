@@ -88,6 +88,12 @@ Route::get('/v1/app-settings', function () {
         'data' => $formattedSettings,
     ]);
 });
+Route::get('/v1/rent-buy-prices', function () {
+    return response()->json([
+        'rent_price' => SettingsService::getSingle('rent_buy_prices', 'rent_price'),
+        'buy_price' => SettingsService::getSingle('rent_buy_prices', 'buy_price')
+    ]);
+});
 Route::get('/v1/commission-settings', function () {
     $formattedSettings = [];
     $settings = SettingsService::getCommissionSettings();
