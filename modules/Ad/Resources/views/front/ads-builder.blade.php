@@ -7,7 +7,7 @@
                 // class="watch-details">
                 let adLink = "";
                 if (ad.is_licensed) {
-                    adLink = `${ad.link}`;
+                    adLink = `${ad.web_link}`;
                 } else {
                     adLink =
                         ` <a href="javascript:;" data-bs-toggle="modal" data-bs-target="#not-licensed-ad-modal"`;
