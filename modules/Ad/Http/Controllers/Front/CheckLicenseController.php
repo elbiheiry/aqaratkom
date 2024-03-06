@@ -34,7 +34,9 @@ class CheckLicenseController extends Controller
             );
             if ($result['success']) {
                 session([
-                    'license_number' => $request->license_number
+                    'license_number' => $request->license_number,
+                    'nationality_number' => $request->nationality_number,
+                    'nationality_type' => $request->nationality_type,
                 ]);
                 return \redirect()->to(route('front.ad.create'));
             } else {

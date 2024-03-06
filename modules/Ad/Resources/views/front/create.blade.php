@@ -93,6 +93,12 @@
                                     </li>
                                 </ul>
                             </div>
+                            <input type="hidden" name="license_number" value="{{ session('license_number') }}"
+                                id="license_number">
+                            <input type="hidden" name="nationality_number" value="{{ session('nationality_number') }}"
+                                id="nationality_number">
+                            <input type="hidden" name="nationality_type" value="{{ session('nationality_type') }}"
+                                id="nationality_type">
                             <fieldset class="wizard-fieldset show">
                                 <div class="aqar-detalis">
                                     <h2>صور العقار</h2>
@@ -616,7 +622,29 @@
             });
             nextWizardStep = !validationMethods[currentActiveStep[0].dataset.validation](currentActiveStep[0]
                 .dataset.validation == 'static-details-second');
+            if (currentActiveStep[0].dataset.validation == 'image') {
+                let licenseNumber = document.getElementById('license_number').value;
+                let nationalityNumber = document.getElementById('nationality_number').value;
+                let nationalityType = document.getElementById('nationality_type').value;
+                let token = "{{ auth()->user()->createToken('access token')->plainTextToken }}";
+                let licenseData = {
+                    license_number: licenseNumber,
+                    nationality_number: nationalityNumber,
+                    nationality_type: nationalityType
+                };
+                fetch('{{ route('user.ad-details') }}', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Accept': 'application/json',
+                        'auth-key': token,
+                    },
+                    body: JSON.stringify(licenseData)
+                }).then((response) => {
+                    console.log(response);
+                })
 
+            }
             if (nextWizardStep) {
                 next.parents(".wizard-fieldset").removeClass("show", "400");
                 currentActiveStep
