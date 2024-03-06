@@ -61,6 +61,12 @@
             width: 40rem;
             height: 13rem;
         }
+
+        .head-title {
+            background-color: #262F6A;
+            border-top-left-radius: 10px;
+            border-top-right-radius: 10px;
+        }
     </style>
 @endpush
 @section('content')
@@ -216,7 +222,13 @@
                                                 </div>
                                             </div>
                                         </div>
-                                        <div class="col-md-6">
+                                        <div class="col-12 row" id="ad-details">
+                                            <div class="col-12">
+                                                <p class="head-title">معلومات الإعلان في الهيئة العامة للعقار</p>
+                                            </div>
+
+                                        </div>
+                                        {{-- <div class="col-md-6">
                                             <div class="first">
                                                 <label>نوع الاعلان</label>
                                                 <select data-title="نوع الاعلان" data-placeholder="اختر" name="type"
@@ -370,7 +382,7 @@
                                                     @enderror
                                                 </div>
                                             </div>
-                                        </div>
+                                        </div> --}}
 
 
                                         {{-- license_number --}}
@@ -641,7 +653,18 @@
                     },
                     body: JSON.stringify(licenseData)
                 }).then((response) => {
-                    console.log(response);
+                    let element = document.getElementById('ad-details');
+
+                    /*
+                    {"details":[{"name":"\u0631\u0642\u0645 \u0647\u0648\u064a\u0629 \u0627\u0644\u0645\u0639\u0644\u0646","value":"7011349102"},{"name":"\u0631\u0642\u0645 \u062a\u0631\u062e\u064a\u0635 \u0627\u0644\u0625\u0639\u0644\u0627\u0646","value":"7200000895"},{"name":"\u0631\u0642\u0645 \u0635\u0643 \u0627\u0644\u0645\u0644\u0643\u064a\u0629","value":"1234567898888"},{"name":"\u0627\u0633\u0645 \u0627\u0644\u0645\u0639\u0644\u0646","value":"\u0634\u0631\u0643\u0629 \u0645\u0623\u0648\u0649 \u0627\u0644\u062d\u0644\u0648\u0644 \u0644\u0644\u062e\u062f\u0645\u0627\u062a \u0627\u0644\u0639\u0642\u0627\u0631\u064a\u0629 \u0634\u0631\u0643\u0629 \u0634\u062e\u0635 \u0648\u0627\u062d\u062f"},{"name":"\u0631\u0642\u0645 \u0627\u0644\u062a\u0648\u0627\u0635\u0644 \u0644\u0644\u0645\u0639\u0644\u0646","value":"+966554881599"},{"name":"\u0631\u0642\u0645 \u0631\u062e\u0635\u0629 \u0627\u0644\u0648\u0633\u0627\u0637\u0629 \u0648\u0627\u0644\u062a\u0633\u0648\u064a\u0642 \u0627\u0644\u0639\u0642\u0627\u0631\u064a","value":"1200000333"},{"name":"\u0645\u0633\u0627\u062d\u0629 \u0627\u0644\u0639\u0642\u0627\u0631","value":"5464"},{"name":"\u0633\u0639\u0631 \u0627\u0644\u0648\u062d\u062f\u0629\/\u0633\u0639\u0631 \u0627\u0644\u0645\u062a\u0631 \u0644\u0644\u0623\u0631\u0636","value":"120"},{"name":"\u0646\u0648\u0639 \u0627\u0644\u0639\u0642\u0627\u0631","value":"\u0627\u0631\u0636"},{"name":"\u063a\u0631\u0636 \u0627\u0644\u0625\u0639\u0644\u0627\u0646","value":"\u0625\u064a\u062c\u0627\u0631"},{"name":"\u0627\u0644\u0645\u0646\u0637\u0642\u0629\/\u0631\u0642\u0645 \u0627\u0644\u0645\u0646\u0637\u0642\u0629","value":"\u0645\u0646\u0637\u0642\u0629 \u0627\u0644\u062c\u0648\u0641"},{"name":"\u0627\u0644\u0645\u062f\u064a\u0646\u0629\/\u0631\u0642\u0645 \u0627\u0644\u0645\u062f\u064a\u0646\u0629","value":"\u0627\u0644\u0639\u064a\u0633\u0627\u0648\u064a\u0647"},{"name":"\u0627\u0644\u062d\u064a\/\u0631\u0642\u0645 \u0627\u0644\u062d\u064a","value":"\u0627\u0644\u0631\u0628\u0648\u0629"},{"name":"\u0627\u0633\u0645 \u0627\u0644\u0634\u0627\u0631\u0639","value":"\u0645\u0643\u0629"},{"name":"\u0627\u0644\u0631\u0645\u0632 \u0627\u0644\u0628\u0631\u064a\u062f\u064a","value":"99999"},{"name":"\u0631\u0642\u0645 \u0627\u0644\u0645\u0628\u0646\u0649","value":"1111"},{"name":"\u0627\u0644\u0631\u0642\u0645 \u0627\u0644\u0625\u0636\u0627\u0641\u064a","value":"1111"},{"name":"\u0627\u0644\u0627\u0644\u062a\u0632\u0627\u0645\u0627\u062a \u0639\u0644\u0649 \u0627\u0644\u0639\u0642\u0627\u0631","value":"452543857"},{"name":"\u0627\u0633\u062a\u062e\u062f\u0627\u0645 \u0627\u0644\u0639\u0642\u0627\u0631","value":"\u0633\u0643\u0646\u064a"},{"name":"\u0642\u0646\u0648\u0627\u062a \u0627\u0644\u0625\u0639\u0644\u0627\u0646","value":"\u0644\u0648\u062d\u0629 \u0627\u0639\u0644\u0627\u0646\u064a\u0629"},{"name":"\u062e\u062f\u0645\u0627\u062a \u0627\u0644\u0639\u0642\u0627\u0631","value":"\u0644\u0627\u064a\u0648\u062c\u062f \u062e\u062f\u0645\u0627\u062a"},{"name":"qr_code","value":"https:\/\/pre-prod.aqaratikom.com\/storage\/license-qr-code\/08dc1012-2d47-4e83-8c46-8099d0771a0f.png","creationDate":"08\/01\/2024","endDate":"01\/01\/2025"}]}
+                    */
+                    response.details.forEach((detail) => {
+                        let element1 = document.createElement('div');
+                        element1.classList.add('col-md-6', 'd-flex', 'justify-content-between');
+                        element1.innerHTML =
+                            `<label>${detail.name}</label><span>${detail.value}</span>`;
+                        element.appendChild(element1);
+                    })
                 })
 
             }
