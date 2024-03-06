@@ -16,6 +16,7 @@ use Modules\Ad\Http\Requests\AdFeatureRequest;
 use Modules\Ad\Http\Requests\AdStoreRequest;
 use Modules\Ad\Http\Requests\AdUpdateRequest;
 use Modules\Ad\Http\Requests\Api\AdFilterRequest;
+use Modules\Ad\Http\Requests\Front\AdDetailsRequest;
 use Modules\Ad\Services\AdDetailsService;
 use Modules\Ad\Services\AdService;
 use Modules\Ad\Services\ValidationService;
@@ -93,7 +94,7 @@ class AdsController extends Controller
      * @param Request $request
      * @return Renderable
      */
-    public function store(AdStoreRequest $request)
+    public function store(AdDetailsRequest $request)
     {
         ValidationService::validateStep('licensed-ad');
         //check on package , count of ads free and type of user
@@ -104,7 +105,7 @@ class AdsController extends Controller
             $mediaDto = new MediaDto($file, 'media');
             $media[] = $this->mediaService->create($mediaDto)->uuid;
         }
-        $result = TakamolatService::createRequest2(
+        $result = TakamolatService::createRequest(
             $request->license_number,
             $request->nationality_number,
             $request->nationality_type == 'marketer' ? 1 : 2

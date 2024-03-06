@@ -9,6 +9,7 @@ use Illuminate\Routing\Controller;
 use Modules\Ad\Entities\Ad;
 use Modules\Ad\Entities\AdFilter;
 use Modules\Ad\Http\Requests\Front\AdFilterRequest;
+use Modules\Ad\Services\AdDetailsService;
 use Modules\Ad\Services\AdService;
 use Modules\Category\Services\CategoriesService;
 use Modules\City\Services\CitiesService;
@@ -60,6 +61,11 @@ class AdsController extends Controller
         ]);
         $nearbyAds = $this->adService->getAll()->limit(6)->get();
         $isFavorite = auth()->check() ? (new FavoriteService(new FavoriteAdService))->isExist($ad->id) : false;
-        return view('ad::front.show', \compact('ad', 'nearbyAds', 'isFavorite', 'isViewed'));
+        $newDetails = [];
+        if ($ad->has_new_details) {
+            $adDetailsService = new AdDetailsService();
+            $adDetailsService->formatShowDetails($ad->estate->authority_response);
+        }
+        return view('ad::front.show', \compact('ad', 'nearbyAds', 'isFavorite', 'isViewed', 'newDetails'));
     }
 }
