@@ -18,7 +18,7 @@ class AdStepController extends Controller
         $step = $request->step;
         if ($step == 1) {
             \session(['ad_type' => 'licensed-ad']);
-            return \redirect()->to(route('front.user.check-license'));
+            return \redirect()->to(route('front.user.check-license.show-form'));
         }
 
         if ($step == 2) {
