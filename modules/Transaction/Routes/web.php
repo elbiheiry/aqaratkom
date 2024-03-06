@@ -34,6 +34,8 @@ Route::group(['middleware' => 'auth'], function () {
         Route::get('/pre-paid-transactions/ajax', [UserTransactionController::class, 'prePaid'])->name('prepaid-transactions.ajax');
         Route::get('/transactions/{transactionID}', [UserTransactionController::class, 'show'])->name('transactions.show');
         Route::get('/transactions/{transactionID}/print', [UserTransactionController::class, 'print'])->name('transactions.print');
+        Route::get('/payment/{transactionID}', [UserTransactionController::class, 'payment'])->name('transactions.payment');
+        Route::post('/pay/{transactionID}', [UserTransactionController::class, 'pay'])->name('transactions.pay');
     });
 });
 

@@ -5,6 +5,7 @@ namespace Modules\Transaction\Http\Controllers\Front;
 use Illuminate\Contracts\Support\Renderable;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
+use Modules\Transaction\Services\PaymentMethods;
 use Modules\Transaction\Services\TransactionsService;
 use Modules\Transaction\Transformers\TransactionResource;
 
@@ -36,6 +37,22 @@ class UserTransactionController extends Controller
             'data' =>  view('transaction::front.prepaid_transactions', compact('transactions'))->render(),
             'has_more' => $transactions->hasMorePages(),
         ];
+    }
+
+    public function payment(string $transactionID)
+    {
+        $paymentMethods = PaymentMethods::getPaymentMethods();
+
+        $transaction =  $this->transactionsService->getByID($transactionID);
+
+        return view('transaction::front.payment', compact('paymentMethods', 'transaction'));
+    }
+
+    public function pay(string $transactionID)
+    {
+        $url = $this->transactionsService->pay($transactionID);
+
+        return redirect()->away($url);
     }
 
     /**
