@@ -222,6 +222,37 @@
     <section class="aqarDescription">
         <div class="container">
             <div class="row">
+
+                @if ($ad->has_new_details)
+                    <div class="col-12 row" id="ad-details">
+                        <div class="col-12">
+                            <p class="head-title">معلومات الإعلان في الهيئة العامة للعقار</p>
+                        </div>
+                        @foreach ($newDetails as $key => $detail)
+                            @if ($detial['name'] != 'qr_code')
+                                @if ($key % 2 == 0)
+                                    <div class="col-12 row
+                                details-row">
+                                @endif
+                                <div class="col-md-6 d-flex justify-content-between">
+                                    <label>{{ $detail['name'] }}</label><span>{{ $detail['value'] }}</span>
+                                </div>
+                                @if ($key % 2 == 0)
+                    </div>
+                @endif
+                @endif
+                @endforeach
+                <div class="col-md-4">
+                    <div class="qr-code">
+                        <img src="{{ end($newDetails)['value'] }}">
+                        <a href="{{ end($newDetails)['value'] }}" download> تحميل الرمز الشريطي</a>
+                        <img src="{{ asset('front-end/images/authority-logo.png') }}" />
+                    </div>
+                </div>
+                <div class="col-md-8">
+                    @include('ad::front.map')
+                </div>
+            @else
                 <div class="col-md-4">
                     <div class="info">
                         <h2 class="title">مواصفات العقار</h2>
@@ -282,6 +313,7 @@
                 <div class="col-md-8">
                     @include('ad::front.map')
                 </div>
+                @endif
             </div>
         </div>
     </section>
