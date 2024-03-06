@@ -3,7 +3,9 @@
 namespace Modules\Ad\Http\Controllers\Front\User;
 
 use App\DataTransferObjects\CoordinateDto;
+use App\Events\AdminNotification;
 use App\Helpers\JsonResponseMessages;
+use App\Services\TakamolatService;
 use Illuminate\Contracts\Support\Renderable;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
@@ -14,6 +16,7 @@ use Modules\Ad\Http\Requests\AdFeatureRequest;
 use Modules\Ad\Http\Requests\AdStoreRequest;
 use Modules\Ad\Http\Requests\AdUpdateRequest;
 use Modules\Ad\Http\Requests\Api\AdFilterRequest;
+use Modules\Ad\Services\AdDetailsService;
 use Modules\Ad\Services\AdService;
 use Modules\Ad\Services\ValidationService;
 use Modules\Category\Entities\Category;
@@ -22,10 +25,14 @@ use Modules\Coupon\Entities\Coupon;
 use Modules\Coupon\Services\CouponService;
 use Modules\Estate\DataTransferObject\EstateDto;
 use Modules\Estate\Entities\EstateMedia;
+use Modules\Estate\Services\EstateService;
 use Modules\Media\DataTransferObject\MediaDto;
 use Modules\Media\Services\MediaService;
 use Modules\Package\Entities\AdFeaturePackage;
+use Modules\Package\Enums\PackageFeatureTypeEnum;
+use Modules\Setting\Services\SettingsService;
 use Modules\Subscription\Services\Features\AdFeatureHandler;
+use Modules\Subscription\Services\Features\IncrementFeatureUsageHandler;
 use Modules\Subscription\Services\SubscriptionService;
 use Modules\Transaction\DTO\PaymentAmountDTO;
 use Modules\Transaction\DTO\PaymentDTO;
@@ -38,6 +45,7 @@ class AdsController extends Controller
     public function __construct(
         private MediaService $mediaService,
         private AdService $adService,
+        private AdDetailsService $service
     ) {
     }
     public function ajax(AdFilterRequest $request)
@@ -96,21 +104,79 @@ class AdsController extends Controller
             $mediaDto = new MediaDto($file, 'media');
             $media[] = $this->mediaService->create($mediaDto)->uuid;
         }
-        $estateDto = new EstateDto(
-            $request->get('estate'),
-            $request->get('details') ?? [],
-            $media,
+        $result = TakamolatService::createRequest2(
+            $request->license_number,
+            $request->nationality_number,
+            $request->nationality_type == 'marketer' ? 1 : 2
         );
-        $adDto = new AdDto($request->get('type'), $request->get('price'), auth()->user());
-        $adDto->setLicenseNumber(session('license_number'))
-            ->setAdvertiserRelation($request->get('advertiser_relation', 'owner'))
-            ->setInstrumentNumber($request->instrument_number)
-            ->setCategoryID($request->estate['category'])
-            ->setArea($request->area);
-        // ->setAdTypeID($request->type_id);
-        $ad = $this->adService->createOrUpdate($adDto, $estateDto);
-        session()->forget('license_number');
-        return \redirect()->route('front.aqar.show', $ad->uuid);
+        if ($result['success']) {
+            try {
+                DB::beginTransaction();
+                $estate = $this->service->formatEstateDetails($result['body'], $request->validated());
+                $estateService = new EstateService();
+                $estateService->moveMedia($estate, $request->media);
+                $ad = $this->service->format($result['body'], $estate->id);
+                $userID = null;
+                $owner = auth()->user();
+                if ($owner->isCompanyBranch()) {
+                    DB::table('company_branch_ads')->insert([
+                        'company_branch_id' => $owner->id,
+                        'ad_id' => $ad->id
+                    ]);
+                }
+                if ($owner->free_ads != 0) {
+                    $owner->free_ads--;
+                    $owner->save();
+                    return \response()->json([
+                        'ad' => $ad->uuid,
+                        'message' => __('messages.added_successfully'),
+                    ]);
+                }
+                $activeSubscription = SubscriptionService::getActiveSubscription($userID);
+                $allowedFeatureTypes = [
+                    PackageFeatureTypeEnum::UnlimitedNormalAds,
+                    PackageFeatureTypeEnum::NormalAds,
+                ];
+                $feature = $activeSubscription->searchInMultipleFeature($allowedFeatureTypes);
+                $handler = new IncrementFeatureUsageHandler();
+                $handler->handle($feature, $ad);
+                event(new AdminNotification(__('messages.new_ad_is_added', ['name' => $owner->name])));
+                $price = $ad->type == 'rent' ? SettingsService::getSingle('rent_buy_prices', 'rent_price')   : SettingsService::getSingle('rent_buy_prices', 'buy_price');
+                $amountDto = new PaymentAmountDTO($price['value']);
+                $paymentService = new PaymentService();
+                $paymentDto = new PaymentDTO(
+                    auth()->user()->name,
+                    auth()->user()->phone,
+                    auth()->user()->email,
+                    PaymentTypeEnum::BuyRentPrice,
+                    2,
+                    $ad,
+                    $amountDto,
+                );
+                $paymentService->createLink($paymentDto);
+                DB::commit();
+                session()->forget('license_number');
+                return \redirect()->route('front.aqar.show', $ad->uuid);
+            } catch (\Exception $e) {
+                DB::rollBack();
+                \Log::error($e);
+                return redirect()->back()->with('error', __('messages.something_went_wrong'));
+            }
+        }
+        // $estateDto = new EstateDto(
+        //     $request->get('estate'),
+        //     $request->get('details') ?? [],
+        //     $media,
+        // );
+        // $adDto = new AdDto($request->get('type'), $request->get('price'), auth()->user());
+        // $adDto->setLicenseNumber(session('license_number'))
+        //     ->setAdvertiserRelation($request->get('advertiser_relation', 'owner'))
+        //     ->setInstrumentNumber($request->instrument_number)
+        //     ->setCategoryID($request->estate['category'])
+        //     ->setArea($request->area);
+        // // ->setAdTypeID($request->type_id);
+        // $ad = $this->adService->createOrUpdate($adDto, $estateDto);
+
     }
 
     /**

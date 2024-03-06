@@ -111,11 +111,11 @@ class AdDetailsController extends Controller
                     $amountDto,
                 );
                 $paymentService->createLink($paymentDto);
+                DB::commit();
                 return \response()->json([
                     'ad' => $ad->uuid,
                     'message' => __('messages.added_successfully'),
                 ]);
-                DB::commit();
             } catch (\Exception $e) {
                 DB::rollBack();
                 \Log::error($e);
