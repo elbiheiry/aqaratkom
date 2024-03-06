@@ -51,7 +51,7 @@ class TransactionsService
         }
         $paymentService = new PaymentService();
 
-        $paymentAmountDTO  = new PaymentAmountDTO($transaction->amount, $transaction->coupon_code);
+        $paymentAmountDTO  = new PaymentAmountDTO($transaction->amount, \request()->get('coupon', $transaction->coupon_code));
         $paymentDto = new PaymentDTO(
             $transaction->customer_name,
             $transaction->customer_phone,
