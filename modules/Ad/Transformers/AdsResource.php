@@ -28,6 +28,7 @@ class AdsResource extends JsonResource
             'views' => $this->views,
             'accepted_at' => $this->formattedAcceptedDate,
             'link' => $this->shareLink,
+            'web_link' => route('front.aqar.show', ['ad' => $this->uuid]),
             'is_marketing_request' => $this->is_request,
             'estate' => new EstateResource($this->estate),
             'meter_price' => ceil($this->price / $this->estate->area),
