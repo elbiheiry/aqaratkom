@@ -90,6 +90,10 @@ class Estate extends Model
     {
         return $this->hasMany(EstateMedia::class)->where('type', 'image');
     }
+    public function video()
+    {
+        return $this->hasOne(EstateMedia::class)->where('type', 'video');
+    }
     public function auction()
     {
         return $this->hasOne(Auction::class);

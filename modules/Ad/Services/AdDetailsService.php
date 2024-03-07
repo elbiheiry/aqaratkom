@@ -42,6 +42,8 @@ class AdDetailsService
             'uuid' => \Str::uuid(),
             'accepted_at' => now(),
             'is_licensed' => true,
+            'nationality_type' => request('nationality_type'),
+            'is_updated' => true,
         ];
         return Ad::create($adData);
     }
@@ -57,8 +59,8 @@ class AdDetailsService
         $propertyFace = $data['propertyFace'] ? PropertyFace::query()->where('name', 'like', "%" . $data['propertyFace'] . "%")->first()?->id : null;
         $propertyInstrumentPaper = $data['titleDeedTypeName'] ? PropertyInstrumentPaper::query()->where('name', 'like', "%" . $data['titleDeedTypeName'] . "%")->first()?->id : null;
         $authorityCity = AuthorityCity::query()->where('id', $data['location']['cityCode'])->first();
-        $lat = $data['location']['latitude'] ?? $authorityCity->lat;
-        $lng = $data['location']['longitude'] ?? $authorityCity->lng;
+        $lat = ($data['location']['latitude'] ?? request('lat')) ?? $authorityCity->lat;
+        $lng = ($data['location']['longitude'] ?? request('lng')) ?? $authorityCity->lng;
         $bedrooms = $data['numberOfRooms'];
         $formattedData = [
 
@@ -94,6 +96,46 @@ class AdDetailsService
             'description' => $userDetails['description'],
         ];
         return Estate::create($formattedData);
+    }
+    public function updateEstateDetails(array $data, Estate $estate)
+    {
+        $licenseUrl = $data['adLicenseUrl'];
+        $qrCodeDto = new QrcodeDto($licenseUrl, 'license-qr-code');
+        $qrCode = \create_license_qr_code($qrCodeDto);
+        $area = $data['propertyArea'];
+        $category = Category::query()->where('name', 'like', "%" . $data['propertyType'] . "%")->first();
+        $age =  $data['propertyAge'] ? Age::query()->where('name', 'like', "%" . $data['propertyAge'] . "%")->first()?->id : null;
+        $propertyFace = $data['propertyFace'] ? PropertyFace::query()->where('name', 'like', "%" . $data['propertyFace'] . "%")->first()?->id : null;
+        $propertyInstrumentPaper = $data['titleDeedTypeName'] ? PropertyInstrumentPaper::query()->where('name', 'like', "%" . $data['titleDeedTypeName'] . "%")->first()?->id : null;
+        $authorityCity = AuthorityCity::query()->where('id', $data['location']['cityCode'])->first();
+        $bedrooms = $data['numberOfRooms'];
+        $formattedData = [
+
+            'area' => $area,
+            'bedrooms' => $bedrooms,
+            'authority_city_id' => $authorityCity?->id,
+            // 'district_id' => $data['location']['districtCode'],
+            'district' => $data['location']['district'],
+            'street' => $data['location']['street'],
+            'brokerage_license_number' => $data['brokerageAndMarketingLicenseNumber'],
+            'region_id' => $data['location']['regionCode'],
+            'authority_city_id' => $data['location']['cityCode'],
+            'age_id' => $age,
+            'type' => 'ad',
+            'property_face_id' => $propertyFace,
+            'property_instrument_paper_id' => $propertyInstrumentPaper,
+            'authority_response' => json_encode($data),
+            'rerBorders' => json_encode($data['rerBorders']),
+            'qr_code' => $qrCode,
+            'is_constrained' => $data['isConstrained'],
+            'is_pawned' => $data['isPawned'],
+            'is_halted' => $data['isHalted'],
+            'is_testment' => $data['isTestment'],
+            'rer_constraints' => json_encode($data['rerConstraints']),
+            'street_width' => $data['streetWidth'],
+            'category_id' => $category?->id,
+        ];
+        $estate->update($formattedData);
     }
 
     public function formatShowDetails(array $data)

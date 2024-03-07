@@ -240,8 +240,8 @@
                                 @if ($key % 2 == 1 || $key == count($newDetails) - 2)
                     </div>
                 @endif
-                @endif
                 @endforeach
+                @endif
                 <div class="col-12 mt-3 mb-2"></div>
                 <div class="col-md-4 ">
 
