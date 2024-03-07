@@ -128,10 +128,9 @@ class AdsController extends Controller
                 if ($owner->free_ads != 0) {
                     $owner->free_ads--;
                     $owner->save();
-                    return \response()->json([
-                        'ad' => $ad->uuid,
-                        'message' => __('messages.added_successfully'),
-                    ]);
+                    DB::commit();
+                    session()->forget('license_number');
+                    return \redirect()->route('front.aqar.show', $ad->uuid);
                 }
                 $activeSubscription = SubscriptionService::getActiveSubscription($userID);
                 $allowedFeatureTypes = [
