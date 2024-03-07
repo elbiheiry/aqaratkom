@@ -74,7 +74,7 @@
         }
 
         .details-row:nth-child(2n) {
-            background-color: ##00000052;
+            background-color: #00000052;
         }
 
         .details-row:nth-child(2n+1) {

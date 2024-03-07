@@ -225,11 +225,11 @@
 
                 @if ($ad->has_new_details)
                     <div class="col-12 row" id="ad-details">
-                        <div class="col-12">
+                        <div class="col-12 row" style="padding:0;">
                             <p class="head-title">معلومات الإعلان في الهيئة العامة للعقار</p>
                         </div>
                         @foreach ($newDetails as $key => $detail)
-                            @if ($detial['name'] != 'qr_code')
+                            @if ($detail['name'] != 'qr_code')
                                 @if ($key % 2 == 0)
                                     <div class="col-12 row
                                 details-row">
@@ -237,16 +237,30 @@
                                 <div class="col-md-6 d-flex justify-content-between">
                                     <label>{{ $detail['name'] }}</label><span>{{ $detail['value'] }}</span>
                                 </div>
-                                @if ($key % 2 == 0)
+                                @if ($key % 2 == 1 || $key == count($newDetails) - 2)
                     </div>
                 @endif
                 @endif
                 @endforeach
-                <div class="col-md-4">
-                    <div class="qr-code">
-                        <img src="{{ end($newDetails)['value'] }}">
-                        <a href="{{ end($newDetails)['value'] }}" download> تحميل الرمز الشريطي</a>
-                        <img src="{{ asset('front-end/images/authority-logo.png') }}" />
+                <div class="col-12 mt-3 mb-2"></div>
+                <div class="col-md-4 ">
+
+                    <div class="qr-code card">
+                        <h5 class="mb-2">رمز الإستجابة السريعة</h3>
+                            <img src="{{ end($newDetails)['value'] }}">
+                            <a href="{{ end($newDetails)['value'] }}" download> <svg xmlns="http://www.w3.org/2000/svg"
+                                    width="26.234" height="26.673" viewBox="0 0 26.234 26.673">
+                                    <g id="download" transform="translate(-4.213 -0.003)">
+                                        <path id="Path_3076" data-name="Path 3076"
+                                            d="M10.566,0H24.094a6.371,6.371,0,0,1,6.353,6.353V20.323a6.372,6.372,0,0,1-6.353,6.353H10.566a6.372,6.372,0,0,1-6.353-6.353V6.356A6.371,6.371,0,0,1,10.566,0Z"
+                                            fill="#262f6a" fill-rule="evenodd" />
+                                        <path id="Path_3077" data-name="Path 3077"
+                                            d="M153.055,111.872h10.223a.234.234,0,0,1,.235.235v1.305a.234.234,0,0,1-.235.235H153.055a.234.234,0,0,1-.235-.235v-1.305A.234.234,0,0,1,153.055,111.872ZM158,110.377l-5.028-5.03a.612.612,0,0,1-.171-.317.618.618,0,0,1,.608-.738h2.372V97.326a.234.234,0,0,1,.235-.235h4.3a.235.235,0,0,1,.235.235v6.966h2.372a.622.622,0,0,1,.608.738.612.612,0,0,1-.171.317l-5.028,5.03A.235.235,0,0,1,158,110.377Z"
+                                            transform="translate(-140.837 -92.03)" fill="#fff" />
+                                    </g>
+                                </svg>
+                                تحميل الرمز الشريطي</a>
+                            <img src="{{ asset('front-end/images/authority-logo.png') }}" />
                     </div>
                 </div>
                 <div class="col-md-8">
@@ -453,6 +467,57 @@
         .nearby ul li.active {
             color: #262F6A;
 
+        }
+
+        .head-title {
+            background-color: #262F6A;
+            border-top-left-radius: 10px;
+            border-top-right-radius: 10px;
+        }
+
+        .details-row {
+            color: #000;
+            padding: 5px 10px;
+        }
+
+        .details-row:nth-child(2n) {
+            background-color: #00000052;
+        }
+
+        .details-row:nth-child(2n+1) {
+            background-color: #FAFAFA;
+        }
+
+        .head-title {
+            color: #fff;
+            text-align: center;
+            padding: 10px 0;
+        }
+
+        .qr-code {
+            background: #FFFFFF 0% 0% no-repeat padding-box;
+            box-shadow: 0px 3px 6px #00000029;
+            border-radius: 32px;
+            text-align: center;
+            display: flex;
+            align-items: center;
+            padding: 2rem 3rem;
+        }
+
+        .qr-code img:first-of-type {
+            width: 10rem;
+        }
+
+        .qr-code a {
+            margin-top: 1rem;
+            margin-bottom: 1.2rem;
+            padding: 0.5rem 0.7rem;
+            color: #262F6A;
+            background: #262F6A17 0% 0% no-repeat padding-box;
+            display: flex;
+            justify-content: space-between;
+            width: 13rem;
+            border-radius: 18px;
         }
     </style>
 @endpush
