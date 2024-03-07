@@ -64,7 +64,7 @@ class AdsController extends Controller
         $newDetails = [];
         if ($ad->has_new_details) {
             $adDetailsService = new AdDetailsService();
-            $adDetailsService->formatShowDetails($ad->estate->authority_response);
+            $adDetailsService->formatShowDetails(\json_decode($ad->estate->authority_response, true));
         }
         return view('ad::front.show', \compact('ad', 'nearbyAds', 'isFavorite', 'isViewed', 'newDetails'));
     }
