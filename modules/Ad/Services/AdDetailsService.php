@@ -40,6 +40,7 @@ class AdDetailsService
             'owner_phone' => auth()->user()->phone,
             'estate_id' => $estateID,
             'uuid' => \Str::uuid(),
+            'accepted_at' => now(),
         ];
         return Ad::create($adData);
     }
