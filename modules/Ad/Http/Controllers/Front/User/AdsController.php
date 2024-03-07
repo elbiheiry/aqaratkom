@@ -205,7 +205,12 @@ class AdsController extends Controller
         // $categories = Category::select(['id', 'name', 'is_building'])->get();
         // $cities = City::select(['id', 'name'])->get();
         // $neighborhoods = $ad->estate->city->neighborhoods()->select(['id', 'name'])->get();
-        return view('ad::front.edit', compact('ad'));
+        $newDetails = [];
+        if ($ad->has_new_details) {
+            $adDetailsService = new AdDetailsService();
+            $newDetails = $adDetailsService->formatShowDetails(\json_decode($ad->estate->authority_response, true));
+        }
+        return view('ad::front.edit', compact('ad', 'newDetails'));
     }
 
     /**

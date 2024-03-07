@@ -15,6 +15,7 @@ use Modules\Ad\Http\Requests\AdMarketingLicenseRequest;
 use Modules\Ad\Http\Requests\Api\AdFilterRequest;
 use Modules\Ad\Http\Requests\Api\AdRequest;
 use Modules\Ad\Http\Requests\Api\AdUpdateRequest;
+use Modules\Ad\Services\AdDetailsService;
 use Modules\Ad\Services\AdService;
 use Modules\Ad\Transformers\AdShowResource;
 use Modules\Ad\Transformers\User\AdsResource;
@@ -104,10 +105,16 @@ class AdMarketingUserController extends Controller
             $request->nationality_type == 'marketer' ? 1 : 2
         );
         if ($result['success']) {
+
+            $adDetailsService = new AdDetailsService();
+            $adDetailsService->updateEstateDetails($result['body'], $ad->estate);
             $ad->update([
                 'license_number' => $request->get('license_number'),
                 'is_licensed' => true,
                 'is_request' => false,
+                'nationality_type' => $request->nationality_type,
+                'has_new_details' => true,
+                'is_updated' => true,
             ]);
             return JsonResponseMessages::updated();
         } else {
