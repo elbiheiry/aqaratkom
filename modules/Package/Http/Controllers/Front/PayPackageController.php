@@ -41,7 +41,7 @@ class PayPackageController extends Controller
                 auth()->user()->name,
                 auth()->user()->phone,
                 auth()->user()->email,
-                PaymentTypeEnum::AdFeature,
+                PaymentTypeEnum::Subscription,
                 $request->payment_method,
                 auth()->user(),
                 $amountDto,
