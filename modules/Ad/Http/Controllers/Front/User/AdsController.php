@@ -100,6 +100,13 @@ class AdsController extends Controller
         //check on package , count of ads free and type of user
         ValidationService::validateAddingAds();
         ValidationService::hasLicenseNumber();
+        $userID = null;
+        $owner = auth()->user();
+        if ($owner->isCompanyBranch()) {
+            $userID = $owner->main_account_id;
+        } else {
+            $userID = $owner->id;
+        }
         $media = [];
         foreach ($request->file('media') as $file) {
             $mediaDto = new MediaDto($file, 'media');
@@ -115,9 +122,9 @@ class AdsController extends Controller
                 DB::beginTransaction();
                 $estate = $this->service->formatEstateDetails($result['body'], $request->validated());
                 $estateService = new EstateService();
-                $estateService->moveMedia($estate, $request->media);
+                $estateService->moveMedia($estate, $media);
                 $ad = $this->service->format($result['body'], $estate->id);
-                $userID = null;
+
                 $owner = auth()->user();
                 if ($owner->isCompanyBranch()) {
                     DB::table('company_branch_ads')->insert([
@@ -125,21 +132,21 @@ class AdsController extends Controller
                         'ad_id' => $ad->id
                     ]);
                 }
+                $ad->update(['user_id' => $userID]);
                 if ($owner->free_ads != 0) {
                     $owner->free_ads--;
                     $owner->save();
-                    DB::commit();
-                    session()->forget('license_number');
-                    return \redirect()->route('front.aqar.show', $ad->uuid);
+                } else {
+                    $activeSubscription = SubscriptionService::getActiveSubscription($userID);
+                    $allowedFeatureTypes = [
+                        PackageFeatureTypeEnum::UnlimitedNormalAds,
+                        PackageFeatureTypeEnum::NormalAds,
+                    ];
+                    $feature = $activeSubscription->searchInMultipleFeature($allowedFeatureTypes);
+                    $handler = new IncrementFeatureUsageHandler();
+                    $handler->handle($feature, $ad);
                 }
-                $activeSubscription = SubscriptionService::getActiveSubscription($userID);
-                $allowedFeatureTypes = [
-                    PackageFeatureTypeEnum::UnlimitedNormalAds,
-                    PackageFeatureTypeEnum::NormalAds,
-                ];
-                $feature = $activeSubscription->searchInMultipleFeature($allowedFeatureTypes);
-                $handler = new IncrementFeatureUsageHandler();
-                $handler->handle($feature, $ad);
+
                 event(new AdminNotification(__('messages.new_ad_is_added', ['name' => $owner->name])));
                 $price = $ad->type == 'rent' ? SettingsService::getSingle('rent_buy_prices', 'rent_price')   : SettingsService::getSingle('rent_buy_prices', 'buy_price');
                 $amountDto = new PaymentAmountDTO($price['value']);
