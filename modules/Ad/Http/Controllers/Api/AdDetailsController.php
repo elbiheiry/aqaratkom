@@ -84,6 +84,7 @@ class AdDetailsController extends Controller
                 if ($owner->free_ads != 0) {
                     $owner->free_ads--;
                     $owner->save();
+                    DB::commit();
                     return \response()->json([
                         'ad' => $ad->uuid,
                         'message' => __('messages.added_successfully'),

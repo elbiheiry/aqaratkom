@@ -100,13 +100,14 @@
                             @csrf
                             <div class="form-wizard-header">
                                 <ul class="list-unstyled form-wizard-steps clearfix">
-                                    <li class="active" data-validation="image">
+
+                                    <li class="active" data-validation="default">
                                         <span>1</span>
-                                        <h1>صور العقار</h1>
-                                    </li>
-                                    <li data-validation="static-details">
-                                        <span>2</span>
                                         <h1>معلومات الاعلان</h1>
+                                    </li>
+                                    <li data-validation="image">
+                                        <span>2</span>
+                                        <h1>صور العقار</h1>
                                     </li>
                                     <li data-validation="static-details-second">
                                         <span>3</span>
@@ -126,65 +127,6 @@
                                 id="nationality_type">
                             <fieldset class="wizard-fieldset show">
                                 <div class="aqar-detalis">
-                                    <h2>صور العقار</h2>
-                                    <div id="form-upload">
-                                        <div class="form-group">
-                                            <label for="" style="padding-bottom: 20px;">اختار صور عقارك</label>
-                                            {{-- <input type="file" class="form-control" name="media[]" multiple
-                                                id="upload-img" accept="image/*" /> --}}
-                                        </div>
-                                        <div class=" row ">
-                                            @for ($i = 0; $i < 9; $i++)
-                                                <div class=" img-thumb col-md-4 col-12 col-lg-2 relative"
-                                                    id="img-thumb-{{ $i }}">
-
-                                                    <span class="text-danger top-1 absolute left-1 hidden btnRemove"
-                                                        onclick="deleteImage({{ $i }})"
-                                                        id="btnRemove-{{ $i }}">X</span>
-                                                    <div class="img-wrapper"
-                                                        onclick="openImageUploader({{ $i }})">
-                                                        <img style="margin: 0 50%;"
-                                                            src="{{ asset('front-end/images/image_uploader.svg') }}" />
-                                                    </div>
-                                                    <input type="file" id="image-uploader-{{ $i }}"
-                                                        accept="image/*" name="media[]" class="form-control imgUploaders"
-                                                        onchange="changeBackground(this, {{ $i }})"
-                                                        style="display: none;" />
-                                                </div>
-                                            @endfor
-
-                                        </div>
-                                        <div class="adding-video">
-                                            <h2>إضافة فيديو</h2>
-                                            <div class="video-uploader relative" id="video-uploader">
-                                                <span class="text-danger top-1 absolute left-1 hidden btnRemove"
-                                                    onclick="deleteVideo()" id="btnRemove">X</span>
-                                                <div class="img-wrapper" onclick="openVideoUploader()">
-                                                    <img style="margin: 0px 55%;"
-                                                        src="{{ asset('front-end/images/video_uploader.svg') }}" />
-
-                                                    <video id="video" width="100%" class="hidden"
-                                                        style="margin-top:50px;max-width: 50rem;width: 50rem;height: 100%;"
-                                                        controls></video>
-                                                </div>
-                                            </div>
-                                            <input id="video_uploader" class="form-control hidden" type="file"
-                                                accept="video/mp4" name="media[]" onchange="changeVideoBackground(this)">
-                                        </div>
-                                        <div class="invalid-feedback" id="images-error-message">
-                                        </div>
-                                    </div>
-                                    <div class="row">
-                                        <div class="form-group clearfix  confim-info"><a href="javascript:;"
-                                                onclick="validateImagesCount()" class="form-wizard-next-btn float-right">
-                                                استمرار
-                                            </a>
-                                        </div>
-                                    </div>
-                                </div>
-                            </fieldset>
-                            <fieldset class="wizard-fieldset">
-                                <div class="aqar-detalis static-details">
                                     <h2>معلومات الاعلان</h2>
                                     <div class="row">
                                         {{-- <div class="col-md-6">
@@ -267,72 +209,135 @@
                                 </div>
                             </fieldset>
                             <fieldset class="wizard-fieldset">
-                                <div class="aqar-detalis static-details-second">
-                                    <h2>تفاصيل العقار</h2>
-                                    <div class="col-md-6">
-                                        <div class="first">
-                                            <label>العنوان</label>
-                                            <input id="validation-form-1" type="text" name="title"
-                                                class="form-control  @error('estate.title') is-invalid @enderror required-field length-field"
-                                                data-title="عنوان للاعلان" data-length-min="3" data-length-max="50"
-                                                placeholder="" minlength="3" maxlength="50"
-                                                value="{{ isset($model) ? $model->estate->title : old('title') }}"
-                                                required placeholder="الرجاء كتابة عنوان مختصر للعقار">
-                                            <div class="invalid-feedback">
-                                                @error('title')
-                                                    {{ $errors->first('title') }}
-                                                @enderror
-                                            </div>
+                                <div class="aqar-detalis">
+                                    <h2>صور العقار</h2>
+                                    <div id="form-upload">
+                                        <div class="form-group">
+                                            <label for="" style="padding-bottom: 20px;">اختار صور عقارك</label>
+                                            {{-- <input type="file" class="form-control" name="media[]" multiple
+                                                id="upload-img" accept="image/*" /> --}}
                                         </div>
-                                    </div>
+                                        <div class=" row ">
+                                            @for ($i = 0; $i < 9; $i++)
+                                                <div class=" img-thumb col-md-4 col-12 col-lg-2 relative"
+                                                    id="img-thumb-{{ $i }}">
 
-                                    <div class="col-md-6">
-                                        <div class="first" id="price">
-                                            <label>السعر</label>
-                                            <input id="validation-form-1" type="number" name="price"
-                                                class="form-control  @error('price') is-invalid @enderror @error('price_of_meters') is-invalid @enderror required-field"
-                                                style="padding-left: 12%;" data-title="السعر" placeholder=""
-                                                min="1" value="{{ isset($model) ? $model->price : old('price') }}"
-                                                max="100000000000" required>
-                                            <span class="define">ر .س</span>
+                                                    <span class="text-danger top-1 absolute left-1 hidden btnRemove"
+                                                        onclick="deleteImage({{ $i }})"
+                                                        id="btnRemove-{{ $i }}">X</span>
+                                                    <div class="img-wrapper"
+                                                        onclick="openImageUploader({{ $i }})">
+                                                        <img style="margin: 0 50%;"
+                                                            src="{{ asset('front-end/images/image_uploader.svg') }}" />
+                                                    </div>
+                                                    <input type="file" id="image-uploader-{{ $i }}"
+                                                        accept="image/*" name="media[]" class="form-control imgUploaders"
+                                                        onchange="changeBackground(this, {{ $i }})"
+                                                        style="display: none;" />
+                                                </div>
+                                            @endfor
 
-                                            <div class="invalid-feedback">
-                                                @error('price')
-                                                    {{ $errors->first('price') }}
-                                                @enderror
-                                                @error('price_of_meters')
-                                                    {{ $errors->first('price_of_meters') }}
-                                                @enderror
-                                            </div>
                                         </div>
-                                    </div>
-                                    <div class="col-md-12">
-                                        <div class="first">
-                                            <label>وصف العقار</label>
-                                            <textarea id="update-profile-form-5" name="description" class="form-control required-field length-field"
-                                                data-title="الوصف" placeholder="" data-length-min="3" data-length-max="2000" required>{{ isset($model) ? $model->estate->description : old('estate.description') }}</textarea>
-                                            <div class="invalid-feedback">
-                                                @error('description')
-                                                    {{ $errors->first('description') }}
-                                                @enderror
-                                            </div>
+                                        <div class="adding-video">
+                                            <h2>إضافة فيديو</h2>
+                                            <div class="video-uploader relative" id="video-uploader">
+                                                <span class="text-danger top-1 absolute left-1 hidden btnRemove"
+                                                    onclick="deleteVideo()" id="btnRemove">X</span>
+                                                <div class="img-wrapper" onclick="openVideoUploader()">
+                                                    <img style="margin: 0px 55%;"
+                                                        src="{{ asset('front-end/images/video_uploader.svg') }}" />
 
+                                                    <video id="video" width="100%" class="hidden"
+                                                        style="margin-top:50px;max-width: 50rem;width: 50rem;height: 100%;"
+                                                        controls></video>
+                                                </div>
+                                            </div>
+                                            <input id="video_uploader" class="form-control hidden" type="file"
+                                                accept="video/mp4" name="media[]" onchange="changeVideoBackground(this)">
+                                        </div>
+                                        <div class="invalid-feedback" id="images-error-message">
                                         </div>
                                     </div>
                                     <div class="row">
+                                        <div class="form-group clearfix  confim-info"><a href="javascript:;"
+                                                onclick="validateImagesCount()" class="form-wizard-next-btn float-right">
+                                                استمرار
+                                            </a>
+                                        </div>
+                                    </div>
+                                </div>
+                            </fieldset>
+
+                            <fieldset class="wizard-fieldset">
+                                <div class="aqar-detalis static-details-second">
+                                    <h2>تفاصيل العقار</h2>
+                                    <div class="row">
+                                        <div class="col-md-6">
+                                            <div class="first">
+                                                <label>العنوان</label>
+                                                <input id="validation-form-1" type="text" name="title"
+                                                    class="form-control  @error('estate.title') is-invalid @enderror required-field length-field"
+                                                    data-title="عنوان للاعلان" data-length-min="3" data-length-max="50"
+                                                    placeholder="" minlength="3" maxlength="50"
+                                                    value="{{ isset($model) ? $model->estate->title : old('title') }}"
+                                                    required placeholder="الرجاء كتابة عنوان مختصر للعقار">
+                                                <div class="invalid-feedback">
+                                                    @error('title')
+                                                        {{ $errors->first('title') }}
+                                                    @enderror
+                                                </div>
+                                            </div>
+                                        </div>
 
                                         <div class="col-md-6">
-                                            <div class="right-account">
-                                                <a href="javascript:;" class="form-wizard-previous-btn float-left">
-                                                    رجوع
-                                                </a>
+                                            <div class="first" id="price">
+                                                <label>السعر</label>
+                                                <input id="validation-form-1" type="number" name="price"
+                                                    class="form-control  @error('price') is-invalid @enderror @error('price_of_meters') is-invalid @enderror required-field"
+                                                    style="padding-left: 12%;" data-title="السعر" placeholder=""
+                                                    min="1"
+                                                    value="{{ isset($model) ? $model->price : old('price') }}"
+                                                    max="100000000000" required>
+                                                <span class="define">ر .س</span>
+
+                                                <div class="invalid-feedback">
+                                                    @error('price')
+                                                        {{ $errors->first('price') }}
+                                                    @enderror
+                                                    @error('price_of_meters')
+                                                        {{ $errors->first('price_of_meters') }}
+                                                    @enderror
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-12">
+                                            <div class="first">
+                                                <label>وصف العقار</label>
+                                                <textarea id="update-profile-form-5" name="description" class="form-control required-field length-field"
+                                                    data-title="الوصف" placeholder="" data-length-min="3" data-length-max="2000" required>{{ isset($model) ? $model->estate->description : old('estate.description') }}</textarea>
+                                                <div class="invalid-feedback">
+                                                    @error('description')
+                                                        {{ $errors->first('description') }}
+                                                    @enderror
+                                                </div>
 
                                             </div>
                                         </div>
-                                        <div class="col-md-6">
-                                            <div class="form-group clearfix confim-info">
-                                                <a href="javascript:;"
-                                                    class="form-wizard-next-btn float-right">استمرار</a>
+                                        <div class="row">
+
+                                            <div class="col-md-6">
+                                                <div class="right-account">
+                                                    <a href="javascript:;" class="form-wizard-previous-btn float-left">
+                                                        رجوع
+                                                    </a>
+
+                                                </div>
+                                            </div>
+                                            <div class="col-md-6">
+                                                <div class="form-group clearfix confim-info">
+                                                    <a href="javascript:;"
+                                                        class="form-wizard-next-btn float-right">استمرار</a>
+                                                </div>
                                             </div>
                                         </div>
                                     </div>
@@ -399,6 +404,62 @@
     {{-- <script src="{{ asset('front-end/js/video_previewer.js') }}"></script> --}}
     @include('partials.map-scripts')
     <script>
+        let licenseNumber = document.getElementById('license_number').value;
+        let nationalityNumber = document.getElementById('nationality_number').value;
+        let nationalityType = document.getElementById('nationality_type').value;
+        let token = "{{ auth()->user()->createToken('access token')->plainTextToken }}";
+        let licenseData = {
+            license_number: licenseNumber,
+            nationality_number: nationalityNumber,
+            nationality_type: nationalityType
+        };
+        fetch('{{ route('user.ad-details') }}', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'Accept': 'application/json',
+                    'auth-key': token,
+                },
+                body: JSON.stringify(licenseData)
+            }).then((response) => {
+                return response.json();
+            })
+            .then((response) => {
+                let element = document.getElementById('ad-details');
+
+                // Loop through details and group every two details in the same row
+                for (let i = 0; i < response.details.length; i += 2) {
+                    if (response.details[i].name != 'qr_code') {
+                        let mainElement = document.createElement('div');
+                        mainElement.classList.add('col-12', 'row', 'details-row');
+
+                        for (let j = i; j < Math.min(i + 2, response.details.length); j++) {
+                            let detail = response.details[j];
+
+                            if (detail.name != 'qr_code') {
+                                let element1 = document.createElement('div');
+                                element1.classList.add('col-md-6', 'd-flex', 'justify-content-between');
+                                element1.innerHTML =
+                                    `<label>${detail.name}</label><span>${detail.value}</span>`;
+                                mainElement.appendChild(element1);
+                            }
+                        }
+
+                        element.appendChild(mainElement);
+                    }
+                }
+                //get qr_code
+                let qrCode = response.details.find(detail => detail.name == 'qr_code');
+                if (qrCode) {
+                    let qrCodeElement = document.createElement('div');
+                    qrCodeElement.classList.add('col-12', 'row', 'details-row', 'justify-content-center');
+                    qrCodeElement.innerHTML =
+                        `<img src="${qrCode.value}" style="width: 100px;">`;
+                    element.appendChild(qrCodeElement);
+                }
+            })
+
+
         const validateImagesCount = () => {
             let hasError = false;
             count = 0;
@@ -488,65 +549,10 @@
                     jQuery(this).siblings(".wizard-form-error").slideUp();
                 }
             });
+
             nextWizardStep = !validationMethods[currentActiveStep[0].dataset.validation](currentActiveStep[0]
                 .dataset.validation == 'static-details-second');
-            if (currentActiveStep[0].dataset.validation == 'image') {
-                let licenseNumber = document.getElementById('license_number').value;
-                let nationalityNumber = document.getElementById('nationality_number').value;
-                let nationalityType = document.getElementById('nationality_type').value;
-                let token = "{{ auth()->user()->createToken('access token')->plainTextToken }}";
-                let licenseData = {
-                    license_number: licenseNumber,
-                    nationality_number: nationalityNumber,
-                    nationality_type: nationalityType
-                };
-                fetch('{{ route('user.ad-details') }}', {
-                        method: 'POST',
-                        headers: {
-                            'Content-Type': 'application/json',
-                            'Accept': 'application/json',
-                            'auth-key': token,
-                        },
-                        body: JSON.stringify(licenseData)
-                    }).then((response) => {
-                        return response.json();
-                    })
-                    .then((response) => {
-                        let element = document.getElementById('ad-details');
 
-                        // Loop through details and group every two details in the same row
-                        for (let i = 0; i < response.details.length; i += 2) {
-                            if (response.details[i].name != 'qr_code') {
-                                let mainElement = document.createElement('div');
-                                mainElement.classList.add('col-12', 'row', 'details-row');
-
-                                for (let j = i; j < Math.min(i + 2, response.details.length); j++) {
-                                    let detail = response.details[j];
-
-                                    if (detail.name != 'qr_code') {
-                                        let element1 = document.createElement('div');
-                                        element1.classList.add('col-md-6', 'd-flex', 'justify-content-between');
-                                        element1.innerHTML =
-                                            `<label>${detail.name}</label><span>${detail.value}</span>`;
-                                        mainElement.appendChild(element1);
-                                    }
-                                }
-
-                                element.appendChild(mainElement);
-                            }
-                        }
-                        //get qr_code
-                        let qrCode = response.details.find(detail => detail.name == 'qr_code');
-                        if (qrCode) {
-                            let qrCodeElement = document.createElement('div');
-                            qrCodeElement.classList.add('col-12', 'row', 'details-row');
-                            qrCodeElement.innerHTML =
-                                `<img src="${qrCode.value}" style="width: 100px; height: 100px;">`;
-                            element.appendChild(qrCodeElement);
-                        }
-                    })
-
-            }
             if (nextWizardStep) {
                 next.parents(".wizard-fieldset").removeClass("show", "400");
                 currentActiveStep
