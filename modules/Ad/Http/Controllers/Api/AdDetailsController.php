@@ -58,6 +58,8 @@ class AdDetailsController extends Controller
         $owner = auth()->user();
         if ($owner->isCompanyBranch()) {
             $userID = $owner->main_account_id;
+        } else {
+            $userID = $owner->id;
         }
         if (auth()->user()->free_ads == 0) {
             SubscriptionService::checkHasActiveSubscription($userID);
@@ -81,23 +83,20 @@ class AdDetailsController extends Controller
                         'ad_id' => $ad->id
                     ]);
                 }
+                $ad->update(['user_id' => $userID]);
                 if ($owner->free_ads != 0) {
                     $owner->free_ads--;
                     $owner->save();
-                    DB::commit();
-                    return \response()->json([
-                        'ad' => $ad->uuid,
-                        'message' => __('messages.added_successfully'),
-                    ]);
+                } else {
+                    $activeSubscription = SubscriptionService::getActiveSubscription($userID);
+                    $allowedFeatureTypes = [
+                        PackageFeatureTypeEnum::UnlimitedNormalAds,
+                        PackageFeatureTypeEnum::NormalAds,
+                    ];
+                    $feature = $activeSubscription->searchInMultipleFeature($allowedFeatureTypes);
+                    $handler = new IncrementFeatureUsageHandler();
+                    $handler->handle($feature, $ad);
                 }
-                $activeSubscription = SubscriptionService::getActiveSubscription($userID);
-                $allowedFeatureTypes = [
-                    PackageFeatureTypeEnum::UnlimitedNormalAds,
-                    PackageFeatureTypeEnum::NormalAds,
-                ];
-                $feature = $activeSubscription->searchInMultipleFeature($allowedFeatureTypes);
-                $handler = new IncrementFeatureUsageHandler();
-                $handler->handle($feature, $ad);
                 event(new AdminNotification(__('messages.new_ad_is_added', ['name' => $owner->name])));
                 $price = $ad->type == 'rent' ? SettingsService::getSingle('rent_buy_prices', 'rent_price')   : SettingsService::getSingle('rent_buy_prices', 'buy_price');
                 $amountDto = new PaymentAmountDTO($price['value']);
