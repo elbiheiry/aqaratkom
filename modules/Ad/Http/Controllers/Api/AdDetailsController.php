@@ -29,10 +29,9 @@ class AdDetailsController extends Controller
     public function getDetails(AdMarketingLicenseRequest $request)
     {
         //validate with api of ministry of housing
-        $isUsed = DB::table('ads')->where('license_number', $request->get('license_number'))->exists();
-        abort_if($isUsed, 422, __('messages.license_is_used_before'));
-        $detailsService = new AdDetailsService();
-        $result = TakamolatService::createRequest2(
+        // $isUsed = DB::table('ads')->where('license_number', $request->get('license_number'))->exists();
+        // abort_if($isUsed, 422, __('messages.license_is_used_before'));
+        $result = TakamolatService::createRequest(
             $request->license_number,
             $request->nationality_number,
             $request->nationality_type == 'marketer' ? 1 : 2
@@ -52,8 +51,8 @@ class AdDetailsController extends Controller
     public function storeAd(AdDetailsRequest $request)
     {
         //check on takamolat , check on subscription
-        $isUsed = DB::table('ads')->where('license_number', $request->get('license_number'))->exists();
-        abort_if($isUsed, 422, __('messages.license_is_used_before'));
+        // $isUsed = DB::table('ads')->where('license_number', $request->get('license_number'))->exists();
+        // abort_if($isUsed, 422, __('messages.license_is_used_before'));
         $userID = null;
         $owner = auth()->user();
         if ($owner->isCompanyBranch()) {

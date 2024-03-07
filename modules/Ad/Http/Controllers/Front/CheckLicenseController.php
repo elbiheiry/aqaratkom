@@ -28,10 +28,10 @@ class CheckLicenseController extends Controller
     public function store(AdMarketingLicenseRequest $request)
     {
         try {
-            $isUsed = DB::table('ads')->where('license_number', $request->get('license_number'))->exists();
-            if ($isUsed) {
-                return redirect()->back()->with('fail', __('messages.license_is_used_before'));
-            }
+            // $isUsed = DB::table('ads')->where('license_number', $request->get('license_number'))->exists();
+            // if ($isUsed) {
+            //     return redirect()->back()->with('fail', __('messages.license_is_used_before'));
+            // }
             $result = TakamolatService::createRequest(
                 $request->license_number,
                 $request->nationality_number,
