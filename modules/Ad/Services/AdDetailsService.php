@@ -41,6 +41,7 @@ class AdDetailsService
             'estate_id' => $estateID,
             'uuid' => \Str::uuid(),
             'accepted_at' => now(),
+            'is_licensed' => true,
         ];
         return Ad::create($adData);
     }

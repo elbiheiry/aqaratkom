@@ -197,15 +197,15 @@ class AdsController extends Controller
             'estate',
             'estate.city:id',
             'estate.category',
-            'estate.details' => fn ($query) => $query->select(['estate_id', 'estate_attribute_id', 'estate_attribute_value_id', 'value']),
-            'estate.details.attribute' => fn ($query) => $query->select(['id', 'name', 'type', 'unit']),
-            'estate.details.attributeValue' => fn ($query) => $query->select(['id', 'value']),
-            'estate.details.attribute.values' => fn ($query) => $query->select(['id', 'estate_attribute_id', 'value'])
+            // 'estate.details' => fn ($query) => $query->select(['estate_id', 'estate_attribute_id', 'estate_attribute_value_id', 'value']),
+            // 'estate.details.attribute' => fn ($query) => $query->select(['id', 'name', 'type', 'unit']),
+            // 'estate.details.attributeValue' => fn ($query) => $query->select(['id', 'value']),
+            // 'estate.details.attribute.values' => fn ($query) => $query->select(['id', 'estate_attribute_id', 'value'])
         ]);
-        $categories = Category::select(['id', 'name', 'is_building'])->get();
-        $cities = City::select(['id', 'name'])->get();
-        $neighborhoods = $ad->estate->city->neighborhoods()->select(['id', 'name'])->get();
-        return view('ad::front.edit', compact('cities', 'categories', 'ad', 'neighborhoods'));
+        // $categories = Category::select(['id', 'name', 'is_building'])->get();
+        // $cities = City::select(['id', 'name'])->get();
+        // $neighborhoods = $ad->estate->city->neighborhoods()->select(['id', 'name'])->get();
+        return view('ad::front.edit', compact('ad'));
     }
 
     /**
