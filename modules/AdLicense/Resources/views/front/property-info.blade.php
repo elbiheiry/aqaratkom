@@ -1,5 +1,16 @@
 @extends('front-end.main')
 @push('custom-style')
+    <style>
+        input[type=date] {
+            text-align: right;
+        }
+
+        input[type="date"]:before {
+            color: lightgrey;
+            content: attr(placeholder) !important;
+            margin-right: 0.5em;
+        }
+    </style>
 @endpush
 
 @section('content')
@@ -89,11 +100,10 @@
                                     <div class="first">
                                         <label>تاريخ ميلاد المالك</label>
 
-                                        <input type="text" id="hajriDateInput"
+                                        <input type="date" id=""
                                             class="form-control @error('ownership.birthday') is-invalid @enderror"
                                             data-valid-name="تاريخ ميلاد المالك" name="ownership[birthday]"
-                                            data-regex="^([1-9]|(0|1|2)[0-9]|30)(-)([1-9]|1[0-2]|0[1-9])(-)(14[0-9]{2})$"
-                                            data-type="date" placeholder="تاريخ الميلاد بالهجري">
+                                            data-type="date">
                                         <div class="invalid-feedback">
                                             @error('ownership.birthday')
                                                 {{ $errors->first('ownership.birthday') }}
@@ -162,10 +172,9 @@
                                     </div>
                                     <div class="first">
                                         <label>تاريخ ميلاد الوكيل</label>
-                                        <input type="text" id="hajriDateInput2"
+                                        <input type="date" id=""
                                             class="form-control  @error('ownership.birthday') is-invalid @enderror"
                                             name="ownership[birthday]" data-valid-name="تاريخ ميلاد الوكيل"
-                                            data-regex="^([1-9]|(0|1|2)[0-9]|30)(-)([1-9]|1[0-2]|0[1-9])(-)(14[0-9]{2})$"
                                             data-type="date" placeholder="الرجاء كتابة تاريخ ميلاد الوكيل">
                                         <div class="invalid-feedback">
                                             @error('ownership.birthday')
@@ -222,10 +231,9 @@
 
                                     <div class="first">
                                         <label>تاريخ ميلاد الوكيل</label>
-                                        <input type="text" id="hajriDateInput3"
+                                        <input type="date" id=""
                                             class="form-control @error('ownership.birthday') is-invalid @enderror"
                                             name="ownership[birthday]" data-valid-name="تاريخ ميلاد الوكيل"
-                                            data-regex="^([1-9]|(0|1|2)[0-9]|30)(-)([1-9]|1[0-2]|0[1-9])(-)(14[0-9]{2})$"
                                             data-type="date" placeholder="الرجاء كتابة تاريخ ميلاد الوكيل">
                                         <div class="invalid-feedback">
                                             @error('ownership.birthday')
