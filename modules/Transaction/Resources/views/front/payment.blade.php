@@ -91,7 +91,7 @@
                                         <p>الإجمالي</p>
                                     </div>
                                     <div class="type">
-                                        <p>{{ $package->amount }} ر.س</p>
+                                        <p>{{ $transaction->amount }} ر.س</p>
                                     </div>
                                 </li>
                             </ul>
