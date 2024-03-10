@@ -31,11 +31,9 @@
                             <div class="addAccount">
                                 <div class="row">
                                     <div class="col-md-6">
+                                        <form method="post"
+                                            action="{{ route('front.sub-account.update', ['branch' => $user->uuid]) }}">
 
-                                        <form method="put"
-                                            action="{{ route('front.sub-account.update', ['user' => $user->uuid]) }}">
-                                            @csrf
-                                            @method('put')
                                             <div class="first">
                                                 <div class="photo">
                                                     <img src="{{ asset('front-end/images/icons/user.svg') }}">
@@ -90,6 +88,8 @@
                                                     <img src="{{ asset('front-end/images/icons/eye-crossed.svg') }}">
                                                 </div>
                                             </div>
+                                            @csrf
+                                            @method('put')
                                             <div class="first">
                                                 <button type="submit">تعديل
                                                     الحساب</button>

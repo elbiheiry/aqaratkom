@@ -176,7 +176,7 @@
                             <div class="parent">
                                 <div class="right">
                                     <div class="photo">
-                                        <img src="{{ asset('front-end/images/mortgage.svg') }}">
+                                        <img src="{{ asset('front-end/images/services/Group 44752.svg') }}">
                                     </div>
                                     <div class="content">
                                         <h2>التمويل العقاري</h2>
@@ -206,12 +206,19 @@
                         يمكنك تسويق عقارك على موقعنا بكل سهولة، او بإمكانك تفويض فريق عقاراتكم
                         لبيع وتأجير العقار بالنيابة عنك بكل سهولة
                     </p>
-                    <a href="{{ route('front.ad.create') }}">أضف عقارك الأن</a>
+                    @if (auth()->guest() || (auth()->check() && auth()->user()->type != 'customer'))
+                        <a href="{{ route('front.ad.create') }}">أضف عقارك الأن</a>
+                    @endif
+
                 </div>
                 <div class="second">
-                    <a href="{{ route('front.ad.create') }}">
+                    @if (auth()->guest() || (auth()->check() && auth()->user()->type != 'customer'))
+                        <a href="{{ route('front.ad.create') }}">
+                            <img src="{{ asset('front-end/images/add-property.png') }}" />
+                        </a>
+                    @else
                         <img src="{{ asset('front-end/images/add-property.png') }}" />
-                    </a>
+                    @endif
                 </div>
             </div>
         </div>

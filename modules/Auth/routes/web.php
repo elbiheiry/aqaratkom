@@ -67,8 +67,11 @@ Route::group(['middleware' => 'auth'], function () {
         Route::get('/new-sub-account', [ProfileController::class, 'createSubAccount'])->name('sub-account.create');
         Route::get('/{user}/edit-sub-account', [ProfileController::class, 'editSubAccount'])->name('sub-account.edit');
         Route::post('/sub-accounts/store', [ProfileController::class, 'storeSubAccount'])->name('sub-account.store');
-        Route::put('/sub-accounts/{user}/update-sub-account', [ProfileController::class, 'updateSubAccount'])->name('sub-account.update');
+        Route::put('/sub-accounts/{branch}/update-sub-account', [ProfileController::class, 'updateSubAccount'])->name('sub-account.update');
         Route::delete('/sub-accounts/{user}/destroy-sub-account', [ProfileController::class, 'destroySubAccount'])->name('sub-account.destroy');
+
+        Route::get('/transactions', [ProfileController::class, 'transactions'])->name('transactions');
+        Route::get('/prepaid-transactions', [ProfileController::class, 'prepaid_transactions'])->name('prepaid_transactions');
     });
 });
 Route::post('', []);

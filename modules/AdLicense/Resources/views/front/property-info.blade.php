@@ -1,5 +1,16 @@
 @extends('front-end.main')
 @push('custom-style')
+    <style>
+        input[type=date] {
+            text-align: right;
+        }
+
+        input[type="date"]:before {
+            color: lightgrey;
+            content: attr(placeholder) !important;
+            margin-right: 0.5em;
+        }
+    </style>
 @endpush
 
 @section('content')
@@ -89,10 +100,11 @@
                                     <div class="first">
                                         <label>تاريخ ميلاد المالك</label>
 
-                                        <input type="date" id="hajriDateInput"
+
+                                        <input type="date" id=""
                                             class="form-control @error('ownership.birthday') is-invalid @enderror"
-                                            data-valid-name="تاريخ ميلاد المالك" name="ownership[birthday]" data-type="date"
-                                            placeholder="تاريخ الميلاد ">
+                                            data-valid-name="تاريخ ميلاد المالك" name="ownership[birthday]"
+                                            data-type="date">
                                         <div class="invalid-feedback">
                                             @error('ownership.birthday')
                                                 {{ $errors->first('ownership.birthday') }}
@@ -161,7 +173,8 @@
                                     </div>
                                     <div class="first">
                                         <label>تاريخ ميلاد الوكيل</label>
-                                        <input type="date" id="hajriDateInput2"
+
+                                        <input type="date" id=""
                                             class="form-control  @error('ownership.birthday') is-invalid @enderror"
                                             name="ownership[birthday]" data-valid-name="تاريخ ميلاد الوكيل"
                                             data-type="date" placeholder="الرجاء كتابة تاريخ ميلاد الوكيل">
@@ -220,7 +233,8 @@
 
                                     <div class="first">
                                         <label>تاريخ ميلاد الوكيل</label>
-                                        <input type="date" id="hajriDateInput3"
+
+                                        <input type="date" id=""
                                             class="form-control @error('ownership.birthday') is-invalid @enderror"
                                             name="ownership[birthday]" data-valid-name="تاريخ ميلاد الوكيل"
                                             data-type="date" placeholder="الرجاء كتابة تاريخ ميلاد الوكيل">

@@ -13,6 +13,7 @@
 
 use Illuminate\Support\Facades\Route;
 use Modules\Transaction\Http\Controllers\Admin\TransactionController;
+use Modules\Transaction\Http\Controllers\Front\UserTransactionController;
 use Modules\Transaction\Services\PaymentService;
 
 Route::middleware(['auth:sanctum', 'role:admin'])->name('dashboard.')->prefix('dashboard')->group(function () {
@@ -26,6 +27,16 @@ Route::middleware(['auth:sanctum', 'role:admin'])->name('dashboard.')->prefix('d
     Route::get('transaction/package-bills/edit/{transaction}', [TransactionController::class, 'editPackageBills'])->name('package_bills.edit');
     Route::put('transaction/package-bills/edit/{id}', [TransactionController::class, 'updatePackageBills'])->name('package_bills.update');
     Route::get('transaction-export', [TransactionController::class, 'exportExcel'])->name('transaction.export');
+});
+Route::group(['middleware' => 'auth'], function () {
+    Route::name('front.')->prefix('profile/')->group(function () {
+        Route::get('/transactions/ajax', [UserTransactionController::class, 'index'])->name('transactions.ajax');
+        Route::get('/pre-paid-transactions/ajax', [UserTransactionController::class, 'prePaid'])->name('prepaid-transactions.ajax');
+        Route::get('/transactions/{transactionID}', [UserTransactionController::class, 'show'])->name('transactions.show');
+        Route::get('/transactions/{transactionID}/print', [UserTransactionController::class, 'print'])->name('transactions.print');
+        Route::get('/payment/{transactionID}', [UserTransactionController::class, 'payment'])->name('transactions.payment');
+        Route::post('/pay/{transactionID}', [UserTransactionController::class, 'pay'])->name('transactions.pay');
+    });
 });
 
 Route::get('success-payment', function () {

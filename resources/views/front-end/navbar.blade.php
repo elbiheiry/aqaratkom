@@ -104,7 +104,9 @@
                                         <i class="fa-solid fa-angle-down"></i>
                                     </a>
                                     <ul class="dropdown-menu" aria-labelledby="navbarDropdown" style="height: auto">
-                                        <li><a class="dropdown-item" href="{{ route('front.profile.ads') }}">لوحة
+                                        <li>
+                                            <a class="dropdown-item"
+                                                href="{{ auth()->user()->type != 'customer' ? route('front.profile.ads') : route('front.change-data.show') }}">لوحة
                                                 التحكم</a>
                                         </li>
                                         <li>
