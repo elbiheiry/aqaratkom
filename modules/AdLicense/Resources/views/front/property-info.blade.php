@@ -89,11 +89,10 @@
                                     <div class="first">
                                         <label>تاريخ ميلاد المالك</label>
 
-                                        <input type="text" id="hajriDateInput"
+                                        <input type="date" id="hajriDateInput"
                                             class="form-control @error('ownership.birthday') is-invalid @enderror"
-                                            data-valid-name="تاريخ ميلاد المالك" name="ownership[birthday]"
-                                            data-regex="^([1-9]|(0|1|2)[0-9]|30)(-)([1-9]|1[0-2]|0[1-9])(-)(14[0-9]{2})$"
-                                            data-type="date" placeholder="تاريخ الميلاد بالهجري">
+                                            data-valid-name="تاريخ ميلاد المالك" name="ownership[birthday]" data-type="date"
+                                            placeholder="تاريخ الميلاد ">
                                         <div class="invalid-feedback">
                                             @error('ownership.birthday')
                                                 {{ $errors->first('ownership.birthday') }}
@@ -162,10 +161,9 @@
                                     </div>
                                     <div class="first">
                                         <label>تاريخ ميلاد الوكيل</label>
-                                        <input type="text" id="hajriDateInput2"
+                                        <input type="date" id="hajriDateInput2"
                                             class="form-control  @error('ownership.birthday') is-invalid @enderror"
                                             name="ownership[birthday]" data-valid-name="تاريخ ميلاد الوكيل"
-                                            data-regex="^([1-9]|(0|1|2)[0-9]|30)(-)([1-9]|1[0-2]|0[1-9])(-)(14[0-9]{2})$"
                                             data-type="date" placeholder="الرجاء كتابة تاريخ ميلاد الوكيل">
                                         <div class="invalid-feedback">
                                             @error('ownership.birthday')
@@ -222,10 +220,9 @@
 
                                     <div class="first">
                                         <label>تاريخ ميلاد الوكيل</label>
-                                        <input type="text" id="hajriDateInput3"
+                                        <input type="date" id="hajriDateInput3"
                                             class="form-control @error('ownership.birthday') is-invalid @enderror"
                                             name="ownership[birthday]" data-valid-name="تاريخ ميلاد الوكيل"
-                                            data-regex="^([1-9]|(0|1|2)[0-9]|30)(-)([1-9]|1[0-2]|0[1-9])(-)(14[0-9]{2})$"
                                             data-type="date" placeholder="الرجاء كتابة تاريخ ميلاد الوكيل">
                                         <div class="invalid-feedback">
                                             @error('ownership.birthday')
@@ -253,7 +250,7 @@
     </section>
 @endsection
 @push('custom-script')
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/moment.js/2.29.1/moment.min.js"></script>
+    {{-- <script src="https://cdnjs.cloudflare.com/ajax/libs/moment.js/2.29.1/moment.min.js"></script>
     <script src="{{ asset('front-end/js/moment-hijri.js') }}"></script>
     <script>
         var hajriDateInput = document.getElementById('hajriDateInput');
@@ -356,7 +353,7 @@
                 hajriDateInput.parentNode.removeChild(datePicker);
             }
         });
-    </script>
+    </script> --}}
     <script>
         let tabs = [
             'person-pills',

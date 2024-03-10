@@ -17,6 +17,7 @@ use Modules\Ad\Http\Requests\AdStoreRequest;
 use Modules\Ad\Http\Requests\AdUpdateRequest;
 use Modules\Ad\Http\Requests\Api\AdFilterRequest;
 use Modules\Ad\Http\Requests\Front\AdDetailsRequest;
+use Modules\Ad\Http\Requests\UpdateAdDetailRequest;
 use Modules\Ad\Services\AdDetailsService;
 use Modules\Ad\Services\AdService;
 use Modules\Ad\Services\ValidationService;
@@ -219,7 +220,7 @@ class AdsController extends Controller
      * @param int $id
      * @return Renderable
      */
-    public function update(AdUpdateRequest $request, Ad $ad)
+    public function update(UpdateAdDetailRequest $request, Ad $ad)
     {
         $media = [];
         if ($request->has('media'))
@@ -233,7 +234,11 @@ class AdsController extends Controller
             $request->get('details') ?? [],
             $media
         );
-        $this->adService->createOrUpdate($adDto, $estateDto, $ad);
+
+        $estateService = new EstateService();
+        $estateService->moveMedia($ad->estate, $media);
+        $ad->estate->update($request->only(['title', 'description']));
+        $ad->update(['price' => $request->get('price')]);
         return \redirect()->route('front.profile.ads');
     }
 
