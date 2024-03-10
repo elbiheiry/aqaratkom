@@ -100,6 +100,7 @@
                                     <div class="first">
                                         <label>تاريخ ميلاد المالك</label>
 
+
                                         <input type="date" id=""
                                             class="form-control @error('ownership.birthday') is-invalid @enderror"
                                             data-valid-name="تاريخ ميلاد المالك" name="ownership[birthday]"
@@ -172,6 +173,7 @@
                                     </div>
                                     <div class="first">
                                         <label>تاريخ ميلاد الوكيل</label>
+
                                         <input type="date" id=""
                                             class="form-control  @error('ownership.birthday') is-invalid @enderror"
                                             name="ownership[birthday]" data-valid-name="تاريخ ميلاد الوكيل"
@@ -231,6 +233,7 @@
 
                                     <div class="first">
                                         <label>تاريخ ميلاد الوكيل</label>
+
                                         <input type="date" id=""
                                             class="form-control @error('ownership.birthday') is-invalid @enderror"
                                             name="ownership[birthday]" data-valid-name="تاريخ ميلاد الوكيل"
@@ -261,7 +264,7 @@
     </section>
 @endsection
 @push('custom-script')
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/moment.js/2.29.1/moment.min.js"></script>
+    {{-- <script src="https://cdnjs.cloudflare.com/ajax/libs/moment.js/2.29.1/moment.min.js"></script>
     <script src="{{ asset('front-end/js/moment-hijri.js') }}"></script>
     <script>
         var hajriDateInput = document.getElementById('hajriDateInput');
@@ -364,7 +367,7 @@
                 hajriDateInput.parentNode.removeChild(datePicker);
             }
         });
-    </script>
+    </script> --}}
     <script>
         let tabs = [
             'person-pills',
