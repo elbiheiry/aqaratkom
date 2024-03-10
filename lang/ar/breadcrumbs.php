@@ -16,6 +16,7 @@ return [
     'settings-ad-feature'          => 'اعدادات الاعلان المميز',
     'settings-ad-license'          => 'اعدادات ترخيص الاعلان ',
     'settings-free-package'          => 'اعدادات الباقة المجانيه',
+    'settings-rent_buy_prices'          => 'اعدادات اسعار البيع والايجار',
     'bid-request'           => 'طلبات المزادات',
     'auction'               => 'المزادات',
     'media'                 => 'البوم',
