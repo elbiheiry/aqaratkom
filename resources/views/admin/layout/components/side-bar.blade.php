@@ -790,6 +790,17 @@
                             </a>
                         </li>
                     @endcan
+                    <li>
+                        <a href="{{ route('dashboard.settings-rent_buy_prices.index') }}"
+                            @class([
+                                'side-menu',
+                                'side-menu--active' => request()->routeIs(
+                                    'dashboard.settings-rent_buy_prices.*'),
+                            ])>
+                            <div class="side-menu__icon"><i data-feather="settings"></i></div>
+                            <div class="side-menu__title"> {{ __('breadcrumbs.settings-rent_buy_prices') }} </div>
+                        </a>
+                    </li>
                 </ul>
             </li>
         @endif

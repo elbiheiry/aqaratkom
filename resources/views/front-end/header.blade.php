@@ -45,6 +45,7 @@
       <meta name="msapplication-TileColor" content="#262F6A">
       <meta name="msapplication-TileImage" content="{{ asset('favicons/ms-icon-144x144.png') }}">
       <meta name="theme-color" content="#262F6A">
+      <meta name="facebook-domain-verification" content="4jtjzxfp0yp7zjsnd3blgt7c7k6mu6" />
       @stack('custom-head')
       <title>{{ $seos['title']['value'] }}</title>
       <link rel="stylesheet" href="{{ asset('front-end/css/lib.css') }}" />
