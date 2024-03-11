@@ -327,7 +327,10 @@ return [
         'ownership' => 'بيانات الملكية',
         'other_id' => 'رقم هوية احد الملاك',
         'ad_publish_date' => 'تاريخ نشر الطلب',
-        'description' => 'الوصف'
+        'description' => 'الوصف',
+        'building_number' => 'رقم المبنى',
+        'additional_number' => 'رقم إضافي',
+        'postal_number' => 'الرمز البريدي',
     ],
 
 ];

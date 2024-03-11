@@ -503,8 +503,8 @@
     </div>
 @endsection
 @push('custom-script')
-    <script src="{{ asset('front-end/js/image-viewer.js') }}"></script>
-    <script src="{{ asset('front-end/js/video_previewer.js') }}"></script>
+    {{-- <script src="{{ asset('front-end/js/image-viewer.js') }}"></script>
+    <script src="{{ asset('front-end/js/video_previewer.js') }}"></script> --}}
     @include('partials.map-scripts')
     <script>
         const validateImagesCount = () => {
@@ -860,6 +860,59 @@
                 label.innerText = "السعر";
                 input.dataset.title = "السعر";
             }
+        }
+        const openImageUploader = (index) => {
+            document.getElementById(`image-uploader-${index}`).click();
+
+        }
+        const changeBackground = (input, index) => {
+            const reader = new FileReader();
+            reader.onload = (e) => {
+                let imgThumb = document.getElementById(`img-thumb-${index}`);
+                document.querySelector(`#img-thumb-${index} img`).classList.add('hidden');
+                imgThumb.style.backgroundImage = `url(${e.target.result})`;
+                imgThumb.style.backgroundSize = 'cover';
+                imgThumb.style.backgroundPosition = 'center';
+                imgThumb.style.backgroundRepeat = 'no-repeat';
+                imgThumb.style.backgroundColor = 'transparent';
+                document.getElementById(`btnRemove-${index}`).classList.remove('hidden');
+            }
+            reader.readAsDataURL(input.files[0]);
+        }
+        const deleteImage = (index) => {
+            let imgThumb = document.getElementById(`img-thumb-${index}`);
+            imgThumb.style.backgroundImage = '';
+            imgThumb.style.backgroundColor = 'rgb(208, 208, 208)';
+            document.getElementById(`btnRemove-${index}`).classList.add('hidden');
+            document.querySelector(`#img-thumb-${index} img`).classList.remove('hidden');
+            document.getElementById(`image-uploader-${index}`).value = '';
+        }
+        const openVideoUploader = () => {
+            document.getElementById('video_uploader').click();
+        }
+        const changeVideoBackground = (input) => {
+            console.log(input);
+            const reader = new FileReader();
+            reader.onload = (e) => {
+                let video = document.getElementById('video');
+                video.src = e.target.result;
+                video.classList.remove('hidden');
+                video.classList.add('d-block');
+                document.querySelector(`#video-uploader img`).classList.add('hidden');
+                document.getElementById('btnRemove').classList.remove('hidden');
+                document.getElementById('video-uploader').style.backgroundColor = 'transparent';
+            }
+
+            reader.readAsDataURL(input.files[0]);
+        }
+        const deleteVideo = () => {
+            let video = document.getElementById('video');
+            video.src = '';
+            video.classList.add('hidden');
+            video.classList.remove('d-block');
+            document.querySelector(`#video-uploader img`).classList.remove('hidden');
+            document.getElementById('btnRemove').classList.add('hidden');
+            document.getElementById('video-uploader').style.backgroundColor = 'rgb(208, 208, 208)';
         }
     </script>
 @endpush
