@@ -551,7 +551,9 @@
                     errorMessage.classList.remove('d-block');
                     detail.classList.remove('is-invalid');
                 }
+                console.log(detail);
             });
+
             const lengthInputs = document.querySelectorAll(`${query} .length-field`);
             lengthInputs.forEach((input) => {
                 let min = input.dataset.lengthMin;
@@ -562,6 +564,7 @@
                     errorMessage.innerHTML =
                         `يجب ان يكون ${input.dataset.title} اكبر من ${min} حروف واقل من ${max} حروف`;
                     hasError = true;
+                    console.log(detail);
                     input.classList.add('is-invalid');
                 } else {
                     errorMessage.classList.remove('d-block');
@@ -596,7 +599,7 @@
             });
             nextWizardStep = !validationMethods[currentActiveStep[0].dataset.validation](currentActiveStep[0]
                 .dataset.validation == 'static-details-second');
-
+            console.log(nextWizardStep);
             if (nextWizardStep) {
                 next.parents(".wizard-fieldset").removeClass("show", "400");
                 currentActiveStep
@@ -754,17 +757,19 @@
         }
 
         function checkIsBuilding(isBuilding) {
-            if (isBuilding) {
-                ageInput.classList.remove('d-none');
-                bedroomInput.classList.remove('d-none');
-                furnitureInput.classList.remove('d-none');
+            console.log('is building', isBuilding);
+            if (isBuilding == 1) {
+                console.log('test is building');
+                ageInput.classList.remove('hidden');
+                bedroomInput.classList.remove('hidden');
+                furnitureInput.classList.remove('hidden');
                 ageInput.querySelector('input').classList.add('required-field');
                 bedroomInput.querySelector('input').classList.add('required-field');
                 furnitureInput.querySelector('input').classList.add('required-field');
             } else {
-                ageInput.classList.add('d-none');
-                bedroomInput.classList.add('d-none');
-                furnitureInput.classList.add('d-none');
+                ageInput.classList.add('hidden');
+                bedroomInput.classList.add('hidden');
+                furnitureInput.classList.add('hidden');
                 ageInput.querySelector('input').classList.remove('required-field');
                 bedroomInput.querySelector('input').classList.remove('required-field');
                 furnitureInput.querySelector('input').classList.remove('required-field');
