@@ -89,7 +89,7 @@
 
                                             @endphp
                                             @foreach ($ad->estate->images as $key => $image)
-                                                <div class=" img-thumb col-md-4 col-12 col-lg-2 relative"
+                                                <div class=" img-thumb col-md-4 col-12 col-lg-2 relative uploaded-img"
                                                     style="background-image: url('{{ $image->formatted_url }}');background-size: cover;background-position: center;background-repeat: no-repeat;background-color: transparent;"
                                                     id="img-thumb-{{ $key }}">
                                                     <span class="text-danger top-1 absolute left-1  btnRemove"
@@ -129,7 +129,7 @@
                                         <div class="adding-video">
                                             <h2>إضافة فيديو</h2>
                                             @if ($ad->estate->video)
-                                                <div class="video-uploader relative" id="video-uploader">
+                                                <div class="video-uploader relative uploaded-img" id="video-uploader">
                                                     <span class="text-danger top-1 absolute left-1  btnRemove"
                                                         onclick="deleteVideo()" id="btnRemove">X</span>
                                                     <div class="img-wrapper" onclick="openVideoUploader()">
@@ -324,7 +324,7 @@
 
         const validateImagesCount = () => {
             let hasError = false;
-            count = 0;
+            count = document.querySelectorAll('.uploaded-img').length;
             const imgUploads = document.querySelectorAll('.imgUploaders');
             for (let index = 0; index < imgUploads.length; index++) {
                 if (imgUploads[index].files.length > 0) {
@@ -535,6 +535,7 @@
             let imgThumb = document.getElementById(`img-thumb-${index}`);
             imgThumb.style.backgroundImage = '';
             imgThumb.style.backgroundColor = 'rgb(208, 208, 208)';
+            imgThumb.classList.remove('uploaded-img');
             document.getElementById(`btnRemove-${index}`).classList.add('hidden');
             document.querySelector(`#img-thumb-${index} img`).classList.remove('hidden');
             document.getElementById(`image-uploader-${index}`).value = '';
@@ -565,6 +566,7 @@
             document.querySelector(`#video-uploader img`).classList.remove('hidden');
             document.getElementById('btnRemove').classList.add('hidden');
             document.getElementById('video-uploader').style.backgroundColor = 'rgb(208, 208, 208)';
+            document.getElementById('video-uploader').classList.remove('uploaded-img');
         }
     </script>
 @endpush
