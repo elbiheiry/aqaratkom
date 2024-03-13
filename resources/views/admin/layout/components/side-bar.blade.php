@@ -656,6 +656,58 @@
                 </a>
             </li>
         @endcan
+        @if (has_permissions('view_message_templates', 'view_groups'))
+            <li>
+                <a href="javascript:;" @class([
+                    'side-menu',
+                    'side-menu--active' =>
+                        request()->routeIs('dashboard.messagestemplate.*') ||
+                        request()->routeIs('dashboard.messagesgroup.*'),
+                    ' side-menu--open' =>
+                        request()->routeIs('dashboard.messagestemplate.*') ||
+                        request()->routeIs('dashboard.messagesgroup.*'),
+                ])>
+                    <div class="side-menu__icon">
+                        <i data-feather="box"></i>
+                    </div>
+                    <div class="side-menu__title">
+                        الرسائل
+                        <div class="side-menu__sub-icon ">
+                            <i data-feather="chevron-down"></i>
+                        </div>
+                    </div>
+                </a>
+                <ul @class([
+                    'side-menu__sub-open' =>
+                        request()->routeIs('dashboard.messagestemplate.*') ||
+                        request()->routeIs('dashboard.messagesgroup.*'),
+                ])>
+                    @can('view_message_templates')
+                        <li>
+                            <a href="{{ route('dashboard.messagestemplate.index') }}" @class([
+                                'side-menu',
+                                'side-menu--active' => request()->routeIs('dashboard.messagestemplate.*'),
+                            ])>
+                                <div class="side-menu__icon"><i data-feather="box"></i></div>
+                                {{ __('sidebar.messagestemplate') }}
+                            </a>
+                        </li>
+                    @endcan
+                    @can('view_groups')
+                        <li>
+                            <a href="{{ route('dashboard.messagesgroup.index') }}" @class([
+                                'side-menu',
+                                'side-menu--active' => request()->routeIs('dashboard.messagesgroup.*'),
+                            ])>
+                                <div class="side-menu__icon"><i data-feather="box"></i></div>
+                                {{ __('sidebar.messagesgroup') }}
+                            </a>
+                        </li>
+                    @endcan
+
+                </ul>
+            </li>
+        @endif
         @can('view_bot-question')
             <li>
                 <a href="{{ route('dashboard.bot-question.index') }}" @class([
