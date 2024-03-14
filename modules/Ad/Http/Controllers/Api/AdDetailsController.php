@@ -8,8 +8,10 @@ use Illuminate\Contracts\Support\Renderable;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\DB;
+use Modules\Ad\Entities\Ad;
 use Modules\Ad\Http\Requests\Api\AdDetailsRequest;
 use Modules\Ad\Http\Requests\AdMarketingLicenseRequest;
+use Modules\Ad\Http\Requests\UpdateAdDetailRequest;
 use Modules\Ad\Services\AdDetailsService;
 use Modules\Estate\Services\EstateService;
 use Modules\Package\Enums\PackageFeatureTypeEnum;
@@ -63,7 +65,7 @@ class AdDetailsController extends Controller
         if (auth()->user()->free_ads == 0) {
             SubscriptionService::checkHasActiveSubscription($userID);
         }
-        $result = TakamolatService::createRequest2(
+        $result = TakamolatService::createRequest(
             $request->license_number,
             $request->nationality_number,
             $request->nationality_type == 'marketer' ? 1 : 2
@@ -128,5 +130,14 @@ class AdDetailsController extends Controller
                 'message' => $result['message']
             ], 400);
         }
+    }
+    public function updateAd(UpdateAdDetailRequest $request, Ad $ad)
+    {
+        //check if ad has license number or not
+
+        return \response()->json([
+            'ad' => $ad->uuid,
+            'message' => __('messages.updated_successfully'),
+        ]);
     }
 }

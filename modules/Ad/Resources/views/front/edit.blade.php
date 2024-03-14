@@ -187,8 +187,8 @@
                                                     class="form-control  @error('title') is-invalid @enderror required-field length-field"
                                                     data-title="عنوان للاعلان" data-length-min="3" data-length-max="50"
                                                     placeholder="" minlength="3" maxlength="50"
-                                                    value="{{ isset($model) ? $model->estate->title : old('title') }}"
-                                                    required placeholder="الرجاء كتابة عنوان مختصر للعقار">
+                                                    value="{{ isset($ad) ? $ad->estate->title : old('title') }}" required
+                                                    placeholder="الرجاء كتابة عنوان مختصر للعقار">
                                                 <div class="invalid-feedback">
                                                     @error('title')
                                                         {{ $errors->first('title') }}
@@ -203,8 +203,7 @@
                                                 <input id="validation-form-1" type="number" name="price"
                                                     class="form-control  @error('price') is-invalid @enderror @error('price_of_meters') is-invalid @enderror required-field"
                                                     style="padding-left: 12%;" data-title="السعر" placeholder=""
-                                                    min="1"
-                                                    value="{{ isset($model) ? $model->price : old('price') }}"
+                                                    min="1" value="{{ isset($ad) ? $ad->price : old('price') }}"
                                                     max="100000000000" required>
                                                 <span class="define">ر .س</span>
 
@@ -222,7 +221,7 @@
                                             <div class="first">
                                                 <label>وصف العقار</label>
                                                 <textarea id="update-profile-form-5" name="description" class="form-control required-field length-field"
-                                                    data-title="الوصف" placeholder="" data-length-min="3" data-length-max="2000" required>{{ isset($model) ? $model->estate->description : old('description') }}</textarea>
+                                                    data-title="الوصف" placeholder="" data-length-min="3" data-length-max="2000" required>{{ isset($ad) ? $ad->estate->description : old('description') }}</textarea>
                                                 <div class="invalid-feedback">
                                                     @error('description')
                                                         {{ $errors->first('description') }}
