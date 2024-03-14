@@ -57,4 +57,6 @@ return [
     'vat_bills' => 'ضريبة القيمة المضافة',
     'service_bills' => 'رسوم الخدمات',
     'ad-license' => 'طلبات ترخيص الاعلانات',
+    'messagestemplate' => 'القوالب ',
+    'messagesgroup' => 'المجموعات',
 ];
