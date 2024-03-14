@@ -17,6 +17,7 @@
 
 use Illuminate\Support\Facades\Route;
 use Modules\Message\Http\Controllers\Admin\GroupController;
+use Modules\Message\Http\Controllers\Admin\MessageController;
 use Modules\Message\Http\Controllers\Admin\MessageTemplateController;
 
 Route::prefix('dashboard')->name('dashboard.messages')
@@ -24,5 +25,6 @@ Route::prefix('dashboard')->name('dashboard.messages')
     ->group(function () {
         Route::resource('template', MessageTemplateController::class)->except('show', 'create');
         Route::resource('group', GroupController::class)->except('show');
+        Route::resource('message', MessageController::class)->except('show', 'create', 'edit', 'update');
         Route::post('/messages/users/data', [GroupController::class, 'users'])->name('.users.data');
     });

@@ -70,4 +70,5 @@ return [
     'package_bills' => 'فواتير الباقات',
     'messagestemplate' => 'القوالب ',
     'messagesgroup' => 'المجموعات',
+    'messagesmessage' => 'الرسائل',
 ];
