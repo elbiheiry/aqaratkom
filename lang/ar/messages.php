@@ -97,5 +97,7 @@ return [
     'you_cannot_upgrade_to_marketer' => 'لا يمكنك الترقية لمسوق عقاري',
     'you_cannot_upgrade_to_company' => 'لا يمكنك الترقية لشركة عقارية',
     'service_is_paid_before' => 'هذه الخدمة تم دفعها من قبل',
+    'ad_has_no_license' => 'هذا الاعلان ليس لديه رخصة',
+    'ad_details_is_not_valid' => 'تفاصيل رخصة الاعلان غير صحيحة',
 
 ];

@@ -3,6 +3,7 @@
 namespace Modules\Ad\Http\Controllers\Api;
 
 use App\Events\AdminNotification;
+use App\Helpers\JsonResponseMessages;
 use App\Services\TakamolatService;
 use Illuminate\Contracts\Support\Renderable;
 use Illuminate\Http\Request;
@@ -74,10 +75,7 @@ class AdDetailsController extends Controller
         if ($result['success']) {
             try {
                 DB::beginTransaction();
-                $estate = $this->service->formatEstateDetails($result['body'], $request->validated());
-                $estateService = new EstateService();
-                $estateService->moveMedia($estate, $request->media);
-                $ad = $this->service->format($result['body'], $estate->id);
+                $ad = $this->service->moveToNewSchema($result['body'], $request->validated(), $request->media);
                 if ($owner->isCompanyBranch()) {
                     DB::table('company_branch_ads')->insert([
                         'company_branch_id' => $owner->id,
@@ -99,19 +97,7 @@ class AdDetailsController extends Controller
                     $handler->handle($feature, $ad);
                 }
                 event(new AdminNotification(__('messages.new_ad_is_added', ['name' => $owner->name])));
-                $price = $ad->type == 'rent' ? SettingsService::getSingle('rent_buy_prices', 'rent_price')   : SettingsService::getSingle('rent_buy_prices', 'buy_price');
-                $amountDto = new PaymentAmountDTO($price['value']);
-                $paymentService = new PaymentService();
-                $paymentDto = new PaymentDTO(
-                    auth()->user()->name,
-                    auth()->user()->phone,
-                    auth()->user()->email,
-                    PaymentTypeEnum::BuyRentPrice,
-                    2,
-                    $ad,
-                    $amountDto,
-                );
-                $paymentService->createLink($paymentDto);
+                $this->service->createBuyRentInvoice($ad);
                 DB::commit();
                 return \response()->json([
                     'ad' => $ad->uuid,
@@ -134,10 +120,35 @@ class AdDetailsController extends Controller
     public function updateAd(UpdateAdDetailRequest $request, Ad $ad)
     {
         //check if ad has license number or not
-
-        return \response()->json([
-            'ad' => $ad->uuid,
-            'message' => __('messages.updated_successfully'),
-        ]);
+        \abort_if($ad->is_licensed === false, 422, __('messages.ad_has_no_license'));
+        try {
+            DB::beginTransaction();
+            if (!$ad->has_new_details) {
+                $result = $this->service->checkIsCorrectData($ad);
+                if ($result['success']) {
+                    $this->service->updateAdDetails($result['body'], $ad);
+                } else {
+                    DB::rollBack();
+                    \Log::error($result['message']);
+                    return JsonResponseMessages::error($result['message']);
+                }
+            }
+            $estateService = new EstateService();
+            if (count($request->media))
+                $estateService->moveMedia($ad->estate, $request->media);
+            if (count($request->deletedMedia))
+                $estateService->deleteMedia($request->deletedMedia);
+            $ad->update(['price' => $request->price]);
+            $ad->estate->update([
+                'title' => $request->title,
+                'description' => $request->description
+            ]);
+            DB::commit();
+            return JsonResponseMessages::updated();
+        } catch (\Throwable $th) {
+            DB::rollBack();
+            \Log::error($th);
+            return JsonResponseMessages::error();
+        }
     }
 }

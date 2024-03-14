@@ -33,16 +33,8 @@ class AddAdLicenseController extends Controller
             $request->nationality_type == 'marketer' ? 1 : 2
         );
         if ($result['success']) {
-            $ad->update([
-                'license_number' => $request->get('license_number'),
-                'is_licensed' => true,
-                'is_request' => false,
-                'nationality_type' => $request->nationality_type,
-                'has_new_details' => true,
-                'is_updated' => true,
-            ]);
             $adDetailsService = new AdDetailsService();
-            $adDetailsService->updateEstateDetails($result['body'], $ad->estate);
+            $adDetailsService->updateAdDetails($result['body'], $ad);
             return redirect()->to(route('front.ad.show', $ad->id));
         }
         return redirect()->back()->with('fail', $result['message']);

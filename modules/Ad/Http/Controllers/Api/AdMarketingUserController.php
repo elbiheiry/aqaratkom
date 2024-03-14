@@ -107,15 +107,7 @@ class AdMarketingUserController extends Controller
         if ($result['success']) {
 
             $adDetailsService = new AdDetailsService();
-            $adDetailsService->updateEstateDetails($result['body'], $ad->estate);
-            $ad->update([
-                'license_number' => $request->get('license_number'),
-                'is_licensed' => true,
-                'is_request' => false,
-                'nationality_type' => $request->nationality_type,
-                'has_new_details' => true,
-                'is_updated' => true,
-            ]);
+            $adDetailsService->updateAdDetails($result['body'], $ad);
             return JsonResponseMessages::updated();
         } else {
             return \response()->json([
