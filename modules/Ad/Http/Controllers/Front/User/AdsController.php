@@ -121,11 +121,7 @@ class AdsController extends Controller
         if ($result['success']) {
             try {
                 DB::beginTransaction();
-                $estate = $this->service->formatEstateDetails($result['body'], $request->validated());
-                $estateService = new EstateService();
-                $estateService->moveMedia($estate, $media);
-                $ad = $this->service->format($result['body'], $estate->id);
-
+                $ad = $this->service->moveToNewSchema($result['body'], $request->validated(), $media);
                 $owner = auth()->user();
                 if ($owner->isCompanyBranch()) {
                     DB::table('company_branch_ads')->insert([
@@ -149,19 +145,7 @@ class AdsController extends Controller
                 }
 
                 event(new AdminNotification(__('messages.new_ad_is_added', ['name' => $owner->name])));
-                $price = $ad->type == 'rent' ? SettingsService::getSingle('rent_buy_prices', 'rent_price')   : SettingsService::getSingle('rent_buy_prices', 'buy_price');
-                $amountDto = new PaymentAmountDTO($price['value']);
-                $paymentService = new PaymentService();
-                $paymentDto = new PaymentDTO(
-                    auth()->user()->name,
-                    auth()->user()->phone,
-                    auth()->user()->email,
-                    PaymentTypeEnum::BuyRentPrice,
-                    2,
-                    $ad,
-                    $amountDto,
-                );
-                $paymentService->createLink($paymentDto);
+                $this->service->createBuyRentInvoice($ad);
                 DB::commit();
                 session()->forget('license_number');
                 return \redirect()->route('front.aqar.show', $ad->uuid);
@@ -171,20 +155,6 @@ class AdsController extends Controller
                 return redirect()->back()->with('error', __('messages.something_went_wrong'));
             }
         }
-        // $estateDto = new EstateDto(
-        //     $request->get('estate'),
-        //     $request->get('details') ?? [],
-        //     $media,
-        // );
-        // $adDto = new AdDto($request->get('type'), $request->get('price'), auth()->user());
-        // $adDto->setLicenseNumber(session('license_number'))
-        //     ->setAdvertiserRelation($request->get('advertiser_relation', 'owner'))
-        //     ->setInstrumentNumber($request->instrument_number)
-        //     ->setCategoryID($request->estate['category'])
-        //     ->setArea($request->area);
-        // // ->setAdTypeID($request->type_id);
-        // $ad = $this->adService->createOrUpdate($adDto, $estateDto);
-
     }
 
     /**
@@ -194,6 +164,9 @@ class AdsController extends Controller
      */
     public function edit(Ad $ad)
     {
+        if ($ad->is_licensed) {
+            return redirect()->back()->with('error', __('messages.ad_has_no_license'));
+        }
         $ad->load([
             'estate',
             'estate.city:id',
@@ -228,18 +201,28 @@ class AdsController extends Controller
                 $mediaDto = new MediaDto($file, 'media');
                 $media[] = $this->mediaService->create($mediaDto)->uuid;
             }
-        $adDto = new AdDto($request->get('type'), $request->get('price'), $ad->owner);
-        $estateDto = new EstateDto(
-            $request->get('estate'),
-            $request->get('details') ?? [],
-            $media
-        );
-
-        $estateService = new EstateService();
-        $estateService->moveMedia($ad->estate, $media);
-        $ad->estate->update($request->only(['title', 'description']));
-        $ad->update(['price' => $request->get('price')]);
-        return \redirect()->route('front.profile.ads');
+        try {
+            if (!$ad->has_new_details) {
+                $result = $this->service->checkIsCorrectData($ad);
+                if ($result['success']) {
+                    $this->service->updateAdDetails($result['body'], $ad);
+                } else {
+                    DB::rollBack();
+                    \Log::error($result['message']);
+                    \redirect()->back()->with('error', $result['message']);
+                }
+            }
+            $estateService = new EstateService();
+            $estateService->moveMedia($ad->estate, $media);
+            $ad->estate->update($request->only(['title', 'description']));
+            $ad->update(['price' => $request->get('price')]);
+            DB::commit();
+            return \redirect()->route('front.profile.ads');
+        } catch (\Throwable $th) {
+            DB::rollBack();
+            \Log::error($th);
+            return \redirect()->back()->with('error', __('messages.something_went_wrong'));
+        }
     }
 
     /**

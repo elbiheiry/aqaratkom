@@ -18,7 +18,8 @@ class EstateMedia extends Model
         'storage_location',
         'estate_id',
         'is_converted',
-        'new_url'
+        'new_url',
+        'is_deleted'
     ];
     /**
      * Get the icon url.
