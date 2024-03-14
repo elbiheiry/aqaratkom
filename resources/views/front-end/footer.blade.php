@@ -9,7 +9,9 @@
                             <img src="{{ asset('front-end/images/logo-footer.svg') }}">
                         </div>
                         <div class="headquater">
-                            <img src="{{ asset('front-end/images/authority-logo.svg') }}">
+                            <a
+                                href="https://eservicesredp.rega.gov.sa/public/OfficesBroker/LicenseDetails/Bmlp/08dc0147-d5ec-453d-8b9c-22dd84e023e9"><img
+                                    src="{{ asset('front-end/images/authority-logo.svg') }}"></a>
                             <p>مرخصة من الهيئة العامة للعقار</p>
                         </div>
                     </div>
