@@ -59,4 +59,5 @@ return [
     'ad-license' => 'طلبات ترخيص الاعلانات',
     'messagestemplate' => 'القوالب ',
     'messagesgroup' => 'المجموعات',
+    'messagesmessage' => 'الرسائل',
 ];

@@ -656,16 +656,18 @@
                 </a>
             </li>
         @endcan
-        @if (has_permissions('view_message_templates', 'view_groups'))
+        @if (has_permissions('view_message_templates', 'view_groups', 'view_messages'))
             <li>
                 <a href="javascript:;" @class([
                     'side-menu',
                     'side-menu--active' =>
                         request()->routeIs('dashboard.messagestemplate.*') ||
-                        request()->routeIs('dashboard.messagesgroup.*'),
+                        request()->routeIs('dashboard.messagesgroup.*') ||
+                        request()->routeIs('dashboard.messagesmessage.*'),
                     ' side-menu--open' =>
                         request()->routeIs('dashboard.messagestemplate.*') ||
-                        request()->routeIs('dashboard.messagesgroup.*'),
+                        request()->routeIs('dashboard.messagesgroup.*') ||
+                        request()->routeIs('dashboard.messagesmessage.*'),
                 ])>
                     <div class="side-menu__icon">
                         <i data-feather="box"></i>
@@ -680,8 +682,20 @@
                 <ul @class([
                     'side-menu__sub-open' =>
                         request()->routeIs('dashboard.messagestemplate.*') ||
-                        request()->routeIs('dashboard.messagesgroup.*'),
+                        request()->routeIs('dashboard.messagesgroup.*') ||
+                        request()->routeIs('dashboard.messagesmessage.*'),
                 ])>
+                    @can('view_messages')
+                        <li>
+                            <a href="{{ route('dashboard.messagesmessage.index') }}" @class([
+                                'side-menu',
+                                'side-menu--active' => request()->routeIs('dashboard.messagesmessage.*'),
+                            ])>
+                                <div class="side-menu__icon"><i data-feather="box"></i></div>
+                                {{ __('sidebar.messagesmessage') }}
+                            </a>
+                        </li>
+                    @endcan
                     @can('view_message_templates')
                         <li>
                             <a href="{{ route('dashboard.messagestemplate.index') }}" @class([
