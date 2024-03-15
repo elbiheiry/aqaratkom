@@ -48,6 +48,7 @@ class AdShowResource extends JsonResource
             'owner_name'    => is_null($this->owner) ? $this->owner_name : \get_owner_name($this->owner),
             'owner_authorized' => $this->owner?->is_authorized,
             'owner_profile' => $this->owner?->formattedProfile,
+            'owner_since' => $this->owner?->formattedSince,
             'phone'         => is_null($this->owner) ? $this->owner_phone : get_contact_number($this->owner),
             'whatsapp'      => is_null($this->owner) ? $this->owner_phone : \get_whatsapp_number($this->owner),
             'link'          => $this->shareLink,
