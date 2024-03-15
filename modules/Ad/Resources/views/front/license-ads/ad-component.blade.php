@@ -52,28 +52,30 @@
         <div class="d-flex" style="padding: 0px 15px; justify-content: space-between">
             <div class="photo" style="width: 48%;">
                 <div class="ad-feat">
-                    <a href="{{ route('front.profile.licenceRequestState', ['ad' => $ad->uuid]) }}">
-                        <img src="{{ asset('front-end/images/Layer 56.svg') }}">
-                        تفاصيل الطلب </a>
+                    @if ($ad->status->value != 'approved')
+                        <a href="{{ route('front.user.ad-license.show-pay-fees', ['ad' => $ad->uuid]) }}">
+                            <img src="{{ asset('front-end/images/Layer 56.svg') }}">
+                            دفع الفاتورة
+
+                        </a>
+                    @else
+                        <a href="{{ route('front.profile.licenceRequestState', ['ad' => $ad->uuid]) }}">
+                            <img src="{{ asset('front-end/images/Layer 56.svg') }}">
+                            تفاصيل الطلب </a>
+                    @endif
                 </div>
             </div>
             <div class="info" style="width: 48%;">
                 <div class="more">
                     <div class="dropdown">
+
                         <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button"
                             data-bs-toggle="dropdown" aria-expanded="false">
                             <img src="{{ asset('front-end/images/icons/option (2).svg') }}">
                             المزيد
                         </a>
                         <ul class="dropdown-menu" aria-labelledby="navbarDropdown">
-                            @if ($ad->status->value != 'approved')
-                                <li>
-                                    <a class="dropdown-item"
-                                        href="{{ route('front.user.ad-license.show-pay-fees', ['ad' => $ad->uuid]) }}">
-                                        دفع الفاتورة
-                                    </a>
-                                </li>
-                            @endif
+
                             @if ($ad->status->value == 'approved')
                                 <li>
                                     <a class="dropdown-item" href="#" onclick="refresh('{{ $ad->uuid }}')">
