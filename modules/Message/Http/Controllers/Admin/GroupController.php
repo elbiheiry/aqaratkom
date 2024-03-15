@@ -57,7 +57,6 @@ class GroupController extends Controller
      */
     public function store(GroupRequest $request)
     {
-
         $group = Group::create([
             'name' => $request->name
         ]);
