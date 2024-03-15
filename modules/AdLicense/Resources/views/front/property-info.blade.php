@@ -163,7 +163,7 @@
                                             class="form-control @error('ownership.phone') is-invalid @enderror"
                                             name="ownership[phone]" data-valid-name="رقم جوال الوكيل" data-min-length="8"
                                             data-max-length="10" data-regex="^(05|5)([0-9]{8})$" data-type="numeric"
-                                            id="national-id" placeholder="الرجاء كتابة رقم جوال الوكيل" required
+                                            id="phone" placeholder="الرجاء كتابة رقم جوال الوكيل" required
                                             min="0">
                                         <div class="invalid-feedback">
                                             @error('ownership.phone')
@@ -230,7 +230,20 @@
                                             @enderror
                                         </div>
                                     </div>
-
+                                    <div class="first">
+                                        <label>رقم جوال الوكيل</label>
+                                        <input type="number"
+                                            class="form-control @error('ownership.phone') is-invalid @enderror"
+                                            name="ownership[phone]" data-valid-name="رقم جوال الوكيل" data-min-length="8"
+                                            data-max-length="10" data-regex="^(05|5)([0-9]{8})$" data-type="numeric"
+                                            id="phone" placeholder="الرجاء كتابة رقم جوال الوكيل" required
+                                            min="0">
+                                        <div class="invalid-feedback">
+                                            @error('ownership.phone')
+                                                {{ $errors->first('ownership.phone') }}
+                                            @enderror
+                                        </div>
+                                    </div>
                                     <div class="first">
                                         <label>تاريخ ميلاد الوكيل</label>
 

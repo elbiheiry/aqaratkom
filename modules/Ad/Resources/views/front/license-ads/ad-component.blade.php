@@ -66,6 +66,14 @@
                             المزيد
                         </a>
                         <ul class="dropdown-menu" aria-labelledby="navbarDropdown">
+                            @if ($ad->status->value != 'approved')
+                                <li>
+                                    <a class="dropdown-item"
+                                        href="{{ route('front.user.ad-license.show-pay-fees', ['ad' => $ad->uuid]) }}">
+                                        دفع الفاتورة
+                                    </a>
+                                </li>
+                            @endif
                             @if ($ad->status->value == 'approved')
                                 <li>
                                     <a class="dropdown-item" href="#" onclick="refresh('{{ $ad->uuid }}')">

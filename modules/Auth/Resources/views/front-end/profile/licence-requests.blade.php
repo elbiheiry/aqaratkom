@@ -40,14 +40,6 @@
                                         </button>
                                     </li> --}}
                                     <li class="nav-item" role="presentation">
-                                        <button class="nav-link active" id="pills-approved-tab" data-bs-toggle="pill"
-                                            data-bs-target="#pills-approved" type="button" role="tab"
-                                            aria-controls="pills-approved" aria-selected="false"
-                                            onclick="currentTab('approved')">
-                                            مكتمل
-                                        </button>
-                                    </li>
-                                    <li class="nav-item" role="presentation">
                                         <button class="nav-link " id="pills-pending-tab" data-bs-toggle="pill"
                                             data-bs-target="#pills-pending" type="button" role="tab"
                                             aria-controls="pills-pending" aria-selected="false"
@@ -55,6 +47,15 @@
                                             قيد المعالجة
                                         </button>
                                     </li>
+                                    <li class="nav-item" role="presentation">
+                                        <button class="nav-link active" id="pills-approved-tab" data-bs-toggle="pill"
+                                            data-bs-target="#pills-approved" type="button" role="tab"
+                                            aria-controls="pills-approved" aria-selected="false"
+                                            onclick="currentTab('approved')">
+                                            مكتمل
+                                        </button>
+                                    </li>
+
                                     {{-- <li class="nav-item" role="presentation">
                                         <button class="nav-link" id="pills-refused-tab" data-bs-toggle="pill"
                                             data-bs-target="#pills-refused" type="button" role="tab"
@@ -440,7 +441,7 @@
 @push('custom-script')
     <script src="{{ asset('front-end/js/clipboard.js') }}"></script>
     <script>
-        let tab = 'approved';
+        let tab = 'pending';
         let currentPage = 1;
         const btnLoadMore =
             `<div class="d-flex justify-content-center load-container"><button class="load-btn" onclick="getAds()">اظهر المزيد</button></div>`

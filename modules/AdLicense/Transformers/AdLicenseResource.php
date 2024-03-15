@@ -5,6 +5,7 @@ namespace Modules\AdLicense\Transformers;
 use App\Helpers\PriceFormatter;
 use Illuminate\Http\Resources\Json\JsonResource;
 use Modules\Estate\Transformers\EstateResource;
+use Modules\Setting\Services\SettingsService;
 
 class AdLicenseResource extends JsonResource
 {
@@ -17,6 +18,12 @@ class AdLicenseResource extends JsonResource
     //
     public function toArray($request)
     {
+        $licensePriceKey = match ($userType) {
+            'owner' => 'ad-license-price',
+            'marketer' => 'ad-license-marketer-price',
+            'company' => 'ad-license-company-price',
+        };
+        $price = floatval(SettingsService::getSingle('ad_license', $licensePriceKey)['value']);
         return [
             'id' => $this->uuid,
             'price' => PriceFormatter::format($this->price),
@@ -32,7 +39,9 @@ class AdLicenseResource extends JsonResource
             'is_licensed' => (bool)$this->is_licensed,
             'license_request_status' => is_null($this->license_number) ? 'pending' : 'accepted',
             'is_payed' => $this->status->value == 'approved' ? true : false,
-            'has_invoice' => !is_null($this->licenseInvoice)
+            'has_invoice' => !is_null($this->licenseInvoice),
+            'invoice_id' => $this->licenseInvoice?->uuid,
+            'license_cost' => $price,
         ];
     }
 }
