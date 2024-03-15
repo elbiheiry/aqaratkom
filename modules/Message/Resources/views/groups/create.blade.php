@@ -15,6 +15,9 @@
                     @error('name')
                         <div class="pristine-error text-danger mt-2">{{ $errors->first('name') }}</div>
                     @enderror
+                    @error('selectusers')
+                        <div class="pristine-error text-danger mt-2">{{ $errors->first('selectusers') }}</div>
+                    @enderror
                 </div>
                 <div class="input-form">
                     <button class="btn btn-primary mt-5">

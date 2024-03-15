@@ -16,7 +16,15 @@ class GroupRequest extends FormRequest
         return [
             'name' => 'required|string',
             'selectusers' => 'required|array|min:1',
-            'selectusers.*' => 'exists:users,id'
+            'selectusers.*' => 'sometimes|required|exists:users,id'
+        ];
+    }
+
+    public function messages()
+    {
+        return [
+            'selectusers.required' => 'يجب ان تقوم باختيار مستخدمين',
+            'selectusers.array' => 'يجب ان تقوم باختيار مستخدمين'
         ];
     }
 
@@ -40,7 +48,7 @@ class GroupRequest extends FormRequest
     public function prepareForValidation()
     {
         $this->merge([
-            'selectusers' => explode(',', $this->input('selectusers'))
+            'selectusers' => $this->selectusers == null ?? explode(',', $this->input('selectusers'))
         ]);
     }
 }

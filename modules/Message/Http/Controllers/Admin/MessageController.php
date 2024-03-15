@@ -63,6 +63,18 @@ class MessageController extends Controller
         return \success_add('messagesmessage.index');
     }
 
+    public function sendToSingleUser(Request $request)
+    {
+        $request->validate([
+            'phone' => 'required|regex:' . config('regex.phone'),
+            'message' => ['required']
+        ]);
+
+        MsegatService::sendSMS($request->phone, $request->message);
+
+        return \success_add('messagesmessage.index');
+    }
+
     /**
      * Show the specified resource.
      * @param int $id
