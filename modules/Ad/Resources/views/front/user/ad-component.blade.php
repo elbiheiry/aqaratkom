@@ -98,10 +98,13 @@
                                     </a>
                                 </li>
                             @endif
-                            <li>
-                                <a class="dropdown-item" href="{{ route('front.ad.edit', ['ad' => $ad->uuid]) }}">تعديل
-                                    الاعلان</a>
-                            </li>
+                            @if ($ad->is_licensed)
+                                <li>
+                                    <a class="dropdown-item"
+                                        href="{{ route('front.ad.edit', ['ad' => $ad->uuid]) }}">تعديل
+                                        الاعلان</a>
+                                </li>
+                            @endif
                             <li><a class="dropdown-item" href="javascript:;"
                                     onclick="deleteAd('{{ $ad->uuid }}')">حذف الاعلان</a></li>
                             @if ($ad->status->value == 'approved')

@@ -8,6 +8,7 @@ use Illuminate\Support\Facades\Http;
 use Modules\Transaction\DTO\PaymentDTO;
 use Modules\Transaction\Entities\Transaction;
 use Illuminate\Support\Str;
+use Modules\Transaction\Enums\PaymentTypeEnum;
 use Modules\Transaction\Services\Handlers\BasePaymentHandler;
 
 class PaymentService
@@ -60,7 +61,10 @@ class PaymentService
                 }
                 $coupon->save();
             }
-            $transaction = Transaction::create($dto->toArray());
+            if ($dto->paymentType == PaymentTypeEnum::AdvertisingLicense && !is_null($dto->model->licenseInvoice)) {
+                $transaction = $dto->model->licenseInvoice;
+            } else
+                $transaction = Transaction::create($dto->toArray());
             if ($dto->paidPackage) {
                 $transaction->update([
                     'paid_package_id' => $dto->paidPackage->id,

@@ -7,6 +7,9 @@ use App\Exceptions\InvalidOtpException;
 use App\Exceptions\OldPasswordIsInvalidException;
 use App\Exceptions\UserCredentialsAreWrong;
 use App\Exceptions\UserIsBlocked;
+use App\Models\BlockedAdvertiserID;
+use App\Models\BlockedNationalities;
+use App\Models\BlockedUsers;
 use App\Services\MsegatService;
 use App\Services\NafathService;
 use Modules\Auth\Entities\User;
@@ -35,6 +38,12 @@ class AuthService
      */
     public static function register(RegisterRequest $request)
     {
+        if ($this->isBlocked($request->get('phone'))) {
+            throw new UserIsBlocked();
+        }
+        if ($this->isBlockedAdvertiserID($request->get('advertisement_number'))) {
+            throw new UserIsBlocked();
+        }
         $freeAds = 0;
         if ($request->get('type') == 'owner')
             $freeAds =  SettingsService::getSingle('free_package', 'ads-count')['value'];
@@ -250,11 +259,27 @@ class AuthService
     }
     public static function verifyAccount(string $nationalNumber)
     {
+        if ($this->isBlockedNationality($nationalNumber)) {
+            throw new UserIsBlocked();
+        }
+
         return NafathService::createRequest($nationalNumber);
         // auth()->user()->update(['is_authorized' => true]);
     }
     public static function loginByNafath(NafathLoginRequest $request)
     {
         return NafathService::createRequest($request->national_number, 'login', $request->mobile_token);
+    }
+    public function isBlocked(string $phone)
+    {
+        return BlockedUsers::where('phone', $phone)->exists();
+    }
+    public function isBlockedNationality(string $nationality)
+    {
+        return BlockedNationalities::where('nationality', $nationality)->exists();
+    }
+    public function isBlockedAdvertiserID(string $advertiseID)
+    {
+        return BlockedAdvertiserID::where('advertiser_id', $advertiseID)->exists();
     }
 }
