@@ -7,6 +7,7 @@ use App\Services\TakamolatService;
 use Illuminate\Contracts\Support\Renderable;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Validator;
 use Modules\Ad\DataTransferObject\AdDto;
 use Modules\Ad\Entities\Ad;
@@ -14,6 +15,7 @@ use Modules\Ad\Http\Requests\AdFilterRequest;
 use Modules\Ad\Http\Requests\AdStoreRequest;
 use Modules\Ad\Http\Requests\AdUpdateRequest;
 use Modules\Ad\Http\Requests\AdVerifyRequest;
+use Modules\Ad\Services\AdDetailsService;
 use Modules\Ad\Services\AdService;
 use Modules\AdLicense\Entities\AdLicense;
 use Modules\Category\Entities\Category;
@@ -99,23 +101,30 @@ class AdLicenseRequestsController extends Controller
     public function verifyAd(AdVerifyRequest $request, Ad $ad)
     {
         // to be used after credentials is added
-        $service = TakamolatService::createRequest(
+        $result = TakamolatService::createRequest(
             $request->licenceNumber,
             $request->advertiserId,
             $request->idType == 'marketer' ? 1 : 2
         );
-
-        if ($service['success']) {
-            $ad->update([
-                'is_licensed' => 1,
-                'license_number' => $request->licenceNumber,
-            ]);
-
-            return redirect()
-                ->back()
-                ->with('type', 'success')
-                ->with('message', __('messages.success_update'));
+        try {
+            DB::beginTransaction();
+            if ($result['success']) {
+                $ad->update([
+                    'is_licensed' => 1,
+                    'license_number' => $request->licenceNumber,
+                ]);
+                $service = new AdDetailsService();
+                $service->updateAdDetails($result['body'], $ad);
+                DB::commit();
+                return redirect()
+                    ->back()
+                    ->with('type', 'success')
+                    ->with('message', __('messages.success_update'));
+            }
+        } catch (\Throwable $th) {
+            DB::rollBack();
+            \Log::error($th);
+            return redirect()->back()->with('error', $result['message']);
         }
-        return redirect()->back()->with('error', $service['message']);
     }
 }
