@@ -46,6 +46,8 @@ class AdShowResource extends JsonResource
             'is_favorite' => $this->is_favorite ?? false,
             'accepted_at'   => $this->formattedAcceptedDate,
             'owner_name'    => is_null($this->owner) ? $this->owner_name : \get_owner_name($this->owner),
+            'owner_authorized' => $this->owner?->is_authorized,
+            'owner_profile' => $this->owner?->formattedProfile,
             'phone'         => is_null($this->owner) ? $this->owner_phone : get_contact_number($this->owner),
             'whatsapp'      => is_null($this->owner) ? $this->owner_phone : \get_whatsapp_number($this->owner),
             'link'          => $this->shareLink,
@@ -55,6 +57,7 @@ class AdShowResource extends JsonResource
             'license_number' => $this->license_number ?? "",
             'advertiser_relation' => $this->advertiser_relation,
             'is_licensed' => (bool) $this->is_licensed,
+
         ];
     }
 }
