@@ -21,7 +21,7 @@ class TransactionResource extends JsonResource
             'payment_method'            => __('admin.my_fatoorah_payment_methods')[$this->payment_method],
             'amount'                    => $this->amount,
             'subtotal_before_discount'  => $this->subtotal_before_discount,
-            'subtotal_after _discount'   => $this->subtotal_after_discount,
+            'subtotal_after_discount'   => $this->subtotal_after_discount,
             'vat'                       => $this->vat,
             'coupon_discount'           => $this->coupon_discount,
             'unformatted_type'          => $this->service_type->value,
