@@ -186,7 +186,7 @@ class AdDetailsService
     }
     public function formatUsage(array $data, int $estateID)
     {
-        $propertyUsages = count($data['propertyUsages'] ?? []) ? PropertyUsages::query()->select('id')->whereIn('name', 'like', "%" . $data['propertyUsages'] . "%")->get()->pluck('id')->toArray() : [];
+        $propertyUsages = count($data['propertyUsages'] ?? []) ? PropertyUsages::query()->select('id')->whereIn('name', $data['propertyUsages'])->get()->pluck('id')->toArray() : [];
         $formattedData = [];
         foreach ($propertyUsages as $usage) {
             $formattedData[] = [

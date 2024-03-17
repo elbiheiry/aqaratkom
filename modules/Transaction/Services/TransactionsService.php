@@ -32,7 +32,13 @@ class TransactionsService
     public function getPrePaid(int $userID)
     {
         return Transaction::query()
-            ->select(['uuid', 'status', 'amount', 'service_type', 'created_at', 'paid_package_id', 'paid_package_type', 'payment_method'])
+            ->select([
+                'uuid', 'status', 'amount', 'service_type', 'created_at', 'paid_package_id',
+                'paid_package_type', 'payment_method',
+                'subtotal_before_discount',
+                'subtotal_after_discount',
+                'vat', 'coupon_discount',
+            ])
             ->with(['paidPackage'])
             ->where('user_id', $userID)
             ->statusFilter('pending')
