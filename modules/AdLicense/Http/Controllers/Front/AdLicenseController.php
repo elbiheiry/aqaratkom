@@ -22,7 +22,7 @@ use Modules\Subscription\Services\SubscriptionService;
 use Modules\Ad\Http\Requests\Api\AdFilterRequest;
 use Modules\AdLicense\Entities\AdLicense;
 use Modules\AdLicense\Http\Requests\AdLicensePropertyRequest;
-use Modules\AdLicense\Http\Requests\AdLicenseStoreRequest;
+use Modules\AdLicense\Http\Requests\Front\AdLicenseStoreRequest;
 use Modules\AdLicense\Http\Requests\StoreAdLicenseRequest;
 use Modules\AdLicense\Services\AdLicenseService;
 use Modules\Coupon\Entities\Coupon;
