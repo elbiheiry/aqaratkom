@@ -58,14 +58,14 @@ class ConvertLicensedAdsJob implements ShouldQueue
 
             $result = TakamolatService::createRequest(
                 $this->ad->license_number,
-                $this->ad->nationality_number,
+                $this->ad->nationality_id,
                 1
             );
             $nationalityType = 'marketer';
             if ($result['success'] == false) {
                 $result = TakamolatService::createRequest(
                     $this->ad->license_number,
-                    $this->ad->nationality_number,
+                    $this->ad->nationality_id,
                     2
                 );
                 $nationalityType = 'company';
