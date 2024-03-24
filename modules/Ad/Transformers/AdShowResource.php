@@ -25,14 +25,14 @@ class AdShowResource extends JsonResource
         }
         $newDetails = [];
         if ($this->has_new_details) {
-            $newDetails = $this->authority_response;
+            $newDetails = \json_decode($this->estate->authority_response, true);
         }
         $service = new AdDetailsService();
         return [
             'estate'        => $this->has_new_details ? [] : new EstateShowResource($this->estate),
             'estate_details' => $this->has_new_details ? new EstateDetailsResource($this->estate) : [],
             'has_new_details' => $this->has_new_details,
-            'authority_details' => $this->has_new_details ? $service->formatShowDetails($this->authority_response) : [],
+            'authority_details' => $this->has_new_details ? $service->formatShowDetails($newDetails) : [],
             'id'            => $this->uuid,
             'ad_id'         => $this->id,
             'type'          => $this->type,

@@ -83,7 +83,7 @@ class AdDetailsService
     {
 
         $city = City::query()->where('name', 'like', "%" . $data['location']['city'] . "%")->first();
-        $authorityCity = AuthorityCity::query()->where('id', $data['location']['cityCode'])->first();
+        $authorityCity = AuthorityCity::query()->where('authority_id', $data['location']['cityCode'])->first();
         $lat = ($data['location']['latitude'] ?? request('lat')) ?? $authorityCity->lat;
         $lng = ($data['location']['longitude'] ?? request('lng')) ?? $authorityCity->lng;
         $formattedData = [
