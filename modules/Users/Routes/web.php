@@ -92,9 +92,13 @@ Route::get('marketer/{marketer}', function (User $marketer) {
 
     return view('users::front.marketer-ads', \compact('marketer', 'categories', 'filters', 'cities'));
 })->name('front.marketer.show');
-
-Route::get('/change-type/{user}/marketer', [ChangeUsersTypeController::class, 'showMarketerForm'])->name('change_type.marketer');
-Route::get('/change-type/{user}/company', [ChangeUsersTypeController::class, 'showCompanyForm'])->name('change_type.company');
-Route::get('/change-type/{user}/owner', [ChangeUsersTypeController::class, 'showOwnerForm'])->name('change_type.owner');
-Route::post('/send-sms', [SMSUserController::class, 'sendSMS'])->name('send-sms');
-Route::post('/send-multiple', [SMSUserController::class, 'sendMultiple'])->name('send-multiple');
+Route::prefix('dashboard')->name('dashboard.')->middleware(['auth', 'role:admin',])
+    ->group(
+        function () {
+            Route::get('/change-type/{user}/marketer', [ChangeUsersTypeController::class, 'showMarketerForm'])->name('change_type.marketer');
+            Route::get('/change-type/{user}/company', [ChangeUsersTypeController::class, 'showCompanyForm'])->name('change_type.company');
+            Route::get('/change-type/{user}/owner', [ChangeUsersTypeController::class, 'showOwnerForm'])->name('change_type.owner');
+            Route::post('/send-sms', [SMSUserController::class, 'sendSMS'])->name('send-sms');
+            Route::post('/send-multiple', [SMSUserController::class, 'sendMultiple'])->name('send-multiple');
+        }
+    );
