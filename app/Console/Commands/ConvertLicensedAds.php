@@ -30,6 +30,7 @@ class ConvertLicensedAds extends Command
     public function handle()
     {
         Ad::query()->where('is_licensed', true)
+            ->with(['estate'])
             ->where('is_converted', false)
             ->where('is_failed', false)
             ->where('has_new_details', false)

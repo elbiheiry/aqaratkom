@@ -80,7 +80,7 @@ class ConvertLicensedAdsJob implements ShouldQueue
             try {
                 DB::beginTransaction();
                 $adDetailsService = new AdDetailsService();
-                $adDetailsService->updateEstateDetails($result['body'], $this->ad->estate_id);
+                $adDetailsService->updateEstateDetails($result['body'], $this->ad->estate);
                 $adDetailsService->updateAdDetails($result['body'], $this->ad);
                 $this->ad->update([
                     'nationality_type' => $nationalityType
