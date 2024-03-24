@@ -38,10 +38,10 @@ class AuthService
      */
     public static function register(RegisterRequest $request)
     {
-        if ($this->isBlocked($request->get('phone'))) {
+        if (static::isBlocked($request->get('phone'))) {
             throw new UserIsBlocked();
         }
-        if ($this->isBlockedAdvertiserID($request->get('advertisement_number'))) {
+        if (static::isBlockedAdvertiserID($request->get('advertisement_number'))) {
             throw new UserIsBlocked();
         }
         $freeAds = 0;
@@ -259,7 +259,7 @@ class AuthService
     }
     public static function verifyAccount(string $nationalNumber)
     {
-        if ($this->isBlockedNationality($nationalNumber)) {
+        if (static::isBlockedNationality($nationalNumber)) {
             throw new UserIsBlocked();
         }
 
@@ -270,15 +270,15 @@ class AuthService
     {
         return NafathService::createRequest($request->national_number, 'login', $request->mobile_token);
     }
-    public function isBlocked(string $phone)
+    public static function isBlocked(string $phone)
     {
         return BlockedUsers::where('phone', $phone)->exists();
     }
-    public function isBlockedNationality(string $nationality)
+    public static function isBlockedNationality(string $nationality)
     {
         return BlockedNationalities::where('nationality', $nationality)->exists();
     }
-    public function isBlockedAdvertiserID(string $advertiseID)
+    public static function isBlockedAdvertiserID(string $advertiseID)
     {
         return BlockedAdvertiserID::where('advertiser_id', $advertiseID)->exists();
     }
