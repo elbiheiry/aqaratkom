@@ -66,7 +66,7 @@ class MessageController extends Controller
     public function sendToSingleUser(Request $request)
     {
         $request->validate([
-            'phone' => 'required|regex:' . config('regex.phone'),
+            'phone' => 'required|regex:' . config('regex_validation.phone'),
             'message' => ['required']
         ]);
 
