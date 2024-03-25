@@ -48,7 +48,7 @@ class GroupRequest extends FormRequest
     public function prepareForValidation()
     {
         $this->merge([
-            'selectusers' => $this->selectusers == null ?? explode(',', $this->input('selectusers'))
+            'selectusers' => $this->input('selectusers') != null ? explode(',', $this->input('selectusers')) : null
         ]);
     }
 }
