@@ -20,7 +20,7 @@ class AdDetailsRequest extends FormRequest
             ...config('estate.media_validation_rule'),
             'title'              => 'required|string|min:3|max:50',
             'description'        => 'required|string|min:3|max:1000',
-            'price'              => 'required|numeric|min:1',
+            // 'price'              => 'required|numeric|min:1',
         ];
     }
 
