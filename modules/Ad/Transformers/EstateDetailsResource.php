@@ -28,6 +28,13 @@ class EstateDetailsResource extends JsonResource
             'bedroom'       => $this->bedroom,
             'is_furniture'  => $this->is_furniture,
             'media'         => EstateMediaResource::collection($this->media),
+            'details' => [
+                [
+                    'title' => '',
+                    'value' => '',
+                    'unit' => '',
+                ],
+            ]
         ];
     }
 }
