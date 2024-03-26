@@ -159,7 +159,7 @@
                 </ul>
             </li>
         @endif
-        @if (has_permissions('view_category', 'view_featured-category','view_city'))
+        @if (has_permissions('view_category', 'view_featured-category', 'view_city'))
             <li>
                 <a href="javascript:;" @class([
                     'side-menu',
@@ -217,7 +217,7 @@
                                 'side-menu--active' => request()->routeIs('dashboard.city.*'),
                             ])>
                                 <div class="side-menu__icon"><i data-feather="bookmark"></i></div>
-                                <div class="side-menu__title"> {{ {{ __('sidebar.cities') }} }} </div>
+                                <div class="side-menu__title"> {{ __('sidebar.cities') }} </div>
                             </a>
                         </li>
                     @endcan
