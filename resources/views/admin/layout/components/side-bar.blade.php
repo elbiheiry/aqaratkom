@@ -159,37 +159,24 @@
                 </ul>
             </li>
         @endif
-        @can('view_city')
-            <li>
-                <a href="{{ route('dashboard.city.index') }}" @class([
-                    'side-menu',
-                    'side-menu--active' =>
-                        request()->routeIs('dashboard.city.*') ||
-                        request()->routeIs('dashboard.neighborhood.*'),
-                ])>
-                    <div class="side-menu__icon"><i data-feather="map-pin"></i></div>
-                    <div class="side-menu__title">
-                        {{ __('sidebar.cities') }}
-                    </div>
-                </a>
-            </li>
-        @endcan
-        @if (has_permissions('view_category', 'view_featured-category'))
+        @if (has_permissions('view_category', 'view_featured-category','view_city'))
             <li>
                 <a href="javascript:;" @class([
                     'side-menu',
                     'side-menu--active' =>
                         request()->routeIs('dashboard.category.*') ||
+                        request()->routeIs('dashboard.city.*') ||
                         request()->routeIs('dashboard.featured-category.*'),
                     ' side-menu--open' =>
                         request()->routeIs('dashboard.category.*') ||
+                        request()->routeIs('dashboard.city.*') ||
                         request()->routeIs('dashboard.featured-category.*'),
                 ])>
                     <div class="side-menu__icon">
                         <i data-feather="bookmark"></i>
                     </div>
                     <div class="side-menu__title">
-                        {{ __('sidebar.categories') }}
+                        {{ __('sidebar.ad_settings') }}
                         <div class="side-menu__sub-icon ">
                             <i data-feather="chevron-down"></i>
                         </div>
@@ -198,6 +185,7 @@
                 <ul @class([
                     'side-menu__sub-open' =>
                         request()->routeIs('dashboard.category.*') ||
+                        request()->routeIs('dashboard.city.*') ||
                         request()->routeIs('dashboard.featured-category.*'),
                 ])>
                     @can('view_category')
@@ -219,6 +207,17 @@
                             ])>
                                 <div class="side-menu__icon"><i data-feather="bookmark"></i></div>
                                 <div class="side-menu__title"> {{ __('sidebar.featured_categories') }} </div>
+                            </a>
+                        </li>
+                    @endcan
+                    @can('view_city')
+                        <li>
+                            <a href="{{ route('dashboard.city.index') }}" @class([
+                                'side-menu',
+                                'side-menu--active' => request()->routeIs('dashboard.city.*'),
+                            ])>
+                                <div class="side-menu__icon"><i data-feather="bookmark"></i></div>
+                                <div class="side-menu__title"> {{ {{ __('sidebar.cities') }} }} </div>
                             </a>
                         </li>
                     @endcan
