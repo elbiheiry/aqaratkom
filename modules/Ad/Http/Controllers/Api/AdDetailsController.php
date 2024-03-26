@@ -5,24 +5,18 @@ namespace Modules\Ad\Http\Controllers\Api;
 use App\Events\AdminNotification;
 use App\Helpers\JsonResponseMessages;
 use App\Services\TakamolatService;
-use Illuminate\Contracts\Support\Renderable;
-use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\DB;
 use Modules\Ad\Entities\Ad;
 use Modules\Ad\Http\Requests\Api\AdDetailsRequest;
 use Modules\Ad\Http\Requests\AdMarketingLicenseRequest;
-use Modules\Ad\Http\Requests\UpdateAdDetailRequest;
+use Modules\Ad\Http\Requests\Api\UpdateAdDetailRequest;
 use Modules\Ad\Services\AdDetailsService;
 use Modules\Estate\Services\EstateService;
 use Modules\Package\Enums\PackageFeatureTypeEnum;
-use Modules\Setting\Services\SettingsService;
 use Modules\Subscription\Services\Features\IncrementFeatureUsageHandler;
 use Modules\Subscription\Services\SubscriptionService;
-use Modules\Transaction\DTO\PaymentAmountDTO;
-use Modules\Transaction\DTO\PaymentDTO;
-use Modules\Transaction\Enums\PaymentTypeEnum;
-use Modules\Transaction\Services\PaymentService;
+
 
 class AdDetailsController extends Controller
 {
@@ -134,9 +128,9 @@ class AdDetailsController extends Controller
                 }
             }
             $estateService = new EstateService();
-            if (count($request->media))
+            if (count($request->media ?? []))
                 $estateService->moveMedia($ad->estate, $request->media);
-            if (count($request->deletedMedia))
+            if (count($request->deletedMedia ?? []))
                 $estateService->deleteMedia($request->deletedMedia);
             $ad->update(['price' => $request->price]);
             $ad->estate->update([
