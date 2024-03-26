@@ -604,7 +604,7 @@
                 </a>
             </li>
         @endcan
-        @can('view_transaction')
+        {{-- @can('view_transaction')
             <li>
                 <a href="{{ route('dashboard.transaction.index') }}" @class([
                     'side-menu',
@@ -616,7 +616,7 @@
                     </div>
                 </a>
             </li>
-        @endcan
+        @endcan --}}
         {{-- @can('view_package_bill')
             <li>
                 <a href="{{ route('dashboard.package_bills.index') }}" @class([

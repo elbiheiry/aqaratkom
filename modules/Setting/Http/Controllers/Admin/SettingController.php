@@ -127,7 +127,7 @@ class SettingController extends Controller
     {
         $settingsCollection = SettingsCollectionDTO::fromArray($request->validated());
         $this->settingsService->update('free_package', $settingsCollection);
-        return \success_update('free-package.index');
+        return \success_update('settings-free-package.index');
     }
     public function rentBuyPricesSettings()
     {
@@ -139,6 +139,6 @@ class SettingController extends Controller
     {
         $settingsCollection = SettingsCollectionDTO::fromArray($request->validated());
         $this->settingsService->update('rent_buy_prices', $settingsCollection);
-        return \success_update('rent_buy_prices.index');
+        return \success_update('settings-rent_buy_prices.index');
     }
 }
