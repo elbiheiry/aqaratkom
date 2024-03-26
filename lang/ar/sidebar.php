@@ -71,4 +71,5 @@ return [
     'messagestemplate' => 'القوالب ',
     'messagesgroup' => 'المجموعات',
     'messagesmessage' => 'الرسائل',
+    'ad_settings' => 'اعدادات العقار'
 ];
