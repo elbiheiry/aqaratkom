@@ -112,7 +112,7 @@
         <h2>جميع الحقوق محفوظة لعقارتكم @ {{ now()->format('Y') }}</h2>
     </div>
 </footer>
-<script>
+{{-- <script>
     function iOS() {
         return [
                 'iPad Simulator',
@@ -138,7 +138,7 @@
                 "https://aqaratikom.com/aqar/", "");
         window.location.href = "https://m.aqaratikom.com/";
     }
-</script>
+</script> --}}
 <!-- end of bottom-footer -->
 <!-- end of footer -->
 <!--framework js -->

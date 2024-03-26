@@ -213,14 +213,14 @@ class AdDetailsService
         if (is_null($ad->nationality_type)) {
             $result =  TakamolatService::createRequest(
                 $ad->license_number,
-                $ad->nationality_number,
+                $ad->nationality_id,
                 1
             );
             if ($result['success'])
                 return $result;
             $result = TakamolatService::createRequest(
                 $ad->license_number,
-                $ad->nationality_number,
+                $ad->nationality_id,
                 2
             );
             if ($result['success'])
