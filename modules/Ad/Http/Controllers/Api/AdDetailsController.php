@@ -3,6 +3,7 @@
 namespace Modules\Ad\Http\Controllers\Api;
 
 use App\Events\AdminNotification;
+use App\Exceptions\AdDetailsIsNotCorrectException;
 use App\Helpers\JsonResponseMessages;
 use App\Services\TakamolatService;
 use Illuminate\Routing\Controller;
@@ -142,6 +143,8 @@ class AdDetailsController extends Controller
         } catch (\Throwable $th) {
             DB::rollBack();
             \Log::error($th);
+            if (\get_class($th) == AdDetailsIsNotCorrectException::class)
+                return JsonResponseMessages::error($th->getMessage());
             return JsonResponseMessages::error();
         }
     }
