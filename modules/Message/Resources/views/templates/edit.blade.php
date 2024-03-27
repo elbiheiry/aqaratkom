@@ -3,7 +3,7 @@
     <div class="grid grid-cols-12 gap-12 mt-5">
         <div class="intro-y box p-5 col-span-12 lg:col-span-12">
             <!-- BEGIN: Validation Form -->
-            <form id="admin-form" action="{{ route('dashboard.messagestemplate.update', ['template' => $template->id]) }}"
+            <form id="admin-form" action="{{ route('dashboard.messages-template.update', ['template' => $template->id]) }}"
                 method="POST">
                 @csrf
                 @method('PUT')

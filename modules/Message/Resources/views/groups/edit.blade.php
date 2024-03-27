@@ -3,7 +3,7 @@
     <div class="grid grid-cols-12 gap-6 mt-5">
         <div class="intro-y box p-5 col-span-12 lg:col-span-12">
             <!-- BEGIN: Validation Form -->
-            <form id="admin-form" action="{{ route('dashboard.messagesgroup.update', ['group' => $group->id]) }}"
+            <form id="admin-form" action="{{ route('dashboard.messages-group.update', ['group' => $group->id]) }}"
                 method="POST">
                 @csrf
                 @method('put')
@@ -98,7 +98,7 @@
 
             console.log(account, selectedTypes);
 
-            axios.post("{{ route('dashboard.messages.users.data') }}", {
+            axios.post("{{ route('dashboard.messages-users.data') }}", {
                     account: account,
                     type: selectedTypes
                 })
@@ -119,7 +119,7 @@
 
             console.log(account, selectedTypes);
 
-            axios.post("{{ route('dashboard.messages.users.data') }}", {
+            axios.post("{{ route('dashboard.messages-users.data') }}", {
                     account: account,
                     type: selectedTypes
                 })

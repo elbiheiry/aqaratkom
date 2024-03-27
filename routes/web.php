@@ -165,3 +165,7 @@ Route::get('/add-new-settings', function () {
         ],
     ]);
 });
+
+Route::get('/generate-permissions', function () {
+    PermissionGenerator::generate();
+});

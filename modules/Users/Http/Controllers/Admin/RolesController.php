@@ -56,9 +56,9 @@ class RolesController extends Controller
             "marketer",
             "company",
             "customers-otps",
-            'messagestemplate',
-            'messagesgroup',
-            'messagesmessage',
+            'messages-template',
+            'messages-group',
+            'messages-message',
         ];
     }
     /**
