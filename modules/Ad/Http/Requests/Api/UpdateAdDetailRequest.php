@@ -14,7 +14,7 @@ class UpdateAdDetailRequest extends FormRequest
     public function rules()
     {
         return [
-            'media'                     => 'nullable|array|min:2|max:15',
+            'media'                     => 'nullable|array|min:1|max:15',
             'media.*'                   => 'required|string|uuid|exists:media,uuid',
             'title'              => 'required|string|min:3|max:50',
             'description'        => 'required|string|min:3|max:1000',
