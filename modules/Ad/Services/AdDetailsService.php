@@ -30,7 +30,12 @@ class AdDetailsService
     public function format(array $data, int $estateID)
     {
         $type =  $data['advertisementType'] == 'بيع' ? 'sell' : 'rent';
-        $price = $data['propertyArea'] * $data['propertyPrice'];
+        if ($data['propertyType'] == 'ارض')
+            $price = $data['landTotalPrice'];
+        elseif ($type == 'rent')
+            $price = $data['landTotalAnnualRent'] ?? $data['propertyPrice'];
+        else
+            $price = $data['propertyPrice'];
         $adData = [
             'type' => $type,
             'price' => $price,

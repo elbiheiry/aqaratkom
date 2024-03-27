@@ -4,6 +4,7 @@ namespace Modules\Ad\Http\Controllers\Api;
 
 use App\Events\AdminNotification;
 use App\Exceptions\AdDetailsIsNotCorrectException;
+use App\Exceptions\AdMediaMustBeAddedException;
 use App\Helpers\JsonResponseMessages;
 use App\Services\TakamolatService;
 use Illuminate\Routing\Controller;
@@ -13,6 +14,7 @@ use Modules\Ad\Http\Requests\Api\AdDetailsRequest;
 use Modules\Ad\Http\Requests\AdMarketingLicenseRequest;
 use Modules\Ad\Http\Requests\Api\UpdateAdDetailRequest;
 use Modules\Ad\Services\AdDetailsService;
+use Modules\Estate\Entities\EstateMedia;
 use Modules\Estate\Services\EstateService;
 use Modules\Package\Enums\PackageFeatureTypeEnum;
 use Modules\Subscription\Services\Features\IncrementFeatureUsageHandler;
@@ -128,12 +130,17 @@ class AdDetailsController extends Controller
                     return JsonResponseMessages::error($result['message']);
                 }
             }
+            $estateMediaCount = EstateMedia::where('estate_id', $ad->estate_id)->count();
+            $newMediaCount = count($request->get('media') ?? []);
+            if ($estateMediaCount + $newMediaCount < 2) {
+                throw new AdMediaMustBeAddedException();
+            }
             $estateService = new EstateService();
             if (count($request->media ?? []))
                 $estateService->moveMedia($ad->estate, $request->media);
             if (count($request->deletedMedia ?? []))
                 $estateService->deleteMedia($request->deletedMedia);
-            $ad->update(['price' => $request->price]);
+            // $ad->update(['price' => $request->price]);
             $ad->estate->update([
                 'title' => $request->title,
                 'description' => $request->description

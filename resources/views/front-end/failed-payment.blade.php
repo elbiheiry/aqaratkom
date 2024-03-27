@@ -2,7 +2,7 @@
 @section('content')
     <div class="container">
         <div class="row justify-content-center mt-5 mb-5 text-center card-details">
-            <div class="col-6">
+            <div class="col-12 col-lg-6">
                 <div class="card">
 
                     <div class="card-body">
@@ -19,7 +19,7 @@
 
                         </p>
                         <div class="row justify-content-between mt-5 mb-4">
-                            <div class="col-2">
+                            <div class="col-2" style="text-align: start">
                                 <a class="home-link" href="{{ route('front.index') }}">الرئيسية</a>
                             </div>
                             <div class="col-4 text-end">
@@ -47,7 +47,7 @@
                 text-decoration: underline;
             }
 
-            .card-details .col-6 {
+            .card-details>div {
                 background-color: #00000012;
                 padding: 1rem 1.5rem;
                 border-radius: 1.4rem;
