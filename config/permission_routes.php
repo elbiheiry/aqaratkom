@@ -14,5 +14,7 @@ return [
         'dashboard.ad-filter-age.update',
         'dashboard.send-sms',
         'dashboard.send-multiple',
+        'dashboard.messages-send_message_to_user',
+        'dashboard.users.data',
     ],
 ];
