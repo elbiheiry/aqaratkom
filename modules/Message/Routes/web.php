@@ -20,12 +20,12 @@ use Modules\Message\Http\Controllers\Admin\GroupController;
 use Modules\Message\Http\Controllers\Admin\MessageController;
 use Modules\Message\Http\Controllers\Admin\MessageTemplateController;
 
-Route::prefix('dashboard')->name('dashboard.messages')
+Route::prefix('dashboard')->name('dashboard.messages-')
     ->middleware(['auth', 'role:admin'])
     ->group(function () {
         Route::resource('template', MessageTemplateController::class)->except('show', 'create');
         Route::resource('group', GroupController::class)->except('show');
-        Route::resource('message', MessageController::class)->except('show', 'create', 'edit', 'update');
-        Route::post('/messages/send-message-to-user', [MessageController::class, 'sendToSingleUser'])->name('.send_message_to_user');
-        Route::post('/messages/users/data', [GroupController::class, 'users'])->name('.users.data');
+        Route::resource('message', MessageController::class)->except('show', 'create', 'edit', 'update')->parameter('customer-message', 'message');
+        Route::post('/messages/send-message-to-user', [MessageController::class, 'sendToSingleUser'])->name('send_message_to_user');
+        Route::post('/messages/users/data', [GroupController::class, 'users'])->name('users.data');
     });

@@ -3,7 +3,7 @@
     <div class="grid grid-cols-12 gap-12 mt-5">
         <div class="intro-y box p-5 col-span-12 lg:col-span-12">
             <!-- BEGIN: Validation Form -->
-            <form id="admin-form" action="{{ route('dashboard.messagestemplate.store') }}" method="POST">
+            <form id="admin-form" action="{{ route('dashboard.messages-template.store') }}" method="POST">
                 @csrf
                 <div class="input-form ">
                     <label for="validation-form-1" class="form-label w-full flex flex-col sm:flex-row">
@@ -69,7 +69,7 @@
                             <td class="table-report__action w-56">
                                 <div class="flex justify-start items-center">
                                     <a class="btn btn-primary items-center mr-3"
-                                        href="{{ route('dashboard.messagestemplate.edit', $template->id) }}"
+                                        href="{{ route('dashboard.messages-template.edit', $template->id) }}"
                                         title="{{ __('admin.update', ['attribute' => '']) }}">
                                         <i data-feather="check-square" class="w-4 h-4 mr-1"></i>
                                     </a>

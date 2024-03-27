@@ -6,7 +6,7 @@
         </div>
         <div class="intro-y box p-5 col-span-12 lg:col-span-12">
             <!-- BEGIN: Validation Form -->
-            <form id="admin-form" action="{{ route('dashboard.messages.send_message_to_user') }}" method="POST">
+            <form id="admin-form" action="{{ route('dashboard.messages-send_message_to_user') }}" method="POST">
                 @csrf
                 <div class="input-form ">
                     <label for="validation-form-1" class="form-label w-full flex flex-col sm:flex-row">
@@ -42,7 +42,7 @@
         </div>
         <div class="intro-y box p-5 col-span-12 lg:col-span-12">
             <!-- BEGIN: Validation Form -->
-            <form id="admin-form" action="{{ route('dashboard.messagesmessage.store') }}" method="POST">
+            <form id="admin-form" action="{{ route('dashboard.messages-message.store') }}" method="POST">
                 @csrf
                 <div class="input-form ">
                     <label for="validation-form-1" class="form-label w-full flex flex-col sm:flex-row">
