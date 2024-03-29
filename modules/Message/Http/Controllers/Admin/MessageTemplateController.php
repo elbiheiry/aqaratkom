@@ -40,7 +40,7 @@ class MessageTemplateController extends Controller
     {
         MessageTemplate::create($request->validated());
 
-        return \success_add('messagestemplate.index');
+        return \success_add('messages-template');
     }
 
     /**
@@ -75,7 +75,7 @@ class MessageTemplateController extends Controller
     {
         $template->update($messageTemplateRequest->validated());
 
-        return \success_update('messagestemplate.index');
+        return \success_update('messages-template');
     }
 
     /**
@@ -86,6 +86,6 @@ class MessageTemplateController extends Controller
     public function destroy(MessageTemplate $template)
     {
         $template->delete();
-        return \success_delete('messagestemplate.index');
+        return \success_delete('messages-template');
     }
 }

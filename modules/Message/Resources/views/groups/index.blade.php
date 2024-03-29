@@ -39,7 +39,7 @@
                             <td class="table-report__action w-56">
                                 <div class="flex justify-start items-center">
                                     <a class="btn btn-primary items-center mr-3"
-                                        href="{{ route('dashboard.messagesgroup.edit', $group->id) }}"
+                                        href="{{ route('dashboard.messages-group.edit', $group->id) }}"
                                         title="{{ __('admin.update', ['attribute' => '']) }}">
                                         <i data-feather="check-square" class="w-4 h-4 mr-1"></i>
                                     </a>
