@@ -12,7 +12,9 @@ use Modules\Category\Http\Requests\FeaturedCategoryRequest;
 use Modules\Category\Http\Requests\UpdateFeaturedCategoryRequest;
 use Modules\City\Entities\City;
 use Modules\City\Http\Requests\CityFilterRequest;
+use Modules\Users\Filters\NameSearch;
 use Modules\Users\Filters\Search;
+use Modules\Users\Filters\TitleSearch;
 
 class FeaturedCategoriesController extends Controller
 {
@@ -26,7 +28,7 @@ class FeaturedCategoriesController extends Controller
             ->send(FeaturedCategory::select(['id', 'title', 'city_id', 'category_id'])
                 ->with(['city:name,id', 'category:name,id']))
             ->through([
-                Search::class,
+                TitleSearch::class,
             ])
             ->thenReturn()
             ->orderBy('title')

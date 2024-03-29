@@ -60,7 +60,7 @@ class MessageController extends Controller
             'groups' => json_encode($request->groups)
         ]);
 
-        return \success_add('messagesmessage.index');
+        return \success_add('messages-message.index');
     }
 
     public function sendToSingleUser(Request $request)
@@ -72,7 +72,7 @@ class MessageController extends Controller
 
         MsegatService::sendSMS($request->phone, $request->message);
 
-        return \success_add('messagesmessage.index');
+        return \success_add('messages-message.index');
     }
 
     /**
@@ -115,6 +115,6 @@ class MessageController extends Controller
     {
         $message->delete();
 
-        return \success_delete('messagesmessage.index');
+        return \success_delete('messages-message.index');
     }
 }

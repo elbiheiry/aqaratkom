@@ -63,7 +63,7 @@ class GroupController extends Controller
 
         $group->users()->attach($request->selectusers);
 
-        return \success_add('messagesgroup.index');
+        return \success_add('messages-group.index');
     }
 
     /**
@@ -102,7 +102,7 @@ class GroupController extends Controller
 
         $group->users()->sync($request->selectusers);
 
-        return \success_update('messagesgroup.index');
+        return \success_update('messages-group.index');
     }
 
     /**
@@ -113,6 +113,6 @@ class GroupController extends Controller
     public function destroy(Group $group)
     {
         $group->delete();
-        return \success_delete('messagesgroup.index');
+        return \success_delete('messages-group.index');
     }
 }

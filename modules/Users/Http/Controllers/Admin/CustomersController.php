@@ -111,7 +111,7 @@ class CustomersController extends Controller
     {
 
         $user = User::firstWhere('uuid', $request->get('user_id'));
-        $user->notify(new SendMessageUserNotification($user->mobile_token, $request->get('title'), $request->get('description')));
+        $user->notify(new SendMessageUserNotification($user->mobile_token ?? "", $request->get('title'), $request->get('description')));
         return redirect()->back();
     }
     public function exportExcel()
