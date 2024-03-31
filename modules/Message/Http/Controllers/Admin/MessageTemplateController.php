@@ -86,6 +86,6 @@ class MessageTemplateController extends Controller
     public function destroy(MessageTemplate $template)
     {
         $template->delete();
-        return \success_delete('messages-template');
+        return \success_delete('messages-template.index');
     }
 }
