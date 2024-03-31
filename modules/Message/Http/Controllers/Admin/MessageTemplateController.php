@@ -40,7 +40,7 @@ class MessageTemplateController extends Controller
     {
         MessageTemplate::create($request->validated());
 
-        return \success_add('messages-template');
+        return \success_add('messages-template.index');
     }
 
     /**
@@ -75,7 +75,7 @@ class MessageTemplateController extends Controller
     {
         $template->update($messageTemplateRequest->validated());
 
-        return \success_update('messages-template');
+        return \success_update('messages-template.index');
     }
 
     /**
