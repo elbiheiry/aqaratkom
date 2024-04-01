@@ -33,7 +33,9 @@
                             {{ $user->nationality_id }} <i data-feather="credit-card" class="w-4 h-4 mr-2"></i>
                         </div>
                     @endif
-
+                    <div class="truncate sm:whitespace-normal flex items-center mt-3">
+                        {{ __('admin.users.company') }}<i data-feather="user" class="w-4 h-4 mr-2"></i>
+                    </div>
                 </div>
             </div>
 

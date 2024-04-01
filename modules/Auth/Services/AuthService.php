@@ -41,7 +41,7 @@ class AuthService
         if (static::isBlocked($request->get('phone'))) {
             throw new UserIsBlocked();
         }
-        if (static::isBlockedAdvertiserID($request->get('advertisement_number'))) {
+        if ($request->get('advertisement_number') && static::isBlockedAdvertiserID($request->get('advertisement_number'))) {
             throw new UserIsBlocked();
         }
         $freeAds = 0;

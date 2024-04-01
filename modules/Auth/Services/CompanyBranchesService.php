@@ -8,6 +8,9 @@ use Modules\Auth\DataTransferObjects\UpdateCompanyBranchDTO;
 use Modules\Auth\DataTransferObjects\UpdateCompanyBranchFrontDTO;
 use Modules\Auth\Entities\CompanyBranch;
 use Modules\Auth\Entities\User;
+use Modules\Package\Enums\PackageFeatureTypeEnum;
+use Modules\Subscription\Services\Features\IncrementFeatureUsageHandler;
+use Modules\Subscription\Services\SubscriptionService;
 
 class CompanyBranchesService
 {
@@ -22,9 +25,20 @@ class CompanyBranchesService
 
     public function create(CreateCompanyBranchDTO $dto)
     {
-        if ($this->checkBranchesCount($dto->companyID)) {
-            return User::query()->create($dto->toArray());
+        $activeSubscription = SubscriptionService::getActiveSubscription($dto->companyID);
+        $feature = $activeSubscription->getFeature(PackageFeatureTypeEnum::CompanyBranches);
+        $handler = new IncrementFeatureUsageHandler();
+
+        // if ($this->checkBranchesCount($dto->companyID)) {
+        $branch = User::query()->create($dto->toArray());
+        try {
+            $handler->handle($feature, $branch);
+        } catch (\Throwable $th) {
+            $branch->delete();
+            //throw $th;
         }
+
+        // }
     }
     public function update(UpdateCompanyBranchDTO $dto)
     {

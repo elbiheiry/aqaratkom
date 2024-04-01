@@ -52,7 +52,7 @@ class UserTransactionController extends Controller
     {
         $url = $this->transactionsService->pay($transactionID);
 
-        return redirect()->away($url);
+        return redirect()->away($url['link']);
     }
 
     /**
