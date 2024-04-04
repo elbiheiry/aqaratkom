@@ -57,27 +57,25 @@
                     </a>
                 </div>
                 <div class="col-md-6">
-                    @if (auth()->guest() || auth()->user()->type != 'company' || auth()->user()->type != 'marketer')
-                        <a href="#" data-bs-toggle="modal" data-bs-target="#marketRequest">
-                        @else
-                            <a href="{{ route('front.companies') }}">
-                    @endif
-                    <div class="service">
-                        <div class="parent">
-                            <div class="right">
-                                <div class="photo">
-                                    <img src="{{ asset('front-end/images/services/Group 44205.svg') }}">
+
+                    <a href="{{ route('front.companies') }}">
+
+                        <div class="service">
+                            <div class="parent">
+                                <div class="right">
+                                    <div class="photo">
+                                        <img src="{{ asset('front-end/images/services/Group 44205.svg') }}">
+                                    </div>
+                                    <div class="content">
+                                        <h2>الشركات العقارية</h2>
+                                        <p>البحث عن الشركات العقارية في مدينتك</p>
+                                    </div>
                                 </div>
-                                <div class="content">
-                                    <h2>الشركات العقارية</h2>
-                                    <p>البحث عن الشركات العقارية في مدينتك</p>
+                                <div class="left">
+                                    <div class="icon"><i class="fa-solid fa-chevron-left"></i></div>
                                 </div>
-                            </div>
-                            <div class="left">
-                                <div class="icon"><i class="fa-solid fa-chevron-left"></i></div>
                             </div>
                         </div>
-                    </div>
                     </a>
                 </div>
                 <div class="col-md-6">
@@ -101,28 +99,25 @@
                     </a>
                 </div>
                 <div class="col-md-6">
-                    @if (auth()->guest() || auth()->user()->type != 'company' || auth()->user()->type != 'marketer')
-                        <a href="#" data-bs-toggle="modal" data-bs-target="#marketRequest">
-                        @else
-                            <a href="{{ route('front.marketers') }}">
-                    @endif
 
-                    <div class="service">
-                        <div class="parent">
-                            <div class="right">
-                                <div class="photo">
-                                    <img src="{{ asset('front-end/images/services/Group 44325.svg') }}">
+                    <a href="{{ route('front.marketers') }}">
+
+                        <div class="service">
+                            <div class="parent">
+                                <div class="right">
+                                    <div class="photo">
+                                        <img src="{{ asset('front-end/images/services/Group 44325.svg') }}">
+                                    </div>
+                                    <div class="content">
+                                        <h2>المسوقون العقاريون</h2>
+                                        <p>البحث عن المسوقون العقاريون في مدينتك</p>
+                                    </div>
                                 </div>
-                                <div class="content">
-                                    <h2>المسوقون العقاريون</h2>
-                                    <p>البحث عن المسوقون العقاريون في مدينتك</p>
+                                <div class="left">
+                                    <div class="icon"><i class="fa-solid fa-chevron-left"></i></div>
                                 </div>
-                            </div>
-                            <div class="left">
-                                <div class="icon"><i class="fa-solid fa-chevron-left"></i></div>
                             </div>
                         </div>
-                    </div>
                     </a>
                 </div>
                 @auth
