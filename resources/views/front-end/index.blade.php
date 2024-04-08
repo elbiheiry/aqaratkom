@@ -99,9 +99,7 @@
                     </a>
                 </div>
                 <div class="col-md-6">
-
                     <a href="{{ route('front.marketers') }}">
-
                         <div class="service">
                             <div class="parent">
                                 <div class="right">
