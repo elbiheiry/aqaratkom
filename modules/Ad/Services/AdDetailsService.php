@@ -177,7 +177,7 @@ class AdDetailsService
                 'value' => $data[$key] . ''
             ];
         }
-        $licenseUrl = $data['adLicenseUrl'];
+        $licenseUrl = $data['adLicenseUrl'] ?? "https://eservicesredp.rega.gov.sa/auth/queries";
         $qrCodeDto = new QrcodeDto($licenseUrl, 'license-qr-code');
         $qrCode = \create_license_qr_code($qrCodeDto);
         $formattedData[] = [
