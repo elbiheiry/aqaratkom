@@ -151,6 +151,7 @@ Route::get('change-new-url', function () {
         ]);
     }
 });
+Route::view('forwarder', 'front-end.forwarder');
 
 Route::get('/add-new-settings', function () {
     Settings::insert([

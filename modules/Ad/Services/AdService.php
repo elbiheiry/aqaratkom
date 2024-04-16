@@ -569,7 +569,7 @@ class AdService
             'estate.city' => fn ($query) => $query->select(['id', 'name']),
             'estate.neighborhood' => fn ($query) => $query->select(['id', 'name']),
             'estate.category' => fn ($query) => $query->select(['id', 'name']),
-            'owner' => fn ($query) => $query->select(['id', 'phone', 'name', 'type', 'email', 'nationality_id', 'profile', 'created_at', 'is_authorized', 'is_blocked']),
+            'owner' => fn ($query) => $query->select(['id', 'phone', 'name', 'type', 'email', 'nationality_id', 'profile', 'created_at', 'is_authorized', 'is_blocked', 'uuid']),
             'subtype:id,name'
         ];
     }
