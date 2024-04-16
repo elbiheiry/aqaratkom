@@ -3561,7 +3561,9 @@ datalist {
 }
 
 .profile-img-nav {
-    width: 30px;
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
 }
 
 .profile-img {
@@ -5002,7 +5004,7 @@ input[type="email"] {
 .payment .right .form-check .form-check-input {
     float: left;
 }
-.payment .right .payment-method .photo {
+.payment .right .payment-method .parent .photo {
     width: 55px;
     height: 39px;
 }
@@ -5437,6 +5439,7 @@ input[type="email"] {
     -moz-transform: translateX(-50%);
     -ms-transform: translateX(-50%);
     -o-transform: translateX(-50%);
+    top: 95%;
 }
 
 .myProfile .add-account-link img {
@@ -5530,6 +5533,7 @@ input[type="email"] {
 .myProfile .accountBranch {
     position: relative;
     height: 100%;
+    margin-bottom: 100px;
 }
 
 .myProfile .accountBranch .parent {
