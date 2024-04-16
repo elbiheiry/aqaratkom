@@ -99,4 +99,7 @@ return [
     "marketer" => 'المسوقين',
     "company" => 'الشركات',
     "customers-otps" => 'رموز التحقق للمستخدمين',
+    'messages-template' => 'القوالب ',
+    'messages-group' => 'المجموعات',
+    'messages-message' => 'الرسائل',
 ];

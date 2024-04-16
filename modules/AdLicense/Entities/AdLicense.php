@@ -30,4 +30,8 @@ class AdLicense extends Ad
         return $this->hasOne(Transaction::class, 'transactionable_id')
             ->where('service_type', PaymentTypeEnum::AdvertisingLicense);
     }
+    public function getGoogleMapLinkAttribute()
+    {
+        return "https://www.google.com/maps/search/?api=1&query=" . $this->estate->lat . "," . $this->estate->long;
+    }
 }

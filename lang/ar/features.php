@@ -11,7 +11,7 @@ return [
     'ad_request_count' => 'عدد طلبات العقار',
     'contact_marketers_count' => 'عدد التواصل مع المسوقين',
     'marketing_requests' => 'التواصل مع طلب تسويق',
-
+    'company_branches' => "عدد فروع الشركة",
     'formatting' => [
         'ad_feature' => 'عدد الاعلانات المميزة :ads اعلان لمدة :days يوم',
         'marketing_ad_by_aqaratikom' => 'عدد طلبات الترخيص بواسطة عقاراتكم :count طلب',
@@ -21,6 +21,7 @@ return [
         'ad_request' => 'عدد طلبات العقار :count طلب',
         'contact_marketers' => 'التواصل مع المسوقين :count مسوق',
         'marketing_requests' => 'التواصل مع طلبات التسويق :count طلب',
+        'company_branches' => 'عدد فروع الشركة :count فرع',
     ],
     'usage' => [
         'ad_feature' => 'تمييز اعلان :ad اعلان لمدة ',
@@ -31,6 +32,7 @@ return [
         'contact_marketers' => 'التواصل مع مسوق',
         'marketing_requests' => 'التواصل مع طلب تسويق',
         'unlimited_normal_ads' => 'اضافة اعلان عادي غير محدود',
+        'company_branches' => 'اضافة فرع جديد',
     ],
 ];
 

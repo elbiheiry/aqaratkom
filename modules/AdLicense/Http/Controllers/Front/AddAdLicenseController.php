@@ -7,6 +7,7 @@ use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\DB;
 use Modules\Ad\Entities\Ad;
 use Modules\Ad\Http\Requests\AdMarketingLicenseRequest;
+use Modules\Ad\Services\AdDetailsService;
 
 class AddAdLicenseController extends Controller
 {
@@ -32,11 +33,8 @@ class AddAdLicenseController extends Controller
             $request->nationality_type == 'marketer' ? 1 : 2
         );
         if ($result['success']) {
-            $ad->update([
-                'license_number' => $request->get('license_number'),
-                'is_licensed' => true,
-                'is_request' => false,
-            ]);
+            $adDetailsService = new AdDetailsService();
+            $adDetailsService->updateAdDetails($result['body'], $ad);
             return redirect()->to(route('front.ad.show', $ad->id));
         }
         return redirect()->back()->with('fail', $result['message']);

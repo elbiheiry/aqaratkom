@@ -13,4 +13,5 @@ enum PackageFeatureTypeEnum: string
     case AdRequest = 'ad_request';
     case ContactMarketers = 'contact_marketers';
     case ContactMarketingRequests = 'marketing_requests';
+    case CompanyBranches = 'company_branches';
 }

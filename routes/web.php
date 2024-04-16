@@ -112,7 +112,10 @@ Route::post('suggestions', [FrontEndController::class, 'storeSuggestions'])->nam
 
 
 Route::get('payment', function () {
-    return '';
+    if (request()->has('status') && request()->get('status'))
+        return view('front-end.success-payment');
+    else
+        return view('front-end.failed-payment');
 })->name('payment');
 
 Route::any('nafath-callback', function () {
@@ -148,6 +151,7 @@ Route::get('change-new-url', function () {
         ]);
     }
 });
+Route::view('forwarder', 'front-end.forwarder');
 
 Route::get('/add-new-settings', function () {
     Settings::insert([
@@ -161,4 +165,8 @@ Route::get('/add-new-settings', function () {
             'group' => 'contact-us',
         ],
     ]);
+});
+
+Route::get('/generate-permissions', function () {
+    PermissionGenerator::generate();
 });

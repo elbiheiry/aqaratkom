@@ -158,6 +158,7 @@
         function checkCoupon() {
             axios.post(`/api/v1/coupon/apply`, {
                 coupon: document.querySelector('#coupon').value,
+                type: 'package'
             }).then((response) => {
                 let coupon = response.data.data;
                 let discountAmount = 0;

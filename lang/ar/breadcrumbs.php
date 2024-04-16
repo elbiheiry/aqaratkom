@@ -16,6 +16,7 @@ return [
     'settings-ad-feature'          => 'اعدادات الاعلان المميز',
     'settings-ad-license'          => 'اعدادات ترخيص الاعلان ',
     'settings-free-package'          => 'اعدادات الباقة المجانيه',
+    'settings-rent_buy_prices'          => 'اعدادات اسعار البيع والايجار',
     'bid-request'           => 'طلبات المزادات',
     'auction'               => 'المزادات',
     'media'                 => 'البوم',
@@ -56,4 +57,7 @@ return [
     'vat_bills' => 'ضريبة القيمة المضافة',
     'service_bills' => 'رسوم الخدمات',
     'ad-license' => 'طلبات ترخيص الاعلانات',
+    'messages-template' => 'القوالب ',
+    'messages-group' => 'المجموعات',
+    'messages-message' => 'الرسائل',
 ];

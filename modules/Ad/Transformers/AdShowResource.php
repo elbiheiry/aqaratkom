@@ -4,6 +4,7 @@ namespace Modules\Ad\Transformers;
 
 use App\Helpers\PriceFormatter;
 use Illuminate\Http\Resources\Json\JsonResource;
+use Modules\Ad\Services\AdDetailsService;
 use Modules\Estate\Transformers\EstateShowResource;
 
 class AdShowResource extends JsonResource
@@ -22,8 +23,15 @@ class AdShowResource extends JsonResource
         } else {
             $views = $this->views;
         }
+        $newDetails = [];
+        if ($this->has_new_details) {
+            $newDetails = \json_decode($this->estate->authority_response, true);
+        }
+        $service = new AdDetailsService();
         return [
-            'estate'        => new EstateShowResource($this->estate),
+            'estate'        => $this->has_new_details ? new EstateDetailsResource($this->estate) : new EstateShowResource($this->estate),
+            'has_new_details' => $this->has_new_details,
+            'authority_details' => $this->has_new_details ? $service->formatShowDetails($newDetails) : [],
             'id'            => $this->uuid,
             'ad_id'         => $this->id,
             'type'          => $this->type,
@@ -36,7 +44,12 @@ class AdShowResource extends JsonResource
             'is_viewed'     => true,
             'is_favorite' => $this->is_favorite ?? false,
             'accepted_at'   => $this->formattedAcceptedDate,
+            'owner_id'    => is_null($this->owner) ? "" : $this->owner->uuid,
+            'owner_type'    => is_null($this->owner) ? "" : $this->owner->type,
             'owner_name'    => is_null($this->owner) ? $this->owner_name : \get_owner_name($this->owner),
+            'owner_authorized' => $this->owner?->is_authorized,
+            'owner_profile' => $this->owner?->formattedProfile,
+            'owner_since' => $this->owner?->formattedSince,
             'phone'         => is_null($this->owner) ? $this->owner_phone : get_contact_number($this->owner),
             'whatsapp'      => is_null($this->owner) ? $this->owner_phone : \get_whatsapp_number($this->owner),
             'link'          => $this->shareLink,
@@ -46,6 +59,7 @@ class AdShowResource extends JsonResource
             'license_number' => $this->license_number ?? "",
             'advertiser_relation' => $this->advertiser_relation,
             'is_licensed' => (bool) $this->is_licensed,
+
         ];
     }
 }

@@ -331,6 +331,7 @@
                         </svg> رقم الترخيص: <a href="#"
                             class="underline decoration-dotted ml-1">{{ $ad->license_number }}</a>
                     </div>
+
                     <div class="flex items-center mt-3"> <svg xmlns="http://www.w3.org/2000/svg" width="24"
                             height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
                             stroke-linecap="round" stroke-linejoin="round" icon-name="calendar" data-lucide="calendar"
@@ -360,6 +361,16 @@
             <div class="box p-5 rounded-md mt-5">
                 <div class="flex items-center border-b border-slate-200/60 dark:border-darkmode-400 pb-5 mb-5">
                     <div class="font-medium text-base truncate">تفاصيل العقار</div>
+                </div>
+                <div class="flex items-center mt-3" onclick="copyToClipboard('{{ $ad->google_map_link }}')"> <svg
+                        xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+                        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round" icon-name="map-pin" data-lucide="map-pin"
+                        class="lucide lucide-map-pin w-4 h-4 text-slate-500 mr-2">
+                        <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"></path>
+                        <circle cx="12" cy="10" r="3"></circle>
+                    </svg> رابط الموقع على خريطة جوجل : <a href="#"
+                        class="underline decoration-dotted ml-1">{{ $ad->google_map_link }}</a>
                 </div>
                 <div class="flex items-center"> <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24"
                         viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"

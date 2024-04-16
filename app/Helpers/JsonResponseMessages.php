@@ -27,9 +27,12 @@ class JsonResponseMessages
                 'is_featured' => true,
             ]);
     }
-    public static function error(): \Illuminate\Http\JsonResponse
+    public static function error(?string $message = null): \Illuminate\Http\JsonResponse
     {
+        if (is_null($message)) {
+            $message = __('messages.something_happened');
+        }
         return response()
-            ->json(['message' => __('messages.something_happened')], 500);
+            ->json(['message' => $message], 500);
     }
 }

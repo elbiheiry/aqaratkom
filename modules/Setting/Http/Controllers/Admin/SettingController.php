@@ -13,6 +13,7 @@ use Modules\Setting\Http\Requests\UpdateAdFeatureRequest;
 use Modules\Setting\Http\Requests\UpdateAdLicenseRequest;
 use Modules\Setting\Http\Requests\UpdateAppSettingRequest;
 use Modules\Setting\Http\Requests\UpdateAuctionRequest;
+use Modules\Setting\Http\Requests\UpdateBuyRentPriceRequest;
 use Modules\Setting\Http\Requests\UpdateContactUsRequest;
 use Modules\Setting\Http\Requests\UpdateFreePackageRequest;
 use Modules\Setting\Services\SettingsService;
@@ -126,6 +127,18 @@ class SettingController extends Controller
     {
         $settingsCollection = SettingsCollectionDTO::fromArray($request->validated());
         $this->settingsService->update('free_package', $settingsCollection);
-        return \success_update('settings-ad-license.index');
+        return \success_update('settings-free-package.index');
+    }
+    public function rentBuyPricesSettings()
+    {
+        $settings = $this->settingsService->get('rent_buy_prices');
+        $type = "free-package";
+        return view('setting::update', compact('settings', 'type'));
+    }
+    public function updateRentBuyPrices(UpdateBuyRentPriceRequest $request)
+    {
+        $settingsCollection = SettingsCollectionDTO::fromArray($request->validated());
+        $this->settingsService->update('rent_buy_prices', $settingsCollection);
+        return \success_update('settings-rent_buy_prices.index');
     }
 }

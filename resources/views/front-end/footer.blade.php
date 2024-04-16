@@ -9,7 +9,9 @@
                             <img src="{{ asset('front-end/images/logo-footer.svg') }}">
                         </div>
                         <div class="headquater">
-                            <img src="{{ asset('front-end/images/rega-optimized.png') }}">
+                            <a
+                                href="https://eservicesredp.rega.gov.sa/public/OfficesBroker/LicenseDetails/Bmlp/08dc0147-d5ec-453d-8b9c-22dd84e023e9"><img
+                                    src="{{ asset('front-end/images/authority-logo.svg') }}"></a>
                             <p>مرخصة من الهيئة العامة للعقار</p>
                         </div>
                     </div>
@@ -110,7 +112,7 @@
         <h2>جميع الحقوق محفوظة لعقارتكم @ {{ now()->format('Y') }}</h2>
     </div>
 </footer>
-<script>
+{{-- <script>
     function iOS() {
         return [
                 'iPad Simulator',
@@ -136,7 +138,7 @@
                 "https://aqaratikom.com/aqar/", "");
         window.location.href = "https://m.aqaratikom.com/";
     }
-</script>
+</script> --}}
 <!-- end of bottom-footer -->
 <!-- end of footer -->
 <!--framework js -->

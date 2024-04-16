@@ -2,9 +2,11 @@
 
 namespace Modules\AdLicense\Transformers;
 
+use App\Helpers\LicensePriceService;
 use App\Helpers\PriceFormatter;
 use Illuminate\Http\Resources\Json\JsonResource;
 use Modules\Estate\Transformers\EstateResource;
+use Modules\Setting\Services\SettingsService;
 
 class AdLicenseResource extends JsonResource
 {
@@ -32,7 +34,9 @@ class AdLicenseResource extends JsonResource
             'is_licensed' => (bool)$this->is_licensed,
             'license_request_status' => is_null($this->license_number) ? 'pending' : 'accepted',
             'is_payed' => $this->status->value == 'approved' ? true : false,
-            'has_invoice' => !is_null($this->licenseInvoice)
+            'has_invoice' => !is_null($this->licenseInvoice),
+            'invoice_id' => $this->licenseInvoice?->uuid,
+            'license_cost' =>  LicensePriceService::getPrice(),
         ];
     }
 }

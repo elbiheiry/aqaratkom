@@ -33,7 +33,9 @@
                             {{ $user->nationality_id }} <i data-feather="credit-card" class="w-4 h-4 mr-2"></i>
                         </div>
                     @endif
-
+                    <div class="truncate sm:whitespace-normal flex items-center mt-3">
+                        {{ __('admin.users.marketer') }}<i data-feather="user" class="w-4 h-4 mr-2"></i>
+                    </div>
                 </div>
             </div>
 
@@ -79,7 +81,7 @@
                     <a class="btn btn-success sendMessageBtn items-center mr-2" style="color : white" href="javascript:;"
                         data-tw-toggle="modal" data-tw-target="#send-user-sms-message-modal" data-id="{{ $user->uuid }}">
                         <i data-feather="send" class="w-4 h-4 mr-1"></i>
-                        {{ __('admin.send', ['attribute' => '']) }}
+                        {{ __('admin.send_sms', ['attribute' => '']) }}
                     </a>
                 @endcan
             </li>

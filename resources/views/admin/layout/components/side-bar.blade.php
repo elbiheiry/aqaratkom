@@ -159,37 +159,24 @@
                 </ul>
             </li>
         @endif
-        @can('view_city')
-            <li>
-                <a href="{{ route('dashboard.city.index') }}" @class([
-                    'side-menu',
-                    'side-menu--active' =>
-                        request()->routeIs('dashboard.city.*') ||
-                        request()->routeIs('dashboard.neighborhood.*'),
-                ])>
-                    <div class="side-menu__icon"><i data-feather="map-pin"></i></div>
-                    <div class="side-menu__title">
-                        {{ __('sidebar.cities') }}
-                    </div>
-                </a>
-            </li>
-        @endcan
-        @if (has_permissions('view_category', 'view_featured-category'))
+        @if (has_permissions('view_category', 'view_featured-category', 'view_city'))
             <li>
                 <a href="javascript:;" @class([
                     'side-menu',
                     'side-menu--active' =>
                         request()->routeIs('dashboard.category.*') ||
+                        request()->routeIs('dashboard.city.*') ||
                         request()->routeIs('dashboard.featured-category.*'),
                     ' side-menu--open' =>
                         request()->routeIs('dashboard.category.*') ||
+                        request()->routeIs('dashboard.city.*') ||
                         request()->routeIs('dashboard.featured-category.*'),
                 ])>
                     <div class="side-menu__icon">
                         <i data-feather="bookmark"></i>
                     </div>
                     <div class="side-menu__title">
-                        {{ __('sidebar.categories') }}
+                        {{ __('sidebar.ad_settings') }}
                         <div class="side-menu__sub-icon ">
                             <i data-feather="chevron-down"></i>
                         </div>
@@ -198,6 +185,7 @@
                 <ul @class([
                     'side-menu__sub-open' =>
                         request()->routeIs('dashboard.category.*') ||
+                        request()->routeIs('dashboard.city.*') ||
                         request()->routeIs('dashboard.featured-category.*'),
                 ])>
                     @can('view_category')
@@ -219,6 +207,17 @@
                             ])>
                                 <div class="side-menu__icon"><i data-feather="bookmark"></i></div>
                                 <div class="side-menu__title"> {{ __('sidebar.featured_categories') }} </div>
+                            </a>
+                        </li>
+                    @endcan
+                    @can('view_city')
+                        <li>
+                            <a href="{{ route('dashboard.city.index') }}" @class([
+                                'side-menu',
+                                'side-menu--active' => request()->routeIs('dashboard.city.*'),
+                            ])>
+                                <div class="side-menu__icon"><i data-feather="bookmark"></i></div>
+                                <div class="side-menu__title"> {{ __('sidebar.cities') }} </div>
                             </a>
                         </li>
                     @endcan
@@ -604,7 +603,7 @@
                 </a>
             </li>
         @endcan
-        @can('view_transaction')
+        {{-- @can('view_transaction')
             <li>
                 <a href="{{ route('dashboard.transaction.index') }}" @class([
                     'side-menu',
@@ -616,7 +615,7 @@
                     </div>
                 </a>
             </li>
-        @endcan
+        @endcan --}}
         {{-- @can('view_package_bill')
             <li>
                 <a href="{{ route('dashboard.package_bills.index') }}" @class([
@@ -656,6 +655,72 @@
                 </a>
             </li>
         @endcan
+        @if (has_permissions('view_messages-template', 'view_messages-group', 'view_messages-message'))
+            <li>
+                <a href="javascript:;" @class([
+                    'side-menu',
+                    'side-menu--active' =>
+                        request()->routeIs('dashboard.messages-template.*') ||
+                        request()->routeIs('dashboard.messages-group.*') ||
+                        request()->routeIs('dashboard.messages-message.*'),
+                    ' side-menu--open' =>
+                        request()->routeIs('dashboard.messages-template.*') ||
+                        request()->routeIs('dashboard.messages-group.*') ||
+                        request()->routeIs('dashboard.messages-message.*'),
+                ])>
+                    <div class="side-menu__icon">
+                        <i data-feather="box"></i>
+                    </div>
+                    <div class="side-menu__title">
+                        الرسائل
+                        <div class="side-menu__sub-icon ">
+                            <i data-feather="chevron-down"></i>
+                        </div>
+                    </div>
+                </a>
+                <ul @class([
+                    'side-menu__sub-open' =>
+                        request()->routeIs('dashboard.messages-template.*') ||
+                        request()->routeIs('dashboard.messages-group.*') ||
+                        request()->routeIs('dashboard.messages-message.*'),
+                ])>
+                    @can('view_messages-message')
+                        <li>
+                            <a href="{{ route('dashboard.messages-message.index') }}" @class([
+                                'side-menu',
+                                'side-menu--active' => request()->routeIs('dashboard.messages-message.*'),
+                            ])>
+                                <div class="side-menu__icon"><i data-feather="box"></i></div>
+                                {{ __('sidebar.messagesmessage') }}
+                            </a>
+                        </li>
+                    @endcan
+                    @can('view_messages-template')
+                        <li>
+                            <a href="{{ route('dashboard.messages-template.index') }}" @class([
+                                'side-menu',
+                                'side-menu--active' => request()->routeIs('dashboard.messages-template.*'),
+                            ])>
+                                <div class="side-menu__icon"><i data-feather="box"></i></div>
+                                {{ __('sidebar.messagestemplate') }}
+                            </a>
+                        </li>
+                    @endcan
+                    @can('view_messages-group')
+                        <li>
+                            <a href="{{ route('dashboard.messages-group.index') }}" @class([
+                                'side-menu',
+                                'side-menu--active' => request()->routeIs('dashboard.messages-group.*'),
+                            ])>
+                                <div class="side-menu__icon"><i data-feather="box"></i></div>
+                                {{ __('sidebar.messagesgroup') }}
+                            </a>
+                        </li>
+                    @endcan
+
+                </ul>
+            </li>
+        @endif
         @can('view_bot-question')
             <li>
                 <a href="{{ route('dashboard.bot-question.index') }}" @class([
@@ -790,6 +855,17 @@
                             </a>
                         </li>
                     @endcan
+                    <li>
+                        <a href="{{ route('dashboard.settings-rent_buy_prices.index') }}"
+                            @class([
+                                'side-menu',
+                                'side-menu--active' => request()->routeIs(
+                                    'dashboard.settings-rent_buy_prices.*'),
+                            ])>
+                            <div class="side-menu__icon"><i data-feather="settings"></i></div>
+                            <div class="side-menu__title"> {{ __('breadcrumbs.settings-rent_buy_prices') }} </div>
+                        </a>
+                    </li>
                 </ul>
             </li>
         @endif

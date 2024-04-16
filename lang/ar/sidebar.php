@@ -68,4 +68,8 @@ return [
     'pending' => 'قيد الانتظار',
     'other-ads-settings' => 'اعدادات الاعلانات الاخرى',
     'package_bills' => 'فواتير الباقات',
+    'messagestemplate' => 'القوالب ',
+    'messagesgroup' => 'المجموعات',
+    'messagesmessage' => 'الرسائل',
+    'ad_settings' => 'اعدادات العقار'
 ];

@@ -258,6 +258,7 @@ return [
         'ad_feature' => 'تمييز اعلان ',
         'advertising_license' => 'ترخيص اعلان',
         'subscription' => 'اشتراك في ',
+        'buy_rent_price' => 'رسوم البيع والايجار'
     ],
     'my_fatoorah_payment_methods' => [
         "2" => [
@@ -294,5 +295,6 @@ return [
         'company' => 'شركة',
         'multi_owners' => 'متعدد الملاك'
     ],
-    'user_type' => 'نوع المستخدم'
+    'user_type' => 'نوع المستخدم',
+    'send_sms' => 'ارسال رسالة نصية',
 ];

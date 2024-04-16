@@ -6,6 +6,7 @@ use App\Services\TakamolatService;
 use Illuminate\Contracts\Support\Renderable;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
+use Illuminate\Support\Facades\DB;
 use Modules\Ad\Http\Requests\AdMarketingLicenseRequest;
 
 class CheckLicenseController extends Controller
@@ -27,6 +28,10 @@ class CheckLicenseController extends Controller
     public function store(AdMarketingLicenseRequest $request)
     {
         try {
+            // $isUsed = DB::table('ads')->where('license_number', $request->get('license_number'))->exists();
+            // if ($isUsed) {
+            //     return redirect()->back()->with('fail', __('messages.license_is_used_before'));
+            // }
             $result = TakamolatService::createRequest(
                 $request->license_number,
                 $request->nationality_number,
@@ -34,7 +39,9 @@ class CheckLicenseController extends Controller
             );
             if ($result['success']) {
                 session([
-                    'license_number' => $request->license_number
+                    'license_number' => $request->license_number,
+                    'nationality_number' => $request->nationality_number,
+                    'nationality_type' => $request->nationality_type,
                 ]);
                 return \redirect()->to(route('front.ad.create'));
             } else {

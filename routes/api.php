@@ -19,6 +19,8 @@ use Modules\Estate\DataTransferObject\EstateDto;
 use Modules\Estate\Entities\Estate;
 use Modules\Estate\Services\EstateService;
 use Illuminate\Support\Str;
+use Modules\Ad\Entities\Ad;
+use Modules\Ad\Services\AdDetailsService;
 use Modules\Ad\Services\AdService;
 use Modules\Category\Entities\FeaturedCategory;
 use Modules\City\Entities\City;
@@ -86,6 +88,12 @@ Route::get('/v1/app-settings', function () {
     }
     return response()->json([
         'data' => $formattedSettings,
+    ]);
+});
+Route::get('/v1/rent-buy-prices', function () {
+    return response()->json([
+        'rent_price' => SettingsService::getSingle('rent_buy_prices', 'rent_price'),
+        'buy_price' => SettingsService::getSingle('rent_buy_prices', 'buy_price')
     ]);
 });
 Route::get('/v1/commission-settings', function () {
@@ -202,35 +210,64 @@ Route::post('/v1/send-notification', function () {
         'message' => FCMHelper::sendMessage($dto),
     ]);
 });
-Route::post('/v1/send-topic', function () {
-    request()->validate([
-        'title' => 'required|string|min:3|max:255',
-        'body' => 'required|string|min:3|max:255',
-        'topic' => 'required|string|min:3|max:255',
-    ]);
-    $dto = new FCMDTO(
-        request()->get('title'),
-        request()->get('body'),
-        null,
-        request()->get('topic'),
-    );
-    $dto = $dto->setType('topic');
-    return response()->json([
-        'message' => FCMHelper::sendTopic($dto),
-    ]);
-});
 
+Route::post('/v1/convert-ad/{ad}', function (Ad $ad) {
+    if (is_null($ad->nationality_id)) {
 
+        $ad->update([
+            'is_failed' => true,
+            'failed_reason' => 'no nationality id'
+        ]);
+        return;
+    }
+    if ($ad->license_number == null) {
+        $ad->update([
+            'is_failed' => true,
+            'failed_reason' => 'no license number'
+        ]);
+        return;
+    }
+    $result = null;
+    $nationalityType = null;
+    if ($ad->nationality_type == null) {
 
-Route::post('v1/test-geohash', function () {
-    $service = new AdService();
-    $coordinate = new CoordinateDto(
-        lat: request()->get('second_point')['lat'],
-        long: request()->get('second_point')['long'],
-    );
-    $secondCoordinate = new CoordinateDto(
-        lat: request()->get('north_point')['lat'],
-        long: request()->get('north_point')['long'],
-    );
-    return $service->getAdsByGeoHash($coordinate, $secondCoordinate);
+        $result = TakamolatService::createRequest(
+            $ad->license_number,
+            $ad->nationality_id,
+            1
+        );
+        $nationalityType = 'marketer';
+        if ($result['success'] == false) {
+            $result = TakamolatService::createRequest(
+                $ad->license_number,
+                $ad->nationality_id,
+                2
+            );
+            $nationalityType = 'company';
+            if ($result['success'] == false) {
+                $ad->update([
+                    'is_failed' => true,
+                    'failed_reason' => $result['message'] . ' need nationality type and data is failed'
+                ]);
+                return;
+            }
+        }
+        try {
+            DB::beginTransaction();
+            $adDetailsService = new AdDetailsService();
+            $adDetailsService->updateEstateDetails($result['body'], $ad->estate);
+            $adDetailsService->updateAdDetails($result['body'], $ad);
+            $ad->update([
+                'nationality_type' => $nationalityType
+            ]);
+            DB::commit();
+        } catch (\Exception $e) {
+            DB::rollBack();
+            $ad->update([
+                'is_failed' => true,
+                'failed_reason' => $e->getMessage()
+            ]);
+            return;
+        }
+    }
 });

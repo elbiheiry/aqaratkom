@@ -21,6 +21,10 @@ class CompanyPackageService
                     'title' => __('features.ad_feature_count'),
                     'type' => PackageFeatureTypeEnum::AdFeature->value,
                 ],
+                [
+                    'title' => __('features.company_branches'),
+                    'type' => PackageFeatureTypeEnum::CompanyBranches->value,
+                ],
                 // [
                 //     'title' => __('features.unlimited_ads_count'),
                 //     'type' => PackageFeatureTypeEnum::UnlimitedNormalAds->value,

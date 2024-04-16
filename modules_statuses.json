@@ -23,5 +23,6 @@
     "Coupon": true,
     "Mortgage": true,
     "AdLicense": true,
-    "AdSettings": true
+    "AdSettings": true,
+    "Message": true
 }

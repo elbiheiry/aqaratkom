@@ -54,11 +54,11 @@
             }
             let chnageUrl = "";
             if (input == 'company') {
-                chnageUrl = "{{ route('change_type.company', ['user' => $user->uuid]) }}";
+                chnageUrl = "{{ route('dashboard.change_type.company', ['user' => $user->uuid]) }}";
             } else if (input == 'owner' || input == 'customer') {
-                chnageUrl = "{{ route('change_type.owner', ['user' => $user->uuid]) }}";
+                chnageUrl = "{{ route('dashboard.change_type.owner', ['user' => $user->uuid]) }}";
             } else if (input == 'marketer') {
-                chnageUrl = "{{ route('change_type.marketer', ['user' => $user->uuid]) }}";
+                chnageUrl = "{{ route('dashboard.change_type.marketer', ['user' => $user->uuid]) }}";
             }
 
             $.ajax({

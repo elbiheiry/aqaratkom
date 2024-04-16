@@ -56,7 +56,12 @@ class Ad extends Model implements Sitemapable
         'additional_number',
         'postal_number',
         'ownership_data',
-        'has_new_details'
+        'has_new_details',
+        'is_paid_rent',
+        'nationality_type',
+        'is_converted',
+        'is_failed',
+        'failed_reason',
     ];
     protected $casts = [
         'status' => AdStatusEnum::class,
@@ -133,6 +138,7 @@ class Ad extends Model implements Sitemapable
     {
         return Attribute::make(
             get: fn ($value, $attributes) => route('front.aqar.show', ['ad' => $attributes['uuid']]),
+            // get: fn ($value, $attributes) => "https://m.aqaratikom.com/#/adDetails_page/" . $attributes['uuid'],
         );
     }
 

@@ -178,14 +178,16 @@
                             </div>
                         </div>
                         <ul class="nav nav-pills" id="pills-tab" role="tablist">
-                            <li class="nav-item" role="presentation">
-                                <a class="nav-link {{ request()->routeIs('front.profile.ads') ? 'active' : '' }}"
-                                    href="{{ route('front.profile.ads') }}">
-                                    <img src="{{ asset('front-end/images/icons/Group 1074.png') }}">
-                                    إعلاناتي
-                                </a>
-                            </li>
                             @if (auth()->user()->type != 'customer')
+                                <li class="nav-item" role="presentation">
+                                    <a class="nav-link {{ request()->routeIs('front.profile.ads') ? 'active' : '' }}"
+                                        href="{{ route('front.profile.ads') }}">
+                                        <img src="{{ asset('front-end/images/icons/Group 1074.png') }}">
+                                        إعلاناتي
+                                    </a>
+                                </li>
+                            @endif
+                            @if (auth()->user()->type == 'company')
                                 <li class="nav-item" role="presentation">
                                     <a class="nav-link {{ request()->routeIs('front.profile.subAccounts') ? 'active' : '' }}"
                                         href="{{ route('front.profile.subAccounts') }}">
@@ -244,6 +246,15 @@
                                         <img src="{{ asset('front-end/images/icons/Group 44610.svg') }}">
 
                                         المعاملات المالية
+                                    </a>
+                                </li>
+                                <li class="nav-item" role="presentation">
+                                    <a class="nav-link {{ request()->routeIs('front.prepaid_transactions') ? 'active' : '' }}"
+                                        href="{{ route('front.prepaid_transactions') }}">
+
+                                        <img src="{{ asset('front-end/images/file-invoice.svg') }}">
+
+                                        فواتير مستحقة الدفع
                                     </a>
                                 </li>
                             @endif

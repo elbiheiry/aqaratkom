@@ -1,10 +1,6 @@
 @extends('front-end.main')
 @push('custom-style')
-    <style>
-        .form-wizard .form-control {
-            padding-left: 15px;
-        }
-    </style>
+    @include('ad::front.gallery-styles')
 @endpush
 @section('content')
     <section class="wizard-section">
@@ -40,18 +36,43 @@
                                 <div class="aqar-detalis">
                                     <h2>صور العقار</h2>
                                     <div id="form-upload">
-                                        <div class="form-group">
-                                            <label for="" style="padding-bottom: 20px;">اختار صور عقارك</label>
-                                            <input type="file" class="form-control" name="media[]" multiple
-                                                id="upload-img" accept="image/*" />
+                                        <div class=" row ">
+                                            @for ($i = 0; $i < 9; $i++)
+                                                <div class=" img-thumb col-md-4 col-12 col-lg-2 relative"
+                                                    id="img-thumb-{{ $i }}">
+
+                                                    <span class="text-danger top-1 absolute left-1 hidden btnRemove"
+                                                        onclick="deleteImage({{ $i }})"
+                                                        id="btnRemove-{{ $i }}">X</span>
+                                                    <div class="img-wrapper"
+                                                        onclick="openImageUploader({{ $i }})">
+                                                        <img style="margin: 0 50%;"
+                                                            src="{{ asset('front-end/images/image_uploader.svg') }}" />
+                                                    </div>
+                                                    <input type="file" id="image-uploader-{{ $i }}"
+                                                        accept="image/*" name="media[]" class="form-control imgUploaders"
+                                                        onchange="changeBackground(this, {{ $i }})"
+                                                        style="display: none;" />
+                                                </div>
+                                            @endfor
+
                                         </div>
-                                        <div class="img-thumbs img-thumbs-hidden" id="img-preview"></div>
                                         <div class="adding-video">
                                             <h2>إضافة فيديو</h2>
-                                            <input id="video_uploader" class="form-control" type="file"
-                                                accept="video/mp4" name="media[]">
-                                            <video id="video" width="100%" style="margin-top:50px;max-width: 50rem;"
-                                                controls></video>
+                                            <div class="video-uploader relative" id="video-uploader">
+                                                <span class="text-danger top-1 absolute left-1 hidden btnRemove"
+                                                    onclick="deleteVideo()" id="btnRemove">X</span>
+                                                <div class="img-wrapper" onclick="openVideoUploader()">
+                                                    <img style="margin: 0px 55%;"
+                                                        src="{{ asset('front-end/images/video_uploader.svg') }}" />
+
+                                                    <video id="video" width="100%" class="hidden"
+                                                        style="margin-top:50px;max-width: 50rem;width: 50rem;height: 100%;"
+                                                        controls></video>
+                                                </div>
+                                            </div>
+                                            <input id="video_uploader" class="form-control hidden" type="file"
+                                                accept="video/mp4" name="media[]" onchange="changeVideoBackground(this)">
                                         </div>
                                         <div class="invalid-feedback" id="images-error-message">
                                         </div>
@@ -482,29 +503,36 @@
     </div>
 @endsection
 @push('custom-script')
-    <script src="{{ asset('front-end/js/image-viewer.js') }}"></script>
-    <script src="{{ asset('front-end/js/video_previewer.js') }}"></script>
+    {{-- <script src="{{ asset('front-end/js/image-viewer.js') }}"></script>
+    <script src="{{ asset('front-end/js/video_previewer.js') }}"></script> --}}
     @include('partials.map-scripts')
     <script>
         const validateImagesCount = () => {
             let hasError = false;
-            count = imgUpload.files.length + document.querySelector('#video_uploader').files.length;
+            count = 0;
+            const imgUploads = document.querySelectorAll('.imgUploaders');
+            for (let index = 0; index < imgUploads.length; index++) {
+                if (imgUploads[index].files.length > 0) {
+                    count++;
+                }
+            }
+            count += document.querySelector('#video_uploader').files.length;
             if (count < 2 || count > 10) {
                 const errorMessage = document.querySelector('#images-error-message');
                 errorMessage.classList.add('d-block');
                 errorMessage.innerHTML = "يجب ان يكون عدد الصور بين 2 و 10"
                 hasError = true;
             }
-
-            for (const file in imgUpload.files) {
-                if (((file.size / 1024) / 1024).toFixed(4) > 15) {
-                    const errorMessage = document.querySelector('#images-error-message');
-                    errorMessage.classList.add('d-block');
-                    errorMessage.innerHTML = "يجب ان يكون حجم الصور اقل من 15 ميجا بايت"
-                    hasError = true;
+            for (let index = 0; index < imgUploads.length; index++) {
+                if (imgUploads[index].files.length > 0) {
+                    if (((imgUploads[index].files[0].size / 1024) / 1024).toFixed(4) > 15) {
+                        const errorMessage = document.querySelector('#images-error-message');
+                        errorMessage.classList.add('d-block');
+                        errorMessage.innerHTML = "يجب ان يكون حجم الصور اقل من 15 ميجا بايت"
+                        hasError = true;
+                    }
                 }
             }
-
             return hasError;
         };
         const validateStaticDetails = (isSecond = false) => {
@@ -523,7 +551,9 @@
                     errorMessage.classList.remove('d-block');
                     detail.classList.remove('is-invalid');
                 }
+                console.log(detail);
             });
+
             const lengthInputs = document.querySelectorAll(`${query} .length-field`);
             lengthInputs.forEach((input) => {
                 let min = input.dataset.lengthMin;
@@ -534,6 +564,7 @@
                     errorMessage.innerHTML =
                         `يجب ان يكون ${input.dataset.title} اكبر من ${min} حروف واقل من ${max} حروف`;
                     hasError = true;
+                    console.log(detail);
                     input.classList.add('is-invalid');
                 } else {
                     errorMessage.classList.remove('d-block');
@@ -568,7 +599,7 @@
             });
             nextWizardStep = !validationMethods[currentActiveStep[0].dataset.validation](currentActiveStep[0]
                 .dataset.validation == 'static-details-second');
-
+            console.log(nextWizardStep);
             if (nextWizardStep) {
                 next.parents(".wizard-fieldset").removeClass("show", "400");
                 currentActiveStep
@@ -726,17 +757,19 @@
         }
 
         function checkIsBuilding(isBuilding) {
-            if (isBuilding) {
-                ageInput.classList.remove('d-none');
-                bedroomInput.classList.remove('d-none');
-                furnitureInput.classList.remove('d-none');
+            console.log('is building', isBuilding);
+            if (isBuilding == 1) {
+                console.log('test is building');
+                ageInput.classList.remove('hidden');
+                bedroomInput.classList.remove('hidden');
+                furnitureInput.classList.remove('hidden');
                 ageInput.querySelector('input').classList.add('required-field');
                 bedroomInput.querySelector('input').classList.add('required-field');
                 furnitureInput.querySelector('input').classList.add('required-field');
             } else {
-                ageInput.classList.add('d-none');
-                bedroomInput.classList.add('d-none');
-                furnitureInput.classList.add('d-none');
+                ageInput.classList.add('hidden');
+                bedroomInput.classList.add('hidden');
+                furnitureInput.classList.add('hidden');
                 ageInput.querySelector('input').classList.remove('required-field');
                 bedroomInput.querySelector('input').classList.remove('required-field');
                 furnitureInput.querySelector('input').classList.remove('required-field');
@@ -832,6 +865,59 @@
                 label.innerText = "السعر";
                 input.dataset.title = "السعر";
             }
+        }
+        const openImageUploader = (index) => {
+            document.getElementById(`image-uploader-${index}`).click();
+
+        }
+        const changeBackground = (input, index) => {
+            const reader = new FileReader();
+            reader.onload = (e) => {
+                let imgThumb = document.getElementById(`img-thumb-${index}`);
+                document.querySelector(`#img-thumb-${index} img`).classList.add('hidden');
+                imgThumb.style.backgroundImage = `url(${e.target.result})`;
+                imgThumb.style.backgroundSize = 'cover';
+                imgThumb.style.backgroundPosition = 'center';
+                imgThumb.style.backgroundRepeat = 'no-repeat';
+                imgThumb.style.backgroundColor = 'transparent';
+                document.getElementById(`btnRemove-${index}`).classList.remove('hidden');
+            }
+            reader.readAsDataURL(input.files[0]);
+        }
+        const deleteImage = (index) => {
+            let imgThumb = document.getElementById(`img-thumb-${index}`);
+            imgThumb.style.backgroundImage = '';
+            imgThumb.style.backgroundColor = 'rgb(208, 208, 208)';
+            document.getElementById(`btnRemove-${index}`).classList.add('hidden');
+            document.querySelector(`#img-thumb-${index} img`).classList.remove('hidden');
+            document.getElementById(`image-uploader-${index}`).value = '';
+        }
+        const openVideoUploader = () => {
+            document.getElementById('video_uploader').click();
+        }
+        const changeVideoBackground = (input) => {
+            console.log(input);
+            const reader = new FileReader();
+            reader.onload = (e) => {
+                let video = document.getElementById('video');
+                video.src = e.target.result;
+                video.classList.remove('hidden');
+                video.classList.add('d-block');
+                document.querySelector(`#video-uploader img`).classList.add('hidden');
+                document.getElementById('btnRemove').classList.remove('hidden');
+                document.getElementById('video-uploader').style.backgroundColor = 'transparent';
+            }
+
+            reader.readAsDataURL(input.files[0]);
+        }
+        const deleteVideo = () => {
+            let video = document.getElementById('video');
+            video.src = '';
+            video.classList.add('hidden');
+            video.classList.remove('d-block');
+            document.querySelector(`#video-uploader img`).classList.remove('hidden');
+            document.getElementById('btnRemove').classList.add('hidden');
+            document.getElementById('video-uploader').style.backgroundColor = 'rgb(208, 208, 208)';
         }
     </script>
 @endpush

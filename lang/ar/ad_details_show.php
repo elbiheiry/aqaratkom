@@ -1,11 +1,11 @@
 <?php
 
 return [
-    'advertiserId' => 'رقم هوية المعلن',
+    // 'advertiserId' => 'رقم هوية المعلن',
     'adLicenseNumber' => 'رقم ترخيص الإعلان',
-    'deedNumber' => 'رقم صك الملكية',
+    // 'deedNumber' => 'رقم صك الملكية',
     'advertiserName' => 'اسم المعلن',
-    'phoneNumber' => 'رقم التواصل للمعلن',
+    // 'phoneNumber' => 'رقم التواصل للمعلن',
     'brokerageAndMarketingLicenseNumber' => 'رقم رخصة الوساطة والتسويق العقاري',
     'isConstrained' => 'وجود قيد؟',
     'propertyArea' => 'مساحة العقار',
@@ -28,4 +28,6 @@ return [
     'propertyUsages' => 'استخدام العقار',
     'channels' => 'قنوات الإعلان',
     'propertyUtilities' => 'خدمات العقار',
+    // 'creationDate' => 'تاريخ الإعلان',
+    // 'endDate' => 'تاريخ انتهاء الرخصة',
 ];

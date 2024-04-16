@@ -21,7 +21,6 @@ class PermissionGenerator
             $routePartials = explode('.', $routeName);
             if ($routeName && $routePartials[0] == 'dashboard' && !in_array($routeName, config('permission_routes.excluded_routes'))) {
                 // dump($routeName);
-
                 $page = $routePartials[1];
                 $action = $routePartials[2];
                 $modules[] = $page;
