@@ -159,7 +159,6 @@
   }
 
   .navbar .actions .dropdown {
-
     margin-top: 15px;
   }
 
@@ -225,7 +224,7 @@
     padding-bottom: 20px;
   }
 
-  .myProfile .editPersonalData input[type='submit'] {
+  .myProfile .editPersonalData input[type="submit"] {
     display: table;
     margin: auto;
   }
@@ -661,7 +660,6 @@
   .topSelectSearch .showMap a {
     display: table;
     margin: auto;
-
   }
 
   .topSelectSearch .detectCountry .search {
@@ -693,6 +691,9 @@
 
   .topSelectSearch .col-md-4 {
     width: 50%;
+  }
+  .myProfile .col-md-8 {
+    width: 100% !important;
   }
 }
 

@@ -3553,13 +3553,16 @@
     width: 20px;
     display: block;
     margin: auto;
-  }
-  
-  .profile-img-nav {
-    width: 30px;
-  }
-  
-  .profile-img {
+}
+
+.profile-img-nav {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+}
+
+.profile-img {
+
     width: 100px;
   }
   
@@ -4994,9 +4997,13 @@
   
   .payment .right .form-check .form-check-input {
     float: left;
-  }
-  
-  .payment .right .payment-method .info p {
+}
+.payment .right .payment-method .parent .photo {
+    width: 55px;
+    height: 39px;
+}
+.payment .right .payment-method .info p {
+
     padding-top: 7px;
   }
   
@@ -5427,9 +5434,11 @@
     -moz-transform: translateX(-50%);
     -ms-transform: translateX(-50%);
     -o-transform: translateX(-50%);
-  }
-  
-  .myProfile .add-account-link img {
+    top: 95%;
+}
+
+.myProfile .add-account-link img {
+
     display: inline;
   }
   
@@ -5520,9 +5529,11 @@
   .myProfile .accountBranch {
     position: relative;
     height: 100%;
-  }
-  
-  .myProfile .accountBranch .parent {
+    margin-bottom: 100px;
+}
+
+.myProfile .accountBranch .parent {
+
     box-shadow: 0px 3px 6px #00000029;
     border-radius: 13px;
     padding: 20px;
