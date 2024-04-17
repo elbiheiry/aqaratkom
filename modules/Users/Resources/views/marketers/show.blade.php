@@ -246,36 +246,38 @@
                     </tr>
                 </thead>
                 <tbody class="text-center">
-                    <tr class="intro-x">
+                    @if ($subscription)
+                        <tr class="intro-x">
 
-                        <td class="w-40">
-                            {{ $subscription->id }}
-                        </td>
-                        <td class="w-40">
-                            {{ $subscription->package_name }}
-                        </td>
-                        <td class="w-40">
-                            {{ $subscription->package->price }}
-                        </td>
-                        <td class="w-40">
-                            {{ \Carbon\Carbon::parse($subscription->start_at)->format('d/m/Y h:i') }}
-                        </td>
-                        <td class="w-40">
-                            {{ \Carbon\Carbon::parse($subscription->start_at)->format('d/m/Y h:i') }}
-                        </td>
-                        <td class="table-report__action w-56">
-                            <div class="flex justify-start items-center">
+                            <td class="w-40">
+                                {{ $subscription->id }}
+                            </td>
+                            <td class="w-40">
+                                {{ $subscription->package_name }}
+                            </td>
+                            <td class="w-40">
+                                {{ $subscription->package->price }}
+                            </td>
+                            <td class="w-40">
+                                {{ \Carbon\Carbon::parse($subscription->start_at)->format('d/m/Y h:i') }}
+                            </td>
+                            <td class="w-40">
+                                {{ \Carbon\Carbon::parse($subscription->start_at)->format('d/m/Y h:i') }}
+                            </td>
+                            <td class="table-report__action w-56">
+                                <div class="flex justify-start items-center">
 
 
-                                <a class="btn btn-warning items-center mr-3"
-                                    href="{{ route('dashboard.owner-package.index') }}"
-                                    title="{{ __('admin.show', ['attribute' => '']) }}">
-                                    <i data-feather="eye" class="w-4 h-4 mr-1"></i>
-                                </a>
-                                {{-- accept and decline --}}
-                            </div>
-                        </td>
-                    </tr>
+                                    <a class="btn btn-warning items-center mr-3"
+                                        href="{{ route('dashboard.owner-package.index') }}"
+                                        title="{{ __('admin.show', ['attribute' => '']) }}">
+                                        <i data-feather="eye" class="w-4 h-4 mr-1"></i>
+                                    </a>
+                                    {{-- accept and decline --}}
+                                </div>
+                            </td>
+                        </tr>
+                    @endif
                 </tbody>
             </table>
         @elseif (request()->has('status') && request()->status == 'payments')

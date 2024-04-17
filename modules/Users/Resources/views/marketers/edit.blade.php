@@ -15,13 +15,15 @@
                 enctype="multipart/form-data">
                 @method('PUT')
                 @csrf
-                <div id="form">
-                    @include('users::marketers.form')
-                </div>
-                <div class="input-form">
-                    <button class="btn btn-primary mt-5">
-                        {{ __('admin.update', ['attribute' => '']) }}
-                    </button>
+                <div class="intro-y p-5">
+                    <div id="form">
+                        @include('users::marketers.form')
+                    </div>
+                    <div class="input-form">
+                        <button class="btn btn-primary mt-5">
+                            {{ __('admin.update', ['attribute' => '']) }}
+                        </button>
+                    </div>
                 </div>
             </form> <!-- END: Validation Form -->
             <!-- BEGIN: Failed Notification Content -->

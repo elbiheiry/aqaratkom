@@ -4,6 +4,7 @@ namespace Modules\Users\Http\Controllers\Admin;
 
 use App\DataTransferObjects\CoordinateDto;
 use App\DataTransferObjects\FCMDTO;
+use App\DataTransferObjects\QrcodeDto;
 use App\Exports\CompaniesExport;
 use App\Helpers\FCMHelper;
 use Illuminate\Contracts\Support\Renderable;
@@ -19,6 +20,7 @@ use Modules\Transaction\Entities\Transaction;
 use Modules\Users\Http\Requests\SendTopicRequest;
 use Modules\Users\Http\Requests\UpdateCompanyRequest;
 use Modules\Users\Services\UsersService;
+use Illuminate\Support\Str;
 
 class CompaniesController extends Controller
 {
@@ -111,16 +113,42 @@ class CompaniesController extends Controller
             AuthService::changeProfileImage($dto, $user);
         }
         $user->update($request->validated());
-        if ($request->has('image'))
-            $request->merge([
-                'logo'
-                => \update_image([
-                    'oldLink'   => $user->companyProfile->logo,
-                    'icon'      => $request->file('image'),
-                    'disk'      => 'companies',
-                ]),
-            ]);
-        $user->companyProfile()->update($request->only(['whatsapp_number', 'city_id', 'description', 'lat', 'long', 'commercial_register_number', 'logo']));
+        if ($request->has('image')) {
+            if ($user->companyProfile) {
+                $request->merge([
+                    'logo'
+                    => \update_image([
+                        'oldLink'   => $user->companyProfile->logo,
+                        'icon'      => $request->file('image'),
+                        'disk'      => 'companies',
+                    ]),
+                ]);
+            } else {
+                $request->merge([
+                    'logo'
+                    => \upload_image(
+                        $request->file('image'),
+                        'companies',
+                    ),
+                ]);
+            }
+        }
+        $data = $request->only(['whatsapp_number', 'city_id', 'description', 'lat', 'long', 'commercial_register_number', 'logo']);
+        if ($user->companyProfile)
+            $user->companyProfile()->update($data);
+        else {
+            $uuid
+                = Str::uuid();
+
+            $data['uuid'] = $uuid;
+            $data['qr_code'] = create_qr_code(new QrcodeDto(
+                route('front.companies.show', ['company' => $uuid]),
+                'companies'
+            ));
+            $user->companyProfile()->create($data);
+            $user->update(['type' => 'company']);
+            $user->syncRoles('company');
+        }
         return success_update('company.index');
     }
 
