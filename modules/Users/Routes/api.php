@@ -4,6 +4,7 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 use Modules\Users\Http\Controllers\Api\MarketersController;
 use Modules\Users\Http\Controllers\Api\CompaniesController;
+use Modules\Users\Http\Controllers\Api\OwnersController;
 
 /*
 |--------------------------------------------------------------------------
@@ -20,4 +21,6 @@ Route::apiResource('company', CompaniesController::class)->only(['index', 'show'
 Route::get('company/{company}/ads', [CompaniesController::class, 'ads']);
 Route::apiResource('marketer', MarketersController::class)->only(['index', 'show']);
 Route::get('marketer/{marketer}/ads', [MarketersController::class, 'ads']);
+Route::get('owner/{owner}/ads', [OwnersController::class, 'ads']);
+Route::get('owner/{owner}', [OwnersController::class, 'show']);
 Route::get('marketer/{marketer}/contact', [MarketersController::class, 'contact'])->middleware('auth:sanctum');

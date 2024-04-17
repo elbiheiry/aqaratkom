@@ -20,6 +20,7 @@ class AdDto
     private ?int $adTypeID = null;
     private ?array $ownershipData = null;
     private ?string $nationalityNumber = null;
+    private ?string $userPrice = null;
     public function __construct(
         private string $type,
         private ?string $price,
@@ -78,7 +79,9 @@ class AdDto
             $data['price_of_meters'] = \floatval($this->price);
         } else
             $data['price'] = $this->price;
-
+        if ($this->userPrice) {
+            $data['user_price'] = $this->userPrice;
+        }
 
         $data['ad_type_id']  = $this->addAdType();
         return $data;
@@ -128,6 +131,11 @@ class AdDto
     public function setArea(?float $area): self
     {
         $this->area = $area;
+        return $this;
+    }
+    public function setUserPrice(?string $userPrice): self
+    {
+        $this->userPrice = $userPrice;
         return $this;
     }
     public function setAdTypeID(int $adTypeID): self
