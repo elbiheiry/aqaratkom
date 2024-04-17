@@ -62,6 +62,7 @@ class Ad extends Model implements Sitemapable
         'is_converted',
         'is_failed',
         'failed_reason',
+        'user_price'
     ];
     protected $casts = [
         'status' => AdStatusEnum::class,

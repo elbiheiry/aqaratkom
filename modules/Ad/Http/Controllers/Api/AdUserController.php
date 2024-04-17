@@ -100,6 +100,7 @@ class AdUserController extends Controller
             // ->setInstrumentNumber($request->instrument_number)
             ->setCategoryID($request->estate['category'])
             ->setArea($request->area)
+            ->setUserPrice($request('user_price'))
             // ->setAdTypeID($request->type_id)
             ->setNationalityNumber($request->nationality_number);
         $estateDto = new EstateDto(
@@ -213,6 +214,7 @@ class AdUserController extends Controller
             ->setAdvertiserRelation($request->get('advertiser_relation', 'owner'))
             ->setInstrumentNumber($request->instrument_number)
             ->setCategoryID($request->estate['category'])
+            ->setUserPrice($request('user_price'))
             ->setArea($request->area);
         $estateDto = new EstateDto(
             [...$request->get('estate'), 'type' => 'ad'],
