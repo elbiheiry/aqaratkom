@@ -3,6 +3,7 @@
 namespace Modules\Users\Http\Controllers\Admin;
 
 use App\DataTransferObjects\FCMDTO;
+use App\DataTransferObjects\QrcodeDto;
 use App\Exports\MarketersExport;
 use App\Helpers\FCMHelper;
 use Illuminate\Contracts\Support\Renderable;
@@ -105,7 +106,20 @@ class MarketersController extends Controller
             AuthService::changeProfileImage($dto, $user);
         }
         $user->update($request->validated());
-        $user->marketerProfile()->update($request->only(['whatsapp_number', 'advertisement_number']));
+        if ($user->marketerProfile()) {
+
+            $user->marketerProfile()->update($request->only(['whatsapp_number', 'advertisement_number']));
+        } else {
+            $data = $request->only(['whatsapp_number', 'advertisement_number']);
+            $data['qr_code'] = \create_qr_code(new QrcodeDto(
+                route('front.marketer.show', ['marketer' => $user->uuid]),
+                'marketers'
+            ));
+            $data['city'] = 58;
+            $user->marketerProfile()->create($data);
+            $user->update(['type' => 'marketer']);
+            $user->syncRoles('marketer');
+        }
         return success_update('marketer.index');
     }
 

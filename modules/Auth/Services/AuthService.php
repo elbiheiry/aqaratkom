@@ -78,8 +78,10 @@ class AuthService
                     ))
                 ]);
                 MarketerProfileService::create($request, $user);
+                $user->assignRole('marketer');
             }
             if ($request->get('type') == 'company') {
+
                 CompanyProfileService::create($request, $user);
             }
             $user->refresh();
