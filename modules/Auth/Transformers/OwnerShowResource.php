@@ -22,6 +22,7 @@ class OwnerShowResource extends JsonResource
             'name' => $this->name,
             'phone' => $this->phone,
             'profile' => $this->formattedProfile,
+            'ads_count' => $this->ads()->count(),
         ];
     }
 }
