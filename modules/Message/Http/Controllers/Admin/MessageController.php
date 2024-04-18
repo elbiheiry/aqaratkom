@@ -2,10 +2,12 @@
 
 namespace Modules\Message\Http\Controllers\Admin;
 
+use App\Imports\PhoneImport;
 use App\Services\MsegatService;
 use Illuminate\Contracts\Support\Renderable;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
+use Maatwebsite\Excel\Facades\Excel;
 use Modules\Message\Entities\Group;
 use Modules\Message\Entities\Message;
 use Modules\Message\Entities\MessageTemplate;
@@ -71,6 +73,30 @@ class MessageController extends Controller
         ]);
 
         MsegatService::sendSMS($request->phone, $request->message);
+
+        return \success_add('messages-message.index');
+    }
+
+    public function sendToOthers(Request $request)
+    {
+        $request->validate([
+            'excel_file' => 'required|file|mimes:xlsx,xls,csv|max:2048',
+            'message' => ['required']
+        ]);
+
+        $file = $request->excel_file;
+
+        $file->store('files', 'public');
+        $name = $file->hashName();
+
+        $rows = Excel::toArray(new PhoneImport(), storage_path('app/public/files/' . $name));
+
+        // dd($rows);
+        $numbers = [];
+        foreach ($rows[0] as $singleRow) {
+            array_push($numbers, str_replace('+', '', $singleRow[0]));
+        }
+        MsegatService::sendSMSToGroup(implode(',', $numbers), $request->message);
 
         return \success_add('messages-message.index');
     }
