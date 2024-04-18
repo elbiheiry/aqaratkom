@@ -46,6 +46,7 @@ use Modules\Transaction\DTO\PaymentDTO;
 use Modules\Transaction\Entities\Transaction;
 use Modules\Transaction\Enums\PaymentTypeEnum;
 use Modules\Transaction\Services\PaymentService;
+use Modules\Users\Entities\OwnerProfile;
 use Spatie\Permission\Models\Role;
 
 /*
@@ -169,4 +170,17 @@ Route::get('/add-new-settings', function () {
 
 Route::get('/generate-permissions', function () {
     PermissionGenerator::generate();
+});
+Route::get('generate-owners-profile', function () {
+    User::role('owner')->get()->each(function (User $owner) {
+        OwnerProfile::create([
+            'whatsapp_number' => $owner->phone,
+            'qr_code' => \create_qr_code(new QrcodeDto(
+                route('front.owner.show', ['owner' => $owner->uuid]),
+                'owners'
+            )),
+            'user_id' => $owner->id
+        ]);
+        $owner->syncRoles('owner');
+    });
 });

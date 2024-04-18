@@ -17,7 +17,7 @@ use Modules\Auction\Entities\Auction;
 use Modules\Auction\Entities\Bid;
 use Modules\Auction\Entities\BidRequest;
 use Modules\Subscription\Entities\Subscription;
-
+use Modules\Users\Entities\OwnerProfile;
 
 class User extends Authenticatable
 {
@@ -211,5 +211,9 @@ class User extends Authenticatable
     public function isCompanyBranch()
     {
         return $this->type === 'company_branch';
+    }
+    public function ownerProfile()
+    {
+        return $this->hasOne(OwnerProfile::class);
     }
 }
