@@ -297,4 +297,5 @@ return [
     ],
     'user_type' => 'نوع المستخدم',
     'send_sms' => 'ارسال رسالة نصية',
+    "send_notification_to_all" => "ارسال اشعار للجميع",
 ];
