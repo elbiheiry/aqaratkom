@@ -156,6 +156,7 @@
 
   .navbar .actions .dropdown a {
     color: #fff;
+    text-align: center;
   }
 
   .navbar .actions .dropdown {
@@ -494,6 +495,9 @@
   .parent-choosing-hide {
     display: none;
   }
+  .navbar .actions ul.dropdown-menu.show {
+    right: 30%;
+  }
 }
 
 @media (max-width: 405px) {
@@ -514,14 +518,17 @@
 
   .navbar .actions .dropdown a {
     color: #fff;
+    margin: auto;
   }
-
+  .navbar .actions ul .add a {
+    margin: auto;
+    margin-top: 15px;
+  }
   .navbar-toggler:focus {
     box-shadow: none;
   }
 
   .navbar .actions .dropdown {
-    margin-left: 25px;
     margin-top: 15px;
   }
 
@@ -580,7 +587,8 @@
   }
 
   .navbar .actions ul {
-    justify-content: space-around;
+    flex-direction: column;
+    text-align: center;
   }
 
   .aqar-company .owl-theme .owl-nav {
@@ -694,6 +702,25 @@
   }
   .myProfile .col-md-8 {
     width: 100% !important;
+  }
+  .theAqarDetails .aqarperiod ul li {
+    font-size: 13px;
+  }
+  .theAqarDetails .aqarperiod .call .whatsapp,
+  .theAqarDetails .aqarperiod .call .phone {
+    width: 100%;
+  }
+  .theAqarDetails .aqarperiod .call .phone {
+    margin-right: 10px;
+  }
+  .theAqarDetails .col-md-8 {
+    width: 55%;
+  }
+  .theAqarDetails .col-md-4 {
+    width: 45%;
+  }
+  .navbar .actions ul.dropdown-menu.show {
+    right: 40%;
   }
 }
 
