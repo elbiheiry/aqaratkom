@@ -27,6 +27,7 @@ use Modules\Auth\Entities\VerificationCode;
 use Modules\Auth\Http\Requests\Api\NafathLoginRequest;
 use Modules\Auth\Http\Requests\Api\RegisterRequest;
 use Modules\Setting\Services\SettingsService;
+use Modules\Users\Entities\OwnerProfile;
 
 class AuthService
 {
@@ -83,6 +84,17 @@ class AuthService
             if ($request->get('type') == 'company') {
 
                 CompanyProfileService::create($request, $user);
+            }
+            if ($request->get('type') == 'owner') {
+                OwnerProfile::create([
+                    'whatsapp_number' => $request->get('phone'),
+                    'qr_code' => \create_qr_code(new QrcodeDto(
+                        route('front.owner.show', ['owner' => $user->uuid]),
+                        'owners'
+                    )),
+                    'user_id' => $user->id
+                ]);
+                $user->assignRole('owner');
             }
             $user->refresh();
             return $user;

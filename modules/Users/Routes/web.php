@@ -32,6 +32,7 @@ use Modules\Users\Http\Controllers\Admin\SMSUserController;
 use Modules\Users\Http\Controllers\ChangeUsersTypeController;
 use Modules\Users\Http\Controllers\Front\CompaniesController as FrontCompaniesController;
 use Modules\Users\Http\Controllers\Front\MarketersController as FrontMarketersController;
+use Modules\Users\Http\Controllers\Front\OwnersController as FrontOwnersController;
 
 Route::get('share-company/{company}', function (CompanyProfile $company) {
 })->name('share-company');
@@ -84,14 +85,8 @@ Route::get('company/{company}', [FrontCompaniesController::class, 'show'])->name
 
 Route::get('/marketers', [FrontMarketersController::class, 'index'])->name('front.marketers');
 
-Route::get('marketer/{marketer}', function (User $marketer) {
-    abort_if(!$marketer->hasRole('marketer'), 404);
-    $categories = CategoriesService::getAll();
-    $filters = AdFilter::select(['name', 'group', 'values'])->get()->groupBy('group')->toArray();
-    $cities = CitiesService::getAll();
-
-    return view('users::front.marketer-ads', \compact('marketer', 'categories', 'filters', 'cities'));
-})->name('front.marketer.show');
+Route::get('marketer/{marketer}', [FrontMarketersController::class, 'show'])->name('front.marketer.show');
+Route::get('owner/{owner}', [FrontOwnersController::class, 'show'])->name('front.owner.show');
 Route::prefix('dashboard')->name('dashboard.')->middleware(['auth', 'role:admin',])
     ->group(
         function () {

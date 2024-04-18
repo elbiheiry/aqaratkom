@@ -23,6 +23,8 @@ class OwnerShowResource extends JsonResource
             'phone' => $this->phone,
             'profile' => $this->formattedProfile,
             'ads_count' => $this->ads()->count(),
+            'qr_code' => Storage::disk('owners')->url($this->ownerProfile->qr_code),
+            'whatsapp_number' => $this->ownerProfile->whatsapp_number,
         ];
     }
 }
