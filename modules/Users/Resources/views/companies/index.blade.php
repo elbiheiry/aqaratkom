@@ -39,7 +39,7 @@
                     <a class=" flex items-center btn btn-primary" href="javascript:;" data-tw-toggle="modal"
                         data-tw-target="#send-message-modal">
 
-                        {{ __('admin.send_message_to_all_customers') }}
+                        {{ __('admin.send_notification_to_all') }}
                     </a>
                 @endcan
             </div>
