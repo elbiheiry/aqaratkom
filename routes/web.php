@@ -69,7 +69,7 @@ Route::get('/.well-known/assetlinks.json', function () {
         "target" => [
             "namespace" => "android_app",
             "package_name" => "com.fivegfordesign.aqaratikom",
-            "sha256_cert_fingerprints" => ["F6:46:45:5D:BD:D0:67:CA:D9:8D:ED:CF:50:92:52:31:A6:B2:7C:13:6E:B5:26:01:EF:07:14:D6:3D:A8:AD:CE"]
+            "sha256_cert_fingerprints" => ["F3:E6:5E:EB:88:68:1B:77:B4:28:CD:2C:A9:4B:9A:F4:AD:81:A9:12:6C:3B:C3:BD:7D:27:51:F3:51:AD:2D:40"]
         ]
     ]];
 });
@@ -81,7 +81,7 @@ Route::get('/.well-known/apple-app-site-association', function () {
                 [
                     "appID" => "CAD8L7SA8G.com.fivegfordesign.aqaratikom",
                     "paths" => [
-                        "/*"
+                        "*"
                     ]
                 ]
             ]

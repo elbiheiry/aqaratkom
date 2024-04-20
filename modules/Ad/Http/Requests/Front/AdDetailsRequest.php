@@ -20,7 +20,7 @@ class AdDetailsRequest extends FormRequest
             'media' => 'required|array|min:2|max:10',
             'media.*' => 'required|file|mimes:jpg,png,jpeg,mp4|max:102400',
             'title'              => 'required|string|min:3|max:50',
-            'description'        => 'required|string|min:3|max:1000',
+            'description'        => 'required|string|min:3|max:3000',
             'price'              => 'required|numeric|min:1',
         ];
     }

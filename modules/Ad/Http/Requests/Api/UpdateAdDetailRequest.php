@@ -17,7 +17,7 @@ class UpdateAdDetailRequest extends FormRequest
             'media'                     => 'nullable|array|min:1|max:15',
             'media.*'                   => 'required|string|uuid|exists:media,uuid',
             'title'              => 'required|string|min:3|max:50',
-            'description'        => 'required|string|min:3|max:1000',
+            'description'        => 'required|string|min:3|max:3000',
             'price'              => 'required|numeric|min:1',
         ];
     }

@@ -11,7 +11,7 @@ return [
         'estate.category'           => 'required|numeric|exists:categories,id',
         'estate.title'              => 'required|string|min:3|max:50',
         'estate.address'            => 'required|string|min:3|max:120',
-        'estate.description'        => 'required|string|min:3|max:1000',
+        'estate.description'        => 'required|string|min:3|max:3000',
         'estate.area'               => 'required|numeric|min:1',
         'estate.lat'                => 'required|numeric|min:-180|max:180',
         'estate.long'               => 'required|numeric|min:-180|max:180',

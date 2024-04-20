@@ -19,7 +19,7 @@ class AdDetailsRequest extends FormRequest
             'nationality_number' => 'required|numeric|min:0',
             ...config('estate.media_validation_rule'),
             'title'              => 'required|string|min:3|max:50',
-            'description'        => 'required|string|min:3|max:1000',
+            'description'        => 'required|string|min:3|max:3000',
             // 'price'              => 'required|numeric|min:1',
         ];
     }
