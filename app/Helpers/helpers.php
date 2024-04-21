@@ -282,3 +282,12 @@ if (!function_exists('has_permissions')) {
         return auth()->user()->hasAnyPermission($permissions) || auth()->user()->hasRole('super-admin');
     }
 }
+if (!function_exists('get_user_id')) {
+    function get_user_id(User $owner)
+    {
+        if ($owner->type == 'company') {
+            return $owner->companyProfile->uuid;
+        }
+        return $owner->uuid;
+    }
+}
