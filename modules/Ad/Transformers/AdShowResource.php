@@ -44,7 +44,7 @@ class AdShowResource extends JsonResource
             'is_viewed'     => true,
             'is_favorite' => $this->is_favorite ?? false,
             'accepted_at'   => $this->formattedAcceptedDate,
-            'owner_id'    => is_null($this->owner) ? "" : $this->owner->uuid,
+            'owner_id'    => is_null($this->owner) ? "" : get_user_id($this->owner),
             'owner_type'    => is_null($this->owner) ? "" : $this->owner->type,
             'owner_name'    => is_null($this->owner) ? $this->owner_name : \get_owner_name($this->owner),
             'owner_authorized' => $this->owner?->is_authorized,

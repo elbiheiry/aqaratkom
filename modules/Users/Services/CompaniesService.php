@@ -17,6 +17,7 @@ class CompaniesService
             ->send(
                 CompanyProfile::select(['company_profiles.uuid', 'user_id', 'logo', 'commercial_register_number'])
                     ->join('users', 'users.id', '=', 'company_profiles.user_id')
+                    ->where('users.is_authorized', true)
                     ->with([
                         'user' => fn ($query) => $query->select(['id', 'users.name', 'is_authorized', 'is_featured']),
                     ])
