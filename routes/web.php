@@ -42,6 +42,7 @@ use Modules\SEO\Entities\SEO;
 use Modules\SEO\Services\SeoService;
 use Modules\Setting\Entities\Settings;
 use Modules\Setting\Services\SettingsService;
+use Modules\Subscription\Entities\SubscriptionFeature;
 use Modules\Transaction\DTO\PaymentDTO;
 use Modules\Transaction\Entities\Transaction;
 use Modules\Transaction\Enums\PaymentTypeEnum;
@@ -183,4 +184,28 @@ Route::get('generate-owners-profile', function () {
         ]);
         $owner->syncRoles('owner');
     });
+});
+
+
+Route::get('private-add-subscription', function () {
+    try {
+        DB::beginTransaction();
+        $user = User::find(request('user_id'));
+        $package = \Modules\Package\Entities\Package::find(request('package_id'));
+        $subscription = $user->subscriptions()->create([
+            'package_id' => $package->id,
+            'package_name' => $package->title,
+            'user_name' => $user->name,
+            'user_phone' => $user->phone,
+            'status' => 'approved',
+            'start_at' => now(),
+            'end_at' => now()->addMonths($package->months),
+        ]);
+        SubscriptionFeature::insert($this->format($subscription->id, $package->features));
+        DB::commit();
+    } catch (\Throwable $th) {
+        //throw $th;
+        DB::rollBack();
+        dd($th);
+    }
 });
