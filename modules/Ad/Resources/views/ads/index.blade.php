@@ -88,7 +88,7 @@
                             </td>
 
                             <td class="w-40">
-                                {{ $ad->estate->city->name }}
+                                {{ $ad->estate?->city?->name }}
                             </td>
                             <td class="w-40">
                                 {{ $ad->owner_name }}
