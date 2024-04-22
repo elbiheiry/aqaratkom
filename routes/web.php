@@ -201,7 +201,19 @@ Route::get('private-add-subscription', function () {
             'start_at' => now(),
             'end_at' => now()->addMonths($package->months),
         ]);
-        SubscriptionFeature::insert($this->format($subscription->id, $package->features));
+        $data = [];
+        foreach ($package->features as $feature) {
+            $data[] = [
+                'subscription_id' => $subscription->id,
+                'feature_title' => $feature->title,
+                'feature_type' => $feature->type,
+                'feature_value' => json_encode($feature->value),
+                'package_feature_id' => $feature->id,
+                'start_count' => $feature->value['count'],
+                'remaining_count' => $feature->value['count'],
+            ];
+        }
+        SubscriptionFeature::insert($data);
         DB::commit();
     } catch (\Throwable $th) {
         //throw $th;
