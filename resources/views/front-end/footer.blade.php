@@ -112,7 +112,7 @@
         <h2>جميع الحقوق محفوظة لعقارتكم @ {{ now()->format('Y') }}</h2>
     </div>
 </footer>
-{{-- <script>
+<script>
     function iOS() {
         return [
                 'iPad Simulator',
@@ -131,14 +131,20 @@
         var userAgent = navigator.userAgent.toLowerCase();
         return userAgent.indexOf("android") > -1;
     }
-    if (isAndroid() || iOS()) {
-        let url = window.location.href;
-        if (url.includes("/aqar/"))
-            window.location.href = "https://m.aqaratikom.com/#/adDetails_page/" + url.replace(
-                "https://aqaratikom.com/aqar/", "");
-        window.location.href = "https://m.aqaratikom.com/";
+    // if (isAndroid() || iOS()) {
+    //     let url = window.location.href;
+    //     if (url.includes("/aqar/"))
+    //         window.location.href = "https://m.aqaratikom.com/#/adDetails_page/" + url.replace(
+    //             "https://aqaratikom.com/aqar/", "");
+    //     window.location.href = "https://m.aqaratikom.com/";
+    // }
+    if (isAndroid()) {
+        window.location.href = "{{ $settings['app']['google_play']['value'] }}";
     }
-</script> --}}
+    if (iOS()) {
+        window.location.href = "{{ $settings['app']['app_store']['value'] }}";
+    }
+</script>
 <!-- end of bottom-footer -->
 <!-- end of footer -->
 <!--framework js -->
