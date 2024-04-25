@@ -26,6 +26,8 @@ Route::prefix('dashboard')->name('dashboard.messages-')
         Route::resource('template', MessageTemplateController::class)->except('show', 'create');
         Route::resource('group', GroupController::class)->except('show');
         Route::resource('message', MessageController::class)->except('show', 'create', 'edit', 'update')->parameter('customer-message', 'message');
+
+        Route::get('/send-message-to-excel-users', [MessageController::class, 'sendMessageToExcelUsers'])->name('message.excel-users');
         Route::post('/messages/send-message-to-user', [MessageController::class, 'sendToSingleUser'])->name('send_message_to_user');
         Route::post('/messages/send-message-to-file-user', [MessageController::class, 'sendToOthers'])->name('send_message_to_file_users');
         Route::post('/messages/users/data', [GroupController::class, 'users'])->name('users.data');

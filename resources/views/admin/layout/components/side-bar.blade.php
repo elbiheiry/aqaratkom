@@ -688,10 +688,21 @@
                         <li>
                             <a href="{{ route('dashboard.messages-message.index') }}" @class([
                                 'side-menu',
-                                'side-menu--active' => request()->routeIs('dashboard.messages-message.*'),
+                                'side-menu--active' => request()->routeIs(
+                                    'dashboard.messages-message.index'),
                             ])>
                                 <div class="side-menu__icon"><i data-feather="box"></i></div>
                                 {{ __('sidebar.messagesmessage') }}
+                            </a>
+                        </li>
+                        <li>
+                            <a href="{{ route('dashboard.messages-message.excel-users') }}" @class([
+                                'side-menu',
+                                'side-menu--active' => request()->routeIs(
+                                    'dashboard.messages-message.excel-users'),
+                            ])>
+                                <div class="side-menu__icon"><i data-feather="box"></i></div>
+                                إرسال رسالة في ملف إكسيل
                             </a>
                         </li>
                     @endcan
