@@ -29,6 +29,15 @@ class MessageController extends Controller
     }
 
     /**
+     * Display a listing of the resource.
+     * @return Renderable
+     */
+    public function sendMessageToExcelUsers()
+    {
+        return view('message::index2');
+    }
+
+    /**
      * Show the form for creating a new resource.
      * @return Renderable
      */
