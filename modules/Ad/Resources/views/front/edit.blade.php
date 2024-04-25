@@ -198,18 +198,19 @@
                                         </div>
 
                                         <div class="col-md-6">
-                                            <div class="first" id="price">
+                                            <div class="first" id="user_price">
                                                 <label>السعر</label>
-                                                <input id="validation-form-1" type="number" name="price"
-                                                    class="form-control  @error('price') is-invalid @enderror @error('price_of_meters') is-invalid @enderror required-field"
+                                                <input id="validation-form-1" type="number" name="user_price"
+                                                    class="form-control  @error('user_price') is-invalid @enderror @error('price_of_meters') is-invalid @enderror required-field"
                                                     style="padding-left: 12%;" data-title="السعر" placeholder=""
-                                                    min="1" value="{{ isset($ad) ? $ad->price : old('price') }}"
+                                                    min="1"
+                                                    value="{{ isset($ad) ? $ad->user_price : old('user_price') }}"
                                                     max="100000000000" required>
                                                 <span class="define">ر .س</span>
 
                                                 <div class="invalid-feedback">
-                                                    @error('price')
-                                                        {{ $errors->first('price') }}
+                                                    @error('user_price')
+                                                        {{ $errors->first('user_price') }}
                                                     @enderror
                                                     @error('price_of_meters')
                                                         {{ $errors->first('price_of_meters') }}

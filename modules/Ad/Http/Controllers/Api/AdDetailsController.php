@@ -123,7 +123,7 @@ class AdDetailsController extends Controller
             if (!$ad->has_new_details) {
                 $result = $this->service->checkIsCorrectData($ad);
                 if ($result['success']) {
-                    $this->service->updateAdDetails($result['body'], $ad);
+                    $this->service->updateAdDetails($result['body'], $ad, $request->validated());
                 } else {
                     DB::rollBack();
                     \Log::error($result['message']);

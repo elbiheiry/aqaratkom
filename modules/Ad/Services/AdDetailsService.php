@@ -39,6 +39,7 @@ class AdDetailsService
         $adData = [
             'type' => $type,
             'price' => $price,
+            'user_price' => $data['user_price'],
             'price_of_meters' => $data['propertyPrice'],
             'license_number' => $data['adLicenseNumber'],
             'nationality_id' => $data['advertiserId'],
@@ -55,9 +56,12 @@ class AdDetailsService
         $adData = array_merge($adData, $this->formatAdSharedDetails($data));
         return Ad::create($adData);
     }
-    public function updateAdDetails(array $data, Ad $ad)
+    public function updateAdDetails(array $data, Ad $ad, $request)
     {
-        $ad->update($this->formatAdSharedDetails($data));
+        $updated_data = $this->formatAdSharedDetails($data);
+
+        array_merge($request, $updated_data);
+        $ad->update($updated_data);
         $this->updateEstateDetails($data, $ad->estate);
         $propertyUsages = $this->formatUsage($data, $ad->estate->id);
         $propertyUtilities = $this->formatUtility($data, $ad->estate->id);
