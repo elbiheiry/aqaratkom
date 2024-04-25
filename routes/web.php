@@ -221,3 +221,87 @@ Route::get('private-add-subscription', function () {
         dd($th);
     }
 });
+
+Route::get('/add-sub-accounts', function () {
+    try {
+        DB::beginTransaction();
+        User::query()
+            ->select(['id'])
+            ->whereIn('email', [
+                '830Roya@mail.com',
+                '380Roya@gmail.com',
+                '924Roya@gmail.com',
+                '450Roya@gmail.com',
+                '240Roya@gmail.com',
+                '337Roya@gmail.com',
+                '337Roya@gmail.com',
+                '472Roya@gmail.com',
+                '235Roya@gmail.com',
+                '730Roya@gmail.com',
+                '783Roya@gmail.com',
+                '781Roya@gmail.com',
+            ])->orWhereIn('phone', [
+                '+966558307755',
+                '+966553807755',
+                '+966559247755',
+                '+966554507755',
+                '+966552407755',
+                '+966503375566',
+                '+966533375588',
+                '+966554727755',
+                '+966552357755',
+                '+966557307755',
+                '+966557837755',
+                '+966557817755',
+            ])->update([
+                'main_account_id' => '764',
+                'type' => 'company_branch'
+            ]);
+        $userIDs = User::query()
+            ->select(['id'])
+            ->whereIn('email', [
+                '830Roya@mail.com',
+                '380Roya@gmail.com',
+                '924Roya@gmail.com',
+                '450Roya@gmail.com',
+                '240Roya@gmail.com',
+                '337Roya@gmail.com',
+                '337Roya@gmail.com',
+                '472Roya@gmail.com',
+                '235Roya@gmail.com',
+                '730Roya@gmail.com',
+                '783Roya@gmail.com',
+                '781Roya@gmail.com',
+            ])->orWhereIn('phone', [
+                '+966558307755',
+                '+966553807755',
+                '+966559247755',
+                '+966554507755',
+                '+966552407755',
+                '+966503375566',
+                '+966533375588',
+                '+966554727755',
+                '+966552357755',
+                '+966557307755',
+                '+966557837755',
+                '+966557817755',
+            ])->get();
+        $mainAccount = User::find('764');
+        $ads = Ad::query()->select(['id', 'user_id'])->whereIn('user_id', $userIDs)->get();
+        foreach ($ads as $ad) {
+
+            DB::table('company_branch_ads')->insert([
+                'company_branch_id' => $ad->user_id,
+                'ad_id' => $ad->id
+            ]);
+            $ad->update([
+                'user_id' => '764',
+                'owner_name' => $mainAccount->name,
+            ]);
+        }
+        DB::commit();
+    } catch (\Throwable $th) {
+        DB::rollBack();
+        dd($th);
+    }
+});
