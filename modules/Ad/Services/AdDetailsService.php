@@ -271,6 +271,8 @@ class AdDetailsService
     }
     public function moveToNewSchema(array $authorityData, array $adData, array $media)
     {
+        if (isset($adData['user_price']))
+            $authorityData['user_price'] = $adData['user_price'];
         $estate = $this->formatEstateDetails($authorityData, $adData);
         $estateService = new EstateService();
         $estateService->moveMedia($estate, $media);
