@@ -114,7 +114,13 @@ class SubscriptionService
     {
         if (is_null($userID))
             $userID = \auth()->id();
-        return  Subscription::query()->with(['features'])->where('user_id', $userID)->status('approved')->first();
+        $user = User::find($userID);
+        if ($user->type == 'company_branch')
+            $userID = $user->main_account_id;
+        return  Subscription::query()->with(['features'])
+            ->where('user_id', $userID)
+            ->status('approved')
+            ->first();
     }
 
     public static function checkHasActiveSubscription(?int $userID = null)
