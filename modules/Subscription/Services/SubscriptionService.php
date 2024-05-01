@@ -113,7 +113,7 @@ class SubscriptionService
     public static function getActiveSubscription(?int $userID = null): Subscription|null
     {
         if (is_null($userID))
-            $userID = \auth()->id();
+            $userID = \auth('sanctum')->id();
         $user = User::firstWhere('id', $userID);
         if ($user->type == 'company_branch')
             $userID = $user->main_account_id;
