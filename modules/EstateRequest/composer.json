@@ -1,0 +1,31 @@
+{
+    "name": "nwidart/estaterequest",
+    "description": "",
+    "authors": [
+        {
+            "name": "Nicolas Widart",
+            "email": "n.widart@gmail.com"
+        }
+    ],
+    "extra": {
+        "laravel": {
+            "providers": [],
+            "aliases": {
+
+            }
+        }
+    },
+    "autoload": {
+        "psr-4": {
+            "Modules\\EstateRequest\\": "",
+            "Modules\\EstateRequest\\App\\": "app/",
+            "Modules\\EstateRequest\\Database\\Factories\\": "database/factories/",
+            "Modules\\EstateRequest\\Database\\Seeders\\": "database/seeders/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Modules\\EstateRequest\\Tests\\": "tests/"
+        }
+    }
+}

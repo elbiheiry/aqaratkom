@@ -9,4 +9,5 @@ enum PaymentTypeEnum: string
     case AdvertisingLicense = 'advertising_license';
     case Subscription = 'subscription';
     case BuyRentPrice = 'buy_rent_price';
+    case EstateRequest = 'estate_request';
 }

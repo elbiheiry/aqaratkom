@@ -1,0 +1,30 @@
+<?php
+
+namespace Modules\EstateRequest\Transformers;
+
+use Illuminate\Http\Resources\Json\JsonResource;
+
+class EstateRequestResource extends JsonResource
+{
+    /**
+     * Transform the resource into an array.
+     */
+    public function toArray($request): array
+    {
+        return [
+            'id' => $this->uuid,
+            'full_name' => $this->full_name,
+            'nationality_id' => $this->nationality_id,
+            'birth_date' => $this->birth_date,
+            'type' => $this->type,
+            'description' => $this->description,
+            'category_id' => $this->category?->name,
+            'city_id' => $this->city?->name,
+            'price' => $this->price,
+            'area' => $this->area,
+            'payment_status' => $this->payment_status,
+            'is_paid_request' => $this->is_paid_request,
+            'status' => $this->status,
+        ];
+    }
+}
