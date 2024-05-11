@@ -24,5 +24,6 @@
     "Mortgage": true,
     "AdLicense": true,
     "AdSettings": true,
-    "Message": true
+    "Message": true,
+    "EstateRequest": true
 }

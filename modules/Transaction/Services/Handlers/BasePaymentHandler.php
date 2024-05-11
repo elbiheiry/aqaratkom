@@ -14,6 +14,7 @@ class BasePaymentHandler
             PaymentTypeEnum::AdvertisingLicense => new AdLicensingHandler(),
             PaymentTypeEnum::Subscription => new SubscriptionHandler(),
             PaymentTypeEnum::BuyRentPrice => new AdRentBuyInvoiceHandler(),
+            PaymentTypeEnum::EstateRequest => new EstateRequestHandler(),
             default => throw new \Exception('Invalid payment type')
         };
     }

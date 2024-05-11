@@ -1,0 +1,11 @@
+{
+    "name": "EstateRequest",
+    "alias": "estaterequest",
+    "description": "",
+    "keywords": [],
+    "priority": 0,
+    "providers": [
+        "Modules\\EstateRequest\\Providers\\EstateRequestServiceProvider"
+    ],
+    "files": []
+}

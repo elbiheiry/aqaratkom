@@ -99,5 +99,5 @@ return [
     'service_is_paid_before' => 'هذه الخدمة تم دفعها من قبل',
     'ad_has_no_license' => 'هذا الاعلان ليس لديه رخصة',
     'ad_details_is_not_valid' => 'تفاصيل رخصة الاعلان غير صحيحة',
-
+    'user_is_not_allowed_to_add_estate_request' => 'لا يمكنك اضافة طلب عقار',
 ];

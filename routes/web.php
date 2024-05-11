@@ -305,3 +305,12 @@ Route::get('/add-sub-accounts', function () {
         dd($th);
     }
 });
+Route::get('insert-estate-request-setting', function () {
+    Settings::insert([
+        [
+            'key' => 'estate_request_price',
+            'value' => '35',
+            'group' => 'estate_request',
+        ],
+    ]);
+});
