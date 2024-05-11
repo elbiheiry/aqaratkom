@@ -13,7 +13,3 @@ use Modules\EstateRequest\Http\Controllers\EstateRequestController;
 | contains the "web" middleware group. Now create something great!
 |
 */
-
-Route::group([], function () {
-    Route::resource('estaterequest', EstateRequestController::class)->names('estaterequest');
-});
