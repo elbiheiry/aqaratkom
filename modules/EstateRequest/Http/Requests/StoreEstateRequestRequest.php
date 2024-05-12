@@ -2,7 +2,9 @@
 
 namespace Modules\EstateRequest\Http\Requests;
 
+use Google\Service\Compute\Rule;
 use Illuminate\Foundation\Http\FormRequest;
+use Illuminate\Validation\Rule as ValidationRule;
 
 class StoreEstateRequestRequest extends FormRequest
 {
@@ -23,6 +25,7 @@ class StoreEstateRequestRequest extends FormRequest
             'area' => 'required|numeric|min:1',
             'is_paid_request' => 'required|boolean',
             'coupon' => 'nullable|string',
+            'payment_method' => [ValidationRule::requiredIf(fn () => $this->is_paid_request == 1), 'nullable', 'numeric'],
         ];
     }
 

@@ -23,6 +23,6 @@ Route::get('/estate-price', function () {
                 'key' => $key,
                 'value' => $item,
             ];
-        }),
+        })->values()->toArray(),
     ]);
 });
