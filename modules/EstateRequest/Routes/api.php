@@ -18,6 +18,11 @@ use Modules\EstateRequest\Http\Controllers\Api\V1\EstateRequestController;
 Route::apiResource('estate-request', EstateRequestController::class)->only(['index', 'store']);
 Route::get('/estate-price', function () {
     return response()->json([
-        'data' => __('admin.estate_request')
+        'data' => collect(__('admin.estate_request'))->map(function ($item, $key) {
+            return [
+                'key' => $key,
+                'value' => $item,
+            ];
+        }),
     ]);
 });
