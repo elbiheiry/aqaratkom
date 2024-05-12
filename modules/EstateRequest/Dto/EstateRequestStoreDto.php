@@ -27,4 +27,7 @@ class EstateRequestStoreDto
     {
         return $this->request->coupon;
     }
+    public function getPaymentMethod()
+    {
+    }
 }
