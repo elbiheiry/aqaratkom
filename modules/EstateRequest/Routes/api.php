@@ -16,6 +16,7 @@ use Modules\EstateRequest\Http\Controllers\Api\V1\EstateRequestController;
 */
 
 Route::apiResource('estate-request', EstateRequestController::class)->only(['index', 'store']);
+Route::post('estate-request/{request}/pay', [EstateRequestController::class, 'pay'])->name('estate-request.pay');
 Route::get('/estate-price', function () {
     return response()->json([
         'data' => collect(__('admin.estate_request'))->map(function ($item, $key) {

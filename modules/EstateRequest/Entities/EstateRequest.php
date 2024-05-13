@@ -9,6 +9,8 @@ use Modules\Auth\Entities\User;
 use Modules\Category\Entities\Category;
 use Modules\City\Entities\City;
 use Modules\EstateRequest\Database\factories\EstateRequestFactory;
+use Modules\Transaction\Entities\Transaction;
+use Modules\Transaction\Enums\PaymentTypeEnum;
 
 class EstateRequest extends Model
 {
@@ -94,5 +96,11 @@ class EstateRequest extends Model
     public function getRouteKeyName()
     {
         return 'uuid';
+    }
+
+    public function requestInvoice()
+    {
+        return $this->hasOne(Transaction::class, 'transactionable_id')
+            ->where('service_type', PaymentTypeEnum::EstateRequest);
     }
 }

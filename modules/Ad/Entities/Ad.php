@@ -98,6 +98,11 @@ class Ad extends Model implements Sitemapable
     {
         return $this->hasMany(AdReport::class);
     }
+    public function licenseInvoice()
+    {
+        return $this->hasOne(Transaction::class, 'transactionable_id')
+            ->where('service_type', PaymentTypeEnum::AdvertisingLicense);
+    }
     /**
      * Get the icon url.
      *
