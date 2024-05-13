@@ -29,5 +29,6 @@ class EstateRequestStoreDto
     }
     public function getPaymentMethod()
     {
+        return $this->request->payment_method ?? 2;
     }
 }

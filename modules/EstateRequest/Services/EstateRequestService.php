@@ -10,6 +10,7 @@ use Modules\Transaction\DTO\PaymentAmountDTO;
 use Modules\Transaction\DTO\PaymentDTO;
 use Modules\Transaction\Enums\PaymentTypeEnum;
 use Modules\Transaction\Services\PaymentService;
+use Modules\Transaction\Services\TransactionsService;
 
 class EstateRequestService
 {
@@ -25,7 +26,11 @@ class EstateRequestService
             'paid' => true,
         ];
         if ($request->is_paid_request) {
-            $paymentData = $this->createInvoice($request, $storeDto->getCoupon());
+            $paymentData = $this->createInvoice(
+                $request,
+                $storeDto->getCoupon(),
+                $storeDto->getPaymentMethod()
+            );
         } else {
             $request->update(['payment_status' => 'approved']);
         }
@@ -48,7 +53,7 @@ class EstateRequestService
             ->latest('id')
             ->paginate();
     }
-    public function createInvoice(EstateRequest $request, $coupon = null)
+    public function createInvoice(EstateRequest $request, $coupon = null, $paymentMethod = 2)
     {
         $price = SettingsService::getSingle('estate_request', 'estate_request_price');
         $amountDto = new PaymentAmountDTO($price['value'], $coupon);
@@ -58,10 +63,18 @@ class EstateRequestService
             auth()->user()->phone,
             auth()->user()->email,
             PaymentTypeEnum::EstateRequest,
-            2,
+            $paymentMethod,
             $request,
             $amountDto,
         );
         return $paymentService->createLink($paymentDto);
+    }
+
+    public function payInvoice(EstateRequest $request)
+    {
+        $transaction = $request->requestInvoice;
+        abort_if(is_null($transaction), 404);
+        $transactionService = new TransactionsService();
+        return $transactionService->pay($transaction->uuid);
     }
 }

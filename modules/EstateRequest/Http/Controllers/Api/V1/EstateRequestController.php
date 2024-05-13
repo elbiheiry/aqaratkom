@@ -8,6 +8,7 @@ use Illuminate\Http\Request;
 use Illuminate\Http\Response;
 use Modules\EstateRequest\Dto\EstateRequestFilterDto;
 use Modules\EstateRequest\Dto\EstateRequestStoreDto;
+use Modules\EstateRequest\Entities\EstateRequest;
 use Modules\EstateRequest\Http\Requests\EstateRequestFilter;
 use Modules\EstateRequest\Http\Requests\StoreEstateRequestRequest;
 use Modules\EstateRequest\Services\EstateRequestService;
@@ -39,5 +40,9 @@ class EstateRequestController extends Controller
         \abort_if(auth()->user()->type != 'customer', 422, __('messages.user_is_not_allowed_to_add_estate_request'));
         $data =  $this->service->create(new EstateRequestStoreDto($request, auth()->user()));
         return response()->json($data);
+    }
+    public function pay(EstateRequest $request)
+    {
+        return $this->service->payInvoice($request);
     }
 }
