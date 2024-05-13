@@ -25,7 +25,10 @@ class StoreEstateRequestRequest extends FormRequest
             'area' => 'required|numeric|min:1',
             'is_paid_request' => 'required|boolean',
             'coupon' => 'nullable|string',
-            'payment_method' => [ValidationRule::requiredIf(fn () => $this->is_paid_request == 1), 'nullable', 'numeric'],
+            'payment_method' => [
+                // ValidationRule::requiredIf(fn () => $this->is_paid_request == 1),
+                'nullable', 'numeric'
+            ],
         ];
     }
 
