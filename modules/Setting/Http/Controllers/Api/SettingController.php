@@ -15,8 +15,10 @@ class SettingController extends Controller
         $settingsService = new SettingsService();
         $contactUsSettings = $settingsService->get('contact-us');
         $auctionSettings = $settingsService->get('auction');
+        $estatePrice = $settingsService->get('estate_request');
         $settings = [
-            ...$contactUsSettings, ...$auctionSettings
+            ...$contactUsSettings, ...$auctionSettings,
+            ...$estatePrice
         ];
         $formattedSettings = [];
 
