@@ -42,7 +42,11 @@ class TransactionsService
             ->with(['paidPackage'])
             ->where('user_id', $userID)
             ->statusFilter('pending')
-            ->whereIn('service_type', [PaymentTypeEnum::BuyRentPrice->value, PaymentTypeEnum::AdvertisingLicense->value])
+            ->whereIn('service_type', [
+                PaymentTypeEnum::BuyRentPrice->value,
+                PaymentTypeEnum::AdvertisingLicense->value,
+                PaymentTypeEnum::EstateRequest->value
+            ])
             ->latest('id')
             ->paginate(15);
     }
