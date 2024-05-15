@@ -17,6 +17,9 @@ use Modules\EstateRequest\Http\Controllers\Api\V1\EstateRequestController;
 
 Route::apiResource('estate-request', EstateRequestController::class)->only(['index', 'store']);
 Route::post('estate-request/{request}/pay', [EstateRequestController::class, 'pay'])->name('estate-request.pay');
+Route::get('estate-request/{request}', [EstateRequestController::class, 'show'])->name('estate-request.show');
+Route::post('estate-request/{request}/cancel', [EstateRequestController::class, 'cancel'])->name('estate-request.cancel');
+Route::put('estate-request/{estate}', [EstateRequestController::class, 'update'])->name('estate-request.update');
 Route::get('/estate-price', function () {
     return response()->json([
         'data' => collect(__('admin.estate_request'))->map(function ($item, $key) {
