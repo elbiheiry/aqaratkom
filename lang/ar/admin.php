@@ -258,7 +258,8 @@ return [
         'ad_feature' => 'تمييز اعلان ',
         'advertising_license' => 'ترخيص اعلان',
         'subscription' => 'اشتراك في ',
-        'buy_rent_price' => 'رسوم البيع والايجار'
+        'buy_rent_price' => 'رسوم البيع والايجار',
+        'estate_request' => "طلب عقار"
     ],
     'my_fatoorah_payment_methods' => [
         "2" => [
