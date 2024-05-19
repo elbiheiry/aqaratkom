@@ -28,6 +28,7 @@ class EstateRequestController extends Controller
     {
         $filterDto = new EstateRequestFilterDto();
         $filterDto->setUserID(auth()->id())
+            ->setStatus($request->status)
             ->setPaymentStatus($request->payment_status)
             ->setType($request->type)
             ->setRequestType($request->request_type);
