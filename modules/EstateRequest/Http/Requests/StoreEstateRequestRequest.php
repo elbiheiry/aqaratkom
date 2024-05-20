@@ -15,7 +15,7 @@ class StoreEstateRequestRequest extends FormRequest
     {
         return [
             'full_name' => 'required|string|max:255',
-            'nationality_id' => 'required|numeric|min:0',
+            'nationality_id' => 'required|numeric|min:1|digits:10',
             'birth_date' => 'required|date',
             'type' => 'required|string|in:rent,sell',
             'description' => 'required|string|max:10000',

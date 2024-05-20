@@ -25,6 +25,8 @@ class EstateRequestResource extends JsonResource
             'payment_status' => $this->payment_status,
             'is_paid_request' => $this->is_paid_request,
             'status' => $this->status,
+            'category_id' => $this->category_id,
+            'city_id' => $this->category_id,
         ];
     }
 }

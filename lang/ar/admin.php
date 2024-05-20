@@ -266,6 +266,10 @@ return [
             'name' => 'فيزا / ماستر كارد',
             'logo' => "https://sa.myfatoorah.com/imgs/payment-methods/vm.png"
         ],
+        "14" => [
+            'name' => 'فيزا / ماستر كارد',
+            'logo' => "https://sa.myfatoorah.com/imgs/payment-methods/vm.png"
+        ],
         "6" => [
             'name' => 'مدى',
             'logo' => "https://sa.myfatoorah.com/imgs/payment-methods/md.png"
