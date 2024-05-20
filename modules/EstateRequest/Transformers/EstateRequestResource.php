@@ -21,6 +21,7 @@ class EstateRequestResource extends JsonResource
             'category' => $this->category?->name,
             'city' => $this->city?->name,
             'price' => $this->price,
+            'formatted_price' => __('admin.estate_request')[$this->price],
             'area' => $this->area,
             'payment_status' => $this->payment_status,
             'is_paid_request' => $this->is_paid_request,
