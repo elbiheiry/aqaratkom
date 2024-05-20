@@ -23,6 +23,7 @@ class EstateRequestShowResource extends JsonResource
             'city' => $this->city?->name,
             'city_id' => $this->category_id,
             'price' => $this->price,
+            'formatted_price' => __('admin.estate_request')[$this->price],
             'area' => $this->area,
             'payment_status' => $this->payment_status,
             'is_paid_request' => $this->is_paid_request,
