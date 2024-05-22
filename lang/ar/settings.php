@@ -30,5 +30,6 @@ return [
     'ads-marketer-count' => 'عدد الاعلانات المجانية للمسوق',
     'ads-company-count' => 'عدد الاعلانات المجانية للشركة',
     'rent_price' => "سعر اعلانات الايجار",
-    "buy_price" => "سعر اعلانات البيع"
+    "buy_price" => "سعر اعلانات البيع",
+    'estate_request_price' => "سعر طلبات العقار",
 ];
