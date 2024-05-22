@@ -35,4 +35,6 @@ Route::prefix('dashboard/settings/')
         Route::put('free-package', 'updateFreePackage')->name('free-package.update');
         Route::get('rent_buy_prices', 'rentBuyPricesSettings')->name('rent_buy_prices.index');
         Route::put('rent_buy_prices', 'updateRentBuyPrices')->name('rent_buy_prices.update');
+        Route::get('estate_request', 'estateRequestSettings')->name('estate_request.index');
+        Route::put('estate_request', 'updateEstateRequest')->name('estate_request.update');
     });

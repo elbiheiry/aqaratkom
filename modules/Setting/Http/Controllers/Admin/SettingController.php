@@ -15,6 +15,7 @@ use Modules\Setting\Http\Requests\UpdateAppSettingRequest;
 use Modules\Setting\Http\Requests\UpdateAuctionRequest;
 use Modules\Setting\Http\Requests\UpdateBuyRentPriceRequest;
 use Modules\Setting\Http\Requests\UpdateContactUsRequest;
+use Modules\Setting\Http\Requests\UpdateEstateRequestPriceRequest;
 use Modules\Setting\Http\Requests\UpdateFreePackageRequest;
 use Modules\Setting\Services\SettingsService;
 
@@ -132,7 +133,7 @@ class SettingController extends Controller
     public function rentBuyPricesSettings()
     {
         $settings = $this->settingsService->get('rent_buy_prices');
-        $type = "free-package";
+        $type = "rent_buy_prices";
         return view('setting::update', compact('settings', 'type'));
     }
     public function updateRentBuyPrices(UpdateBuyRentPriceRequest $request)
@@ -140,5 +141,17 @@ class SettingController extends Controller
         $settingsCollection = SettingsCollectionDTO::fromArray($request->validated());
         $this->settingsService->update('rent_buy_prices', $settingsCollection);
         return \success_update('settings-rent_buy_prices.index');
+    }
+    public function estateRequestSettings()
+    {
+        $settings = $this->settingsService->get('estate_request');
+        $type = "estate_request";
+        return view('setting::update', compact('settings', 'type'));
+    }
+    public function updateEstateRequest(UpdateEstateRequestPriceRequest $request)
+    {
+        $settingsCollection = SettingsCollectionDTO::fromArray($request->validated());
+        $this->settingsService->update('estate_request', $settingsCollection);
+        return \success_update('settings-estate_request.index');
     }
 }

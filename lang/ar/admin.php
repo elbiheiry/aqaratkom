@@ -201,6 +201,8 @@ return [
         'ad_feature' => 'تمييز اعلان ',
         'advertising_license' => 'ترخيص اعلان',
         'subscription' => 'اشتراك في باقة ',
+        'buy_rent_price' => 'رسوم البيع والايجار',
+        'estate_request' => "طلب عقار"
     ],
     'isLicensed' => 'حالة التفعيل',
     'licensed' => 'مفعل',
