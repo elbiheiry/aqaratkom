@@ -132,7 +132,7 @@ class SettingController extends Controller
     public function rentBuyPricesSettings()
     {
         $settings = $this->settingsService->get('rent_buy_prices');
-        $type = "free-package";
+        $type = "rent_buy_prices";
         return view('setting::update', compact('settings', 'type'));
     }
     public function updateRentBuyPrices(UpdateBuyRentPriceRequest $request)

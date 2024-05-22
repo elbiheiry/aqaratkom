@@ -314,3 +314,6 @@ Route::get('insert-estate-request-setting', function () {
         ],
     ]);
 });
+Route::get('rand-pass', function () {
+    dd(bcrypt('12345678'));
+});
