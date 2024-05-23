@@ -28,6 +28,9 @@ use Illuminate\Support\Facades\Route;
 use Illuminate\Support\Facades\Storage;
 use Modules\Ad\Entities\Ad;
 use Modules\Ad\Entities\AdType;
+use Modules\Ad\Enums\AdNotificationReasonEnum;
+use Modules\Ad\Enums\AdNotificationTypeEnum;
+use Modules\Ad\Services\AdNotificationService;
 use Modules\Ad\Services\AdService;
 use Modules\Auction\Entities\Auction;
 use Modules\Auth\Entities\User;
@@ -316,4 +319,22 @@ Route::get('insert-estate-request-setting', function () {
 });
 Route::get('rand-pass', function () {
     dd(bcrypt('12345678'));
+});
+
+Route::get('test-notification', function () {
+    $service = new AdNotificationService();
+    $takamolatService = new TakamolatService();
+    $result = $takamolatService->createRequest(
+        "7200201702",
+        "7028389067",
+        2
+    );
+    $ad = Ad::with(['estate'])->where('license_number', '7200201702')->first();
+    $service->formatDetails(
+        $result['body'],
+        $ad->shareLink,
+        $ad->estate->qr_code,
+        AdNotificationTypeEnum::UpdateAd,
+        AdNotificationReasonEnum::Other,
+    );
 });
