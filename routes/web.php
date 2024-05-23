@@ -337,5 +337,7 @@ Route::get('test-notification', function () {
         AdNotificationTypeEnum::DisplayAd,
         AdNotificationReasonEnum::Other,
     );
-    dd($data);
+
+    dump($data);
+    dd($service->sendNotification($data));
 });
