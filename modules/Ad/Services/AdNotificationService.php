@@ -80,7 +80,7 @@ class AdNotificationService
             "borders" => $authority_response["rerBorders"],
             "adSource" => $authority_response["adSource"],
             "landTotalPrice" => $authority_response["landTotalPrice"],
-            "totalAnnualRentForTheLand" =>  $authority_response["totalAnnualRentForTheLand"],
+            "totalAnnualRentForTheLand" =>  $authority_response["landTotalAnnualRent"],
             "notes" => $authority_response["notes"],
             "locationDescriptionAccordingToDeed" => $authority_response["locationDescriptionAccordingToDeed"]
         ];
