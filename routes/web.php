@@ -330,11 +330,12 @@ Route::get('test-notification', function () {
         2
     );
     $ad = Ad::with(['estate'])->where('license_number', '7200201702')->first();
-    $service->formatDetails(
+    $data = $service->formatDetails(
         $result['body'],
         $ad->shareLink,
         $ad->estate->qr_code,
-        AdNotificationTypeEnum::UpdateAd,
+        AdNotificationTypeEnum::DisplayAd,
         AdNotificationReasonEnum::Other,
     );
+    dd($data);
 });
