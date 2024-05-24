@@ -26,15 +26,17 @@ class AdNotificationService
             'operationReason' => $reason->value,
             // 'adLinkInPlatform' => $ad->shareLink,
             'adLinkInPlatform' => $shareLink,
+            'adLicenseURL' => $authority_response['adLicenseUrl'],
             'adLicenseNumber' => $authority_response['adLicenseNumber'],
             'brokerageAndMarketingLicenseNumber' => $authority_response['brokerageAndMarketingLicenseNumber'],
-            'titleDeedNumber' => $authority_response['titleDeedTypeName'],
+            'titleDeedNumber' => $authority_response['deedNumber'],
             'creationDate' => $authority_response['creationDate'],
             'endDate' => $authority_response['endDate'],
             'advertiserId' => $authority_response['advertiserId'],
             'advertiserName' => $authority_response['advertiserName'],
             'advertiserMobile' => $authority_response['phoneNumber'],
             'channels' => $authority_response['channels'],
+            'isConstrained' => $authority_response['isConstrained'],
             'nationalAddress' => [
                 "region" => $authority_response['location']['region'],
                 "city" => $authority_response['location']['city'],
@@ -48,8 +50,8 @@ class AdNotificationService
             ],
             'propertyFace' => $authority_response['propertyFace'],
             'propertyType' => $authority_response['propertyType'],
-            'propertyArea' => $authority_response['propertyFace'],
-            'propertyUsage' => $authority_response['propertyArea'],
+            'propertyArea' => $authority_response['propertyArea'],
+            'propertyUsage' => $authority_response['propertyUsages'],
             'streetWidth' => $authority_response['streetWidth'],
             "propertyAge" => $authority_response['propertyAge'],
             "price" => $authority_response["propertyPrice"],
@@ -82,7 +84,7 @@ class AdNotificationService
             "landTotalPrice" => $authority_response["landTotalPrice"],
             "totalAnnualRentForTheLand" =>  $authority_response["landTotalAnnualRent"],
             "notes" => $authority_response["notes"],
-            "locationDescriptionAccordingToDeed" => $authority_response["locationDescriptionAccordingToDeed"]
+            "locationDescriptionAccordingToDeed" => $authority_response["locationDescriptionOnMOJDeed"]
         ];
     }
     public function sendNotification(array $data)
@@ -92,7 +94,7 @@ class AdNotificationService
             "X-IBM-Client-Id" => \config('takamolat.client_id'),
             "X-IBM-Client-Secret" => \config('takamolat.client_secret'),
         ])
-            ->post($link . '/v1/PlatformCompliance', $data);
+            ->post($link . '/v1/brokerage/PlatformCompliance', $data);
         if ($response->successful()) {
             $data = $response->json();
             if ($data['Body']['success']) {

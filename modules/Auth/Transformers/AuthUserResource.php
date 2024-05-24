@@ -24,7 +24,7 @@ class AuthUserResource extends JsonResource
     {
         // $activeSubscription = SubscriptionService::getActiveSubscription();
         $subscription =
-            SubscriptionService::getActiveSubscription();
+            SubscriptionService::getActiveSubscription($this->id);
 
         $data =  [
             'id' => $this->uuid,

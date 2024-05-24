@@ -54,7 +54,7 @@
                             </a>
                         </li>
                         <li>
-                            @if ($marketer->marketerProfile->whatsapp_number)
+                            @if ($marketer?->marketerProfile?->whatsapp_number)
                                 <a href=" https://wa.me/{{ \str_replace('+', '', $marketer->marketerProfile->whatsapp_number) }}"
                                     target="_blank">
                                     <img src="{{ asset('front-end/images/compainies/check.png') }}">
