@@ -15,6 +15,8 @@ class SMSUserController extends Controller
         $user = User::firstWhere('uuid', $request->get('user_id'));
         $phone = $user->phone;
         MsegatService::sendSMS($phone, $request->get('title'));
+
+        return redirect()->back();
     }
     public function sendMultiple(Request $request)
     {

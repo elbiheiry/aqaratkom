@@ -19,16 +19,16 @@ class SettingsService
     }
     protected function cache()
     {
-        return Cache::rememberForever('settings', function () {
-            $formattedData = [];
-            $settings = Settings::select(['key', 'group', 'value'])->get()->toArray();
-            foreach ($settings as $setting) {
-                $group = $setting['group'];
-                $key = $setting['key'];
-                $formattedData[$group][$key] = $setting;
-            }
-            return $formattedData;
-        });
+        // return Cache::rememberForever('settings', function () {
+        $formattedData = [];
+        $settings = Settings::select(['key', 'group', 'value'])->get()->toArray();
+        foreach ($settings as $setting) {
+            $group = $setting['group'];
+            $key = $setting['key'];
+            $formattedData[$group][$key] = $setting;
+        }
+        return $formattedData;
+        // });
     }
     public function get(string $group): array
     {
