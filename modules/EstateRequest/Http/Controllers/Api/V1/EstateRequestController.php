@@ -54,7 +54,7 @@ class EstateRequestController extends Controller
     }
     public function update(StoreEstateRequestRequest $request, EstateRequest $estate)
     {
-        \abort_if(auth()->user()->type != 'customer', 422, __('messages.user_is_not_allowed_to_add_estate_request'));
+        // \abort_if(auth()->user()->type != 'customer', 422, __('messages.user_is_not_allowed_to_add_estate_request'));
         abort_if(auth()->id() != $estate->user_id, 404);
         abort_if($estate->status == 'approved', 422, __('messages.estate_request_is_approved'));
         $estate->update($request->validated());
@@ -62,7 +62,7 @@ class EstateRequestController extends Controller
     }
     public function cancel(EstateRequest $request)
     {
-        \abort_if(auth()->user()->type != 'customer', 422, __('messages.user_is_not_allowed_to_add_estate_request'));
+        // \abort_if(auth()->user()->type != 'customer', 422, __('messages.user_is_not_allowed_to_add_estate_request'));
         abort_if(auth()->id() != $request->user_id, 404);
         abort_if($request->status == 'approved', 422, __('messages.estate_request_is_approved'));
         $request->update(['status' => 'cancelled']);
