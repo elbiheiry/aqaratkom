@@ -40,7 +40,7 @@ class EstateRequestController extends Controller
      */
     public function store(StoreEstateRequestRequest $request)
     {
-        \abort_if(auth()->user()->type != 'customer', 422, __('messages.user_is_not_allowed_to_add_estate_request'));
+        // \abort_if(auth()->user()->type != 'customer', 422, __('messages.user_is_not_allowed_to_add_estate_request'));
         $data =  $this->service->create(new EstateRequestStoreDto($request, auth()->user()));
         return response()->json($data);
     }

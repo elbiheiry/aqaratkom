@@ -17,6 +17,7 @@ class EstateRequestShowResource extends JsonResource
             'nationality_id' => $this->nationality_id,
             'birth_date' => $this->birth_date,
             'type' => $this->type,
+            'formatted_type' => __('admin.estate_request_type')[$this->type],
             'description' => $this->description,
             'category' => $this->category?->name,
             'category_id' => $this->category_id,
