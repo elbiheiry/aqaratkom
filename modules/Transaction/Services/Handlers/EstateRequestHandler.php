@@ -19,7 +19,7 @@ class EstateRequestHandler implements IPaymentHandler
                 return;
             $request = $transaction->transactionable;
             $request->update([
-                'status' => 'approved',
+                // 'status' => 'approved',
                 'payment_status' => 'approved',
             ]);
         });
