@@ -56,6 +56,19 @@
                 </div>
                 <div class="input-form mt-3">
                     <label for="validation-form-1" class="form-label w-full flex flex-col sm:flex-row">
+                        المجموعات
+                    </label>
+                    <select class="tom-select type-input" placeholder="إختر المجموعات" name="groups[]" multiple="multiple">
+                        @foreach ($groups as $group)
+                            <option value="{{ $group->id }}">{{ $group->name }}</option>
+                        @endforeach
+                    </select>
+                    @error('groups')
+                        <div class="pristine-error text-danger mt-2">{{ $errors->first('groups') }}</div>
+                    @enderror
+                </div>
+                <div class="input-form mt-3">
+                    <label for="validation-form-1" class="form-label w-full flex flex-col sm:flex-row">
                         القالب
                     </label>
                     <select class="form-control " name="template_id">
@@ -68,20 +81,7 @@
                         <div class="pristine-error text-danger mt-2">{{ $errors->first('template_id') }}</div>
                     @enderror
                 </div>
-                <div class="input-form mt-3">
-                    <label for="validation-form-1" class="form-label w-full flex flex-col sm:flex-row">
-                        المجموعات
-                    </label>
-                    <select class="tom-select full-width type-input" placeholder="إختر المجموعات" name="groups[]"
-                        multiple="multiple">
-                        @foreach ($groups as $group)
-                            <option value="{{ $group->id }}">{{ $group->name }}</option>
-                        @endforeach
-                    </select>
-                    @error('groups')
-                        <div class="pristine-error text-danger mt-2">{{ $errors->first('groups') }}</div>
-                    @enderror
-                </div>
+
                 <div class="input-form">
                     <button class="btn btn-primary mt-5">
                         {{ __('admin.add', ['attribute' => '']) }}
