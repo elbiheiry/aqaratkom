@@ -21,6 +21,7 @@ class EstateRequestStoreDto
             'uuid' => Str::ulid(),
             'user_id' => $this->user->id,
             'phone' => $this->user->phone,
+            'status' => 'pending',
         ]);
     }
     public function getCoupon()
