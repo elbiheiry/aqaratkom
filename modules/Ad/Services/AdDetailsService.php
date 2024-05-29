@@ -56,7 +56,7 @@ class AdDetailsService
         $adData = array_merge($adData, $this->formatAdSharedDetails($data));
         return Ad::create($adData);
     }
-    public function updateAdDetails(array $data, Ad $ad, $request)
+    public function updateAdDetails(array $data, Ad $ad, $request = [])
     {
         $updated_data = $this->formatAdSharedDetails($data);
 

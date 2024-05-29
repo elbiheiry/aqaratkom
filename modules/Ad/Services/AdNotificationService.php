@@ -93,6 +93,7 @@ class AdNotificationService
         $response = Http::withHeaders([
             "X-IBM-Client-Id" => \config('takamolat.client_id'),
             "X-IBM-Client-Secret" => \config('takamolat.client_secret'),
+            "RefId" => 1
         ])
             ->post($link . '/v1/brokerage/PlatformCompliance', $data);
         if ($response->successful()) {
