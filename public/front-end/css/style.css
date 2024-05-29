@@ -2658,7 +2658,13 @@ datalist {
 .mzad-details .slider {
     position: relative;
 }
-
+.mzad-details .slider .owl-carousel {
+    height: 400px;
+}
+.mzad-details video {
+    height: 400px;
+    width: 100%;
+}
 .mzad-details .slider .owl-theme .owl-nav [class*="owl-"] {
     position: absolute;
     top: 50%;

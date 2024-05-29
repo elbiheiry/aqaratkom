@@ -393,6 +393,57 @@
                 </ul>
             </li>
         @endif
+        {{-- @if (has_permissions('view_estate_request')) --}}
+        <li>
+            <a href="javascript:;" @class([
+                'side-menu',
+                'side-menu--active' => request()->routeIs('dashboard.estaterequest.index'),
+                ' side-menu--open' => request()->routeIs('dashboard.estaterequest.index'),
+            ])>
+                <div class="side-menu__icon">
+                    <i data-feather="map-pin"></i>
+                </div>
+                <div class="side-menu__title">
+                    طلبات العقار
+                    <div class="side-menu__sub-icon ">
+                        <i data-feather="chevron-down"></i>
+                    </div>
+                </div>
+            </a>
+            <ul @class([
+                'side-menu__sub-open' => request()->routeIs(
+                    'dashboard.estaterequest.index'),
+            ])>
+
+
+                <li>
+                    <a href="{{ route('dashboard.estaterequest.index', ['type' => 'approved']) }}"
+                        @class([
+                            'side-menu',
+                            'side-menu--active' =>
+                                request()->routeIs('dashboard.estaterequest.index') &&
+                                request()->input('type') == 'approved',
+                        ])>
+                        <div class="side-menu__icon"><i data-feather="file-text"></i></div>
+                        <div class="side-menu__title"> مكتمل </div>
+                    </a>
+                </li>
+                <li>
+                    <a href="{{ route('dashboard.estaterequest.index', ['type' => 'pending']) }}"
+                        @class([
+                            'side-menu',
+                            'side-menu--active' =>
+                                request()->routeIs('dashboard.estaterequest.index') &&
+                                request()->input('type') == 'pending',
+                        ])>
+                        <div class="side-menu__icon"><i data-feather="file-text"></i></div>
+                        <div class="side-menu__title"> قيد المعالجة </div>
+                    </a>
+                </li>
+
+            </ul>
+        </li>
+        {{-- @endif --}}
         @can('view_mortgage')
             <li>
                 <a href="{{ route('dashboard.mortgage.index') }}" @class([

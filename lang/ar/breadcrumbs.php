@@ -61,4 +61,5 @@ return [
     'messages-template' => 'القوالب ',
     'messages-group' => 'المجموعات',
     'messages-message' => 'الرسائل',
+    'estaterequest' => 'طلبات العقار'
 ];
