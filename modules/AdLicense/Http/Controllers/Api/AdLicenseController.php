@@ -161,6 +161,7 @@ class AdLicenseController extends Controller
 
     public function cancel(Ad $ad)
     {
+        abort(404);
         $this->adService->isAdOwner($ad);
         $ad->visits()->delete();
         $ad->reports()->delete();

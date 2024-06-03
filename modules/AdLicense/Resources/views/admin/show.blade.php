@@ -13,13 +13,13 @@
                         class="btn btn-primary shadow-md mr-2">{{ __('admin.show-invoice', ['attribute' => '']) }}</a>
                 @endif
             @endcan
-            @can('delete_ad')
+            {{-- @can('delete_ad')
                 <a class="btn btn-danger items-center mr-3 deleteBtn" href="javascript:;" data-id="{{ $ad->uuid }}"
                     data-tw-toggle="modal" data-tw-target="#delete-confirmation-modal"
                     title="{{ __('admin.delete', ['attribute' => '']) }}">
                     {{ __('admin.delete', ['attribute' => '']) }}
                 </a>
-            @endcan
+            @endcan --}}
         </div>
         <!-- BEGIN: Data List -->
 

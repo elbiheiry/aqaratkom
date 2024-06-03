@@ -124,12 +124,12 @@
                                             </a>
                                         @endif
                                     @endcan
-                                    <a class="btn btn-danger items-center mr-3 deleteBtn" href="javascript:;"
+                                    {{-- <a class="btn btn-danger items-center mr-3 deleteBtn" href="javascript:;"
                                         data-id="{{ $ad->uuid }}" data-tw-toggle="modal"
                                         data-tw-target="#delete-confirmation-modal"
                                         title="{{ __('admin.delete', ['attribute' => '']) }}">
                                         <i data-feather="trash" class="w-4 h-4 mr-1"></i>
-                                    </a>
+                                    </a> --}}
                                     {{-- <a class="btn btn-warning items-center mr-3"
                                     href="{{ route('dashboard.admin.show', $ad->uuid) }}"
                                     title="{{ __('admin.show', ['attribute' => '']) }}">
@@ -147,9 +147,9 @@
                     <div class="modal-content">
                         <div class="modal-body p-0">
                             <div class="p-5 text-center">
-                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24"
-                                    viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
-                                    stroke-linecap="round" stroke-linejoin="round"
+                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+                                    fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
+                                    stroke-linejoin="round"
                                     class="feather feather-x-circle w-16 h-16 text-danger mx-auto mt-3">
                                     <circle cx="12" cy="12" r="10"></circle>
                                     <line x1="15" y1="9" x2="9" y2="15"></line>
