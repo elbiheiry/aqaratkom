@@ -18,6 +18,7 @@ return [
     'settings-free-package'          => 'اعدادات الباقة المجانيه',
     'settings-rent_buy_prices'          => 'اعدادات اسعار البيع والايجار',
     'settings-estate_request'          => 'اعدادات طلبات العقار',
+    'settings-invoice_settings'          => 'اعدادات الفواتير',
     'bid-request'           => 'طلبات المزادات',
     'auction'               => 'المزادات',
     'media'                 => 'البوم',

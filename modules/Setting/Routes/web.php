@@ -37,4 +37,6 @@ Route::prefix('dashboard/settings/')
         Route::put('rent_buy_prices', 'updateRentBuyPrices')->name('rent_buy_prices.update');
         Route::get('estate_request', 'estateRequestSettings')->name('estate_request.index');
         Route::put('estate_request', 'updateEstateRequest')->name('estate_request.update');
+        Route::get('invoice_settings', 'estateRequestSettings')->name('invoice_settings.index');
+        Route::put('invoice_settings', 'updateEstateRequest')->name('invoice_settings.update');
     });

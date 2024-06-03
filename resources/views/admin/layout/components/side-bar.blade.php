@@ -939,6 +939,17 @@
                             <div class="side-menu__title"> {{ __('breadcrumbs.settings-estate_request') }} </div>
                         </a>
                     </li>
+                    <li>
+                        <a href="{{ route('dashboard.settings-invoice_settings.index') }}"
+                            @class([
+                                'side-menu',
+                                'side-menu--active' => request()->routeIs(
+                                    'dashboard.settings-invoice_settings.*'),
+                            ])>
+                            <div class="side-menu__icon"><i data-feather="settings"></i></div>
+                            <div class="side-menu__title"> {{ __('breadcrumbs.settings-invoice_settings') }} </div>
+                        </a>
+                    </li>
                 </ul>
             </li>
         @endif
