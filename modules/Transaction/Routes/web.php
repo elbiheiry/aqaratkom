@@ -13,6 +13,7 @@
 
 use Illuminate\Support\Facades\Route;
 use Modules\Transaction\Http\Controllers\Admin\TransactionController;
+use Modules\Transaction\Http\Controllers\Api\UserTransactionController as ApiUserTransactionController;
 use Modules\Transaction\Http\Controllers\Front\UserTransactionController;
 use Modules\Transaction\Services\PaymentService;
 
@@ -50,3 +51,4 @@ Route::get('failed-payment', function () {
     //return query params back
     return redirect()->route('payment', ['status' => $status]);
 })->name('failed-payment');
+Route::get('/transactions/{transactionID}/print', [ApiUserTransactionController::class, 'print'])->name('user.transactions.print');
