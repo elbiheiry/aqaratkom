@@ -31,7 +31,7 @@ class AdController extends Controller
     {
         return $this->adService->search()->limit(50)->get()->map(function ($ad) {
             return [
-                'id' => $ad->id,
+                'uuid' => $ad->uuid,
                 'title' => $ad->estate->title
             ];
         });

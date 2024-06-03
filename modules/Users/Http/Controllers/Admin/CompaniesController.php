@@ -24,6 +24,27 @@ use Illuminate\Support\Str;
 
 class CompaniesController extends Controller
 {
+    public function search()
+    {
+        $companies = User::query()
+            ->where('type', 'company')
+            ->select(['id', 'uuid', 'name', 'email', 'phone'])
+            ->with('companyProfile')
+            ->searchFilter(request()->get('search'))
+            ->limit(50)
+            ->get()
+            ->map(function ($company) {
+                return [
+                    'uuid' => $company->companyProfile?->uuid ?? "-",
+                    'name' => $company->name,
+                    'email' => $company->email,
+                    'phone' => $company->phone,
+                ];
+            });
+        return response()->json([
+            'companies' => $companies
+        ]);
+    }
     /**
      * Display a listing of the resource.
      * @return Renderable

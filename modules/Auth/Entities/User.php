@@ -4,6 +4,7 @@ namespace Modules\Auth\Entities;
 
 // use Illuminate\Contracts\Auth\MustVerifyEmail;
 
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Foundation\Auth\User as Authenticatable;
@@ -215,5 +216,13 @@ class User extends Authenticatable
     public function ownerProfile()
     {
         return $this->hasOne(OwnerProfile::class);
+    }
+    public function scopeSearchFilter(Builder $builder, ?string $search = null)
+    {
+        if ($search) {
+            $builder->where('name', 'like', "%$search%")
+                ->orWhere('email', 'like', "%$search%")
+                ->orWhere('phone', 'like', "%$search%");
+        }
     }
 }

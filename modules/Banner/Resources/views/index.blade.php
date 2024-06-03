@@ -17,7 +17,7 @@
                 <thead>
                     <tr>
                         <th class="text-center whitespace-nowrap">{{ __('validation.attributes.image') }}</th>
-                        <th class="text-center whitespace-nowrap">{{ __('validation.attributes.ad') }}</th>
+                        <th class="text-center whitespace-nowrap">{{ __('validation.attributes.type') }}</th>
                         <th class="text-center whitespace-nowrap">{{ __('admin.actions') }}</th>
                     </tr>
                 </thead>
@@ -28,7 +28,7 @@
                                 <img src="{{ $banner->formattedUrl }}" />
                             </td>
                             <td class="w-40">
-                                <a href="" class="font-medium whitespace-nowrap">{{ $banner->ad->estate->title }}</a>
+                                {{ __('banner_types')[$banner->type] }}
                             </td>
                             <td class="table-report__action w-56">
                                 <div class="flex justify-center items-center">

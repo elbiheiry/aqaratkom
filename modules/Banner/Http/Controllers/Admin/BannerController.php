@@ -32,9 +32,19 @@ class BannerController extends Controller
      */
     public function store(StoreBannerRequest $request)
     {
+        $value = match ($request->get('type')) {
+            'marketer' => $request->marketer_id,
+            'company' => $request->company_id,
+            'external_link' => $request->link,
+            'ad' => $request->ad_id,
+            default => null
+        };
+
         Banner::create([
             'url' => $request->file('image')->store('', ['disk' => 'banners']),
-            'ad_id' => $request->ad_id
+            'ad_id' => null,
+            'value' => $value,
+            'type' => $request->get('type'),
         ]);
         return \success_add('banner.index');
     }

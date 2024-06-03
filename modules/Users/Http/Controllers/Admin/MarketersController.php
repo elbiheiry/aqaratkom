@@ -21,6 +21,16 @@ use Modules\Users\Services\UsersService;
 
 class MarketersController extends Controller
 {
+    public function search()
+    {
+        return response()->json([
+            'marketers' => User::query()
+                ->where('type', 'marketer')
+                ->select(['uuid', 'name', 'email', 'phone'])
+                ->searchFilter(request()->get('search'))
+                ->paginate()
+        ]);
+    }
     /**
      * Display a listing of the resource.
      * @return Renderable
