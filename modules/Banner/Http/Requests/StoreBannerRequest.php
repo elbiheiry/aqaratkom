@@ -30,7 +30,7 @@ class StoreBannerRequest extends FormRequest
             'ad_id' => [Rule::requiredIf($this->get('type') == 'ad')],
             'marketer_id' => [Rule::requiredIf($this->get('type') == 'marketer')],
             'company_id' => [Rule::requiredIf($this->get('type') == 'company')],
-            'link' => [Rule::requiredIf($this->get('type') == 'external_link'), 'url'],
+            'link' => [Rule::requiredIf($this->get('type') == 'external_link'),'nullable','url'],
         ];
     }
     /**
