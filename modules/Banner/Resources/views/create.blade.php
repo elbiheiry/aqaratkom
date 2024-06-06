@@ -17,7 +17,7 @@
                 <div class="form-group row">
                     <label for="image" class="col-md-2 col-form-label">{{ __('validation.attributes.image') }}</label>
                     <div class="col-md-10">
-                        <input class="form-control @error('image') is-invalid @enderror" type="file" accept="image/*"
+                        <input class="form-control @error('image') is-invalid @enderror" type="file" accept="image/*,video/mp4"
                             id="back_input" name="image">
                         @error('image')
                             <span class="invalid-feedback" role="alert">

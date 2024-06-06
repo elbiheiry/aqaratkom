@@ -39,12 +39,14 @@ class BannerController extends Controller
             'ad' => $request->ad_id,
             default => null
         };
-
+        $file = $request->file('image');
+        $file->getMimeType();
         Banner::create([
             'url' => $request->file('image')->store('', ['disk' => 'banners']),
             'ad_id' => null,
             'value' => $value,
             'type' => $request->get('type'),
+            'media_type'=> \str_contains($file->getMimeType(),'image') ? 'image' : 'video'
         ]);
         return \success_add('banner.index');
     }

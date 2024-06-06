@@ -19,6 +19,7 @@ class BannerResource extends JsonResource
             'url' => $this->formattedUrl,
             'type' => $this->type,
             'value' => $this->value,
+            'media_type'=>$this->media_type,
         ];
     }
 }

@@ -12,7 +12,7 @@ class Banner extends Model
 {
     use HasFactory;
 
-    protected $fillable = ['ad_id', 'url', 'type', 'value'];
+    protected $fillable = ['ad_id', 'url', 'type', 'value','media_type'];
     /**
      * Get the icon url.
      *
