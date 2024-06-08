@@ -6,6 +6,7 @@ use Exception;
 use Illuminate\Support\Facades\DB;
 use Modules\Ad\DataTransferObject\AdDto;
 use Modules\Ad\Entities\Ad;
+use Modules\AdLicense\Entities\AdLicense;
 use Modules\Estate\DataTransferObject\EstateDto;
 use Modules\Estate\Services\EstateService;
 use Modules\Package\Enums\PackageFeatureTypeEnum;
@@ -31,20 +32,20 @@ class CreateAdLicense
         }
         $estate = $estateService->createOrUpdate($estateDto);
         $adDto->setEstateID($estate->id);
-        $ad = Ad::create(
+        $ad = AdLicense::create(
             [
                 // 'is_dependable' => true,
                 'accepted_at' => now(),
                 'status' => $status,
-                'is_license_request' => true,
+                // 'is_license_request' => true,
                 ...$adDto->toArray()
             ]
         );
         $owner = $adDto->getOwner();
         if ($owner->isCompanyBranch()) {
-            DB::table('company_branch_ads')->insert([
+            DB::table('company_branch_ad_licenses')->insert([
                 'company_branch_id' => $owner->id,
-                'ad_id' => $ad->id
+                'ad_license_id' => $ad->id
             ]);
         }
         if ($status == 'approved' && $adDto->getOwner()->type != 'company') {

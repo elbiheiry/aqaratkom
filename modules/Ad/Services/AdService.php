@@ -22,6 +22,7 @@ use Modules\Ad\Traits\BaseUserAdQuery;
 use Modules\Ad\Traits\FeaturedUserAds;
 use Modules\Ad\Transformers\AdClusterResource;
 use Modules\Ad\Transformers\AdsResource;
+use Modules\AdLicense\Entities\AdLicense;
 use Modules\AdLicense\Services\AdLicenseService;
 use Modules\Coupon\Entities\Coupon;
 use Modules\Coupon\Services\CouponService;
@@ -404,10 +405,10 @@ class AdService
     public  function getAdminLicenseRequestsAll(bool $isCompleted)
     {
         return app(Pipeline::class)
-            ->send(Ad::select(['estate_id', 'uuid', 'ads.type', 'views', 'accepted_at', 'price', 'status', 'owner_name', 'owner_phone', 'instrument_number', 'license_number', 'advertiser_relation', 'is_licensed', 'user_id'])
-                ->join('estates', 'estates.id', '=', 'ads.estate_id')
+            ->send(AdLicense::select(['estate_id', 'uuid', 'ad_licenses.type', 'views', 'accepted_at', 'price', 'status', 'owner_name', 'owner_phone', 'instrument_number', 'license_number', 'advertiser_relation', 'is_licensed', 'user_id'])
+                ->join('estates', 'estates.id', '=', 'ad_licenses.estate_id')
                 // ->where('is_request', 0)
-                ->where('is_license_request', true)
+                // ->where('is_license_request', true)
                 ->where('is_licensed', $isCompleted)
                 ->with([
                     'estate' => fn ($query) => $query->select(['id',  'title', 'city_id', 'category_id']),
@@ -422,7 +423,7 @@ class AdService
             ])
             ->thenReturn()
 
-            ->orderBy('ads.created_at', 'DESC');
+            ->orderBy('ad_licenses.created_at', 'DESC');
     }
 
     public  function getAdminAllMarketing()
@@ -592,6 +593,10 @@ class AdService
         $this->updateStatus($ad, 'approved');
     }
     public function isAdOwner(Ad $ad)
+    {
+        \abort_if($ad->user_id != auth()->id(), 404);
+    }
+    public function isAdLicenseOwner(AdLicense $ad)
     {
         \abort_if($ad->user_id != auth()->id(), 404);
     }

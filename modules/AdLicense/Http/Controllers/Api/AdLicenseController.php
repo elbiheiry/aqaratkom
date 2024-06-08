@@ -24,6 +24,7 @@ use Modules\Ad\Transformers\AdShowResource;
 use Modules\Ad\Transformers\User\AdLicenseShowResource;
 use Modules\Ad\Transformers\User\AdShowResource as UserAdShowResource;
 use Modules\Ad\Transformers\User\AdsResource;
+use Modules\AdLicense\Entities\AdLicense;
 use Modules\AdLicense\Transformers\AdLicenseResource;
 use Modules\Coupon\Entities\Coupon;
 use Modules\Coupon\Services\CouponService;
@@ -54,14 +55,14 @@ class AdLicenseController extends Controller
         if (auth()->user()->isCompanyBranch()) {
             return
                 AdLicenseResource::collection(
-                    $this->adService
-                        ->getCompanyBranchLicenseAdRequests(auth()->id(), $request->get('status'), 1)
+                    $this->licenseService
+                        ->getCompanyBranchLicense(auth()->id(), $request->get('status'), 1)
                 );
         }
         return
             AdLicenseResource::collection(
-                $this->adService
-                    ->getUserLicenseAdRequests(auth()->id(), $request->get('status'), 1)
+                $this->licenseService
+                    ->getUserLicense(auth()->id(), $request->get('status'), 1)
             );
     }
 
@@ -80,7 +81,7 @@ class AdLicenseController extends Controller
             auth()->user(),
         );
         $estateDto = new EstateDto(
-            [...$request->get('estate'), 'type' => 'ad'],
+            [...$request->get('estate'), 'type' => 'ad_license'],
             $request->get('details') ?? [],
             $request->get('media'),
         );
@@ -106,22 +107,22 @@ class AdLicenseController extends Controller
         ]);
     }
 
-    public function payFees(Ad $ad)
+    public function payFees(AdLicense $ad)
     {
-        return $this->adService->payFees($ad);
+        return $this->licenseService->payFees($ad);
     }
-    public function payInvoice(Ad $ad)
+    public function payInvoice(AdLicense $ad)
     {
-        return $this->adService->payInvoice($ad);
+        return $this->licenseService->payInvoice($ad);
     }
     /**
      * Show the specified resource.
      * @param int $id
      * @return Renderable
      */
-    public function show(Ad $ad)
+    public function show(AdLicense $ad)
     {
-        $this->adService->isAdOwner($ad);
+        $this->adService->isAdLicenseOwner($ad);
         $ad->load([
             ...$this->adService->getRelations(),
             'estate.details.attribute.values' => fn ($query) => $query->select(['id', 'estate_attribute_id', 'value'])
@@ -136,7 +137,7 @@ class AdLicenseController extends Controller
      * @param int $id
      * @return Renderable
      */
-    public function update(AdUpdateRequest $request, Ad $ad)
+    public function update(AdUpdateRequest $request, AdLicense $ad)
     {
         \abort_if($ad->user_id != auth()->id(), 404);
         // estate media =>10 | deleted_media = 10 | new media =2
@@ -151,7 +152,7 @@ class AdLicenseController extends Controller
             auth()->user(),
         );
         $estateDto = new EstateDto(
-            [...$request->get('estate'), 'type' => 'ad'],
+            [...$request->get('estate'), 'type' => 'ad_license'],
             $request->get('details') ?? [],
             $request->get('media') ?? []
         );
@@ -159,10 +160,10 @@ class AdLicenseController extends Controller
         return new AdShowResource($ad);
     }
 
-    public function cancel(Ad $ad)
+    public function cancel(AdLicense $ad)
     {
         abort(404);
-        $this->adService->isAdOwner($ad);
+        $this->licenseService->isAdLicenseOwner($ad);
         $ad->visits()->delete();
         $ad->reports()->delete();
         $ad->delete();

@@ -70,7 +70,7 @@ class AdLicenseRequestsController extends Controller
      * @param int $id
      * @return Renderable
      */
-    public function verify(Ad $ad)
+    public function verify(AdLicense $ad)
     {
         $model = $ad;
         return view('adlicense::admin.verify', compact('model'));
@@ -78,7 +78,7 @@ class AdLicenseRequestsController extends Controller
 
     public function show(AdLicense $ad)
     {
-        $this->adService->loadRelations($ad);
+        $ad->load($this->adService->getRelations());
         $ad->details = EstateService::formatDetails($ad->estate);
 
         $coordinate = new CoordinateDto(
@@ -98,7 +98,7 @@ class AdLicenseRequestsController extends Controller
         return view('transaction::print', compact('transaction'));
     }
 
-    public function verifyAd(AdVerifyRequest $request, Ad $ad)
+    public function verifyAd(AdVerifyRequest $request, AdLicense $ad)
     {
         // to be used after credentials is added
         $result = TakamolatService::createRequest(
@@ -110,11 +110,11 @@ class AdLicenseRequestsController extends Controller
             DB::beginTransaction();
             if ($result['success']) {
                 $ad->update([
-                    'is_licensed' => 1,
+                    // 'is_licensed' => 1,
                     'license_number' => $request->licenceNumber,
                 ]);
-                $service = new AdDetailsService();
-                $service->updateAdDetails($result['body'], $ad);
+                // $service = new AdDetailsService();
+                // $service->updateAdDetails($result['body'], $ad);
                 DB::commit();
                 return redirect()
                     ->back()
