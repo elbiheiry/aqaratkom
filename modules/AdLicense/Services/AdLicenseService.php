@@ -47,7 +47,7 @@ class AdLicenseService
                 return $ad;
             }
         });
-        $ad->load((new AdService)->getRelations());
+        $ad->load((new AdService)->getLicenseRelations());
         return $ad;
     }
     public function getUserLicense(int $userID, string $status)

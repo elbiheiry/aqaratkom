@@ -78,7 +78,7 @@ class AdLicenseRequestsController extends Controller
 
     public function show(AdLicense $ad)
     {
-        $ad->load($this->adService->getRelations());
+        $ad->load($this->adService->getLicenseRelations());
         $ad->details = EstateService::formatDetails($ad->estate);
 
         $coordinate = new CoordinateDto(

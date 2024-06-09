@@ -405,11 +405,12 @@ class AdService
     public  function getAdminLicenseRequestsAll(bool $isCompleted)
     {
         return app(Pipeline::class)
-            ->send(AdLicense::select(['estate_id', 'uuid', 'ad_licenses.type', 'views', 'accepted_at', 'price', 'status', 'owner_name', 'owner_phone', 'instrument_number', 'license_number', 'advertiser_relation', 'is_licensed', 'user_id'])
+            ->send(AdLicense::select(['estate_id', 'uuid', 'ad_licenses.type',  'accepted_at', 'price', 'status', 'owner_name', 'owner_phone', 'instrument_number', 'license_number', 'advertiser_relation', 'user_id'])
                 ->join('estates', 'estates.id', '=', 'ad_licenses.estate_id')
                 // ->where('is_request', 0)
                 // ->where('is_license_request', true)
-                ->where('is_licensed', $isCompleted)
+                ->when($isCompleted, fn ($query) => $query->whereNotNull('license_number'))
+                ->when(!$isCompleted, fn ($query) => $query->whereNull('license_number'))
                 ->with([
                     'estate' => fn ($query) => $query->select(['id',  'title', 'city_id', 'category_id']),
                     'estate.city' => fn ($query) => $query->select(['id', 'name']),
@@ -572,6 +573,20 @@ class AdService
             'estate.category' => fn ($query) => $query->select(['id', 'name']),
             'owner' => fn ($query) => $query->select(['id', 'phone', 'name', 'type', 'email', 'nationality_id', 'profile', 'created_at', 'is_authorized', 'is_blocked', 'uuid']),
             'subtype:id,name'
+        ];
+    }
+    public function getLicenseRelations()
+    {
+        return [
+            'estate',
+            'estate.media' => fn ($query) => $query->select(['uuid', 'estate_id', 'url', 'type', 'storage_location', 'new_url']),
+            'estate.details' => fn ($query) => $query->select(['estate_id', 'estate_attribute_id', 'estate_attribute_value_id', 'value']),
+            'estate.details.attribute' => fn ($query) => $query->select(['id', 'name', 'type', 'unit']),
+            'estate.details.attributeValue' => fn ($query) => $query->select(['id', 'value']),
+            'estate.city' => fn ($query) => $query->select(['id', 'name']),
+            'estate.neighborhood' => fn ($query) => $query->select(['id', 'name']),
+            'estate.category' => fn ($query) => $query->select(['id', 'name']),
+            'owner' => fn ($query) => $query->select(['id', 'phone', 'name', 'type', 'email', 'nationality_id', 'profile', 'created_at', 'is_authorized', 'is_blocked', 'uuid']),
         ];
     }
     public function loadRelations(Ad &$ad)

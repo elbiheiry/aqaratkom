@@ -54,7 +54,7 @@ use Modules\Transaction\Enums\PaymentTypeEnum;
 use Modules\Transaction\Services\PaymentService;
 use Modules\Users\Entities\OwnerProfile;
 use Spatie\Permission\Models\Role;
-
+use Illuminate\Support\Str;
 /*
 |--------------------------------------------------------------------------
 | Web Routes
@@ -377,7 +377,10 @@ Route::get('/add-license-requests', function () {
                     ]);
                     $estate = Estate::create($estateData);
                     foreach ($ad->estate->media as $media) {
-                        EstateMedia::create(array_merge($media->toArray(), ['estate_id' => $estate->id]));
+                        EstateMedia::create(array_merge($media->toArray(), [
+                            'estate_id' => $estate->id,
+                            'uuid' => Str::uuid(),
+                        ]));
                     }
                 }
             });

@@ -96,7 +96,7 @@
                             </td>
 
                             <td class="w-40">
-                                {{ $ad->is_licensed == 1 ? __('admin.licensed') : __('admin.not_licensed') }}
+                                {{ $ad->license_number ? __('admin.licensed') : __('admin.not_licensed') }}
                             </td>
                             <td class="w-40">
                                 {{ __('admin.payment_statuses')[$ad->status->value] }}
@@ -116,7 +116,7 @@
                                         </a>
                                     @endcan
                                     @can('verify_ad')
-                                        @if ($ad->is_licensed == 0)
+                                        @if ($ad->license_number == null)
                                             <a class="btn btn-success items-center mr-3"
                                                 href="{{ route('dashboard.ad.show-verify', $ad->uuid) }}"
                                                 title="{{ __('admin.isLicensed', ['attribute' => '']) }}">

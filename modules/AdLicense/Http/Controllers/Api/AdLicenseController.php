@@ -124,7 +124,7 @@ class AdLicenseController extends Controller
     {
         $this->adService->isAdLicenseOwner($ad);
         $ad->load([
-            ...$this->adService->getRelations(),
+            ...$this->adService->getLicenseRelations(),
             'estate.details.attribute.values' => fn ($query) => $query->select(['id', 'estate_attribute_id', 'value'])
         ]);
         return new AdLicenseShowResource($ad);

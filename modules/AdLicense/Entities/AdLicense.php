@@ -26,22 +26,14 @@ class AdLicense extends Model
         'estate_id',
         'type',
         'status',
-        'views',
         'price',
-        'is_dependable',
         'accepted_at',
         'owner_name',
         'owner_phone',
         'price_of_meters',
-        'ad_type_id',
-        'is_featured',
-        'featured_at',
-        'featured_expires_at',
-        'is_request',
-        'is_licensed',
         'instrument_number',
         'advertiser_relation',
-        'is_license_request',
+
         'license_number',
         'license_cost',
         'nationality_id',
@@ -49,12 +41,9 @@ class AdLicense extends Model
         'additional_number',
         'postal_number',
         'ownership_data',
-        'has_new_details',
-        'is_paid_rent',
+
         'nationality_type',
-        'is_converted',
-        'is_failed',
-        'failed_reason',
+
         'user_price'
     ];
     protected $casts = [
