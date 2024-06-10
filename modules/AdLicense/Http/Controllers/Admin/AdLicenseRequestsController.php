@@ -18,6 +18,7 @@ use Modules\Ad\Http\Requests\AdVerifyRequest;
 use Modules\Ad\Services\AdDetailsService;
 use Modules\Ad\Services\AdService;
 use Modules\AdLicense\Entities\AdLicense;
+use Modules\AdLicense\Services\AdLicenseService;
 use Modules\Category\Entities\Category;
 use Modules\City\Entities\City;
 use Modules\Estate\DataTransferObject\EstateDto;
@@ -38,6 +39,7 @@ class AdLicenseRequestsController extends Controller
     public function __construct(
         private MediaService $mediaService,
         private AdService $adService,
+        private AdLicenseService $licenseService
     ) {
     }
 
@@ -89,7 +91,58 @@ class AdLicenseRequestsController extends Controller
         );
         return view('adlicense::admin.show', compact('ad', 'coordinate'));
     }
+    /**
+     * Show the form for editing the specified resource.
+     * @param int $id
+     * @return Renderable
+     */
+    public function edit(AdLicense $ad)
+    {
+        $ad->load([
+            'estate',
+            'estate.category',
+            'estate.details' => fn ($query) => $query->select(['estate_id', 'estate_attribute_id', 'estate_attribute_value_id', 'value']),
+            'estate.details.attribute' => fn ($query) => $query->select(['id', 'name', 'type', 'unit']),
+            'estate.details.attributeValue' => fn ($query) => $query->select(['id', 'value']),
+            'estate.details.attribute.values' => fn ($query) => $query->select(['id', 'estate_attribute_id', 'value'])
+        ]);
+        $coordinate = new CoordinateDto(
+            latName: "estate[lat]",
+            longName: "estate[long]",
+            lat: $ad->estate->lat,
+            long: $ad->estate->long,
+        );
+        $categories = Category::select(['id', 'name', 'is_building'])->get();
+        $cities = City::select(['id', 'name'])->get();
+        $model = $ad;
+        return view('adlicense::admin.edit', compact('ad', 'cities', 'categories', 'model', 'coordinate'));
+    }
 
+
+
+    /**
+     * Update the specified resource in storage.
+     * @param Request $request
+     * @param int $id
+     * @return Renderable
+     */
+    public function update(AdUpdateRequest $request, AdLicense $ad)
+    {
+
+        $adDto = new AdDto($request->get('type'), $request->get('price'), $ad->owner);
+        $adDto->setAdvertiserRelation($request->get('advertiser_relation', 'owner'))
+            ->setInstrumentNumber($request->instrument_number)
+            ->setCategoryID($request->estate['category'])
+            ->setArea($request->area);
+        $estateDto = new EstateDto(
+            $request->get('estate'),
+            $request->get('details') ?? [],
+            $request->get('media') ?? []
+        );
+        $this->licenseService->createOrUpdate($adDto, $estateDto, $ad);
+        // $this->adService->accept($ad);
+        return success_update('ad-license.index');
+    }
     public function showInvoice(AdLicense $ad)
     {
         $transaction = Transaction::where('transactionable_id', $ad->id)
