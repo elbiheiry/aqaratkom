@@ -110,7 +110,7 @@
                                     </a>
                                     @can('edit_ad')
                                         <a class="btn btn-primary items-center mr-3"
-                                            href="{{ route('dashboard.ad.edit', $ad->uuid) }}"
+                                            href="{{ route('dashboard.ad-license.edit', $ad->uuid) }}"
                                             title="{{ __('admin.update', ['attribute' => '']) }}">
                                             <i data-feather="check-square" class="w-4 h-4 mr-1"></i>
                                         </a>

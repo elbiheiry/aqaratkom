@@ -28,6 +28,8 @@ Route::prefix('dashboard')->name('dashboard.')
             Route::get('ad-license/pending', [AdLicenseRequestsController::class, 'pending'])->name('ad-license-requests-pending.index');
             Route::get('ad-license/completed', [AdLicenseRequestsController::class, 'completed'])->name('ad-license-requests-completed.index');
             Route::get('ad-license/{ad}', [AdLicenseRequestsController::class, 'show'])->name('ad-license.show');
+            Route::get('ad-license/{ad}/edit', [AdLicenseRequestsController::class, 'edit'])->name('ad-license.edit');
+            Route::put('ad-license/{ad}', [AdLicenseRequestsController::class, 'update'])->name('ad-license.update');
             Route::get('ad-license/{ad}/show-invoice', [AdLicenseRequestsController::class, 'showInvoice'])->name('ad-invoice.show');
             Route::get('ad-license/{ad}/verify', [AdLicenseRequestsController::class, 'verify'])->name('ad.show-verify');
             Route::put('ad-license/{ad}/verifyAd', [AdLicenseRequestsController::class, 'verifyAd'])->name('ad.verify');
