@@ -27,7 +27,11 @@ class AdLicenseShowResource extends JsonResource
                 'is_dependable' => false,
                 'is_featured' => false,
                 'accepted_at'   => $this->formattedAcceptedDate,
-                // 'subtype'       => $this->subtype,
+                'subtype'       => [
+                    'id' => 1,
+                    'name' => 'بيع',
+                    'type' => 'sell'
+                ],
                 'instrument_number' => $this->instrument_number,
                 'advertiser_relation' => $this->advertiser_relation,
                 'is_license_request' => true,
