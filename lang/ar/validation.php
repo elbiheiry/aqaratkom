@@ -336,7 +336,8 @@ return [
         'marketer' => "مسوق",
         'company_id' => "شركة",
         'marketer_id' => "مسوق",
-        'link' => "رابط"
+        'link' => "رابط",
+        "cover" => "غلاف",
     ],
 
 ];

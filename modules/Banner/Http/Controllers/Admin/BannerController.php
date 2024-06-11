@@ -46,7 +46,8 @@ class BannerController extends Controller
             'ad_id' => null,
             'value' => $value,
             'type' => $request->get('type'),
-            'media_type'=> \str_contains($file->getMimeType(),'image') ? 'image' : 'video'
+            'media_type' => \str_contains($file->getMimeType(), 'image') ? 'image' : 'video',
+            'cover' => $request->get('type') == 'video' ? $request->file('cover')->store('', ['disk' => 'banners']) : null,
         ]);
         return \success_add('banner.index');
     }

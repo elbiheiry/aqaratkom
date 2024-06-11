@@ -17,9 +17,21 @@
                 <div class="form-group row">
                     <label for="image" class="col-md-2 col-form-label">{{ __('validation.attributes.image') }}</label>
                     <div class="col-md-10">
-                        <input class="form-control @error('image') is-invalid @enderror" type="file" accept="image/*,video/mp4"
-                            id="back_input" name="image">
+                        <input class="form-control @error('image') is-invalid @enderror" type="file"
+                            accept="image/*,video/mp4" id="back_input" name="image">
                         @error('image')
+                            <span class="invalid-feedback" role="alert">
+                                {{ $message }}
+                            </span>
+                        @enderror
+                    </div>
+                </div>
+                <div class="form-group row" id="cover-section">
+                    <label for="cover" class="col-md-2 col-form-label">{{ __('validation.attributes.cover') }}</label>
+                    <div class="col-md-10">
+                        <input class="form-control @error('image') is-invalid @enderror" type="file" accept="image/*"
+                            id="back_input" name="cover">
+                        @error('cover')
                             <span class="invalid-feedback" role="alert">
                                 {{ $message }}
                             </span>
@@ -161,6 +173,7 @@
         let companySection = document.getElementById('company-section');
         let marketerSection = document.getElementById('marketer-section');
         let linkSection = document.getElementById('link-section');
+        let coverSection = document.getElementById('cover-section');
 
         const loadSelects = (value) => {
             console.log(value);
@@ -168,6 +181,7 @@
                 adSection.classList.remove('d-none');
                 companySection.classList.add('d-none');
                 marketerSection.classList.add('d-none');
+                coverSection.classList.add('d-none');
                 return;
             }
             if (value == 'marketer') {
@@ -175,6 +189,7 @@
                 companySection.classList.add('d-none');
                 marketerSection.classList.remove('d-none');
                 linkSection.classList.add('d-none');
+                coverSection.classList.add('d-none');
                 return;
             }
             if (value == 'company') {
@@ -182,6 +197,7 @@
                 companySection.classList.remove('d-none');
                 marketerSection.classList.add('d-none');
                 linkSection.classList.add('d-none');
+                coverSection.classList.add('d-none');
                 return;
             }
             if (value == 'external_link') {
@@ -189,12 +205,22 @@
                 companySection.classList.add('d-none');
                 marketerSection.classList.add('d-none');
                 linkSection.classList.remove('d-none');
+                coverSection.classList.add('d-none');
+                return;
+            }
+            if (value == 'video') {
+                adSection.classList.add('d-none');
+                companySection.classList.add('d-none');
+                marketerSection.classList.add('d-none');
+                coverSection.classList.remove('d-none');
+                linkSection.classList.add('d-none');
                 return;
             }
             adSection.classList.add('d-none');
             companySection.classList.add('d-none');
             marketerSection.classList.add('d-none');
             linkSection.classList.add('d-none');
+            coverSection.classList.add('d-none');
         }
         @if (old('type'))
             loadSelects("{{ old('type') }}");
