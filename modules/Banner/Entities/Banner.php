@@ -24,6 +24,12 @@ class Banner extends Model
             get: fn ($value, $attributes) =>  Storage::disk("banners")->url($attributes['url']),
         );
     }
+    protected function formattedCoverUrl(): Attribute
+    {
+        return Attribute::make(
+            get: fn ($value, $attributes) =>  Storage::disk("banners")->url($attributes['cover']),
+        );
+    }
     public function ad()
     {
         return $this->belongsTo(Ad::class);
