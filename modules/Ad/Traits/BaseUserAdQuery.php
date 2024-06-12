@@ -10,8 +10,8 @@ trait BaseUserAdQuery
     public function baseUserAdQuery()
     {
         return
-            Ad::select(['estate_id', 'uuid', 'ad_licenses.type',  'accepted_at', 'price',  'status',  'instrument_number', 'advertiser_relation', 'license_number'])
-            ->join('estates', 'estates.id', '=', 'ad_licenses.estate_id')
+            Ad::select(['estate_id', 'uuid', 'ads.type',  'accepted_at', 'price',  'status',  'instrument_number', 'advertiser_relation', 'license_number'])
+            ->join('estates', 'estates.id', '=', 'ads.estate_id')
             ->with([
                 'estate' => fn ($query) => $query->select(['id', 'city_id', 'category_id', 'area', 'title', 'address', 'lat', 'long', 'bedroom']),
                 'estate.media' => fn ($query) => $query->select(['estate_id', 'url', 'storage_location', 'type', 'new_url']),
