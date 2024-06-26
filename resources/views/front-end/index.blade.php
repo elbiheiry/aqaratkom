@@ -57,28 +57,6 @@
                     </a>
                 </div>
                 <div class="col-md-6">
-
-                    <a href="{{ route('front.companies') }}">
-
-                        <div class="service">
-                            <div class="parent">
-                                <div class="right">
-                                    <div class="photo">
-                                        <img src="{{ asset('front-end/images/services/Group 44205.svg') }}">
-                                    </div>
-                                    <div class="content">
-                                        <h2>الشركات العقارية</h2>
-                                        <p>البحث عن الشركات العقارية في مدينتك</p>
-                                    </div>
-                                </div>
-                                <div class="left">
-                                    <div class="icon"><i class="fa-solid fa-chevron-left"></i></div>
-                                </div>
-                            </div>
-                        </div>
-                    </a>
-                </div>
-                <div class="col-md-6">
                     <a href="{{ route('front.aqar.index') }}?type=rent">
                         <div class="service">
                             <div class="parent">
@@ -98,91 +76,7 @@
                         </div>
                     </a>
                 </div>
-                <div class="col-md-6">
-                    <a href="{{ route('front.marketers') }}">
-                        <div class="service">
-                            <div class="parent">
-                                <div class="right">
-                                    <div class="photo">
-                                        <img src="{{ asset('front-end/images/services/Group 44325.svg') }}">
-                                    </div>
-                                    <div class="content">
-                                        <h2>المسوقون العقاريون</h2>
-                                        <p>البحث عن المسوقون العقاريون في مدينتك</p>
-                                    </div>
-                                </div>
-                                <div class="left">
-                                    <div class="icon"><i class="fa-solid fa-chevron-left"></i></div>
-                                </div>
-                            </div>
-                        </div>
-                    </a>
-                </div>
-                @auth
-                    {{--  <div class="col-md-6">
-                        @if (auth()->user()->type != 'marketer')
-                            <a href="#" data-bs-toggle="modal" data-bs-target="#marketRequest">
-                            @else
-                                <a href="{{ route('front.marketing-requests.index') }}">
-            @endif
-            <div class="service">
-                <div class="parent">
-                    <div class="right">
-                        <div class="photo">
-                            <img src="{{ asset('front-end/images/services/Group 44325.svg') }}">
-                        </div>
-                        <div class="content">
-                            <h2>طلبات التسويق</h2>
-                            <p>طلبات التسويق الخاصة بملاك العقارات</p>
-                        </div>
-                    </div>
-                    <div class="left">
-                        <div class="icon"><i class="fa-solid fa-chevron-left"></i></div>
-                    </div>
-                </div>
-            </div>
-            </a>
 
-        </div> --}}
-                @endauth
-                <!-- Modal -->
-                <div class="modal fade" id="marketRequest" tabindex="-1" aria-labelledby="exampleModalLabel"
-                    aria-hidden="true">
-                    <div class="modal-dialog modal-dialog-centered">
-                        <div class="modal-content">
-                            <div class="modal-header modal-header-marketing">
-                                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close">
-                                    <i class="fa-solid fa-xmark"></i>
-                                </button>
-                            </div>
-                            <div class="modal-body modal-marcketing text-center">
-                                <img src="{{ asset('front-end/images/Layer_x0020_1.svg') }}">
-                                <h2>عذرا</h2>
-                                <p>هذه الخدمة متاحة للمسوقين العقارين والشركات العقارية</p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                <div class="col-md-6">
-                    <a href="{{ route('front.mortgage.showForm') }}">
-                        <div class="service">
-                            <div class="parent">
-                                <div class="right">
-                                    <div class="photo">
-                                        <img src="{{ asset('front-end/images/services/Group 44752.svg') }}">
-                                    </div>
-                                    <div class="content">
-                                        <h2>التمويل العقاري</h2>
-                                        <p>قدم طلبك الأن للحصول علي تمويل عقاري</p>
-                                    </div>
-                                </div>
-                                <div class="left">
-                                    <div class="icon"><i class="fa-solid fa-chevron-left"></i></div>
-                                </div>
-                            </div>
-                        </div>
-                    </a>
-                </div>
             </div>
         </div>
     </section>
@@ -246,8 +140,7 @@
                                         <img src="{{ asset($ad->estate->images->first()->url) }}" class="photo" />
                                     </a>
                                 @else
-                                    <a href="javascript:;" data-bs-toggle="modal"
-                                        data-bs-target="#not-licensed-ad-modal">
+                                    <a href="javascript:;" data-bs-toggle="modal" data-bs-target="#not-licensed-ad-modal">
                                         <img src="{{ asset($ad->estate->images->first()->url) }}" class="photo" />
                                     </a>
                                 @endif

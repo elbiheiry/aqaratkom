@@ -214,7 +214,7 @@ class AdRequestService
             'estate.neighborhood' => fn ($query) => $query->select(['id', 'name']),
             'estate.category' => fn ($query) => $query->select(['id', 'name']),
             'owner' => fn ($query) => $query->select(['id', 'phone', 'name', 'type']),
-            'subtype:id,name'
+            // 'subtype:id,name'
         ];
     }
 

@@ -38,8 +38,7 @@ class ProfileController extends Controller
             $request->get('email')
         );
         AuthService::changeProfile($changeProfileDto);
-        if (auth()->user()->type == 'marketer')
-            auth()->user()->marketerProfile->update($request->only('advertisement_number'));
+
         return JsonResponseMessages::updated();
     }
     public function updateProfileImage(UpdateProfileImageRequest $request)
@@ -61,11 +60,5 @@ class ProfileController extends Controller
     {
         AuthService::verifyNewNumber($request->phone, $request->code);
         return JsonResponseMessages::updated();
-    }
-    public function verifyAccount(VerifyAccountRequest $request)
-    {
-        auth()->user()->update(['nationality_id' => $request->national_number]);
-        return AuthService::verifyAccount($request->national_number);
-        // return JsonResponseMessages::updated();
     }
 }

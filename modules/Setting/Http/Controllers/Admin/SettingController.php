@@ -17,6 +17,7 @@ use Modules\Setting\Http\Requests\UpdateBuyRentPriceRequest;
 use Modules\Setting\Http\Requests\UpdateContactUsRequest;
 use Modules\Setting\Http\Requests\UpdateEstateRequestPriceRequest;
 use Modules\Setting\Http\Requests\UpdateFreePackageRequest;
+use Modules\Setting\Http\Requests\UpdateInvoiceSettingRequest;
 use Modules\Setting\Services\SettingsService;
 
 class SettingController extends Controller
@@ -153,5 +154,17 @@ class SettingController extends Controller
         $settingsCollection = SettingsCollectionDTO::fromArray($request->validated());
         $this->settingsService->update('estate_request', $settingsCollection);
         return \success_update('settings-estate_request.index');
+    }
+    public function InvoiceSettings()
+    {
+        $settings = $this->settingsService->get('invoice_settings');
+        $type = "invoice_settings";
+        return view('setting::update', compact('settings', 'type'));
+    }
+    public function updateInvoice(UpdateInvoiceSettingRequest $request)
+    {
+        $settingsCollection = SettingsCollectionDTO::fromArray($request->validated());
+        $this->settingsService->update('invoice_settings', $settingsCollection);
+        return \success_update('settings-invoice_settings.index');
     }
 }

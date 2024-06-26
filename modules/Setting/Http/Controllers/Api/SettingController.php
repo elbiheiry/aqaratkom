@@ -14,22 +14,15 @@ class SettingController extends Controller
     {
         $settingsService = new SettingsService();
         $contactUsSettings = $settingsService->get('contact-us');
-        $auctionSettings = $settingsService->get('auction');
-        $estatePrice = $settingsService->get('estate_request');
         $settings = [
-            ...$contactUsSettings, ...$auctionSettings,
-            ...$estatePrice
+            ...$contactUsSettings
         ];
         $formattedSettings = [];
 
         foreach ($settings as $setting) {
-            if ($setting['key'] == 'auction_document')
-                $formattedSettings[$setting['key']] = asset($setting['value']);
-            else
-                $formattedSettings[$setting['key']] = $setting['value'];
+
+            $formattedSettings[$setting['key']] = $setting['value'];
         }
-        $formattedSettings['indicators'] = 'https://www.aqarsas.com/indicators';
-        $formattedSettings['show_companies'] = true;
         // $formattedSettings['indicators'] = '';
         return response()->json($formattedSettings);
     }

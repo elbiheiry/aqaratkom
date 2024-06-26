@@ -40,28 +40,11 @@ class AuthDatabaseSeeder extends Seeder
             'phone_verified_at' => now(),
             'name' => 'Customer',
             'type' => 'customer',
-            'phone' => '+966512345678',
+            'phone' => '+201112345678',
             'mobile_token' => Str::random(150),
             'uuid' => Str::uuid(),
             'remember_token' => Str::random(10),
         ]);
         $customer->assignRole('customer');
-
-        $marketer = User::create([
-            'name' => 'Marketer',
-            'phone' => "+966541515223",
-            'email' => 'marketer@email.com',
-            'email_verified_at' => now(),
-            'type' => 'marketer',
-            'password' => Hash::make('12345678'), // password
-            'mobile_token' => Str::random(150),
-            'uuid' => Str::uuid(),
-            'remember_token' => Str::random(10),
-        ]);
-        $marketer->assignRole('marketer');
-        $marketer->marketerProfile()->update([
-            'whatsapp_number' => '+966512345678',
-            'advertisement_number' => '######'
-        ]);
     }
 }

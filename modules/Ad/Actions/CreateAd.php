@@ -20,12 +20,10 @@ class CreateAd
         $owner = $adDto->getOwner();
         $estateService = new EstateService();
         $userID = null;
-        if ($owner->isCompanyBranch()) {
-            $userID = $owner->main_account_id;
-        }
-        if (auth()->user()->free_ads == 0) {
-            SubscriptionService::checkHasActiveSubscription($userID);
-        }
+
+        // if (auth()->user()->free_ads == 0) {
+        //     SubscriptionService::checkHasActiveSubscription($userID);
+        // }
         $estate = $estateService->createOrUpdate($estateDto);
         $adDto->setEstateID($estate->id);
         $ad = Ad::create(
@@ -33,18 +31,11 @@ class CreateAd
                 // 'is_dependable' => true,
                 'accepted_at' => now(),
                 'status' => 'approved',
-                'is_licensed' => true,
-                'is_request' => false,
                 // 'is_license_request' => $is_license_request == true ? 1 : 0,
                 ...$adDto->toArray()
             ]
         );
-        if ($owner->isCompanyBranch()) {
-            DB::table('company_branch_ads')->insert([
-                'company_branch_id' => $owner->id,
-                'ad_id' => $ad->id
-            ]);
-        }
+
         // $ad->status = 'pending';
         $ad->views = 0;
         if ($owner->free_ads != 0) {
@@ -52,14 +43,14 @@ class CreateAd
             $owner->save();
             return $ad;
         }
-        $activeSubscription = SubscriptionService::getActiveSubscription($userID);
-        $allowedFeatureTypes = [
-            PackageFeatureTypeEnum::UnlimitedNormalAds,
-            PackageFeatureTypeEnum::NormalAds,
-        ];
-        $feature = $activeSubscription->searchInMultipleFeature($allowedFeatureTypes);
-        $handler = new IncrementFeatureUsageHandler();
-        $handler->handle($feature, $ad);
+        // $activeSubscription = SubscriptionService::getActiveSubscription($userID);
+        // $allowedFeatureTypes = [
+        //     PackageFeatureTypeEnum::UnlimitedNormalAds,
+        //     PackageFeatureTypeEnum::NormalAds,
+        // ];
+        // $feature = $activeSubscription->searchInMultipleFeature($allowedFeatureTypes);
+        // $handler = new IncrementFeatureUsageHandler();
+        // $handler->handle($feature, $ad);
         event(new AdminNotification(__('messages.new_ad_is_added', ['name' => $adDto->getOwner()->name])));
 
 

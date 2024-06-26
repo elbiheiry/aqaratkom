@@ -16,14 +16,8 @@ class GetAdStatistics
      */
     public function handle(): AdStatisticsDto
     {
-        $licensedAdsCount = Ad::licensed()->count();
-        $licensedRequestCount = AdLicense::count();
-        $AdMarketingCount = Ad::adMarketing()->count();
         $adsCount = Ad::status('approved')->count(['id']);
         return new AdStatisticsDto(
-            $licensedAdsCount,
-            $licensedRequestCount,
-            $AdMarketingCount,
             $adsCount
         );
     }

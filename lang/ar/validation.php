@@ -332,6 +332,12 @@ return [
         'building_number' => 'رقم المبنى',
         'additional_number' => 'رقم إضافي',
         'postal_number' => 'الرمز البريدي',
+        'company' => "شركة",
+        'marketer' => "مسوق",
+        'company_id' => "شركة",
+        'marketer_id' => "مسوق",
+        'link' => "رابط",
+        "cover" => "غلاف",
     ],
 
 ];

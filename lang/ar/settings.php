@@ -32,4 +32,5 @@ return [
     'rent_price' => "سعر اعلانات الايجار",
     "buy_price" => "سعر اعلانات البيع",
     'estate_request_price' => "سعر طلبات العقار",
+    'tax_number' => "الرقم الضريبي"
 ];

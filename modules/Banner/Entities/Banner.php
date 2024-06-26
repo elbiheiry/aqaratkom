@@ -12,7 +12,7 @@ class Banner extends Model
 {
     use HasFactory;
 
-    protected $fillable = ['ad_id', 'url'];
+    protected $fillable = ['ad_id', 'url', 'type', 'value', 'media_type', 'cover'];
     /**
      * Get the icon url.
      *
@@ -22,6 +22,12 @@ class Banner extends Model
     {
         return Attribute::make(
             get: fn ($value, $attributes) =>  Storage::disk("banners")->url($attributes['url']),
+        );
+    }
+    protected function formattedCoverUrl(): Attribute
+    {
+        return Attribute::make(
+            get: fn ($value, $attributes) =>  Storage::disk("banners")->url($attributes['cover']),
         );
     }
     public function ad()

@@ -3,6 +3,7 @@
 namespace Modules\Banner\Http\Requests;
 
 use Illuminate\Foundation\Http\FormRequest;
+use Illuminate\Validation\Rule;
 
 class StoreBannerRequest extends FormRequest
 {
@@ -25,7 +26,11 @@ class StoreBannerRequest extends FormRequest
     {
         return [
             'image' => 'required|file|mimes:jpg,png,jpeg,mp4|max:30720',
-            'ad_id' => 'required|numeric|exists:ads,id'
+            'type' => 'required|string',
+            'ad_id' => [Rule::requiredIf($this->get('type') == 'ad')],
+            'marketer_id' => [Rule::requiredIf($this->get('type') == 'marketer')],
+            'company_id' => [Rule::requiredIf($this->get('type') == 'company')],
+            'link' => [Rule::requiredIf($this->get('type') == 'external_link'),'nullable','url'],
         ];
     }
     /**

@@ -9,17 +9,11 @@ class AdDto
 {
 
     private int $estateID;
-    private ?string $instrumentNumber = null;
-    private string $advertiserRelation;
-    private ?string $licenseNumber = null;
-    private ?string $buildingNumber = null;
-    private ?string $additionalNumber = null;
-    private ?string $postalNumber = null;
+
     private int $categoryID;
     private ?float $area;
     private ?int $adTypeID = null;
-    private ?array $ownershipData = null;
-    private ?string $nationalityNumber = null;
+
     private ?string $userPrice = null;
     public function __construct(
         private string $type,
@@ -42,35 +36,11 @@ class AdDto
             'type'              => $this->type,
             // 'ad_type_id'        => $this->adTypeID,
             'estate_id'         => $this->estateID,
-            "instrument_number" => $this->instrumentNumber,
-            "advertiser_relation" => $this->advertiserRelation,
+
             // 'license_number' => $this->licenseNumber,
         ];
-        if ($this->owner->type == 'company_branch') {
-            $data['owner_name'] = $this->owner->mainAccount->name;
-            $data['user_id'] = $this->owner->mainAccount->id;
-        }
-        if ($this->nationalityNumber)
-            $data['nationality_id'] = $this->nationalityNumber;
-        if (\strpos(\request()->url(), 'license-ad-request') !== false || \strpos(\request()->url(), 'ad-market') !== false) {
-            $data['license_number'] = null;
-            $this->licenseNumber = null;
-        }
-        if ($this->buildingNumber) {
-            $data['building_number'] = $this->buildingNumber;
-        }
-        if ($this->additionalNumber) {
-            $data['additional_number'] = $this->additionalNumber;
-        }
-        if ($this->postalNumber) {
-            $data['postal_number'] = $this->postalNumber;
-        }
-        if ($this->licenseNumber) {
-            $data['license_number'] = $this->licenseNumber;
-        }
-        if ($this->ownershipData) {
-            $data['ownership_data'] = json_encode($this->ownershipData);
-        }
+
+
         // $categoryID = request()->get('estate')['category'];
 
         if ($this->type == 'sell' && $this->isPriceMeters()) {
@@ -113,21 +83,7 @@ class AdDto
 
         return $this;
     }
-    public function setInstrumentNumber(string $instrumentNumber): self
-    {
-        $this->instrumentNumber = $instrumentNumber;
-        return $this;
-    }
-    public function setAdvertiserRelation(string $advertiserRelation): self
-    {
-        $this->advertiserRelation = $advertiserRelation;
-        return $this;
-    }
-    public function setLicenseNumber(string $licenseNumber): self
-    {
-        $this->licenseNumber = $licenseNumber;
-        return $this;
-    }
+
     public function setArea(?float $area): self
     {
         $this->area = $area;
@@ -149,30 +105,5 @@ class AdDto
             ->where('id', $this->categoryID)
             ->where('is_price_per_meter', true)
             ->exists();
-    }
-    public function setBuildingNumber(string $buildingNumber)
-    {
-        $this->buildingNumber = $buildingNumber;
-        return $this;
-    }
-    public function setAdditionalNumber(string $additionalNumber)
-    {
-        $this->additionalNumber = $additionalNumber;
-        return $this;
-    }
-    public function setPostalNumber(string $postalNumber)
-    {
-        $this->postalNumber = $postalNumber;
-        return $this;
-    }
-    public function setNationalityNumber(string $nationalityNumber): self
-    {
-        $this->nationalityNumber = $nationalityNumber;
-        return $this;
-    }
-    public function setOwnerShipData(array $data)
-    {
-        $this->ownershipData = $data;
-        return $this;
     }
 }

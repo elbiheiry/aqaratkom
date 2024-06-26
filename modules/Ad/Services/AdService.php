@@ -22,6 +22,7 @@ use Modules\Ad\Traits\BaseUserAdQuery;
 use Modules\Ad\Traits\FeaturedUserAds;
 use Modules\Ad\Transformers\AdClusterResource;
 use Modules\Ad\Transformers\AdsResource;
+use Modules\AdLicense\Entities\AdLicense;
 use Modules\AdLicense\Services\AdLicenseService;
 use Modules\Coupon\Entities\Coupon;
 use Modules\Coupon\Services\CouponService;
@@ -78,46 +79,9 @@ class AdService
         return $ad;
     }
 
-    public function createOrUpdateAdMarket(AdDto $adDto, EstateDto $estateDto, ?Ad $ad = null): ?Ad
-    {
-        DB::transaction(function () use (&$ad, $estateDto, $adDto) {
-            $estateService = new EstateService();
-            if (is_null($ad)) {
-                SubscriptionService::checkHasActiveSubscription();
-                $activeSubscription = SubscriptionService::getActiveSubscription();
-                $feature = $activeSubscription->getFeature(PackageFeatureTypeEnum::MarketingAdByMarketer);
-                $handler = new IncrementFeatureUsageHandler();
-                $estate = $estateService->createOrUpdate($estateDto);
-                $adDto->setEstateID($estate->id);
-                $ad = Ad::create(
-                    [
-                        // 'is_dependable' => true,
-                        'accepted_at' => now(),
-                        'status' => 'approved',
-                        'is_request' => 1,
-                        ...$adDto->toArray()
-                    ]
-                );
-                // $ad->status = 'pending';
-                $ad->views = 0;
-                $handler->handle($feature, $ad);
-                // $ad->accepted_at = null;
-            } else {
-                $estate = $estateService->createOrUpdate($estateDto, $ad->estate);
-                $adDto->setEstateID($estate->id);
-                $ad->update([
-                    ...$adDto->toArray(),
-                    // 'status' => 'pending',
-                    // 'accepted_at' => null,
-                ]);
-            }
-        });
-        $this->loadRelations($ad);
-        return $ad;
-    }
     public function getMapAds()
     {
-        $query = Ad::select(['estate_id', 'uuid', 'ads.type', 'views', 'accepted_at', 'price', 'user_id', 'is_dependable', 'is_featured', 'ad_type_id', 'instrument_number', 'advertiser_relation', 'is_request', 'is_licensed', 'status'])
+        $query = Ad::select(['estate_id', 'uuid', 'ads.type', 'views', 'accepted_at', 'price', 'user_id', 'is_dependable', 'is_featured', 'ad_type_id',    'status'])
             ->join('estates', 'estates.id', '=', 'ads.estate_id')
             ->with([
                 'estate' => fn ($query) => $query->select(['id', 'city_id', 'category_id', 'area', 'title', 'address', 'lat', 'long', 'bedroom']),
@@ -127,20 +91,8 @@ class AdService
                 'owner' => fn ($query) => $query->select(['id', 'phone', 'name', 'phone', 'type']),
             ])
             ->where('status', AdStatusEnum::APPROVED)
+            // ->where( true)
 
-            ->where(function ($query) {
-                $query->where(function ($query) {
-                    $query->where('is_request', 0)
-                        ->where('is_licensed', false);
-                })->orWhere(function ($query) {
-                    $query->where('is_request', 0)
-                        ->where('is_licensed', true)
-                        ->whereNotNull('license_number');
-                });
-            })
-            // ->where('is_licensed', true)
-
-            ->orderByDesc('ads.is_licensed')
             ->orderByDesc('ads.is_featured');
 
         $center = request()->get('center');
@@ -167,15 +119,13 @@ class AdService
                 Price::class,
                 Recent::class,
                 Map::class,
-                CompanyFilter::class,
-                MarketerFilter::class,
             ])
             ->thenReturn()
             ->orderByDesc('ads.accepted_at');
     }
     public function getAll()
     {
-        $query = Ad::select(['estate_id', 'uuid', 'ads.type', 'views', 'accepted_at', 'price', 'user_id', 'is_dependable', 'is_featured', 'ad_type_id', 'instrument_number', 'advertiser_relation', 'is_request', 'is_licensed', 'status'])
+        $query = Ad::select(['estate_id', 'uuid', 'ads.type', 'views', 'accepted_at', 'price', 'user_id', 'is_dependable', 'is_featured', 'ad_type_id',    'status'])
             ->join('estates', 'estates.id', '=', 'ads.estate_id')
             ->with([
                 'estate' => fn ($query) => $query->select(['id', 'city_id', 'category_id', 'area', 'title', 'address', 'lat', 'long', 'bedroom']),
@@ -186,20 +136,7 @@ class AdService
             ])
             ->where('status', AdStatusEnum::APPROVED)
 
-            ->where(function ($query) {
-                $query->where(function ($query) {
-                    $query->where('is_request', 0)
-                        ->where('is_licensed', false);
-                })->orWhere(function ($query) {
-                    $query->where('is_request', 0)
-                        ->where('is_licensed', true)
-                        ->whereNotNull('license_number');
-                });
-            })
-            // ->where('is_licensed', true)
-
-            ->orderByDesc('ads.is_featured')
-            ->orderByDesc('ads.is_licensed');
+            ->orderByDesc('ads.is_featured');
         if (request()->has('center') && request()->has('second_point')) {
             $center = request()->get('center');
             $lat = $center['lat'];
@@ -225,15 +162,13 @@ class AdService
                 Price::class,
                 Recent::class,
                 Map::class,
-                CompanyFilter::class,
-                MarketerFilter::class,
             ])
             ->thenReturn()
             ->orderByDesc('ads.accepted_at');
     }
     public function getFeatured()
     {
-        $query = Ad::select(['estate_id', 'uuid', 'ads.type', 'views', 'accepted_at', 'price', 'user_id', 'is_dependable', 'is_featured', 'ad_type_id', 'instrument_number', 'advertiser_relation', 'is_request', 'is_licensed', 'status'])
+        $query = Ad::select(['estate_id', 'uuid', 'ads.type', 'views', 'accepted_at', 'price', 'user_id', 'is_dependable', 'is_featured', 'ad_type_id',    'status'])
             ->join('estates', 'estates.id', '=', 'ads.estate_id')
             ->with([
                 'estate' => fn ($query) => $query->select(['id', 'city_id', 'category_id', 'area', 'title', 'address', 'lat', 'long', 'bedroom']),
@@ -243,70 +178,9 @@ class AdService
                 'owner' => fn ($query) => $query->select(['id', 'phone', 'name', 'phone', 'type']),
             ])
             ->where('status', AdStatusEnum::APPROVED)
-
-            ->where(function ($query) {
-                $query->where(function ($query) {
-                    $query->where('is_request', 0)
-                        ->where('is_licensed', false);
-                })->orWhere(function ($query) {
-                    $query->where('is_request', 0)
-                        ->where('is_licensed', true)
-                        ->whereNotNull('license_number');
-                });
-            })
-            // ->where('is_licensed', true)
+            // ->where( true)
             ->where('is_featured', true)
-            ->orderByDesc('ads.is_licensed')
-            ->orderByDesc('ads.is_featured');
-        if (request()->has('center') && request()->has('second_point')) {
-            $center = request()->get('center');
-            $lat = $center['lat'];
-            $long = $center['long'];
-            $query->selectRaw("ACOS(SIN(RADIANS(lat))*SIN(RADIANS($lat))+COS(RADIANS(lat))*COS(RADIANS($lat))*COS(RADIANS(estates.long)-RADIANS($long)))*6380 as distance")
-                ->orderBy('distance');
-        }
-        return app(Pipeline::class)
-            ->send($query)
-            ->through([
-                Age::class,
-                Area::class,
-                Bedroom::class,
-                Category::class,
-                City::class,
-                Furniture::class,
-                Neighborhood::class,
-                Prices::class,
-                Type::class,
-                Search::class,
-                SortAge::class,
-                SortArea::class,
-                Price::class,
-                Recent::class,
-                Map::class,
-                CompanyFilter::class,
-                MarketerFilter::class,
-            ])
-            ->thenReturn()
-            ->orderByDesc('ads.accepted_at');
-    }
 
-    /**
-     * return ad marketing requests
-     *
-     */
-    public function getAllAdMarketing()
-    {
-        $query = Ad::select(['estate_id', 'uuid', 'ads.type', 'views', 'accepted_at', 'price', 'user_id', 'is_dependable', 'is_featured', 'ad_type_id', 'instrument_number', 'advertiser_relation', 'is_request', 'is_licensed'])
-            ->join('estates', 'estates.id', '=', 'ads.estate_id')
-            ->with([
-                'estate' => fn ($query) => $query->select(['id', 'city_id', 'category_id', 'area', 'title', 'address', 'lat', 'long', 'bedroom']),
-                'estate.images' => fn ($query) => $query->select(['estate_id', 'url', 'storage_location', 'type', 'new_url']),
-                'estate.category' => fn ($query) => $query->select(['id', 'name']),
-                'estate.city' => fn ($query) => $query->select(['id', 'name']),
-                'owner' => fn ($query) => $query->select(['id', 'phone', 'name', 'phone', 'type']),
-            ])
-            ->where('status', AdStatusEnum::APPROVED)
-            ->where('is_request', 1)
             ->orderByDesc('ads.is_featured');
         if (request()->has('center') && request()->has('second_point')) {
             $center = request()->get('center');
@@ -333,8 +207,6 @@ class AdService
                 Price::class,
                 Recent::class,
                 Map::class,
-                // CompanyFilter::class,
-                // MarketerFilter::class,
             ])
             ->thenReturn()
             ->orderByDesc('ads.accepted_at');
@@ -360,11 +232,11 @@ class AdService
     public  function getAdminAll()
     {
         return app(Pipeline::class)
-            ->send(Ad::select(['estate_id', 'uuid', 'ads.type', 'views', 'accepted_at', 'price', 'status', 'owner_name', 'owner_phone', 'instrument_number', 'license_number', 'advertiser_relation', 'is_licensed', 'user_id'])
+            ->send(Ad::select(['estate_id', 'uuid', 'ads.type', 'views', 'accepted_at', 'price', 'status', 'owner_name', 'owner_phone', 'user_id'])
                 ->join('estates', 'estates.id', '=', 'ads.estate_id')
-                ->where('is_request', 0)
+                ->where(0)
                 ->where('is_license_request', false)
-                ->where('is_licensed', true)
+                ->where(true)
                 ->with([
                     'estate' => fn ($query) => $query->select(['id',  'title', 'city_id', 'category_id']),
                     'estate.city' => fn ($query) => $query->select(['id', 'name']),
@@ -377,73 +249,9 @@ class AdService
                 Type::class,
             ])
             ->thenReturn()
-            ->orderBy('ads.created_at', 'DESC');
-    }
-    public  function getUnlicensedAdminAll()
-    {
-        return app(Pipeline::class)
-            ->send(Ad::select(['estate_id', 'uuid', 'ads.type', 'views', 'accepted_at', 'price', 'status', 'owner_name', 'owner_phone', 'instrument_number', 'license_number', 'advertiser_relation', 'is_licensed', 'user_id'])
-                ->join('estates', 'estates.id', '=', 'ads.estate_id')
-                ->where('is_request', 0)
-                ->where('is_license_request', false)
-                ->where('is_licensed', false)
-                ->with([
-                    'estate' => fn ($query) => $query->select(['id',  'title', 'city_id', 'category_id']),
-                    'estate.city' => fn ($query) => $query->select(['id', 'name']),
-                    'estate.category' => fn ($query) => $query->select(['id', 'name']),
-                    'owner' => fn ($query) => $query->select(['id', 'type'])
-                ]))
-            ->through([
-                City::class,
-                Search::class,
-                Type::class,
-            ])
-            ->thenReturn()
-            ->orderBy('ads.created_at', 'DESC');
-    }
-    public  function getAdminLicenseRequestsAll(bool $isCompleted)
-    {
-        return app(Pipeline::class)
-            ->send(Ad::select(['estate_id', 'uuid', 'ads.type', 'views', 'accepted_at', 'price', 'status', 'owner_name', 'owner_phone', 'instrument_number', 'license_number', 'advertiser_relation', 'is_licensed', 'user_id'])
-                ->join('estates', 'estates.id', '=', 'ads.estate_id')
-                // ->where('is_request', 0)
-                ->where('is_license_request', true)
-                ->where('is_licensed', $isCompleted)
-                ->with([
-                    'estate' => fn ($query) => $query->select(['id',  'title', 'city_id', 'category_id']),
-                    'estate.city' => fn ($query) => $query->select(['id', 'name']),
-                    'estate.category' => fn ($query) => $query->select(['id', 'name']),
-                    'owner' => fn ($query) => $query->select(['id', 'type'])
-                ]))
-            ->through([
-                City::class,
-                Search::class,
-                Type::class,
-            ])
-            ->thenReturn()
-
             ->orderBy('ads.created_at', 'DESC');
     }
 
-    public  function getAdminAllMarketing()
-    {
-        return app(Pipeline::class)
-            ->send(Ad::select(['estate_id', 'uuid', 'ads.type', 'views', 'accepted_at', 'price', 'status', 'owner_name', 'owner_phone', 'instrument_number', 'advertiser_relation', 'is_request'])
-                ->join('estates', 'estates.id', '=', 'ads.estate_id')
-                ->where('is_request', 1)
-                ->with([
-                    'estate' => fn ($query) => $query->select(['id',  'title', 'city_id', 'category_id']),
-                    'estate.city' => fn ($query) => $query->select(['id', 'name']),
-                    'estate.category' => fn ($query) => $query->select(['id', 'name'])
-                ]))
-            ->through([
-                City::class,
-                Search::class,
-                Type::class,
-            ])
-            ->thenReturn()
-            ->orderBy('ads.created_at', 'DESC');
-    }
 
     public function getUserBaseFilters()
     {
@@ -476,88 +284,6 @@ class AdService
             ->thenReturn()
             ->paginate(15);
     }
-    public function getCompanyBranchAds(int $companyBranchID, string $status)
-    {
-        return app(Pipeline::class)
-            ->send(
-                $this->baseUserAdQuery()
-                    ->join('company_branch_ads', 'company_branch_ads.ad_id', '=', 'ads.id')
-                    ->where('company_branch_ads.company_branch_id', $companyBranchID)
-                    ->normalAd()
-                    ->status($status)
-                    ->orderByDesc('ads.id')
-            )
-            ->through($this->getUserBaseFilters())
-            ->thenReturn()
-            ->paginate(15);
-    }
-
-    public function getUserUnlicensedAds(int $userID)
-    {
-        return app(Pipeline::class)
-            ->send(
-                Ad::select(['estate_id', 'uuid', 'ads.type', 'views', 'accepted_at', 'price', 'is_dependable', 'is_featured', 'status', 'ad_type_id', 'instrument_number', 'advertiser_relation', 'is_license_request', 'license_number', 'owner_name'])
-                    ->join('estates', 'estates.id', '=', 'ads.estate_id')
-                    ->with([
-                        'estate' => fn ($query) => $query->select(['id', 'city_id', 'category_id', 'area', 'title', 'address', 'lat', 'long', 'bedroom']),
-                        'estate.media' => fn ($query) => $query->select(['estate_id', 'url', 'storage_location', 'type', 'new_url']),
-                        'estate.category' => fn ($query) => $query->select(['id', 'name']),
-                        'estate.city' => fn ($query) => $query->select(['id', 'name']),
-                        'subtype:id,name'
-                    ])
-                    ->where([
-                        ['license_number', null],
-                        ['is_license_request', 0],
-                        ['is_licensed', 0],
-                        ['user_id', $userID]
-                    ])
-                    ->orderByDesc('ads.id')
-            )
-            ->through([
-                Age::class,
-                Area::class,
-                Bedroom::class,
-                Category::class,
-                Furniture::class,
-                Prices::class,
-                Type::class,
-            ])
-            ->thenReturn()
-            ->paginate(15);
-    }
-
-
-    public function getUserLicenseAdRequests(int $userID, string $status)
-    {
-        return (new AdLicenseService)->getUserLicense($userID, $status);
-    }
-    public function getCompanyBranchLicenseAdRequests(int $branchID, string $status)
-    {
-        return (new AdLicenseService)->getCompanyBranchLicense($branchID, $status);
-    }
-    public function getUserLicensedAds(int $userID, string $status)
-    {
-        return  $this->baseUserAdQuery()
-            ->normalAd()
-            ->owner($userID)
-            ->licenseStatus($status)
-            ->status('approved')
-            ->orderByDesc('ads.id')->paginate(15);
-    }
-    public function getUserAdMarketing(int $userID, string $status)
-    {
-        return app(Pipeline::class)
-            ->send(
-                $this->baseUserAdQuery()
-                    ->where('is_request', 1)
-                    ->owner($userID)
-                    ->status($status)
-                    ->orderByDesc('ads.id')
-            )
-            ->through($this->getUserBaseFilters())
-            ->thenReturn()
-            ->paginate(15);
-    }
     public function getRelations()
     {
         return [
@@ -573,6 +299,7 @@ class AdService
             'subtype:id,name'
         ];
     }
+
     public function loadRelations(Ad &$ad)
     {
         $ad->load($this->getRelations());
@@ -595,6 +322,7 @@ class AdService
     {
         \abort_if($ad->user_id != auth()->id(), 404);
     }
+
     public function accept(Ad $ad)
     {
         $this->updateStatus($ad, 'approved');
@@ -705,11 +433,11 @@ class AdService
 
             ->where(function ($query) {
                 $query->where(function ($query) {
-                    $query->where('is_request', 0)
-                        ->where('is_licensed', false);
+                    $query->where(0)
+                        ->where(false);
                 })->orWhere(function ($query) {
-                    $query->where('is_request', 0)
-                        ->where('is_licensed', true)
+                    $query->where(0)
+                        ->where(true)
                         ->whereNotNull('license_number');
                 });
             });
@@ -747,7 +475,7 @@ class AdService
         $formattedLessThanFor = substr(str_repeat(', ?', count($lessThanFour)), 2);
 
         $cloneQuery = $cloneQuery
-            ->select(['estate_id', 'uuid', 'ads.type', 'views', 'accepted_at', 'price', 'user_id', 'is_dependable', 'is_featured', 'ad_type_id', 'instrument_number', 'advertiser_relation', 'is_request', 'is_licensed', 'status'])
+            ->select(['estate_id', 'uuid', 'ads.type', 'views', 'accepted_at', 'price', 'user_id', 'is_dependable', 'is_featured', 'ad_type_id',    'status'])
             // ->selectRaw("ACOS(SIN(RADIANS(lat))*SIN(RADIANS($lat))+COS(RADIANS(lat))*COS(RADIANS($lat))*COS(RADIANS(estates.long)-RADIANS($long)))*6380 as distance")
             ->with([
                 'estate' => fn ($query) => $query->select(['id', 'city_id', 'category_id', 'area', 'title', 'address', 'lat', 'long', 'bedroom']),
@@ -756,7 +484,7 @@ class AdService
                 'estate.city' => fn ($query) => $query->select(['id', 'name']),
                 'owner' => fn ($query) => $query->select(['id', 'phone', 'name', 'phone', 'type']),
             ])
-            ->orderByDesc('ads.is_licensed')
+
             ->orderByDesc('ads.is_featured');
         $countLevels = strlen($repeatedString);
         if (count($lessThanFour) && $countLevels < 7) {

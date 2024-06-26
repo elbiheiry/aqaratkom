@@ -213,6 +213,12 @@
             <div id="n_200000">
                 <span>{{ $settings['contact-us']['phone']['value'] }}</span>
             </div>
+            <div id="company-mobile-number">
+                <span> : الرقم الضريبي</span>
+            </div>
+            <div id="n_200000">
+                <span>{{ $settings['invoice_settings']['tax_number']['value'] }}</span>
+            </div>
         </div>
     </div>
 </body>

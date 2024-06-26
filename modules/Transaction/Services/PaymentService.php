@@ -2,9 +2,11 @@
 
 namespace Modules\Transaction\Services;
 
+use App\Mail\SendInvoice;
 use Faker\Provider\ar_EG\Payment;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Http;
+use Illuminate\Support\Facades\Mail;
 use Modules\Transaction\DTO\PaymentDTO;
 use Modules\Transaction\Entities\Transaction;
 use Illuminate\Support\Str;
@@ -142,6 +144,10 @@ class PaymentService
                     'Id' => $id,
                 ]),
             ]);
+            if ($transaction->user) {
+                Mail::to($transaction->user->email)
+                    ->send((new SendInvoice($transaction->uuid))->onQueue('invoices'));
+            }
             if ($isPaid) {
 
                 $handler = BasePaymentHandler::make($transaction->service_type);

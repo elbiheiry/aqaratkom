@@ -29,22 +29,15 @@ class AdsResource extends JsonResource
             'accepted_at' => $this->formattedAcceptedDate,
             'link' => $this->shareLink,
             'web_link' => route('front.aqar.show', ['ad' => $this->uuid]),
-            'is_marketing_request' => $this->is_request,
+
             'estate' => new EstateResource($this->estate),
-            'meter_price' => ceil($this->price / $this->estate->area),
-            'is_licensed' => (bool)$this->is_licensed,
         ];
-        if ($this->is_request) {
-            $data = \array_merge($data, [
-                'owner_name'    => '',
-                'phone'         => '',
-            ]);
-        } else {
-            $data = \array_merge($data, [
-                'owner_name'    => is_null($this->owner) ? $this->owner_name : \get_owner_name($this->owner),
-                'phone'         => is_null($this->owner) ? $this->owner_phone : get_contact_number($this->owner),
-            ]);
-        }
+
+        $data = \array_merge($data, [
+            'owner_name'    => is_null($this->owner) ? $this->owner_name : \get_owner_name($this->owner),
+            'phone'         => is_null($this->owner) ? $this->owner_phone : get_contact_number($this->owner),
+        ]);
+
         return $data;
     }
 }
