@@ -51,6 +51,8 @@ class AuthService
             $data = $request->all();
             $user = User::create($data);
             $user->phone_verified_at = now();
+            $user->type = "customer";
+            $user->profile = 'default/profile.png';
             $user->save();
             return $user;
         });

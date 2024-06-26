@@ -35,7 +35,7 @@ class ChangePhoneRequest extends FormRequest
      */
     protected function prepareForValidation()
     {
-        str_contains($this->phone, '+966') ?: $this->phone = '+966' . $this->phone;
+        str_contains($this->phone, '+20') ?: $this->phone = '+20' . $this->phone;
         $this->merge(['phone' => $this->phone]);
     }
 }

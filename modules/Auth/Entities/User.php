@@ -71,36 +71,17 @@ class User extends Authenticatable
         'email_verified_at' => 'datetime',
     ];
 
-
-
-
     public static function boot()
     {
         parent::boot();
-
         static::creating(function ($model) {
             $model->uuid = Str::uuid();
         });
-
         static::created(function ($model) {
             // Assign role & profile
             switch ($model->type) {
-                case 'company':
-                    $model->assignRole('company');
-                    break;
-
-                case 'marketer':
-                    $model->assignRole('marketer');
-                    break;
-
                 case 'customer':
                     $model->assignRole('customer');
-                    break;
-                case 'owner':
-                    $model->assignRole('owner');
-                    break;
-                case 'company_branch':
-                    $model->assignRole('company_branch');
                     break;
             }
         });
@@ -113,22 +94,6 @@ class User extends Authenticatable
     public function getRouteKeyName()
     {
         return 'uuid';
-    }
-    /**
-     * Get the marketer profile associated with the user.
-     */
-    public function marketerProfile()
-    {
-        str_replace(' ', '-', $this->name);
-        return $this->hasOne(MarketerProfile::class, 'user_id');
-    }
-
-    /**
-     * Get the company profile associated with the user.
-     */
-    public function companyProfile()
-    {
-        return $this->hasOne(CompanyProfile::class, 'user_id');
     }
 
     /**
@@ -150,15 +115,6 @@ class User extends Authenticatable
             ->latest()->first();
     }
 
-    /**
-     * Get user bids.
-     */
-    public function bids()
-    {
-        return $this->hasMany(Bid::class);
-    }
-
-
     public function favoriteAds()
     {
         return $this->morphedByMany(Ad::class, 'favoritable', 'favorites');
@@ -166,10 +122,6 @@ class User extends Authenticatable
     public function favoriteCompanies()
     {
         return $this->morphedByMany(CompanyProfile::class, 'favoritable', 'favorites');
-    }
-    public function favoriteAuctions()
-    {
-        return $this->morphedByMany(Auction::class, 'favoritable', 'favorites');
     }
     /**
      * Get the background url.
@@ -201,22 +153,7 @@ class User extends Authenticatable
     {
         return $this->notifications()->latest()->limit(5);
     }
-    public function companyBranches()
-    {
-        return $this->hasMany(User::class, 'main_account_id');
-    }
-    public function mainAccount()
-    {
-        return $this->belongsTo(User::class, 'main_account_id');
-    }
-    public function isCompanyBranch()
-    {
-        return $this->type === 'company_branch';
-    }
-    public function ownerProfile()
-    {
-        return $this->hasOne(OwnerProfile::class);
-    }
+
     public function scopeSearchFilter(Builder $builder, ?string $search = null)
     {
         if ($search) {

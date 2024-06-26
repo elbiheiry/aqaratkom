@@ -38,8 +38,4 @@ class AuthenticatedTokenController extends Controller
         auth()->user()->delete();
         return JsonResponseMessages::deleted();
     }
-    public function loginByNafath(NafathLoginRequest $request)
-    {
-        return AuthService::loginByNafath($request);
-    }
 }
