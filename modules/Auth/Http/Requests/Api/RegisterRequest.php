@@ -26,13 +26,6 @@ class RegisterRequest extends FormRequest
                 'min:3',
                 'max:120',
             ],
-            'email' =>
-            [
-                'required',
-                'email',
-                'unique:users,email'
-            ],
-
             'phone' =>
             [
                 'required',
@@ -54,11 +47,7 @@ class RegisterRequest extends FormRequest
                 // ->symbols()
                 // ->uncompromised()
             ],
-            'type' => [
-                'required',
-                'string',
-                'in:marketer,customer,owner,company'
-            ],
+
 
             'otp' => [
                 'required',
@@ -70,90 +59,6 @@ class RegisterRequest extends FormRequest
                 'string',
                 'min:8',
                 'max:200',
-            ],
-            'profile' => [
-                'nullable',
-                'image',
-                'max:2048',
-            ],
-            'advertisement_number' => [
-                // 'required_if:type,marketer',
-                Rule::requiredIf(function () {
-                    return $this->type == 'marketer' ;
-                    // || $this->type == 'company';
-                }),
-                Rule::when(function () {
-                    return $this->type == 'marketer';
-                }, function () {
-                    return [
-                        'regex:/^(11)\d{8,20}$/'
-                    ];
-                }),
-                Rule::when(function () {
-                    return $this->type == 'company';
-                }, function () {
-                    return [
-                        'regex:/^(12)\d{8,20}$/'
-                    ];
-                }),
-                'string',
-                'min:3',
-                'max:120',
-            ],
-            'advertisement_type' => 'nullable|string|in:mediator,advertiser,marketer',
-            // 'city_id' => [
-            //     Rule::requiredIf(function () {
-            //         return $this->type == 'marketer' || $this->type == 'company';
-            //     }),
-            //     'nullable',
-            //     'numeric',
-            //     'exists:cities,id'
-            // ],
-            // 'whatsapp_number' => [
-            //     'required_if:type,marketer,company',
-            //     'string',
-
-            //     'regex:' . config('regex_validation.phone')
-            // ],
-            // 'advertisement_number' => [
-            //     'required_if:type,marketer',
-            //     'string',
-            //     'min:3',
-            //     'max:120',
-            // ],
-            // 'company_name' => [
-            //     'required_if:type,company',
-            //     'string',
-            //     'min:3',
-            //     'max:120',
-            // ],
-            // 'commercial_register_number'  => [
-            //     'required_if:type,company',
-            //     'string',
-            //     'min:3',
-            //     'max:120',
-            // ],
-            'logo'  => [
-
-                'required_if:type,company',
-                'image',
-                'max:10240'
-            ],
-            'description'  => [
-
-                'required_if:type,company',
-                'string',
-                'min:3',
-                'max:2000'
-            ],
-            'lat' => [
-
-                'required_if:type,company',
-                'numeric',
-            ],
-            'long' => [
-                'required_if:type,company',
-                'numeric',
             ],
         ];
     }
@@ -173,7 +78,7 @@ class RegisterRequest extends FormRequest
      */
     protected function prepareForValidation()
     {
-        str_contains($this->phone, '+966') ?: $this->phone = '+966' . $this->phone;
+        str_contains($this->phone, '+20') ?: $this->phone = '+20' . $this->phone;
         $this->merge(['phone' => $this->phone]);
     }
     /**

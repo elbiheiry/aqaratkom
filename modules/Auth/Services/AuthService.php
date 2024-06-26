@@ -39,64 +39,19 @@ class AuthService
      */
     public static function register(RegisterRequest $request)
     {
-        if (static::isBlocked($request->get('phone'))) {
-            throw new UserIsBlocked();
-        }
-        if ($request->get('advertisement_number') && static::isBlockedAdvertiserID($request->get('advertisement_number'))) {
-            throw new UserIsBlocked();
-        }
-        $freeAds = 0;
-        if ($request->get('type') == 'owner')
-            $freeAds =  SettingsService::getSingle('free_package', 'ads-count')['value'];
-        if ($request->get('type') == 'marketer')
-            $freeAds =  SettingsService::getSingle('free_package', 'ads-marketer-count')['value'];
-        if ($request->get('type') == 'company')
-            $freeAds =  SettingsService::getSingle('free_package', 'ads-company-count')['value'];
         self::verifyOtp($request->get('phone'), $request->get('otp'));
 
 
         $request->merge([
             'password' => Hash::make($request->get('password')),
             // 'free_ads' => SettingsService::getSingle('free_package', 'ads-count')['value'],
-            'free_ads' => $freeAds,
+
         ]);
         return DB::transaction(function () use ($request) {
             $data = $request->all();
-
-            if ($request->file('profile')) {
-                $data['profile'] = $request->file('profile')->store('', ['disk' => 'profile']);
-            } else
-                $data['profile'] = 'default/profile.png';
             $user = User::create($data);
             $user->phone_verified_at = now();
             $user->save();
-            if ($request->get('type') == 'marketer') {
-                $request->merge([
-                    'whatsapp_number' => $request->get('phone'),
-                    'qr_code' => \create_qr_code(new QrcodeDto(
-                        route('front.marketer.show', ['marketer' => $user->uuid]),
-                        'marketers'
-                    ))
-                ]);
-                MarketerProfileService::create($request, $user);
-                $user->assignRole('marketer');
-            }
-            if ($request->get('type') == 'company') {
-
-                CompanyProfileService::create($request, $user);
-            }
-            if ($request->get('type') == 'owner') {
-                OwnerProfile::create([
-                    'whatsapp_number' => $request->get('phone'),
-                    'qr_code' => \create_qr_code(new QrcodeDto(
-                        route('front.owner.show', ['owner' => $user->uuid]),
-                        'owners'
-                    )),
-                    'user_id' => $user->id
-                ]);
-                $user->assignRole('owner');
-            }
-            $user->refresh();
             return $user;
         });
     }

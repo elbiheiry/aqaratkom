@@ -26,7 +26,6 @@ use Modules\Auth\Transformers\AuthUserResource;
 Route::group(['middleware' => 'guest'], function () {
     Route::post('/register', RegisteredUserController::class);
     Route::post('/login', [AuthenticatedTokenController::class, 'store']);
-    Route::post('/nafath-login', [AuthenticatedTokenController::class, 'loginByNafath']);
     Route::post('/forgot-password', ForgotPasswordController::class);
     Route::post('/reset-password', ResetPasswordController::class);
     Route::post('/generate-otp', GenerateOtpController::class);
@@ -34,25 +33,17 @@ Route::group(['middleware' => 'guest'], function () {
 });
 
 Route::group(['middleware' => 'auth:sanctum'], function () {
-    Route::post('company-profile', [CompanyProfileController::class, 'store']);
-    Route::get('company-profile', [CompanyProfileController::class, 'show']);
-    Route::put('company-profile', [CompanyProfileController::class, 'update']);
     Route::post('/logout', [AuthenticatedTokenController::class, 'logout']);
     Route::delete('/user-delete', [AuthenticatedTokenController::class, 'destroy']);
     Route::get('user-data', function () {
         return new AuthUserResource(request()->user());
     });
-    Route::apiResource('company-branch', CompanyBranchController::class)->parameter('company-branch', 'branch');
+
     Route::prefix('change/')->controller(ProfileController::class)->group(function () {
         Route::post('password', 'updatePassword');
         Route::post('profile-image', 'updateProfileImage');
         Route::post('profile', 'updateProfile');
         Route::post('phone', 'updatePhone');
         Route::post('verify-account', 'verifyAccount')->name('verify-account');
-    });
-    Route::prefix('upgrade/')->controller(UpgradeAccountController::class)->group(function () {
-        Route::post('marketer', 'upgradeToMarketer');
-        Route::post('company', 'upgradeToCompany');
-        Route::post('owner', 'upgradeToOwner');
     });
 });

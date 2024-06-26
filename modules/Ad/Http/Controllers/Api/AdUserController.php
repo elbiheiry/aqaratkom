@@ -39,7 +39,6 @@ class AdUserController extends Controller
 {
     public function __construct(private AdService $adService)
     {
-        $this->middleware('not_authorized')->only(['store']);
     }
     /**
      * Display a listing of the resource  where not licensed request
@@ -47,12 +46,7 @@ class AdUserController extends Controller
      */
     public function index(AdFilterRequest $request)
     {
-        if (auth()->user()->isCompanyBranch()) {
-            return AdsResource::collection(
-                $this->adService
-                    ->getCompanyBranchAds(auth()->id(), $request->get('status'), 0)
-            );
-        }
+
         return AdsResource::collection(
             $this->adService
                 ->getUserAds(auth()->id(), $request->get('status'), 0)
@@ -79,30 +73,16 @@ class AdUserController extends Controller
      */
     public function store(AdRequest $request)
     {
-        $result = TakamolatService::createRequest(
-            $request->license_number,
-            $request->nationality_number,
-            $request->nationality_type == 'marketer' ? 1 : 2
-        );
-        if (!$result['success']) {
-            return \response()->json([
-                'message' => $result['message']
-            ], 400);
-        }
+
         // \abort_if(auth()->user()->type == 'customer', 422, __('messages.user_is_not_allowed_to_add_ad'));
         $adDto = new AdDto(
             $request->get('type'),
             $request->get('price'),
             auth()->user(),
         );
-        $adDto->setLicenseNumber($request->license_number)
-            ->setAdvertiserRelation($request->get('advertiser_relation', 'owner'))
-            // ->setInstrumentNumber($request->instrument_number)
-            ->setCategoryID($request->estate['category'])
+        $adDto->setCategoryID($request->estate['category'])
             ->setArea($request->area)
-            ->setUserPrice($request('user_price'))
-            // ->setAdTypeID($request->type_id)
-            ->setNationalityNumber($request->nationality_number);
+            ->setUserPrice($request('user_price'));
         $estateDto = new EstateDto(
             [...$request->get('estate'), 'type' => 'ad'],
             $request->get('details') ?? [],
@@ -211,8 +191,6 @@ class AdUserController extends Controller
             auth()->user(),
         );
         $adDto
-            ->setAdvertiserRelation($request->get('advertiser_relation', 'owner'))
-            ->setInstrumentNumber($request->instrument_number)
             ->setCategoryID($request->estate['category'])
             ->setUserPrice($request('user_price'))
             ->setArea($request->area);
