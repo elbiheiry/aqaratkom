@@ -15,20 +15,12 @@
                 </div>
             </a>
         </li>
-        @if (has_permissions('view_owner', 'view_customer', 'view_marketer', 'view_company'))
+        @if (has_permissions('view_customer'))
             <li>
                 <a href="javascript:;" @class([
                     'side-menu',
-                    'side-menu--active' =>
-                        request()->routeIs('dashboard.owner.*') ||
-                        request()->routeIs('dashboard.customer.*') ||
-                        request()->routeIs('dashboard.marketer.*') ||
-                        request()->routeIs('dashboard.company.*'),
-                    ' side-menu--open' =>
-                        request()->routeIs('dashboard.owner.*') ||
-                        request()->routeIs('dashboard.customer.*') ||
-                        request()->routeIs('dashboard.marketer.*') ||
-                        request()->routeIs('dashboard.company.*'),
+                    'side-menu--active' => request()->routeIs('dashboard.customer.*'),
+                    ' side-menu--open' => request()->routeIs('dashboard.customer.*'),
                 ])>
                     <div class="side-menu__icon">
                         <i data-feather="users"></i>
@@ -41,11 +33,7 @@
                     </div>
                 </a>
                 <ul @class([
-                    'side-menu__sub-open' =>
-                        request()->routeIs('dashboard.owner.*') ||
-                        request()->routeIs('dashboard.customer.*') ||
-                        request()->routeIs('dashboard.marketer.*') ||
-                        request()->routeIs('dashboard.company.*'),
+                    'side-menu__sub-open' => request()->routeIs('dashboard.customer.*'),
                 ])>
                     @can('view_customer')
                         <li>
@@ -55,39 +43,6 @@
                             ])>
                                 <div class="side-menu__icon"><i data-feather="user"></i></div>
                                 <div class="side-menu__title"> {{ __('sidebar.customers') }} </div>
-                            </a>
-                        </li>
-                    @endcan
-                    @can('view_owner')
-                        <li>
-                            <a href="{{ route('dashboard.owner.index') }}" @class([
-                                'side-menu',
-                                'side-menu--active' => request()->routeIs('dashboard.owner.index'),
-                            ])>
-                                <div class="side-menu__icon"><i data-feather="user"></i></div>
-                                <div class="side-menu__title"> {{ __('sidebar.owners') }} </div>
-                            </a>
-                        </li>
-                    @endcan
-                    @can('view_marketer')
-                        <li>
-                            <a href="{{ route('dashboard.marketer.index') }}" @class([
-                                'side-menu',
-                                'side-menu--active' => request()->routeIs('dashboard.marketer.index'),
-                            ])>
-                                <div class="side-menu__icon"><i data-feather="user"></i></div>
-                                <div class="side-menu__title"> {{ __('sidebar.marketers') }} </div>
-                            </a>
-                        </li>
-                    @endcan
-                    @can('view_company')
-                        <li>
-                            <a href="{{ route('dashboard.company.index') }}" @class([
-                                'side-menu',
-                                'side-menu--active' => request()->routeIs('dashboard.company.index'),
-                            ])>
-                                <div class="side-menu__icon"><i data-feather="user"></i></div>
-                                <div class="side-menu__title"> {{ __('sidebar.companies') }} </div>
                             </a>
                         </li>
                     @endcan
@@ -228,12 +183,8 @@
             <li>
                 <a href="javascript:;" @class([
                     'side-menu',
-                    'side-menu--active' =>
-                        request()->routeIs('dashboard.unlicensed-ad.index') ||
-                        request()->routeIs('dashboard.ad.*'),
-                    ' side-menu--open' =>
-                        request()->routeIs('dashboard.unlicensed-ad.index') ||
-                        request()->routeIs('dashboard.ad.*'),
+                    'side-menu--active' => request()->routeIs('dashboard.ad.*'),
+                    ' side-menu--open' => request()->routeIs('dashboard.ad.*'),
                 ])>
                     <div class="side-menu__icon">
                         <i data-feather="map-pin"></i>
@@ -246,9 +197,7 @@
                     </div>
                 </a>
                 <ul @class([
-                    'side-menu__sub-open' =>
-                        request()->routeIs('dashboard.unlicensed-ad.index') ||
-                        request()->routeIs('dashboard.ad.*'),
+                    'side-menu__sub-open' => request()->routeIs('dashboard.ad.*'),
                 ])>
                     @can('view_ad')
                         <li>
@@ -261,79 +210,10 @@
                             </a>
                         </li>
                     @endcan
-                    @can('view_unlicensed-ad')
-                        <li>
-                            <a href="{{ route('dashboard.unlicensed-ad.index') }}" @class([
-                                'side-menu',
-                                'side-menu--active' => request()->routeIs('dashboard.unlicensed-ad.index'),
-                            ])>
-                                <div class="side-menu__icon"><i data-feather="map-pin"></i></div>
-                                <div class="side-menu__title"> {{ __('sidebar.unlicensed-ads') }} </div>
-                            </a>
-                        </li>
-                    @endcan
                 </ul>
             </li>
         @endif
 
-        @if (has_permissions('view_ad-license-requests-completed', 'view_ad-license-requests-pending'))
-            <li>
-                <a href="javascript:;" @class([
-                    'side-menu',
-                    'side-menu--active' =>
-                        request()->routeIs('dashboard.ad-license-requests-completed.index') ||
-                        request()->routeIs('dashboard.ad-license.show') ||
-                        request()->routeIs('dashboard.ad-license-requests-pending.index'),
-                    ' side-menu--open' =>
-                        request()->routeIs('dashboard.ad-license-requests-completed.index') ||
-                        request()->routeIs('dashboard.ad-license.show') ||
-                        request()->routeIs('dashboard.ad-license-requests-pending.index'),
-                ])>
-                    <div class="side-menu__icon">
-                        <i data-feather="map-pin"></i>
-                    </div>
-                    <div class="side-menu__title">
-                        {{ __('sidebar.ad-license-requests') }}
-                        <div class="side-menu__sub-icon ">
-                            <i data-feather="chevron-down"></i>
-                        </div>
-                    </div>
-                </a>
-                <ul @class([
-                    'side-menu__sub-open' =>
-                        request()->routeIs('dashboard.ad-license-requests-completed.index') ||
-                        request()->routeIs('dashboard.ad-license.show') ||
-                        request()->routeIs('dashboard.ad-license-requests-pending.index'),
-                ])>
-                    @can('view_ad-license-requests-pending')
-                        <li>
-                            <a href="{{ route('dashboard.ad-license-requests-pending.index') }}"
-                                @class([
-                                    'side-menu',
-                                    'side-menu--active' => request()->routeIs(
-                                        'dashboard.ad-license-requests-pending.index'),
-                                ])>
-                                <div class="side-menu__icon"><i data-feather="map-pin"></i></div>
-                                <div class="side-menu__title"> {{ __('sidebar.pending') }} </div>
-                            </a>
-                        </li>
-                    @endcan
-                    @can('view_ad-license-requests-completed')
-                        <li>
-                            <a href="{{ route('dashboard.ad-license-requests-completed.index') }}"
-                                @class([
-                                    'side-menu',
-                                    'side-menu--active' => request()->routeIs(
-                                        'dashboard.ad-license-requests-completed.*'),
-                                ])>
-                                <div class="side-menu__icon"><i data-feather="x-circle"></i></div>
-                                <div class="side-menu__title"> {{ __('sidebar.completed') }} </div>
-                            </a>
-                        </li>
-                    @endcan
-                </ul>
-            </li>
-        @endif
         @if (has_permissions('view_ad-visit', 'view_ad-report', 'view_ad-filter', 'view_ad-request'))
             <li>
                 <a href="javascript:;" @class([
@@ -341,13 +221,11 @@
                     'side-menu--active' =>
                         request()->routeIs('dashboard.ad-visit.*') ||
                         request()->routeIs('dashboard.ad-report.*') ||
-                        request()->routeIs('dashboard.ad-filter.*') ||
-                        request()->routeIs('dashboard.ad-request.*'),
+                        request()->routeIs('dashboard.ad-filter.*'),
                     ' side-menu--open' =>
                         request()->routeIs('dashboard.ad-visit.*') ||
                         request()->routeIs('dashboard.ad-report.*') ||
-                        request()->routeIs('dashboard.ad-filter.*') ||
-                        request()->routeIs('dashboard.ad-request.*'),
+                        request()->routeIs('dashboard.ad-filter.*'),
                 ])>
                     <div class="side-menu__icon">
                         <i data-feather="map-pin"></i>
@@ -363,8 +241,7 @@
                     'side-menu__sub-open' =>
                         request()->routeIs('dashboard.ad-visit.*') ||
                         request()->routeIs('dashboard.ad-report.*') ||
-                        request()->routeIs('dashboard.ad-filter.*') ||
-                        request()->routeIs('dashboard.ad-request.*'),
+                        request()->routeIs('dashboard.ad-filter.*'),
                 ])>
 
                     @can('view_ad-visit')
@@ -393,73 +270,8 @@
                 </ul>
             </li>
         @endif
-        {{-- @if (has_permissions('view_estate_request')) --}}
-        <li>
-            <a href="javascript:;" @class([
-                'side-menu',
-                'side-menu--active' => request()->routeIs('dashboard.estaterequest.index'),
-                ' side-menu--open' => request()->routeIs('dashboard.estaterequest.index'),
-            ])>
-                <div class="side-menu__icon">
-                    <i data-feather="map-pin"></i>
-                </div>
-                <div class="side-menu__title">
-                    طلبات العقار
-                    <div class="side-menu__sub-icon ">
-                        <i data-feather="chevron-down"></i>
-                    </div>
-                </div>
-            </a>
-            <ul @class([
-                'side-menu__sub-open' => request()->routeIs(
-                    'dashboard.estaterequest.index'),
-            ])>
 
-
-                <li>
-                    <a href="{{ route('dashboard.estaterequest.index', ['type' => 'approved']) }}"
-                        @class([
-                            'side-menu',
-                            'side-menu--active' =>
-                                request()->routeIs('dashboard.estaterequest.index') &&
-                                request()->input('type') == 'approved',
-                        ])>
-                        <div class="side-menu__icon"><i data-feather="file-text"></i></div>
-                        <div class="side-menu__title"> مكتمل </div>
-                    </a>
-                </li>
-                <li>
-                    <a href="{{ route('dashboard.estaterequest.index', ['type' => 'pending']) }}"
-                        @class([
-                            'side-menu',
-                            'side-menu--active' =>
-                                request()->routeIs('dashboard.estaterequest.index') &&
-                                request()->input('type') == 'pending',
-                        ])>
-                        <div class="side-menu__icon"><i data-feather="file-text"></i></div>
-                        <div class="side-menu__title"> قيد المعالجة </div>
-                    </a>
-                </li>
-
-            </ul>
-        </li>
-        {{-- @endif --}}
-        @can('view_mortgage')
-            <li>
-                <a href="{{ route('dashboard.mortgage.index') }}" @class([
-                    'side-menu',
-                    'side-menu--active' => request()->routeIs('dashboard.mortgage.*'),
-                ])>
-                    <div class="side-menu__icon">
-                        <i data-feather="box"></i>
-                    </div>
-                    <div class="side-menu__title">
-                        {{ __('breadcrumbs.mortgage') }}
-                    </div>
-                </a>
-            </li>
-        @endcan
-        @if (has_permissions('view_package', 'view_owner-package', 'view_company-package', 'view_marketer-package'))
+        {{-- @if (has_permissions('view_package', 'view_owner-package', 'view_company-package', 'view_marketer-package'))
             <li>
                 <a href="javascript:;" @class([
                     'side-menu',
@@ -526,17 +338,13 @@
                     @endcan
                 </ul>
             </li>
-        @endif
+        @endif --}}
         @if (has_permissions('view_ad-feature-package', 'view_settings-ad-feature'))
             <li>
                 <a href="javascript:;" @class([
                     'side-menu',
-                    'side-menu--active' =>
-                        request()->routeIs('dashboard.ad-feature-package.*') ||
-                        request()->routeIs('dashboard.settings-ad-license.*'),
-                    ' side-menu--open' =>
-                        request()->routeIs('dashboard.ad-feature-package.*') ||
-                        request()->routeIs('dashboard.settings-ad-license.*'),
+                    'side-menu--active' => request()->routeIs('dashboard.ad-feature-package.*'),
+                    ' side-menu--open' => request()->routeIs('dashboard.ad-feature-package.*'),
                 ])>
                     <div class="side-menu__icon">
                         <i data-feather="map-pin"></i>
@@ -549,9 +357,8 @@
                     </div>
                 </a>
                 <ul @class([
-                    'side-menu__sub-open' =>
-                        request()->routeIs('dashboard.ad-feature-package.*') ||
-                        request()->routeIs('dashboard.settings-ad-license.*'),
+                    'side-menu__sub-open' => request()->routeIs(
+                        'dashboard.ad-feature-package.*'),
                 ])>
                     @can('view_ad-feature-package')
                         <li>
@@ -564,22 +371,10 @@
                             </a>
                         </li>
                     @endcan
-                    @can('view_settings-ad-feature')
-                        <li>
-                            <a href="{{ route('dashboard.settings-ad-license.index') }}" @class([
-                                'side-menu',
-                                'side-menu--active' => request()->routeIs(
-                                    'dashboard.settings-ad-license.*'),
-                            ])>
-                                <div class="side-menu__icon"><i data-feather="settings"></i></div>
-                                <div class="side-menu__title"> رسوم الترخيص </div>
-                            </a>
-                        </li>
-                    @endcan
                 </ul>
             </li>
         @endif
-        @if (has_permissions('view_package_bill'))
+        {{-- @if (has_permissions('view_package_bill'))
             <li>
                 <a href="javascript:;" @class([
                     'side-menu',
@@ -640,8 +435,8 @@
 
                 </ul>
             </li>
-        @endif
-        @can('view_coupon')
+        @endif --}}
+        {{-- @can('view_coupon')
             <li>
                 <a href="{{ route('dashboard.coupon.index') }}" @class([
                     'side-menu',
@@ -650,32 +445,6 @@
                     <div class="side-menu__icon"><i data-feather="box"></i></div>
                     <div class="side-menu__title">
                         {{ __('breadcrumbs.coupon') }}
-                    </div>
-                </a>
-            </li>
-        @endcan
-        {{-- @can('view_transaction')
-            <li>
-                <a href="{{ route('dashboard.transaction.index') }}" @class([
-                    'side-menu',
-                    'side-menu--active' => request()->routeIs('dashboard.transaction.*'),
-                ])>
-                    <div class="side-menu__icon"><i data-feather="box"></i></div>
-                    <div class="side-menu__title">
-                        {{ __('sidebar.transactions') }}
-                    </div>
-                </a>
-            </li>
-        @endcan --}}
-        {{-- @can('view_package_bill')
-            <li>
-                <a href="{{ route('dashboard.package_bills.index') }}" @class([
-                    'side-menu',
-                    'side-menu--active' => request()->routeIs('dashboard.package_bills.*'),
-                ])>
-                    <div class="side-menu__icon"><i data-feather="box"></i></div>
-                    <div class="side-menu__title">
-                        {{ __('sidebar.package_bills') }}
                     </div>
                 </a>
             </li>
@@ -783,19 +552,7 @@
                 </ul>
             </li>
         @endif
-        @can('view_bot-question')
-            <li>
-                <a href="{{ route('dashboard.bot-question.index') }}" @class([
-                    'side-menu',
-                    'side-menu--active' => request()->routeIs('dashboard.bot-question.*'),
-                ])>
-                    <div class="side-menu__icon"><i data-feather="inbox"></i></div>
-                    <div class="side-menu__title">
-                        {{ __('sidebar.bot-question') }}
-                    </div>
-                </a>
-            </li>
-        @endcan
+
         @can('view_page')
             <li>
                 <a href="javascript:;" @class([

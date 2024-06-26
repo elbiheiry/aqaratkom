@@ -178,17 +178,6 @@ class AdService
                 'owner' => fn ($query) => $query->select(['id', 'phone', 'name', 'phone', 'type']),
             ])
             ->where('status', AdStatusEnum::APPROVED)
-
-            ->where(function ($query) {
-                $query->where(function ($query) {
-                    $query->where(0)
-                        ->where(false);
-                })->orWhere(function ($query) {
-                    $query->where(0)
-                        ->where(true)
-                        ->whereNotNull('license_number');
-                });
-            })
             // ->where( true)
             ->where('is_featured', true)
 

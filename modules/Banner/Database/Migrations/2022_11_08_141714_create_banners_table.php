@@ -16,7 +16,7 @@ return new class extends Migration
         Schema::create('banners', function (Blueprint $table) {
             $table->id();
             $table->string('url');
-            $table->foreignId('ad_id')->constrained('ads')->cascadeOnDelete();
+
             $table->timestamps();
         });
     }

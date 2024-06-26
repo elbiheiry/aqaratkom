@@ -23,70 +23,13 @@
                             </div>
                         </a>
                     </div>
-                    <div class="col-span-12 sm:col-span-6 xl:col-span-3 intro-y">
-                        <a href="{{ route('dashboard.owner.index') }}" class="report-box zoom-in">
-                            <div class="box p-5">
-                                <div class="flex">
-                                    <i data-feather="user" class="report-box__icon text-primary"></i>
-                                </div>
-                                <div class="text-3xl font-medium leading-8 mt-6">{{ $userTypeDto->ownersCount }}</div>
-                                <div class="text-base text-slate-500 mt-1">{{ __('admin.users.owner') }}</div>
-                            </div>
-                        </a>
-                    </div>
-                    <div class="col-span-12 sm:col-span-6 xl:col-span-3 intro-y">
-                        <a href="{{ route('dashboard.marketer.index') }}" class="report-box zoom-in">
-                            <div class="box p-5">
-                                <div class="flex">
-                                    <i data-feather="user" class="report-box__icon text-primary"></i>
-                                </div>
-                                <div class="text-3xl font-medium leading-8 mt-6">{{ $userTypeDto->marketersCount }}</div>
-                                <div class="text-base text-slate-500 mt-1">{{ __('admin.marketers_count') }}</div>
-                            </div>
-                        </a>
-                    </div>
-                    <div class="col-span-12 sm:col-span-6 xl:col-span-3 intro-y">
-                        <a href="{{ route('dashboard.company.index') }}" class="report-box zoom-in">
-                            <div class="box p-5">
-                                <div class="flex">
-                                    <i data-feather="user" class="report-box__icon text-primary"></i>
-                                </div>
-                                <div class="text-3xl font-medium leading-8 mt-6">{{ $userTypeDto->companiesCount }}</div>
-                                <div class="text-base text-slate-500 mt-1">{{ __('admin.companies_count') }}</div>
-                            </div>
-                        </a>
-                    </div>
                 </div>
                 <div class="intro-y flex items-center h-10 mt-3">
                     <h2 class="text-lg font-medium truncate mr-5">
                         {{ __('sidebar.ads') }}
                     </h2>
                 </div>
-                <div class="grid grid-cols-12 gap-6 mt-5">
-                    <div class="col-span-12 sm:col-span-6 xl:col-span-4 intro-y">
-                        <div class="report-box zoom-in">
-                            <div class="box p-5">
-                                <div class="flex">
-                                    <i data-feather="map-pin" class="report-box__icon text-primary"></i>
-                                </div>
-                                <div class="text-3xl font-medium leading-8 mt-6">{{ $adDto->licensedAdsCount }}</div>
-                                <div class="text-base text-slate-500 mt-1">{{ __('admin.licensedAdsCount') }}</div>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="col-span-12 sm:col-span-6 xl:col-span-4 intro-y">
-                        <div class="report-box zoom-in">
-                            <div class="box p-5">
-                                <div class="flex">
-                                    <i data-feather="map-pin" class="report-box__icon text-primary"></i>
 
-                                </div>
-                                <div class="text-3xl font-medium leading-8 mt-6">{{ $adDto->licensedRequestCount }}</div>
-                                <div class="text-base text-slate-500 mt-1">{{ __('admin.licensedRequestCount') }}</div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
             </div>
             <div class="col-span-12 sm:col-span-8 lg:col-span-4 mt-8">
                 <div class="intro-y flex items-center h-10">

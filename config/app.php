@@ -206,7 +206,6 @@ return [
         TelescopeServiceProvider::class,
         BannerServiceProvider::class,
         CustomerMessageServiceProvider::class,
-        BotQuestionServiceProvider::class,
         Intervention\Image\ImageServiceProvider::class,
     ],
 

@@ -12,6 +12,7 @@ return new class extends Migration
     public function up(): void
     {
         Schema::table('banners', function (Blueprint $table) {
+            $table->foreignId('ad_id')->nullable()->constrained('ads')->cascadeOnDelete();
             $table->string('media_type')->default('image');
         });
     }
@@ -22,7 +23,6 @@ return new class extends Migration
     public function down(): void
     {
         Schema::table('', function (Blueprint $table) {
-
         });
     }
 };

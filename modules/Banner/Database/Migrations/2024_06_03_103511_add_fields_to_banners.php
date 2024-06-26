@@ -14,7 +14,7 @@ return new class extends Migration
     {
         Schema::table('banners', function (Blueprint $table) {
             $table->enum('type', ['external_link', 'ad', 'marketer', 'company', 'no_link'])->default('ad');
-            DB::statement("ALTER TABLE banners MODIFY ad_id BIGINT unsigned NULL;");
+
             $table->string('value')->nullable();
         });
     }
