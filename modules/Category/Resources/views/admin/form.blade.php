@@ -33,6 +33,18 @@
         </div>
     </div>
 </div>
+<div class="grid grid-cols-3 gap-2 permissions mt-4">
+    <div class="w-40">
+        <label>{{ __('admin.is_bedroom') }}</label>
+        <div class="form-switch mt-2">
+            <input type="hidden" name="is_bedroom_enable" value="0" />
+            <input type="checkbox" name="is_bedroom_enable" class="form-check-input" value="1"
+                @isset($category)
+                                     {{ $category->is_bedroom_enable ? 'checked' : '' }}
+                                @endisset>
+        </div>
+    </div>
+</div>
 <div class="grid grid-cols-2 gap-2 permissions mt-4">
     <div class="w-50">
         @if (isset($category))

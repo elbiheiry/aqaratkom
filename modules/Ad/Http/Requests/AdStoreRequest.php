@@ -34,6 +34,8 @@ class AdStoreRequest extends FormRequest
             'media.*' => 'required|file|mimes:jpg,png,jpeg,mp4|max:102400',
             'price'             => 'required|numeric|min:1',
             'type'  => 'required|string|in:sell,rent',
+            'instrument_number' => 'required|numeric',
+            'advertiser_relation' => 'required|string|in:owner,marketer,agent',
         ];
     }
 

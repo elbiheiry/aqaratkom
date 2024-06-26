@@ -1,11 +1,14 @@
 <?php
 
+use App\DataTransferObjects\QrcodeDto;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\App;
 use Illuminate\Support\Facades\Session;
+use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 use Modules\Auth\Entities\User;
 use Modules\Setting\Services\SettingsService;
+use SimpleSoftwareIO\QrCode\Facades\QrCode;
 
 if (!function_exists('current_locale')) {
     function current_locale()
@@ -116,7 +119,9 @@ if (!function_exists('arabic_date')) {
 if (!function_exists('get_arabic_number')) {
     function get_arabic_number($number)
     {
-        return [
+        $result = '';
+        $array = str_split($number);
+        $numbers = [
             "0" => "٠",
             "1" => "١",
             "2" => "٢",
@@ -127,9 +132,14 @@ if (!function_exists('get_arabic_number')) {
             "7" => "٧",
             "8" => "٨",
             "9" => "٩",
-        ][$number];
+        ];
+        foreach ($array as $value) {
+            $result .= $numbers[$value];
+        }
+        return $result;
     }
 }
+
 if (!function_exists('generate_coordination')) {
     function generate_coordination(float $min, float $max, int $places = 6)
     {
@@ -151,8 +161,12 @@ if (!function_exists('generate_uuid')) {
     }
 }
 if (!function_exists('get_contact_number')) {
-    function get_contact_number(User $user)
+    function get_contact_number(?User $user = null)
     {
+        if (is_null($user))
+            return ' ';
+        if (!auth('sanctum')->check() && request()->is('api/*'))
+            return ' ';
         // if ($user->type == 'customer' || $user->type == 'admin') {
         if ($user->type == 'admin') {
             return SettingsService::getContactPhone();
@@ -171,18 +185,21 @@ if (!function_exists('get_owner_name')) {
     }
 }
 if (!function_exists('get_whatsapp_number')) {
-    function get_whatsapp_number(User $user)
+    function get_whatsapp_number($user)
     {
-        if ($user->type == 'customer')
-            return $user->phone;
+        if (is_null($user))
+            return '';
+        if (!auth('sanctum')->check() && request()->is('api/*'))
+            return ' ';
         // if ($user->type == 'customer' || $user->type == 'admin') {
         if ($user->type == 'admin') {
             return SettingsService::getContactPhone();
         }
         if ($user->type == 'company')
-            return $user->companyProfile()->select(['user_id', 'whatsapp_number'])->first()->whatsapp_number;
-
-        return $user->marketerProfile()->select(['user_id', 'whatsapp_number'])->first()->whatsapp_number;
+            return $user->companyProfile ? $user->companyProfile()->select(['user_id', 'whatsapp_number'])->first()->whatsapp_number : '';
+        if ($user->type == 'marketer')
+            return $user->marketerProfile ? $user->marketerProfile()->select(['user_id', 'whatsapp_number'])->first()->whatsapp_number : '';
+        return $user->phone;
     }
 }
 
@@ -214,5 +231,63 @@ if (!function_exists('module_path')) {
     function module_path($name, $path = '')
     {
         return app()->basePath() . DIRECTORY_SEPARATOR . 'Modules' . DIRECTORY_SEPARATOR . $name .  $path;
+    }
+}
+
+if (!function_exists('create_qr_code')) {
+
+    function create_qr_code(QrcodeDto $dto)
+    {
+        $image = QrCode::format('png')
+            ->size(200)
+            ->generate($dto->route);
+        $qrcode = Str::random(40) . '.png';
+        Storage::disk($dto->disk)->put($qrcode, $image);
+        return $qrcode;
+    }
+}
+if (!function_exists('create_license_qr_code')) {
+
+    function create_license_qr_code(QrcodeDto $dto)
+    {
+        $image = QrCode::format('png')
+            ->size(200)
+            ->generate($dto->route);
+        $uuidArray = explode('/', $dto->route);
+        $uuid = end($uuidArray);
+        $qrcode = $uuid . '.png';
+        if (Storage::disk($dto->disk)->exists($qrcode))
+            return $qrcode;
+        Storage::disk($dto->disk)->put($qrcode, $image);
+        return $qrcode;
+    }
+}
+if (!function_exists('format_mortgages_features')) {
+    function format_mortgages_features($data)
+    {
+
+        $features = [];
+        foreach ($data as $key => $value) {
+            $features[] = [
+                'id' => $key,
+                'name' => $value
+            ];
+        }
+        return $features;
+    }
+}
+if (!function_exists('has_permissions')) {
+    function has_permissions(...$permissions)
+    {
+        return auth()->user()->hasAnyPermission($permissions) || auth()->user()->hasRole('super-admin');
+    }
+}
+if (!function_exists('get_user_id')) {
+    function get_user_id(User $owner)
+    {
+        if ($owner->type == 'company') {
+            return $owner->companyProfile->uuid;
+        }
+        return $owner->uuid;
     }
 }

@@ -16,6 +16,8 @@ class CategoryRequest extends FormRequest
         return [
             'name' => 'required|string|min:3|max:120',
             'is_building' => 'sometimes|boolean',
+            'is_price_per_meter' => 'sometimes|boolean',
+            'is_bedroom_enable' => 'sometimes|boolean',
             'icon' => 'required|image|max:20480',
             'background' => 'required|image|max:20480',
         ];

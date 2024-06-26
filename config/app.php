@@ -2,6 +2,9 @@
 
 use App\Providers\TelescopeServiceProvider;
 use Illuminate\Support\Facades\Facade;
+use Modules\Banner\Providers\BannerServiceProvider;
+use Modules\BotQuestion\Providers\BotQuestionServiceProvider;
+use Modules\CustomerMessage\Providers\CustomerMessageServiceProvider;
 use Modules\ModuleServiceProvider;
 
 return [
@@ -19,6 +22,7 @@ return [
 
     'name' => env('APP_NAME', 'Laravel'),
 
+    'is_dev' => env('APP_DEV', false),
     /*
     |--------------------------------------------------------------------------
     | Application Environment
@@ -188,18 +192,21 @@ return [
          * Package Service Providers...
          */
         Spatie\Permission\PermissionServiceProvider::class,
-        ModuleServiceProvider::class,
+        // ModuleServiceProvider::class,
         Maatwebsite\Excel\ExcelServiceProvider::class,
         /*
          * Application Service Providers...
          */
         App\Providers\AppServiceProvider::class,
         App\Providers\AuthServiceProvider::class,
-        // App\Providers\BroadcastServiceProvider::class,
+        App\Providers\BroadcastServiceProvider::class,
         App\Providers\EventServiceProvider::class,
         App\Providers\RouteServiceProvider::class,
         \Laravel\Telescope\TelescopeServiceProvider::class,
-        TelescopeServiceProvider::class
+        TelescopeServiceProvider::class,
+        BannerServiceProvider::class,
+        CustomerMessageServiceProvider::class,
+        Intervention\Image\ImageServiceProvider::class,
     ],
 
     /*
@@ -215,6 +222,7 @@ return [
 
     'aliases' => Facade::defaultAliases()->merge([
         'Excel' => Maatwebsite\Excel\Facades\Excel::class,
+        'Image' => Intervention\Image\Facades\Image::class
         // 'ExampleClass' => App\Example\ExampleClass::class,
     ])->toArray(),
 

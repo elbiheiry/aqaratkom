@@ -9,9 +9,15 @@ use Illuminate\Support\Facades\Cache;
 use Modules\Setting\Entities\Settings;
 use Modules\Setting\Http\Requests\UpdateApiRequest;
 use Modules\Setting\DataTransferObjects\SettingsCollectionDTO;
+use Modules\Setting\Http\Requests\UpdateAdFeatureRequest;
+use Modules\Setting\Http\Requests\UpdateAdLicenseRequest;
 use Modules\Setting\Http\Requests\UpdateAppSettingRequest;
 use Modules\Setting\Http\Requests\UpdateAuctionRequest;
+use Modules\Setting\Http\Requests\UpdateBuyRentPriceRequest;
 use Modules\Setting\Http\Requests\UpdateContactUsRequest;
+use Modules\Setting\Http\Requests\UpdateEstateRequestPriceRequest;
+use Modules\Setting\Http\Requests\UpdateFreePackageRequest;
+use Modules\Setting\Http\Requests\UpdateInvoiceSettingRequest;
 use Modules\Setting\Services\SettingsService;
 
 class SettingController extends Controller
@@ -81,8 +87,84 @@ class SettingController extends Controller
             $data['image'] = \upload_image($request->file('image'), 'banners');
         else
             $data['image'] = SettingsService::getSingle('app', 'image')['value'];
+        if ($request->has('app_popup'))
+            $data['app_popup'] = \upload_image($request->file('app_popup'), 'banners');
+        else
+            $data['app_popup'] = SettingsService::getSingle('app', 'app_popup')['value'];
         $settingsCollection = SettingsCollectionDTO::fromArray($data);
         $this->settingsService->update('app', $settingsCollection);
         return \success_update('settings-app.index');
+    }
+    public function adFeatureSettings()
+    {
+        $settings = $this->settingsService->get('ad_feature');
+        $type = "ad-feature";
+        return view('setting::update', compact('settings', 'type'));
+    }
+    public function updateAdFeature(UpdateAdFeatureRequest $request)
+    {
+        $settingsCollection = SettingsCollectionDTO::fromArray($request->validated());
+        $this->settingsService->update('ad_feature', $settingsCollection);
+        return \success_update('settings-ad-feature.index');
+    }
+    public function adLicenseSettings()
+    {
+        $settings = $this->settingsService->get('ad_license');
+        $type = "ad-license";
+        return view('setting::update', compact('settings', 'type'));
+    }
+    public function updateAdLicense(UpdateAdLicenseRequest $request)
+    {
+        $settingsCollection = SettingsCollectionDTO::fromArray($request->validated());
+        $this->settingsService->update('ad_license', $settingsCollection);
+        return \success_update('settings-ad-license.index');
+    }
+    public function freePackageSettings()
+    {
+        $settings = $this->settingsService->get('free_package');
+        $type = "free-package";
+        return view('setting::update', compact('settings', 'type'));
+    }
+    public function updateFreePackage(UpdateFreePackageRequest $request)
+    {
+        $settingsCollection = SettingsCollectionDTO::fromArray($request->validated());
+        $this->settingsService->update('free_package', $settingsCollection);
+        return \success_update('settings-free-package.index');
+    }
+    public function rentBuyPricesSettings()
+    {
+        $settings = $this->settingsService->get('rent_buy_prices');
+        $type = "rent_buy_prices";
+        return view('setting::update', compact('settings', 'type'));
+    }
+    public function updateRentBuyPrices(UpdateBuyRentPriceRequest $request)
+    {
+        $settingsCollection = SettingsCollectionDTO::fromArray($request->validated());
+        $this->settingsService->update('rent_buy_prices', $settingsCollection);
+        return \success_update('settings-rent_buy_prices.index');
+    }
+    public function estateRequestSettings()
+    {
+        $settings = $this->settingsService->get('estate_request');
+        $type = "estate_request";
+        return view('setting::update', compact('settings', 'type'));
+    }
+    public function updateEstateRequest(UpdateEstateRequestPriceRequest $request)
+    {
+        $settingsCollection = SettingsCollectionDTO::fromArray($request->validated());
+        $this->settingsService->update('estate_request', $settingsCollection);
+        return \success_update('settings-estate_request.index');
+    }
+    public function InvoiceSettings()
+    {
+        $settings = $this->settingsService->get('invoice_settings');
+        $type = "invoice_settings";
+        return view('setting::update', compact('settings', 'type'));
+    }
+    public function updateInvoice(UpdateInvoiceSettingRequest $request)
+    {
+        $settingsCollection = SettingsCollectionDTO::fromArray($request->validated());
+        $this->settingsService->update('invoice_settings', $settingsCollection);
+        return \success_update('settings-invoice_settings.index');
     }
 }

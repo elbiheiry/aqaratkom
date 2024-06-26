@@ -17,7 +17,7 @@ use Modules\Category\Http\Controllers\Admin\CategoryAttributeController;
 use Modules\Category\Http\Controllers\Admin\FeaturedCategoriesController;
 
 Route::prefix('dashboard')->name('dashboard.')
-    ->middleware(['auth', 'role:admin', 'permission:manage-categories'])
+    ->middleware(['auth', 'role:admin',])
     ->group(function () {
         Route::resource('category', CategoriesController::class)->except('show');
         Route::resource('category/{category}/attribute', CategoryAttributeController::class);

@@ -17,7 +17,7 @@ class AdUpdateRequest extends FormRequest
     {
         return [
             // ...config('estate.media_validation_rule'),
-            'media'                     => 'sometimes|array|max:10',
+            'media'                     => 'sometimes|array|max:15',
             'media.*'                   => 'required|string|uuid|exists:media,uuid',
             ...config('estate.validation_rules'),
             'estate.neighborhood'       => [
@@ -34,6 +34,8 @@ class AdUpdateRequest extends FormRequest
                 }), 'array',
             ],
             'price' => 'required|numeric|min:1',
+            'instrument_number' => 'required|string|min:3|max:255',
+            'advertiser_relation' => 'required|string|in:owner,agent,marketer'
         ];
     }
 

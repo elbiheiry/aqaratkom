@@ -3,7 +3,7 @@
 @section('content')
     <div class="grid grid-cols-12 gap-6 mt-5">
         <!-- BEGIN: Data List -->
-        <div class="intro-y col-span-12 overflow-auto lg:overflow-visible">
+        <div class="intro-y col-span-12 overflow-auto ">
             <table class="table table-report -mt-2">
                 <thead>
                     <tr>
@@ -16,7 +16,7 @@
                         enctype="multipart/form-data">
                         @csrf
                         @method('PUT')
-                        {{--  --}}
+
                         @foreach ($settings as $key => $setting)
                             <tr class="intro-x">
                                 <td class="w-40">
@@ -31,6 +31,25 @@
                                         <input id="validation-form-1" type="file" name="{{ $key }}"
                                             class="form-control" placeholder="" accept="image/*">
                                         <img src="{{ asset($setting['value']) }}" width="100" height=100 />
+                                    @elseif($key == 'app_popup')
+                                        <input id="validation-form-1" type="file" name="{{ $key }}"
+                                            class="form-control" placeholder="" accept="image/*">
+                                        <img src="{{ asset($setting['value']) }}" width="100" height=100 />
+                                    @elseif($type == 'ad-feature')
+                                        <input id="validation-form-1" type="number" name="{{ $key }}"
+                                            class="form-control" placeholder="" min="0" required
+                                            value="{{ $setting['value'] }}">
+                                    @elseif($type == 'ad-license')
+                                        <input id="validation-form-1" type="number" name="{{ $key }}"
+                                            class="form-control" placeholder="" min="0" required
+                                            value="{{ $setting['value'] }}">
+                                    @elseif($type == 'app_popup_link')
+                                        <input id="validation-form-1" type="url" name="{{ $key }}"
+                                            class="form-control" placeholder="" value="{{ $setting['value'] }}">
+                                    @elseif($type == 'free-package' || $type == 'rent_buy_prices' || $type == 'estate_request')
+                                        <input id="validation-form-1" type="number" name="{{ $key }}"
+                                            class="form-control" placeholder="" min="1" required
+                                            value="{{ $setting['value'] }}">
                                     @else
                                         <input id="validation-form-1" type="text" name="{{ $key }}"
                                             class="form-control" placeholder="" minlength="3" maxlength="120" required

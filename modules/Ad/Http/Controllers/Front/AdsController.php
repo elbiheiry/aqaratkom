@@ -9,6 +9,7 @@ use Illuminate\Routing\Controller;
 use Modules\Ad\Entities\Ad;
 use Modules\Ad\Entities\AdFilter;
 use Modules\Ad\Http\Requests\Front\AdFilterRequest;
+use Modules\Ad\Services\AdDetailsService;
 use Modules\Ad\Services\AdService;
 use Modules\Category\Services\CategoriesService;
 use Modules\City\Services\CitiesService;
@@ -28,11 +29,11 @@ class AdsController extends Controller
      */
     public function index(AdFilterRequest $request)
     {
-        $ads = $this->adService->getAll()->paginate(50);
+
         $categories = CategoriesService::getAll();
         $filters = AdFilter::select(['name', 'group', 'values'])->get()->groupBy('group')->toArray();
         $cities = CitiesService::getAll();
-        return view('ad::front.index', \compact('ads', 'categories', 'filters', 'cities'));
+        return view('ad::front.index', \compact('categories', 'filters', 'cities'));
     }
     /**
      * Show the specified resource.
@@ -45,12 +46,26 @@ class AdsController extends Controller
         $ad->save();
         $this->adService->loadRelations($ad);
         $ad->is_favorite = $this->addIsFavorite($ad->id, Ad::class);
+        $userIp = request()->ip();
+
+        $view = $ad->adViews()->where('ip', $userIp)->first();
+        if ($view) {
+            $isViewed = true;
+        } else {
+            $isViewed = false;
+        }
+
         request([
             'city' => $ad->estate->city_id,
             'neighborhood' => $ad->estate->neighborhood_id,
         ]);
         $nearbyAds = $this->adService->getAll()->limit(6)->get();
         $isFavorite = auth()->check() ? (new FavoriteService(new FavoriteAdService))->isExist($ad->id) : false;
-        return view('ad::front.show', \compact('ad', 'nearbyAds', 'isFavorite'));
+        $newDetails = [];
+        if ($ad->has_new_details) {
+            $adDetailsService = new AdDetailsService();
+            $newDetails = $adDetailsService->formatShowDetails(\json_decode($ad->estate->authority_response, true));
+        }
+        return view('ad::front.show', \compact('ad', 'nearbyAds', 'isFavorite', 'isViewed', 'newDetails'));
     }
 }

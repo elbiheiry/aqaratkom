@@ -4,6 +4,7 @@ namespace Modules\Auth\Http\Requests\Api;
 
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Validation\Rule;
 use Illuminate\Validation\Rules\Password;
 
 class RegisterRequest extends FormRequest
@@ -25,13 +26,6 @@ class RegisterRequest extends FormRequest
                 'min:3',
                 'max:120',
             ],
-            'email' =>
-            [
-                'required',
-                'email',
-                'unique:users,email'
-            ],
-
             'phone' =>
             [
                 'required',
@@ -53,11 +47,7 @@ class RegisterRequest extends FormRequest
                 // ->symbols()
                 // ->uncompromised()
             ],
-            'type' => [
-                'required',
-                'string',
-                'in:marketer,customer,owner'
-            ],
+
 
             'otp' => [
                 'required',
@@ -65,68 +55,11 @@ class RegisterRequest extends FormRequest
                 'digits:6'
             ],
             'mobile_token' => [
-                'sometimes',
+                'nullable',
                 'string',
                 'min:8',
                 'max:200',
             ],
-            'profile' => [
-                'nullable',
-                'image',
-                'max:2048',
-            ],
-            'advertisement_number' => [
-                'required_if:type,marketer',
-                'string',
-                'min:3',
-                'max:120',
-            ],
-            // 'whatsapp_number' => [
-            //     'required_if:type,marketer,company',
-            //     'string',
-
-            //     'regex:' . config('regex_validation.phone')
-            // ],
-            // 'advertisement_number' => [
-            //     'required_if:type,marketer',
-            //     'string',
-            //     'min:3',
-            //     'max:120',
-            // ],
-            // 'company_name' => [
-            //     'required_if:type,company',
-            //     'string',
-            //     'min:3',
-            //     'max:120',
-            // ],
-            // 'commercial_register_number'  => [
-            //     'required_if:type,company',
-            //     'string',
-            //     'min:3',
-            //     'max:120',
-            // ],
-            // 'logo'  => [
-
-            //     'required_if:type,company',
-            //     'image',
-            //     'max:10240'
-            // ],
-            // 'description'  => [
-
-            //     'required_if:type,company',
-            //     'string',
-            //     'min:3',
-            //     'max:2000'
-            // ],
-            // 'lat' => [
-
-            //     'required_if:type,company',
-            //     'numeric',
-            // ],
-            // 'long' => [
-            //     'required_if:type,company',
-            //     'numeric',
-            // ],
         ];
     }
 
@@ -145,7 +78,7 @@ class RegisterRequest extends FormRequest
      */
     protected function prepareForValidation()
     {
-        str_contains($this->phone, '+966') ?: $this->phone = '+966' . $this->phone;
+        str_contains($this->phone, '+20') ?: $this->phone = '+20' . $this->phone;
         $this->merge(['phone' => $this->phone]);
     }
     /**

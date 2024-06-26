@@ -4,6 +4,7 @@ namespace Modules\Auth\Entities;
 
 // use Illuminate\Contracts\Auth\MustVerifyEmail;
 
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Foundation\Auth\User as Authenticatable;
@@ -17,7 +18,7 @@ use Modules\Auction\Entities\Auction;
 use Modules\Auction\Entities\Bid;
 use Modules\Auction\Entities\BidRequest;
 use Modules\Subscription\Entities\Subscription;
-
+use Modules\Users\Entities\OwnerProfile;
 
 class User extends Authenticatable
 {
@@ -41,7 +42,13 @@ class User extends Authenticatable
         'uuid',
         'type',
         'mobile_token',
-        'profile'
+        'profile',
+        'free_ads',
+        'is_featured',
+        'is_authorized',
+        'nationality_id',
+        'one_time_login',
+        'main_account_id'
     ];
 
     /**
@@ -64,47 +71,17 @@ class User extends Authenticatable
         'email_verified_at' => 'datetime',
     ];
 
-
-
-
     public static function boot()
     {
         parent::boot();
-
         static::creating(function ($model) {
             $model->uuid = Str::uuid();
         });
-
         static::created(function ($model) {
             // Assign role & profile
             switch ($model->type) {
-                case 'company':
-                    $model->assignRole('company');
-                    // $model->companyProfile()->create([
-                    //     'commercial_register_number'  => request('commercial_register_number'),
-                    //     'whatsapp_number' => request('whatsapp_number'),
-                    //     'logo'  => request()->file('logo')?->store('logos') ?? '####',
-                    //     'description'  => request('description'),
-                    //     'lat' => request('lat'),
-                    //     'long' => request('long'),
-                    //     'uuid' => Str::uuid(),
-                    //     'city_id' => request('city'),
-                    // ]);
-                    break;
-
-                case 'marketer':
-                    $model->assignRole('marketer');
-                    // $model->marketerProfile()->create([
-                    //     'whatsapp_number' => request('whatsapp_number'),
-                    //     'advertisement_number' => request('advertisement_number'),
-                    // ]);
-                    break;
-
                 case 'customer':
                     $model->assignRole('customer');
-                    break;
-                case 'owner':
-                    $model->assignRole('owner');
                     break;
             }
         });
@@ -117,21 +94,6 @@ class User extends Authenticatable
     public function getRouteKeyName()
     {
         return 'uuid';
-    }
-    /**
-     * Get the marketer profile associated with the user.
-     */
-    public function marketerProfile()
-    {
-        return $this->hasOne(MarketerProfile::class, 'user_id');
-    }
-
-    /**
-     * Get the company profile associated with the user.
-     */
-    public function companyProfile()
-    {
-        return $this->hasOne(CompanyProfile::class, 'user_id');
     }
 
     /**
@@ -147,23 +109,10 @@ class User extends Authenticatable
      */
     public function activeSubscription()
     {
-        return $this->subscriptions()->whereStatus('approved')->latest()->first();
-    }
-
-    /**
-     * Get user bids.
-     */
-    public function bids()
-    {
-        return $this->hasMany(Bid::class);
-    }
-
-    /**
-     * Get user bid requests.
-     */
-    public function bidRequests()
-    {
-        return $this->hasMany(BidRequest::class);
+        return $this->subscriptions()->whereStatus('approved')
+            // ->whereDate('start_at', '>=', now()->format('Y-m-d'))
+            ->whereDate('end_at', '>=', now()->format('Y-m-d'))
+            ->latest()->first();
     }
 
     public function favoriteAds()
@@ -173,10 +122,6 @@ class User extends Authenticatable
     public function favoriteCompanies()
     {
         return $this->morphedByMany(CompanyProfile::class, 'favoritable', 'favorites');
-    }
-    public function favoriteAuctions()
-    {
-        return $this->morphedByMany(Auction::class, 'favoritable', 'favorites');
     }
     /**
      * Get the background url.
@@ -199,5 +144,22 @@ class User extends Authenticatable
         return Attribute::make(
             get: fn ($value, $attributes) => Carbon::parse($attributes['created_at'])->diffForHumans(),
         );
+    }
+    public function ads()
+    {
+        return $this->hasMany(Ad::class);
+    }
+    public function latestNotifications()
+    {
+        return $this->notifications()->latest()->limit(5);
+    }
+
+    public function scopeSearchFilter(Builder $builder, ?string $search = null)
+    {
+        if ($search) {
+            $builder->where('name', 'like', "%$search%")
+                ->orWhere('email', 'like', "%$search%")
+                ->orWhere('phone', 'like', "%$search%");
+        }
     }
 }

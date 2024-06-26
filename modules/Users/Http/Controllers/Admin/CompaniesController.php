@@ -3,16 +3,48 @@
 namespace Modules\Users\Http\Controllers\Admin;
 
 use App\DataTransferObjects\CoordinateDto;
+use App\DataTransferObjects\FCMDTO;
+use App\DataTransferObjects\QrcodeDto;
+use App\Exports\CompaniesExport;
+use App\Helpers\FCMHelper;
 use Illuminate\Contracts\Support\Renderable;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
+use Modules\AdLicense\Services\AdLicenseService;
+use Modules\Ad\Services\AdService;
+use Modules\Auth\DataTransferObjects\ChangeProfileImageDTO;
 use Modules\Auth\Entities\User;
+use Modules\Auth\Services\AuthService;
 use Modules\City\Entities\City;
+use Modules\Transaction\Entities\Transaction;
+use Modules\Users\Http\Requests\SendTopicRequest;
 use Modules\Users\Http\Requests\UpdateCompanyRequest;
 use Modules\Users\Services\UsersService;
+use Illuminate\Support\Str;
 
 class CompaniesController extends Controller
 {
+    public function search()
+    {
+        $companies = User::query()
+            ->where('type', 'company')
+            ->select(['id', 'uuid', 'name', 'email', 'phone'])
+            ->with('companyProfile')
+            ->searchFilter(request()->get('search'))
+            ->limit(50)
+            ->get()
+            ->map(function ($company) {
+                return [
+                    'uuid' => $company->companyProfile?->uuid ?? "-",
+                    'name' => $company->name,
+                    'email' => $company->email,
+                    'phone' => $company->phone,
+                ];
+            });
+        return response()->json([
+            'companies' => $companies
+        ]);
+    }
     /**
      * Display a listing of the resource.
      * @return Renderable
@@ -23,6 +55,53 @@ class CompaniesController extends Controller
         $companies = $usersService->getCompanies();
         return view('users::companies.index', compact('companies'));
     }
+
+    /**
+     * Show the form for editing the specified resource.
+     * @param int $id
+     * @return Renderable
+     */
+    public function show(User $user)
+    {
+        $compact = [
+            'user' => $user
+        ];
+
+        if (request()->has('ad-status')) {
+            $adService = new AdService();
+            $adLicenseService = new AdLicenseService();
+            $ad_status = request()->get('ad-status');
+
+            if ($ad_status == 'licensed') {
+                $ads = $adService->getUserLicensedAds($user->id, '');
+            } elseif ($ad_status == 'not-licensed') {
+                $ads = $adService->getUserUnlicensedAds($user->id);
+            } elseif ($ad_status == 'market') {
+                $ads = $adService->getUserAdMarketing($user->id, 'pending');
+            } elseif ($ad_status == 'request') {
+                $ads = $adLicenseService->getUserLicense($user->id, 'all');
+            } elseif ($ad_status == 'featured') {
+                $ads = $adService->getFeaturedUserAds($user->id);
+            }
+
+            $compact['ads'] = $ads;
+        }
+
+        if (request()->has('status')) {
+            $status = request()->get('status');
+
+            if ($status == 'packages') {
+                $subscription = $user->activeSubscription();
+                $compact['subscription'] = $subscription;
+            } else {
+                $transactions = Transaction::where('user_id', $user->id)->paginate(10);
+                $compact['transactions'] = $transactions;
+            }
+        }
+
+        return view('users::companies.show', $compact);
+    }
+
     /**
      * Show the form for editing the specified resource.
      * @param int $id
@@ -46,17 +125,51 @@ class CompaniesController extends Controller
      */
     public function update(UpdateCompanyRequest $request, User $user)
     {
+        if ($request->has('profile_image')) {
+
+            $dto = new ChangeProfileImageDTO(
+                image: $request->file('profile_image'),
+                oldImage: $user->profile
+            );
+            AuthService::changeProfileImage($dto, $user);
+        }
         $user->update($request->validated());
-        if ($request->has('image'))
-            $request->merge([
-                'logo'
-                => \update_image([
-                    'oldLink'   => $user->companyProfile->logo,
-                    'icon'      => $request->file('image'),
-                    'disk'      => 'companies',
-                ]),
-            ]);
-        $user->companyProfile()->update($request->only(['whatsapp_number', 'city_id', 'description', 'lat', 'long', 'commercial_register_number', 'logo']));
+        if ($request->has('image')) {
+            if ($user->companyProfile) {
+                $request->merge([
+                    'logo'
+                    => \update_image([
+                        'oldLink'   => $user->companyProfile->logo,
+                        'icon'      => $request->file('image'),
+                        'disk'      => 'companies',
+                    ]),
+                ]);
+            } else {
+                $request->merge([
+                    'logo'
+                    => \upload_image(
+                        $request->file('image'),
+                        'companies',
+                    ),
+                ]);
+            }
+        }
+        $data = $request->only(['whatsapp_number', 'city_id', 'description', 'lat', 'long', 'commercial_register_number', 'logo']);
+        if ($user->companyProfile)
+            $user->companyProfile()->update($data);
+        else {
+            $uuid
+                = Str::uuid();
+
+            $data['uuid'] = $uuid;
+            $data['qr_code'] = create_qr_code(new QrcodeDto(
+                route('front.companies.show', ['company' => $uuid]),
+                'companies'
+            ));
+            $user->companyProfile()->create($data);
+            $user->update(['type' => 'company']);
+            $user->syncRoles('company');
+        }
         return success_update('company.index');
     }
 
@@ -69,5 +182,53 @@ class CompaniesController extends Controller
     {
         $user->delete();
         return \success_delete('company.index');
+    }
+    public function exportExcel()
+    {
+        return \Excel::download(
+            new CompaniesExport(
+                request()->get('search'),
+                request()->get('account'),
+            ),
+            'companies.xlsx'
+        );
+    }
+    /**
+     * switch user to is featured only for companies and marketers
+     *
+     * @param User $user
+     * @return void
+     */
+    public function setIsFeatured(User $user)
+    {
+        abort_if(!auth()->user()->hasRole('admin'), 404);
+
+        if ($user->is_featured == 0) {
+            $user->update([
+                'is_featured' => 1
+            ]);
+        } else {
+            $user->update([
+                'is_featured' => 0
+            ]);
+        }
+
+        return success_update('company.index');
+    }
+
+    public function sendTopic(SendTopicRequest $request)
+    {
+        $dto = new FCMDTO(
+            title: $request->get('title'),
+            body: $request->get('description'),
+            topic: "company",
+        );
+        FCMHelper::sendTopic($dto, 'company');
+        return redirect()->back();
+    }
+
+    public function showInvoice(Transaction $transaction)
+    {
+        return view('transaction::print', compact('transaction'));
     }
 }

@@ -33,6 +33,28 @@ class AdRequest extends FormRequest
             ...config('estate.media_validation_rule'),
             'price'             => 'required|numeric|min:1',
             'type'              => 'required|string|in:rent,sell',
+            'type_id'           => 'required|numeric|exists:ad_types,id',
+
+            // 'instrument_number' => 'required|numeric',
+
+            'nationality_type' => [
+                Rule::requiredIf(function () {
+                    return \in_array('ad', \request()->segments()) !== false;
+                }), 'string', 'in:marketer,company'
+            ],
+            'nationality_number' => ['required', 'numeric', 'min:1'],
+            'license_number' => [Rule::requiredIf(function () {
+                return \in_array('ad', \request()->segments()) !== false;
+            }), 'numeric'],
+            'building_number' => [Rule::requiredIf(function () {
+                return \in_array('ad', \request()->segments()) === false;
+            }), 'numeric'],
+            'additional_number' => [Rule::requiredIf(function () {
+                return \in_array('ad', \request()->segments()) === false;
+            }), 'numeric'],
+            'postal_number' => [Rule::requiredIf(function () {
+                return \in_array('ad', \request()->segments()) === false;
+            }), 'numeric'],
         ];
     }
 
@@ -46,13 +68,17 @@ class AdRequest extends FormRequest
         return true;
     }
 
-    // public function prepareForValidation()
-    // {
-    //     if ($this->type === 'sell') {
-    //         $this->merge([
-    //             'price_of_meters' => intval($this->price / $this->estate['area'])
-    //         ]);
-    //         // $this->price_of_meters = intval($this->price / $this->estate['area']);
-    //     }
-    // }
+    public function prepareForValidation()
+    {
+        if ($this->type === 'sell' && is_null($this->type_id)) {
+            $this->merge([
+                'type_id' => 1
+            ]);
+        }
+        if ($this->type == 'rent' && is_null($this->type_id)) {
+            $this->merge([
+                'type_id' => 4
+            ]);
+        }
+    }
 }

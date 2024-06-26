@@ -3,8 +3,10 @@
 @section('content')
     <div class="grid grid-cols-12 gap-6 mt-5">
         <div class="intro-y col-span-12 flex flex-wrap sm:flex-nowrap items-center mt-2">
-            <a href="{{ route('dashboard.ad.create') }}"
-                class="btn btn-primary shadow-md mr-2">{{ __('admin.add', ['attribute' => '']) }}</a>
+            @can('create_ad')
+                <a href="{{ route('dashboard.ad.create') }}"
+                    class="btn btn-primary shadow-md mr-2">{{ __('admin.add', ['attribute' => '']) }}</a>
+            @endcan
             <div class="w-full sm:w-auto mt-3 sm:mt-0 sm:ml-auto md:ml-0">
                 <div class="w-56 relative text-slate-500">
                     <input id="search" type="text" class="form-control w-56 box pr-10" value="{{ request()->search }}"
@@ -52,79 +54,86 @@
 
         </div>
         <!-- BEGIN: Data List -->
-        <div class="intro-y col-span-12 overflow-auto lg:overflow-visible">
+        <div class="intro-y col-span-12 overflow-auto ">
             <table class="table table-report -mt-2">
                 <thead>
                     <tr>
+                        <th class="text-center whitespace-nowrap">{{ __('validation.attributes.id') }}</th>
+                        <th class="text-center whitespace-nowrap">{{ __('admin.created_at') }}</th>
                         <th class="text-center whitespace-nowrap">{{ __('validation.attributes.title') }}</th>
                         <th class="text-center whitespace-nowrap">{{ __('admin.ad_type.main') }}</th>
-                        <th class="text-center whitespace-nowrap">{{ __('validation.attributes.price') }}</th>
-                        <th class="text-center whitespace-nowrap">{{ __('validation.attributes.category') }}</th>
-                        <th class="text-center whitespace-nowrap">{{ __('validation.attributes.city') }}</th>
-                        <th class="text-center whitespace-nowrap">{{ __('admin.status') }}</th>
+                        <th class="text-center whitespace-nowrap">{{ __('admin.city') }}</th>
+                        <th class="text-center whitespace-nowrap">{{ __('admin.publisher') }}</th>
+                        <th class="text-center whitespace-nowrap">نوع الحساب</th>
+                        <th class="text-center whitespace-nowrap">{{ __('admin.isLicensed') }}</th>
+                        {{-- <th class="text-center whitespace-nowrap">{{ __('admin.status') }}</th> --}}
                         <th class="text-center whitespace-nowrap">{{ __('admin.actions') }}</th>
                     </tr>
                 </thead>
                 <tbody class="text-center">
-                    @foreach ($ads as $ad)
+                    @foreach ($ads as $index => $ad)
                         <tr class="intro-x">
 
+                            <td class="w-40">
+                                {{ $index + 1 }}
+                            </td>
+                            <td class="w-40">
+                                {{ $ad->accepted_at->format('d-m-Y h:i') }}
+                            </td>
                             <td class="w-40">
                                 {{ $ad->estate->title }}
                             </td>
                             <td class="w-40">
                                 {{ __('admin.ad_type')[$ad->type->value] }}
                             </td>
+
                             <td class="w-40">
-                                {{ $ad->price }}
+                                {{ $ad->estate?->city?->name }}
                             </td>
                             <td class="w-40">
-                                {{ $ad->estate->category->name }}
+                                {{ $ad->owner_name }}
                             </td>
                             <td class="w-40">
-                                {{ $ad->estate->city->name }}
+                                {{ $ad?->owner?->type }}
                             </td>
+
                             <td class="w-40">
+                                {{ $ad->is_licensed == 1 ? __('admin.licensed') : __('admin.not_licensed') }}
+                            </td>
+                            {{-- <td class="w-40">
                                 {{ __('admin.approved_statuses')[$ad->status->value] }}
-                            </td>
+                            </td> --}}
                             <td class="table-report__action w-56">
                                 <div class="flex justify-start items-center">
-
-                                    <a class="flex items-center mr-3"
-                                        href="{{ route('dashboard.media.index', $ad->estate->id) }}"
-                                        title="{{ __('validation.attributes.media') }}">
-                                        <i data-feather="film" class="w-4 h-4 mr-1"></i>
-
+                                    <a class="btn btn-warning items-center mr-3"
+                                        title="{{ __('admin.show', ['attribute' => $ad->title]) }}"
+                                        href="{{ route('dashboard.ad.show', $ad->uuid) }}"> <i data-feather="eye"
+                                            class="w-4 h-4 mr-1"></i>
                                     </a>
-                                    <a class="flex items-center mr-3" href="{{ route('dashboard.ad.edit', $ad->uuid) }}"
-                                        title="{{ __('admin.update', ['attribute' => '']) }}">
-                                        <i data-feather="check-square" class="w-4 h-4 mr-1"></i>
-                                    </a>
-                                    <a class="deleteBtn flex items-center text-danger mr-3" href="javascript:;"
-                                        data-tw-toggle="modal" data-tw-target="#delete-confirmation-modal"
-                                        data-id="{{ $ad->uuid }}"
-                                        title="{{ __('admin.delete', ['attribute' => '']) }}">
-                                        <i data-feather="trash-2" class="w-4 h-4 mr-1"></i>
-                                    </a>
-                                    @if ($ad->status->value == 'pending' || $ad->status->value == 'cancelled')
-                                        <a class="acceptBtn flex items-center text-success mr-3" href="javascript:;"
-                                            data-tw-toggle="modal" data-tw-target="#accept-confirmation-modal"
-                                            data-id="{{ $ad->uuid }}" title="{{ __('admin.approve') }}">
-                                            <i data-feather="thumbs-up" class="w-4 h-4 ml-1"></i>
-
+                                    @can('edit_ad')
+                                        <a class="btn btn-primary items-center mr-3"
+                                            href="{{ route('dashboard.ad.edit', $ad->uuid) }}"
+                                            title="{{ __('admin.update', ['attribute' => '']) }}">
+                                            <i data-feather="check-square" class="w-4 h-4 mr-1"></i>
                                         </a>
-                                    @endif
-                                    @if ($ad->status->value == 'approved')
-                                        <a href="#" class="mr-4 ml-4" />
-                                    @endif
-                                    @if ($ad->status->value == 'pending' || $ad->status->value == 'approved')
-                                        <a class="cancelBtn flex items-center text-danger mr-3" href="javascript:;"
-                                            title="{{ __('admin.cancel') }}" data-tw-toggle="modal"
-                                            data-tw-target="#cancel-confirmation-modal" data-id="{{ $ad->uuid }}">
-                                            <i data-feather="thumbs-down" class="w-4 h-4 ml-1"></i>
-
+                                    @endcan
+                                    @can('verify_ad')
+                                        @if ($ad->is_licensed == 0)
+                                            <a class="btn btn-success items-center mr-3"
+                                                href="{{ route('dashboard.ad.show-verify', $ad->uuid) }}"
+                                                title="{{ __('admin.isLicensed', ['attribute' => '']) }}">
+                                                <i data-feather="lock" class="w-4 h-4 mr-1"></i>
+                                            </a>
+                                        @endif
+                                    @endcan
+                                    @can('delete_ad')
+                                        <a class="btn btn-danger items-center mr-3 deleteBtn" href="javascript:;"
+                                            data-id="{{ $ad->uuid }}" data-tw-toggle="modal"
+                                            data-tw-target="#delete-confirmation-modal"
+                                            title="{{ __('admin.delete', ['attribute' => '']) }}">
+                                            <i data-feather="trash" class="w-4 h-4 mr-1"></i>
                                         </a>
-                                    @endif
+                                    @endcan
                                     {{-- accept and decline --}}
                                 </div>
                             </td>
@@ -132,8 +141,7 @@
                     @endforeach
                 </tbody>
             </table>
-            <div id="delete-confirmation-modal" class="modal" tabindex="-1" aria-hidden="true"
-                style="padding-left: 0px;">
+            <div id="delete-confirmation-modal" class="modal" tabindex="-1" aria-hidden="true" style="padding-left: 0px;">
                 <div class="modal-dialog">
                     <div class="modal-content">
                         <div class="modal-body p-0">
@@ -161,7 +169,7 @@
                                         class="btn btn-outline-secondary w-24 mr-1">
                                         {{ __('admin.cancel') }}
                                     </button>
-                                    <button type="submit" class="btn btn-danger w-24" data-id="">
+                                    <button type="submit" class="btn btn-danger w-32" data-id="">
                                         {{ __('admin.delete', ['attribute' => '']) }}
                                     </button>
                                 </form>

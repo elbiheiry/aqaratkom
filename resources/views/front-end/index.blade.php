@@ -24,45 +24,63 @@
         </div>
         <!-- end search-aqar -->
     </div>
-    <!--start of categories -->
-    <section class="categories">
+    <section class="featured-services">
         <div class="container">
             <div class="the-title">
                 <div class="first">
                     <h2>
-                        <img style="padding-left: 5px;" src="{{ asset('front-end/images/icons/deal.png') }}" />
-                        للبيع والإيجار
+                        <img style="padding-left: 5px;" src="{{ asset('front-end/images/group-icon.svg') }}" />
+                        خدمات عقاراتكم المميزة
                     </h2>
-                    <p>احصل علي عقارك بكل سهولة في منصة عقارتكم</p>
-                </div>
-                <div class="second">
-                    <a href="{{ route('front.aqar.index') }}" class="link-style-small">
-                        <span>عرض الكل</span>
-                    </a>
+                    <p>جاهزون لتلبية احتياجاتك بخدماتنا المميزة</p>
                 </div>
             </div>
             <div class="row">
-                @foreach ($categories as $category)
-                    <div class="col-lg-4 col-md-6 single"
-                        href="{{ route('front.aqar.index', ['category_array[]' => $category->id, 'type' => 'rent']) }}">
-                        <div class="cat">
-                            <img src="{{ $category->formatted_background }}" class="photo " />
-                            <div class="content">
-                                <a
-                                    href="{{ route('front.aqar.index', ['category_array[]' => $category->id, 'type' => 'rent']) }}">
-                                    <img src="{{ $category->formatted_url }}" class="category-icon" />
-                                    <span>{{ $category->name }}</span>
-                                </a>
+                <div class="col-md-6">
+                    <a href="{{ route('front.aqar.index') }}?type=sell">
+                        <div class="service">
+                            <div class="parent">
+                                <div class="right">
+                                    <div class="photo">
+                                        <img src="{{ asset('front-end/images/services/Group 44323.svg') }}">
+                                    </div>
+                                    <div class="content">
+                                        <h2>عقارات للبيع</h2>
+                                        <p>هل تبحث عن عقار للبيع</p>
+                                    </div>
+                                </div>
+                                <div class="left">
+                                    <div class="icon"><i class="fa-solid fa-chevron-left"></i></div>
+                                </div>
                             </div>
                         </div>
-                    </div>
-                @endforeach
-
+                    </a>
+                </div>
+                <div class="col-md-6">
+                    <a href="{{ route('front.aqar.index') }}?type=rent">
+                        <div class="service">
+                            <div class="parent">
+                                <div class="right">
+                                    <div class="photo">
+                                        <img src="{{ asset('front-end/images/services/Group 44324.svg') }}">
+                                    </div>
+                                    <div class="content">
+                                        <h2>عقارات للإيجار</h2>
+                                        <p>هل تبحث عن عقار للإيجار</p>
+                                    </div>
+                                </div>
+                                <div class="left">
+                                    <div class="icon"><i class="fa-solid fa-chevron-left"></i></div>
+                                </div>
+                            </div>
+                        </div>
+                    </a>
+                </div>
 
             </div>
         </div>
     </section>
-    <!-- end of categories -->
+    <!-- end of featured-services  -->
     <!--start of add-aqar -->
     <section class="add-aqar">
         <div class="container">
@@ -75,12 +93,19 @@
                         يمكنك تسويق عقارك على موقعنا بكل سهولة، او بإمكانك تفويض فريق عقاراتكم
                         لبيع وتأجير العقار بالنيابة عنك بكل سهولة
                     </p>
-                    <a href="{{ route('front.ad.create') }}">أضف عقارك الأن</a>
+                    @if (auth()->guest() || (auth()->check() && auth()->user()->type != 'customer'))
+                        <a href="{{ route('front.ad.create') }}">أضف عقارك الأن</a>
+                    @endif
+
                 </div>
                 <div class="second">
-                    <a href="{{ route('front.ad.create') }}">
+                    @if (auth()->guest() || (auth()->check() && auth()->user()->type != 'customer'))
+                        <a href="{{ route('front.ad.create') }}">
+                            <img src="{{ asset('front-end/images/add-property.png') }}" />
+                        </a>
+                    @else
                         <img src="{{ asset('front-end/images/add-property.png') }}" />
-                    </a>
+                    @endif
                 </div>
             </div>
         </div>
@@ -94,9 +119,9 @@
                 <div class="first">
                     <h2>
                         <img style="padding-left: 5px;" src="{{ asset('front-end/images/icons/placeholder.png') }}" />
-                        العقارات المضافة حديثا
+                        العقارات المميزة
                     </h2>
-                    <p>تصفح أفضل العقارات المضافة حديثا علي منصة عقارتكم</p>
+                    <p>تصفح أفضل العقارات المميزة علي منصة عقارتكم</p>
                 </div>
                 <div class="second">
                     <a href="{{ route('front.aqar.index') }}" class="link-style-small">
@@ -106,71 +131,106 @@
             </div>
             <div class="row">
                 @foreach ($latestAds as $ad)
-                    <div class="col-lg-4 col-md-6">
-                        <div class="feat hvr-reveal">
-                            <figure class="photo hover-effect">
-                                <a href="{{ route('front.aqar.show', ['ad' => $ad->uuid]) }}">
-                                    <img src="{{ asset($ad->estate->images->first()->url) }}" class="photo" />
-                                </a>
-                            </figure>
+                    <div class="col-lg-4 col-md-6" data-sal-duration="700" data-sal="slide-up">
+                        <div class="feat">
+
+                            <div class="photo">
+                                @if ($ad->is_licensed)
+                                    <a href="{{ route('front.aqar.show', ['ad' => $ad->uuid]) }}">
+                                        <img src="{{ asset($ad->estate->images->first()->url) }}" class="photo" />
+                                    </a>
+                                @else
+                                    <a href="javascript:;" data-bs-toggle="modal" data-bs-target="#not-licensed-ad-modal">
+                                        <img src="{{ asset($ad->estate->images->first()->url) }}" class="photo" />
+                                    </a>
+                                @endif
+
+                            </div>
                             <div class="info">
-                                <ul>
-                                    <li>
-                                        <div class="first">
-                                            <p>{{ $ad->estate->title }}</p>
-                                        </div>
-                                        <div class="second">
-                                            <i class="fa-regular fa-eye"></i>
-                                            <span>{{ $ad->views }}</span>
-                                        </div>
-                                    </li>
-                                    <li>
-                                        <div class="first">
-                                            <p>
-                                                <img src="{{ asset('front-end/images/icons/place.png') }}" />
-                                                <span>
-                                                    {{ $ad->estate->address }}
-                                                </span>
-                                            </p>
-                                        </div>
-                                        <div class="second">
-                                            <h2>{{ $ad->price }} ريال</h2>
-                                        </div>
-                                    </li>
-                                    <li>
-                                        <div class="first">
-                                            <img src="{{ asset('front-end/images/icons/plans.png') }}" />
+                                <div class="content">
 
-                                            <span>{{ $ad->estate->area }} متر</span>
-                                        </div>
-                                        <div class="second">
-                                            <img src="{{ asset('front-end/images/icons/plans.png') }}" />
+                                    <p class="title">
+                                        @if ($ad->is_licensed)
+                                            <a href="{{ route('front.aqar.show', ['ad' => $ad->uuid]) }}">
+                                                {{ $ad->estate->title }}
+                                            </a>
+                                        @else
+                                            <a href="javascript:;" data-bs-toggle="modal"
+                                                data-bs-target="#not-licensed-ad-modal">
+                                                {{ $ad->estate->title }}
+                                            </a>
+                                        @endif
+                                    </p>
+                                    <p class="sub-title">{{ $ad->estate->address }}</p>
+                                </div>
+                                <div class="d-flex" style="padding:5px 15px; justify-content:space-between">
 
-                                            <span>{{ $ad->estate->bedroom }} غرف</span>
-                                        </div>
-                                        <div class="second">
-                                            <img src="{{ asset('front-end/images/icons/time.png') }}" />
+                                    <div class="amount">
+                                        <span><img src="{{ asset('front-end/images/menu (3).png') }}">
+                                            {{ $ad->estate->category->name }}</span>
+                                    </div>
 
-                                            <span>{{ $ad->formattedAcceptedDate }}</span>
-                                        </div>
-                                    </li>
-                                </ul>
+
+                                    <div class="amount">
+                                        <span><img
+                                                src="{{ asset('front-end/images/Group 539.png') }}">{{ $ad->formattedAcceptedDate }}</span>
+                                    </div>
+
+
+                                    <div class="amount">
+                                        <span><img
+                                                src="{{ asset('front-end/images/Group 44464.svg') }}">{{ $ad->estate->area }}
+                                            متر</span>
+
+                                    </div>
+                                </div>
+
+                            </div>
+                            <div class="d-flex" style="padding:0px 15px; justify-content:space-between">
+
+                                @if ($ad->is_licensed)
+                                    <div class="verify">
+                                        <span>مرخص</span>
+                                    </div>
+                                @else
+                                    <div class="verify unactive">
+                                        <span>غير مرخص</span>
+                                    </div>
+                                @endif
+                                <div class="verify price ">
+                                    <p>{{ $ad->price }} ريال</p>
+                                </div>
+
+                            </div>
+
+                            @if ($ad->is_licensed)
                                 <a href="{{ route('front.aqar.show', ['ad' => $ad->uuid]) }}" class="watch-details">
                                     مشاهدة تفاصيل الإعلان
                                     <i class="fa-solid fa-arrow-left"></i>
                                 </a>
-                            </div>
+                            @else
+                                <a href="javascript:;" data-bs-toggle="modal" data-bs-target="#not-licensed-ad-modal"
+                                    class="watch-details">
+                                    مشاهدة تفاصيل الإعلان
+                                    <i class="fa-solid fa-arrow-left"></i>
+                                </a>
+                            @endif
+                            @if ($ad->is_featured)
+                                <div class="featured-ad">
+                                    إعلان مميز
+                                </div>
+                            @endif
+
                         </div>
                     </div>
                 @endforeach
-
             </div>
         </div>
     </section>
     <!--end of featured-aqars -->
 
     <!--start of download app -->
-    <section class="add-aqar downloadNow">
+    <section class="add-aqar downloadNow" style="margin-top:4rem">
         <div class="container">
             <div class="the-title">
                 <div class="first">
@@ -198,6 +258,7 @@
             </div>
         </div>
     </section>
+    @include('partials.not-licensed-ads');
     <!--end of download app -->
 @endsection
 @push('custom-script')

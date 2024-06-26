@@ -1,4 +1,3 @@
-
 const loadMazadCarousel = () => {
     $(".mzadSingle").owlCarousel({
         autoplay: false,
@@ -24,6 +23,7 @@ const loadMazadCarousel = () => {
     });
 };
 $(document).ready(function () {
+    
     $("#stars li")
         .on("mouseover", function () {
             var onStar = parseInt($(this).data("value"), 10); // The star currently mouse on
@@ -70,6 +70,9 @@ $(document).ready(function () {
         placeholder: "الرياض",
     });
     $("#city-select").select2({
+        placeholder: "الرياض",
+    });
+    $("#advertiser_relation-select").select2({
         placeholder: "الرياض",
     });
     $("#city-input").select2({
@@ -264,8 +267,8 @@ var locations = [
 //     );
 // }
 
-function myFunction() {
-    let pass = document.getElementById("inputpass");
+function myFunction(id) {
+    let pass = document.getElementById(id);
     if (pass.type === "password") {
         pass.type = "text";
     } else {
@@ -273,8 +276,8 @@ function myFunction() {
     }
 }
 
-function myFunction2() {
-    let c = document.getElementById("confirmpass");
+function myFunction2(id) {
+    let c = document.getElementById(id);
     if (c.type === "password") {
         c.type = "text";
     } else {

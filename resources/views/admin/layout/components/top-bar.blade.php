@@ -79,32 +79,29 @@
     </div> --}}
     <!-- END: Search -->
     <!-- BEGIN: Notifications -->
-    {{-- <div class="intro-x dropdown mr-auto sm:mr-6">
+    <div class="intro-x dropdown mr-auto ml-5 sm:mr-6">
         <div class="dropdown-toggle notification notification--bullet cursor-pointer" role="button"
             aria-expanded="false" data-tw-toggle="dropdown">
             <i data-feather="bell" class="notification__icon dark:text-slate-500"></i>
         </div>
+        {{-- get all notifications from user and make read functionality --}}
         <div class="notification-content pt-2 dropdown-menu">
             <div class="notification-content__box dropdown-content">
-                <div class="notification-content__title">Notifications</div>
-                <div class="cursor-pointer relative flex items-center">
-                    <div class="w-12 h-12 flex-none image-fit mr-1">
-                        <img alt="Rubick Tailwind HTML Admin Template" class="rounded-full" src="#">
-                        <div
-                            class="w-3 h-3 bg-success absolute right-0 bottom-0 rounded-full border-2 border-white dark:border-darkmode-600">
+                <div class="notification-content__title">الاشعارات</div>
+                @foreach (auth()->user()->latestNotifications as $index => $notification)
+                    <div class="cursor-pointer relative block items-center {{ !$index == 0 ? 'mt-5' : '' }}">
+                        <div class="ml-2 overflow-hidden">
+                            <div class="flex items-center">
+                                <div class="text-xs text-slate-400 ml-auto whitespace-nowrap">
+                                    {{ $notification->created_at->diffForHumans() }}</div>
+                            </div>
+                            <div class="w-full truncate text-slate-500 mt-0.5">{{ $notification->data['body'] }}</div>
                         </div>
                     </div>
-                    <div class="ml-2 overflow-hidden">
-                        <div class="flex items-center">
-                            <a href="javascript:;" class="font-medium truncate mr-5">Name</a>
-                            <div class="text-xs text-slate-400 ml-auto whitespace-nowrap">Time</div>
-                        </div>
-                        <div class="w-full truncate text-slate-500 mt-0.5">Content</div>
-                    </div>
-                </div>
+                @endforeach
             </div>
         </div>
-    </div> --}}
+    </div>
     <!-- END: Notifications -->
     <!-- BEGIN: Account Menu -->
     <div class="intro-x dropdown w-8 h-8">
@@ -121,8 +118,8 @@
                     <hr class="dropdown-divider border-white/[0.08]">
                 </li>
                 <li>
-                    <a href="{{ route('dashboard.change-profile.index') }}" class="dropdown-item hover:bg-white/5"> <svg
-                            xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+                    <a href="{{ route('dashboard.change-profile.index') }}" class="dropdown-item hover:bg-white/5">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
                             fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
                             stroke-linejoin="round" icon-name="user" data-lucide="user"
                             class="lucide lucide-user w-4 h-4 mr-2">
@@ -137,8 +134,7 @@
                             fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
                             stroke-linejoin="round" icon-name="lock" data-lucide="lock"
                             class="lucide lucide-lock w-4 h-4 ml-2">
-                            <rect x="3" y="11" width="18" height="11" rx="2"
-                                ry="2"></rect>
+                            <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
                             <path d="M7 11V7a5 5 0 0110 0v4"></path>
                         </svg> {{ __('admin.change_password') }} </a>
                 </li>
@@ -153,8 +149,7 @@
                                 width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
                                 stroke-width="2" stroke-linecap="round" stroke-linejoin="round" icon-name="toggle-right"
                                 data-lucide="toggle-right" class="lucide lucide-toggle-right w-4 h-4 ml-2">
-                                <rect x="1" y="5" width="22" height="14" rx="7"
-                                    ry="7"></rect>
+                                <rect x="1" y="5" width="22" height="14" rx="7" ry="7"></rect>
                                 <circle cx="16" cy="12" r="3"></circle>
                             </svg>{{ __('admin.logout') }}</button>
                     </form>

@@ -41,9 +41,14 @@ const setFilters = () => {
     setSliderAttributes(areaSlider, searchFormArray.area);
 };
 const isCompany = () => location.href.search("company") > -1;
+const isMarketer = () => location.href.search("marketer") > -1;
 if (isCompany()) {
     const pathSplit = location.pathname.split("/");
     searchForm.company = pathSplit[pathSplit.length - 1];
+}
+if (isMarketer()) {
+    const pathSplit = location.pathname.split("/");
+    searchForm.marketer = pathSplit[pathSplit.length - 1];
 }
 /* chnage functions section*/
 const changeType = (type) => {

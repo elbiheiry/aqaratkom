@@ -2,23 +2,32 @@
 
 namespace Modules\Auth\Services;
 
+use App\DataTransferObjects\QrcodeDto;
 use App\Exceptions\InvalidOtpException;
 use App\Exceptions\OldPasswordIsInvalidException;
 use App\Exceptions\UserCredentialsAreWrong;
 use App\Exceptions\UserIsBlocked;
+use App\Models\BlockedAdvertiserID;
+use App\Models\BlockedNationalities;
+use App\Models\BlockedUsers;
 use App\Services\MsegatService;
+use App\Services\NafathService;
 use Modules\Auth\Entities\User;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Str;
 use Illuminate\Auth\AuthenticationException;
+use Illuminate\Contracts\Auth\Authenticatable;
 use Illuminate\Support\Facades\DB;
 use Modules\Auth\DataTransferObjects\ChangePasswordDTO;
 use Modules\Auth\DataTransferObjects\ChangeProfileDTO;
 use Modules\Auth\DataTransferObjects\ChangeProfileImageDTO;
 use Modules\Auth\Entities\ChangePhoneOTP;
 use Modules\Auth\Entities\VerificationCode;
+use Modules\Auth\Http\Requests\Api\NafathLoginRequest;
 use Modules\Auth\Http\Requests\Api\RegisterRequest;
+use Modules\Setting\Services\SettingsService;
+use Modules\Users\Entities\OwnerProfile;
 
 class AuthService
 {
@@ -31,27 +40,20 @@ class AuthService
     public static function register(RegisterRequest $request)
     {
         self::verifyOtp($request->get('phone'), $request->get('otp'));
+
+
         $request->merge([
             'password' => Hash::make($request->get('password')),
+            // 'free_ads' => SettingsService::getSingle('free_package', 'ads-count')['value'],
+
         ]);
         return DB::transaction(function () use ($request) {
             $data = $request->all();
-            if ($request->get('type') == 'company') {
-                $data['type'] = 'customer';
-            }
-            if ($request->file('profile')) {
-                $data['profile'] = $request->file('profile')->store('', ['disk' => 'profile']);
-            }
             $user = User::create($data);
             $user->phone_verified_at = now();
+            $user->type = "customer";
+            $user->profile = 'default/profile.png';
             $user->save();
-            if ($request->get('type') == 'marketer') {
-                $request->merge([
-                    'whatsapp_number' => $request->get('phone'),
-                ]);
-                MarketerProfileService::create($request, $user);
-            }
-            $user->refresh();
             return $user;
         });
     }
@@ -78,11 +80,9 @@ class AuthService
             // Revoke old token
             // $user = User::where('phone', $credentials['phone'])->first();
             $user->update(['mobile_token' => $mobileToken]);
-            $user->tokens()->where('name', 'access token')->delete();
-            return $user;
         }
-
-        return true;
+        $user->tokens()->where('name', 'access token')->delete();
+        return $user;
     }
 
     /**
@@ -107,13 +107,18 @@ class AuthService
     public static function generateOtp($phone)
     {
         $verificationCode = VerificationCode::where('phone', $phone)->latest()->first();
-        if ($verificationCode && now()->isBefore($verificationCode->expire_at)) {
+        if ($verificationCode && now()->diffInSeconds($verificationCode->expire_at) < 30) {
             $verificationCode->phone = $phone;
             return $verificationCode;
         }
-        $code = rand(123456, 999999);
-        // $code = 111111;
-        MsegatService::sendOTP($phone, $code);
+        if (config('app.is_dev')) {
+            $code = 111111;
+        } else {
+            $code = rand(123456, 999999);
+            // $code = 111111;
+            MsegatService::sendOTP($phone, $code);
+        }
+
         return VerificationCode::create([
             'phone' => $phone,
             // 'otp' => rand(123456, 999999),
@@ -134,7 +139,7 @@ class AuthService
             ->where([
                 ['phone', $phone],
                 ['otp', $otp]
-            ])->first();
+            ])->latest('id')->first();
 
         if (!isset($verificationCode) || now()->isAfter($verificationCode->expire_at)) {
             throw new InvalidOtpException();
@@ -179,9 +184,10 @@ class AuthService
     {
         auth()->user()->update($changeProfileDTO->toArray());
     }
-    public static function changeProfileImage(ChangeProfileImageDTO $changeProfileImageDTO)
+    public static function changeProfileImage(ChangeProfileImageDTO $changeProfileImageDTO, Authenticatable $user)
     {
-        auth()->user()->update([
+
+        $user->update([
             'profile' => \update_image([
                 'oldLink'   => $changeProfileImageDTO->oldImage,
                 'icon'      => $changeProfileImageDTO->image,
@@ -221,5 +227,30 @@ class AuthService
         }
         $verificationCode->user()->update(['phone' => $phone]);
         $verificationCode->delete();
+    }
+    public static function verifyAccount(string $nationalNumber)
+    {
+        if (static::isBlockedNationality($nationalNumber)) {
+            throw new UserIsBlocked();
+        }
+
+        return NafathService::createRequest($nationalNumber);
+        // auth()->user()->update(['is_authorized' => true]);
+    }
+    public static function loginByNafath(NafathLoginRequest $request)
+    {
+        return NafathService::createRequest($request->national_number, 'login', $request->mobile_token);
+    }
+    public static function isBlocked(string $phone)
+    {
+        return BlockedUsers::where('phone', $phone)->exists();
+    }
+    public static function isBlockedNationality(string $nationality)
+    {
+        return BlockedNationalities::where('nationality', $nationality)->exists();
+    }
+    public static function isBlockedAdvertiserID(string $advertiseID)
+    {
+        return BlockedAdvertiserID::where('advertiser_id', $advertiseID)->exists();
     }
 }

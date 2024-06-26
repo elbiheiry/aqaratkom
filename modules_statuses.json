@@ -19,5 +19,11 @@
     "Notification": true,
     "Package": true,
     "Transaction": true,
-    "SEO": true
+    "SEO": true,
+    "Coupon": true,
+    "Mortgage": true,
+    "AdLicense": true,
+    "AdSettings": true,
+    "Message": true,
+    "EstateRequest": true
 }

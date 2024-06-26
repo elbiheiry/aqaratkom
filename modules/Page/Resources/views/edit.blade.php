@@ -26,9 +26,11 @@
                     </div>
                 </div>
                 <div class="input-form">
-                    <button class="btn btn-primary mt-5">
-                        {{ __('admin.update', ['attribute' => '']) }}
-                    </button>
+                    @can('edit_page')
+                        <button class="btn btn-primary mt-5">
+                            {{ __('admin.update', ['attribute' => '']) }}
+                        </button>
+                    @endcan
                 </div>
         </div>
         </form> <!-- END: Validation Form -->

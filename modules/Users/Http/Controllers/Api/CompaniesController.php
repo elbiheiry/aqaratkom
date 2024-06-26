@@ -37,14 +37,14 @@ class CompaniesController extends Controller
      */
     public function show(CompanyProfile $company)
     {
-        $company->load(['user' => fn ($query) => $query->select(['id', 'phone', 'name'])]);
+        $company->load(['user' => fn ($query) => $query->select(['id', 'phone', 'name', 'is_authorized', 'is_featured'])]);
         return new CompanyShowResource($company);
     }
     public function ads($company)
     {
         //add phone number without the need to load owner relationship
         $company = CompanyProfile::select(['user_id'])
-            ->with(['user' => fn ($query) => $query->select(['id', 'name', 'phone', 'type'])])
+            ->with(['user' => fn ($query) => $query->select(['id', 'name', 'phone', 'type', 'is_authorized', 'is_featured'])])
             ->where('uuid', $company)
             ->firstOrFail();
         $adService = new AdService();

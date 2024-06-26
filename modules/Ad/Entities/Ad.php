@@ -2,6 +2,7 @@
 
 namespace Modules\Ad\Entities;
 
+use App\Models\AdView;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Model;
@@ -12,6 +13,12 @@ use Modules\Ad\Enums\AdTypeEnum;
 use Modules\Auth\Entities\User;
 use Modules\Estate\Entities\Estate;
 use Illuminate\Support\Str;
+
+use Modules\Package\Enums\PackageFeatureTypeEnum;
+
+use Modules\Ad\Enums\AdAdvertiser;
+use Modules\Transaction\Entities\Transaction;
+use Modules\Transaction\Enums\PaymentTypeEnum;
 use Spatie\Sitemap\Contracts\Sitemapable;
 
 use Spatie\Sitemap\Tags\Url;
@@ -32,12 +39,36 @@ class Ad extends Model implements Sitemapable
         'accepted_at',
         'owner_name',
         'owner_phone',
-        'price_of_meters'
+        'price_of_meters',
+        'ad_type_id',
+        'is_featured',
+        'featured_at',
+        'featured_expires_at',
+        'is_request',
+        'is_licensed',
+        'instrument_number',
+        'advertiser_relation',
+        'is_license_request',
+        'license_number',
+        'license_cost',
+        'nationality_id',
+        'building_number',
+        'additional_number',
+        'postal_number',
+        'ownership_data',
+        'has_new_details',
+        'is_paid_rent',
+        'nationality_type',
+        'is_converted',
+        'is_failed',
+        'failed_reason',
+        'user_price'
     ];
     protected $casts = [
         'status' => AdStatusEnum::class,
+        'advertiser_relation' => AdAdvertiser::class,
         'type'  => AdTypeEnum::class,
-        'accepted_at' => 'immutable_datetime'
+        'accepted_at' => 'immutable_datetime',
     ];
     public static function boot()
     {
@@ -66,6 +97,11 @@ class Ad extends Model implements Sitemapable
     public function reports(): \Illuminate\Database\Eloquent\Relations\HasMany
     {
         return $this->hasMany(AdReport::class);
+    }
+    public function licenseInvoice()
+    {
+        return $this->hasOne(Transaction::class, 'transactionable_id')
+            ->where('service_type', PaymentTypeEnum::AdvertisingLicense);
     }
     /**
      * Get the icon url.
@@ -108,6 +144,7 @@ class Ad extends Model implements Sitemapable
     {
         return Attribute::make(
             get: fn ($value, $attributes) => route('front.aqar.show', ['ad' => $attributes['uuid']]),
+            // get: fn ($value, $attributes) => "https://m.aqaratikom.com/#/adDetails_page/" . $attributes['uuid'],
         );
     }
 
@@ -122,12 +159,55 @@ class Ad extends Model implements Sitemapable
     }
     public function scopeStatus(Builder $query, string $status): Builder
     {
-        return $query->where('status', $status);
+        return $query->when(strlen($status), function ($builder) use ($status) {
+            $builder->where('status', $status);
+        });
     }
     public function toSitemapTag(): \Spatie\Sitemap\Tags\Url|array|string
     {
         return route('front.aqar.show', ['ad' => $this->uuid]);
     }
+    public function subtype()
+    {
+        return $this->belongsTo(AdType::class, 'ad_type_id');
+    }
+    public function adViews()
+    {
+        return $this->hasMany(AdView::class);
+    }
+
+    public function scopeLicenseStatus(Builder $builder, string $status)
+    {
+        if ($status == "all") {
+            return $builder;
+        }
+        if ($status == 'pending') {
+            return $builder->whereNull('license_number');
+        }
+        return $builder->whereNotNull('license_number');
+    }
+
+    public function scopeOwner(Builder $builder, int $userID)
+    {
+        return $builder->where('user_id', $userID);
+    }
+    public function scopeNormalAd(Builder $builder)
+    {
+        return $builder
+            ->where('is_license_request', false)
+            ->orWhere(function ($builder) {
+                $builder->where('is_license_request', true)->whereNotNull('license_number');
+            });
+    }
+    public function scopeLicensed(Builder $builder)
+    {
+        return $builder->where('is_licensed', 1);
+    }
+    public function scopeAdMarketing(Builder $builder)
+    {
+        return $builder->where('is_request', 1)->where('status', AdStatusEnum::APPROVED);
+    }
+
     // protected static function newFactory()
     // {
     //     return \Modules\Ad\Database\factories\AdFactory::new();

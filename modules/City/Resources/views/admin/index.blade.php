@@ -3,8 +3,10 @@
 @section('content')
     <div class="grid grid-cols-12 gap-6 mt-5">
         <div class="intro-y col-span-12 flex flex-wrap sm:flex-nowrap items-center mt-2">
-            <a href="{{ route('dashboard.city.create') }}"
-                class="btn btn-primary shadow-md mr-2">{{ __('admin.add', ['attribute' => '']) }}</a>
+            @can('create_city')
+                <a href="{{ route('dashboard.city.create') }}"
+                    class="btn btn-primary shadow-md mr-2">{{ __('admin.add', ['attribute' => '']) }}</a>
+            @endcan
             <div class="w-full sm:w-auto mt-3 sm:mt-0 sm:ml-auto md:ml-0">
                 <div class="w-56 relative text-slate-500">
                     <input id="search" type="text" class="form-control w-56 box pr-10" value="{{ request()->search }}"
@@ -14,7 +16,7 @@
             </div>
         </div>
         <!-- BEGIN: Data List -->
-        <div class="intro-y col-span-12 overflow-auto lg:overflow-visible">
+        <div class="intro-y col-span-12 overflow-auto ">
             <table class="table table-report -mt-2">
                 <thead>
                     <tr>
@@ -31,21 +33,27 @@
                             </td>
                             <td class="table-report__action w-56">
                                 <div class="flex justify-center items-center">
-                                    <a class="flex items-center mr-3"
-                                        href="{{ route('dashboard.neighborhood.index', $city->id) }}">
-                                        <i data-feather="layers" class="w-4 h-4 mr-1"></i>
-                                        احياء
-                                    </a>
-                                    <a class="flex items-center mr-3" href="{{ route('dashboard.city.edit', $city->id) }}">
-                                        <i data-feather="check-square" class="w-4 h-4 mr-1"></i>
-                                        {{ __('admin.update', ['attribute' => '']) }}
-                                    </a>
-                                    <a class="deleteBtn flex items-center text-danger" href="javascript:;"
-                                        data-tw-toggle="modal" data-tw-target="#delete-confirmation-modal"
-                                        data-id="{{ $city->id }}">
-                                        <i data-feather="trash-2" class="w-4 h-4 mr-1"></i>
-                                        {{ __('admin.delete', ['attribute' => '']) }}
-                                    </a>
+                                    @can('view_neighborhood')
+                                        <a class="flex items-center mr-3"
+                                            href="{{ route('dashboard.neighborhood.index', $city->id) }}">
+                                            <i data-feather="layers" class="w-4 h-4 mr-1"></i>
+                                            احياء
+                                        </a>
+                                    @endcan
+                                    @can('edit_city')
+                                        <a class="flex items-center mr-3" href="{{ route('dashboard.city.edit', $city->id) }}">
+                                            <i data-feather="check-square" class="w-4 h-4 mr-1"></i>
+                                            {{ __('admin.update', ['attribute' => '']) }}
+                                        </a>
+                                    @endcan
+                                    @can('delete_city')
+                                        <a class="deleteBtn flex items-center text-danger" href="javascript:;"
+                                            data-tw-toggle="modal" data-tw-target="#delete-confirmation-modal"
+                                            data-id="{{ $city->id }}">
+                                            <i data-feather="trash-2" class="w-4 h-4 mr-1"></i>
+                                            {{ __('admin.delete', ['attribute' => '']) }}
+                                        </a>
+                                    @endcan
                                 </div>
                             </td>
                         </tr>
@@ -80,7 +88,7 @@
                                         class="btn btn-outline-secondary w-24 mr-1">
                                         {{ __('admin.cancel') }}
                                     </button>
-                                    <button type="submit" class="btn btn-danger w-24" data-id="">
+                                    <button type="submit" class="btn btn-danger w-32" data-id="">
                                         {{ __('admin.delete', ['attribute' => '']) }}
                                     </button>
                                 </form>

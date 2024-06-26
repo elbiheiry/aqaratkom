@@ -9,10 +9,20 @@ class MsegatService
 
     public static function sendSMS(string $phone, string $message)
     {
-
         return Http::post("https://www.msegat.com/gw/sendsms.php", [
             "userName" => config('msegat.user_name'),
             "numbers" => str_replace('+', '', $phone),
+            "userSender" => config('msegat.sender_name'),
+            "apiKey" => config('msegat.api_key'),
+            "msg" => $message
+        ])->json();
+    }
+
+    public static function sendSMSToGroup(string $phones, string $message)
+    {
+        return Http::post("https://www.msegat.com/gw/sendsms.php", [
+            "userName" => config('msegat.user_name'),
+            "numbers" => $phones,
             "userSender" => config('msegat.sender_name'),
             "apiKey" => config('msegat.api_key'),
             "msg" => $message

@@ -19,9 +19,20 @@ class JsonResponseMessages
         return response()
             ->json(['message' => __('messages.success_update')]);
     }
-    public static function error(): \Illuminate\Http\JsonResponse
+    public static function featuredSuccessfully(): \Illuminate\Http\JsonResponse
     {
         return response()
-            ->json(['message' => __('messages.something_happened')], 500);
+            ->json([
+                'message' => __('messages.ad_is_featured'),
+                'is_featured' => true,
+            ]);
+    }
+    public static function error(?string $message = null): \Illuminate\Http\JsonResponse
+    {
+        if (is_null($message)) {
+            $message = __('messages.something_happened');
+        }
+        return response()
+            ->json(['message' => $message], 500);
     }
 }

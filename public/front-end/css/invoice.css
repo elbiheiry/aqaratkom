@@ -1,0 +1,743 @@
+.mediaViewInfo {
+    --web-view-name: الفاتورة;
+    --web-view-id: Artboard;
+    --web-scale-on-resize: true;
+    --web-enable-deep-linking: true;
+}
+:root {
+    --web-view-ids: Artboard;
+}
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    border: none;
+}
+#Artboard {
+    position: absolute;
+    width: 840.91px;
+    height: 1190px;
+    background-color: rgba(255, 255, 255, 1);
+    overflow: hidden;
+    --web-view-name: الفاتورة;
+    --web-view-id: Artboard;
+    --web-scale-on-resize: true;
+    --web-enable-deep-linking: true;
+}
+#back_5 {
+    fill: rgba(250, 250, 250, 1);
+}
+.back_5 {
+    position: absolute;
+    overflow: visible;
+    width: 707px;
+    height: 76px;
+    left: 67px;
+    top: 1091px;
+}
+#total-amount {
+    left: 690px;
+    top: 1116px;
+    position: absolute;
+    overflow: visible;
+    width: 66px;
+    white-space: nowrap;
+    text-align: left;
+    font-family: Tajawal;
+    font-style: normal;
+    font-weight: bold;
+    font-size: 18px;
+    color: rgba(0, 0, 0, 1);
+}
+#n_1 {
+    left: 129px;
+    top: 1117px;
+    position: absolute;
+    overflow: visible;
+    width: 14px;
+    white-space: nowrap;
+    text-align: left;
+    font-family: Tajawal;
+    font-style: normal;
+    font-weight: bold;
+    font-size: 16px;
+    color: rgba(0, 0, 0, 1);
+}
+#Text {
+    left: 86px;
+    top: 1117px;
+    position: absolute;
+    overflow: visible;
+    width: 34px;
+    white-space: nowrap;
+    text-align: left;
+    font-family: Tajawal;
+    font-style: normal;
+    font-weight: bold;
+    font-size: 16px;
+    color: rgba(0, 0, 0, 1);
+}
+#Group_44855 {
+    position: absolute;
+    width: 711px;
+    height: 129px;
+    left: 65px;
+    top: 754px;
+    overflow: visible;
+}
+#back_2 {
+    fill: rgba(250, 250, 250, 1);
+}
+.back_2 {
+    position: absolute;
+    overflow: visible;
+    width: 711px;
+    height: 129px;
+    left: 0px;
+    top: 0px;
+}
+#status-successful-operation {
+    left: 647px;
+    top: 28px;
+    position: absolute;
+    overflow: visible;
+    width: 44px;
+    white-space: nowrap;
+    text-align: left;
+    font-family: Tajawal;
+    font-style: normal;
+    font-weight: normal;
+    font-size: 18px;
+    color: rgba(0, 0, 0, 1);
+}
+#Rectangle_1172 {
+    opacity: 0.09;
+    fill: rgba(0, 186, 0, 1);
+}
+.Rectangle_1172 {
+    position: absolute;
+    overflow: visible;
+    width: 109px;
+    height: 30px;
+    left: 21px;
+    top: 25px;
+}
+#n_ {
+    left: 34px;
+    top: 28px;
+    position: absolute;
+    overflow: visible;
+    width: 80px;
+    white-space: nowrap;
+    text-align: left;
+    font-family: Tajawal;
+    font-style: normal;
+    font-weight: normal;
+    font-size: 16px;
+    color: rgba(0, 186, 0, 1);
+}
+#paid-via-stcpay {
+    left: 573px;
+    top: 80px;
+    position: absolute;
+    overflow: visible;
+    width: 118px;
+    white-space: nowrap;
+    text-align: left;
+    font-family: Tajawal;
+    font-style: normal;
+    font-weight: normal;
+    font-size: 18px;
+    color: rgba(0, 0, 0, 1);
+}
+#stc_pay_ {
+    left: 79px;
+    top: 80px;
+    position: absolute;
+    overflow: visible;
+    width: 60px;
+    white-space: nowrap;
+    text-align: left;
+    font-family: Tajawal;
+    font-style: normal;
+    font-weight: normal;
+    font-size: 18px;
+    color: rgba(0, 0, 0, 1);
+}
+#download {
+    filter: drop-shadow(0px 3px 6px rgba(0, 0, 0, 0.161));
+    position: absolute;
+    width: 43px;
+    height: 24px;
+    left: 21px;
+    top: 81px;
+    overflow: visible;
+}
+#Group_44854 {
+    position: absolute;
+    width: 711px;
+    height: 280px;
+    left: 65px;
+    top: 459px;
+    overflow: visible;
+}
+#back_1 {
+    fill: rgba(250, 250, 250, 1);
+}
+.back_1 {
+    position: absolute;
+    overflow: visible;
+    width: 711px;
+    height: 280px;
+    left: 0px;
+    top: 0px;
+}
+#service-silver-package-subscri {
+    left: 639px;
+    top: 32px;
+    position: absolute;
+    overflow: visible;
+    width: 52px;
+    white-space: nowrap;
+    text-align: left;
+    font-family: Tajawal;
+    font-style: normal;
+    font-weight: normal;
+    font-size: 18px;
+    color: rgba(0, 0, 0, 1);
+}
+#n____ {
+    left: 21px;
+    top: 32px;
+    position: absolute;
+    overflow: visible;
+    width: 248px;
+    white-space: nowrap;
+    text-align: left;
+    font-family: Tajawal;
+    font-style: normal;
+    font-weight: normal;
+    font-size: 18px;
+    color: rgba(0, 0, 0, 1);
+}
+#date {
+    left: 642px;
+    top: 82px;
+    position: absolute;
+    overflow: visible;
+    width: 49px;
+    white-space: nowrap;
+    text-align: left;
+    font-family: Tajawal;
+    font-style: normal;
+    font-weight: normal;
+    font-size: 18px;
+    color: rgba(0, 0, 0, 1);
+}
+#n_2012024 {
+    left: 21px;
+    top: 82px;
+    position: absolute;
+    overflow: visible;
+    width: 83px;
+    white-space: nowrap;
+    text-align: left;
+    font-family: Tajawal;
+    font-style: normal;
+    font-weight: normal;
+    font-size: 18px;
+    color: rgba(0, 0, 0, 1);
+}
+#Text_dc {
+    left: 644px;
+    top: 132px;
+    position: absolute;
+    overflow: visible;
+    width: 47px;
+    white-space: nowrap;
+    text-align: left;
+    font-family: Tajawal;
+    font-style: normal;
+    font-weight: normal;
+    font-size: 18px;
+    color: rgba(0, 0, 0, 1);
+}
+#n_00 {
+    left: 34px;
+    top: 132px;
+    position: absolute;
+    overflow: visible;
+    width: 35px;
+    white-space: nowrap;
+    text-align: left;
+    font-family: Tajawal;
+    font-style: normal;
+    font-weight: normal;
+    font-size: 18px;
+    color: rgba(0, 0, 0, 1);
+}
+#Text_de {
+    left: 21px;
+    top: 132px;
+    position: absolute;
+    overflow: visible;
+    width: 12px;
+    white-space: nowrap;
+    text-align: left;
+    font-family: Tajawal;
+    font-style: normal;
+    font-weight: normal;
+    font-size: 18px;
+    color: rgba(0, 0, 0, 1);
+}
+#invoice-number {
+    left: 602px;
+    top: 182px;
+    position: absolute;
+    overflow: visible;
+    width: 89px;
+    white-space: nowrap;
+    text-align: left;
+    font-family: Tajawal;
+    font-style: normal;
+    font-weight: normal;
+    font-size: 18px;
+    color: rgba(0, 0, 0, 1);
+}
+#n_52321455 {
+    left: 21px;
+    top: 182px;
+    position: absolute;
+    overflow: visible;
+    width: 78px;
+    white-space: nowrap;
+    text-align: left;
+    font-family: Tajawal;
+    font-style: normal;
+    font-weight: normal;
+    font-size: 18px;
+    color: rgba(0, 0, 0, 1);
+}
+#peration-number {
+    left: 602px;
+    top: 232px;
+    position: absolute;
+    overflow: visible;
+    width: 89px;
+    white-space: nowrap;
+    text-align: left;
+    font-family: Tajawal;
+    font-style: normal;
+    font-weight: normal;
+    font-size: 18px;
+    color: rgba(0, 0, 0, 1);
+}
+#n_236542555 {
+    left: 21px;
+    top: 232px;
+    position: absolute;
+    overflow: visible;
+    width: 89px;
+    white-space: nowrap;
+    text-align: left;
+    font-family: Tajawal;
+    font-style: normal;
+    font-weight: normal;
+    font-size: 18px;
+    color: rgba(0, 0, 0, 1);
+}
+#back_4 {
+    fill: rgba(250, 250, 250, 1);
+}
+.back_4 {
+    position: absolute;
+    overflow: visible;
+    width: 711px;
+    height: 178px;
+    left: 65px;
+    top: 898px;
+}
+#total-sum {
+    left: 690px;
+    top: 924px;
+    position: absolute;
+    overflow: visible;
+    width: 66px;
+    white-space: nowrap;
+    text-align: left;
+    font-family: Tajawal;
+    font-style: normal;
+    font-weight: normal;
+    font-size: 18px;
+    color: rgba(0, 0, 0, 1);
+}
+#n_9 {
+    left: 133px;
+    top: 923px;
+    position: absolute;
+    overflow: visible;
+    width: 19px;
+    white-space: nowrap;
+    text-align: left;
+    font-family: Tajawal;
+    font-style: normal;
+    font-weight: bold;
+    font-size: 18px;
+    color: rgba(0, 0, 0, 1);
+}
+#Text_dm {
+    left: 86px;
+    top: 923px;
+    position: absolute;
+    overflow: visible;
+    width: 38px;
+    white-space: nowrap;
+    text-align: left;
+    font-family: Tajawal;
+    font-style: normal;
+    font-weight: bold;
+    font-size: 18px;
+    color: rgba(0, 0, 0, 1);
+}
+#discount {
+    left: 703px;
+    top: 975px;
+    position: absolute;
+    overflow: visible;
+    width: 53px;
+    white-space: nowrap;
+    text-align: left;
+    font-family: Tajawal;
+    font-style: normal;
+    font-weight: normal;
+    font-size: 18px;
+    color: rgba(0, 0, 0, 1);
+}
+#n_10 {
+    left: 126px;
+    top: 974px;
+    position: absolute;
+    overflow: visible;
+    width: 23px;
+    white-space: nowrap;
+    text-align: left;
+    font-family: Tajawal;
+    font-style: normal;
+    font-weight: bold;
+    font-size: 18px;
+    color: rgba(244, 67, 54, 1);
+}
+#Text_dp {
+    left: 86px;
+    top: 974px;
+    position: absolute;
+    overflow: visible;
+    width: 38px;
+    white-space: nowrap;
+    text-align: left;
+    font-family: Tajawal;
+    font-style: normal;
+    font-weight: bold;
+    font-size: 18px;
+    color: rgba(244, 67, 54, 1);
+}
+#vat {
+    left: 587px;
+    top: 1026px;
+    position: absolute;
+    overflow: visible;
+    width: 169px;
+    white-space: nowrap;
+    text-align: left;
+    font-family: Tajawal;
+    font-style: normal;
+    font-weight: normal;
+    font-size: 18px;
+    color: rgba(0, 0, 0, 1);
+}
+#n_2 {
+    left: 133px;
+    top: 1025px;
+    position: absolute;
+    overflow: visible;
+    width: 16px;
+    white-space: nowrap;
+    text-align: left;
+    font-family: Tajawal;
+    font-style: normal;
+    font-weight: bold;
+    font-size: 18px;
+    color: rgba(0, 0, 0, 1);
+}
+#Text_ds {
+    left: 86px;
+    top: 1025px;
+    position: absolute;
+    overflow: visible;
+    width: 38px;
+    white-space: nowrap;
+    text-align: left;
+    font-family: Tajawal;
+    font-style: normal;
+    font-weight: bold;
+    font-size: 18px;
+    color: rgba(0, 0, 0, 1);
+}
+#Group_44853 {
+    position: absolute;
+    width: 711px;
+    height: 170px;
+    left: 65px;
+    top: 274px;
+    overflow: visible;
+}
+#back_3 {
+    fill: rgba(250, 250, 250, 1);
+}
+.back_3 {
+    position: absolute;
+    overflow: visible;
+    width: 711px;
+    height: 170px;
+    left: 0px;
+    top: 0px;
+}
+#client-name {
+    left: 593px;
+    top: 25px;
+    position: absolute;
+    overflow: visible;
+    width: 98px;
+    white-space: nowrap;
+    text-align: left;
+    font-family: Tajawal;
+    font-style: normal;
+    font-weight: normal;
+    font-size: 18px;
+    color: rgba(0, 0, 0, 1);
+}
+#n__ {
+    left: 21px;
+    top: 25px;
+    position: absolute;
+    overflow: visible;
+    width: 134px;
+    white-space: nowrap;
+    text-align: left;
+    font-family: Tajawal;
+    font-style: normal;
+    font-weight: normal;
+    font-size: 18px;
+    color: rgba(0, 0, 0, 1);
+}
+#mobile-number {
+    left: 610px;
+    top: 75px;
+    position: absolute;
+    overflow: visible;
+    width: 81px;
+    white-space: nowrap;
+    text-align: left;
+    font-family: Tajawal;
+    font-style: normal;
+    font-weight: normal;
+    font-size: 18px;
+    color: rgba(0, 0, 0, 1);
+}
+#n_66512345001 {
+    left: 21px;
+    top: 75px;
+    position: absolute;
+    overflow: visible;
+    width: 117px;
+    white-space: nowrap;
+    text-align: left;
+    font-family: Tajawal;
+    font-style: normal;
+    font-weight: normal;
+    font-size: 18px;
+    color: rgba(0, 0, 0, 1);
+}
+#email {
+    left: 574px;
+    top: 125px;
+    position: absolute;
+    overflow: visible;
+    width: 117px;
+    white-space: nowrap;
+    text-align: left;
+    font-family: Tajawal;
+    font-style: normal;
+    font-weight: normal;
+    font-size: 18px;
+    color: rgba(0, 0, 0, 1);
+}
+#a7medel3dawy01gmailcom {
+    left: 21px;
+    top: 125px;
+    position: absolute;
+    overflow: visible;
+    width: 226px;
+    white-space: nowrap;
+    text-align: left;
+    font-family: Tajawal;
+    font-style: normal;
+    font-weight: normal;
+    font-size: 18px;
+    color: rgba(0, 0, 0, 1);
+}
+#invoice-id {
+    left: 709px;
+    top: 209px;
+    position: absolute;
+    overflow: visible;
+    width: 72px;
+    white-space: nowrap;
+    text-align: left;
+    font-family: Tajawal;
+    font-style: normal;
+    font-weight: normal;
+    font-size: 28px;
+    color: rgba(0, 0, 0, 1);
+}
+#n_52321455_d {
+    left: 69px;
+    top: 209px;
+    position: absolute;
+    overflow: visible;
+    width: 134px;
+    white-space: nowrap;
+    text-align: left;
+    font-family: Tajawal;
+    font-style: normal;
+    font-weight: normal;
+    font-size: 28px;
+    color: rgba(0, 0, 0, 1);
+}
+#Group_44852 {
+    position: absolute;
+    width: 725px;
+    height: 161px;
+    left: 69px;
+    top: 31px;
+    overflow: visible;
+}
+#Rectangle_1178 {
+    fill: rgba(250, 250, 250, 1);
+}
+.Rectangle_1178 {
+    position: absolute;
+    overflow: visible;
+    width: 725px;
+    height: 161px;
+    left: 0px;
+    top: 0px;
+}
+#Basic-Logo {
+    position: absolute;
+    width: 212px;
+    height: 69px;
+    left: 18px;
+    top: 46px;
+    overflow: visible;
+}
+#aqaratikom-platform {
+    left: 522px;
+    top: 20px;
+    position: absolute;
+    overflow: visible;
+    width: 164px;
+    white-space: nowrap;
+    text-align: left;
+    font-family: Tajawal;
+    font-style: normal;
+    font-weight: normal;
+    font-size: 16px;
+    color: rgba(0, 0, 0, 1);
+}
+#commercial-record {
+    left: 600px;
+    top: 52px;
+    position: absolute;
+    overflow: visible;
+    width: 86px;
+    white-space: nowrap;
+    text-align: left;
+    font-family: Tajawal;
+    font-style: normal;
+    font-weight: normal;
+    font-size: 16px;
+    color: rgba(0, 0, 0, 1);
+}
+#n_010790304 {
+    left: 515px;
+    top: 55px;
+    position: absolute;
+    overflow: visible;
+    width: 81px;
+    white-space: nowrap;
+    text-align: left;
+    font-family: Tajawal;
+    font-style: normal;
+    font-weight: normal;
+    font-size: 16px;
+    color: rgba(0, 0, 0, 1);
+}
+#company-email {
+    left: 571px;
+    top: 119px;
+    position: absolute;
+    overflow: visible;
+    width: 115px;
+    white-space: nowrap;
+    text-align: left;
+    font-family: Tajawal;
+    font-style: normal;
+    font-weight: normal;
+    font-size: 16px;
+    color: rgba(0, 0, 0, 1);
+}
+#infoaqaratikomcom {
+    left: 421px;
+    top: 119px;
+    position: absolute;
+    overflow: visible;
+    width: 151px;
+    white-space: nowrap;
+    text-align: left;
+    font-family: Tajawal;
+    font-style: normal;
+    font-weight: normal;
+    font-size: 16px;
+    color: rgba(38, 47, 106, 1);
+    text-decoration: underline;
+}
+#company-mobile-number {
+    left: 606px;
+    top: 87px;
+    position: absolute;
+    overflow: visible;
+    width: 80px;
+    white-space: nowrap;
+    text-align: left;
+    font-family: Tajawal;
+    font-style: normal;
+    font-weight: normal;
+    font-size: 16px;
+    color: rgba(0, 0, 0, 1);
+}
+#n_200000 {
+    left: 541px;
+    top: 87px;
+    position: absolute;
+    overflow: visible;
+    width: 62px;
+    white-space: nowrap;
+    text-align: left;
+    font-family: Tajawal;
+    font-style: normal;
+    font-weight: normal;
+    font-size: 16px;
+    color: rgba(38, 47, 106, 1);
+    text-decoration: underline;
+}

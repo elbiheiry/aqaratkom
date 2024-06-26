@@ -3,14 +3,17 @@
 namespace Modules\Ad\Http\Controllers\Admin;
 
 use App\DataTransferObjects\CoordinateDto;
+use App\Services\TakamolatService;
 use Illuminate\Contracts\Support\Renderable;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
+use Illuminate\Support\Facades\Validator;
 use Modules\Ad\DataTransferObject\AdDto;
 use Modules\Ad\Entities\Ad;
 use Modules\Ad\Http\Requests\AdFilterRequest;
 use Modules\Ad\Http\Requests\AdStoreRequest;
 use Modules\Ad\Http\Requests\AdUpdateRequest;
+use Modules\Ad\Http\Requests\AdVerifyRequest;
 use Modules\Ad\Services\AdService;
 use Modules\Category\Entities\Category;
 use Modules\City\Entities\City;
@@ -18,6 +21,8 @@ use Modules\Estate\DataTransferObject\EstateDto;
 use Modules\Estate\Services\EstateService;
 use Modules\Media\DataTransferObject\MediaDto;
 use Modules\Media\Services\MediaService;
+use Modules\Transaction\Entities\Transaction;
+use Modules\Transaction\Enums\PaymentTypeEnum;
 
 class AdController extends Controller
 {
@@ -32,6 +37,7 @@ class AdController extends Controller
         private AdService $adService,
     ) {
     }
+
     /**
      * Display a listing of the resource.
      * @return Renderable
@@ -44,12 +50,33 @@ class AdController extends Controller
         return view('ad::ads.index', compact('ads', 'categories', 'cities'));
     }
 
+    /**
+     * Display a listing of the resource.
+     * @return Renderable
+     */
+    public function unlicensed(AdFilterRequest $request)
+    {
+        $categories = Category::select(['id', 'name'])->get();
+        $cities = City::select(['id', 'name'])->get();
+        $ads = $this->adService->getUnlicensedAdminAll()->paginate(15)->withQueryString();
+        return view('ad::ads.index', compact('ads', 'categories', 'cities'));
+    }
+
     public function show(Ad $ad)
     {
         $this->adService->loadRelations($ad);
         $ad->details = EstateService::formatDetails($ad->estate);
-        return view('ad::ads.show', compact('ad'));
+
+        $coordinate = new CoordinateDto(
+            latName: "estate[lat]",
+            longName: "estate[long]",
+            lat: $ad->estate->lat,
+            long: $ad->estate->long,
+        );
+
+        return view('ad::ads.show', compact('ad', 'coordinate'));
     }
+
     /**
      * Display a listing of the resource.
      * @return Renderable
@@ -92,10 +119,21 @@ class AdController extends Controller
             $media,
         );
         $adDto = new AdDto($request->get('type'), $request->get('price'), auth()->user());
+        /**
+         * request()->get('instrument_number')
+         * request()->get('advertiser_relation', 'owner')
+         * request()->get('license_number')
+         */
+        $adDto->setAdvertiserRelation($request->get('advertiser_relation', 'owner'))
+            ->setInstrumentNumber($request->instrument_number)
+            ->setCategoryID($request->estate['category'])
+            ->setArea($request->area);
+
         $ad = $this->adService->createOrUpdate($adDto, $estateDto);
         $this->adService->accept($ad);
         return \success_add('ad.index');
     }
+
     /**
      * Show the form for editing the specified resource.
      * @param int $id
@@ -120,8 +158,10 @@ class AdController extends Controller
         $categories = Category::select(['id', 'name', 'is_building'])->get();
         $cities = City::select(['id', 'name'])->get();
         $model = $ad;
-        return view('ad::ads.edit', compact('cities', 'categories', 'model', 'coordinate'));
+        return view('ad::ads.edit', compact('ad', 'cities', 'categories', 'model', 'coordinate'));
     }
+
+
 
     /**
      * Update the specified resource in storage.
@@ -133,6 +173,10 @@ class AdController extends Controller
     {
 
         $adDto = new AdDto($request->get('type'), $request->get('price'), $ad->owner);
+        $adDto->setAdvertiserRelation($request->get('advertiser_relation', 'owner'))
+            ->setInstrumentNumber($request->instrument_number)
+            ->setCategoryID($request->estate['category'])
+            ->setArea($request->area);
         $estateDto = new EstateDto(
             $request->get('estate'),
             $request->get('details') ?? [],
@@ -154,11 +198,13 @@ class AdController extends Controller
         $ad->delete();
         return \success_delete('ad.index');
     }
+
     public function accept(Ad $ad)
     {
         $this->adService->accept($ad);
         return success_update('ad.index');
     }
+
     public function cancel(Ad $ad)
     {
         $this->adService->cancel($ad);

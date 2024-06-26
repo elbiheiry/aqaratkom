@@ -38,7 +38,7 @@ class LoginRequest extends FormRequest
             'password' => [
                 'required',
                 'string',
-                'min:8',
+
                 'max:120'
             ],
         ];

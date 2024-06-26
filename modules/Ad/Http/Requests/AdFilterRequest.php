@@ -18,6 +18,7 @@ class AdFilterRequest extends FormRequest
             'city'  => 'sometimes|numeric|exists:cities,id',
             'status' => 'sometimes|string|in:pending,approved,cancelled,closed',
             'type'  => 'sometimes|string|in:sell,rent',
+            'ad_type'  => 'sometimes|numeric|exists:ad_types,id',
         ];
     }
 

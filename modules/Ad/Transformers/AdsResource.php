@@ -17,17 +17,27 @@ class AdsResource extends JsonResource
      */
     public function toArray($request)
     {
-        return [
+        // is_request
+        $data = [
             'id' => $this->uuid,
             'is_dependable' => (bool)$this->is_dependable,
+            'is_featured' => (bool)$this->is_featured,
             'price' => PriceFormatter::format($this->price),
             'type' => $this->type,
+            'type_text' => __('admin.ad_type')[$this->type->value],
             'views' => $this->views,
             'accepted_at' => $this->formattedAcceptedDate,
             'link' => $this->shareLink,
+            'web_link' => route('front.aqar.show', ['ad' => $this->uuid]),
+
             'estate' => new EstateResource($this->estate),
+        ];
+
+        $data = \array_merge($data, [
             'owner_name'    => is_null($this->owner) ? $this->owner_name : \get_owner_name($this->owner),
             'phone'         => is_null($this->owner) ? $this->owner_phone : get_contact_number($this->owner),
-        ];
+        ]);
+
+        return $data;
     }
 }

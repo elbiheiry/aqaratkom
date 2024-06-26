@@ -12,8 +12,9 @@ class NotificationsController extends Controller
 {
     public function index()
     {
-
-        return NotificationResource::collection(auth()->user()->notifications()->paginate());
+        $json = NotificationResource::collection(auth()->user()->notifications()->paginate());
+        $this->readAll();
+        return $json;
     }
 
     public function read(string $notification)

@@ -10,6 +10,7 @@ use Illuminate\Pipeline\Pipeline;
 use Modules\City\Entities\City;
 use Modules\City\Http\Requests\CityFilterRequest;
 use Modules\City\Http\Requests\CityRequest;
+use Modules\Users\Filters\NameSearch;
 use Modules\Users\Filters\Search;
 
 class CitiesController extends Controller
@@ -24,7 +25,7 @@ class CitiesController extends Controller
         $cities = app(Pipeline::class)
             ->send(City::select(['id', 'name']))
             ->through([
-                Search::class,
+                NameSearch::class,
             ])
             ->thenReturn()
             ->orderBy('name')

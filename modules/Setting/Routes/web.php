@@ -16,7 +16,7 @@ use Modules\Setting\Http\Controllers\Admin\SettingController;
 
 Route::prefix('dashboard/settings/')
     ->name('dashboard.settings-')
-    ->middleware(['auth', 'role:admin', 'permission:manage-settings'])
+    ->middleware(['auth', 'role:admin',])
     ->controller(SettingController::class)
     ->group(function () {
         Route::get('apis', 'apis')->name('apis.index');
@@ -27,4 +27,16 @@ Route::prefix('dashboard/settings/')
         Route::put('auction', 'updateAuction')->name('auction.update');
         Route::get('app', 'appSettings')->name('app.index');
         Route::put('app', 'updateApp')->name('app.update');
+        Route::get('ad-feature', 'adFeatureSettings')->name('ad-feature.index');
+        Route::put('ad-feature', 'updateAdFeature')->name('ad-feature.update');
+        Route::get('ad-license', 'adLicenseSettings')->name('ad-license.index');
+        Route::put('ad-license', 'updateAdLicense')->name('ad-license.update');
+        Route::get('free-package', 'freePackageSettings')->name('free-package.index');
+        Route::put('free-package', 'updateFreePackage')->name('free-package.update');
+        Route::get('rent_buy_prices', 'rentBuyPricesSettings')->name('rent_buy_prices.index');
+        Route::put('rent_buy_prices', 'updateRentBuyPrices')->name('rent_buy_prices.update');
+        Route::get('estate_request', 'estateRequestSettings')->name('estate_request.index');
+        Route::put('estate_request', 'updateEstateRequest')->name('estate_request.update');
+        Route::get('invoice_settings', 'estateRequestSettings')->name('invoice_settings.index');
+        Route::put('invoice_settings', 'updateEstateRequest')->name('invoice_settings.update');
     });

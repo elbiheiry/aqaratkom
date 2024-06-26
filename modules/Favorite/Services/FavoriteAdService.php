@@ -19,7 +19,7 @@ class FavoriteAdService implements FavoriteInterface
     {
         return auth()->user()->favoriteAds()->with([
             'estate' => fn ($query) => $query->select(['id', 'city_id', 'category_id', 'area', 'title', 'address']),
-            'estate.media' => fn ($query) => $query->select(['estate_id', 'url', 'storage_location', 'type']),
+            'estate.media' => fn ($query) => $query->select(['estate_id', 'url', 'storage_location', 'type', 'new_url']),
             'estate.category' => fn ($query) => $query->select(['id', 'name']),
             'estate.city' => fn ($query) => $query->select(['id', 'name']),
             'owner' => fn ($query) => $query->select(['id', 'phone', 'name', 'phone', 'type']),
