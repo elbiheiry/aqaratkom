@@ -22,16 +22,11 @@ class AdsResource extends JsonResource
             'price' => PriceFormatter::format($this->price),
             'type' => $this->type,
             'is_featured' => (bool)$this->is_featured,
-            'subtype'       => $this->subtype->name,
+            'subtype'       => $this->subtype?->name ?? "",
             'views' => $this->views,
             'accepted_at' => $this->formattedAcceptedDate,
             'link' => $this->shareLink,
             'estate' => new EstateResource($this->estate),
-            'is_license_request' => (bool) $this->is_license_request,
-            'license_number' => $this->license_number,
-            'is_licensed' => (bool)$this->is_licensed,
-            'license_request_status' => is_null($this->license_number) ? 'pending' : 'accepted',
-            'is_payed' => $this->status == 'approved' ? true : false,
         ];
     }
 }

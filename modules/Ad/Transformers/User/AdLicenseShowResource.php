@@ -32,14 +32,8 @@ class AdLicenseShowResource extends JsonResource
                     'name' => 'بيع',
                     'type' => 'sell'
                 ],
-                'instrument_number' => $this->instrument_number,
-                'advertiser_relation' => $this->advertiser_relation,
-                'is_license_request' => true,
-                'license_number' => $this->license_number,
                 'created_at' => $this->created_at,
                 'number' => $this->id,
-                'license_cost' => $this->license_cost,
-                'license_request_status' => is_null($this->license_number) ? 'pending' : 'accepted',
             ];
     }
 }

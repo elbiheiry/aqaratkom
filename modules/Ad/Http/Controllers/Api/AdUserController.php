@@ -107,21 +107,6 @@ class AdUserController extends Controller
         return new UserAdShowResource($ad);
     }
 
-    /**
-     * Show the specified resource.
-     * @param int $id
-     * @return Renderable
-     */
-    public function showAdLicenseRequest(Ad $ad)
-    {
-        $this->adService->isAdOwner($ad);
-        $ad->load([
-            ...$this->adService->getRelations(),
-            'estate.details.attribute.values' => fn ($query) => $query->select(['id', 'estate_attribute_id', 'value'])
-        ]);
-        return new UserAdShowResource($ad);
-    }
-
     public function addFeature(Ad $ad)
     {
         return  DB::transaction(function () use ($ad) {
@@ -251,12 +236,5 @@ class AdUserController extends Controller
         }
     }
 
-    public function cancelAdLicenceRequest(Ad $ad)
-    {
-        $this->adService->isAdOwner($ad);
-        $ad->visits()->delete();
-        $ad->reports()->delete();
-        $ad->delete();
-        return JsonResponseMessages::deleted();
-    }
+   
 }
