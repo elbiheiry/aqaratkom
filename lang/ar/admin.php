@@ -315,4 +315,24 @@ return [
         'rent' => 'للايجار',
         'sell' => 'للشراء'
     ],
+    'payment_type' => [
+        null => '',
+        'cash' => "الدفع كاش",
+        'installment' => "الدفع بالتقسيط"
+    ],
+
+    'furniture_type' => [
+        null => '',
+        'none' => "بدون تشطيب",
+        'half_finish' => "نصف تشطيب",
+        'full_finish' => "تشطيب كامل",
+        'full_furniture' => "مفروش كليا",
+        'half_furniture' => "مفروش جزئيا"
+    ],
+    'rent_type' => [
+        null => '',
+        'daily' => "ايجار يومي",
+        'monthly' => "ايجار شهري",
+        'yearly' => "ايجار سنوي"
+    ],
 ];

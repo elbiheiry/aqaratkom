@@ -23,11 +23,15 @@ class AdShowResource extends JsonResource
                 'status'        => $this->formattedStatus,
                 'views'         => $this->views,
                 'price'         => $this->price,
-                'price_of_meters' => $this->price_of_meters,
                 'is_dependable' => (bool)$this->is_dependable,
                 'is_featured' => (bool)$this->is_featured,
                 'accepted_at'   => $this->formattedAcceptedDate,
-                'subtype'       => $this->subtype,
+                'payment_type'  => $this->payment_type,
+                'furniture_type' => $this->furniture_type,
+                'rent_type' => $this->rent_type,
+                'formatted_payment_type'  => $this->formattedPaymentType,
+                'formatted_furniture_type' => $this->formattedFurnitureType,
+                'formatted_rent_type' => $this->formattedRentType,
             ];
     }
 }

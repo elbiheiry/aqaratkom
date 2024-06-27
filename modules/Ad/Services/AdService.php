@@ -38,10 +38,13 @@ use Modules\Estate\Filters\Category;
 use Modules\Estate\Filters\City;
 use Modules\Estate\Filters\CompanyFilter;
 use Modules\Estate\Filters\Furniture;
+use Modules\Estate\Filters\FurnitureType;
 use Modules\Estate\Filters\Map;
 use Modules\Estate\Filters\MarketerFilter;
 use Modules\Estate\Filters\Neighborhood;
+use Modules\Estate\Filters\PaymentType;
 use Modules\Estate\Filters\Prices;
+use Modules\Estate\Filters\RentType;
 use Modules\Estate\Filters\Type;
 use Modules\Estate\Services\EstateService;
 use Modules\Estate\Filters\Search;
@@ -81,7 +84,7 @@ class AdService
 
     public function getMapAds()
     {
-        $query = Ad::select(['estate_id', 'uuid', 'ads.type', 'views', 'accepted_at', 'price', 'user_id', 'is_dependable', 'is_featured', 'ad_type_id',    'status'])
+        $query = Ad::select(['estate_id', 'uuid', 'ads.type', 'views', 'accepted_at', 'price', 'user_id', 'is_dependable', 'is_featured', 'payment_type', 'furniture_type', 'rent_type', 'status'])
             ->join('estates', 'estates.id', '=', 'ads.estate_id')
             ->with([
                 'estate' => fn ($query) => $query->select(['id', 'city_id', 'category_id', 'area', 'title', 'address', 'lat', 'long', 'bedroom']),
@@ -109,7 +112,6 @@ class AdService
                 Bedroom::class,
                 Category::class,
                 City::class,
-                Furniture::class,
                 Neighborhood::class,
                 Prices::class,
                 Type::class,
@@ -119,13 +121,16 @@ class AdService
                 Price::class,
                 Recent::class,
                 Map::class,
+                FurnitureType::class,
+                RentType::class,
+                PaymentType::class
             ])
             ->thenReturn()
             ->orderByDesc('ads.accepted_at');
     }
     public function getAll()
     {
-        $query = Ad::select(['estate_id', 'uuid', 'ads.type', 'views', 'accepted_at', 'price', 'user_id', 'is_dependable', 'is_featured', 'ad_type_id',    'status'])
+        $query = Ad::select(['estate_id', 'uuid', 'ads.type', 'views', 'accepted_at', 'price', 'user_id', 'is_dependable', 'is_featured', 'payment_type', 'furniture_type', 'rent_type', 'status'])
             ->join('estates', 'estates.id', '=', 'ads.estate_id')
             ->with([
                 'estate' => fn ($query) => $query->select(['id', 'city_id', 'category_id', 'area', 'title', 'address', 'lat', 'long', 'bedroom']),
@@ -152,7 +157,6 @@ class AdService
                 Bedroom::class,
                 Category::class,
                 City::class,
-                Furniture::class,
                 Neighborhood::class,
                 Prices::class,
                 Type::class,
@@ -162,13 +166,16 @@ class AdService
                 Price::class,
                 Recent::class,
                 Map::class,
+                FurnitureType::class,
+                RentType::class,
+                PaymentType::class
             ])
             ->thenReturn()
             ->orderByDesc('ads.accepted_at');
     }
     public function getFeatured()
     {
-        $query = Ad::select(['estate_id', 'uuid', 'ads.type', 'views', 'accepted_at', 'price', 'user_id', 'is_dependable', 'is_featured', 'ad_type_id',    'status'])
+        $query = Ad::select(['estate_id', 'uuid', 'ads.type', 'views', 'accepted_at', 'price', 'user_id', 'is_dependable', 'is_featured', 'status', 'payment_type', 'furniture_type', 'rent_type'])
             ->join('estates', 'estates.id', '=', 'ads.estate_id')
             ->with([
                 'estate' => fn ($query) => $query->select(['id', 'city_id', 'category_id', 'area', 'title', 'address', 'lat', 'long', 'bedroom']),
@@ -197,7 +204,6 @@ class AdService
                 Bedroom::class,
                 Category::class,
                 City::class,
-                Furniture::class,
                 Neighborhood::class,
                 Prices::class,
                 Type::class,
@@ -207,6 +213,9 @@ class AdService
                 Price::class,
                 Recent::class,
                 Map::class,
+                FurnitureType::class,
+                RentType::class,
+                PaymentType::class
             ])
             ->thenReturn()
             ->orderByDesc('ads.accepted_at');
@@ -214,7 +223,7 @@ class AdService
 
     public function search()
     {
-        $query = Ad::select(['estate_id', 'uuid', 'ads.id', 'accepted_at'])
+        $query = Ad::select(['estate_id', 'uuid', 'ads.id', 'accepted_at', 'payment_type', 'furniture_type', 'rent_type', 'is_featured', 'is_dependable'])
             ->join('estates', 'estates.id', '=', 'ads.estate_id')
             ->with([
                 'estate' => fn ($query) => $query->select(['id', 'area', 'title']),
@@ -232,7 +241,7 @@ class AdService
     public  function getAdminAll()
     {
         return app(Pipeline::class)
-            ->send(Ad::select(['estate_id', 'uuid', 'ads.type', 'views', 'accepted_at', 'price', 'status', 'owner_name', 'owner_phone', 'user_id'])
+            ->send(Ad::select(['estate_id', 'uuid', 'ads.type', 'views', 'accepted_at', 'price', 'status', 'owner_name', 'owner_phone', 'user_id', 'payment_type', 'furniture_type', 'rent_type'])
                 ->join('estates', 'estates.id', '=', 'ads.estate_id')
                 ->with([
                     'estate' => fn ($query) => $query->select(['id',  'title', 'city_id', 'category_id']),
@@ -257,7 +266,6 @@ class AdService
             Area::class,
             Bedroom::class,
             Category::class,
-            Furniture::class,
             Prices::class,
             Type::class,
         ];
@@ -272,7 +280,6 @@ class AdService
             ->send(
                 $this->baseUserAdQuery()
                     // ->where('is_license_request', $is_license_request)
-                    ->normalAd()
                     ->owner($userID)
                     ->status($status)
                     ->orderByDesc('ads.id')
@@ -293,7 +300,6 @@ class AdService
             'estate.neighborhood' => fn ($query) => $query->select(['id', 'name']),
             'estate.category' => fn ($query) => $query->select(['id', 'name']),
             'owner' => fn ($query) => $query->select(['id', 'phone', 'name', 'type', 'email', 'profile', 'created_at', 'is_blocked', 'uuid']),
-            'subtype:id,name'
         ];
     }
 
@@ -447,7 +453,6 @@ class AdService
                 Bedroom::class,
                 Category::class,
                 City::class,
-                Furniture::class,
                 Neighborhood::class,
                 Prices::class,
                 Type::class,

@@ -29,7 +29,12 @@ class AdsResource extends JsonResource
             'accepted_at' => $this->formattedAcceptedDate,
             'link' => $this->shareLink,
             'web_link' => route('front.aqar.show', ['ad' => $this->uuid]),
-
+            'payment_type'  => $this->payment_type,
+            'furniture_type' => $this->furniture_type,
+            'rent_type' => $this->rent_type,
+            'formatted_payment_type'  => $this->formattedPaymentType,
+            'formatted_furniture_type' => $this->formattedFurnitureType,
+            'formatted_rent_type' => $this->formattedRentType,
             'estate' => new EstateResource($this->estate),
         ];
 
