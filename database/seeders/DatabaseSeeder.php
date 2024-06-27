@@ -31,13 +31,12 @@ class DatabaseSeeder extends Seeder
      */
     public function run()
     {
+
         $this->call(RoleDatabaseSeeder::class);
         $this->call(AuthDatabaseSeeder::class);
         $this->call(PermissionTableSeeder::class);
 
         $this->call(CityDatabaseSeeder::class);
-        $this->call(NeighborhoodDatabaseSeeder::class);
-
         $this->call(CategoryDatabaseSeeder::class);
         $this->call(FeaturedCategoryDatabaseSeeder::class);
         $this->call(EstateAttributesSeederTableSeeder::class);
