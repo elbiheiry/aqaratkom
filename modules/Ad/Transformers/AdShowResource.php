@@ -44,7 +44,7 @@ class AdShowResource extends JsonResource
             'phone'         => is_null($this->owner) ? $this->owner_phone : get_contact_number($this->owner),
             'whatsapp'      => is_null($this->owner) ? $this->owner_phone : \get_whatsapp_number($this->owner),
             'link'          => $this->shareLink,
-            'subtype'       => $this->subtype->name,
+            'subtype'       => $this->subtype?->name ?? "",
         ];
     }
 }

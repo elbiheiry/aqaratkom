@@ -193,11 +193,8 @@ class Ad extends Model implements Sitemapable
     }
     public function scopeNormalAd(Builder $builder)
     {
-        return $builder
-            ->where('is_license_request', false)
-            ->orWhere(function ($builder) {
-                $builder->where('is_license_request', true)->whereNotNull('license_number');
-            });
+        return $builder;
+
     }
     public function scopeLicensed(Builder $builder)
     {
