@@ -234,9 +234,6 @@ class AdService
         return app(Pipeline::class)
             ->send(Ad::select(['estate_id', 'uuid', 'ads.type', 'views', 'accepted_at', 'price', 'status', 'owner_name', 'owner_phone', 'user_id'])
                 ->join('estates', 'estates.id', '=', 'ads.estate_id')
-                ->where(0)
-                ->where('is_license_request', false)
-                ->where(true)
                 ->with([
                     'estate' => fn ($query) => $query->select(['id',  'title', 'city_id', 'category_id']),
                     'estate.city' => fn ($query) => $query->select(['id', 'name']),
@@ -269,7 +266,7 @@ class AdService
     {
         $ad->update(['status' => $status]);
     }
-    public function getUserAds(int $userID, string $status, bool $is_license_request = false)
+    public function getUserAds(int $userID, string $status)
     {
         return app(Pipeline::class)
             ->send(
@@ -295,7 +292,7 @@ class AdService
             'estate.city' => fn ($query) => $query->select(['id', 'name']),
             'estate.neighborhood' => fn ($query) => $query->select(['id', 'name']),
             'estate.category' => fn ($query) => $query->select(['id', 'name']),
-            'owner' => fn ($query) => $query->select(['id', 'phone', 'name', 'type', 'email', 'nationality_id', 'profile', 'created_at', 'is_authorized', 'is_blocked', 'uuid']),
+            'owner' => fn ($query) => $query->select(['id', 'phone', 'name', 'type', 'email', 'profile', 'created_at', 'is_blocked', 'uuid']),
             'subtype:id,name'
         ];
     }
