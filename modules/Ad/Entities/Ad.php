@@ -40,36 +40,20 @@ class Ad extends Model implements Sitemapable
         'owner_name',
         'owner_phone',
         'price_of_meters',
-        'ad_type_id',
         'is_featured',
         'featured_at',
         'featured_expires_at',
-        'is_request',
-        'is_licensed',
-        'instrument_number',
-        'advertiser_relation',
-        'is_license_request',
-        'license_number',
-        'license_cost',
-        'nationality_id',
-        'building_number',
-        'additional_number',
-        'postal_number',
-        'ownership_data',
-        'has_new_details',
-        'is_paid_rent',
-        'nationality_type',
-        'is_converted',
-        'is_failed',
-        'failed_reason',
-        'user_price'
+        'payment_type',
+        'furniture_type',
+        'user_price',
+        'rent_type'
     ];
     protected $casts = [
         'status' => AdStatusEnum::class,
-        'advertiser_relation' => AdAdvertiser::class,
         'type'  => AdTypeEnum::class,
         'accepted_at' => 'immutable_datetime',
     ];
+
     public static function boot()
     {
         parent::boot();
@@ -77,7 +61,6 @@ class Ad extends Model implements Sitemapable
             $model->uuid = \generate_uuid(Ad::class);
         });
     }
-
 
     public function estate(): \Illuminate\Database\Eloquent\Relations\BelongsTo
     {
@@ -98,11 +81,7 @@ class Ad extends Model implements Sitemapable
     {
         return $this->hasMany(AdReport::class);
     }
-    public function licenseInvoice()
-    {
-        return $this->hasOne(Transaction::class, 'transactionable_id')
-            ->where('service_type', PaymentTypeEnum::AdvertisingLicense);
-    }
+
     /**
      * Get the icon url.
      *
@@ -112,6 +91,35 @@ class Ad extends Model implements Sitemapable
     {
         return Attribute::make(
             get: fn ($value, $attributes) => __('admin.approved_statuses')[$attributes['status']],
+        );
+    }
+
+    /**
+     * Get the icon url.
+     *
+     * @return \Illuminate\Database\Eloquent\Casts\Attribute
+     */
+    protected function formattedPaymentType(): Attribute
+    {
+        return Attribute::make(
+            get: fn ($value, $attributes) => __('admin.payment_type')[$attributes['payment_type']],
+        );
+    }
+    /**
+     * Get the icon url.
+     *
+     * @return \Illuminate\Database\Eloquent\Casts\Attribute
+     */
+    protected function formattedFurnitureType(): Attribute
+    {
+        return Attribute::make(
+            get: fn ($value, $attributes) => __('admin.furniture_type')[$attributes['furniture_type']],
+        );
+    }
+    protected function formattedRentType(): Attribute
+    {
+        return Attribute::make(
+            get: fn ($value, $attributes) => __('admin.rent_type')[$attributes['rent_type']],
         );
     }
     /**
@@ -167,46 +175,13 @@ class Ad extends Model implements Sitemapable
     {
         return route('front.aqar.show', ['ad' => $this->uuid]);
     }
-    public function subtype()
-    {
-        return $this->belongsTo(AdType::class, 'ad_type_id');
-    }
+
     public function adViews()
     {
         return $this->hasMany(AdView::class);
     }
-
-    public function scopeLicenseStatus(Builder $builder, string $status)
-    {
-        if ($status == "all") {
-            return $builder;
-        }
-        if ($status == 'pending') {
-            return $builder->whereNull('license_number');
-        }
-        return $builder->whereNotNull('license_number');
-    }
-
     public function scopeOwner(Builder $builder, int $userID)
     {
         return $builder->where('user_id', $userID);
     }
-    public function scopeNormalAd(Builder $builder)
-    {
-        return $builder;
-
-    }
-    public function scopeLicensed(Builder $builder)
-    {
-        return $builder->where('is_licensed', 1);
-    }
-    public function scopeAdMarketing(Builder $builder)
-    {
-        return $builder->where('is_request', 1)->where('status', AdStatusEnum::APPROVED);
-    }
-
-    // protected static function newFactory()
-    // {
-    //     return \Modules\Ad\Database\factories\AdFactory::new();
-    // }
 }

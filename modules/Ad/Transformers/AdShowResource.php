@@ -24,7 +24,7 @@ class AdShowResource extends JsonResource
             $views = $this->views;
         }
         return [
-            'estate'        =>  new EstateShowResource($this->estate),
+
             'id'            => $this->uuid,
             'ad_id'         => $this->id,
             'type'          => $this->type,
@@ -40,11 +40,18 @@ class AdShowResource extends JsonResource
             'owner_type'    => is_null($this->owner) ? "" : $this->owner->type,
             'owner_name'    => is_null($this->owner) ? $this->owner_name : \get_owner_name($this->owner),
 
-            'owner_since' => $this->owner?->formattedSince,
+            'owner_since'   => $this->owner?->formattedSince,
             'phone'         => is_null($this->owner) ? $this->owner_phone : get_contact_number($this->owner),
             'whatsapp'      => is_null($this->owner) ? $this->owner_phone : \get_whatsapp_number($this->owner),
             'link'          => $this->shareLink,
-            'subtype'       => $this->subtype?->name ?? "",
+            'payment_type'  => $this->payment_type,
+            'furniture_type' => $this->furniture_type,
+            'rent_type' => $this->rent_type,
+            'formatted_payment_type'  => $this->formattedPaymentType,
+            'formatted_furniture_type' => $this->formattedFurnitureType,
+            'formatted_rent_type' => $this->formattedRentType,
+            'estate'        =>  new EstateShowResource($this->estate),
+
         ];
     }
 }

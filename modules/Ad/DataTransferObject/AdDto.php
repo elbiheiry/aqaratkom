@@ -9,11 +9,12 @@ class AdDto
 {
 
     private int $estateID;
-
     private int $categoryID;
     private ?float $area;
     private ?int $adTypeID = null;
-
+    private ?string $rentType = null;
+    private ?string $paymentType = null;
+    private ?string $furnitureType = null;
     private ?string $userPrice = null;
     public function __construct(
         private string $type,
@@ -52,7 +53,12 @@ class AdDto
         if ($this->userPrice) {
             $data['user_price'] = $this->userPrice;
         }
-
+        if ($this->rentType)
+            $data['rent_type'] = $this->rentType;
+        if ($this->paymentType)
+            $data['payment_type'] = $this->paymentType;
+        if ($this->furnitureType)
+            $data['furniture_type'] = $this->furnitureType;
         $data['ad_type_id']  = $this->addAdType();
         return $data;
     }
@@ -72,6 +78,21 @@ class AdDto
             return 4; //rent type
 
         return $this->adTypeID;
+    }
+    public function setRentType(?string $rentType = null)
+    {
+        $this->rentType = $rentType;
+        return $this;
+    }
+    public function setPaymentType(?string $paymentType = null)
+    {
+        $this->paymentType = $paymentType;
+        return $this;
+    }
+    public function setFurnitureType(?string $furnitureType = null)
+    {
+        $this->furnitureType = $furnitureType;
+        return $this;
     }
     public function getOwner(): User
     {
