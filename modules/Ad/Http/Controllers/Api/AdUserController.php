@@ -82,6 +82,9 @@ class AdUserController extends Controller
         );
         $adDto->setCategoryID($request->estate['category'])
             ->setArea($request->area)
+            ->setRentType($request->rent_type)
+            ->setPaymentType($request->payment_type)
+            ->setFurnitureType($request->furniture_type)
             ->setUserPrice($request('user_price'));
         $estateDto = new EstateDto(
             [...$request->get('estate'), 'type' => 'ad'],
@@ -178,6 +181,9 @@ class AdUserController extends Controller
         $adDto
             ->setCategoryID($request->estate['category'])
             ->setUserPrice($request('user_price'))
+            ->setRentType($request->rent_type)
+            ->setPaymentType($request->payment_type)
+            ->setFurnitureType($request->furniture_type)
             ->setArea($request->area);
         $estateDto = new EstateDto(
             [...$request->get('estate'), 'type' => 'ad'],
@@ -235,6 +241,4 @@ class AdUserController extends Controller
             throw new AdRefreshIsImmutableException();
         }
     }
-
-   
 }

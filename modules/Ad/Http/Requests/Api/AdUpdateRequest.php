@@ -34,8 +34,10 @@ class AdUpdateRequest extends FormRequest
                 }), 'array',
             ],
             'price' => 'required|numeric|min:1',
-            'instrument_number' => 'required|string|min:3|max:255',
-            'advertiser_relation' => 'required|string|in:owner,agent,marketer'
+            'rent_type' => [Rule::requiredIf(fn () => $this->get('type' == 'rent')), 'nullable', 'in:daily,monthly,yearly'],
+            'payment_type' => [Rule::requiredIf(fn () => $this->get('type' == 'sell')), 'nullable', 'in:cash,installment'],
+            'furniture_type' => ['required', 'string', 'in:none,half_finish,full_finish,full_furniture,half_furniture'],
+
         ];
     }
 
