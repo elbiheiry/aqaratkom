@@ -662,7 +662,7 @@
                         </li>
                     @endcan
 
-                    @can('view_settings-free-package')
+                    {{-- @can('view_settings-free-package')
                         <li>
                             <a href="{{ route('dashboard.settings-free-package.index') }}" @class([
                                 'side-menu',
@@ -673,8 +673,8 @@
                                 <div class="side-menu__title"> {{ __('breadcrumbs.settings-free-package') }} </div>
                             </a>
                         </li>
-                    @endcan
-                    <li>
+                    @endcan --}}
+                    {{-- <li>
                         <a href="{{ route('dashboard.settings-rent_buy_prices.index') }}"
                             @class([
                                 'side-menu',
@@ -684,8 +684,8 @@
                             <div class="side-menu__icon"><i data-feather="settings"></i></div>
                             <div class="side-menu__title"> {{ __('breadcrumbs.settings-rent_buy_prices') }} </div>
                         </a>
-                    </li>
-                    <li>
+                    </li> --}}
+                    {{-- <li>
                         <a href="{{ route('dashboard.settings-estate_request.index') }}"
                             @class([
                                 'side-menu',
@@ -706,7 +706,7 @@
                             <div class="side-menu__icon"><i data-feather="settings"></i></div>
                             <div class="side-menu__title"> {{ __('breadcrumbs.settings-invoice_settings') }} </div>
                         </a>
-                    </li>
+                    </li> --}}
                 </ul>
             </li>
         @endif

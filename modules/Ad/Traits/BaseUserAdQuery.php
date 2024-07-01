@@ -18,7 +18,6 @@ trait BaseUserAdQuery
                 'estate.media' => fn ($query) => $query->select(['estate_id', 'url', 'storage_location', 'type', 'new_url']),
                 'estate.category' => fn ($query) => $query->select(['id', 'name']),
                 'estate.city' => fn ($query) => $query->select(['id', 'name']),
-                'licenseInvoice',
             ]);
     }
 }

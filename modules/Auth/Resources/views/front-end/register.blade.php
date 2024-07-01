@@ -88,7 +88,7 @@
                     <p>اختر نوع حسابك لدي منصات عقاراتكم</p>
                     <div class="choise">
                         <input type="radio" name="account_type" id="client" value="customer" checked />
-                        <label for="client">باحث عن عقار</label>
+                        <label for="client">عملاء</label>
                     </div>
                     <div class="choise">
                         <input type="radio" name="account_type" id="owner" value="owner" />
