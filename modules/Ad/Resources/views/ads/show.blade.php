@@ -42,11 +42,7 @@
                     <div class="truncate sm:whitespace-normal flex items-center mt-3">
                         {{ $ad?->owner?->phone }} <i data-feather="phone" class="w-4 h-4 mr-2"></i>
                     </div>
-                    @if ($ad?->owner?->nationality_id)
-                        <div class="truncate sm:whitespace-normal flex items-center mt-3">
-                            {{ $ad?->owner?->nationality_id }} <i data-feather="credit-card" class="w-4 h-4 mr-2"></i>
-                        </div>
-                    @endif
+
 
                 </div>
             </div>
@@ -59,11 +55,7 @@
                         {{ $ad?->owner?->created_at->format('d/m/Y h:i') }} <i data-feather="calendar"
                             class="w-4 h-4 mr-2"></i>
                     </div>
-                    <div class="truncate sm:whitespace-normal flex items-center mt-3">
-                        {{ $ad?->owner?->is_authorized ? __('admin.is_authorized') : __('admin.not_authorized') }}
-                        <i data-feather="{{ $ad?->owner?->is_authorized ? 'user-check' : 'user-x' }}"
-                            class="w-4 h-4 mr-2"></i>
-                    </div>
+
                     <div class="truncate sm:whitespace-normal flex items-center mt-3">
                         {{ __('admin.block_status')[$ad?->owner?->is_blocked] }}
                         <i data-feather="{{ $ad?->owner?->is_blocked ? 'user-x' : 'user-check' }}"
@@ -127,47 +119,7 @@
                     </div>
                 @endif
             </div>
-            @if ($ad->license_number != null)
-                <div class="box p-5 rounded-md">
 
-                    <div class="flex items-center border-b border-slate-200/60 dark:border-darkmode-400 pb-5 mb-5">
-                        <div class="font-medium text-base truncate">رخصة الإعلان</div>
-                    </div>
-                    <div class="flex items-center mt-3" onclick="copyToClipboard('{{ $ad->license_number }}')"> <svg
-                            xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
-                            fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-                            stroke-linejoin="round" icon-name="user" data-lucide="user"
-                            class="lucide lucide-user w-4 h-4 text-slate-500 mr-2">
-                            <path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"></path>
-                            <circle cx="12" cy="7" r="4"></circle>
-                        </svg> رقم الترخيص: <a href="#"
-                            class="underline decoration-dotted ml-1">{{ $ad->license_number }}</a>
-                    </div>
-                    <div class="flex items-center mt-3"> <svg xmlns="http://www.w3.org/2000/svg" width="24"
-                            height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                            stroke-linecap="round" stroke-linejoin="round" icon-name="calendar" data-lucide="calendar"
-                            class="lucide lucide-calendar w-4 h-4 text-slate-500 mr-2">
-                            <rect x="3" y="4" width="18" height="18" rx="2" ry="2">
-                            </rect>
-                            <line x1="16" y1="2" x2="16" y2="6"></line>
-                            <line x1="8" y1="2" x2="8" y2="6"></line>
-                            <line x1="3" y1="10" x2="21" y2="10"></line>
-                        </svg> تاريخ نشر الإعلان: {{ $ad->accepted_at->format('d/m/Y h:i') }}
-                    </div>
-                    <div class="flex items-center mt-3"> <svg xmlns="http://www.w3.org/2000/svg" width="24"
-                            height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                            stroke-linecap="round" stroke-linejoin="round" icon-name="calendar" data-lucide="calendar"
-                            class="lucide lucide-calendar w-4 h-4 text-slate-500 mr-2">
-                            <rect x="3" y="4" width="18" height="18" rx="2" ry="2">
-                            </rect>
-                            <line x1="16" y1="2" x2="16" y2="6"></line>
-                            <line x1="8" y1="2" x2="8" y2="6"></line>
-                            <line x1="3" y1="10" x2="21" y2="10"></line>
-                        </svg> رقم الهوية: {{ $ad?->nationality_id }}
-                    </div>
-
-                </div>
-            @endif
 
             <div class="box p-5 rounded-md mt-5">
                 <div class="flex items-center border-b border-slate-200/60 dark:border-darkmode-400 pb-5 mb-5">
@@ -250,18 +202,6 @@
                         <path d="M16 10a4 4 0 01-8 0"></path>
                     </svg> {{ __('validation.attributes.price') }}: {{ $ad->price }} ريال</div>
 
-                <div class="flex items-center mt-3"
-                    onclick="copyToClipboard('{{ __('admin.advertiser_relation')[$ad->advertiser_relation->value] }}')">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
-                        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-                        stroke-linejoin="round" icon-name="map-pin" data-lucide="map-pin"
-                        class="lucide lucide-map-pin w-4 h-4 text-slate-500 mr-2">
-                        <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"></path>
-                        <circle cx="12" cy="10" r="3"></circle>
-                    </svg> {{ __('validation.attributes.advertiser_relation') }}:
-                    {{ __('admin.advertiser_relation')[$ad->advertiser_relation->value] }}
-                </div>
-
                 <div class="flex items-center mt-3" onclick="copyToClipboard('{{ $ad->estate->address }}')"> <svg
                         xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
                         fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
@@ -272,33 +212,8 @@
                     </svg> {{ __('validation.attributes.address') }}: {{ $ad->estate->address }} </div>
 
 
-                <div class="flex items-center mt-3" onclick="copyToClipboard('{{ $ad->building_number }}')"> <svg
-                        xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
-                        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-                        stroke-linejoin="round" icon-name="map-pin" data-lucide="map-pin"
-                        class="lucide lucide-map-pin w-4 h-4 text-slate-500 mr-2">
-                        <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"></path>
-                        <circle cx="12" cy="10" r="3"></circle>
-                    </svg> {{ __('validation.attributes.building_number') }}: {{ $ad->building_number }}
-                </div>
-                <div class="flex items-center mt-3" onclick="copyToClipboard('{{ $ad->additional_number }}')"> <svg
-                        xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
-                        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-                        stroke-linejoin="round" icon-name="map-pin" data-lucide="map-pin"
-                        class="lucide lucide-map-pin w-4 h-4 text-slate-500 mr-2">
-                        <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"></path>
-                        <circle cx="12" cy="10" r="3"></circle>
-                    </svg> {{ __('validation.attributes.additional_number') }}: {{ $ad->additional_number }}
-                </div>
-                <div class="flex items-center mt-3" onclick="copyToClipboard('{{ $ad->postal_number }}')"> <svg
-                        xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
-                        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-                        stroke-linejoin="round" icon-name="map-pin" data-lucide="map-pin"
-                        class="lucide lucide-map-pin w-4 h-4 text-slate-500 mr-2">
-                        <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"></path>
-                        <circle cx="12" cy="10" r="3"></circle>
-                    </svg> {{ __('validation.attributes.postal_number') }}: {{ $ad->postal_number }}
-                </div>
+
+
 
             </div>
             <div class="box p-5 rounded-md mt-5">

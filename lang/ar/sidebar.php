@@ -24,7 +24,7 @@ return [
     'customers' => 'العملاء',
     'owners' => 'مالك العقار',
     'users' => 'المستخدمين',
-    'customers' => 'باحث عن عقار',
+    'customers' => 'عملاء',
     'roles' => 'الادوار',
     'role' => 'الادوار',
     'packages' => 'الباقات',
