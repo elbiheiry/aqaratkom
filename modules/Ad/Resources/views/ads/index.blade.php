@@ -65,7 +65,6 @@
                         <th class="text-center whitespace-nowrap">{{ __('admin.city') }}</th>
                         <th class="text-center whitespace-nowrap">{{ __('admin.publisher') }}</th>
                         <th class="text-center whitespace-nowrap">نوع الحساب</th>
-                        <th class="text-center whitespace-nowrap">{{ __('admin.isLicensed') }}</th>
                         {{-- <th class="text-center whitespace-nowrap">{{ __('admin.status') }}</th> --}}
                         <th class="text-center whitespace-nowrap">{{ __('admin.actions') }}</th>
                     </tr>
@@ -78,7 +77,7 @@
                                 {{ $index + 1 }}
                             </td>
                             <td class="w-40">
-                                {{ $ad->accepted_at->format('d-m-Y h:i') }}
+                                {{ $ad->accepted_at?->format('d-m-Y h:i') }}
                             </td>
                             <td class="w-40">
                                 {{ $ad->estate->title }}
@@ -97,9 +96,6 @@
                                 {{ $ad?->owner?->type }}
                             </td>
 
-                            <td class="w-40">
-                                {{ $ad->is_licensed == 1 ? __('admin.licensed') : __('admin.not_licensed') }}
-                            </td>
                             {{-- <td class="w-40">
                                 {{ __('admin.approved_statuses')[$ad->status->value] }}
                             </td> --}}
@@ -117,15 +113,7 @@
                                             <i data-feather="check-square" class="w-4 h-4 mr-1"></i>
                                         </a>
                                     @endcan
-                                    @can('verify_ad')
-                                        @if ($ad->is_licensed == 0)
-                                            <a class="btn btn-success items-center mr-3"
-                                                href="{{ route('dashboard.ad.show-verify', $ad->uuid) }}"
-                                                title="{{ __('admin.isLicensed', ['attribute' => '']) }}">
-                                                <i data-feather="lock" class="w-4 h-4 mr-1"></i>
-                                            </a>
-                                        @endif
-                                    @endcan
+
                                     @can('delete_ad')
                                         <a class="btn btn-danger items-center mr-3 deleteBtn" href="javascript:;"
                                             data-id="{{ $ad->uuid }}" data-tw-toggle="modal"
@@ -146,9 +134,9 @@
                     <div class="modal-content">
                         <div class="modal-body p-0">
                             <div class="p-5 text-center">
-                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24"
-                                    viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
-                                    stroke-linecap="round" stroke-linejoin="round"
+                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+                                    fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
+                                    stroke-linejoin="round"
                                     class="feather feather-x-circle w-16 h-16 text-danger mx-auto mt-3">
                                     <circle cx="12" cy="12" r="10"></circle>
                                     <line x1="15" y1="9" x2="9" y2="15"></line>
@@ -178,7 +166,6 @@
                     </div>
                 </div>
             </div>
-            @include('auction::partials.accept-cancel-modals')
         </div>
         {{ $ads->links('vendor.pagination.tailwind') }}
     </div>

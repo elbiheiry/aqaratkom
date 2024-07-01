@@ -28,11 +28,7 @@
                     <div class="truncate sm:whitespace-normal flex items-center mt-3">
                         {{ $user->phone }} <i data-feather="phone" class="w-4 h-4 mr-2"></i>
                     </div>
-                    @if ($user->nationality_id)
-                        <div class="truncate sm:whitespace-normal flex items-center mt-3">
-                            {{ $user->nationality_id }} <i data-feather="credit-card" class="w-4 h-4 mr-2"></i>
-                        </div>
-                    @endif
+
                     <div class="truncate sm:whitespace-normal flex items-center mt-3">
                         {{ __('admin.users.owner') }}<i data-feather="user" class="w-4 h-4 mr-2"></i>
                     </div>
@@ -46,10 +42,7 @@
                     <div class="truncate sm:whitespace-normal flex items-center">
                         {{ $user->created_at->format('d/m/Y h:i') }} <i data-feather="calendar" class="w-4 h-4 mr-2"></i>
                     </div>
-                    <div class="truncate sm:whitespace-normal flex items-center mt-3">
-                        {{ $user->is_authorized ? __('admin.is_authorized') : __('admin.not_authorized') }}
-                        <i data-feather="{{ $user->is_authorized ? 'user-check' : 'user-x' }}" class="w-4 h-4 mr-2"></i>
-                    </div>
+
                     <div class="truncate sm:whitespace-normal flex items-center mt-3">
                         {{ __('admin.block_status')[$user->is_blocked] }}
                         <i data-feather="{{ $user->is_blocked ? 'user-x' : 'user-check' }}" class="w-4 h-4 mr-2"></i>
@@ -119,11 +112,9 @@
                         <th class="text-center whitespace-nowrap">{{ __('admin.created_at') }}</th>
                         <th class="text-center whitespace-nowrap">{{ __('validation.attributes.title') }}</th>
                         <th class="text-center whitespace-nowrap">{{ __('admin.ad_type.main') }}</th>
-                        @if (request()->get('ad-status') == 'not-licensed')
-                            <th class="text-center whitespace-nowrap">{{ __('admin.city') }}</th>
-                            <th class="text-center whitespace-nowrap">{{ __('admin.publisher') }}</th>
-                        @endif
-                        <th class="text-center whitespace-nowrap">{{ __('admin.isLicensed') }}</th>
+
+                        <th class="text-center whitespace-nowrap">{{ __('admin.city') }}</th>
+                        <th class="text-center whitespace-nowrap">{{ __('admin.publisher') }}</th>
                         <th class="text-center whitespace-nowrap">{{ __('admin.status') }}</th>
                         <th class="text-center whitespace-nowrap">{{ __('admin.actions') }}</th>
                     </tr>
@@ -136,24 +127,20 @@
                                 {{ $index + 1 }}
                             </td>
                             <td class="w-40">
-                                {{ $ad->accepted_at->format('d-m-Y h:i') }}
+                                {{ $ad->accepted_at?->format('d-m-Y h:i') }}
                             </td>
                             <td class="w-40">
-                                {{ request()->get('ad-status') == 'not-licensed' ? $ad->estate->address : $ad->estate->title }}
+                                {{ $ad->estate->title }}
                             </td>
                             <td class="w-40">
                                 {{ __('admin.ad_type')[$ad->type->value] }}
                             </td>
-                            @if (request()->get('ad-status') == 'not-licensed')
-                                <td class="w-40">
-                                    {{ $ad->estate->city->name }}
-                                </td>
-                                <td class="w-40">
-                                    {{ $ad->owner_name }}
-                                </td>
-                            @endif
+
                             <td class="w-40">
-                                {{ $ad->is_licensed == 1 ? __('admin.licensed') : __('admin.not_licensed') }}
+                                {{ $ad->estate->city->name }}
+                            </td>
+                            <td class="w-40">
+                                {{ $ad->owner_name }}
                             </td>
                             <td class="w-40">
                                 {{ __('admin.approved_statuses')[$ad->status->value] }}
@@ -173,15 +160,8 @@
                                             <i data-feather="check-square" class="w-4 h-4 mr-1"></i>
                                         </a>
                                     @endcan
-                                    @can('verify_ad')
-                                        @if ($ad->is_licensed == 0)
-                                            <a class="btn btn-success items-center mr-3"
-                                                href="{{ route('dashboard.ad.show-verify', $ad->uuid) }}"
-                                                title="{{ __('admin.isLicensed', ['attribute' => '']) }}">
-                                                <i data-feather="lock" class="w-4 h-4 mr-1"></i>
-                                            </a>
-                                        @endif
-                                    @endcan
+
+
                                     {{-- <a class="btn btn-warning items-center mr-3"
                                     href="{{ route('dashboard.admin.show', $ad->uuid) }}"
                                     title="{{ __('admin.show', ['attribute' => '']) }}">
@@ -193,7 +173,7 @@
                         </tr>
                     @endforeach
                 </tbody>
-                @include('auction::partials.accept-cancel-modals')
+
                 {{ $ads->links('vendor.pagination.tailwind') }}
             </table>
         </div>
