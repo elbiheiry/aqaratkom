@@ -271,20 +271,12 @@
             </li>
         @endif
 
-        {{-- @if (has_permissions('view_package', 'view_owner-package', 'view_company-package', 'view_marketer-package'))
+        @if (has_permissions('view_package'))
             <li>
                 <a href="javascript:;" @class([
                     'side-menu',
-                    'side-menu--active' =>
-                        request()->routeIs('dashboard.package.*') ||
-                        request()->routeIs('dashboard.owner-package.*') ||
-                        request()->routeIs('dashboard.company-package.*') ||
-                        request()->routeIs('dashboard.marketer-package.*'),
-                    ' side-menu--open' =>
-                        request()->routeIs('dashboard.package.*') ||
-                        request()->routeIs('dashboard.owner-package.*') ||
-                        request()->routeIs('dashboard.company-package.*') ||
-                        request()->routeIs('dashboard.marketer-package.*'),
+                    'side-menu--active' => request()->routeIs('dashboard.package.*'),
+                    ' side-menu--open' => request()->routeIs('dashboard.package.*'),
                 ])>
                     <div class="side-menu__icon">
                         <i data-feather="map-pin"></i>
@@ -297,48 +289,22 @@
                     </div>
                 </a>
                 <ul @class([
-                    'side-menu__sub-open' =>
-                        request()->routeIs('dashboard.package.*') ||
-                        request()->routeIs('dashboard.owner-package.*') ||
-                        request()->routeIs('dashboard.company-package.*') ||
-                        request()->routeIs('dashboard.marketer-package.*'),
+                    'side-menu__sub-open' => request()->routeIs('dashboard.package.*'),
                 ])>
-                    @can('view_owner-package')
+                    @can('view_package')
                         <li>
-                            <a href="{{ route('dashboard.owner-package.index') }}" @class([
+                            <a href="{{ route('dashboard.package.index') }}" @class([
                                 'side-menu',
-                                'side-menu--active' => request()->routeIs('dashboard.owner-package.*'),
+                                'side-menu--active' => request()->routeIs('dashboard.package.*'),
                             ])>
                                 <div class="side-menu__icon"><i data-feather="map-pin"></i></div>
-                                <div class="side-menu__title"> {{ __('sidebar.owner-packages') }} </div>
-                            </a>
-                        </li>
-                    @endcan
-                    @can('view_marketer-package')
-                        <li>
-                            <a href="{{ route('dashboard.marketer-package.index') }}" @class([
-                                'side-menu',
-                                'side-menu--active' => request()->routeIs('dashboard.marketer-package.*'),
-                            ])>
-                                <div class="side-menu__icon"><i data-feather="map-pin"></i></div>
-                                <div class="side-menu__title"> {{ __('sidebar.marketer-packages') }} </div>
-                            </a>
-                        </li>
-                    @endcan
-                    @can('view_company-package')
-                        <li>
-                            <a href="{{ route('dashboard.company-package.index') }}" @class([
-                                'side-menu',
-                                'side-menu--active' => request()->routeIs('dashboard.company-package.*'),
-                            ])>
-                                <div class="side-menu__icon"><i data-feather="map-pin"></i></div>
-                                <div class="side-menu__title"> {{ __('sidebar.company-packages') }} </div>
+                                <div class="side-menu__title"> {{ __('sidebar.packages') }} </div>
                             </a>
                         </li>
                     @endcan
                 </ul>
             </li>
-        @endif --}}
+        @endif
         @if (has_permissions('view_ad-feature-package', 'view_settings-ad-feature'))
             <li>
                 <a href="javascript:;" @class([
@@ -374,7 +340,7 @@
                 </ul>
             </li>
         @endif
-        {{-- @if (has_permissions('view_package_bill'))
+        @if (has_permissions('view_package_bill'))
             <li>
                 <a href="javascript:;" @class([
                     'side-menu',
@@ -422,7 +388,7 @@
                                 {{ __('breadcrumbs.service_bills') }}
                             </a>
                         </li>
-                        <li>
+                        {{-- <li>
                             <a href="{{ route('dashboard.vat_bills.index') }}" @class([
                                 'side-menu',
                                 'side-menu--active' => request()->routeIs('dashboard.vat_bills.*'),
@@ -430,13 +396,13 @@
                                 <div class="side-menu__icon"><i data-feather="box"></i></div>
                                 {{ __('breadcrumbs.vat_bills') }}
                             </a>
-                        </li>
+                        </li> --}}
                     @endcan
 
                 </ul>
             </li>
-        @endif --}}
-        {{-- @can('view_coupon')
+        @endif
+        @can('view_coupon')
             <li>
                 <a href="{{ route('dashboard.coupon.index') }}" @class([
                     'side-menu',
@@ -448,7 +414,7 @@
                     </div>
                 </a>
             </li>
-        @endcan --}}
+        @endcan
         @can('view_banner')
             <li>
                 <a href="{{ route('dashboard.banner.index') }}" @class([

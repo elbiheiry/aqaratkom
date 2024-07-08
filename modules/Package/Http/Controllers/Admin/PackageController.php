@@ -7,9 +7,14 @@ use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 use Modules\Package\Entities\Package;
 use Modules\Package\Http\Requests\Admin\PackageRequest;
+use Modules\Package\Services\Admin\PackageService;
 
 class PackageController extends Controller
 {
+
+    public function __construct(private PackageService $service)
+    {
+    }
     /**
      * Display a listing of the resource.
      * @return Renderable
@@ -26,7 +31,8 @@ class PackageController extends Controller
      */
     public function create()
     {
-        return view('package::admin.create');
+        $attributes = $this->service->getAttributes();
+        return view('package::admin.create', \compact('attributes'));
     }
 
     /**
@@ -36,7 +42,7 @@ class PackageController extends Controller
      */
     public function store(PackageRequest $request)
     {
-        Package::create($request->validated());
+        $this->service->create($request->validated());
         return \success_add('package.index');
     }
 
@@ -47,7 +53,16 @@ class PackageController extends Controller
      */
     public function edit(Package $package)
     {
-        return view('package::admin.edit', \compact('package'));
+        $attributes = $this->service->getAttributes();
+        $features = $package->features->map(function ($feature) {
+            return [
+                'id' => $feature->id,
+                'title' => $feature->title,
+                'type' => $feature->type->value,
+                'value' => $feature->value,
+            ];
+        })->keyBy('type')->toArray();
+        return view('package::admin.edit', \compact('package', 'attributes', 'features'));
     }
 
     /**
@@ -58,7 +73,7 @@ class PackageController extends Controller
      */
     public function update(PackageRequest $request, Package $package)
     {
-        $package->update($request->validated());
+        $this->service->update($package, $request->validated());
         return \success_update('package.index');
     }
 

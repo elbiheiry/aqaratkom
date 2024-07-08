@@ -11,6 +11,6 @@ class CustomerPackageController extends Controller
 {
     public function __invoke()
     {
-        return PackageResource::collection(\Modules\Package\Services\Api\PackageService::getAll(auth()->user()->type));
+        return PackageResource::collection(\Modules\Package\Services\Api\PackageService::getAll());
     }
 }
