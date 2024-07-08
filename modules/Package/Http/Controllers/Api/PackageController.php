@@ -12,13 +12,10 @@ class PackageController extends Controller
 {
     public function index()
     {
-        return PackageResource::collection(PackageService::getAll(auth()->user()->type));
+        return PackageResource::collection(PackageService::getAll());
     }
     public function getAll(Request $request)
     {
-        $request->validate([
-            'type' => 'required|in:owner,marketer,company',
-        ]);
-        return PackageResource::collection(PackageService::getAll($request->type));
+        return PackageResource::collection(PackageService::getAll());
     }
 }

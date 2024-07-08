@@ -6,13 +6,19 @@ use Illuminate\Support\Facades\DB;
 use Modules\Package\Entities\Package;
 use Modules\Package\Enums\PackageFeatureTypeEnum;
 
-class CompanyPackageService
+class PackageService
 {
 
     public function getAll()
     {
-        return Package::type('company')->paginate();
+        return Package::paginate();
     }
+
+    public function getUserPackage($userId)
+    {
+        return Package::paginate();
+    }
+
     public function getAttributes()
     {
         return
@@ -22,13 +28,9 @@ class CompanyPackageService
                     'type' => PackageFeatureTypeEnum::AdFeature->value,
                 ],
                 [
-                    'title' => __('features.company_branches'),
-                    'type' => PackageFeatureTypeEnum::CompanyBranches->value,
+                    'title' => __('features.ads_count'),
+                    'type' => PackageFeatureTypeEnum::NormalAds->value,
                 ],
-                // [
-                //     'title' => __('features.unlimited_ads_count'),
-                //     'type' => PackageFeatureTypeEnum::UnlimitedNormalAds->value,
-                // ],
             ];
     }
     public function create(array $data)
@@ -38,7 +40,7 @@ class CompanyPackageService
                 'title' => $data['title'],
                 'price' => $data['price'],
                 'months' => $data['months'],
-                'user_type' => 'company',
+                'user_type' => 'owner',
             ]);
             $this->addFeatures($package, $data);
             return $package;
@@ -59,7 +61,7 @@ class CompanyPackageService
     }
     private function addFeatures(Package $package, array $features)
     {
-        $package->features()->createMany([
+        $formattedFeatures = [
             [
                 'title' => __('features.ad_feature_count'),
                 'type' => PackageFeatureTypeEnum::AdFeature->value,
@@ -68,15 +70,34 @@ class CompanyPackageService
                     'days' => $features['ad_feature_ads_count'],
                 ],
             ],
+
             [
+                'title' => __('features.ads_count'),
+                'type' => PackageFeatureTypeEnum::NormalAds->value,
+                'value' => [
+                    'count' => $features['normal_ads'],
+                ],
+            ],
+        ];
+        if ($features['unlimited_ads'] == 1) {
+            $formattedFeatures[] = [
                 'title' => __('features.unlimited_ads_count'),
                 'type' => PackageFeatureTypeEnum::UnlimitedNormalAds->value,
                 'value' => [
                     'count' => 0,
                 ],
-            ],
+            ];
+        } else {
+            $formattedFeatures[] = [
+                'title' => __('features.ads_count'),
+                'type' => PackageFeatureTypeEnum::NormalAds->value,
+                'value' => [
+                    'count' => $features['normal_ads'],
+                ],
+            ];
+        }
 
-        ]);
-        cache()->forget('company-packages');
+        $package->features()->createMany($formattedFeatures);
+        cache()->forget('packages');
     }
 }

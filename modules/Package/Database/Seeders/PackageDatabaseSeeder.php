@@ -18,17 +18,17 @@ class PackageDatabaseSeeder extends Seeder
         Model::unguard();
         Package::insert([
             [
-                'title' => 'اشتراك لمدة ٣ اشهر',
+                'title' => 'الاساسية',
                 'price' => 1500,
-                'months' => 3,
+                'months' => 12,
             ], [
-                'title' => 'اشتراك لمدة ٦ اشهر',
+                'title' => 'المميزة',
                 'price' => 1500,
-                'months' => 6,
+                'months' => 12,
             ],
             [
-                'title' => 'اشتراك لمدة سنة',
-                'price' => 4000,
+                'title' => 'البريميوم',
+                'price' => 1500,
                 'months' => 12,
             ],
         ]);
