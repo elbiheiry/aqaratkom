@@ -15,10 +15,5 @@ class AdFeaturePackage extends Model implements IPaidPackage
         'title',
         'days',
         'price',
-        'type'
     ];
-    public function scopeType(Builder $builder, $type)
-    {
-        return $builder->where('type', $type);
-    }
 }

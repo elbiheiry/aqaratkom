@@ -24,15 +24,6 @@ Route::prefix('dashboard')->name('dashboard.')
     ->middleware(['auth', 'role:admin'])
     ->group(function () {
         Route::resource('package', PackageController::class)->except('show');
-        Route::resource('owner-package', CustomerPackageController::class)
-            ->parameter('owner-package', 'package')
-            ->except('show');
-        Route::resource('marketer-package', MarketerPackageController::class)
-            ->parameter('marketer-package', 'package')
-            ->except('show');
-        Route::resource('company-package', CompanyPackageController::class)
-            ->parameter('company-package', 'package')
-            ->except('show');
         Route::resource('ad-feature-package', AdFeaturePackageController::class)->parameter('ad-feature-package', 'package')->except('show');
     });
 

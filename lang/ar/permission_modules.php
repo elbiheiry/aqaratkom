@@ -62,7 +62,7 @@ return [
     "customer-message" => 'رسائل العميل',
     "bot-question" => 'اسئلة البوت',
     "ad" => 'الاعلان',
-    "unlicensed-ad" => 'الاعلانات غير المرخصة',
+    "unlicensed-ad" => 'الاعلانات غير ',
     "ad-visit" => 'زيارات العقار',
     "ad-filter" => 'فلتر العقار',
     "ad-invoice" => 'فاتورة طلب الترخيص',

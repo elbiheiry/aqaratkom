@@ -10,10 +10,10 @@ class PackageService
     public function __construct()
     {
     }
-    public static function getAll(string $type)
+    public static function getAll()
     {
         // return Cache::rememberForever($type . '-packages', function () use ($type) {
-            return Package::type($type)->with(['features'])->get();
+        return Package::with(['features'])->get();
         // });
     }
     public static function formatFeatures($features)
