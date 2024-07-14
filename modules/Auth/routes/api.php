@@ -43,6 +43,7 @@ Route::group(['middleware' => 'auth:sanctum'], function () {
         Route::post('password', 'updatePassword');
         Route::post('profile-image', 'updateProfileImage');
         Route::post('profile', 'updateProfile');
+        Route::post('email', 'updateEmailProfile');
         Route::post('phone', 'updatePhone');
         Route::post('verify-account', 'verifyAccount')->name('verify-account');
     });
