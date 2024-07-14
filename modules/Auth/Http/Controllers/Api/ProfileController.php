@@ -14,6 +14,7 @@ use Modules\Auth\Http\Requests\Api\UpdatePasswordRequest;
 use Modules\Auth\Http\Requests\Api\UpdateProfileImageRequest;
 use Modules\Auth\Http\Requests\Api\UpdateProfileRequest;
 use Modules\Auth\Http\Requests\Api\ChangePhoneRequest;
+use Modules\Auth\Http\Requests\Api\UpdateEmailRequest;
 use Modules\Auth\Http\Requests\Api\VerifyNewPhoneRequest;
 use Modules\Auth\Http\Requests\VerifyAccountRequest;
 use Modules\Auth\Services\AuthService;
@@ -33,12 +34,12 @@ class ProfileController extends Controller
 
     public function updateProfile(UpdateProfileRequest $request)
     {
-        $changeProfileDto = new ChangeProfileDTO(
-            $request->get('name'),
-            $request->get('email')
-        );
-        AuthService::changeProfile($changeProfileDto);
-
+        auth()->user()->update(['name' => $request->name]);
+        return JsonResponseMessages::updated();
+    }
+    public function updateEmailProfile(UpdateEmailRequest $request)
+    {
+        auth()->user()->update(['email' => $request->email]);
         return JsonResponseMessages::updated();
     }
     public function updateProfileImage(UpdateProfileImageRequest $request)
