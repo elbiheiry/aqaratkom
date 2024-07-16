@@ -22,4 +22,10 @@ class PageController extends Controller
     {
         return new PageShowResource($page);
     }
+    public function details()
+    {
+        \abort_if(is_null(request('page')), 404);
+        $page = Page::query()->where('slug', request('page'))->firstOrFail();
+        return new PageShowResource($page);
+    }
 }
