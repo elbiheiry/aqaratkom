@@ -15,4 +15,5 @@ use Modules\Page\Http\Controllers\Api\PageController;
 |
 */
 
+Route::get('page-details', [PageController::class, 'details']);
 Route::get('page/{page}', [PageController::class, 'show']);
