@@ -2,6 +2,7 @@
 
 namespace Modules\Favorite\Http\Controllers;
 
+use App\Helpers\JsonResponseMessages;
 use Illuminate\Contracts\Support\Renderable;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
@@ -38,5 +39,6 @@ class FavoriteController extends Controller
     {
         $service = new FavoriteService(new ($this->services[$request->get('type')]));
         $service->toggle($request->get('id'));
+        return JsonResponseMessages::updated();
     }
 }
