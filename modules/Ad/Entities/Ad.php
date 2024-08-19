@@ -90,7 +90,7 @@ class Ad extends Model implements Sitemapable
     protected function formattedStatus(): Attribute
     {
         return Attribute::make(
-            get: fn ($value, $attributes) => __('admin.approved_statuses')[$attributes['status']],
+            get: fn($value, $attributes) => __('admin.approved_statuses')[$attributes['status']],
         );
     }
 
@@ -102,7 +102,7 @@ class Ad extends Model implements Sitemapable
     protected function formattedPaymentType(): Attribute
     {
         return Attribute::make(
-            get: fn ($value, $attributes) => __('admin.payment_type')[$attributes['payment_type']],
+            get: fn($value, $attributes) => __('admin.payment_type')[$attributes['payment_type']],
         );
     }
     /**
@@ -113,13 +113,13 @@ class Ad extends Model implements Sitemapable
     protected function formattedFurnitureType(): Attribute
     {
         return Attribute::make(
-            get: fn ($value, $attributes) => __('admin.furniture_type')[$attributes['furniture_type']],
+            get: fn($value, $attributes) => __('admin.furniture_type')[$attributes['furniture_type']],
         );
     }
     protected function formattedRentType(): Attribute
     {
         return Attribute::make(
-            get: fn ($value, $attributes) => __('admin.rent_type')[$attributes['rent_type']],
+            get: fn($value, $attributes) => __('admin.rent_type')[$attributes['rent_type']],
         );
     }
     /**
@@ -151,7 +151,7 @@ class Ad extends Model implements Sitemapable
     protected function shareLink(): Attribute
     {
         return Attribute::make(
-            get: fn ($value, $attributes) => route('front.aqar.show', ['ad' => $attributes['uuid']]),
+            get: fn($value, $attributes) => route('front.aqar.show', ['ad' => $attributes['uuid']]),
             // get: fn ($value, $attributes) => "https://m.aqaratikom.com/#/adDetails_page/" . $attributes['uuid'],
         );
     }
@@ -183,5 +183,14 @@ class Ad extends Model implements Sitemapable
     public function scopeOwner(Builder $builder, int $userID)
     {
         return $builder->where('user_id', $userID);
+    }
+    public function isFavorite()
+    {
+        if (auth('sanctum')->check()) {
+
+            return auth('sanctum')->user()->favoriteAds->where('id', $this->id)->first();
+        }
+
+        return false;
     }
 }
