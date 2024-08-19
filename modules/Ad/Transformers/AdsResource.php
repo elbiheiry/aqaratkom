@@ -22,6 +22,7 @@ class AdsResource extends JsonResource
             'id' => $this->uuid,
             'is_dependable' => (bool)$this->is_dependable,
             'is_featured' => (bool)$this->is_featured,
+            'is_favorite' => (bool) $this->isFavorite(),
             'price' => PriceFormatter::format($this->price),
             'type' => $this->type,
             'type_text' => __('admin.ad_type')[$this->type->value],

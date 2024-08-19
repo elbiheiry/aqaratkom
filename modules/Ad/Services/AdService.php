@@ -84,7 +84,7 @@ class AdService
 
     public function getMapAds()
     {
-        $query = Ad::select(['estate_id', 'uuid', 'ads.type', 'views', 'accepted_at', 'price', 'user_id', 'is_dependable', 'is_featured', 'payment_type', 'furniture_type', 'rent_type', 'status'])
+        $query = Ad::select(['estate_id', 'uuid', 'ads.type','ads.id', 'views', 'accepted_at', 'price', 'user_id', 'is_dependable', 'is_featured', 'payment_type', 'furniture_type', 'rent_type', 'status'])
             ->join('estates', 'estates.id', '=', 'ads.estate_id')
             ->with([
                 'estate' => fn ($query) => $query->select(['id', 'city_id', 'category_id', 'area', 'title', 'address', 'lat', 'long', 'bedroom']),
@@ -130,7 +130,7 @@ class AdService
     }
     public function getAll()
     {
-        $query = Ad::select(['estate_id', 'uuid', 'ads.type', 'views', 'accepted_at', 'price', 'user_id', 'is_dependable', 'is_featured', 'payment_type', 'furniture_type', 'rent_type', 'status'])
+        $query = Ad::select(['estate_id', 'uuid', 'ads.type','ads.id', 'views', 'accepted_at', 'price', 'user_id', 'is_dependable', 'is_featured', 'payment_type', 'furniture_type', 'rent_type', 'status'])
             ->join('estates', 'estates.id', '=', 'ads.estate_id')
             ->with([
                 'estate' => fn ($query) => $query->select(['id', 'city_id', 'category_id', 'area', 'title', 'address', 'lat', 'long', 'bedroom']),
@@ -175,7 +175,7 @@ class AdService
     }
     public function getFeatured()
     {
-        $query = Ad::select(['estate_id', 'uuid', 'ads.type', 'views', 'accepted_at', 'price', 'user_id', 'is_dependable', 'is_featured', 'status', 'payment_type', 'furniture_type', 'rent_type'])
+        $query = Ad::select(['estate_id', 'uuid', 'ads.type','ads.id', 'views', 'accepted_at', 'price', 'user_id', 'is_dependable', 'is_featured', 'status', 'payment_type', 'furniture_type', 'rent_type'])
             ->join('estates', 'estates.id', '=', 'ads.estate_id')
             ->with([
                 'estate' => fn ($query) => $query->select(['id', 'city_id', 'category_id', 'area', 'title', 'address', 'lat', 'long', 'bedroom']),
@@ -241,7 +241,7 @@ class AdService
     public  function getAdminAll()
     {
         return app(Pipeline::class)
-            ->send(Ad::select(['estate_id', 'uuid', 'ads.type', 'views', 'accepted_at', 'price', 'status', 'owner_name', 'owner_phone', 'user_id', 'payment_type', 'furniture_type', 'rent_type'])
+            ->send(Ad::select(['estate_id', 'uuid', 'ads.type','ads.id', 'views', 'accepted_at', 'price', 'status', 'owner_name', 'owner_phone', 'user_id', 'payment_type', 'furniture_type', 'rent_type'])
                 ->join('estates', 'estates.id', '=', 'ads.estate_id')
                 ->with([
                     'estate' => fn ($query) => $query->select(['id',  'title', 'city_id', 'category_id']),
@@ -477,7 +477,7 @@ class AdService
         $formattedLessThanFor = substr(str_repeat(', ?', count($lessThanFour)), 2);
 
         $cloneQuery = $cloneQuery
-            ->select(['estate_id', 'uuid', 'ads.type', 'views', 'accepted_at', 'price', 'user_id', 'is_dependable', 'is_featured', 'ad_type_id',    'status'])
+            ->select(['estate_id', 'uuid', 'ads.type','ads.id', 'views', 'accepted_at', 'price', 'user_id', 'is_dependable', 'is_featured', 'ad_type_id',    'status'])
             // ->selectRaw("ACOS(SIN(RADIANS(lat))*SIN(RADIANS($lat))+COS(RADIANS(lat))*COS(RADIANS($lat))*COS(RADIANS(estates.long)-RADIANS($long)))*6380 as distance")
             ->with([
                 'estate' => fn ($query) => $query->select(['id', 'city_id', 'category_id', 'area', 'title', 'address', 'lat', 'long', 'bedroom']),
