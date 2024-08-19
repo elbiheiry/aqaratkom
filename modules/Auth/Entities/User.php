@@ -117,11 +117,11 @@ class User extends Authenticatable
 
     public function favoriteAds()
     {
-        return $this->hasMany(Ad::class, 'favoritable_id')->where('favoritable_type', 'Modules\\Ad\\Entities\\Ad');
+        return $this->morphedByMany("Modules\\Ad\\Entities\\Ad", 'favoritable', 'favorites');
     }
     public function favoriteCompanies()
     {
-        return $this->hasMany(CompanyProfile::class, 'favoritable_id')->where('favoritable_type', 'Modules\\Auth\\Entities\\CompanyProfile');
+        return $this->morphedByMany("Modules\\Auth\\Entities\\CompanyProfile", 'favoritable', 'favorites');
     }
     /**
      * Get the background url.
