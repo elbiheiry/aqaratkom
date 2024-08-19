@@ -21,15 +21,18 @@ class PackageDatabaseSeeder extends Seeder
                 'title' => 'الاساسية',
                 'price' => 1500,
                 'months' => 12,
+                'user_type'=>'user'
             ], [
                 'title' => 'المميزة',
                 'price' => 1500,
                 'months' => 12,
+                'user_type'=>'user'
             ],
             [
                 'title' => 'البريميوم',
                 'price' => 1500,
                 'months' => 12,
+                'user_type'=>'user'
             ],
         ]);
         // $this->call("OthersTableSeeder");
