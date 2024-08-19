@@ -23,9 +23,7 @@ class AdController extends Controller
 {
     use FavoriteTrait;
 
-    public function __construct(private AdService $adService)
-    {
-    }
+    public function __construct(private AdService $adService) {}
 
     public function search()
     {
@@ -43,11 +41,15 @@ class AdController extends Controller
      */
     public function index(AdUserFilterRequest $request)
     {
+        if (auth('sanctum')->check())
+            auth('sanctum')->user()->load('favoriteAds');
         return AdsResource::collection($this->adService->getAll()->paginate(50));
     }
 
     public function getMapAds(AdMapFilterRequest $request)
     {
+        if (auth('sanctum')->check())
+            auth('sanctum')->user()->load('favoriteAds');
         return AdsResource::collection($this->adService->getMapAds()->paginate(800));
     }
 
