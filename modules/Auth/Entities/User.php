@@ -117,11 +117,11 @@ class User extends Authenticatable
 
     public function favoriteAds()
     {
-        return $this->morphedByMany(Ad::class, 'favoritable', 'favorites');
+        return $this->morphedByMany("Modules\\Ad\\Entities\\Ad", 'favoritable', 'favorites');
     }
     public function favoriteCompanies()
     {
-        return $this->morphedByMany(CompanyProfile::class, 'favoritable', 'favorites');
+        return $this->morphedByMany("Modules\\Auth\\Entities\\CompanyProfile", 'favoritable', 'favorites');
     }
     /**
      * Get the background url.
@@ -131,7 +131,7 @@ class User extends Authenticatable
     protected function formattedProfile(): Attribute
     {
         return Attribute::make(
-            get: fn ($value, $attributes) => asset($attributes['profile']),
+            get: fn($value, $attributes) => asset($attributes['profile']),
         );
     }
     /**
@@ -142,7 +142,7 @@ class User extends Authenticatable
     protected function formattedSince(): Attribute
     {
         return Attribute::make(
-            get: fn ($value, $attributes) => Carbon::parse($attributes['created_at'])->diffForHumans(),
+            get: fn($value, $attributes) => Carbon::parse($attributes['created_at'])->diffForHumans(),
         );
     }
     public function ads()
