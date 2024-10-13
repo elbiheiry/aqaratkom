@@ -45,10 +45,7 @@ class User extends Authenticatable
         'profile',
         'free_ads',
         'is_featured',
-        'is_authorized',
-        'nationality_id',
         'one_time_login',
-        'main_account_id'
     ];
 
     /**
@@ -75,7 +72,7 @@ class User extends Authenticatable
     {
         parent::boot();
         static::creating(function ($model) {
-            $model->uuid = Str::uuid();
+            $model->uuid = Str::ulid();
         });
         static::created(function ($model) {
             // Assign role & profile

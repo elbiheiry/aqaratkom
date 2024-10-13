@@ -6,62 +6,49 @@ use App\Http\Controllers\Controller;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
+use Laravel\Socialite\Facades\Socialite;
 
 class SocialAuthController extends Controller
 {
-    /**
-     * Display a listing of the resource.
-     */
-    public function index()
+    public function redirectToProvider($provider)
     {
-        return view('auth::index');
+        \abort_if(!\in_array($provider, config('services.allowed_social_login')), Response::HTTP_NOT_FOUND);
+        return Socialite::driver($provider)->redirect();
     }
 
-    /**
-     * Show the form for creating a new resource.
-     */
-    public function create()
+    public function handleCallback($provider)
     {
-        return view('auth::create');
-    }
+        $user = Socialite::driver($provider)->user();
+        $token = $this->findOrCreateUser($user, $provider);
 
-    /**
-     * Store a newly created resource in storage.
-     */
-    public function store(Request $request): RedirectResponse
-    {
-        //
+        return redirect(url(config('services.front_redirect_link') . '?token=' . $token));
     }
-
-    /**
-     * Show the specified resource.
-     */
-    public function show($id)
+    public function findOrCreateUser($user, $provider)
     {
-        return view('auth::show');
-    }
+        $authUser = User::where('email', $user->email)->first();
+        //check on the provider created by
+        if (!$authUser) {
 
-    /**
-     * Show the form for editing the specified resource.
-     */
-    public function edit($id)
-    {
-        return view('auth::edit');
-    }
-
-    /**
-     * Update the specified resource in storage.
-     */
-    public function update(Request $request, $id): RedirectResponse
-    {
-        //
-    }
-
-    /**
-     * Remove the specified resource from storage.
-     */
-    public function destroy($id)
-    {
-        //
+            $name = explode(' ', $user->name);
+            $formattedName = \array_map(function ($str) {
+                return \strtolower($str);
+            }, $name);
+            $authUser = User::create([
+                'username' => implode('', $formattedName),
+                'uuid' => Str::ulid(),
+                'first_name' => $name[0],
+                'family_name' => $name[1],
+                'email' => $user->email,
+                'email_verified_at' => \Carbon\Carbon::now(),
+                'password' => Hash::make($user->getName() . '@' . $user->getId())
+            ]);
+        }
+        SocialLogin::query()->updateOrCreate([
+            'user_id' => $authUser->id,
+            'provider' => $provider,
+        ], [
+            'provider_token' => $user->getId(),
+        ]);
+        return $authUser->createToken('loginToken')->plainTextToken;
     }
 }

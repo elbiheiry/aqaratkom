@@ -335,4 +335,14 @@ return [
         'monthly' => "ايجار شهري",
         'yearly' => "ايجار سنوي"
     ],
+    'usage' => [
+        null => '',
+        'residential' => "سكني",
+        'commercial' => "تجاري"
+    ],
+    'owner_relation' => [
+        null => '',
+        'owner' => "مالك",
+        'broker' => "وسيط"
+    ],
 ];

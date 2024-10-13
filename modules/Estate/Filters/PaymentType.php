@@ -13,7 +13,6 @@ class PaymentType
             $type = request()->get('payment_type');
 
             return $next($request)->whereIn('ads.payment_type', $type);
-            // ->where('ads.ad_type_id', $dataTypes[$type]);
         }
         return $next($request);
     }
