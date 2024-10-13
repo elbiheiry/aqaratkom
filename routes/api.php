@@ -11,6 +11,7 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Arr;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Route;
 use Illuminate\Support\Facades\Storage;
 use Modules\Auth\Entities\User;
@@ -19,6 +20,7 @@ use Modules\Estate\DataTransferObject\EstateDto;
 use Modules\Estate\Entities\Estate;
 use Modules\Estate\Services\EstateService;
 use Illuminate\Support\Str;
+use Laravel\Socialite\Facades\Socialite;
 use Modules\Ad\Entities\Ad;
 use Modules\Ad\Services\AdDetailsService;
 use Modules\Ad\Services\AdService;
@@ -112,7 +114,17 @@ Route::get('/v1/commission-settings', function () {
 Route::get('/v1/ad-units', function () {
     return response()->json([
         'units' => [
-            '1', '2', '3', '4', '5', '6', '7', '8', '9', '10', '10+'
+            '1',
+            '2',
+            '3',
+            '4',
+            '5',
+            '6',
+            '7',
+            '8',
+            '9',
+            '10',
+            '10+'
         ]
     ]);
 });
@@ -270,4 +282,12 @@ Route::post('/v1/convert-ad/{ad}', function (Ad $ad) {
             return;
         }
     }
+});
+
+Route::get('/test-facebook', function () {
+    request()->validate(['code' => 'required|string|min:3|max:500']);
+    $user = Socialite::driver('facebook')->user();
+    Log::info(json_encode($user));
+    Log::info('code: ' . request()->get('code'));
+    return response()->json($user);
 });
