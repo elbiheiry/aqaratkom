@@ -29,7 +29,7 @@ class AdsTableSeeder extends Seeder
                 'attributes.values',
             ])
             ->get();
-        $users = User::select(['id', 'name', 'phone'])->get();
+        $users = User::select(['id', 'name', 'phone'])->where('id', '>', 1)->get();
         $estateService = new EstateService();
         $cities = City::select(['id'])->get();
         for ($i = 0; $i < 400; $i++) {
@@ -41,14 +41,12 @@ class AdsTableSeeder extends Seeder
                 "title" => "test",
                 "description" => "test aqaratikom",
                 "area" => \rand(100, 100000),
-                "age" => rand(1, 20),
-                'address' => 'Suadi Arabia',
+                'address' => 'Egypt',
                 'is_building' => $category->is_building,
-                "is_furniture" => \rand(0, 1),
                 "bedroom" => \rand(1, 10),
+                "bathroom" => \rand(1, 10),
                 "lat" => generate_coordination(18.329384, 30.983334),
                 "long" => generate_coordination(38.026428, 46.738586),
-                'type' => 'ad'
             ]);
             $media = $estateService->generateMedia($estate->id);
             $estate->media()->insert($media);
@@ -58,7 +56,6 @@ class AdsTableSeeder extends Seeder
             $status = $statuses[rand(0, 3)];
             $user = $users->random();
             Ad::create([
-                'uuid' => Str::uuid(),
                 'user_id' => $user->id,
                 'owner_name' => $user->name,
                 'owner_phone' => $user->phone,
@@ -67,8 +64,11 @@ class AdsTableSeeder extends Seeder
                 'status' => $status,
                 'views' => $status == 'pending' ? 0 : rand(1, 100),
                 'price' => rand(10000, 100000000),
-                'is_dependable' => true,
-                'accepted_at' => $status == 'pending' ? null : now()->toDateTimeString(),
+                'accepted_at' => now()->toDateTimeString(),
+                'payment_type' => ['cash', 'installment'][rand(0, 1)],
+                'rent_type' => ['daily', 'monthly', 'yearly'][rand(0, 2)],
+                'furniture_type' => ['none', 'half_finish', 'full_finish', 'full_furniture', 'half_furniture'][rand(0, 4)],
+                'owner_relation' => ['owner', 'broker'][rand(0, 1)],
             ]);
         }
         //each category will have 10 ads  with different statuses

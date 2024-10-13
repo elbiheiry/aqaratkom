@@ -14,7 +14,7 @@ return new class extends Migration
     public function up()
     {
         Schema::table('ads', function (Blueprint $table) {
-            $table->boolean('is_featured')->default(false)->after('is_dependable');
+            $table->boolean('is_featured')->default(false);
             $table->timestamp('featured_at')->nullable()->after('is_featured');
             $table->timestamp('featured_expires_at')->nullable()->after('featured_at');
         });
