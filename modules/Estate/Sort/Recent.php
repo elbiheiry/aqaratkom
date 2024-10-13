@@ -9,12 +9,12 @@ class Recent
 {
     public function handle($request, Closure $next)
     {
-        if (request()->has('sort') && request()->get('sort') == 0) {
+        if (request()->has('sort') && request()->get('sort') == 2) {
             return $next($request)->orderByDesc('accepted_at');
         }
-        if (request()->has('sort') && request()->get('sort') == 1) {
-            return $next($request)->orderBy('accepted_at');
-        }
+        // if (request()->has('sort') && request()->get('sort') == 1) {
+        //     return $next($request)->orderBy('accepted_at');
+        // }
         return $next($request);
     }
 }

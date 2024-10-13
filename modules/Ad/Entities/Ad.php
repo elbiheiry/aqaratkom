@@ -35,22 +35,21 @@ class Ad extends Model implements Sitemapable
         'status',
         'views',
         'price',
-        'is_dependable',
         'accepted_at',
         'owner_name',
         'owner_phone',
-        'price_of_meters',
         'is_featured',
         'featured_at',
         'featured_expires_at',
         'payment_type',
         'furniture_type',
-        'user_price',
-        'rent_type'
+        'rent_type',
+        'usage',
+        'owner_relation'
     ];
     protected $casts = [
         'status' => AdStatusEnum::class,
-        'type'  => AdTypeEnum::class,
+        'type' => AdTypeEnum::class,
         'accepted_at' => 'immutable_datetime',
     ];
 
@@ -58,7 +57,7 @@ class Ad extends Model implements Sitemapable
     {
         parent::boot();
         static::creating(function ($model) {
-            $model->uuid = \generate_uuid(Ad::class);
+            $model->uuid = Str::ulid()->__toString();
         });
     }
 
@@ -120,6 +119,18 @@ class Ad extends Model implements Sitemapable
     {
         return Attribute::make(
             get: fn($value, $attributes) => __('admin.rent_type')[$attributes['rent_type']],
+        );
+    }
+    protected function formattedUsage(): Attribute
+    {
+        return Attribute::make(
+            get: fn($value, $attributes) => __('admin.usage')[$attributes['usage']],
+        );
+    }
+    protected function formattedOwnerRelation(): Attribute
+    {
+        return Attribute::make(
+            get: fn($value, $attributes) => __('admin.owner_relation')[$attributes['owner_relation']],
         );
     }
     /**

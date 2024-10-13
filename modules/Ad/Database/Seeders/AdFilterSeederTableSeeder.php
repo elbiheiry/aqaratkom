@@ -39,25 +39,44 @@ class AdFilterSeederTableSeeder extends Seeder
                 10000,
             ])],
             [
-                'name' => 'اعلى مساحة', 'group' => 'area', 'values' => \json_encode([
+                'name' => 'اعلى مساحة',
+                'group' => 'area',
+                'values' => \json_encode([
                     1000,
                     10000,
                     100000,
                 ],)
             ],
             [
-                'name' => 'عدد غرف النوم', 'group' => 'bedroom', 'values' => \json_encode([
-                    1, 2, 3, 4, 5, 6, 7, 8, 9, 10
+                'name' => 'عدد غرف النوم',
+                'group' => 'bedroom',
+                'values' => \json_encode([
+                    1,
+                    2,
+                    3,
+                    4,
+                    5,
+                    6,
+                    7,
+                    8,
+                    9,
+                    10
                 ],)
             ],
             [
-                'name' => 'عمر العقار', 'group' => 'age', 'values' => \json_encode([
-                    ['name' => 'بناء جديد', 'values' => [0, 1]],
-                    ['name' => '1-3', 'values' => [1, 3]],
-                    ['name' => '3-5', 'values' => [3, 5]],
-                    ['name' => '5-10', 'values' => [5, 10]],
-                ]),
-            ]
+                'name' => 'عدد الحمامات',
+                'group' => 'bathroom',
+                'values' => \json_encode([
+                    1,
+                    2,
+                    3,
+                    4,
+                    5,
+                    6,
+                    7,
+                ],)
+            ],
+
         ];
         AdFilter::insert($data);
         // $this->call("OthersTableSeeder");

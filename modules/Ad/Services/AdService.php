@@ -33,6 +33,7 @@ use Modules\Estate\Sort\Recent;
 use Modules\Estate\DataTransferObject\EstateDto;
 use Modules\Estate\Filters\Age;
 use Modules\Estate\Filters\Area;
+use Modules\Estate\Filters\Bathroom;
 use Modules\Estate\Filters\Bedroom;
 use Modules\Estate\Filters\Category;
 use Modules\Estate\Filters\City;
@@ -48,6 +49,7 @@ use Modules\Estate\Filters\RentType;
 use Modules\Estate\Filters\Type;
 use Modules\Estate\Services\EstateService;
 use Modules\Estate\Filters\Search;
+use Modules\Estate\Filters\Usage;
 use Modules\Package\Enums\PackageFeatureTypeEnum;
 use Modules\Setting\Services\SettingsService;
 use Modules\Subscription\Services\Features\IncrementFeatureUsageHandler;
@@ -84,14 +86,14 @@ class AdService
 
     public function getMapAds()
     {
-        $query = Ad::select(['estate_id', 'uuid', 'ads.type','ads.id', 'views', 'accepted_at', 'price', 'user_id', 'is_dependable', 'is_featured', 'payment_type', 'furniture_type', 'rent_type', 'status'])
+        $query = Ad::select(['estate_id', 'uuid', 'ads.type', 'ads.id', 'views', 'accepted_at', 'price', 'user_id',  'is_featured', 'payment_type', 'furniture_type', 'rent_type', 'status'])
             ->join('estates', 'estates.id', '=', 'ads.estate_id')
             ->with([
-                'estate' => fn ($query) => $query->select(['id', 'city_id', 'category_id', 'area', 'title', 'address', 'lat', 'long', 'bedroom']),
-                'estate.images' => fn ($query) => $query->select(['estate_id', 'url', 'storage_location', 'type', 'new_url']),
-                'estate.category' => fn ($query) => $query->select(['id', 'name']),
-                'estate.city' => fn ($query) => $query->select(['id', 'name']),
-                'owner' => fn ($query) => $query->select(['id', 'phone', 'name', 'phone', 'type']),
+                'estate' => fn($query) => $query->select(['id', 'city_id', 'category_id', 'area', 'title', 'address', 'lat', 'long', 'bedroom']),
+                'estate.images' => fn($query) => $query->select(['estate_id', 'url', 'storage_location', 'type', 'new_url']),
+                'estate.category' => fn($query) => $query->select(['id', 'name']),
+                'estate.city' => fn($query) => $query->select(['id', 'name']),
+                'owner' => fn($query) => $query->select(['id', 'phone', 'name', 'phone', 'type']),
             ])
             ->where('status', AdStatusEnum::APPROVED)
             // ->where( true)
@@ -130,14 +132,14 @@ class AdService
     }
     public function getAll()
     {
-        $query = Ad::select(['estate_id', 'uuid', 'ads.type','ads.id', 'views', 'accepted_at', 'price', 'user_id', 'is_dependable', 'is_featured', 'payment_type', 'furniture_type', 'rent_type', 'status'])
+        $query = Ad::select(['estate_id', 'uuid', 'ads.type', 'ads.id', 'views', 'accepted_at', 'price', 'user_id', 'is_featured', 'payment_type', 'furniture_type', 'rent_type', 'status'])
             ->join('estates', 'estates.id', '=', 'ads.estate_id')
             ->with([
-                'estate' => fn ($query) => $query->select(['id', 'city_id', 'category_id', 'area', 'title', 'address', 'lat', 'long', 'bedroom']),
-                'estate.images' => fn ($query) => $query->select(['estate_id', 'url', 'storage_location', 'type', 'new_url']),
-                'estate.category' => fn ($query) => $query->select(['id', 'name']),
-                'estate.city' => fn ($query) => $query->select(['id', 'name']),
-                'owner' => fn ($query) => $query->select(['id', 'phone', 'name', 'phone', 'type']),
+                'estate' => fn($query) => $query->select(['id', 'city_id', 'category_id', 'area', 'title', 'address', 'lat', 'long', 'bedroom']),
+                'estate.images' => fn($query) => $query->select(['estate_id', 'url', 'storage_location', 'type', 'new_url']),
+                'estate.category' => fn($query) => $query->select(['id', 'name']),
+                'estate.city' => fn($query) => $query->select(['id', 'name']),
+                'owner' => fn($query) => $query->select(['id', 'phone', 'name', 'type']),
             ])
             ->where('status', AdStatusEnum::APPROVED)
 
@@ -152,37 +154,37 @@ class AdService
         return app(Pipeline::class)
             ->send($query)
             ->through([
-                Age::class,
                 Area::class,
                 Bedroom::class,
+                Bathroom::class,
                 Category::class,
                 City::class,
                 Neighborhood::class,
                 Prices::class,
                 Type::class,
                 Search::class,
-                SortAge::class,
                 SortArea::class,
                 Price::class,
                 Recent::class,
                 Map::class,
                 FurnitureType::class,
                 RentType::class,
-                PaymentType::class
+                PaymentType::class,
+                Usage::class,
             ])
             ->thenReturn()
             ->orderByDesc('ads.accepted_at');
     }
     public function getFeatured()
     {
-        $query = Ad::select(['estate_id', 'uuid', 'ads.type','ads.id', 'views', 'accepted_at', 'price', 'user_id', 'is_dependable', 'is_featured', 'status', 'payment_type', 'furniture_type', 'rent_type'])
+        $query = Ad::select(['estate_id', 'uuid', 'ads.type', 'ads.id', 'views', 'accepted_at', 'price', 'user_id',  'is_featured', 'status', 'payment_type', 'furniture_type', 'rent_type'])
             ->join('estates', 'estates.id', '=', 'ads.estate_id')
             ->with([
-                'estate' => fn ($query) => $query->select(['id', 'city_id', 'category_id', 'area', 'title', 'address', 'lat', 'long', 'bedroom']),
-                'estate.images' => fn ($query) => $query->select(['estate_id', 'url', 'storage_location', 'type', 'new_url']),
-                'estate.category' => fn ($query) => $query->select(['id', 'name']),
-                'estate.city' => fn ($query) => $query->select(['id', 'name']),
-                'owner' => fn ($query) => $query->select(['id', 'phone', 'name', 'phone', 'type']),
+                'estate' => fn($query) => $query->select(['id', 'city_id', 'category_id', 'area', 'title', 'address', 'lat', 'long', 'bedroom']),
+                'estate.images' => fn($query) => $query->select(['estate_id', 'url', 'storage_location', 'type', 'new_url']),
+                'estate.category' => fn($query) => $query->select(['id', 'name']),
+                'estate.city' => fn($query) => $query->select(['id', 'name']),
+                'owner' => fn($query) => $query->select(['id', 'phone', 'name', 'phone', 'type']),
             ])
             ->where('status', AdStatusEnum::APPROVED)
             // ->where( true)
@@ -199,23 +201,23 @@ class AdService
         return app(Pipeline::class)
             ->send($query)
             ->through([
-                Age::class,
                 Area::class,
                 Bedroom::class,
+                Bathroom::class,
                 Category::class,
                 City::class,
                 Neighborhood::class,
                 Prices::class,
                 Type::class,
                 Search::class,
-                SortAge::class,
                 SortArea::class,
-                Price::class,
                 Recent::class,
+                Price::class,
                 Map::class,
                 FurnitureType::class,
                 RentType::class,
-                PaymentType::class
+                PaymentType::class,
+                Usage::class,
             ])
             ->thenReturn()
             ->orderByDesc('ads.accepted_at');
@@ -223,10 +225,10 @@ class AdService
 
     public function search()
     {
-        $query = Ad::select(['estate_id', 'uuid', 'ads.id', 'accepted_at', 'payment_type', 'furniture_type', 'rent_type', 'is_featured', 'is_dependable'])
+        $query = Ad::select(['estate_id', 'uuid', 'ads.id', 'accepted_at', 'payment_type', 'furniture_type', 'rent_type', 'is_featured'])
             ->join('estates', 'estates.id', '=', 'ads.estate_id')
             ->with([
-                'estate' => fn ($query) => $query->select(['id', 'area', 'title']),
+                'estate' => fn($query) => $query->select(['id', 'area', 'title']),
             ])
             ->where('status', AdStatusEnum::APPROVED);
         return app(Pipeline::class)
@@ -241,13 +243,13 @@ class AdService
     public  function getAdminAll()
     {
         return app(Pipeline::class)
-            ->send(Ad::select(['estate_id', 'uuid', 'ads.type','ads.id', 'views', 'accepted_at', 'price', 'status', 'owner_name', 'owner_phone', 'user_id', 'payment_type', 'furniture_type', 'rent_type'])
+            ->send(Ad::select(['estate_id', 'uuid', 'ads.type', 'ads.id', 'views', 'accepted_at', 'price', 'status', 'owner_name', 'owner_phone', 'user_id', 'payment_type', 'furniture_type', 'rent_type'])
                 ->join('estates', 'estates.id', '=', 'ads.estate_id')
                 ->with([
-                    'estate' => fn ($query) => $query->select(['id',  'title', 'city_id', 'category_id']),
-                    'estate.city' => fn ($query) => $query->select(['id', 'name']),
-                    'estate.category' => fn ($query) => $query->select(['id', 'name']),
-                    'owner' => fn ($query) => $query->select(['id', 'type'])
+                    'estate' => fn($query) => $query->select(['id',  'title', 'city_id', 'category_id']),
+                    'estate.city' => fn($query) => $query->select(['id', 'name']),
+                    'estate.category' => fn($query) => $query->select(['id', 'name']),
+                    'owner' => fn($query) => $query->select(['id', 'type'])
                 ]))
             ->through([
                 City::class,
@@ -292,14 +294,14 @@ class AdService
     {
         return [
             'estate',
-            'estate.media' => fn ($query) => $query->select(['uuid', 'estate_id', 'url', 'type', 'storage_location', 'new_url']),
-            'estate.details' => fn ($query) => $query->select(['estate_id', 'estate_attribute_id', 'estate_attribute_value_id', 'value']),
-            'estate.details.attribute' => fn ($query) => $query->select(['id', 'name', 'type', 'unit']),
-            'estate.details.attributeValue' => fn ($query) => $query->select(['id', 'value']),
-            'estate.city' => fn ($query) => $query->select(['id', 'name']),
-            'estate.neighborhood' => fn ($query) => $query->select(['id', 'name']),
-            'estate.category' => fn ($query) => $query->select(['id', 'name']),
-            'owner' => fn ($query) => $query->select(['id', 'phone', 'name', 'type', 'email', 'profile', 'created_at', 'is_blocked', 'uuid']),
+            'estate.media' => fn($query) => $query->select(['uuid', 'estate_id', 'url', 'type', 'storage_location', 'new_url']),
+            'estate.details' => fn($query) => $query->select(['estate_id', 'estate_attribute_id', 'estate_attribute_value_id', 'value']),
+            'estate.details.attribute' => fn($query) => $query->select(['id', 'name', 'type', 'unit']),
+            'estate.details.attributeValue' => fn($query) => $query->select(['id', 'value']),
+            'estate.city' => fn($query) => $query->select(['id', 'name']),
+            'estate.neighborhood' => fn($query) => $query->select(['id', 'name']),
+            'estate.category' => fn($query) => $query->select(['id', 'name']),
+            'owner' => fn($query) => $query->select(['id', 'phone', 'name', 'type', 'email', 'profile', 'created_at', 'is_blocked', 'uuid']),
         ];
     }
 
@@ -468,8 +470,8 @@ class AdService
             ->selectRaw('count(ads.id) as count, left(geo_hash,' . (strlen($repeatedString) + 1) . ') as cluster_id')
             ->groupBy('cluster_id')
             ->get();
-        $clusters = $adResults->filter(fn ($cluster) => $cluster->count > 2);
-        $lessThanFour = $adResults->filter(fn ($cluster) => $cluster->count <= 2)->pluck('cluster_id')->toArray();
+        $clusters = $adResults->filter(fn($cluster) => $cluster->count > 2);
+        $lessThanFour = $adResults->filter(fn($cluster) => $cluster->count <= 2)->pluck('cluster_id')->toArray();
         // dd($lessThanFour);
         $center = request()->get('center');
         $lat = $center['lat'];
@@ -477,14 +479,14 @@ class AdService
         $formattedLessThanFor = substr(str_repeat(', ?', count($lessThanFour)), 2);
 
         $cloneQuery = $cloneQuery
-            ->select(['estate_id', 'uuid', 'ads.type','ads.id', 'views', 'accepted_at', 'price', 'user_id', 'is_dependable', 'is_featured', 'ad_type_id',    'status'])
+            ->select(['estate_id', 'uuid', 'ads.type', 'ads.id', 'views', 'accepted_at', 'price', 'user_id',  'is_featured', 'ad_type_id',    'status'])
             // ->selectRaw("ACOS(SIN(RADIANS(lat))*SIN(RADIANS($lat))+COS(RADIANS(lat))*COS(RADIANS($lat))*COS(RADIANS(estates.long)-RADIANS($long)))*6380 as distance")
             ->with([
-                'estate' => fn ($query) => $query->select(['id', 'city_id', 'category_id', 'area', 'title', 'address', 'lat', 'long', 'bedroom']),
-                'estate.images' => fn ($query) => $query->select(['estate_id', 'url', 'storage_location', 'type', 'new_url']),
-                'estate.category' => fn ($query) => $query->select(['id', 'name']),
-                'estate.city' => fn ($query) => $query->select(['id', 'name']),
-                'owner' => fn ($query) => $query->select(['id', 'phone', 'name', 'phone', 'type']),
+                'estate' => fn($query) => $query->select(['id', 'city_id', 'category_id', 'area', 'title', 'address', 'lat', 'long', 'bedroom']),
+                'estate.images' => fn($query) => $query->select(['estate_id', 'url', 'storage_location', 'type', 'new_url']),
+                'estate.category' => fn($query) => $query->select(['id', 'name']),
+                'estate.city' => fn($query) => $query->select(['id', 'name']),
+                'owner' => fn($query) => $query->select(['id', 'phone', 'name', 'phone', 'type']),
             ])
 
             ->orderByDesc('ads.is_featured');
