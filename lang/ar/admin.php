@@ -54,7 +54,8 @@ return [
         'cancelled' => 'تم الالغاء',
         'declined' => 'تم الالغاء',
         'closed'    => 'مغلق',
-        'pending'   => 'جاري المعالجة'
+        'pending'   => 'جاري المعالجة',
+        'not-payed' => 'لم يتم الدفع'
     ],
     'rating'        => 'تقييم',
     'notes'         => 'ملاحظات',

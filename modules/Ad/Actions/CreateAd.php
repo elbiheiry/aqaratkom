@@ -28,10 +28,8 @@ class CreateAd
         $adDto->setEstateID($estate->id);
         $ad = Ad::create(
             [
-                // 'is_dependable' => true,
                 'accepted_at' => now(),
                 'status' => 'approved',
-                // 'is_license_request' => $is_license_request == true ? 1 : 0,
                 ...$adDto->toArray()
             ]
         );
@@ -43,15 +41,25 @@ class CreateAd
             $owner->save();
             return $ad;
         }
-        // $activeSubscription = SubscriptionService::getActiveSubscription($userID);
-        // $allowedFeatureTypes = [
-        //     PackageFeatureTypeEnum::UnlimitedNormalAds,
-        //     PackageFeatureTypeEnum::NormalAds,
-        // ];
-        // $feature = $activeSubscription->searchInMultipleFeature($allowedFeatureTypes);
-        // $handler = new IncrementFeatureUsageHandler();
-        // $handler->handle($feature, $ad);
         event(new AdminNotification(__('messages.new_ad_is_added', ['name' => $adDto->getOwner()->name])));
+        $activeSubscription = SubscriptionService::getActiveSubscription($userID);
+        if (!$activeSubscription) {
+            $ad->update(['status' => 'not-payed']);
+            return $ad;
+        }
+        $allowedFeatureTypes = [
+            PackageFeatureTypeEnum::UnlimitedNormalAds,
+            PackageFeatureTypeEnum::NormalAds,
+        ];
+        $feature = $activeSubscription->searchInMultipleFeature($allowedFeatureTypes);
+        $handler = new IncrementFeatureUsageHandler();
+        try {
+            $handler->handle($feature, $ad);
+        } catch (\Throwable $th) {
+            $ad->update(['status' => 'not-payed']);
+        }
+
+
 
 
         return $ad;

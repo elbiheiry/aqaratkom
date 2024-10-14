@@ -19,7 +19,7 @@ return new class extends Migration
             $table->foreignId('user_id')->nullable()->constrained()->nullOnDelete();
             $table->foreignId('estate_id')->constrained()->cascadeOnDelete();
             $table->enum('type', ['sell', 'rent']);
-            $table->enum('status', ['pending', 'approved', 'cancelled', 'closed'])->default('pending');
+            $table->enum('status', ['pending', 'approved', 'cancelled', 'closed', 'not-payed'])->default('pending');
             $table->unsignedBigInteger('views')->default(0);
             $table->string('price');
             $table->dateTime('accepted_at')->nullable();
