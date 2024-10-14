@@ -14,7 +14,7 @@ class AdFilterRequest extends FormRequest
     public function rules()
     {
         return [
-            'status' => 'required|string|in:pending,approved,cancelled,closed'
+            'status' => 'required|string|in:pending,approved'
         ];
     }
 

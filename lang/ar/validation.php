@@ -260,7 +260,8 @@ return [
             'lat' => 'احداثيات العقار',
             'long' => 'احداثيات العقار',
             'bedroom' => 'غرف النوم',
-        ], 'estate.neighborhood' => 'الواجهة',
+        ],
+        'estate.neighborhood' => 'الواجهة',
         'estate.age' => 'عمر العقار',
         'estate.city' => 'المدينة',
         'estate.category' => 'الفئة',
@@ -338,6 +339,9 @@ return [
         'marketer_id' => "مسوق",
         'link' => "رابط",
         "cover" => "غلاف",
+        'furniture_type' => 'نوع التشطيب',
+        "owner_relation" => "علاقة المعلن بالعقار",
+        "usage" => "الاستخدام",
     ],
 
 ];

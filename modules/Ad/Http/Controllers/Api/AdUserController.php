@@ -37,35 +37,18 @@ use Nette\Utils\Json;
 
 class AdUserController extends Controller
 {
-    public function __construct(private AdService $adService)
-    {
-    }
+    public function __construct(private AdService $adService) {}
     /**
      * Display a listing of the resource  where not licensed request
      * @return Response
      */
     public function index(AdFilterRequest $request)
     {
-
         return AdsResource::collection(
             $this->adService
                 ->getUserAds(auth()->id(), $request->get('status'), 0)
         );
     }
-
-    /**
-     * Display a listing of the resource where is licensed request
-     * @return Response
-     */
-    public function AdLicenseRequest(AdFilterRequest $request)
-    {
-
-        return AdsResource::collection(
-            $this->adService
-                ->getUserAds(auth()->id(), $request->get('status'), 1)
-        );
-    }
-
     /**
      * Store a newly created resource in storage.
      * @param Request $request
@@ -80,19 +63,22 @@ class AdUserController extends Controller
             $request->get('price'),
             auth()->user(),
         );
-        $adDto->setCategoryID($request->estate['category'])
-            ->setArea($request->area)
+        $adDto->setOwnerRelation($request->get('owner_relation'))
             ->setRentType($request->rent_type)
             ->setPaymentType($request->payment_type)
             ->setFurnitureType($request->furniture_type)
-            ->setUserPrice($request('user_price'));
+            ->setUsage($request->get('usage'));
         $estateDto = new EstateDto(
-            [...$request->get('estate'), 'type' => 'ad'],
+            [...$request->get('estate')],
             $request->get('details') ?? [],
             $request->get('media'),
         );
         $ad = $this->adService->createOrUpdate($adDto, $estateDto);
-        return new AdShowResource($ad);
+        return response()->json([
+            'id' => $ad->uuid,
+            'link' => '',
+            'is_payed' => $ad->status->value != 'not-payed'
+        ]);
     }
 
     /**
@@ -105,7 +91,7 @@ class AdUserController extends Controller
         $this->adService->isAdOwner($ad);
         $ad->load([
             ...$this->adService->getRelations(),
-            'estate.details.attribute.values' => fn ($query) => $query->select(['id', 'estate_attribute_id', 'value'])
+            'estate.details.attribute.values' => fn($query) => $query->select(['id', 'estate_attribute_id', 'value'])
         ]);
         return new UserAdShowResource($ad);
     }
