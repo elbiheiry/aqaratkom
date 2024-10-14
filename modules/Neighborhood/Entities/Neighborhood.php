@@ -24,6 +24,6 @@ class Neighborhood extends Model
     }
     public function estates(): \Illuminate\Database\Eloquent\Relations\HasMany
     {
-        return $this->hasMany(Estate::class)->where('type', 'ad');
+        return $this->hasMany(Estate::class);
     }
 }

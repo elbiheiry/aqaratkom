@@ -9,4 +9,5 @@ enum AdStatusEnum: string
     case APPROVED   = 'approved';
     case CANCELLED   = 'cancelled';
     case CLOSED     = 'closed';
+    case NOTPAYED     = 'not-payed';
 }

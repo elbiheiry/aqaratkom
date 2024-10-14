@@ -15,7 +15,7 @@ class AdRequest extends FormRequest
      */
     public function rules()
     {
-        return [
+        $rules = [
             ...config('estate.validation_rules'),
             'estate.neighborhood'       => [
                 'required',
@@ -27,6 +27,7 @@ class AdRequest extends FormRequest
             ],
             'details'                   => [
                 Rule::requiredIf(function () {
+                    if (request()->get('estate') == null) return true;
                     $status = EstateAttribute::where('category_id', request()->get('estate')['category'])->count() != 0;
                     return $status;
                 }),
@@ -42,6 +43,7 @@ class AdRequest extends FormRequest
             'owner_relation' => ['required', 'string', 'in:owner,broker'],
             // 'instrument_number' => 'required|numeric',
         ];
+        return $rules;
     }
 
     /**
