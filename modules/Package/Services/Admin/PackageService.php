@@ -71,13 +71,13 @@ class PackageService
                 ],
             ],
 
-            [
-                'title' => __('features.ads_count'),
-                'type' => PackageFeatureTypeEnum::NormalAds->value,
-                'value' => [
-                    'count' => $features['normal_ads'],
-                ],
-            ],
+            // [
+            //     'title' => __('features.ads_count'),
+            //     'type' => PackageFeatureTypeEnum::NormalAds->value,
+            //     'value' => [
+            //         'count' => $features['normal_ads'],
+            //     ],
+            // ],
         ];
         if ($features['unlimited_ads'] == 1) {
             $formattedFeatures[] = [

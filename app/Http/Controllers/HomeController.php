@@ -24,13 +24,14 @@ class HomeController extends Controller
     public function __invoke(HomeRequest $request)
     {
         $city = GetCityService::handle($request->get('lat'), $request->get('lng'), $request->get('city'));
-
+        $featuredCities = City::query()->withCount('estates')->featuredFilter()->get();
         return response()->json([
             'neighborhoods' => Neighborhood::select(['id', 'name'])
                 ->filterCity($city->id)
                 ->get(),
             'featured_categories' => FeaturedCategoryResource::collection(FeaturedCategoriesService::getAll($city->id)),
             'city' => new CityShowResource($city),
+            'featured_cities' => CityShowResource::collection(City::featuredFilter()->get()),
             'banners' => BannerResource::collection(Banner::with(['ad:id,uuid'])->get())
         ]);
     }
