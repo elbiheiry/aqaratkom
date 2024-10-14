@@ -25,6 +25,7 @@ use Illuminate\Support\Facades\Artisan;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\File;
 use Illuminate\Support\Facades\Http;
+use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Route;
 use Illuminate\Support\Facades\Storage;
 use Modules\Ad\Entities\Ad;
@@ -55,6 +56,8 @@ use Modules\Transaction\Services\PaymentService;
 use Modules\Users\Entities\OwnerProfile;
 use Spatie\Permission\Models\Role;
 use Illuminate\Support\Str;
+use Laravel\Socialite\Facades\Socialite;
+
 /*
 |--------------------------------------------------------------------------
 | Web Routes
@@ -137,4 +140,12 @@ Route::get('/generate-permissions', function () {
 
 Route::get('rand-pass', function () {
     dd(bcrypt('12345678'));
+});
+
+Route::get('/v1/test-facebook', function () {
+    request()->validate(['code' => 'required|string|min:3|max:500']);
+    $user = Socialite::driver('facebook')->user();
+    Log::info(json_encode($user));
+    Log::info('code: ' . request()->get('code'));
+    return response()->json($user);
 });
