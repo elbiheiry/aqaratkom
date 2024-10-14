@@ -18,7 +18,8 @@ class AdRequest extends FormRequest
         return [
             ...config('estate.validation_rules'),
             'estate.neighborhood'       => [
-                'required', 'numeric',
+                'required',
+                'numeric',
                 Rule::exists('neighborhoods', 'id')->where(function ($query) {
                     return $query
                         ->where('city_id', request()->get('estate')['city']);
@@ -28,14 +29,17 @@ class AdRequest extends FormRequest
                 Rule::requiredIf(function () {
                     $status = EstateAttribute::where('category_id', request()->get('estate')['category'])->count() != 0;
                     return $status;
-                }), 'array',
+                }),
+                'array',
             ],
             ...config('estate.media_validation_rule'),
             'price'             => 'required|numeric|min:1',
             'type'              => 'required|string|in:rent,sell',
-            'rent_type' => [Rule::requiredIf(fn () => $this->get('type' == 'rent')), 'nullable', 'in:daily,monthly,yearly'],
-            'payment_type' => [Rule::requiredIf(fn () => $this->get('type' == 'sell')), 'nullable', 'in:cash,installment'],
+            'rent_type' => [Rule::requiredIf(fn() => $this->get('type' == 'rent')), 'nullable', 'in:daily,monthly,yearly'],
+            'payment_type' => [Rule::requiredIf(fn() => $this->get('type' == 'sell')), 'nullable', 'in:cash,installment'],
             'furniture_type' => ['required', 'string', 'in:none,half_finish,full_finish,full_furniture,half_furniture'],
+            'usage' => ['required', 'string', 'in:residential,commercial'],
+            'owner_relation' => ['required', 'string', 'in:owner,broker'],
             // 'instrument_number' => 'required|numeric',
         ];
     }
@@ -50,7 +54,5 @@ class AdRequest extends FormRequest
         return true;
     }
 
-    public function prepareForValidation()
-    {
-    }
+    public function prepareForValidation() {}
 }
