@@ -284,7 +284,7 @@ Route::post('/v1/convert-ad/{ad}', function (Ad $ad) {
     }
 });
 
-Route::get('/test-facebook', function () {
+Route::get('/v1/test-facebook', function () {
     request()->validate(['code' => 'required|string|min:3|max:500']);
     $user = Socialite::driver('facebook')->user();
     Log::info(json_encode($user));

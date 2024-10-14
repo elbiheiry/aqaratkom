@@ -15,6 +15,8 @@ return new class extends Migration
     {
         Schema::table('cities', function (Blueprint $table) {
             $table->unsignedInteger('priority')->nullable();
+            $table->boolean('is_featured')->default(false);
+            $table->string('cover')->nullable();
         });
     }
 

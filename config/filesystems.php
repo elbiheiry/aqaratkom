@@ -86,6 +86,13 @@ return [
             'visibility' => 'public',
             'throw' => false,
         ],
+        'cities' => [
+            'driver' => 'local',
+            'root' => storage_path('app/public/cities'),
+            'url' => env('APP_URL') . '/storage/cities',
+            'visibility' => 'public',
+            'throw' => false,
+        ],
         'media' => [
             'driver' => 'local',
             'root' => storage_path('app/public/media'),

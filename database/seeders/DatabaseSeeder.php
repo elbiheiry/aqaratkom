@@ -45,7 +45,7 @@ class DatabaseSeeder extends Seeder
         $this->call(AdFilterSeederTableSeeder::class);
         $this->call(SettingDatabaseSeeder::class);
         $this->call(PageDatabaseSeeder::class);
-        // $this->call(PackageDatabaseSeeder::class);
+        $this->call(PackageDatabaseSeeder::class);
         $this->call(SEODatabaseSeeder::class);
 
         // \App\Models\User::factory(10)->create();
