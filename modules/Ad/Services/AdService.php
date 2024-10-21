@@ -276,7 +276,7 @@ class AdService
     {
         $ad->update(['status' => $status]);
     }
-    public function getUserAds(int $userID, string $status)
+    public function getUserAds(int $userID, string $status, $featured = null)
     {
         return app(Pipeline::class)
             ->send(
@@ -288,6 +288,9 @@ class AdService
             )
             ->through($this->getUserBaseFilters())
             ->thenReturn()
+            ->when($featured !== null, function ($query) use ($featured) {
+                return $query->where('is_featured', true);
+            })
             ->paginate(15);
     }
     public function getRelations()

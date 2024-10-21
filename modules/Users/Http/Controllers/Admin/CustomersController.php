@@ -45,7 +45,7 @@ class CustomersController extends Controller
     {
         $adService = new AdService();
 
-        $ads = $adService->getUserAds($user->id, '');
+        $ads = $adService->getUserAds($user->id, '', request()->get('ad-status'));
 
         return view('users::customers.show', compact('user', 'ads'));
     }
