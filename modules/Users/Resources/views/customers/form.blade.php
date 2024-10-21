@@ -47,20 +47,3 @@
         @enderror
     </div>
 </div>
-<div class="input-form mt-3">
-    <label for="validation-form-1" class="form-label w-full flex flex-col sm:flex-row">
-        {{ __('validation.attributes.type') }}
-        {{-- <span class="sm:ml-auto mt-1 sm:mt-0 text-xs text-slate-500">Required, valid phone number</span> --}}
-    </label>
-    <div class="input-group">
-        <select id="validation-form-1" name="type" class="form-control type-input">
-            {{-- <option value="customer" selected>{{ __('sidebar.customers') }}</option> --}}
-            <option value="owner">{{ __('sidebar.owners') }}</option>
-            <option value="marketer">{{ __('sidebar.marketers') }}</option>
-            <option value="company">{{ __('sidebar.companies') }}</option>
-        </select>
-        @error('type')
-            <div class="pristine-error text-danger mt-2">{{ $errors->first('type') }}</div>
-        @enderror
-    </div>
-</div>

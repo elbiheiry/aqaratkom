@@ -68,7 +68,7 @@
                         <th class="text-center whitespace-nowrap">{{ __('validation.attributes.name') }}</th>
                         <th class="text-center whitespace-nowrap">{{ __('validation.attributes.phone') }}</th>
                         <th class="text-center whitespace-nowrap">{{ __('validation.attributes.email') }}</th>
-                        <th class="text-center whitespace-nowrap">{{ __('admin.license_status') }}</th>
+                        <th class="text-center whitespace-nowrap">{{ __('admin.ads_count') }}</th>
                         <th class="text-center whitespace-nowrap">{{ __('admin.block_status.main') }}</th>
                         <th class="text-center whitespace-nowrap">{{ __('admin.actions') }}</th>
                     </tr>
@@ -99,7 +99,7 @@
 
                             <td class="w-40">
                                 <div class="flex items-center justify-center">
-                                    {{ $customer->is_authorized == 1 ? __('admin.is_authorized') : __('admin.not_authorized') }}
+                                    {{ $customer->ads->count() }}
                                 </div>
                             </td>
                             <td class="w-40">

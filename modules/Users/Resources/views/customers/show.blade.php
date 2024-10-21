@@ -29,9 +29,6 @@
                         {{ $user->phone }} <i data-feather="phone" class="w-4 h-4 mr-2"></i>
                     </div>
 
-                    <div class="truncate sm:whitespace-normal flex items-center mt-3">
-                        {{ __('admin.users.owner') }}<i data-feather="user" class="w-4 h-4 mr-2"></i>
-                    </div>
                 </div>
             </div>
 
@@ -105,6 +102,20 @@
         </ul>
 
         <div class="intro-y box px-5 pt-5 mt-5">
+            <ul class="nav nav-link-tabs flex-col sm:flex-row justify-center lg:justify-start text-center" role="tablist">
+                <li class="nav-item" role="presentation">
+                    <a href="{{ route('dashboard.customer.show', ['user' => $user->uuid]) }}"
+                        class="nav-link py-4 {{ request()->get('ad-status') == null ? 'active' : '' }}">
+                        {{ __('admin.ads') }}
+                    </a>
+                </li>
+                <li class="nav-item" role="presentation">
+                    <a href="{{ route('dashboard.customer.show', ['user' => $user->uuid]) }}?ad-status=licensed"
+                        class="nav-link py-4 {{ request()->get('ad-status') == 'licensed' ? 'active' : '' }}">
+                        {{ __('admin.licensedAds') }}
+                    </a>
+                </li>
+            </ul>
             <table class="table table-report -mt-2">
                 <thead>
                     <tr>
@@ -173,9 +184,12 @@
                         </tr>
                     @endforeach
                 </tbody>
-
-                {{ $ads->links('vendor.pagination.tailwind') }}
             </table>
+            <br />
+            <div class="row">
+                {{ $ads->links('vendor.pagination.tailwind') }}
+            </div>
+            <br />
         </div>
         <div class="intro-y col-span-12 overflow-auto ">
             <div id="delete-confirmation-modal" class="modal" tabindex="-1" aria-hidden="true"
