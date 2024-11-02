@@ -11,15 +11,14 @@ class CustomersExport implements FromCollection
     public function __construct(
         private ?string $search = null,
         private ?bool $authorizedStatus = null
-    ) {
-    }
+    ) {}
     /**
      * @return \Illuminate\Support\Collection
      */
     public function collection()
     {
         return EntitiesUser::role('customer')
-            ->select(['id', 'name', 'email', 'phone', 'nationality_id'])
+            ->select(['id', 'name', 'email', 'phone'])
             ->when($this->search, function ($query) {
                 $query->select(['id', 'name', 'phone', 'email'])
                     ->where('name', 'like', "%" . $this->search . "%")
