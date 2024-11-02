@@ -15,11 +15,11 @@ trait AddCountryCode
     {
 
         $this->merge([
-            'phone' => "+9665" . $this->request->get('phone'),
+            'phone' => "+2" . $this->request->get('phone'),
         ]);
         if ($this->request->has('whatsapp_number'))
             $this->merge([
-                'whatsapp_number' => "+9665" . $this->request->get('whatsapp_number'),
+                'whatsapp_number' => "+2" . $this->request->get('whatsapp_number'),
             ]);
     }
 }

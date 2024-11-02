@@ -7,7 +7,7 @@ use Illuminate\Foundation\Http\FormRequest;
 
 class UpdateCustomerRequest extends FormRequest
 {
-    use AddCountryCode;
+    // use AddCountryCode;
     /**
      * Get the validation rules that apply to the request.
      *
@@ -36,7 +36,7 @@ class UpdateCustomerRequest extends FormRequest
                 'required',
                 'string',
                 'unique:users,phone,' . $this->user->id,
-                'regex:' . config('regex_validation.phone'),
+                // 'regex:' . config('regex_validation.phone'),
             ]
         ];
     }

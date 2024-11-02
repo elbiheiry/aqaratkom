@@ -37,11 +37,12 @@
         {{-- <span class="sm:ml-auto mt-1 sm:mt-0 text-xs text-slate-500">Required, valid phone number</span> --}}
     </label>
     <div class="input-group">
-        <input id="validation-form-1" type="text" name="phone" class="form-control" placeholder="52345678"
-            pattern="(5|0|3|6|4|9|1|8|7)([0-9]{7})" aria-describedby="input-group-2"
-            value="{{ isset($user) ? \str_replace('+9665', '', $user->phone) : old('phone') }}" required>
+        <input id="validation-form-1" type="text" name="phone" class="form-control" placeholder="01012345678"
+            pattern="^01[0125][0-9]{8}$" aria-describedby="input-group-2"
+            value="{{ isset($user) ? \str_replace('+2', '', $user->phone) : old('phone') }}" required>
 
-        <div id="input-group-3" class="input-group-text">9665+</div>
+
+        <div id="input-group-3" class="input-group-text">+2</div>
         @error('phone')
             <div class="pristine-error text-danger mt-2">{{ $errors->first('phone') }}</div>
         @enderror
