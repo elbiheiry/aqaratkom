@@ -76,11 +76,11 @@ class RegisterRequest extends FormRequest
      *
      * @return void
      */
-    protected function prepareForValidation()
-    {
-        str_contains($this->phone, '+20') ?: $this->phone = '+20' . $this->phone;
-        $this->merge(['phone' => $this->phone]);
-    }
+    // protected function prepareForValidation()
+    // {
+    //     str_contains($this->phone, '+20') ?: $this->phone = '+20' . $this->phone;
+    //     $this->merge(['phone' => $this->phone]);
+    // }
     /**
      * Determine if the user is authorized to make this request.
      *
