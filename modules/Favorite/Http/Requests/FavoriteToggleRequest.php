@@ -15,7 +15,7 @@ class FavoriteToggleRequest extends FormRequest
     {
         return [
             'type' => 'required|string|in:ad,company,auction',
-            'id' => 'required|string|uuid',
+            'id' => 'required|string|max:255',
         ];
     }
 
