@@ -10,6 +10,7 @@ use Modules\Auth\Http\Controllers\Api\ProfileController;
 use Modules\Auth\Http\Controllers\Api\RegisteredUserController;
 use Modules\Auth\Http\Controllers\Api\ResetPasswordController;
 use Modules\Auth\Http\Controllers\Api\UpgradeAccountController;
+use Modules\Auth\Http\Controllers\SocialAuthController;
 use Modules\Auth\Transformers\AuthUserResource;
 
 /*
@@ -30,6 +31,7 @@ Route::group(['middleware' => 'guest'], function () {
     Route::post('/reset-password', ResetPasswordController::class);
     Route::post('/generate-otp', GenerateOtpController::class);
     Route::post('/verify-phone', [ProfileController::class, 'verifyNewNumber']);
+    Route::post('/social-login', [SocialAuthController::class, 'login']);
 });
 
 Route::group(['middleware' => 'auth:sanctum'], function () {

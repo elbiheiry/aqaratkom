@@ -165,14 +165,13 @@ class AdUserController extends Controller
             auth()->user(),
         );
         $adDto
-            ->setCategoryID($request->estate['category'])
-            ->setUserPrice($request('user_price'))
+            ->setOwnerRelation($request->get('owner_relation'))
             ->setRentType($request->rent_type)
             ->setPaymentType($request->payment_type)
             ->setFurnitureType($request->furniture_type)
-            ->setArea($request->area);
+            ->setUsage($request->get('usage'));
         $estateDto = new EstateDto(
-            [...$request->get('estate'), 'type' => 'ad'],
+            [...$request->get('estate')],
             $request->get('details') ?? [],
             $request->get('media') ?? []
         );
