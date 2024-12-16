@@ -6,49 +6,45 @@ use App\Http\Controllers\Controller;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
+use Illuminate\Support\Facades\Hash;
 use Laravel\Socialite\Facades\Socialite;
+use Modules\Auth\Entities\User;
+use Modules\Auth\Http\Requests\Api\SocialLoginRequest;
+use Modules\Auth\Transformers\AuthUserResource;
+use Modules\Users\Entities\SocialLogin;
 
 class SocialAuthController extends Controller
 {
-    public function redirectToProvider($provider)
+    public function login(SocialLoginRequest $request)
     {
-        \abort_if(!\in_array($provider, config('services.allowed_social_login')), Response::HTTP_NOT_FOUND);
-        return Socialite::driver($provider)->redirect();
+        return new AuthUserResource($this->findOrCreateUser($request->validated()));
     }
-
-    public function handleCallback($provider)
+    public function findOrCreateUser(array $data)
     {
-        $user = Socialite::driver($provider)->user();
-        $token = $this->findOrCreateUser($user, $provider);
-
-        return redirect(url(config('services.front_redirect_link') . '?token=' . $token));
-    }
-    public function findOrCreateUser($user, $provider)
-    {
-        $authUser = User::where('email', $user->email)->first();
+        $authUser = User::query()
+            ->when(isset($data['email']) && !\is_null($data['email']), function ($query) use ($data) {
+                return $query->where('email', $data['email']);
+            })
+            ->when(isset($data['phone']) && !\is_null($data['phone']), function ($query) use ($data) {
+                return $query->where('phone', $data['phone']);
+            })->first();
         //check on the provider created by
         if (!$authUser) {
-
-            $name = explode(' ', $user->name);
-            $formattedName = \array_map(function ($str) {
-                return \strtolower($str);
-            }, $name);
-            $authUser = User::create([
-                'username' => implode('', $formattedName),
-                'uuid' => Str::ulid(),
-                'first_name' => $name[0],
-                'family_name' => $name[1],
-                'email' => $user->email,
+            $authUser = User::create(\array_merge($data, [
+                'type' => 'customer',
+                'uuid' => \Str::ulid(),
                 'email_verified_at' => \Carbon\Carbon::now(),
-                'password' => Hash::make($user->getName() . '@' . $user->getId())
-            ]);
-        }
+                'password' => Hash::make(\Str::random(8)),
+                'profile' => 'default/profile.png'
+            ]));
+        } else
+            $authUser->update(['mobile_token' => $data['mobile_token']]);
         SocialLogin::query()->updateOrCreate([
             'user_id' => $authUser->id,
-            'provider' => $provider,
+            'provider' => $data['provider'],
         ], [
-            'provider_token' => $user->getId(),
+            'provider_token' => $data['token'],
         ]);
-        return $authUser->createToken('loginToken')->plainTextToken;
+        return $authUser;
     }
 }
