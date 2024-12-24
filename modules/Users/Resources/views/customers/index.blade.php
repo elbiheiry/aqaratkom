@@ -17,20 +17,9 @@
                     {{-- <input id="search" type="text" class="form-control w-56 box pr-10" value="{{ request()->search }}"
                         placeholder="{{ __('admin.search') }}"> --}}
                     <select class="form-control " name="status" id="status_input">
-                        <option>{{ __('admin.select', ['attribute' => __('admin.active_status.main')]) }}</option>
-                        <option value="1">{{ __('admin.licensed') }}</option>
-                        <option value="0">{{ __('admin.not_licensed') }}</option>
-                    </select>
-                </div>
-            </div>
-            <div class="w-full sm:w-auto mt-3 sm:mt-0 sm:ml-auto md:ml-0 mr-2">
-                <div class="w-56 relative text-slate-500">
-                    {{-- <input id="search" type="text" class="form-control w-56 box pr-10" value="{{ request()->search }}"
-                        placeholder="{{ __('admin.search') }}"> --}}
-                    <select class="form-control " name="account" id="account_input">
                         <option>{{ __('admin.select', ['attribute' => __('admin.authorize_status')]) }}</option>
-                        <option value="1">{{ __('admin.is_authorized') }}</option>
-                        <option value="0">{{ __('admin.not_authorized') }}</option>
+                        <option value="1">{{ __('admin.block_status.0') }}</option>
+                        <option value="0">{{ __('admin.block_status.1') }}</option>
                     </select>
                 </div>
             </div>
